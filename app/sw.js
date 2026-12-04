@@ -1,6 +1,6 @@
 // Haq service worker: lets the app work offline after the first visit.
-// App files: served from cache, refreshed in the background.
-// Manifest and rule packs: network first, so updates arrive as soon as you are online.
+// Online: always the latest files from the network (and a fresh copy is cached).
+// Offline: the cached copy of the app and every rule pack.
 const CACHE = "haq-__BUILD_ID__";
 const SHELL = [
   "./", "./index.html", "./report.html", "./compliance.html", "./style.css",
@@ -31,21 +31,10 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  const fresh = url.pathname.endsWith("manifest.json") || url.pathname.includes("/packs/");
-  if (fresh) {
-    e.respondWith(fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(e.request, copy));
-      return res;
-    }).catch(() => caches.match(e.request)));
-  } else {
-    e.respondWith(caches.match(e.request).then((hit) => {
-      const net = fetch(e.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-        return res;
-      }).catch(() => hit);
-      return hit || net;
-    }));
-  }
+  // Network first for everything, so an update never mixes old and new files.
+  // The cache is used only when offline.
+  e.respondWith(fetch(e.request).then((res) => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+    return res;
+  }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || caches.match("./index.html"))));
 });
