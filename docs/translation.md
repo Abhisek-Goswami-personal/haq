@@ -21,10 +21,10 @@ English stays the reference text. Machine translation can get legal terms wrong,
 
 LibreTranslate is free and open source. You can:
 
-- **Run your own** (recommended for privacy): `docker run -p 5000:5000 libretranslate/libretranslate`, then set the server to `http://localhost:5000` in **Translation settings**.
+- **Run your own** (recommended for privacy) on an `https://` address, and add that address to the Content-Security-Policy as described below.
 - **Use libretranslate.com**, which needs an API key.
 
-Haq's Content-Security-Policy only allows `https://libretranslate.com`, `http://localhost:5000` and `http://127.0.0.1:5000`. To use another server, add it to `connect-src` in `app/_headers` and in the `<meta>` tag of each page, then deploy your own copy.
+The hosted Haq only allows `https://libretranslate.com`, so that every connection is encrypted. To use another server, such as a LibreTranslate on your own computer (`http://localhost:5000`) or your own `https://` server, add it to `connect-src` in `app/_headers` and in the `<meta>` tag of each page, then run or deploy your own copy of Haq.
 
 ## Coming next
 
