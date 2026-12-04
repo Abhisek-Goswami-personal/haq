@@ -1,0 +1,38 @@
+# Every Monday, checks the official pages listed under "watch" in each rule pack.
+# If a page changed, it opens an issue so a person can review the law or policy
+# change and update the pack in a pull request. Nothing is changed automatically.
+name: watch official sources
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC (08:47 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check sources
+        id: check
+        run: python scripts/watch_sources.py
+      - name: Open an issue for changed sources
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Official source changed: review rule packs ($(date -u +%Y-%m-%d))" --body-file watch-report.md --label "law-change" || gh issue create --title "Official source changed: review rule packs ($(date -u +%Y-%m-%d))" --body-file watch-report.md
+      - name: Save the new fingerprints
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "haq-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/watch-state.json
+          git commit -m "Update watched source fingerprints"
+          git push

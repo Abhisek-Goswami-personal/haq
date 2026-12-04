@@ -1,0 +1,27 @@
+# When Haq's docs change, ask Cloudflare to rebuild abhisek-goswami.com,
+# so the docs pages there pick up the new text. Needs the repository secret
+# PORTFOLIO_DEPLOY_HOOK (see docs/deploy.md). Does nothing if it is not set.
+name: refresh docs on abhisek-goswami.com
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "README.md"
+      - "CHANGELOG.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger portfolio rebuild
+        env:
+          HOOK: ${{ secrets.PORTFOLIO_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "PORTFOLIO_DEPLOY_HOOK not set; skipping."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Portfolio rebuild requested."

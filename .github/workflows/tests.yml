@@ -1,0 +1,34 @@
+# Runs on every push and pull request. A pull request cannot merge unless this passes
+# (turn on "Require status checks" in Settings > Branches, see docs/deploy.md).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate rule packs
+        run: python -m haq.validate
+      - name: Python engine, packs and command line
+        run: python -m unittest discover -s tests -v
+      - name: Browser engine (Compliance)
+        run: node tests/test_engine.mjs
+      - name: Report engine
+        run: node tests/test_report.mjs
+      - name: Benefits engine tests
+        run: node tests/test_benefits.mjs
+      - name: Build the site
+        run: node scripts/build.mjs
