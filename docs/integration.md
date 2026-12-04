@@ -64,7 +64,7 @@ jobs:
         run: python -m haq check ../docs/privacy.md --packs gdpr,dpdp --format md >> "$GITHUB_STEP_SUMMARY"
 ```
 
-The report appears on the job's summary page. Pin the second checkout to a release tag (`ref: v0.3.0`) if you don't want rule changes to arrive without review.
+The report appears on the job's summary page. Pin the second checkout to a release tag (`ref: v1.0.0`) if you don't want rule changes to arrive without review.
 
 ## 3. Use the JavaScript engines
 
@@ -72,30 +72,32 @@ The engines are small ES modules with no dependencies. They take a rule pack and
 
 ```js
 import { checkText } from "./engine.js";
-import { buildReport, drafts } from "./report-engine.js";
+import { buildReport, lawsFor, drafts } from "./report-engine.js";
 import { matchSchemes } from "./benefits-engine.js";
 
 const load = (p) => fetch(p).then((r) => r.json());
 
-// Compliance: one result per rule (covered, partly, missing or not-found)
+// Compliance: result.summary counts, and result.rules has one entry per rule
+// (covered, partly, missing or not-found)
 const gdpr = await load("packs/compliance/gdpr.json");
-const results = checkText(noticeText, gdpr);
+const result = checkText(noticeText, gdpr);
 
 // Report: laws, routes and drafts for one incident
 const india = await load("packs/report/india.json");
 const uber = await load("packs/platforms/uber.json");
-const report = buildReport({
-  pack: india, platform: uber, platformChoice: "uber",
-  incidentId: "cab-abuse", service: "rides",
-  answers: { victim_woman: true, threat: true },
-});
+const answers = { place: "app", types: ["verbal"], victims: ["woman"], answers: { threat: true } };
+const live = lawsFor(india, { ...answers, platform: uber }); // the live law panel
+const report = buildReport({ pack: india, platform: uber, service: "rides", ...answers });
 const text = drafts(report, { yourName: "…", date: "…", place: "…", whatHappened: "…" });
-// text.platform, text.grievance and text.police are ready-to-copy drafts
+// report.laws and report.routes are plain objects to draw in your own design.
+// text.platform, text.grievance, text.authority and text.police are { subject, body } drafts.
 
 // Benefits: schemes sorted into likely, check and no
 const schemes = await load("packs/benefits/india.json");
-const { likely, check, no } = matchSchemes(schemes, { age: 32, work: "unorganised", bank: true });
+const { likely, check, no } = matchSchemes(schemes, { age: 32, sex: "woman", work: "unorganised", bank: true });
 ```
+
+The answer values come from the pack: `places`, `types`, `victims` and `questions` in `packs/report/india.json`, and `profile` in `packs/benefits/india.json`.
 
 The Python engine (`haq/engine.py`) gives the same compliance results as `engine.js`. Both are tested against the same cases in `tests/cases.json`.
 
@@ -118,7 +120,11 @@ Rule packs are JSON files under `packs/`. A company can publish its own platform
   "version": "0.1.0",
   "status": "community-draft",
   "review": { "reviewed_by": "Your name", "reviewer_type": "self", "credential": "", "date": "2026-12-04" },
+  "kind": "social",
+  "category": "Social media",
   "intermediary": true,
+  "ecommerce": false,
+  "in_person": false,
   "rules": [{ "id": "EX-01", "title": "No harassment", "text": "…", "source": "https://…" }],
   "report": { "steps": ["Open the message", "Tap Report"], "url": "https://…" },
   "grievance": { "text": "…", "email": "grievance@example.com", "url": "https://…" },

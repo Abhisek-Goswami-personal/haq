@@ -28,7 +28,11 @@ order: 8
 
 **1. GitHub repository settings**
 
-- **Settings → Branches → Add rule** for `main`: turn on *Require a pull request before merging*, *Require review from Code Owners* and *Require status checks to pass* (pick `test`).
+- **Settings → Rules → Rulesets.** Haq uses two rulesets on `main`:
+  - `main-1` blocks force pushes and deleting the branch.
+  - `main-2` requires a pull request with 1 approval from the code owner (stale approvals are dismissed) and the `test` status check. Only the *Repository admin* role may bypass it, so outside changes always need the owner's approval.
+- **`.github/CODEOWNERS`** names the owner for every file (`*`).
+- **Settings → General:** release immutability on, sign-off on web-based commits on, auto-merge off.
 - **Settings → Actions → General → Workflow permissions:** *Read and write*, so the weekly watcher can open issues.
 
 **2. Cloudflare**
@@ -45,3 +49,13 @@ order: 8
 **4. Manifest signing (optional)**
 
 On your own computer, run `node scripts/keygen.mjs`. Save the **private** key only as a Cloudflare build secret named `HAQ_SIGNING_KEY` (haq Worker → Settings → Variables and secrets, type Secret). Save the **public** key as `app/public-key.txt` and commit it. The app then shows *manifest signature verified* in its footer.
+
+## Updating the privacy notice
+
+Edit `PRIVACY.md`, then run:
+
+```bash
+python3 scripts/privacy_page.py
+```
+
+This rebuilds `app/privacy.html` and re-runs Haq's own GDPR and DPDP checks, printing the result at the bottom of the page. The tests also check `PRIVACY.md` on every push, so a notice that loses a required item fails the build.

@@ -13,6 +13,10 @@
 - Privacy notice (PRIVACY.md and a Privacy page): Haq collects no personal data. It passes Haq's own GDPR (12/12) and DPDP (7/7) checks, and CI keeps it that way.
 - Security: stricter headers (HSTS includeSubDomains, Cross-Origin-Resource-Policy, manifest-src and worker-src), and the translation server setting accepts only http(s) addresses.
 - Report: disclaimer box centred.
+- Licence: all rights reserved. The source is public so anyone can check it; anyone may use the hosted app, or run the official package unchanged on their own device for personal, non-commercial use. Anything else needs written permission. Every change to `main` needs the owner's approval (rulesets and CODEOWNERS).
+- Home page: interactive **See how Haq works** demo that runs the real rules on four sample cases, with a button to open each case in Report (`report.html#example=…`).
+- Privacy notice and imprint: imprint, children, security and breaches, a 90-day maximum for grievances (DPDP Rules 2025) and notice language. `scripts/privacy_page.py` rebuilds the page from PRIVACY.md and re-runs the checks.
+- Docs: install steps for the download package, a note on "third-party app" security warnings, the integration guide's code updated to the current engines and tested, and the deploy guide updated for rulesets.
 - Includes everything in 0.4.0.
 
 ## 0.4.0: Report anywhere, six platforms, LGBTQ+ and children (2026-12-04)

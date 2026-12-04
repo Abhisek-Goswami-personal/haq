@@ -49,6 +49,21 @@
       <span class="go" data-i18n="home.compliance.go">Check a notice →</span>
     </a>
   </div>
+  <section class="card how" id="how" aria-labelledby="how-h" hidden>
+    <div class="how-head">
+      <h2 id="how-h" data-i18n="how.title">See how Haq works</h2>
+      <p class="muted" data-i18n="how.lead">Pick a sample case and step through it. This runs Haq's real rules, in your browser.</p>
+    </div>
+    <div class="how-cases" id="how-cases" role="group" aria-label="Sample cases"></div>
+    <ol class="how-steps" id="how-steps" aria-label="Steps"></ol>
+    <div class="how-panel" id="how-panel" aria-live="polite"></div>
+    <div class="how-nav">
+      <button type="button" class="btn small" id="how-back">← Back</button>
+      <button type="button" class="btn small" id="how-play">▶ Play</button>
+      <button type="button" class="btn small" id="how-next">Next →</button>
+      <a class="btn primary small" id="how-try" href="report.html">Try this case for real →</a>
+    </div>
+  </section>
   <aside class="card aid">
     <h2 data-i18n="home.aid.title">Free legal help</h2>
     <p>Government legal aid is free for many people, including all women and children. Call the NALSA helpline <a href="tel:15100">15100</a> or <a href="https://nalsa.gov.in/lsams" target="_blank" rel="noopener noreferrer">apply online</a>.</p>
@@ -60,5 +75,6 @@
   <p>Free to use. © 2026 Abhisek Goswami, all rights reserved. <a href="https://github.com/Abhisek-Goswami-personal/haq/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs and install</a> · <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="community.html">Community</a> · <a href="privacy.html">Privacy</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="common.js"></script>
+<script type="module" src="how.js"></script>
 </body>
 </html>

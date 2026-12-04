@@ -17,7 +17,7 @@ The Report module helps someone who faced abuse turn it into proof and a clear r
 | 5. Proof | Files get a SHA-256 fingerprint on the device. |
 | 6. Review | "I reviewed it myself" or "A lawyer reviewed it" (with the lawyer's name and, optionally, Bar enrolment number), and a confirmation that the details are true. |
 
-A panel beside the steps (at the top on phones) shows **the laws that may apply**, updating with every answer. On the route page, each law has a tick box: untick any that don't fit, add others from the full list, or type a section yourself. Only the ticked laws go into the complaints. **Try an example** fills in a sample case, which is useful for testing and for seeing what a finished report looks like.
+A panel beside the steps (at the top on phones) shows **the laws that may apply**, updating with every answer. On the route page, each law has a tick box: untick any that don't fit, add others from the full list, or type a section yourself. Only the ticked laws go into the complaints. **Try an example** fills in a sample case, which is useful for testing and for seeing what a finished report looks like. A link can open a sample case directly: `report.html#example=uber-driver` (the IDs are listed in `EXAMPLES` in `app/report-engine.js`). The home page's **See how Haq works** demo uses these links.
 
 ## How the route is sent
 

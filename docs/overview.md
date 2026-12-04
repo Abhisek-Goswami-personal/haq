@@ -23,11 +23,25 @@ order: 1
 - **Honest about review.** Every rule pack shows who reviewed it and when. Packs stay *community draft* until a lawyer or legal-aid service reviews them.
 - **Free.** Haq never charges for anything.
 
+## See it work
+
+The home page has an interactive **See how Haq works** demo. Pick a sample case and step through it: your answers, the tags Haq makes from them, the rules that match, and the route. It runs Haq's real rules in your browser, and the **Try this case for real** button opens the same case in the Report module.
+
 ## Current coverage
 
-India first, worldwide by design. Version 0.2 covers:
+India first, worldwide by design. Version 1.0 covers:
 
-- **Report:** two incident types (abuse by a cab or bike-taxi driver; abusive, sexual or threatening messages online), with platform packs for Uber and LinkedIn.
+- **Report:** abuse anywhere, in person or on an app: sexual harassment, physical fights, verbal abuse or threats, online bullying, or something else. 21 laws, 12 routes and platform packs for Instagram, Facebook, LinkedIn, Uber, Rapido and Zomato, with 14 sample cases.
+- **Benefits:** 14 central government schemes, including schemes for transgender persons.
 - **Compliance:** GDPR Article 13 (12 rules) and the DPDP Act 2023 (7 rules).
+- **Languages:** English, Hindi and Bengali, plus optional machine translation.
+
+## Licence and use
+
+Haq is free to use at [haq.abhisek-goswami.com](https://haq.abhisek-goswami.com). You may also download the official package and run it unchanged on your own device for personal, non-commercial use. The source is public so anyone can check how Haq works, but it is **all rights reserved**: changing it, hosting it for others, embedding it or reusing its code or rule packs needs written permission. Ask by [opening an issue](https://github.com/Abhisek-Goswami-personal/haq/issues). See the [licence](https://github.com/Abhisek-Goswami-personal/haq/blob/main/LICENSE).
+
+## Privacy
+
+Haq collects no personal data. Read the [privacy notice and imprint](https://haq.abhisek-goswami.com/privacy.html), written for India's DPDP Act 2023 and Rules 2025 and the GDPR.
 
 See the [changelog](https://github.com/Abhisek-Goswami-personal/haq/blob/main/CHANGELOG.md) for what changed in each release.

@@ -248,3 +248,32 @@ a.btn{text-decoration:none;display:inline-block}
 
 .prose-c h1{font-size:28px;margin:0 0 6px}.prose-c h2{font-size:19px;margin:22px 0 6px}.prose-c p,.prose-c li{line-height:1.6}
 .prose-c a,.prose-c p{overflow-wrap:anywhere}
+/* Home page: "See how Haq works" */
+.how-head h2{margin:0 0 4px}
+.how-cases{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.how-case{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.how-case[aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#fff}
+.how-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;margin:8px 0 14px}
+.how-steps button{font:inherit;width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 10px;cursor:pointer;font-size:13px;line-height:1.3}
+.how-steps .dot{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-weight:700}
+.how-steps li.on button{border-color:var(--pink)}
+.how-steps li.on .dot{background:var(--pink);border-color:var(--pink);color:#fff}
+.how-steps li.done .dot{border-color:var(--pink)}
+.how-panel{border:1px dashed var(--line);border-radius:14px;padding:16px;min-height:190px;overflow-wrap:anywhere}
+.how-panel h3{margin:0 0 4px}
+.how-panel h4{margin:8px 0 6px;font-size:15px}
+.how-dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:12px 0 0}
+.how-dl dt{font-weight:700}
+.how-dl dd{margin:0}
+.how-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+.how-tags li{border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;background:var(--card)}
+.how-tags.code li{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.how-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.how-list{margin:0;padding-left:20px}
+.how-list li{margin:4px 0}
+.how-meter{margin:14px 0 0;font-size:16px}
+.how-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.how-nav .btn.primary{margin-top:0;margin-left:auto}
+.how-nav button:disabled{opacity:.45;cursor:default}
+@media(max-width:720px){.how-steps{grid-template-columns:1fr 1fr}.how-cols{grid-template-columns:1fr}.how-dl{grid-template-columns:1fr}.how-nav .btn.primary{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.how-steps .dot{transition:none}}

@@ -63,6 +63,9 @@ async function init() {
   if (matchMedia("(max-width: 820px)").matches) $("live-box").open = false;
   goTo(1);
   refresh();
+  // Links such as report.html#example=uber-driver open a sample case (used by the home page demo).
+  const fromLink = new URLSearchParams(location.hash.slice(1)).get("example");
+  if (fromLink && EXAMPLES.some((e) => e.id === fromLink)) { $("example").value = fromLink; loadExample(fromLink); }
 }
 
 // ---------- Reading the form ----------

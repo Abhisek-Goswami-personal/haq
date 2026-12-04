@@ -3,7 +3,9 @@ Copyright (c) 2026 Abhisek Goswami. All rights reserved.
 
 1. Using Haq
    Anyone may use the hosted Haq at https://haq.abhisek-goswami.com, free of
-   charge, and may link to it.
+   charge, and may link to it. Anyone may also download the official package
+   from the official repository and run it unchanged on their own device for
+   personal, non-commercial use, for example to use Haq offline.
 
 2. Reading the source
    The source code, rule packs and documentation are published so that anyone
@@ -13,7 +15,7 @@ Copyright (c) 2026 Abhisek Goswami. All rights reserved.
 
 3. Permission
    Any use beyond sections 1 and 2, including forking for use outside GitHub,
-   self-hosting, embedding, or reusing the code, engines or rule packs,
+   changing the code, hosting it for others, embedding, or reusing the code, engines or rule packs,
    needs prior written permission from Abhisek Goswami. Ask by opening an issue
    at https://github.com/Abhisek-Goswami-personal/haq/issues.
 
