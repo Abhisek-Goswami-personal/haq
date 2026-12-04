@@ -1,5 +1,3 @@
-# Any change to rule packs or to how Haq is built and deployed needs approval
-# from the owner before it can merge (turn on "Require review from Code Owners").
-/packs/    @Abhisek-Goswami-personal
-/.github/  @Abhisek-Goswami-personal
-/scripts/  @Abhisek-Goswami-personal
+# Every change to Haq needs the owner's approval before it can merge
+# (turn on "Require review from Code Owners" in branch protection).
+*  @Abhisek-Goswami-personal

@@ -75,6 +75,21 @@ node scripts/build.mjs
 
 GitHub Actions runs all of these on every push and pull request.
 
+## Contributing and forks
+
+Only the maintainer changes this repository. To suggest a change, open an
+[issue](https://github.com/Abhisek-Goswami-personal/haq/issues) or a pull
+request; nothing is merged without the maintainer's review.
+
+If you plan to fork Haq, please open an issue first to say what you plan to
+do. This is a request, not a licence condition.
+
+**Official Haq:** only this repository and
+[haq.abhisek-goswami.com](https://haq.abhisek-goswami.com) are the official Haq.
+If you publish a fork, please give it a different name and say it is not the
+official Haq. People rely on Haq's legal information, so they should know
+whose rules they are reading.
+
 ## License
 
 [MIT](LICENSE) © 2026 Abhisek Goswami
