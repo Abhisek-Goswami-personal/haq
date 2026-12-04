@@ -60,30 +60,56 @@ def validate_pack(pack: dict, name: str) -> list[str]:
                     if phrase != phrase.lower():
                         errors.append(f"{name} {rid}: phrase must be lowercase: {phrase}")
     elif module == "report":
-        _need(pack, ("questions", "incidents", "routes", "legal_aid", "evidence", "sources"), name, errors)
+        _need(pack, ("places", "types", "victims", "questions", "laws", "routes", "route_order", "legal_aid", "evidence", "sources"), name, errors)
+        # Every "when" token must name something the person can actually answer.
+        known = {f"place:{p['id']}" for p in pack.get("places", [])}
+        known |= {f"type:{t['id']}" for t in pack.get("types", [])}
+        known |= {f"victim:{v['id']}" for v in pack.get("victims", [])}
+        known |= {f"q:{q['id']}" for q in pack.get("questions", [])}
+        known |= {"platform:intermediary", "platform:ecommerce", "platform:in_person"}
         qids = {q["id"] for q in pack.get("questions", [])}
-        routes = set(pack.get("routes", {}))
-        for inc in pack.get("incidents", []):
-            iid = inc.get("id", "?")
-            _need(inc, ("id", "title", "example", "laws", "routes"), f"{name} {iid}", errors)
-            for law in inc.get("laws", []):
-                _need(law, ("ref", "title"), f"{name} {iid} law", errors)
-                for cond in law.get("when", []):
-                    if cond not in qids:
-                        errors.append(f"{name} {iid}: unknown question '{cond}' in {law.get('ref')}")
-            for r in inc.get("routes", []):
-                if r not in routes:
-                    errors.append(f"{name} {iid}: unknown route '{r}'")
-        for rid, route in pack.get("routes", {}).items():
-            _need(route, ("title", "text"), f"{name} route {rid}", errors)
-            for cond in route.get("when", []):
-                if cond not in qids:
-                    errors.append(f"{name} route {rid}: unknown question '{cond}'")
+        for t in pack.get("types", []):
+            _need(t, ("id", "label", "hint", "sample"), f"{name} type {t.get('id', '?')}", errors)
+        for q in pack.get("questions", []):
+            if q.get("only_if") and q["only_if"] not in qids:
+                errors.append(f"{name} question {q.get('id')}: unknown only_if '{q['only_if']}'")
+
+        def check_when(when, where):
+            if when is None:
+                return
+            if not isinstance(when, dict) or set(when) - {"all", "any", "none"}:
+                errors.append(f"{where}: 'when' must be an object with all, any or none")
+                return
+            for tok in [t for k in ("all", "any", "none") for t in when.get(k, [])]:
+                if tok not in known and not tok.startswith("platform:"):
+                    errors.append(f"{where}: unknown condition '{tok}'")
+
+        for law in pack.get("laws", []):
+            _need(law, ("ref", "title", "when"), f"{name} law {law.get('ref', '?')}", errors)
+            check_when(law.get("when"), f"{name} law {law.get('ref')}")
+        for i, note in enumerate(pack.get("notes", [])):
+            _need(note, ("when", "text"), f"{name} note {i}", errors)
+            check_when(note.get("when"), f"{name} note {i}")
+        routes = pack.get("routes", {})
+        for rid in pack.get("route_order", []):
+            if rid not in routes:
+                errors.append(f"{name}: route_order names unknown route '{rid}'")
+        for rid, route in routes.items():
+            _need(route, ("title", "text", "action"), f"{name} route {rid}", errors)
+            if route.get("action") not in {"phone", "email", "portal", "pdf", "steps", "info"}:
+                errors.append(f"{name} route {rid}: unknown action '{route.get('action')}'")
+            check_when(route.get("when"), f"{name} route {rid}")
             for key in ("url", "officer_list"):
                 if route.get(key) and not URL.match(route[key]):
                     errors.append(f"{name} route {rid}: {key} must use https")
     elif module == "platform":
-        _need(pack, ("kind", "rules", "report", "grievance", "sources"), name, errors)
+        _need(pack, ("kind", "category", "rules", "report", "grievance", "sources"), name, errors)
+        for flag in ("intermediary", "ecommerce", "in_person"):
+            if not isinstance(pack.get(flag), bool):
+                errors.append(f"{name}: '{flag}' must be true or false")
+        email = (pack.get("grievance") or {}).get("email")
+        if email and not EMAIL.match(email):
+            errors.append(f"{name}: invalid grievance email {email}")
         if not isinstance(pack.get("intermediary"), bool):
             errors.append(f"{name}: 'intermediary' must be true or false")
         for rule in pack.get("rules", []):

@@ -1,54 +1,205 @@
-// Haq Report page. Nothing typed or added here is stored or sent anywhere.
-import { buildReport, drafts } from "./report-engine.js";
+// Haq Report page (v0.4): a step-by-step flow with a live law panel.
+// Nothing typed or added here is stored or sent anywhere.
+import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, EXAMPLES } from "./report-engine.js";
 import { loadPack, sha256 } from "./common.js";
 import { reviewLabel } from "./engine.js";
 
-const PLATFORM_LABEL = { uber: "Uber", linkedin: "LinkedIn", other: "Another platform or app", none: "No platform (in person)" };
+const PLATFORM_IDS = ["instagram", "facebook", "linkedin", "uber", "rapido", "zomato"];
+const STEPS = ["Where", "What", "Who", "Details", "Proof", "Review"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const tel = (n) => `<a href="tel:${esc(n)}">${esc(n)}</a>`;
+const tel = (n) => `<a class="btn ghost small" href="tel:${esc(n)}">📞 Call ${esc(n)}</a>`;
 const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label || url)}</a>`;
 
-let pack, platforms = {}, files = [], last = null;
+let pack, platforms = {}, files = [], last = null, step = 1, coords = null;
 
+// ---------- Setup ----------
 async function init() {
   try {
     pack = await loadPack("packs/report/india.json");
-    for (const id of ["uber", "linkedin"]) platforms[id] = await loadPack(`packs/platforms/${id}.json`);
+    for (const id of PLATFORM_IDS) platforms[id] = await loadPack(`packs/platforms/${id}.json`);
   } catch (e) {
     return showError(`${e.message} If you opened this file directly, run it from a local server (see the README).`);
   }
-  $("incidents").innerHTML = pack.incidents.map((inc, i) => `
-    <label class="choice"><input type="radio" name="incident" value="${esc(inc.id)}"${i === 0 ? " checked" : ""}>
-      <span><strong>${esc(inc.title)}</strong><br><span class="muted">${esc(inc.example)}</span></span></label>`).join("");
-  $("questions").innerHTML += pack.questions.map((q) => `
-    <label class="check"><input type="checkbox" name="q" value="${esc(q.id)}"> ${esc(q.text)}</label>`).join("");
+
+  $("places").innerHTML = pack.places.map((p) => `
+    <label class="tile"><input type="radio" name="place" value="${esc(p.id)}">
+      <span class="ico" aria-hidden="true">${p.id === "in_person" ? "🧍" : "📱"}</span>
+      <strong>${esc(p.label)}</strong><span class="muted">${esc(p.hint)}</span></label>`).join("");
+
+  const groups = {};
+  for (const id of PLATFORM_IDS) (groups[platforms[id].category] ||= []).push(platforms[id]);
+  $("platform").innerHTML = `<option value="">Choose an app or website…</option>` +
+    Object.entries(groups).map(([g, list]) => `<optgroup label="${esc(g)}">${list.map((p) => `<option value="${p.id}">${esc(p.short_name)}</option>`).join("")}</optgroup>`).join("") +
+    `<optgroup label="Not listed"><option value="other">Another app or website</option></optgroup>`;
+
+  const ICONS = { sexual: "🚫", physical: "✋", verbal: "🗣️", online: "💬", other: "✏️" };
+  $("types").innerHTML = pack.types.map((t) => `
+    <label class="tile"><input type="checkbox" name="type" value="${esc(t.id)}">
+      <span class="ico" aria-hidden="true">${ICONS[t.id] || "•"}</span>
+      <strong>${esc(t.label)}</strong><span class="muted">${esc(t.hint)}</span></label>`).join("");
+
+  $("victims").innerHTML = pack.victims.map((v) => `
+    <label class="chip"><input type="checkbox" name="victim" value="${esc(v.id)}"> ${esc(v.label)}</label>`).join("");
+
+  $("questions").innerHTML = pack.questions.map((q) => `
+    <label class="toggle"${q.only_if ? ` data-only-if="${esc(q.only_if)}" hidden` : ""}>
+      <input type="checkbox" name="q" value="${esc(q.id)}"><span class="switch" aria-hidden="true"></span><span>${esc(q.text)}</span></label>`).join("");
+
+  $("example").innerHTML += EXAMPLES.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
+  $("step-nav").innerHTML = STEPS.map((s, i) => `<li><button type="button" data-go="${i + 1}"><span class="dot">${i + 1}</span><span class="lbl">${s}</span></button></li>`).join("");
   $("pack-review").textContent = `Rule pack: ${pack.name}, v${pack.version}, ${pack.status === "verified" ? "verified" : "community draft"}. ${reviewLabel(pack)}.`;
-  document.querySelectorAll('input[name="incident"]').forEach((r) => r.addEventListener("change", renderPlatforms));
-  renderPlatforms();
+
+  // Any change anywhere refreshes the dependent parts and the live law panel.
+  $("form").addEventListener("change", refresh);
+  $("form").addEventListener("input", (e) => { if (e.target.id === "maps-link") readMapsLink(); });
+  $("step-nav").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) goTo(Number(b.dataset.go)); });
+  $("next").addEventListener("click", () => validate(step) && goTo(step + 1));
+  $("back").addEventListener("click", () => goTo(step - 1));
+  $("locate").addEventListener("click", locate);
+  $("example").addEventListener("change", () => $("example").value && loadExample($("example").value));
+  $("clear-all").addEventListener("click", () => location.reload());
+  $("edit").addEventListener("click", () => { $("result").hidden = true; $("form").hidden = false; goTo(6); });
+  if (matchMedia("(max-width: 820px)").matches) $("live-box").open = false;
+  goTo(1);
+  refresh();
 }
 
-function renderPlatforms() {
-  const inc = pack.incidents.find((i) => i.id === currentIncident());
-  $("platforms").innerHTML = inc.platforms.map((p, i) => `
-    <label class="chip"><input type="radio" name="platform" value="${p}"${i === 0 ? " checked" : ""}> ${esc(PLATFORM_LABEL[p])}</label>`).join("");
-  document.querySelectorAll('input[name="platform"]').forEach((r) => r.addEventListener("change", renderServices));
-  renderServices();
+// ---------- Reading the form ----------
+const checked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+const place = () => checked("place")[0] || null;
+const platformId = () => (place() === "app" ? $("platform").value : "");
+const platform = () => platforms[platformId()] || null;
+const service = () => checked("service")[0] || null;
+const answers = () => Object.fromEntries([...document.querySelectorAll('input[name="q"]')].map((c) => [c.value, c.checked && !c.closest("[data-only-if][hidden]")]));
+const input = () => ({ place: place(), types: checked("type"), victims: checked("victim"), answers: answers(), platform: platform() });
+
+function refresh() {
+  const p = place(), plat = platform();
+  $("platform-wrap").hidden = p !== "app";
+  $("location-wrap").hidden = !(p === "in_person" || (plat && plat.in_person));
+  $("other-wrap").hidden = !checked("type").includes("other");
+  $("age-wrap").hidden = !checked("victim").includes("child");
+  document.querySelectorAll("[data-only-if]").forEach((el) => { el.hidden = !document.querySelector(`input[name="q"][value="${el.dataset.onlyIf}"]`).checked; });
+  $("lawyer-wrap").hidden = checked("reviewer")[0] !== "lawyer";
+  renderPlatformCard(plat);
+  renderLive();
+  // Show the sample for the chosen kind of abuse in the "what happened" box.
+  const first = pack.types.find((t) => checked("type").includes(t.id));
+  $("d-what").placeholder = `Example: ${first ? first.sample : pack.types[0].sample}`;
+  $("other-text").placeholder = `Example: ${pack.types.find((t) => t.id === "other").sample}`;
 }
 
-// Some platforms have several services (Uber: rides, Uber Eats) with different routes.
-function renderServices() {
-  const services = platforms[currentPlatform()]?.services;
+// Choosing a platform shows its rules, grievance officer and deadlines at once.
+function renderPlatformCard(plat) {
+  const id = platformId();
+  if (!plat) {
+    $("platform-card").innerHTML = id === "other" ? `<p class="muted">Haq will show the general route. Look for the app's report option and its grievance officer for India.</p>` : "";
+    $("services-wrap").hidden = true;
+    return;
+  }
+  const svcBefore = service();
+  const services = plat.services;
   $("services-wrap").hidden = !services;
-  $("services").innerHTML = services ? Object.entries(services).map(([id, s], i) => `
-    <label class="chip"><input type="radio" name="service" value="${esc(id)}"${i === 0 ? " checked" : ""}> ${esc(s.label)}</label>`).join("") : "";
+  if (services && !document.querySelector('input[name="service"]')) {
+    $("services").innerHTML = Object.entries(services).map(([sid, s], i) => `
+      <label class="chip"><input type="radio" name="service" value="${esc(sid)}"${i === 0 ? " checked" : ""}> ${esc(s.label)}</label>`).join("");
+  } else if (!services) $("services").innerHTML = "";
+  if (svcBefore && services?.[svcBefore]) document.querySelector(`input[name="service"][value="${svcBefore}"]`).checked = true;
+
+  const svc = services ? services[service()] : null;
+  const g = (svc && svc.grievance) || plat.grievance;
+  const law = plat.intermediary ? "IT Rules 2021: grievance resolved within 7 days" : plat.ecommerce ? "E-Commerce Rules 2020: grievance resolved within one month" : "";
+  $("platform-card").innerHTML = `
+    <div class="pc-head"><strong>${esc(plat.name)}</strong> <span class="pill">${esc(plat.category)}</span>${law ? ` <span class="pill soft">${esc(law)}</span>` : ""}</div>
+    ${svc && svc.available === false ? `<p class="notice svc">${esc(svc.note)}</p>` : `
+    <ul class="pc-rules">${plat.rules.map((r) => `<li>${esc(r.title)}</li>`).join("")}</ul>
+    <p class="muted small">Grievance officer: ${g.email ? esc(g.email) : "official complaint form"} · rule pack v${esc(plat.version)}, ${esc(reviewLabel(plat))}</p>`}`;
 }
-const currentService = () => document.querySelector('input[name="service"]:checked')?.value || null;
 
-const currentIncident = () => document.querySelector('input[name="incident"]:checked').value;
-const currentPlatform = () => document.querySelector('input[name="platform"]:checked').value;
+function renderLive() {
+  if (!pack) return;
+  const laws = checked("type").length ? lawsFor(pack, input()) : [];
+  $("live-count").textContent = laws.length;
+  $("live-laws").innerHTML = laws.length
+    ? laws.map((l) => `<li class="pop"><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(${esc(l.old)})</span>` : ""}<br>${esc(l.title)}</li>`).join("")
+    : `<li class="muted">Choose what happened to see the laws.</li>`;
+}
 
-// ----- Evidence files: fingerprint locally -----
+// ---------- Steps ----------
+function goTo(n) {
+  step = Math.min(Math.max(n, 1), STEPS.length);
+  document.querySelectorAll(".step").forEach((s) => { s.hidden = Number(s.dataset.step) !== step; });
+  document.querySelectorAll("#step-nav li").forEach((li, i) => { li.className = i + 1 === step ? "current" : i + 1 < step ? "done" : ""; });
+  $("progress-bar").style.width = `${((step - 1) / (STEPS.length - 1)) * 100}%`;
+  $("back").disabled = step === 1;
+  $("next").hidden = step === STEPS.length;
+  $("go").hidden = step !== STEPS.length;
+  if (step === STEPS.length) renderSummary();
+  $("error").hidden = true;
+  $("form").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function validate(n) {
+  const fail = (m) => (showError(m), false);
+  if (n === 1 && !place()) return fail("Choose where it happened.");
+  if (n === 1 && place() === "app" && !$("platform").value) return fail("Choose the app or website.");
+  if (n === 2 && !checked("type").length) return fail("Choose at least one thing that happened.");
+  if (n === 2 && checked("type").includes("other") && !$("other-text").value.trim()) return fail("Describe what happened in a few words.");
+  if (n === 6 && !checked("reviewer").length) return fail("Choose who reviewed it.");
+  if (n === 6 && !$("confirm").checked) return fail("Confirm that the details are true to the best of your knowledge.");
+  return true;
+}
+
+function renderSummary() {
+  const plat = platform();
+  const typeLabels = pack.types.filter((t) => checked("type").includes(t.id)).map((t) => t.label);
+  const victimLabels = pack.victims.filter((v) => checked("victim").includes(v.id)).map((v) => v.label);
+  const yes = pack.questions.filter((q) => answers()[q.id]).map((q) => q.text);
+  const row = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : "");
+  $("summary").innerHTML = `<dl>
+    ${row("Where", place() === "app" ? (plat ? plat.short_name : "Another app or website") + (plat?.services ? ` (${plat.services[service()]?.label})` : "") : "In person")}
+    ${row("Location", [$("d-place").value, coords && `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`].filter(Boolean).join(" · "))}
+    ${row("What happened", typeLabels.join(", "))}
+    ${row("The person is", victimLabels.join(", "))}
+    ${row("Confirmed", yes.join(" · "))}
+    ${row("Files", files.length ? `${files.length} added` : "")}
+  </dl><button type="button" class="btn ghost small" data-go-step="1">Change answers</button>`;
+  $("summary").querySelector("[data-go-step]").addEventListener("click", () => goTo(1));
+}
+
+// ---------- Location ----------
+function setCoords(c, source) {
+  coords = c;
+  $("coords").innerHTML = c
+    ? `📍 ${c.lat.toFixed(6)}, ${c.lng.toFixed(6)} <span class="muted">(${esc(source)})</span> · ${link(mapsLink(c), "Open in Google Maps")}`
+    : "";
+}
+
+function locate() {
+  if (!navigator.geolocation) return ($("locate-msg").textContent = "This browser can't share location. Paste a Google Maps link instead.");
+  $("locate-msg").textContent = "Finding your location…";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      setCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude }, `from this device, accurate to about ${Math.round(pos.coords.accuracy)} m`);
+      $("locate-msg").textContent = "";
+    },
+    () => ($("locate-msg").textContent = "Location was not shared. You can paste a Google Maps link instead."),
+    { enableHighAccuracy: true, timeout: 15000 },
+  );
+}
+
+function readMapsLink() {
+  const v = $("maps-link").value.trim();
+  if (!v) return;
+  const c = parseCoords(v);
+  if (c) setCoords(c, "from the link");
+  else $("coords").textContent = /goo\.gl|maps\.app/.test(v)
+    ? "Short links can't be read offline. Open the link, then copy the full address from the browser, or use your current location."
+    : "No coordinates found in that link.";
+}
+
+// ---------- Evidence files: fingerprint locally ----------
 $("files").addEventListener("change", async (e) => {
   for (const f of e.target.files) {
     const hash = await sha256(await f.arrayBuffer());
@@ -72,73 +223,148 @@ function renderFiles() {
   }));
 }
 
-// ----- Build the route -----
+// ---------- Examples ----------
+function loadExample(id) {
+  const x = EXAMPLES.find((e) => e.id === id);
+  document.querySelectorAll("#form input[type=checkbox], #form input[type=radio]").forEach((i) => (i.checked = false));
+  $("services").innerHTML = "";
+  document.querySelector(`input[name="place"][value="${x.place}"]`).checked = true;
+  $("platform").value = x.platform || "";
+  refresh();
+  if (x.service) document.querySelector(`input[name="service"][value="${x.service}"]`).checked = true;
+  x.types.forEach((t) => (document.querySelector(`input[name="type"][value="${t}"]`).checked = true));
+  x.victims.forEach((v) => (document.querySelector(`input[name="victim"][value="${v}"]`).checked = true));
+  Object.entries(x.answers).forEach(([q, v]) => { const el = document.querySelector(`input[name="q"][value="${q}"]`); if (el) el.checked = v; });
+  const d = x.details;
+  const set = { "d-date": d.date, "d-time": d.time, "d-place": d.place, "d-reference": d.reference, "d-other": d.otherPerson, "d-what": d.whatHappened, "d-witnesses": d.witnesses, "d-ticket": d.ticket, "d-name": d.yourName, "d-contact": d.contact };
+  Object.entries(set).forEach(([k, v]) => ($(k).value = v || ""));
+  setCoords(null);
+  document.querySelector('input[name="reviewer"][value="self"]').checked = true;
+  $("confirm").checked = true;
+  refresh();
+  goTo(6);
+}
+
+// ---------- Build the route ----------
 function details() {
   const v = (id) => $(id).value.trim();
-  return { date: v("d-date"), time: v("d-time"), place: v("d-place"), reference: v("d-reference"), otherPerson: v("d-other"), whatHappened: v("d-what"), witnesses: v("d-witnesses"), ticket: v("d-ticket"), yourName: v("d-name"), contact: v("d-contact"), lawyer: v("d-lawyer") };
+  const other = checked("type").includes("other") ? v("other-text") : "";
+  const what = [v("d-what"), other].filter(Boolean).join("\n\n");
+  const age = v("child-age");
+  return {
+    date: v("d-date"), time: v("d-time"), place: v("d-place"), coords, reference: v("d-reference"), otherPerson: v("d-other"),
+    whatHappened: age ? `${what}${what ? "\n\n" : ""}The child is ${age} years old.` : what,
+    witnesses: v("d-witnesses"), ticket: v("d-ticket"), yourName: v("d-name"), contact: v("d-contact"),
+    reviewer: checked("reviewer")[0], lawyerName: v("d-lawyer"), lawyerEnrolment: v("d-enrol"),
+  };
 }
 
 $("go").addEventListener("click", () => {
-  $("error").hidden = true;
-  const answers = Object.fromEntries([...document.querySelectorAll('input[name="q"]')].map((c) => [c.value, c.checked]));
-  const choice = currentPlatform();
-  const report = buildReport({ pack, platform: platforms[choice] || null, platformChoice: choice, incidentId: currentIncident(), answers, service: currentService() });
+  for (const n of [1, 2, 6]) if (!validate(n)) { if (n !== 6) goTo(n); return showError($("error").textContent); }
+  const report = buildReport({ pack, platform: platform(), place: place(), types: checked("type"), victims: checked("victim"), answers: answers(), service: service() });
   const d = details();
-  last = { report, answers, details: d, drafts: drafts(report, d), choice };
+  last = { report, details: d, drafts: drafts(report, d) };
   render(last);
+  $("form").hidden = true;
   $("result").hidden = false;
   $("r-title").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+// Which draft goes with which route, and how it is sent.
+const DRAFT_FOR = { platform_report: "platform", platform_grievance: "grievance", gac: "grievance", cybercrime: "authority", ncw: "authority", consumer: "authority", police: "police" };
+
+function actionsFor(r, dr) {
+  const key = DRAFT_FOR[r.id];
+  const draft = key ? dr[key] : null;
+  const copyBtn = draft ? `<button type="button" class="btn ghost small" data-copy="${key}">📋 Copy complaint</button>` : "";
+  const btns = [];
+  if (r.phone) btns.push(tel(r.phone));
+  if (r.action === "email" && r.email && draft) btns.push(`<a class="btn primary small" href="${esc(mailtoLink(r.email, draft))}">✉️ Open email, complaint filled in</a>`, copyBtn);
+  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>⬇️ Download complaint (PDF)</button>`, copyBtn);
+  else if ((r.action === "portal" || r.action === "email") && r.url) btns.push(draft ? `<button type="button" class="btn primary small" data-copy-open="${key}" data-url="${esc(r.url)}">📋 Copy complaint and open the portal</button>` : `<a class="btn primary small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the official page</a>`);
+  else if (r.action === "steps") { if (r.url) btns.push(`<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the platform</a>`); btns.push(copyBtn); }
+  return btns.filter(Boolean).join(" ");
+}
+
 function render({ report, drafts: dr }) {
   const lawItems = report.laws.map((l) => `<li><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(earlier ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</li>`).join("");
-  const draftFor = { platform_report: "platform", platform_grievance: "grievance", police: "police" };
   const routeItems = report.routes.map((r, i) => `
     <li class="route${r.id === "emergency" ? " urgent" : ""}">
-      <h4>${i + 1}. ${esc(r.title)}</h4>
+      <h4><span class="rnum">${i + 1}</span> ${esc(r.title)}</h4>
       <p>${esc(r.text)}</p>
       ${r.steps.length ? `<ol class="steps">${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
-      ${r.email ? `<p class="email">Email: <a href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Grievance: " + report.incident.title)}">${esc(r.email)}</a>${r.emailNote ? `<br><span class="muted">${esc(r.emailNote)}</span>` : ""}</p>` : ""}
+      ${r.email ? `<p class="email">Email: <strong>${esc(r.email)}</strong>${r.emailNote ? `<br><span class="muted">${esc(r.emailNote)}</span>` : ""}</p>` : r.emailNote ? `<p class="muted">${esc(r.emailNote)}</p>` : ""}
       ${r.deadline ? `<p class="deadline"><strong>Deadline:</strong> ${esc(r.deadline)}</p>` : ""}
-      <p class="links">${r.phone ? `Call ${tel(r.phone)}` : ""}${r.phone && r.url ? " · " : ""}${r.url ? link(r.url, "Open the official page") : ""}${r.extraUrl ? ` · ${link(r.extraUrl.url, r.extraUrl.label)}` : ""}</p>
-      ${draftFor[r.id] ? `<details class="draft"><summary>Draft to copy</summary><pre id="draft-${r.id}">${esc(dr[draftFor[r.id]])}</pre><button type="button" class="btn ghost small" data-copy="draft-${r.id}">Copy draft</button></details>` : ""}
+      <div class="actions">${actionsFor(r, dr)}${r.extraUrl ? ` ${link(r.extraUrl.url, r.extraUrl.label)}` : ""}</div>
     </li>`).join("");
   const rules = report.platformRules.length ? `
     <article class="pack"><h3>${esc(report.platformName)}'s own rules</h3>
       <ul>${report.platformRules.map((r) => `<li><strong>${esc(r.title)}:</strong> ${esc(r.text)} ${link(r.source, "Source")}</li>`).join("")}</ul></article>` : "";
   const aid = report.legalAid;
+  const reviewed = last.details.reviewer === "lawyer" ? `Reviewed by ${esc(last.details.lawyerName || "a lawyer")}` : "Reviewed by you";
 
   $("out").innerHTML = `
     ${report.service && !report.service.available ? `<p class="notice svc"><strong>${esc(report.service.label)}:</strong> ${esc(report.service.note)}</p>` : ""}
     ${report.emergency ? '<p class="emergency inline"><strong>Someone is in danger: call 112 first.</strong> Everything below can wait.</p>' : ""}
+    <p class="pill soft">${reviewed}</p>
     <article class="pack"><h3>What the law may say</h3>
       ${lawItems ? `<ul>${lawItems}</ul>` : "<p>No specific section matched your answers. The routes below still apply.</p>"}
+      ${report.notes.map((n) => `<p class="check-note">${esc(n)}</p>`).join("")}
       <p class="muted">These sections <em>may</em> apply. Only the police and courts decide what an offence is. Old IPC numbers are shown because many people still use them.</p></article>
     ${rules}
-    <article class="pack"><h3>Your route, step by step</h3><ol class="routes">${routeItems}</ol></article>
+    <article class="pack"><h3>Your route, step by step</h3>
+      <p class="muted">Email routes open your mail app with the complaint filled in. Government portals can't be filled in from outside, so Haq copies the complaint for you to paste. Where there is no online route, download the complaint as a PDF.</p>
+      <ol class="routes">${routeItems}</ol></article>
+    <article class="pack"><h3>Your complaints</h3>
+      ${Object.entries({ grievance: "To a grievance officer", authority: "For an online portal (cyber crime, NCW, consumer)", police: "To the police", platform: "To the platform" }).map(([k, label]) => `
+        <details class="draft"><summary>${label}</summary><pre id="draft-${k}">${esc(dr[k].subject)}\n\n${esc(dr[k].body)}</pre>
+        <button type="button" class="btn ghost small" data-copy="${k}">📋 Copy</button></details>`).join("")}
+    </article>
     <article class="pack aid"><h3>Free legal help</h3>
-      <p>${esc(aid.name)}: call ${tel(aid.phone)} or ${link(aid.apply_url, "apply online")}. You may be eligible if you are one of:</p>
+      <p>${esc(aid.name)}: call <a href="tel:${esc(aid.phone)}">${esc(aid.phone)}</a> or ${link(aid.apply_url, "apply online")}. You may be eligible if you are one of:</p>
       <ul>${aid.eligible.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></article>
     <article class="pack"><h3>Keep your evidence safe</h3>
       <p>${esc(report.evidence.law)}</p><ul>${report.evidence.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></article>`;
 
-  $("out").querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-    await navigator.clipboard.writeText($(b.dataset.copy).textContent);
-    b.textContent = "Copied";
-    setTimeout(() => (b.textContent = "Copy draft"), 1500);
+  const textOf = (k) => `${dr[k].subject}\n\n${dr[k].body}`;
+  const flash = (b, msg) => { const t = b.textContent; b.textContent = msg; setTimeout(() => (b.textContent = t), 1600); };
+  $("out").querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => { await copy(textOf(b.dataset.copy)); flash(b, "✓ Copied"); }));
+  $("out").querySelectorAll("[data-copy-open]").forEach((b) => b.addEventListener("click", async () => {
+    await copy(textOf(b.dataset.copyOpen));
+    flash(b, "✓ Copied: paste it in the portal");
+    window.open(b.dataset.url, "_blank", "noopener,noreferrer");
   }));
+  $("out").querySelectorAll("[data-print-complaint]").forEach((b) => b.addEventListener("click", printComplaint));
 }
 
-// ----- Evidence pack: print to PDF, or download one self-contained file -----
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); } catch {
+    const t = Object.assign(document.createElement("textarea"), { value: text });
+    document.body.append(t); t.select(); document.execCommand("copy"); t.remove();
+  }
+}
+
+// ---------- Printing: complaint letter, or evidence pack ----------
+function printComplaint() {
+  if (!last) return;
+  const p = last.drafts.police;
+  $("pack-print").innerHTML = `<div class="letter"><p class="pre">${esc(p.body)}</p>
+    ${files.length ? `<h2>Enclosures</h2><ol>${files.map((f) => `<li>${esc(f.name)} <span class="small">(SHA-256 ${f.sha256})</span></li>`).join("")}</ol>` : ""}
+    <p class="small">Prepared with Haq (legal information as per law, not legal advice).</p></div>`;
+  window.print();
+}
+$("print-complaint").addEventListener("click", printComplaint);
+
 function packHtml(data, imgSrc) {
-  const { report, answers, details: d } = data;
-  const yes = pack.questions.filter((q) => answers[q.id]).map((q) => `<li>${esc(q.text)} <strong>Yes</strong></li>`).join("");
+  const { report, details: d } = data;
+  const yes = pack.questions.filter((q) => report && answers()[q.id]).map((q) => `<li>${esc(q.text)} <strong>Yes</strong></li>`).join("");
   const row = (k, v) => (v ? `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>` : "");
+  const victims = pack.victims.filter((v) => report.victims.includes(v.id)).map((v) => v.label).join(", ");
   return `
   <h1>Evidence pack</h1>
   <p class="small">Made with Haq on ${esc(new Date().toLocaleString())}. Haq shows legal information as per law; it is not legal advice.</p>
   <h2>Incident</h2>
-  <table>${row("Type", report.incident.title)}${row("Platform", PLATFORM_LABEL[data.choice] + (report.service ? ` (${report.service.label})` : ""))}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place or platform", d.place)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by lawyer", d.lawyer)}</table>
+  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", victims)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Coordinates", d.coords && `${d.coords.lat.toFixed(6)}, ${d.coords.lng.toFixed(6)} (${mapsLink(d.coords)})`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : "Self")}</table>
   ${d.whatHappened ? `<h2>What happened</h2><p class="pre">${esc(d.whatHappened)}</p>` : ""}
   ${yes ? `<h2>Facts confirmed</h2><ul>${yes}</ul>` : ""}
   <h2>Laws that may apply</h2>

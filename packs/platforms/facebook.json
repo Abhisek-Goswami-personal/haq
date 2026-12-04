@@ -1,0 +1,67 @@
+{
+  "id": "facebook",
+  "name": "Facebook",
+  "short_name": "Facebook",
+  "module": "platform",
+  "kind": "social",
+  "category": "Social media",
+  "intermediary": true,
+  "ecommerce": false,
+  "in_person": false,
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Abhisek Goswami",
+    "reviewer_type": "self",
+    "credential": "",
+    "date": "2026-12-04"
+  },
+  "sources": [
+    {
+      "title": "Meta Community Standards: Bullying and harassment",
+      "url": "https://transparency.meta.com/policies/community-standards/bullying-harassment/"
+    },
+    {
+      "title": "Grievance officers of significant social media intermediaries (GAC, Government of India)",
+      "url": "https://gac.gov.in/Home/getSSMIOfficerList"
+    }
+  ],
+  "watch": [
+    "https://transparency.meta.com/policies/community-standards/bullying-harassment/",
+    "https://gac.gov.in/Home/getSSMIOfficerList"
+  ],
+  "rules": [
+    {
+      "id": "FB-01",
+      "title": "No bullying or harassment",
+      "text": "Meta's Community Standards do not allow bullying and harassment, including repeated unwanted contact and content that degrades or shames people.",
+      "source": "https://transparency.meta.com/policies/community-standards/bullying-harassment/"
+    },
+    {
+      "id": "FB-02",
+      "title": "No threats",
+      "text": "Threats of violence against people are not allowed.",
+      "source": "https://transparency.meta.com/policies/community-standards/"
+    },
+    {
+      "id": "FB-03",
+      "title": "No intimate images without consent",
+      "text": "Sharing or threatening to share intimate images of someone without their consent is not allowed.",
+      "source": "https://transparency.meta.com/policies/community-standards/"
+    }
+  ],
+  "report": {
+    "steps": [
+      "Click ⋯ on the post, comment or profile, or open the chat and tap the person's name, then choose Report.",
+      "Choose the reason, such as harassment.",
+      "Block the person if you don't want further contact; your report still stands.",
+      "Check the outcome in your Support Inbox and screenshot it."
+    ],
+    "url": "https://transparency.meta.com/policies/community-standards/bullying-harassment/"
+  },
+  "grievance": {
+    "text": "If your report is not resolved, use Meta's Indian Grievance Officer complaint form, which covers Facebook and Instagram.",
+    "url": "https://help.meta.com/requests/1371776380779082/",
+    "form_note": "The Government of India lists this form as Facebook's and Instagram's grievance officer contact."
+  }
+}

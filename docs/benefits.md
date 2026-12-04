@@ -28,6 +28,14 @@ Every answer can be skipped. Answers stay on the device.
 | PM-KISAN | Farmer families with land, with exclusions | ₹6,000 a year |
 | PMMVY | Pregnant women and new mothers, in the listed groups | ₹5,000 for the first child; ₹6,000 for a second child if she is a girl |
 | National Scholarship Portal | Students | One place to apply for scholarships |
+| Transgender certificate and ID card | Transgender persons | Legal recognition, needed for the schemes below |
+| Ayushman Bharat TG Plus | Transgender persons with a certificate | Health cover up to ₹5 lakh a year, including transgender-specific care |
+| SMILE scholarship | Transgender students with a certificate | A yearly scholarship |
+| Garima Greh | Transgender persons in need | Shelter, food, medical care, counselling and skills |
+
+Since 25 May 2026, the transgender certificate is issued after a medical board's recommendation, and the law covers a narrower group of people; Haq notes this on each card. There are no central schemes only for lesbian, gay or bisexual people, so Haq points to myScheme for state schemes.
+
+**Try an example** fills in a sample person (a delivery worker, a farmer, a new mother, a transgender student, a senior citizen, a salaried taxpayer), and a live counter shows how many schemes fit as you answer.
 
 Every scheme links to its official page and lists the documents to keep ready. For state schemes, Haq links to [myScheme](https://www.myscheme.gov.in/), the government's catalogue of central and state schemes.
 

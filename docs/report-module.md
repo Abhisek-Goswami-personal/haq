@@ -1,55 +1,57 @@
 ---
 title: Report module
-description: How Haq turns an incident of abuse or harassment into an evidence pack and a legal route, step by step.
+description: Report abuse anywhere, in person or on an app. Laws that may apply update as you answer, and the route gives ready complaints by email, portal or PDF.
 order: 3
 ---
 
-The Report module helps you act on abuse or harassment without guessing what to do next. You choose what happened, answer a few yes/no questions, add your proof, and Haq shows your route.
+The Report module helps someone who faced abuse turn it into proof and a clear route to action. It works for abuse **in person** (on the street, at home, at work) and **on an app or website** (social media, or a ride or delivery booked on an app). Haq never sends anything: the person decides what to send, and sends it themselves.
 
-## How it works
+## The six steps
 
-1. **Choose what happened** and where: for example *Abuse by a cab or bike-taxi driver* on Uber, or *Abusive, sexual or threatening messages online* on LinkedIn. For Uber, also choose the service: **Rides** or **Uber Eats**.
-2. **Answer a few questions**, such as whether there were threats or sexual remarks. These decide which laws and routes apply.
-3. **Add details** for your drafts: date, place, what happened. All optional.
-4. **Add your proof:** screenshots, chats, receipts, audio. Haq gives each file a SHA-256 fingerprint and records when it was added.
-5. **Get your route:** the laws that may apply, the platform's own rules, and the steps in order, with deadlines, official links and drafts to copy.
-6. **Save the evidence pack** as a PDF (print or save) or as one self-contained file.
+| Step | What the person does |
+| --- | --- |
+| 1. Where | In person, or on an app. For an app, they pick it from the list: Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, or another app. The platform's rules, grievance officer and deadline appear at once. For in-person abuse and for rides and deliveries, they can add the location with **Use my current location** or by pasting a Google Maps link. |
+| 2. What | Sexual harassment or abuse, physical fight or assault, verbal abuse or threats, online bullying, or something else (with a description). More than one can be chosen. |
+| 3. Who | Whether the person is a woman, a child under 18, a transgender person, or was targeted for being LGBTQ+. Then quick yes/no questions: danger, threats, injury, weapon, being blocked, repeated contact, private images, false claims, public place. |
+| 4. Details | Date, time, references, the person involved, what happened, witnesses. Every box shows an example. |
+| 5. Proof | Files get a SHA-256 fingerprint on the device. |
+| 6. Review | "I reviewed it myself" or "A lawyer reviewed it" (with the lawyer's name and, optionally, Bar enrolment number), and a confirmation that the details are true. |
 
-## Platforms with more than one service
+A panel beside the steps (at the top on phones) shows **the laws that may apply**, updating with every answer. **Try an example** fills in a sample case, which is useful for testing and for seeing what a finished report looks like.
 
-A platform pack can list services, each with its own contacts. Uber's India pack has two:
+## How the route is sent
 
-- **Rides (car, auto, moto, intercity):** report in the app (Help → the trip), or call the 24x7 safety helpline from the shield icon during a trip. If support closes the report without action, escalate to Uber India's grievance redressal office at `grievanceredressaloffice@uber.com`. That address comes from consumer complaint sites, not uber.com, so Haq says so next to it.
-- **Uber Eats:** Uber Eats has not operated in India since 21 January 2020, when Zomato bought it. Haq drops Uber's routes and tells you to report on the app you actually ordered from, and to use the National Consumer Helpline (1915).
+| Route | How Haq helps |
+| --- | --- |
+| Grievance officer with an email address | **Open email, complaint filled in**: opens the mail app with the recipient, subject and complaint ready. |
+| Online portal (cyber crime, NCW, GAC, consumer helpline, Meta's grievance form) | **Copy complaint and open the portal**: these portals can't be filled in from another site, so Haq copies the complaint for pasting. |
+| Police | **Download complaint (PDF)**: a signed-ready letter with the facts, the laws that may apply and the list of evidence files. |
+| Helplines | One-tap call buttons: 112, 181 (women), 1098 (children), 14490 (NCW), 1930 (cyber fraud), 1915 (consumer), 15100 (legal aid). |
 
-## The escalation ladder in India
+## Laws covered
 
-| Step | Where | Deadline |
-| --- | --- | --- |
-| 1 | The platform's own report option | None set by law; save the ticket number |
-| 2 | The platform's grievance officer | Social media and other online platforms must acknowledge within 24 hours and resolve within 15 days (IT Rules 2021) |
-| 3 | The Grievance Appellate Committee, for social media and online platforms | Appeal within 30 days |
-| 4 | Authorities: the cyber crime portal, the police (Zero FIR or e-FIR), the National Commission for Women | e-FIR must be signed within 3 days (BNSS Section 173) |
+| Situation | Laws that may apply |
+| --- | --- |
+| Verbal abuse, insults | BNS 352 (IPC 504); BNS 296 (IPC 294) in a public place |
+| Threats | BNS 351 (IPC 503, 506) |
+| Physical assault | BNS 131 (IPC 352), BNS 115(2) (IPC 323); BNS 117(2) (IPC 325) for serious injury; BNS 118 for weapons; BNS 126(2) (IPC 341) for being blocked |
+| False claims | BNS 356 (IPC 499, 500) |
+| Private images | IT Act 66E; IT Act 67 for obscene material online |
+| Women | BNS 74 (IPC 354), 75 (354A), 77 (354C), 78 (354D), 79 (509) |
+| Children under 18 | POCSO Sections 7–8 and 11–12, IT Act 67B, Juvenile Justice Act Section 75. POCSO protects children of every gender, and anyone who knows of a sexual offence against a child must report it (Section 19). |
+| Transgender persons | Transgender Persons (Protection of Rights) Act, Section 18(d). Since 25 May 2026 the Act covers a narrower group of people; the amendment is being challenged in the Supreme Court. |
+| LGBTQ+ | No separate offence exists for abuse aimed at sexual orientation, so Haq shows the general laws and says so plainly. |
 
-Free legal aid from NALSA (helpline **15100**) is shown in every report. Women and children, among others, are eligible.
+Haq also notes that the BNS sections on sexual harassment protect women, so for an adult man it points to the general laws on hurt, threats, obscene material and privacy.
 
-## Laws covered in v0.2
+## Platform deadlines
 
-Haq shows the new section and the old IPC number together, because many people still know the old ones.
+- **Social media (Instagram, Facebook, LinkedIn):** the grievance officer must acknowledge within 24 hours and resolve within **7 days** (IT Rules 2021, Rule 3(2), as amended from 20 February 2026). Complaints about intimate or morphed images must be acted on within 2 hours. Appeals go to the Grievance Appellate Committee within 30 days.
+- **Rides and deliveries (Uber, Rapido, Zomato):** as e-commerce platforms, the grievance officer must acknowledge within 48 hours and resolve within **one month** (Consumer Protection (E-Commerce) Rules 2020, Rule 4(5)).
+- **Uber Eats** has not operated in India since January 2020, when Zomato bought it, so Haq says so and points to the consumer helpline.
 
-| Section | Earlier | Topic |
-| --- | --- | --- |
-| BNS 352 | IPC 504 | Intentional insult with intent to provoke breach of peace |
-| BNS 351 | IPC 503, 506 | Criminal intimidation |
-| BNS 296 | IPC 294 | Obscene acts or words in or near a public place |
-| BNS 79 | IPC 509 | Word, gesture or act intended to insult the modesty of a woman |
-| BNS 75 | IPC 354A | Sexual harassment |
-| BNS 78 | IPC 354D | Stalking |
-| BNS 356 | IPC 499, 500 | Defamation |
-| IT Act 67, 67A | | Obscene or sexually explicit material sent electronically |
-
-These sections *may* apply. Only the police and courts decide what an offence is.
+Grievance contacts come from the Government of India's list on gac.gov.in where possible. Where a contact comes only from consumer complaint sites (Uber, Zomato, Rapido), Haq says so next to it.
 
 ## Evidence in court
 
-Screenshots and chats are electronic records. Under Section 63 of the Bharatiya Sakshya Adhiniyam (which replaced Section 65B of the Evidence Act), they need a certificate when used in court. Keep your original files and devices. The fingerprints in Haq's evidence pack help show that a file has not changed since you added it.
+Screenshots and chats are accepted in court with a certificate under Section 63 of the Bharatiya Sakshya Adhiniyam (BSA), which replaced Section 65B of the Evidence Act. The evidence pack lists every file with its SHA-256 fingerprint, so anyone can check later that a file was not changed.

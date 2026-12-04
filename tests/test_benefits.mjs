@@ -56,5 +56,22 @@ test("empty profile: nothing ruled out, everything to check", () => {
   if (r.check.length !== pack.schemes.length) throw new Error("all schemes should be in check");
 });
 
+test("transgender student: TG certificate, TG Plus, SMILE scholarship worth checking", () => {
+  const r = matchSchemes(pack, { age: 19, sex: "transgender", work: "student", taxpayer: "never", formal_cover: false, bank: true, mother: false });
+  for (const id of ["tg-certificate", "ab-tg-plus", "smile-scholarship", "garima-greh"]) has(r.check, id, "check");
+});
+
+test("transgender schemes are not shown to others", () => {
+  const r = matchSchemes(pack, { sex: "woman" });
+  for (const id of ["tg-certificate", "ab-tg-plus"]) if (!r.no.find((x) => x.scheme.id === id)) throw new Error(`${id} should be ruled out`);
+});
+
+test("every example profile matches at least one scheme", () => {
+  for (const x of pack.examples) {
+    const r = matchSchemes(pack, x.profile);
+    if (!r.likely.length && !r.check.length) throw new Error(`${x.id} matched nothing`);
+  }
+});
+
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll benefits tests passed.");
 process.exit(failed ? 1 : 0);

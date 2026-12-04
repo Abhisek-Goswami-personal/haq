@@ -3,9 +3,9 @@
   "name": "LinkedIn",
   "short_name": "LinkedIn",
   "module": "platform",
-  "kind": "social-media",
+  "kind": "social",
   "intermediary": true,
-  "version": "0.2.0",
+  "version": "0.4.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Abhisek Goswami",
@@ -61,7 +61,12 @@
     "url": "https://www.linkedin.com/legal/professional-community-policies"
   },
   "grievance": {
-    "text": "LinkedIn publishes its Grievance Officer for India, with an India Grievance Officer Form, on its help page. Use it if the report is not resolved.",
+    "text": "If your report is not resolved, write to LinkedIn's grievance officer for India, or use the India Grievance Officer Form on LinkedIn's help page.",
+    "email": "tmampilly@linkedin.com",
+    "email_note": "Listed by the Government of India on the GAC website.",
     "url": "https://www.linkedin.com/help/linkedin/answer/129239"
-  }
+  },
+  "ecommerce": false,
+  "in_person": false,
+  "category": "Social media"
 }

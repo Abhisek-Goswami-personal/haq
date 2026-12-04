@@ -19,12 +19,21 @@
       <div class="langbar" id="langbar"></div>
     </div>
     <p class="lede" data-i18n="benefits.lede">Answer a few questions to see the central government schemes you may be able to join. Your answers stay on this device.</p>
+    <div class="example-bar">
+      <label for="example">Try an example</label>
+      <select id="example"><option value="">Choose a sample person…</option></select>
+      <button type="button" class="btn ghost small" id="clear-all">Start over</button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="card" aria-labelledby="b1">
     <h2 id="b1"><span class="num">1</span> <span data-i18n="benefits.about">About you</span></h2>
+    <div class="live-strip" aria-live="polite">
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+      <p><span id="answered">0</span> of <span id="total">0</span> answered · <strong><span id="likely-count" class="count">0</span> may fit</strong> · <span id="check-count">0</span> worth checking</p>
+    </div>
     <p class="muted" data-i18n="benefits.skip">Skip anything you would rather not answer. Haq will tell you what to check.</p>
     <div id="profile" class="grid"></div>
     <button type="button" class="btn primary big" id="go" data-i18n="benefits.go">Show schemes</button>

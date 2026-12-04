@@ -1,84 +1,152 @@
 // Tests for the Report engine. Run: node tests/test_report.mjs
 import { readFileSync } from "node:fs";
-import { buildReport, drafts } from "../app/report-engine.js";
+import { buildReport, drafts, lawsFor, matches, parseCoords, mailtoLink, EXAMPLES } from "../app/report-engine.js";
 
-const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
-const pack = read("packs/report/india.json");
-const uber = read("packs/platforms/uber.json");
-const linkedin = read("packs/platforms/linkedin.json");
+const load = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
+const pack = load("packs/report/india.json");
+const P = Object.fromEntries(["instagram", "facebook", "linkedin", "uber", "rapido", "zomato"].map((id) => [id, load(`packs/platforms/${id}.json`)]));
+
 let failed = 0;
-
 function test(name, fn) {
   try { fn(); console.log(`ok   ${name}`); }
   catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message}`); }
 }
-const eq = (a, b, msg) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${msg}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
+const eq = (a, b, what) => { if (a !== b) throw new Error(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
 const refs = (r) => r.laws.map((l) => l.ref);
 const ids = (r) => r.routes.map((x) => x.id);
+const has = (list, x, what) => { if (!list.includes(x)) throw new Error(`${what}: ${x} missing from ${JSON.stringify(list)}`); };
+const hasNot = (list, x, what) => { if (list.includes(x)) throw new Error(`${what}: ${x} should not be in ${JSON.stringify(list)}`); };
 
-test("cab abuse, no answers: only the unconditional law", () => {
-  const r = buildReport({ pack, platform: uber, platformChoice: "uber", incidentId: "cab-abuse", answers: {} });
-  eq(refs(r), ["BNS 352"], "laws");
+test("conditions: all, any and none", () => {
+  const t = new Set(["a", "b"]);
+  eq(matches({ all: ["a"], any: ["x", "b"] }, t), true, "all+any");
+  eq(matches({ any: ["x"] }, t), false, "any miss");
+  eq(matches({ all: ["a"], none: ["b"] }, t), false, "none");
+  eq(matches(undefined, t), true, "no condition");
 });
 
-test("cab abuse, woman + sexual remarks: adds BNS 79 and 75, and NCW", () => {
-  const r = buildReport({ pack, platform: uber, platformChoice: "uber", incidentId: "cab-abuse", answers: { victim_woman: true, sexual: true } });
-  eq(refs(r), ["BNS 352", "BNS 79", "BNS 75"], "laws");
-  if (!ids(r).includes("ncw")) throw new Error("NCW route missing");
+test("verbal abuse in person: insult law, police and legal aid always", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["verbal"] });
+  has(refs(r), "BNS 352", "laws"); has(ids(r), "police", "routes"); has(ids(r), "legal_aid", "routes");
+  hasNot(ids(r), "platform_report", "routes");
 });
 
-test("Uber is not an intermediary: no GAC appeal, no 15-day deadline", () => {
-  const r = buildReport({ pack, platform: uber, platformChoice: "uber", incidentId: "cab-abuse", answers: {} });
-  if (ids(r).includes("gac")) throw new Error("GAC should not show for Uber");
+test("woman + sexual harassment: BNS 74, 75, 79, NCW and 181", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["sexual"], victims: ["woman"] });
+  ["BNS 74", "BNS 75", "BNS 79"].forEach((x) => has(refs(r), x, "laws"));
+  has(ids(r), "ncw", "routes"); has(ids(r), "women_helpline", "routes"); has(ids(r), "medical", "routes");
+});
+
+test("child under 18 + online sexual messages: POCSO 11, 12 and 1098, cyber crime", () => {
+  const r = buildReport({ pack, place: "app", platform: P.instagram, types: ["online", "sexual"], victims: ["child"], answers: { images: true } });
+  has(refs(r), "POCSO 11, 12", "laws"); has(refs(r), "IT Act 67B", "laws");
+  has(ids(r), "child_helpline", "routes"); has(ids(r), "cybercrime", "routes"); has(ids(r), "gac", "routes");
+});
+
+test("physical assault with serious injury and weapon", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["physical"], answers: { injury: true, serious_injury: true, weapon: true } });
+  ["BNS 115(2)", "BNS 117(2)", "BNS 118", "BNS 131"].forEach((x) => has(refs(r), x, "laws"));
+  has(ids(r), "medical", "routes");
+});
+
+test("transgender person: Transgender Persons Act 18(d) with the 2026 note", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["verbal"], victims: ["transgender"] });
+  const law = r.laws.find((l) => l.ref.startsWith("Transgender"));
+  if (!law || !/2026/.test(law.note)) throw new Error("TG Act law with 2026 note missing");
+});
+
+test("LGBTQ+ targeted: general laws plus an explanatory note, no invented offence", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["verbal"], victims: ["lgbtq"], answers: { threat: true } });
+  has(refs(r), "BNS 351", "laws");
+  if (!r.notes.some((n) => /Navtej/.test(n))) throw new Error("LGBTQ+ note missing");
+  hasNot(refs(r), "Transgender Persons Act 18(d)", "laws");
+});
+
+test("adult man + sexual harassment: note that BNS sexual sections protect women", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["sexual"] });
+  hasNot(refs(r), "BNS 75", "laws");
+  if (!r.notes.some((n) => /protect women/.test(n))) throw new Error("note missing");
+});
+
+test("Instagram: intermediary, 7-day deadline, Meta form (no email)", () => {
+  const r = buildReport({ pack, place: "app", platform: P.instagram, types: ["online"] });
   const g = r.routes.find((x) => x.id === "platform_grievance");
-  eq(g.deadline, null, "grievance deadline");
+  if (!/7 days/.test(g.deadline)) throw new Error("7-day deadline missing");
+  eq(g.email, null, "email"); eq(g.action, "portal", "action");
+  has(ids(r), "gac", "routes");
 });
 
-test("LinkedIn is an intermediary: GAC appeal and 15-day deadline", () => {
-  const r = buildReport({ pack, platform: linkedin, platformChoice: "linkedin", incidentId: "online-harassment", answers: {} });
-  if (!ids(r).includes("gac")) throw new Error("GAC missing");
-  const g = r.routes.find((x) => x.id === "platform_grievance");
-  if (!/15 days/.test(g.deadline)) throw new Error("15-day deadline missing");
+test("LinkedIn: grievance email from the government list", () => {
+  const g = buildReport({ pack, place: "app", platform: P.linkedin, types: ["online"] }).routes.find((x) => x.id === "platform_grievance");
+  eq(g.email, "tmampilly@linkedin.com", "email"); eq(g.action, "email", "action");
 });
 
-test("in danger: emergency route comes first", () => {
-  const r = buildReport({ pack, platform: linkedin, platformChoice: "linkedin", incidentId: "online-harassment", answers: { in_danger: true } });
-  eq(ids(r)[0], "emergency", "first route");
-  eq(r.emergency, true, "emergency flag");
+test("Zomato and Rapido: e-commerce one-month deadline, consumer route, no GAC", () => {
+  for (const p of [P.zomato, P.rapido]) {
+    const r = buildReport({ pack, place: "app", platform: p, types: ["verbal"] });
+    const g = r.routes.find((x) => x.id === "platform_grievance");
+    if (!/one month/.test(g.deadline)) throw new Error(`${p.id}: one-month deadline missing`);
+    has(ids(r), "consumer", p.id); hasNot(ids(r), "gac", p.id);
+  }
 });
 
-test("no platform: platform routes are skipped", () => {
-  const r = buildReport({ pack, platform: null, platformChoice: "none", incidentId: "cab-abuse", answers: {} });
-  if (ids(r).some((id) => id.startsWith("platform"))) throw new Error("platform routes should be skipped");
-});
-
-test("stalking needs both woman and repeated contact", () => {
-  const one = buildReport({ pack, platform: linkedin, platformChoice: "linkedin", incidentId: "online-harassment", answers: { repeated: true } });
-  if (refs(one).includes("BNS 78")) throw new Error("BNS 78 shown without victim_woman");
-  const both = buildReport({ pack, platform: linkedin, platformChoice: "linkedin", incidentId: "online-harassment", answers: { repeated: true, victim_woman: true } });
-  if (!refs(both).includes("BNS 78")) throw new Error("BNS 78 missing");
-});
-
-test("drafts include the facts and the ticket number", () => {
-  const r = buildReport({ pack, platform: uber, platformChoice: "uber", incidentId: "cab-abuse", answers: {} });
-  const d = drafts(r, { date: "2026-12-01", time: "21:40", whatHappened: "The driver shouted abuse.", ticket: "UB-123", yourName: "A. Person" });
-  if (!d.grievance.includes("UB-123") || !d.police.includes("The driver shouted abuse.")) throw new Error("draft content missing");
-});
-
-test("Uber rides: grievance route has the grievance email and safety line", () => {
-  const r = buildReport({ pack, platform: uber, platformChoice: "uber", incidentId: "cab-abuse", answers: {}, service: "rides" });
-  const g = r.routes.find((x) => x.id === "platform_grievance");
-  eq(g.email, "grievanceredressaloffice@uber.com", "email");
+test("Uber rides: grievance email and safety line", () => {
+  const r = buildReport({ pack, place: "app", platform: P.uber, service: "rides", types: ["verbal"] });
+  eq(r.routes.find((x) => x.id === "platform_grievance").email, "grievanceredressaloffice@uber.com", "email");
   eq(r.routes.find((x) => x.id === "platform_report").phone, "+918800688666", "safety line");
 });
 
-test("Uber Eats in India: no Uber routes or rules, a notice, consumer route stays", () => {
-  const r = buildReport({ pack, platform: uber, platformChoice: "uber", incidentId: "cab-abuse", answers: {}, service: "eats" });
-  if (ids(r).includes("platform_report") || ids(r).includes("platform_grievance")) throw new Error("Uber routes should be dropped");
-  eq(r.platformRules.length, 0, "rules");
-  eq(r.service.available, false, "available");
-  if (!ids(r).includes("consumer")) throw new Error("consumer route missing");
+test("Uber Eats in India: no Uber routes or rules, a notice", () => {
+  const r = buildReport({ pack, place: "app", platform: P.uber, service: "eats", types: ["verbal"] });
+  hasNot(ids(r), "platform_report", "routes"); hasNot(ids(r), "platform_grievance", "routes");
+  eq(r.platformRules.length, 0, "rules"); eq(r.service.available, false, "available");
 });
 
-console.log(failed ? `\n${failed} test(s) failed` : "\nAll report tests passed");
+test("in danger: emergency route comes first", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["physical"], answers: { in_danger: true } });
+  eq(r.routes[0].id, "emergency", "first route");
+});
+
+test("live panel: lawsFor matches buildReport", () => {
+  const input = { place: "in_person", types: ["sexual"], victims: ["woman"], answers: { repeated: true } };
+  eq(lawsFor(pack, input).length, buildReport({ pack, ...input }).laws.length, "count");
+});
+
+test("no type chosen is an error", () => {
+  let threw = false;
+  try { buildReport({ pack, place: "in_person", types: [] }); } catch { threw = true; }
+  eq(threw, true, "throws");
+});
+
+test("Google Maps links and plain coordinates", () => {
+  eq(JSON.stringify(parseCoords("https://www.google.com/maps/@22.5726,88.3639,17z")), '{"lat":22.5726,"lng":88.3639}', "@");
+  eq(JSON.stringify(parseCoords("https://www.google.com/maps/place/X/data=!3d12.9352!4d77.6245")), '{"lat":12.9352,"lng":77.6245}', "!3d");
+  eq(JSON.stringify(parseCoords("https://maps.google.com/?q=28.6139,77.2090")), '{"lat":28.6139,"lng":77.209}', "q=");
+  eq(JSON.stringify(parseCoords("19.0760, 72.8777")), '{"lat":19.076,"lng":72.8777}', "plain");
+  eq(parseCoords("https://maps.app.goo.gl/abc"), null, "short link");
+  eq(parseCoords("95.0, 10.0"), null, "out of range");
+});
+
+test("drafts: coordinates, lawyer review and laws appear", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["physical"] });
+  const d = drafts(r, { yourName: "A", coords: { lat: 22.5, lng: 88.3 }, reviewer: "lawyer", lawyerName: "Adv. R. Sen", lawyerEnrolment: "WB/1/2015" });
+  if (!/22\.500000, 88\.300000/.test(d.police.body)) throw new Error("coordinates missing");
+  if (!/Adv\. R\. Sen \(enrolment no\. WB\/1\/2015\)/.test(d.police.body)) throw new Error("lawyer line missing");
+  if (!/BNS 131/.test(d.police.body)) throw new Error("laws missing");
+});
+
+test("mailto link is encoded and trimmed", () => {
+  const m = mailtoLink("a@b.com", { subject: "Hi & bye", body: "x".repeat(3000) });
+  if (!m.startsWith("mailto:a@b.com?subject=Hi%20%26%20bye")) throw new Error(m.slice(0, 60));
+  if (!/Shortened/.test(decodeURIComponent(m))) throw new Error("not trimmed");
+});
+
+test("every example builds a report with laws and routes", () => {
+  for (const x of EXAMPLES) {
+    const r = buildReport({ pack, platform: x.platform ? P[x.platform] : null, place: x.place, types: x.types, victims: x.victims, answers: x.answers, service: x.service });
+    if (!r.laws.length || r.routes.length < 2 || !ids(r).includes("police")) throw new Error(`${x.id}: ${r.laws.length} laws, ${r.routes.length} routes`);
+  }
+});
+
+console.log(failed ? `\n${failed} test(s) failed.` : "\nAll report tests passed.");
 process.exit(failed ? 1 : 0);

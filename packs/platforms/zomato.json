@@ -1,0 +1,61 @@
+{
+  "id": "zomato",
+  "name": "Zomato",
+  "short_name": "Zomato",
+  "module": "platform",
+  "kind": "service",
+  "category": "Food delivery",
+  "intermediary": false,
+  "ecommerce": true,
+  "in_person": true,
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Abhisek Goswami",
+    "reviewer_type": "self",
+    "credential": "",
+    "date": "2026-12-04"
+  },
+  "sources": [
+    {
+      "title": "Zomato Terms of Service",
+      "url": "https://www.zomato.com/policies/terms-of-service/"
+    },
+    {
+      "title": "Consumer Protection (E-Commerce) Rules, 2020: grievance officer duties (Lok Sabha answer)",
+      "url": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "watch": [
+    "https://www.zomato.com/policies/terms-of-service/"
+  ],
+  "rules": [
+    {
+      "id": "ZOM-01",
+      "title": "Report misconduct by a delivery partner",
+      "text": "Abuse, harassment or threats by a delivery partner can be reported to Zomato through the order's help section in the app.",
+      "source": "https://www.zomato.com/policies/terms-of-service/"
+    },
+    {
+      "id": "ZOM-02",
+      "title": "Zomato must have a grievance officer",
+      "text": "As an e-commerce platform, Zomato must publish a grievance officer for India who acknowledges complaints within 48 hours and resolves them within one month.",
+      "source": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "report": {
+    "steps": [
+      "Open the Zomato app, go to your orders and pick this order.",
+      "Tap Help (or chat with support) and describe the delivery partner's behaviour.",
+      "Attach screenshots if the chat allows it, and save the chat.",
+      "Note the ticket or chat reference."
+    ],
+    "url": "https://www.zomato.com/"
+  },
+  "grievance": {
+    "text": "If support does not act, email Zomato's grievance officer with your order ID, the chat reference and your evidence pack.",
+    "email": "grievance@zomato.com",
+    "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+    "url": "https://www.zomato.com/policies/terms-of-service/"
+  }
+}

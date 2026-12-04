@@ -1,110 +1,257 @@
-// Haq Report engine: turns an incident and a few yes/no answers into
-// the laws that may apply and an ordered escalation route.
-// Pure functions, no network, no storage. Tested in tests/test_report.mjs.
+// Haq Report engine (v0.4): turns what happened into the laws that may apply
+// and an ordered route of where to go. Pure functions, no network, no storage.
+// Tested in tests/test_report.mjs.
+//
+// Every law, note and route in a report pack has a "when" condition made of
+// tokens, for example {"all": ["victim:woman"], "any": ["type:sexual", "type:online"]}.
+//   all:  every token must be present
+//   any:  at least one token must be present (if the list is given)
+//   none: no token may be present
+// Tokens come from the person's answers:
+//   place:in_person | place:app       where it happened
+//   type:sexual | type:physical | type:verbal | type:online | type:other
+//   victim:woman | victim:child | victim:transgender | victim:lgbtq
+//   q:<question id>                    each "yes" answer
+//   platform:<id>, platform:intermediary, platform:ecommerce, platform:in_person
 
-const allTrue = (conds = [], answers = {}) => conds.every((c) => answers[c] === true);
+export function tokensFor({ place = null, types = [], victims = [], answers = {}, platform = null } = {}) {
+  const t = new Set();
+  if (place) t.add(`place:${place}`);
+  types.forEach((x) => t.add(`type:${x}`));
+  victims.forEach((x) => t.add(`victim:${x}`));
+  Object.entries(answers).forEach(([k, v]) => v === true && t.add(`q:${k}`));
+  if (platform) {
+    t.add(`platform:${platform.id}`);
+    if (platform.intermediary) t.add("platform:intermediary");
+    if (platform.ecommerce) t.add("platform:ecommerce");
+    if (platform.in_person) t.add("platform:in_person");
+  }
+  return t;
+}
+
+export function matches(when, tokens) {
+  if (!when) return true;
+  const { all = [], any = [], none = [] } = when;
+  return all.every((x) => tokens.has(x))
+    && (any.length === 0 || any.some((x) => tokens.has(x)))
+    && none.every((x) => !tokens.has(x));
+}
+
+/** Laws only: used for the live panel while the person is still answering. */
+export function lawsFor(pack, input) {
+  const tokens = tokensFor(input);
+  return pack.laws.filter((l) => matches(l.when, tokens));
+}
 
 /**
  * @param {object} o
- * @param {object} o.pack       report pack, e.g. packs/report/india.json
- * @param {object|null} o.platform  platform pack, or null for "other" / "none"
- * @param {string} o.platformChoice "uber", "linkedin", "other" or "none"
- * @param {string} o.incidentId
- * @param {object} o.answers    { questionId: true|false }
- * @param {string} [o.service]  for platforms with several services, e.g. "rides" or "eats"
+ * @param {object} o.pack         report pack (packs/report/india.json)
+ * @param {object|null} o.platform  platform pack, or null
+ * @param {string} o.place        "in_person" or "app"
+ * @param {string[]} o.types      abuse types
+ * @param {string[]} o.victims    who was affected
+ * @param {object} o.answers      { questionId: true|false }
+ * @param {string} [o.service]    for platforms with services (Uber: rides, eats)
  */
-export function buildReport({ pack, platform = null, platformChoice = "none", incidentId, answers = {}, service = null }) {
-  const incident = pack.incidents.find((i) => i.id === incidentId);
-  if (!incident) throw new Error(`Unknown incident: ${incidentId}`);
+export function buildReport({ pack, platform = null, place = "in_person", types = [], victims = [], answers = {}, service = null }) {
+  if (!types.length) throw new Error("Choose at least one kind of abuse.");
 
   // A platform can list services (Uber: rides, eats). An unavailable service
   // (Uber Eats in India) drops the platform's own routes and explains why.
   const services = platform && platform.services;
   const svcId = services ? (service && services[service] ? service : Object.keys(services)[0]) : null;
   const svc = svcId ? services[svcId] : null;
-  const svcUnavailable = svc && svc.available === false;
+  const svcUnavailable = Boolean(svc && svc.available === false);
+  const activePlatform = svcUnavailable ? null : platform;
 
-  const laws = incident.laws.filter((law) => allTrue(law.when, answers));
-  const hasPlatform = platformChoice !== "none";
+  const tokens = tokensFor({ place, types, victims, answers, platform: activePlatform });
+  const laws = pack.laws.filter((l) => matches(l.when, tokens));
+  const notes = (pack.notes || []).filter((n) => matches(n.when, tokens)).map((n) => n.text);
   const routes = [];
 
-  for (const id of incident.routes) {
+  for (const id of pack.route_order) {
     const base = pack.routes[id];
-    if (!allTrue(base.when, answers)) continue;
-    if ((id === "platform_report" || id === "platform_grievance") && (!hasPlatform || svcUnavailable)) continue;
-    if (id === "gac" && !(platform && platform.intermediary)) continue;
+    if (!matches(base.when, tokens)) continue;
+    const isPlatformRoute = id === "platform_report" || id === "platform_grievance";
+    if (isPlatformRoute && svcUnavailable) continue;
 
-    const route = { id, title: base.title, text: base.text, url: base.url || null, phone: base.phone || null, email: null, deadline: base.deadline || null, steps: [] };
+    const route = {
+      id, title: base.title, text: base.text, action: base.action || "info",
+      url: base.url || null, phone: base.phone || null, email: null, emailNote: null,
+      deadline: base.deadline || null, steps: [], extraUrl: null,
+    };
+    const name = activePlatform ? activePlatform.short_name || activePlatform.name : null;
+
     if (id === "platform_report") {
-      if (platform) {
-        route.title = `Report it on ${platform.short_name || platform.name}`;
-        route.steps = platform.report.steps;
-        route.url = platform.report.url;
+      if (activePlatform) {
+        route.title = `Report it on ${name}`;
+        route.steps = activePlatform.report.steps;
+        route.url = activePlatform.report.url;
         if (svc && svc.safety_line) route.phone = svc.safety_line;
       } else {
-        route.text = "Use the platform's own report or help option first, and save any ticket or reference number.";
+        route.text = "Use the app's own report or help option first, and save any ticket or reference number.";
       }
     }
+
     if (id === "platform_grievance") {
-      if (platform) {
-        route.title = `Escalate to ${platform.short_name || platform.name}'s grievance officer`;
-        const g = (svc && svc.grievance) || platform.grievance;
+      if (activePlatform) {
+        const g = (svc && svc.grievance) || activePlatform.grievance;
+        route.title = `Escalate to ${name}'s grievance officer`;
         route.text = g.text;
         route.url = g.url;
         route.email = g.email || null;
-        route.emailNote = g.email_note || null;
-        if (platform.intermediary) {
-          route.deadline = base.deadline_intermediary;
-          route.extraUrl = { label: "Official list of grievance officers", url: base.officer_list };
-        }
+        route.emailNote = g.email_note || g.form_note || null;
+        route.action = g.email ? "email" : "portal";
+        route.deadline = activePlatform.intermediary ? base.deadline_intermediary
+          : activePlatform.ecommerce ? base.deadline_ecommerce : null;
+        if (activePlatform.intermediary) route.extraUrl = { label: "Official list of grievance officers", url: base.officer_list };
       } else {
-        route.text = "If the platform does not act, look for its grievance officer or nodal contact for India, usually linked from its help or legal pages. Social media platforms in India must publish one.";
-        route.extraUrl = { label: "Official list of grievance officers (social media)", url: base.officer_list };
+        route.text = "If the app does not act, look for its grievance officer for India, usually linked from its help or legal pages. Social media and e-commerce platforms in India must publish one.";
+        route.action = "portal";
+        route.url = base.officer_list;
+        route.extraUrl = null;
       }
     }
+
     routes.push(route);
   }
 
-  // Emergency always goes first when someone is in danger.
-  routes.sort((a, b) => (b.id === "emergency") - (a.id === "emergency"));
-
   return {
-    incident: { id: incident.id, title: incident.title },
+    place, types, victims,
     emergency: answers.in_danger === true,
-    laws,
-    platformRules: platform && !svcUnavailable ? platform.rules : [],
+    laws, notes, routes,
+    platformRules: activePlatform ? activePlatform.rules : [],
     platformName: platform ? platform.short_name || platform.name : null,
-    service: svc ? { id: svcId, label: svc.label, available: svc.available !== false, note: svc.note || null } : null,
-    routes,
+    service: svc ? { id: svcId, label: svc.label, available: !svcUnavailable, note: svc.note || null } : null,
     legalAid: pack.legal_aid,
     evidence: pack.evidence,
+    title: titleFor(pack, types),
   };
 }
 
-// ----- Drafts: plain text the user copies into official forms -----
+function titleFor(pack, types) {
+  const labels = types.map((t) => (pack.types.find((x) => x.id === t) || { label: t }).label.toLowerCase());
+  return labels.length ? labels.join(", ").replace(/^./, (c) => c.toUpperCase()) : "Abuse";
+}
+
+// ----- Location helpers -----
+
+/** Reads coordinates from a Google Maps link or a "lat, lng" pair. Returns null if none. */
+export function parseCoords(text = "") {
+  const s = decodeURIComponent(String(text)).trim();
+  const patterns = [
+    /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,              // place pin
+    /@(-?\d+\.\d+),(-?\d+\.\d+)/,                  // map centre
+    /[?&](?:q|query|ll|destination|center)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/,
+    /^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/,   // plain "lat, lng"
+  ];
+  for (const p of patterns) {
+    const m = s.match(p);
+    if (m) {
+      const lat = Number(m[1]), lng = Number(m[2]);
+      if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return { lat, lng };
+    }
+  }
+  return null;
+}
+
+export const mapsLink = ({ lat, lng }) => `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`;
+
+// ----- Drafts: plain text the person copies, emails or prints -----
 
 const line = (label, value) => (value ? `${label}: ${value}\n` : "");
 
-function facts(d) {
+function facts(report, d) {
+  const loc = d.coords ? `${d.coords.lat.toFixed(6)}, ${d.coords.lng.toFixed(6)} (${mapsLink(d.coords)})` : "";
   return (
     line("Date and time", [d.date, d.time].filter(Boolean).join(" ")) +
-    line("Place or platform", d.place) +
-    line("Trip ID, profile link or reference", d.reference) +
+    line("Place", d.place) +
+    line("Location coordinates", loc) +
+    line("App or platform", report.platformName && `${report.platformName}${report.service ? ` (${report.service.label})` : ""}`) +
+    line("Trip, order, profile or message reference", d.reference) +
     line("Person involved", d.otherPerson) +
     line("Witnesses", d.witnesses)
   );
 }
 
-export function drafts(report, d) {
+function reviewLine(d) {
+  if (d.reviewer === "lawyer") {
+    return `This complaint was reviewed by ${d.lawyerName || "my lawyer"}${d.lawyerEnrolment ? ` (enrolment no. ${d.lawyerEnrolment})` : ""}.\n\n`;
+  }
+  return "";
+}
+
+export function drafts(report, d = {}) {
   const what = (d.whatHappened || "[Describe what happened, in your own words]").trim();
   const laws = report.laws.map((l) => `${l.ref}${l.old ? ` (earlier ${l.old})` : ""}: ${l.title}`).join("\n");
   const ticket = d.ticket ? `My earlier report reference is ${d.ticket}.\n\n` : "";
   const name = d.yourName || "[Your name]";
+  const contact = d.contact ? `Contact: ${d.contact}` : "[Your phone number and address]";
   const evidence = "I have kept the original screenshots and files, with SHA-256 fingerprints, and can share the evidence pack on request.";
+  const subject = report.title;
 
   return {
-    platform: `Subject: Safety report: ${report.incident.title}\n\n${facts(d)}\nWhat happened:\n${what}\n\n${evidence}\n\nI request that you investigate, take action under your community guidelines, and tell me the outcome.\n\n${name}`,
-    grievance: `Subject: Grievance: ${report.incident.title}${d.ticket ? ` (ref. ${d.ticket})` : ""}\n\nDear Grievance Officer,\n\nI am writing to escalate a complaint that has not been resolved.\n\n${ticket}${facts(d)}\nWhat happened:\n${what}\n\n${evidence}\n\nPlease acknowledge this grievance and tell me the action taken, within the time allowed under the rules that apply to your platform.\n\nRegards,\n${name}`,
-    police: `To the Station House Officer,\n\nSubject: Complaint regarding ${report.incident.title.toLowerCase()}\n\n${facts(d)}\nWhat happened:\n${what}\n\n${laws ? `The facts above may relate to:\n${laws}\n\n` : ""}${evidence}\n\nI request that you register my complaint and take action as per law, and give me a copy of what is recorded.\n\n${name}\n${d.contact ? `Contact: ${d.contact}` : "[Your phone number and address]"}`,
+    platform: {
+      subject: `Safety report: ${subject}`,
+      body: `${facts(report, d)}\nWhat happened:\n${what}\n\n${evidence}\n\nI request that you investigate, take action under your policies, and tell me the outcome.\n\n${name}`,
+    },
+    grievance: {
+      subject: `Grievance: ${subject}${d.ticket ? ` (ref. ${d.ticket})` : ""}`,
+      body: `Dear Grievance Officer,\n\nI am writing to escalate a complaint that has not been resolved.\n\n${ticket}${facts(report, d)}\nWhat happened:\n${what}\n\n${evidence}\n\nPlease acknowledge this grievance and tell me the action taken, within the time allowed under the rules that apply to your platform.\n\n${reviewLine(d)}Regards,\n${name}\n${contact}`,
+    },
+    authority: {
+      subject: `Complaint: ${subject}`,
+      body: `${facts(report, d)}\nWhat happened:\n${what}\n\n${laws ? `The facts above may relate to:\n${laws}\n\n` : ""}${evidence}\n\n${reviewLine(d)}${name}\n${contact}`,
+    },
+    police: {
+      subject: `Complaint regarding ${subject.toLowerCase()}`,
+      body: `To the Station House Officer,\n\nSubject: Complaint regarding ${subject.toLowerCase()}\n\n${facts(report, d)}\nWhat happened:\n${what}\n\n${laws ? `The facts above may relate to:\n${laws}\n\n` : ""}${evidence}\n\nI request that you register my complaint and take action as per law, and give me a copy of what is recorded.\n\n${reviewLine(d)}${name}\n${contact}\nDate: ${new Date().toISOString().slice(0, 10)}\n\nSignature: ____________________`,
+    },
   };
 }
+
+/** A mailto: link with the draft filled in. Long bodies are trimmed for mail apps. */
+export function mailtoLink(to, { subject, body }, max = 1800) {
+  const b = body.length > max ? `${body.slice(0, max)}\n\n[Shortened: paste the full draft from Haq]` : body;
+  return `mailto:${encodeURIComponent(to).replace(/%40/g, "@")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
+}
+
+/** Ready-made examples for testing and for showing how a report looks. */
+export const EXAMPLES = [
+  {
+    id: "uber-driver", label: "Uber driver abused my mother",
+    place: "app", platform: "uber", service: "rides", types: ["verbal"], victims: ["woman"],
+    answers: { threat: true, public_place: true },
+    details: { yourName: "Asha Verma", contact: "98xxxxxx10, Sector 21, Gurugram", date: "2026-12-01", time: "21:40", place: "Outside Galleria Market, DLF Phase 4, Gurugram", reference: "Uber trip ID 7f3a-21c9", otherPerson: "Driver Ramesh (as shown in the app), white Dzire HR 26 XX 1234", witnesses: "Security guard at Galleria gate", ticket: "Uber support ticket 449128", whatHappened: "When we asked the driver to follow the app route, he shouted obscene words at my mother, then stopped the car and said he would come to our house and 'teach us a lesson'. We got out and he drove off." },
+  },
+  {
+    id: "instagram-teen", label: "Instagram harassment of a 15-year-old",
+    place: "app", platform: "instagram", types: ["online", "sexual"], victims: ["child"],
+    answers: { repeated: true, images: true },
+    details: { yourName: "Parent of the child", contact: "98xxxxxx22", date: "2026-11-28", time: "", place: "Instagram direct messages", reference: "Profile instagram.com/fake.account.123", otherPerson: "Unknown person using several new accounts", witnesses: "", ticket: "", whatHappened: "An unknown account keeps sending my 15-year-old daughter sexual messages and asks for photos. He threatened to share an edited picture of her if she blocks him. He created new accounts after she blocked him." },
+  },
+  {
+    id: "street-assault", label: "Street fight, man injured",
+    place: "in_person", types: ["physical", "verbal"], victims: [],
+    answers: { injury: true, serious_injury: true, public_place: true, threat: true },
+    details: { yourName: "Imran Sheikh", contact: "98xxxxxx31", date: "2026-11-30", time: "19:15", place: "Near platform 3, Andheri station (west), Mumbai", reference: "", otherPerson: "Two men, around 25, one in a red jacket", witnesses: "Tea stall owner near platform 3", ticket: "", whatHappened: "Two men pushed me after I asked them not to smoke near my child. One punched me; I fell and fractured my wrist (X-ray at Cooper Hospital). They said they would find me again." },
+  },
+  {
+    id: "trans-workplace", label: "Transgender person abused at work",
+    place: "in_person", types: ["verbal", "physical"], victims: ["transgender"],
+    answers: { repeated: true },
+    details: { yourName: "Meera", contact: "98xxxxxx45", date: "2026-11-25", time: "11:00", place: "Office, 2nd floor, Salt Lake Sector V, Kolkata", reference: "", otherPerson: "Team supervisor", witnesses: "Two colleagues", ticket: "", whatHappened: "My supervisor mocks my identity in front of the team every week and last Monday pushed me out of the pantry, saying people like me should not use it." },
+  },
+  {
+    id: "zomato-delivery", label: "Zomato delivery partner threatened me",
+    place: "app", platform: "zomato", types: ["verbal"], victims: ["lgbtq"],
+    answers: { threat: true },
+    details: { yourName: "Rahul", contact: "98xxxxxx58", date: "2026-12-02", time: "22:05", place: "My building gate, Koramangala 5th Block, Bengaluru", reference: "Zomato order ID 51230987", otherPerson: "Delivery partner shown in the app as 'Suresh'", witnesses: "Building security", ticket: "Zomato chat reference 88213", whatHappened: "When my partner and I collected the order together, the delivery partner used slurs about us being gay and said he knew where we lived and would come back." },
+  },
+  {
+    id: "rapido-touching", label: "Rapido captain touched a woman",
+    place: "app", platform: "rapido", types: ["sexual"], victims: ["woman"],
+    answers: { in_danger: false, repeated: true },
+    details: { yourName: "Priya", contact: "98xxxxxx67", date: "2026-11-29", time: "18:30", place: "Town Hall to Electronics City, Bengaluru", reference: "Rapido ride ID RD1777", otherPerson: "Captain shown in the app as 'Kumar', bike KA 01 XX 4321", witnesses: "", ticket: "", whatHappened: "During the bike ride the captain kept touching my leg and made sexual remarks. After the ride he messaged me on WhatsApp several times." },
+  },
+];

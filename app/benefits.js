@@ -18,13 +18,20 @@ async function init() {
     return;
   }
   $("profile").innerHTML = pack.profile.map(field).join("");
+  $("total").textContent = pack.profile.length;
+  $("example").innerHTML += (pack.examples || []).map((x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("");
+  $("example").addEventListener("change", () => loadExample($("example").value));
+  $("clear-all").addEventListener("click", () => location.reload());
+  $("profile").addEventListener("input", live);
+  $("profile").addEventListener("change", live);
+  live();
   $("pack-review").textContent = `Rule pack: ${pack.name}, v${pack.version}, ${pack.status === "verified" ? "verified" : "community draft"}. ${reviewLabel(pack)}.`;
 }
 
 function field(f) {
   const id = `p-${f.id}`;
   if (f.type === "number") {
-    return `<label>${esc(f.label)}${f.optional ? ' <span class="opt">optional</span>' : ""}<input id="${id}" type="number" inputmode="numeric" min="0"></label>`;
+    return `<label>${esc(f.label)}${f.optional ? ' <span class="opt">optional</span>' : ""}<input id="${id}" type="number" inputmode="numeric" min="0"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ""}></label>`;
   }
   const opts = f.type === "yesno" ? [{ id: "yes", label: "Yes" }, { id: "no", label: "No" }] : f.options;
   return `<fieldset class="wide"><legend>${esc(f.label)}</legend><div class="chips">${opts.map((o) =>
@@ -57,6 +64,35 @@ function card(s, extra = "") {
     <p><strong>How:</strong> ${esc(s.how)}</p>
     <p class="links">${link(s.url, "Official page")}${s.phone ? ` · Helpline <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>` : ""}</p>
   </article>`;
+}
+
+// Live counter: how many questions are answered and how many schemes fit so far.
+function live() {
+  const p = readProfile();
+  const answered = Object.values(p).filter((v) => v !== undefined && !Number.isNaN(v)).length;
+  const r = matchSchemes(pack, p);
+  $("answered").textContent = answered;
+  $("progress-bar").style.width = `${(answered / pack.profile.length) * 100}%`;
+  for (const [id, n] of [["likely-count", r.likely.length], ["check-count", r.check.length]]) {
+    if ($(id).textContent !== String(n)) { $(id).textContent = n; $(id).classList.remove("bump"); void $(id).offsetWidth; $(id).classList.add("bump"); }
+  }
+}
+
+function loadExample(id) {
+  const x = (pack.examples || []).find((e) => e.id === id);
+  if (!x) return;
+  document.querySelectorAll("#profile input[type=radio]").forEach((i) => (i.checked = false));
+  for (const f of pack.profile) {
+    const v = x.profile[f.id];
+    if (f.type === "number") $(`p-${f.id}`).value = v ?? "";
+    else if (v !== undefined) {
+      const val = f.type === "yesno" ? (v ? "yes" : "no") : v;
+      const el = document.querySelector(`input[name="p-${f.id}"][value="${val}"]`);
+      if (el) el.checked = true;
+    }
+  }
+  live();
+  $("go").click();
 }
 
 $("go").addEventListener("click", () => {

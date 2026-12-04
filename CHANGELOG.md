@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0: Report anywhere, six platforms, LGBTQ+ and children (2026-12-04)
+
+- **Report rebuilt as six steps** (Where, What, Who, Details, Proof, Review) with a live panel of the laws that may apply.
+- **Abuse anywhere:** in person or on an app. Location from the device's GPS or a pasted Google Maps link, kept on the device.
+- **Abuse types:** sexual harassment or abuse, physical assault, verbal abuse or threats, online bullying, or something else.
+- **Who it happened to:** women, children under 18 (POCSO, IT Act 67B, JJ Act 75, child helpline 1098), transgender persons (Transgender Persons Act 18(d), with the 2026 amendment noted) and people targeted for being LGBTQ+.
+- **Six platforms:** Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, with rules, report steps, grievance officers and deadlines.
+- **Corrected:** social media grievance officers must now resolve complaints within 7 days, not 15 (IT Rules amendment in force from 20 February 2026).
+- **Review step:** reviewed by me or by a lawyer (name and Bar enrolment number go into the complaints).
+- **Sending:** email complaints open with everything filled in; portal complaints are copied with one tap; police complaints download as a PDF.
+- **Examples:** "Try an example" on Report (6 cases) and Benefits (6 people), and an example in every field.
+- **Benefits:** transgender certificate, Ayushman Bharat TG Plus, SMILE scholarship and Garima Greh; a live counter of matching schemes.
+- 38 engine tests, plus browser checks of every step on desktop and mobile.
+
 ## 0.3.0: Benefits, languages, Uber services (2026-12-04)
 
 - **Benefits module for India:** 10 central schemes (e-Shram, PM-SYM, APY, PMJJBY, PMSBY, Ayushman Vay Vandana, PM-JAY, PM-KISAN, PMMVY, National Scholarship Portal) sorted into "may be eligible", "worth checking" and "not a match", with reasons, documents and official links. Links to myScheme for state schemes.

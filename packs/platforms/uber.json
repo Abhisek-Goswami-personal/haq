@@ -3,9 +3,9 @@
   "name": "Uber (India)",
   "short_name": "Uber",
   "module": "platform",
-  "kind": "ride-hailing",
+  "kind": "service",
   "intermediary": false,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Abhisek Goswami",
@@ -94,5 +94,8 @@
       "available": false,
       "note": "Uber Eats has not operated in India since 21 January 2020, when Zomato bought it. For an Indian food or grocery order, report it on the app you ordered from (such as Zomato) and use that app's grievance officer. Delivery apps are e-commerce platforms, so the National Consumer Helpline (1915) also applies."
     }
-  }
+  },
+  "ecommerce": true,
+  "in_person": true,
+  "category": "Rides"
 }
