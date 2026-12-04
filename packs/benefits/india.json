@@ -195,7 +195,7 @@
       ],
       "how": "Enrol at a Common Service Centre (CSC) or on the Maandhan portal.",
       "url": "https://maandhan.in/",
-      "source": "https://labour.gov.in/brief-pm-sym",
+      "source": "https://maandhan.in/",
       "rules": [
         {
           "field": "age",
@@ -529,7 +529,7 @@
       "id": "smile-scholarship",
       "name": "SMILE scholarship for transgender students",
       "ministry": "Ministry of Social Justice and Empowerment",
-      "benefit": "A yearly scholarship for transgender students. The official page lists the classes and courses covered.",
+      "benefit": "₹13,500 a year for transgender students in Classes 9 to 12, including ITI and polytechnic courses at that level.",
       "cost": "Free.",
       "documents": [
         "Transgender certificate",
@@ -539,7 +539,7 @@
       ],
       "how": "Apply through the National Portal for Transgender Persons during the application window.",
       "url": "https://www.myscheme.gov.in/schemes/smile-scholarship",
-      "source": "https://socialjustice.gov.in/writereaddata/UploadFile/57291728283781.pdf",
+      "source": "https://www.myscheme.gov.in/schemes/smile-scholarship",
       "check": "You need a transgender certificate, and cannot hold another government-funded scholarship at the same time.",
       "rules": [
         {
@@ -590,7 +590,7 @@
     }
   ],
   "watch": [
-    "https://labour.gov.in/brief-pm-sym",
+    "https://maandhan.in/",
     "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
     "https://financialservices.gov.in/pmjjby",
     "https://www.myscheme.gov.in/schemes/pmmvy",
