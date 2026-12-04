@@ -45,13 +45,14 @@ const trim = (s, limit = 240) => (s.length <= limit ? s : s.slice(0, limit - 1).
 
 const REVIEWER_TYPES = { self: "self-review", community: "community review", lawyer: "lawyer", "legal-aid": "legal aid" };
 
-// Human-readable review line, for example "Reviewed by Abhisek Goswami (self-review), 2026-12-04".
+// Human-readable review line. Only a lawyer or legal-aid review is shown as a review.
 export function reviewLabel(pack) {
   const r = pack.review || {};
-  if (!r.reviewed_by) return "Not yet reviewed";
-  const kind = REVIEWER_TYPES[r.reviewer_type] || r.reviewer_type || "";
-  const cred = r.credential ? `, ${r.credential}` : "";
-  return `Reviewed by ${r.reviewed_by} (${kind}${cred}), ${r.date || "date unknown"}`;
+  if (r.reviewer_type === "lawyer" || r.reviewer_type === "legal-aid") {
+    const cred = r.credential ? `, ${r.credential}` : "";
+    return `Reviewed by ${r.reviewed_by} (${REVIEWER_TYPES[r.reviewer_type]}${cred}), ${r.date || "date unknown"}`;
+  }
+  return `Written from official sources; not yet reviewed by a lawyer${r.date ? ` (last checked ${r.date})` : ""}`;
 }
 
 export function checkRule(rule, sents) {

@@ -5,7 +5,7 @@ const CACHE = "haq-__BUILD_ID__";
 const SHELL = [
   "./", "./index.html", "./report.html", "./compliance.html", "./style.css",
   "./common.js", "./engine.js", "./compliance.js", "./report.js", "./report-engine.js",
-  "./benefits.html", "./benefits.js", "./benefits-engine.js", "./i18n.js",
+  "./benefits.html", "./community.html", "./benefits.js", "./benefits-engine.js", "./i18n.js",
   "./icon.svg", "./app.webmanifest",
 ];
 

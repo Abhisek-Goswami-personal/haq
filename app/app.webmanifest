@@ -1,5 +1,5 @@
 {
-  "name": "Haq: legal information as per law",
+  "name": "Haq: your right, your data",
   "short_name": "Haq",
   "description": "Report abuse with an evidence pack and a clear legal route, or check a privacy notice. Runs on your device.",
   "start_url": "./",
@@ -7,5 +7,12 @@
   "display": "standalone",
   "background_color": "#dff1f7",
   "theme_color": "#ff2e7e",
-  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }

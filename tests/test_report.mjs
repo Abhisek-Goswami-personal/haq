@@ -148,5 +148,19 @@ test("every example builds a report with laws and routes", () => {
   }
 });
 
+test("unwanted touching of anyone: BNS 131 criminal force", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["sexual"], victims: ["anyone"] });
+  has(refs(r), "BNS 131", "laws");
+});
+
+test("drafts use only the laws the person chose, plus their own", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["physical"] });
+  const chosen = [r.laws[0], { ref: "BNS 85", title: "BNS 85 (cruelty)", custom: true }];
+  const d = drafts(r, { laws: chosen, appName: "Ola", affected: "A 74-year-old man" });
+  if (!/BNS 85 \(cruelty\)/.test(d.police.body)) throw new Error("custom law missing");
+  if (r.laws[1] && d.police.body.includes(r.laws[1].title)) throw new Error("unticked law included");
+  if (!/The person affected: A 74-year-old man/.test(d.police.body)) throw new Error("affected missing");
+});
+
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll report tests passed.");
 process.exit(failed ? 1 : 0);

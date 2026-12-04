@@ -19,7 +19,7 @@ Every pack says who reviewed it and when:
 ```json
 "status": "community-draft",
 "review": {
-  "reviewed_by": "Abhisek Goswami",
+  "reviewed_by": "Haq maintainers",
   "reviewer_type": "self",
   "credential": "",
   "date": "2026-12-04"
@@ -32,7 +32,7 @@ Every pack says who reviewed it and when:
 | `credential` | Free text, for example a Bar Council enrolment number |
 | `status` | `community-draft`, or `verified` (only allowed when `reviewer_type` is `lawyer` or `legal-aid`) |
 
-The app shows this on every page, for example *Reviewed by Abhisek Goswami (self-review), 2026-12-04*.
+The app shows this on every page. Until a lawyer or legal aid service reviews a pack, it reads *Written from official sources; not yet reviewed by a lawyer (last checked 2026-12-04)*. After such a review it names the reviewer, for example *Reviewed by Adv. R. Sen (lawyer), 2027-01-15*.
 
 ## How packs stay up to date
 

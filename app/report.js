@@ -80,6 +80,8 @@ function refresh() {
   $("location-wrap").hidden = !(p === "in_person" || (plat && plat.in_person));
   $("other-wrap").hidden = !checked("type").includes("other");
   $("age-wrap").hidden = !checked("victim").includes("child");
+  $("affected-wrap").hidden = !checked("victim").includes("other");
+  $("app-name-wrap").hidden = platformId() !== "other";
   document.querySelectorAll("[data-only-if]").forEach((el) => { el.hidden = !document.querySelector(`input[name="q"][value="${el.dataset.onlyIf}"]`).checked; });
   $("lawyer-wrap").hidden = checked("reviewer")[0] !== "lawyer";
   renderPlatformCard(plat);
@@ -144,6 +146,7 @@ function validate(n) {
   const fail = (m) => (showError(m), false);
   if (n === 1 && !place()) return fail("Choose where it happened.");
   if (n === 1 && place() === "app" && !$("platform").value) return fail("Choose the app or website.");
+  if (n === 1 && platformId() === "other" && !$("app-name").value.trim()) return fail("Type the name of the app or website.");
   if (n === 2 && !checked("type").length) return fail("Choose at least one thing that happened.");
   if (n === 2 && checked("type").includes("other") && !$("other-text").value.trim()) return fail("Describe what happened in a few words.");
   if (n === 6 && !checked("reviewer").length) return fail("Choose who reviewed it.");
@@ -158,14 +161,20 @@ function renderSummary() {
   const yes = pack.questions.filter((q) => answers()[q.id]).map((q) => q.text);
   const row = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : "");
   $("summary").innerHTML = `<dl>
-    ${row("Where", place() === "app" ? (plat ? plat.short_name : "Another app or website") + (plat?.services ? ` (${plat.services[service()]?.label})` : "") : "In person")}
+    ${row("Where", place() === "app" ? (plat ? plat.short_name : $("app-name").value || "Another app or website") + (plat?.services ? ` (${plat.services[service()]?.label})` : "") : "In person")}
     ${row("Location", [$("d-place").value, coords && `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`].filter(Boolean).join(" · "))}
     ${row("What happened", typeLabels.join(", "))}
-    ${row("The person is", victimLabels.join(", "))}
+    ${row("The person is", affectedText())}
     ${row("Confirmed", yes.join(" · "))}
     ${row("Files", files.length ? `${files.length} added` : "")}
   </dl><button type="button" class="btn ghost small" data-go-step="1">Change answers</button>`;
   $("summary").querySelector("[data-go-step]").addEventListener("click", () => goTo(1));
+}
+
+// "A woman, Someone else: a 74-year-old man" for the summary and the complaints.
+function affectedText() {
+  return pack.victims.filter((v) => checked("victim").includes(v.id))
+    .map((v) => (v.id === "other" ? ($("affected").value.trim() || "Someone else") : v.label)).join(", ");
 }
 
 // ---------- Location ----------
@@ -236,6 +245,8 @@ function loadExample(id) {
   x.victims.forEach((v) => (document.querySelector(`input[name="victim"][value="${v}"]`).checked = true));
   Object.entries(x.answers).forEach(([q, v]) => { const el = document.querySelector(`input[name="q"][value="${q}"]`); if (el) el.checked = v; });
   const d = x.details;
+  $("affected").value = x.affected || "";
+  $("app-name").value = x.appName || "";
   const set = { "d-date": d.date, "d-time": d.time, "d-place": d.place, "d-reference": d.reference, "d-other": d.otherPerson, "d-what": d.whatHappened, "d-witnesses": d.witnesses, "d-ticket": d.ticket, "d-name": d.yourName, "d-contact": d.contact };
   Object.entries(set).forEach(([k, v]) => ($(k).value = v || ""));
   setCoords(null);
@@ -255,6 +266,7 @@ function details() {
     date: v("d-date"), time: v("d-time"), place: v("d-place"), coords, reference: v("d-reference"), otherPerson: v("d-other"),
     whatHappened: age ? `${what}${what ? "\n\n" : ""}The child is ${age} years old.` : what,
     witnesses: v("d-witnesses"), ticket: v("d-ticket"), yourName: v("d-name"), contact: v("d-contact"),
+    appName: platformId() === "other" ? v("app-name") : "", affected: affectedText(),
     reviewer: checked("reviewer")[0], lawyerName: v("d-lawyer"), lawyerEnrolment: v("d-enrol"),
   };
 }
@@ -263,8 +275,8 @@ $("go").addEventListener("click", () => {
   for (const n of [1, 2, 6]) if (!validate(n)) { if (n !== 6) goTo(n); return showError($("error").textContent); }
   const report = buildReport({ pack, platform: platform(), place: place(), types: checked("type"), victims: checked("victim"), answers: answers(), service: service() });
   const d = details();
-  last = { report, details: d, drafts: drafts(report, d) };
-  render(last);
+  last = { report, details: d, chosen: new Set(report.laws.map((l) => l.ref)), custom: [] };
+  regen();
   $("form").hidden = true;
   $("result").hidden = false;
   $("r-title").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -286,8 +298,35 @@ function actionsFor(r, dr) {
   return btns.filter(Boolean).join(" ");
 }
 
+// The laws the person keeps ticked (plus any they typed) go into every complaint.
+function chosenLaws() {
+  return [...pack.laws.filter((l) => last.chosen.has(l.ref)), ...last.custom.map((t) => ({ ref: t, title: t, custom: true }))];
+}
+function regen() {
+  last.details.laws = chosenLaws();
+  last.drafts = drafts(last.report, last.details);
+  const y = window.scrollY;
+  render(last);
+  window.scrollTo(0, y);
+}
+
+function lawRow(l, on) {
+  return `<li><label class="lawpick"><input type="checkbox" data-law="${esc(l.ref)}"${on ? " checked" : ""}>
+    <span><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(earlier ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</span></label></li>`;
+}
+
 function render({ report, drafts: dr }) {
-  const lawItems = report.laws.map((l) => `<li><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(earlier ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</li>`).join("");
+  const matched = new Set(report.laws.map((l) => l.ref));
+  const lawItems = report.laws.map((l) => lawRow(l, last.chosen.has(l.ref))).join("");
+  const more = pack.laws.filter((l) => !matched.has(l.ref));
+  const lawPicker = `
+    ${lawItems ? `<ul class="lawlist">${lawItems}</ul>` : "<p>No specific section matched your answers. You can add one below.</p>"}
+    ${last.custom.length ? `<ul class="lawlist">${last.custom.map((t, i) => `<li><label class="lawpick"><input type="checkbox" checked data-custom="${i}"><span>${esc(t)} <span class="muted">(added by you)</span></span></label></li>`).join("")}</ul>` : ""}
+    <details class="morelaws"><summary>Add other laws (optional)</summary>
+      <ul class="lawlist">${more.map((l) => lawRow(l, last.chosen.has(l.ref))).join("")}</ul>
+      <div class="row"><input id="custom-law" class="grow" placeholder="Or type a law or section, e.g. BNS 85 (cruelty by husband or relatives)"><button type="button" class="btn ghost small" id="add-law">Add</button></div>
+    </details>
+    <p class="muted small">Only the ticked laws go into your complaints.</p>`;
   const routeItems = report.routes.map((r, i) => `
     <li class="route${r.id === "emergency" ? " urgent" : ""}">
       <h4><span class="rnum">${i + 1}</span> ${esc(r.title)}</h4>
@@ -308,7 +347,7 @@ function render({ report, drafts: dr }) {
     ${report.emergency ? '<p class="emergency inline"><strong>Someone is in danger: call 112 first.</strong> Everything below can wait.</p>' : ""}
     <p class="pill soft">${reviewed}</p>
     <article class="pack"><h3>What the law may say</h3>
-      ${lawItems ? `<ul>${lawItems}</ul>` : "<p>No specific section matched your answers. The routes below still apply.</p>"}
+      ${lawPicker}
       ${report.notes.map((n) => `<p class="check-note">${esc(n)}</p>`).join("")}
       <p class="muted">These sections <em>may</em> apply. Only the police and courts decide what an offence is. Old IPC numbers are shown because many people still use them.</p></article>
     ${rules}
@@ -326,6 +365,19 @@ function render({ report, drafts: dr }) {
     <article class="pack"><h3>Keep your evidence safe</h3>
       <p>${esc(report.evidence.law)}</p><ul>${report.evidence.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></article>`;
 
+  $("out").querySelectorAll("[data-law]").forEach((c) => c.addEventListener("change", () => {
+    c.checked ? last.chosen.add(c.dataset.law) : last.chosen.delete(c.dataset.law);
+    const open = c.closest(".morelaws")?.open;
+    regen();
+    if (open) $("out").querySelector(".morelaws").open = true;
+  }));
+  $("out").querySelectorAll("[data-custom]").forEach((c) => c.addEventListener("change", () => { last.custom.splice(Number(c.dataset.custom), 1); regen(); }));
+  $("add-law").addEventListener("click", () => {
+    const t = $("custom-law").value.trim();
+    if (!t) return;
+    last.custom.push(t);
+    regen();
+  });
   const textOf = (k) => `${dr[k].subject}\n\n${dr[k].body}`;
   const flash = (b, msg) => { const t = b.textContent; b.textContent = msg; setTimeout(() => (b.textContent = t), 1600); };
   $("out").querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => { await copy(textOf(b.dataset.copy)); flash(b, "✓ Copied"); }));
@@ -364,11 +416,11 @@ function packHtml(data, imgSrc) {
   <h1>Evidence pack</h1>
   <p class="small">Made with Haq on ${esc(new Date().toLocaleString())}. Haq shows legal information as per law; it is not legal advice.</p>
   <h2>Incident</h2>
-  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", victims)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Coordinates", d.coords && `${d.coords.lat.toFixed(6)}, ${d.coords.lng.toFixed(6)} (${mapsLink(d.coords)})`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : "Self")}</table>
+  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", d.affected || victims)}${row("App or website", d.appName)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Coordinates", d.coords && `${d.coords.lat.toFixed(6)}, ${d.coords.lng.toFixed(6)} (${mapsLink(d.coords)})`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : "Self")}</table>
   ${d.whatHappened ? `<h2>What happened</h2><p class="pre">${esc(d.whatHappened)}</p>` : ""}
   ${yes ? `<h2>Facts confirmed</h2><ul>${yes}</ul>` : ""}
   <h2>Laws that may apply</h2>
-  <ul>${report.laws.map((l) => `<li>${esc(l.ref)}${l.old ? ` (earlier ${esc(l.old)})` : ""}: ${esc(l.title)}</li>`).join("") || "<li>None matched the answers given.</li>"}</ul>
+  <ul>${chosenLaws().map((l) => `<li>${l.custom ? esc(l.title) : `${esc(l.ref)}${l.old ? ` (earlier ${esc(l.old)})` : ""}: ${esc(l.title)}`}</li>`).join("") || "<li>None chosen.</li>"}</ul>
   <h2>Files and fingerprints</h2>
   <p class="small">A SHA-256 fingerprint changes if even one byte of a file changes. Recompute it on the original file to show it is unchanged. In court, electronic records need a certificate under Section 63 of the Bharatiya Sakshya Adhiniyam.</p>
   <table><tr><th>File</th><th>Added</th><th>SHA-256</th></tr>${data.files.map((f) => `<tr><td>${esc(f.name)}<br><span class="small">${esc(f.type)}, ${f.size} bytes, modified ${esc(f.modified.toLocaleString())}</span></td><td>${esc(f.added.toLocaleString())}</td><td class="hash">${f.sha256}</td></tr>`).join("") || '<tr><td colspan="3">No files added.</td></tr>'}</table>

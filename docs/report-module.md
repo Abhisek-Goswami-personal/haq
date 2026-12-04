@@ -12,12 +12,12 @@ The Report module helps someone who faced abuse turn it into proof and a clear r
 | --- | --- |
 | 1. Where | In person, or on an app. For an app, they pick it from the list: Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, or another app. The platform's rules, grievance officer and deadline appear at once. For in-person abuse and for rides and deliveries, they can add the location with **Use my current location** or by pasting a Google Maps link. |
 | 2. What | Sexual harassment or abuse, physical fight or assault, verbal abuse or threats, online bullying, or something else (with a description). More than one can be chosen. |
-| 3. Who | Whether the person is a woman, a child under 18, a transgender person, or was targeted for being LGBTQ+. Then quick yes/no questions: danger, threats, injury, weapon, being blocked, repeated contact, private images, false claims, public place. |
+| 3. Who | Anyone, a woman, a child under 18, a transgender person, someone targeted for being LGBTQ+, or someone else (described in a box). Then quick yes/no questions: danger, threats, injury, weapon, being blocked, repeated contact, private images, false claims, public place. |
 | 4. Details | Date, time, references, the person involved, what happened, witnesses. Every box shows an example. |
 | 5. Proof | Files get a SHA-256 fingerprint on the device. |
 | 6. Review | "I reviewed it myself" or "A lawyer reviewed it" (with the lawyer's name and, optionally, Bar enrolment number), and a confirmation that the details are true. |
 
-A panel beside the steps (at the top on phones) shows **the laws that may apply**, updating with every answer. **Try an example** fills in a sample case, which is useful for testing and for seeing what a finished report looks like.
+A panel beside the steps (at the top on phones) shows **the laws that may apply**, updating with every answer. On the route page, each law has a tick box: untick any that don't fit, add others from the full list, or type a section yourself. Only the ticked laws go into the complaints. **Try an example** fills in a sample case, which is useful for testing and for seeing what a finished report looks like.
 
 ## How the route is sent
 

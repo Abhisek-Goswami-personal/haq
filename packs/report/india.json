@@ -3,92 +3,563 @@
   "name": "Report abuse (India)",
   "module": "report",
   "jurisdiction": "IN",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "status": "community-draft",
   "review": {
-    "reviewed_by": "Abhisek Goswami",
-    "reviewer_type": "self",
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
     "credential": "",
     "date": "2026-12-04"
   },
   "places": [
-    {"id": "in_person", "label": "In person", "hint": "On the street, at home, at work, in a shop, bus or any public or private place"},
-    {"id": "app", "label": "On an app or website", "hint": "Social media, or during a ride or delivery booked on an app"}
+    {
+      "id": "in_person",
+      "label": "In person",
+      "hint": "On the street, at home, at work, in a shop, bus or any public or private place"
+    },
+    {
+      "id": "app",
+      "label": "On an app or website",
+      "hint": "Social media, or during a ride or delivery booked on an app"
+    }
   ],
   "types": [
-    {"id": "sexual", "label": "Sexual harassment or abuse", "hint": "Unwanted touching, sexual remarks, gestures, requests, images or messages", "sample": "On the bus, a man pressed against me and touched me without consent. When I moved away he followed me and made sexual remarks."},
-    {"id": "physical", "label": "Physical fight or assault", "hint": "Hitting, pushing, grabbing, being blocked from leaving", "sample": "After an argument over the fare, the driver got out, pushed me and slapped me. I fell and hurt my wrist."},
-    {"id": "verbal", "label": "Verbal abuse or threats", "hint": "Insults, obscene words, shouting, threats to you or your family", "sample": "The delivery partner shouted obscene words at my mother at our door and threatened to come back and harm us."},
-    {"id": "online", "label": "Online bullying or harassment", "hint": "Abusive or sexual messages, posts, fake profiles, sharing private images, constant messaging", "sample": "A person I don't know sends me abusive and sexual messages every day from new accounts, after I blocked him twice."},
-    {"id": "other", "label": "Something else", "hint": "Describe it in your own words", "sample": "My neighbour keeps photographing me and my children over the wall and posts the photos in a local group with mocking captions."}
+    {
+      "id": "sexual",
+      "label": "Sexual harassment or abuse",
+      "hint": "Unwanted touching, sexual remarks, gestures, requests, images or messages",
+      "sample": "On the bus, a man pressed against me and touched me without consent. When I moved away he followed me and made sexual remarks."
+    },
+    {
+      "id": "physical",
+      "label": "Physical fight or assault",
+      "hint": "Hitting, pushing, grabbing, being blocked from leaving",
+      "sample": "After an argument over the fare, the driver got out, pushed me and slapped me. I fell and hurt my wrist."
+    },
+    {
+      "id": "verbal",
+      "label": "Verbal abuse or threats",
+      "hint": "Insults, obscene words, shouting, threats to you or your family",
+      "sample": "The delivery partner shouted obscene words at my mother at our door and threatened to come back and harm us."
+    },
+    {
+      "id": "online",
+      "label": "Online bullying or harassment",
+      "hint": "Abusive or sexual messages, posts, fake profiles, sharing private images, constant messaging",
+      "sample": "A person I don't know sends me abusive and sexual messages every day from new accounts, after I blocked him twice."
+    },
+    {
+      "id": "other",
+      "label": "Something else",
+      "hint": "Describe it in your own words",
+      "sample": "My neighbour keeps photographing me and my children over the wall and posts the photos in a local group with mocking captions."
+    }
   ],
   "victims": [
-    {"id": "woman", "label": "A woman"},
-    {"id": "child", "label": "A child (under 18)"},
-    {"id": "transgender", "label": "A transgender person"},
-    {"id": "lgbtq", "label": "Targeted for being LGBTQ+"}
+    {
+      "id": "anyone",
+      "label": "Anyone (any gender or age)"
+    },
+    {
+      "id": "woman",
+      "label": "A woman"
+    },
+    {
+      "id": "child",
+      "label": "A child (under 18)"
+    },
+    {
+      "id": "transgender",
+      "label": "A transgender person"
+    },
+    {
+      "id": "lgbtq",
+      "label": "Targeted for being LGBTQ+"
+    },
+    {
+      "id": "other",
+      "label": "Someone else (describe)"
+    }
   ],
   "questions": [
-    {"id": "in_danger", "text": "Is anyone in danger right now?"},
-    {"id": "threat", "text": "Did they threaten to harm the person, their family or property?"},
-    {"id": "injury", "text": "Was anyone injured?"},
-    {"id": "serious_injury", "text": "Was the injury serious (a fracture, a deep wound, lost teeth, or needed hospital care)?", "only_if": "injury"},
-    {"id": "weapon", "text": "Did they use a weapon or anything that could badly hurt someone?"},
-    {"id": "restrained", "text": "Did they block the person from leaving or going where they wanted?"},
-    {"id": "repeated", "text": "Did they keep following or contacting the person after being told to stop?"},
-    {"id": "images", "text": "Did they take, share or threaten to share private or intimate images?"},
-    {"id": "false_claims", "text": "Did they spread false statements about the person to others?"},
-    {"id": "public_place", "text": "Did it happen in or near a public place, such as a street, station or market?"}
+    {
+      "id": "in_danger",
+      "text": "Is anyone in danger right now?"
+    },
+    {
+      "id": "threat",
+      "text": "Did they threaten to harm the person, their family or property?"
+    },
+    {
+      "id": "injury",
+      "text": "Was anyone injured?"
+    },
+    {
+      "id": "serious_injury",
+      "text": "Was the injury serious (a fracture, a deep wound, lost teeth, or needed hospital care)?",
+      "only_if": "injury"
+    },
+    {
+      "id": "weapon",
+      "text": "Did they use a weapon or anything that could badly hurt someone?"
+    },
+    {
+      "id": "restrained",
+      "text": "Did they block the person from leaving or going where they wanted?"
+    },
+    {
+      "id": "repeated",
+      "text": "Did they keep following or contacting the person after being told to stop?"
+    },
+    {
+      "id": "images",
+      "text": "Did they take, share or threaten to share private or intimate images?"
+    },
+    {
+      "id": "false_claims",
+      "text": "Did they spread false statements about the person to others?"
+    },
+    {
+      "id": "public_place",
+      "text": "Did it happen in or near a public place, such as a street, station or market?"
+    }
   ],
   "laws": [
-    {"ref": "BNS 352", "old": "IPC 504", "title": "Intentional insult with intent to provoke breach of peace", "when": {"any": ["type:verbal", "type:online"]}, "note": "Rude or abusive words alone may not be enough: the insult must be likely to provoke a breach of peace."},
-    {"ref": "BNS 351", "old": "IPC 503, 506", "title": "Criminal intimidation (threats)", "when": {"all": ["q:threat"]}},
-    {"ref": "BNS 296", "old": "IPC 294", "title": "Obscene acts or words in or near a public place", "when": {"all": ["q:public_place"], "any": ["type:verbal", "type:sexual"]}},
-    {"ref": "BNS 115(2)", "old": "IPC 323", "title": "Voluntarily causing hurt", "when": {"any": ["type:physical", "q:injury"]}},
-    {"ref": "BNS 117(2)", "old": "IPC 325", "title": "Voluntarily causing grievous hurt", "when": {"all": ["q:serious_injury"]}},
-    {"ref": "BNS 118", "old": "IPC 324, 326", "title": "Hurt or grievous hurt by dangerous weapons or means", "when": {"all": ["q:weapon"], "any": ["type:physical", "q:injury"]}},
-    {"ref": "BNS 131", "old": "IPC 352", "title": "Assault or criminal force", "when": {"any": ["type:physical"]}},
-    {"ref": "BNS 126(2)", "old": "IPC 341", "title": "Wrongful restraint", "when": {"all": ["q:restrained"]}},
-    {"ref": "BNS 356", "old": "IPC 499, 500", "title": "Defamation", "when": {"all": ["q:false_claims"]}},
-    {"ref": "IT Act 66E", "title": "Capturing or publishing images of a person's private area without consent", "when": {"all": ["q:images"]}},
-    {"ref": "IT Act 67", "title": "Publishing or sending obscene material electronically", "when": {"all": ["type:sexual"], "any": ["type:online", "place:app"]}},
-    {"ref": "BNS 74", "old": "IPC 354", "title": "Assault or criminal force on a woman with intent to outrage her modesty", "when": {"all": ["victim:woman"], "any": ["type:sexual", "type:physical"]}, "note": "Applies when force was used with that intent."},
-    {"ref": "BNS 75", "old": "IPC 354A", "title": "Sexual harassment, including unwelcome physical contact and sexually coloured remarks", "when": {"all": ["victim:woman", "type:sexual"]}},
-    {"ref": "BNS 77", "old": "IPC 354C", "title": "Voyeurism", "when": {"all": ["victim:woman", "q:images"]}},
-    {"ref": "BNS 78", "old": "IPC 354D", "title": "Stalking, including monitoring a woman's online activity", "when": {"all": ["victim:woman", "q:repeated"]}},
-    {"ref": "BNS 79", "old": "IPC 509", "title": "Word, gesture or act intended to insult the modesty of a woman", "when": {"all": ["victim:woman"], "any": ["type:verbal", "type:sexual", "type:online"]}},
-    {"ref": "POCSO 7, 8", "title": "Sexual assault of a child (sexual contact)", "when": {"all": ["victim:child", "type:sexual"]}, "note": "POCSO protects every child under 18, of any gender. Anyone who knows of a sexual offence against a child must report it to the police or the Special Juvenile Police Unit (POCSO Section 19)."},
-    {"ref": "POCSO 11, 12", "title": "Sexual harassment of a child, including by electronic or digital means", "when": {"all": ["victim:child"], "any": ["type:sexual", "type:online"]}},
-    {"ref": "IT Act 67B", "title": "Material depicting children in sexually explicit acts", "when": {"all": ["victim:child", "q:images"]}},
-    {"ref": "JJ Act 75", "title": "Cruelty to a child by a person who has charge or control of the child", "when": {"all": ["victim:child"], "any": ["type:physical", "type:verbal"]}, "note": "Applies when the person has charge of the child, such as a parent, guardian, employer or staff of an institution."},
-    {"ref": "Transgender Persons Act 18(d)", "title": "Physical, sexual, verbal, emotional or economic abuse of a transgender person", "when": {"all": ["victim:transgender"]}, "note": "Punishable with 6 months to 2 years and a fine. Since 25 May 2026 the Act covers a narrower group of people (amended Section 2(k)), and the amendment is being challenged in the Supreme Court. The general laws listed here also apply."}
+    {
+      "ref": "BNS 352",
+      "old": "IPC 504",
+      "title": "Intentional insult with intent to provoke breach of peace",
+      "when": {
+        "any": [
+          "type:verbal",
+          "type:online"
+        ]
+      },
+      "note": "Rude or abusive words alone may not be enough: the insult must be likely to provoke a breach of peace."
+    },
+    {
+      "ref": "BNS 351",
+      "old": "IPC 503, 506",
+      "title": "Criminal intimidation (threats)",
+      "when": {
+        "all": [
+          "q:threat"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 296",
+      "old": "IPC 294",
+      "title": "Obscene acts or words in or near a public place",
+      "when": {
+        "all": [
+          "q:public_place"
+        ],
+        "any": [
+          "type:verbal",
+          "type:sexual"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 115(2)",
+      "old": "IPC 323",
+      "title": "Voluntarily causing hurt",
+      "when": {
+        "any": [
+          "type:physical",
+          "q:injury"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 117(2)",
+      "old": "IPC 325",
+      "title": "Voluntarily causing grievous hurt",
+      "when": {
+        "all": [
+          "q:serious_injury"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 118",
+      "old": "IPC 324, 326",
+      "title": "Hurt or grievous hurt by dangerous weapons or means",
+      "when": {
+        "all": [
+          "q:weapon"
+        ],
+        "any": [
+          "type:physical",
+          "q:injury"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 131",
+      "old": "IPC 352",
+      "title": "Assault or criminal force, including unwanted touching",
+      "when": {
+        "any": [
+          "type:physical",
+          "type:sexual"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 126(2)",
+      "old": "IPC 341",
+      "title": "Wrongful restraint",
+      "when": {
+        "all": [
+          "q:restrained"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 356",
+      "old": "IPC 499, 500",
+      "title": "Defamation",
+      "when": {
+        "all": [
+          "q:false_claims"
+        ]
+      }
+    },
+    {
+      "ref": "IT Act 66E",
+      "title": "Capturing or publishing images of a person's private area without consent",
+      "when": {
+        "all": [
+          "q:images"
+        ]
+      }
+    },
+    {
+      "ref": "IT Act 67",
+      "title": "Publishing or sending obscene material electronically",
+      "when": {
+        "all": [
+          "type:sexual"
+        ],
+        "any": [
+          "type:online",
+          "place:app"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 74",
+      "old": "IPC 354",
+      "title": "Assault or criminal force on a woman with intent to outrage her modesty",
+      "when": {
+        "all": [
+          "victim:woman"
+        ],
+        "any": [
+          "type:sexual",
+          "type:physical"
+        ]
+      },
+      "note": "Applies when force was used with that intent."
+    },
+    {
+      "ref": "BNS 75",
+      "old": "IPC 354A",
+      "title": "Sexual harassment, including unwelcome physical contact and sexually coloured remarks",
+      "when": {
+        "all": [
+          "victim:woman",
+          "type:sexual"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 77",
+      "old": "IPC 354C",
+      "title": "Voyeurism",
+      "when": {
+        "all": [
+          "victim:woman",
+          "q:images"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 78",
+      "old": "IPC 354D",
+      "title": "Stalking, including monitoring a woman's online activity",
+      "when": {
+        "all": [
+          "victim:woman",
+          "q:repeated"
+        ]
+      }
+    },
+    {
+      "ref": "BNS 79",
+      "old": "IPC 509",
+      "title": "Word, gesture or act intended to insult the modesty of a woman",
+      "when": {
+        "all": [
+          "victim:woman"
+        ],
+        "any": [
+          "type:verbal",
+          "type:sexual",
+          "type:online"
+        ]
+      }
+    },
+    {
+      "ref": "POCSO 7, 8",
+      "title": "Sexual assault of a child (sexual contact)",
+      "when": {
+        "all": [
+          "victim:child",
+          "type:sexual"
+        ]
+      },
+      "note": "POCSO protects every child under 18, of any gender. Anyone who knows of a sexual offence against a child must report it to the police or the Special Juvenile Police Unit (POCSO Section 19)."
+    },
+    {
+      "ref": "POCSO 11, 12",
+      "title": "Sexual harassment of a child, including by electronic or digital means",
+      "when": {
+        "all": [
+          "victim:child"
+        ],
+        "any": [
+          "type:sexual",
+          "type:online"
+        ]
+      }
+    },
+    {
+      "ref": "IT Act 67B",
+      "title": "Material depicting children in sexually explicit acts",
+      "when": {
+        "all": [
+          "victim:child",
+          "q:images"
+        ]
+      }
+    },
+    {
+      "ref": "JJ Act 75",
+      "title": "Cruelty to a child by a person who has charge or control of the child",
+      "when": {
+        "all": [
+          "victim:child"
+        ],
+        "any": [
+          "type:physical",
+          "type:verbal"
+        ]
+      },
+      "note": "Applies when the person has charge of the child, such as a parent, guardian, employer or staff of an institution."
+    },
+    {
+      "ref": "Transgender Persons Act 18(d)",
+      "title": "Physical, sexual, verbal, emotional or economic abuse of a transgender person",
+      "when": {
+        "all": [
+          "victim:transgender"
+        ]
+      },
+      "note": "Punishable with 6 months to 2 years and a fine. Since 25 May 2026 the Act covers a narrower group of people (amended Section 2(k)), and the amendment is being challenged in the Supreme Court. The general laws listed here also apply."
+    }
   ],
   "notes": [
-    {"when": {"all": ["victim:lgbtq"]}, "text": "India has no separate offence for abuse aimed at someone's sexual orientation. The general laws listed here protect everyone, and consensual same-sex relations between adults are not a crime (Navtej Singh Johar v. Union of India, 2018). Mention in your complaint if you were targeted for being LGBTQ+."},
-    {"when": {"all": ["type:sexual"], "none": ["victim:woman", "victim:child"]}, "text": "The BNS sections on sexual harassment and sexual assault protect women. For an adult man, the laws on hurt, assault, threats, obscene material and privacy listed here may still apply."},
-    {"when": {"all": ["victim:child"]}, "text": "If the child is in danger, call 112 or the child helpline 1098 (both connect to emergency services)."}
+    {
+      "when": {
+        "all": [
+          "victim:lgbtq"
+        ]
+      },
+      "text": "India has no separate offence for abuse aimed at someone's sexual orientation. The general laws listed here protect everyone, and consensual same-sex relations between adults are not a crime (Navtej Singh Johar v. Union of India, 2018). Mention in your complaint if you were targeted for being LGBTQ+."
+    },
+    {
+      "when": {
+        "all": [
+          "type:sexual"
+        ],
+        "none": [
+          "victim:woman",
+          "victim:child"
+        ]
+      },
+      "text": "The BNS sections on sexual harassment and sexual assault protect women. For an adult man, the laws on hurt, assault, threats, obscene material and privacy listed here may still apply."
+    },
+    {
+      "when": {
+        "all": [
+          "victim:child"
+        ]
+      },
+      "text": "If the child is in danger, call 112 or the child helpline 1098 (both connect to emergency services)."
+    }
   ],
   "routes": {
-    "emergency": {"title": "Call 112 now", "when": {"all": ["q:in_danger"]}, "text": "112 is India's emergency number for police, fire and ambulance. Get safe first; everything else can wait.", "phone": "112", "action": "phone"},
-    "child_helpline": {"title": "Call the child helpline 1098", "when": {"all": ["victim:child"]}, "text": "A 24x7 helpline for children in danger or distress. It is linked to the 112 emergency system and the District Child Protection Unit.", "phone": "1098", "action": "phone"},
-    "medical": {"title": "Get medical care, and a medical record", "when": {"any": ["q:injury", "type:sexual"]}, "text": "See a doctor as soon as you can and ask for the injuries to be recorded; the record helps a complaint. Every hospital, public or private, must give free first aid and treatment to victims of rape, sexual offences against children and acid attacks (BNSS Section 397).", "action": "info"},
-    "women_helpline": {"title": "Call the Women Helpline 181", "when": {"all": ["victim:woman"]}, "text": "24x7 help for women facing violence, linked to the police, hospitals, legal aid and One Stop Centres, which give medical, legal, counselling and shelter support under one roof. Available in every state and UT except West Bengal.", "phone": "181", "action": "phone"},
-    "platform_report": {"title": "Report it on the platform", "when": {"all": ["place:app"]}, "text": "Use the platform's own report option first and save the ticket or reference number.", "action": "steps"},
-    "platform_grievance": {"title": "Write to the platform's grievance officer", "when": {"all": ["place:app"]}, "text": "If the report is closed without action, escalate to the platform's grievance officer in India with your ticket number and evidence pack.", "deadline_intermediary": "The grievance officer must acknowledge within 24 hours and resolve within 7 days (IT Rules 2021, Rule 3(2), as amended from 20 February 2026). Complaints about intimate or morphed images of a person must be acted on within 2 hours.", "deadline_ecommerce": "The grievance officer must acknowledge within 48 hours and resolve within one month (Consumer Protection (E-Commerce) Rules 2020, Rule 4(5)).", "officer_list": "https://gac.gov.in/Home/getSSMIOfficerList", "action": "email"},
-    "gac": {"title": "Appeal to the Grievance Appellate Committee", "when": {"all": ["place:app", "platform:intermediary"]}, "text": "If the grievance officer does not reply, or you disagree with the decision, appeal online.", "deadline": "Appeal within 30 days of the grievance officer's decision or of the date a reply was due.", "url": "https://gac.gov.in/", "action": "portal"},
-    "cybercrime": {"title": "Report on the National Cyber Crime Reporting Portal", "when": {"any": ["type:online", "platform:intermediary", "q:images"]}, "text": "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930.", "url": "https://cybercrime.gov.in/", "phone": "1930", "action": "portal"},
-    "ncw": {"title": "Complain to the National Commission for Women", "when": {"all": ["victim:woman"]}, "text": "Register a complaint online, or call the 24x7 NCW helpline.", "url": "https://ncwapps.nic.in/onlinecomplaintsv2/", "phone": "14490", "action": "portal"},
-    "police": {"title": "File a police complaint", "text": "Complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR), which must be signed within 3 days to be taken on record (BNSS Section 173). Take the printed complaint with you and ask for a copy of what is recorded.", "action": "pdf"},
-    "consumer": {"title": "Raise it as a consumer complaint", "when": {"all": ["platform:ecommerce"]}, "text": "For a paid service such as a ride or a delivery, you can also contact the National Consumer Helpline.", "url": "https://consumerhelpline.gov.in/", "phone": "1915", "action": "portal"},
-    "legal_aid": {"title": "Get free legal help", "text": "Free government legal aid is available to many people, including all women and children and members of the transgender community in many states. Call NALSA or apply online.", "url": "https://nalsa.gov.in/lsams", "phone": "15100", "action": "portal"}
+    "emergency": {
+      "title": "Call 112 now",
+      "when": {
+        "all": [
+          "q:in_danger"
+        ]
+      },
+      "text": "112 is India's emergency number for police, fire and ambulance. Get safe first; everything else can wait.",
+      "phone": "112",
+      "action": "phone"
+    },
+    "child_helpline": {
+      "title": "Call the child helpline 1098",
+      "when": {
+        "all": [
+          "victim:child"
+        ]
+      },
+      "text": "A 24x7 helpline for children in danger or distress. It is linked to the 112 emergency system and the District Child Protection Unit.",
+      "phone": "1098",
+      "action": "phone"
+    },
+    "medical": {
+      "title": "Get medical care, and a medical record",
+      "when": {
+        "any": [
+          "q:injury",
+          "type:sexual"
+        ]
+      },
+      "text": "See a doctor as soon as you can and ask for the injuries to be recorded; the record helps a complaint. Every hospital, public or private, must give free first aid and treatment to victims of rape, sexual offences against children and acid attacks (BNSS Section 397).",
+      "action": "info"
+    },
+    "women_helpline": {
+      "title": "Call the Women Helpline 181",
+      "when": {
+        "all": [
+          "victim:woman"
+        ]
+      },
+      "text": "24x7 help for women facing violence, linked to the police, hospitals, legal aid and One Stop Centres, which give medical, legal, counselling and shelter support under one roof. Available in every state and UT except West Bengal.",
+      "phone": "181",
+      "action": "phone"
+    },
+    "platform_report": {
+      "title": "Report it on the platform",
+      "when": {
+        "all": [
+          "place:app"
+        ]
+      },
+      "text": "Use the platform's own report option first and save the ticket or reference number.",
+      "action": "steps"
+    },
+    "platform_grievance": {
+      "title": "Write to the platform's grievance officer",
+      "when": {
+        "all": [
+          "place:app"
+        ]
+      },
+      "text": "If the report is closed without action, escalate to the platform's grievance officer in India with your ticket number and evidence pack.",
+      "deadline_intermediary": "The grievance officer must acknowledge within 24 hours and resolve within 7 days (IT Rules 2021, Rule 3(2), as amended from 20 February 2026). Complaints about intimate or morphed images of a person must be acted on within 2 hours.",
+      "deadline_ecommerce": "The grievance officer must acknowledge within 48 hours and resolve within one month (Consumer Protection (E-Commerce) Rules 2020, Rule 4(5)).",
+      "officer_list": "https://gac.gov.in/Home/getSSMIOfficerList",
+      "action": "email"
+    },
+    "gac": {
+      "title": "Appeal to the Grievance Appellate Committee",
+      "when": {
+        "all": [
+          "place:app",
+          "platform:intermediary"
+        ]
+      },
+      "text": "If the grievance officer does not reply, or you disagree with the decision, appeal online.",
+      "deadline": "Appeal within 30 days of the grievance officer's decision or of the date a reply was due.",
+      "url": "https://gac.gov.in/",
+      "action": "portal"
+    },
+    "cybercrime": {
+      "title": "Report on the National Cyber Crime Reporting Portal",
+      "when": {
+        "any": [
+          "type:online",
+          "platform:intermediary",
+          "q:images"
+        ]
+      },
+      "text": "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930.",
+      "url": "https://cybercrime.gov.in/",
+      "phone": "1930",
+      "action": "portal"
+    },
+    "ncw": {
+      "title": "Complain to the National Commission for Women",
+      "when": {
+        "all": [
+          "victim:woman"
+        ]
+      },
+      "text": "Register a complaint online, or call the 24x7 NCW helpline.",
+      "url": "https://ncwapps.nic.in/onlinecomplaintsv2/",
+      "phone": "14490",
+      "action": "portal"
+    },
+    "police": {
+      "title": "File a police complaint",
+      "text": "Complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR), which must be signed within 3 days to be taken on record (BNSS Section 173). Take the printed complaint with you and ask for a copy of what is recorded.",
+      "action": "pdf"
+    },
+    "consumer": {
+      "title": "Raise it as a consumer complaint",
+      "when": {
+        "all": [
+          "platform:ecommerce"
+        ]
+      },
+      "text": "For a paid service such as a ride or a delivery, you can also contact the National Consumer Helpline.",
+      "url": "https://consumerhelpline.gov.in/",
+      "phone": "1915",
+      "action": "portal"
+    },
+    "legal_aid": {
+      "title": "Get free legal help",
+      "text": "Free government legal aid is available to many people, including all women and children and members of the transgender community in many states. Call NALSA or apply online.",
+      "url": "https://nalsa.gov.in/lsams",
+      "phone": "15100",
+      "action": "portal"
+    }
   },
-  "route_order": ["emergency", "child_helpline", "medical", "women_helpline", "platform_report", "platform_grievance", "gac", "cybercrime", "ncw", "police", "consumer", "legal_aid"],
+  "route_order": [
+    "emergency",
+    "child_helpline",
+    "medical",
+    "women_helpline",
+    "platform_report",
+    "platform_grievance",
+    "gac",
+    "cybercrime",
+    "ncw",
+    "police",
+    "consumer",
+    "legal_aid"
+  ],
   "legal_aid": {
     "name": "NALSA free legal aid",
     "phone": "15100",
     "apply_url": "https://nalsa.gov.in/lsams",
     "info_url": "https://nalsa.gov.in/",
-    "eligible": ["Women and children", "Members of Scheduled Castes and Scheduled Tribes", "Persons with disabilities", "Victims of trafficking, disasters or ethnic violence", "Industrial workers and people in custody", "People with income below the limit set by their state"]
+    "eligible": [
+      "Women and children",
+      "Members of Scheduled Castes and Scheduled Tribes",
+      "Persons with disabilities",
+      "Victims of trafficking, disasters or ethnic violence",
+      "Industrial workers and people in custody",
+      "People with income below the limit set by their state"
+    ]
   },
   "evidence": {
     "law": "Electronic records such as screenshots and chats are accepted in court with a certificate under Section 63 of the Bharatiya Sakshya Adhiniyam (BSA), which replaced Section 65B of the Evidence Act. Keep the original files and devices.",
@@ -103,16 +574,46 @@
     ]
   },
   "sources": [
-    {"title": "Bharatiya Nyaya Sanhita, 2023 (India Code)", "url": "https://www.indiacode.nic.in/handle/123456789/20062"},
-    {"title": "BNS and IPC corresponding sections (UP Police)", "url": "https://uppolice.gov.in/site/writereaddata/siteContent/Three%20New%20Major%20Acts/202406281710564823BNS_IPC_Comparative.pdf"},
-    {"title": "Protection of Children from Sexual Offences Act, 2012 (Ministry of WCD)", "url": "https://wcd.nic.in/sites/default/files/POCSO%20Act,%202012.pdf"},
-    {"title": "Transgender Persons (Protection of Rights) Act, 2019, as amended in 2026 (India Code)", "url": "https://www.indiacode.nic.in/bitstream/123456789/13091/1/A2019-40.pdf"},
-    {"title": "IT Rules 2021 amendment of February 2026 (grievance timelines)", "url": "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026"},
-    {"title": "Grievance officers of significant social media intermediaries (GAC)", "url": "https://gac.gov.in/Home/getSSMIOfficerList"},
-    {"title": "Women Helpline 181 (myScheme)", "url": "https://www.myscheme.gov.in/schemes/whl-181"},
-    {"title": "Child Helpline 1098 and ERSS-112 (Lok Sabha answer)", "url": "https://eparlib.sansad.in/bitstream/123456789/3019393/1/AU1053_iVvXp2.pdf"},
-    {"title": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in/"},
-    {"title": "NALSA legal aid", "url": "https://nalsa.gov.in/"}
+    {
+      "title": "Bharatiya Nyaya Sanhita, 2023 (India Code)",
+      "url": "https://www.indiacode.nic.in/handle/123456789/20062"
+    },
+    {
+      "title": "BNS and IPC corresponding sections (UP Police)",
+      "url": "https://uppolice.gov.in/site/writereaddata/siteContent/Three%20New%20Major%20Acts/202406281710564823BNS_IPC_Comparative.pdf"
+    },
+    {
+      "title": "Protection of Children from Sexual Offences Act, 2012 (Ministry of WCD)",
+      "url": "https://wcd.nic.in/sites/default/files/POCSO%20Act,%202012.pdf"
+    },
+    {
+      "title": "Transgender Persons (Protection of Rights) Act, 2019, as amended in 2026 (India Code)",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/13091/1/A2019-40.pdf"
+    },
+    {
+      "title": "IT Rules 2021 amendment of February 2026 (grievance timelines)",
+      "url": "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026"
+    },
+    {
+      "title": "Grievance officers of significant social media intermediaries (GAC)",
+      "url": "https://gac.gov.in/Home/getSSMIOfficerList"
+    },
+    {
+      "title": "Women Helpline 181 (myScheme)",
+      "url": "https://www.myscheme.gov.in/schemes/whl-181"
+    },
+    {
+      "title": "Child Helpline 1098 and ERSS-112 (Lok Sabha answer)",
+      "url": "https://eparlib.sansad.in/bitstream/123456789/3019393/1/AU1053_iVvXp2.pdf"
+    },
+    {
+      "title": "National Cyber Crime Reporting Portal",
+      "url": "https://cybercrime.gov.in/"
+    },
+    {
+      "title": "NALSA legal aid",
+      "url": "https://nalsa.gov.in/"
+    }
   ],
   "watch": [
     "https://www.indiacode.nic.in/bitstream/123456789/13091/1/A2019-40.pdf",

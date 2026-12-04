@@ -2,7 +2,7 @@
 
 **Free legal and compliance information as per law. Not legal advice.**
 
-Haq ("your right") bridges people to the rights, help and authorities that already exist. It is free, open source and private: everything runs on your device, and nothing you type or add is sent anywhere.
+Haq: your right, your data. Haq ("haq" means "right") bridges people to the rights, help and authorities that already exist. It is free, open source and private: everything runs on your device, and nothing you type or add is sent anywhere.
 
 **[Open Haq](https://haq.abhisek-goswami.com)** · **[Docs](https://abhisek-goswami.com/haq/)** · [Changelog](CHANGELOG.md) · [Disclaimer](DISCLAIMER.md)
 

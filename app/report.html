@@ -18,7 +18,7 @@
   <div class="wrap">
     <div class="topbar">
       <p class="brand notranslate"><a href="./" class="home"><span class="mark" aria-hidden="true">ह</span> Haq</a> <span class="tag" data-i18n="tag.report">Report · India</span></p>
-      <div class="langbar" id="langbar"></div>
+      <div class="topright"><a class="btn ghost small community" href="community.html" data-i18n="nav.community">💬 Community</a><div class="langbar" id="langbar"></div></div>
     </div>
     <p class="lede">Turn what happened into proof and a clear route. <strong>Everything stays on this device.</strong> Nothing is sent anywhere, and closing the page clears it.</p>
     <div class="example-bar">
@@ -46,6 +46,9 @@
         <div id="platform-wrap" hidden>
           <label class="field" for="platform">Which app or website?
             <select id="platform"></select>
+          </label>
+          <label class="field" id="app-name-wrap" hidden>Name of the app or website
+            <input id="app-name" placeholder="e.g. Swiggy, Ola, Snapchat, X (Twitter)">
           </label>
           <div id="platform-card" class="platform-card" aria-live="polite"></div>
           <div id="services-wrap" hidden>
@@ -86,6 +89,9 @@
         <h2 id="t3"><span class="num">3</span> <span data-i18n="report.s2">A few quick questions</span></h2>
         <h3 class="sub">The person it happened to is… <span class="opt">choose any</span></h3>
         <div id="victims" class="chips" role="group" aria-label="Who it happened to"></div>
+        <label class="field" id="affected-wrap" hidden>Describe the person
+          <input id="affected" placeholder="e.g. A 74-year-old man living alone, or a person with a disability">
+        </label>
         <label class="field narrow" id="age-wrap" hidden>Child's age (optional)
           <input id="child-age" type="number" min="0" max="17" inputmode="numeric" placeholder="e.g. 15">
         </label>
@@ -179,7 +185,7 @@
 <footer class="wrap foot">
   <p id="pack-review"></p>
   <p id="rules-status"></p>
-  <p>Haq is free and open source (MIT). <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">Source and rule packs on GitHub</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+  <p>Haq is free and open source (MIT). <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">Source and rule packs on GitHub</a> · <a href="community.html">Community</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="report.js"></script>
 <script type="module" src="common.js"></script>

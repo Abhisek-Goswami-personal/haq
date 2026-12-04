@@ -77,13 +77,13 @@ VERIFIED_BY = {"lawyer", "legal-aid"}
 
 
 def review_label(pack: dict) -> str:
-    """Human-readable review line, for example 'Abhisek Goswami (self-review), 2026-12-04'."""
+    """Human-readable review line. Only a lawyer or legal-aid review is shown as a review."""
     r = pack.get("review") or {}
-    if not r.get("reviewed_by"):
-        return "Not yet reviewed"
-    kind = REVIEWER_TYPES.get(r.get("reviewer_type", ""), r.get("reviewer_type", ""))
-    cred = f", {r['credential']}" if r.get("credential") else ""
-    return f"Reviewed by {r['reviewed_by']} ({kind}{cred}), {r.get('date', 'date unknown')}"
+    if r.get("reviewer_type") in VERIFIED_BY:
+        cred = f", {r['credential']}" if r.get("credential") else ""
+        return f"Reviewed by {r['reviewed_by']} ({REVIEWER_TYPES[r['reviewer_type']]}{cred}), {r.get('date', 'date unknown')}"
+    date = f" (last checked {r['date']})" if r.get("date") else ""
+    return f"Written from official sources; not yet reviewed by a lawyer{date}"
 
 
 def check_rule(rule: dict, sents: list[str]) -> dict:

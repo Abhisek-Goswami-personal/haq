@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0: first stable release (2026-12-04)
+
+- Name: **Haq: your right, your data**.
+- Community page with links to GitHub Discussions (questions, ideas, general), issues, reviewing and translating, plus a clear warning not to post personal cases publicly. A Community button on every page.
+- Report: "Anyone (any gender or age)" and "Someone else (describe)" options for who it happened to; a name box for "Another app or website".
+- Report: choose the laws. Tick or untick each matched law, add others from the full list, or type your own section; only the ticked laws go into the complaints and the evidence pack.
+- Report: 14 example cases, including LinkedIn, Facebook impersonation, morphed images, school bullying, a man harassed at work, a gay couple attacked, an elderly man threatened and Uber Eats.
+- Laws: unwanted touching of anyone now shows BNS 131 (criminal force).
+- Review line: packs no longer name a person as reviewer. Until a lawyer or legal aid service reviews a pack, Haq says "Written from official sources; not yet reviewed by a lawyer", so nobody mistakes it for a legal review.
+- Service worker loads fresh files when online, so updates never mix old and new files.
+- Includes everything in 0.4.0.
+
 ## 0.4.0: Report anywhere, six platforms, LGBTQ+ and children (2026-12-04)
 
 - **Report rebuilt as six steps** (Where, What, Who, Details, Proof, Review) with a live panel of the laws that may apply.

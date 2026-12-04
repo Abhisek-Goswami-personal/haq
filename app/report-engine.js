@@ -167,7 +167,8 @@ function facts(report, d) {
     line("Date and time", [d.date, d.time].filter(Boolean).join(" ")) +
     line("Place", d.place) +
     line("Location coordinates", loc) +
-    line("App or platform", report.platformName && `${report.platformName}${report.service ? ` (${report.service.label})` : ""}`) +
+    line("App or platform", (report.platformName && `${report.platformName}${report.service ? ` (${report.service.label})` : ""}`) || d.appName) +
+    line("The person affected", d.affected) +
     line("Trip, order, profile or message reference", d.reference) +
     line("Person involved", d.otherPerson) +
     line("Witnesses", d.witnesses)
@@ -183,7 +184,9 @@ function reviewLine(d) {
 
 export function drafts(report, d = {}) {
   const what = (d.whatHappened || "[Describe what happened, in your own words]").trim();
-  const laws = report.laws.map((l) => `${l.ref}${l.old ? ` (earlier ${l.old})` : ""}: ${l.title}`).join("\n");
+  // The person can untick laws or add their own; only the chosen ones go into the complaints.
+  const chosen = d.laws || report.laws;
+  const laws = chosen.map((l) => (l.custom ? l.title : `${l.ref}${l.old ? ` (earlier ${l.old})` : ""}: ${l.title}`)).join("\n");
   const ticket = d.ticket ? `My earlier report reference is ${d.ticket}.\n\n` : "";
   const name = d.yourName || "[Your name]";
   const contact = d.contact ? `Contact: ${d.contact}` : "[Your phone number and address]";
@@ -247,6 +250,54 @@ export const EXAMPLES = [
     place: "app", platform: "zomato", types: ["verbal"], victims: ["lgbtq"],
     answers: { threat: true },
     details: { yourName: "Rahul", contact: "98xxxxxx58", date: "2026-12-02", time: "22:05", place: "My building gate, Koramangala 5th Block, Bengaluru", reference: "Zomato order ID 51230987", otherPerson: "Delivery partner shown in the app as 'Suresh'", witnesses: "Building security", ticket: "Zomato chat reference 88213", whatHappened: "When my partner and I collected the order together, the delivery partner used slurs about us being gay and said he knew where we lived and would come back." },
+  },
+  {
+    id: "linkedin-recruiter", label: "LinkedIn recruiter sent sexual messages",
+    place: "app", platform: "linkedin", types: ["online", "sexual"], victims: ["woman"],
+    answers: { repeated: true },
+    details: { yourName: "Neha Kapoor", contact: "98xxxxxx71", date: "2026-11-20", time: "23:10", place: "LinkedIn messages", reference: "linkedin.com/in/fake-recruiter-xyz", otherPerson: "Person claiming to be a recruiter at a staffing firm", witnesses: "", ticket: "LinkedIn report 2291", whatHappened: "After I applied for a job, a 'recruiter' sent me sexual comments about my profile photo and asked to meet at a hotel for the 'interview'. He kept messaging after I said no." },
+  },
+  {
+    id: "facebook-fake-profile", label: "Fake Facebook profile spreading lies",
+    place: "app", platform: "facebook", types: ["online"], victims: ["anyone"],
+    answers: { false_claims: true, repeated: true },
+    details: { yourName: "Suresh Iyer", contact: "98xxxxxx83", date: "2026-11-18", time: "", place: "Facebook", reference: "facebook.com/profile-impersonating-me", otherPerson: "Unknown; profile uses my name and photos", witnesses: "Friends who received the messages", ticket: "", whatHappened: "Someone made a profile with my name and photos and is messaging my friends and customers that I cheat people. Several have stopped dealing with me." },
+  },
+  {
+    id: "morphed-images", label: "Morphed photos of a woman shared online",
+    place: "app", platform: "instagram", types: ["online", "sexual"], victims: ["woman"],
+    answers: { images: true, threat: true },
+    details: { yourName: "Ananya", contact: "98xxxxxx94", date: "2026-11-27", time: "08:00", place: "Instagram stories and DMs", reference: "instagram.com/anon.page.999", otherPerson: "Anonymous page", witnesses: "", ticket: "", whatHappened: "An anonymous page posted edited nude images made from my real photos and threatened to send them to my family unless I pay." },
+  },
+  {
+    id: "school-bullying", label: "Child hit and bullied by older students",
+    place: "in_person", types: ["physical", "verbal"], victims: ["child"],
+    answers: { injury: true, repeated: true },
+    details: { yourName: "Parent of the child", contact: "98xxxxxx05", date: "2026-11-24", time: "13:30", place: "School playground, Lucknow", reference: "", otherPerson: "Two students of Class 10", witnesses: "Class teacher was informed", ticket: "", whatHappened: "My 12-year-old son was pushed down and kicked by two senior students during lunch, and they call him names every day. He has bruises on his back." },
+  },
+  {
+    id: "man-workplace", label: "Man sexually harassed by a colleague",
+    place: "in_person", types: ["sexual", "verbal"], victims: ["anyone"],
+    answers: { repeated: true },
+    details: { yourName: "Arjun", contact: "98xxxxxx16", date: "2026-11-21", time: "18:45", place: "Office, Hinjewadi Phase 1, Pune", reference: "", otherPerson: "A senior colleague", witnesses: "A teammate saw one incident", ticket: "", whatHappened: "A senior colleague keeps touching me without consent and makes sexual comments in meetings. When I objected, he said he would ruin my appraisal." },
+  },
+  {
+    id: "couple-attacked", label: "Gay couple attacked in a park",
+    place: "in_person", types: ["physical", "verbal"], victims: ["lgbtq"],
+    answers: { injury: true, public_place: true, threat: true },
+    details: { yourName: "Vikram", contact: "98xxxxxx27", date: "2026-11-30", time: "20:00", place: "Lodhi Garden, gate 1, New Delhi", reference: "", otherPerson: "Group of four men", witnesses: "A jogger who called for help", ticket: "", whatHappened: "Four men shouted slurs at my partner and me for holding hands, then slapped and pushed us. They said they would beat us if they saw us again." },
+  },
+  {
+    id: "elderly-neighbour", label: "Elderly man threatened by a neighbour",
+    place: "in_person", types: ["verbal"], victims: ["other"], affected: "A 74-year-old man living alone",
+    answers: { threat: true, restrained: true },
+    details: { yourName: "Mohan Das", contact: "98xxxxxx38", date: "2026-11-26", time: "07:30", place: "Outside my house, Agartala", reference: "", otherPerson: "Neighbour in the next house", witnesses: "Milk vendor", ticket: "", whatHappened: "My neighbour blocked my gate with his car, abused me and said he would break my legs if I complain about the drain again." },
+  },
+  {
+    id: "uber-eats", label: "Uber Eats order (shows India note)",
+    place: "app", platform: "uber", service: "eats", types: ["verbal"], victims: ["anyone"],
+    answers: {},
+    details: { yourName: "Test", contact: "", date: "", time: "", place: "", reference: "", otherPerson: "", witnesses: "", ticket: "", whatHappened: "Testing what Haq shows for Uber Eats in India." },
   },
   {
     id: "rapido-touching", label: "Rapido captain touched a woman",

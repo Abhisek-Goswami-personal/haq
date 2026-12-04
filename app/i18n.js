@@ -9,6 +9,12 @@
 
 const STRINGS = {
   hi: {
+    "nav.community": "💬 समुदाय",
+    "tag.community": "समुदाय",
+    "community.title": "आपके साथ, खुले में बना",
+    "community.open": "चर्चाएँ खोलें →",
+    "home.community.title": "समुदाय से जुड़ें",
+    "home.community.go": "चर्चा खोलें →",
     "lang.label": "भाषा",
     "lang.machine": "पूरा पेज अनुवाद करें (मशीन अनुवाद)",
     "lang.settings": "अनुवाद सेटिंग्स",
@@ -45,6 +51,12 @@ const STRINGS = {
     "report.route": "आपका रास्ता"
   },
   bn: {
+    "nav.community": "💬 কমিউনিটি",
+    "tag.community": "কমিউনিটি",
+    "community.title": "আপনার সঙ্গে, খোলাখুলি তৈরি",
+    "community.open": "আলোচনা খুলুন →",
+    "home.community.title": "কমিউনিটিতে যোগ দিন",
+    "home.community.go": "আলোচনা খুলুন →",
     "lang.label": "ভাষা",
     "lang.machine": "পুরো পাতা অনুবাদ করুন (মেশিন অনুবাদ)",
     "lang.settings": "অনুবাদের সেটিংস",
