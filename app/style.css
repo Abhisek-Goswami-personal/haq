@@ -245,3 +245,6 @@ a.btn{text-decoration:none;display:inline-block}
 .c-flow li::before{content:counter(f);width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:700}
 .c-flow span{color:var(--soft);font-size:15px}
 .c-values ul{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 34px;display:grid;gap:8px;margin:0}
+
+.prose-c h1{font-size:28px;margin:0 0 6px}.prose-c h2{font-size:19px;margin:22px 0 6px}.prose-c p,.prose-c li{line-height:1.6}
+.prose-c a,.prose-c p{overflow-wrap:anywhere}

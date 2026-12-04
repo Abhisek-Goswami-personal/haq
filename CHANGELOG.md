@@ -10,6 +10,9 @@
 - Laws: unwanted touching of anyone now shows BNS 131 (criminal force).
 - Review line: packs no longer name a person as reviewer. Until a lawyer or legal aid service reviews a pack, Haq says "Written from official sources; not yet reviewed by a lawyer", so nobody mistakes it for a legal review.
 - Service worker loads fresh files when online, so updates never mix old and new files.
+- Privacy notice (PRIVACY.md and a Privacy page): Haq collects no personal data. It passes Haq's own GDPR (12/12) and DPDP (7/7) checks, and CI keeps it that way.
+- Security: stricter headers (HSTS includeSubDomains, Cross-Origin-Resource-Policy, manifest-src and worker-src), and the translation server setting accepts only http(s) addresses.
+- Report: disclaimer box centred.
 - Includes everything in 0.4.0.
 
 ## 0.4.0: Report anywhere, six platforms, LGBTQ+ and children (2026-12-04)

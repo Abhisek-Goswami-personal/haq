@@ -30,5 +30,7 @@ jobs:
         run: node tests/test_report.mjs
       - name: Benefits engine tests
         run: node tests/test_benefits.mjs
+      - name: Haq's own privacy notice passes its own checker
+        run: python -m haq check PRIVACY.md --packs gdpr,dpdp
       - name: Build the site
         run: node scripts/build.mjs

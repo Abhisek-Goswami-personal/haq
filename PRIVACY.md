@@ -1,0 +1,53 @@
+# Privacy notice
+
+Haq: your right, your data. Last updated: 4 December 2026.
+
+## Who we are and how to contact us
+
+Haq is a free, open-source project maintained by Abhisek Goswami, an individual based in India. You can contact us about privacy by opening an issue on GitHub (https://github.com/Abhisek-Goswami-personal/haq/issues) or through the Haq community page. Haq is a small project and has not appointed a data protection officer; the maintainer answers all privacy questions.
+
+## What personal data we collect, and why
+
+Haq does not collect personal data. The app runs entirely in your browser. What you type, the files you add, your answers and your location are processed only on your device, to build your report, your scheme list or your compliance check, and are never sent to us. There are no accounts, no cookies, no analytics and no advertising. Closing the page clears your report.
+
+We process no personal data for our own purposes, so we do not rely on consent, contract or legitimate interests as a legal basis, and we do not process data in our legitimate interests.
+
+Your browser's local storage keeps only your language choice and, if you set them, the translation server address and key. They stay on your device and you can clear them at any time in your browser settings.
+
+## Who receives data
+
+- **Our hosting provider.** Haq is served by Cloudflare. Like any website host, Cloudflare receives your IP address and basic request details to deliver the pages and protect the site from attacks, under its own privacy policy (https://www.cloudflare.com/privacypolicy/). We do not receive these logs or use them to identify anyone.
+- **A translation server, only if you choose.** If you press "Translate the whole page", the text shown on the page is sent to the LibreTranslate server you pick. Your typed details, drafts and files are never sent.
+- **People you choose to contact.** Complaints you send by email or paste into a portal go only to the recipient you choose, from your own email app or browser.
+
+We do not sell or share personal data with anyone else.
+
+## Transfers outside India and the EU
+
+Cloudflare serves pages from its global network, so request details may be processed in data centres outside your country, including outside India and the European Union. Cloudflare describes the safeguards it uses for international transfers in its privacy policy. We do not transfer any data ourselves.
+
+## How long we keep data
+
+We keep no personal data. Your report exists only in your browser until you close the page. Settings in local storage stay until you clear them.
+
+## Your rights
+
+You have the right to access, correct and erase your personal data, to restrict or object to processing, and to data portability. Because Haq keeps no personal data, there is nothing for us to access, correct or erase: all of it is on your own device, where you control it. If you think we hold data about you, write to us and we will reply.
+
+Providing data is not required. Every field in Haq is optional except the few choices needed to show a result.
+
+You can withdraw consent at any time. The only optional feature that sends anything is translation: switch it off by not pressing the translate button, or clear its settings in your browser.
+
+Under India's DPDP Act you also have the right to nominate another person to exercise your rights if you die or become unable to. As we hold no data about you, there is nothing for a nominee to act on, but you may tell us your nominee by opening an issue.
+
+Haq makes no automated decisions that have legal or similarly significant effects on you, and does no profiling. The laws, routes and schemes it shows are information for you to check, not decisions.
+
+## Grievances and complaints
+
+To raise a grievance with us, open an issue on GitHub or use the community page; we aim to reply within 7 days.
+
+If you are in the EU or EEA, you can complain to the data protection supervisory authority in your country. In India, you can complain to the Data Protection Board of India under the Digital Personal Data Protection Act, 2023, after first raising it with us.
+
+## Changes
+
+We will update this notice if Haq starts processing data differently, and show the new date at the top.

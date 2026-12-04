@@ -41,6 +41,7 @@ python3 -m haq check examples/sample-privacy-notice.md
 | [Report module](docs/report-module.md) | The incident flow, escalation ladder, laws covered, evidence |
 | [Benefits module](docs/benefits.md) | Government schemes, eligibility rules, adding a scheme |
 | [Languages and translation](docs/translation.md) | Hindi and Bengali labels, optional LibreTranslate |
+| [Privacy notice](PRIVACY.md) | Haq collects no personal data; checked 19 of 19 with its own checker |
 | [Integration guide](docs/integration.md) | Links, CI checks, the JavaScript engines, your own packs, self-hosting |
 | [Rule packs and reviews](docs/rule-packs.md) | Pack format, the review field, how packs stay up to date |
 | [Build and deploy](docs/deploy.md) | CI, the build, signing, Cloudflare and GitHub setup |

@@ -103,6 +103,8 @@ const store = {
   set(k, v) { try { localStorage.setItem(`haq.${k}`, v); } catch { /* private mode */ } },
 };
 
+const safeServer = () => { const s = store.get("lt.server", DEFAULT_SERVER); return /^https?:\/\/[^\s]+$/i.test(s) ? s : DEFAULT_SERVER; };
+
 const english = new WeakMap(); // original English of each translated node
 
 function applyBuiltIn(lang) {
@@ -139,7 +141,7 @@ function restoreMachine() {
   machineOriginal.clear();
 }
 
-export async function machineTranslate(lang, { server = store.get("lt.server", DEFAULT_SERVER), key = store.get("lt.key", ""), fetchImpl = fetch } = {}) {
+export async function machineTranslate(lang, { server = safeServer(), key = store.get("lt.key", ""), fetchImpl = fetch } = {}) {
   restoreMachine();
   if (lang === "en") return 0;
   const nodes = textNodes(document.body);
@@ -176,12 +178,13 @@ function langBar() {
     <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${lang === "en" ? " hidden" : ""}>Translate the whole page (machine translation)</button>
     <details class="mt-settings"><summary data-i18n="lang.settings">Translation settings</summary>
       <p class="muted" data-i18n="lang.note">The page's text is sent to the LibreTranslate server you choose. Your typed details, drafts and files are not sent. The English text is the reference.</p>
-      <label><span data-i18n="lang.server">Server</span><input id="mt-server" value="${store.get("lt.server", DEFAULT_SERVER)}"></label>
+      <label><span data-i18n="lang.server">Server</span><input id="mt-server" type="url"></label>
       <label><span data-i18n="lang.key">API key (if needed)</span><input id="mt-key" type="password" autocomplete="off" value=""></label>
       <button type="button" class="btn ghost small" id="mt-save" data-i18n="lang.save">Save</button>
       <p id="mt-msg" class="muted" aria-live="polite"></p>
     </details>`;
   document.getElementById("mt-key").value = store.get("lt.key", "");
+  document.getElementById("mt-server").value = store.get("lt.server", DEFAULT_SERVER);
   const select = document.getElementById("lang-select");
   select.addEventListener("change", () => {
     store.set("lang", select.value);
@@ -190,7 +193,9 @@ function langBar() {
     document.getElementById("mt-go").hidden = select.value === "en";
   });
   document.getElementById("mt-save").addEventListener("click", () => {
-    store.set("lt.server", document.getElementById("mt-server").value.trim() || DEFAULT_SERVER);
+    const server = document.getElementById("mt-server").value.trim() || DEFAULT_SERVER;
+    if (!/^https?:\/\/[^\s]+$/i.test(server)) { document.getElementById("mt-msg").textContent = "Enter a server address starting with https://"; return; }
+    store.set("lt.server", server);
     store.set("lt.key", document.getElementById("mt-key").value.trim());
     document.getElementById("mt-msg").textContent = "Saved on this device.";
   });
