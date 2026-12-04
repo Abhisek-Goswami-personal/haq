@@ -4,7 +4,7 @@ Haq: your right, your data. Last updated: 4 December 2026.
 
 ## Who we are and how to contact us
 
-Haq is a free, open-source project maintained by Abhisek Goswami, an individual based in India. You can contact us about privacy by opening an issue on GitHub (https://github.com/Abhisek-Goswami-personal/haq/issues) or through the Haq community page. Haq is a small project and has not appointed a data protection officer; the maintainer answers all privacy questions.
+Haq is a free project maintained by Abhisek Goswami, an individual based in India. You can contact us about privacy by opening an issue on GitHub (https://github.com/Abhisek-Goswami-personal/haq/issues) or through the Haq community page. Haq is a small project and has not appointed a data protection officer; the maintainer answers all privacy questions.
 
 ## What personal data we collect, and why
 

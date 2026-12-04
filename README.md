@@ -2,7 +2,7 @@
 
 **Free legal and compliance information as per law. Not legal advice.**
 
-Haq: your right, your data. Haq ("haq" means "right") bridges people to the rights, help and authorities that already exist. It is free, open source and private: everything runs on your device, and nothing you type or add is sent anywhere.
+Haq: your right, your data. Haq ("haq" means "right") bridges people to the rights, help and authorities that already exist. It is free, transparent and private: everything runs on your device, and nothing you type or add is sent anywhere.
 
 **[Open Haq](https://haq.abhisek-goswami.com)** · **[Docs](https://abhisek-goswami.com/haq/)** · [Changelog](CHANGELOG.md) · [Disclaimer](DISCLAIMER.md)
 
@@ -81,15 +81,16 @@ Only the maintainer changes this repository. To suggest a change, open an
 [issue](https://github.com/Abhisek-Goswami-personal/haq/issues) or a pull
 request; nothing is merged without the maintainer's review.
 
-If you plan to fork Haq, please open an issue first to say what you plan to
-do. This is a request, not a licence condition.
+Haq is **all rights reserved**. You may read the code, but forking it for
+use, self-hosting, embedding or reusing any part needs written permission
+first: open an issue to ask.
 
 **Official Haq:** only this repository and
 [haq.abhisek-goswami.com](https://haq.abhisek-goswami.com) are the official Haq.
-If you publish a fork, please give it a different name and say it is not the
+Any permitted copy must use a different name and say it is not the
 official Haq. People rely on Haq's legal information, so they should know
 whose rules they are reading.
 
 ## License
 
-[MIT](LICENSE) © 2026 Abhisek Goswami
+© 2026 Abhisek Goswami. All rights reserved. The source is public so anyone can check how Haq works; copying, changing, hosting or reusing it needs written permission. See [LICENSE](LICENSE).

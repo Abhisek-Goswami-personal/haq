@@ -1,21 +1,29 @@
-MIT License
+Haq: your right, your data
+Copyright (c) 2026 Abhisek Goswami. All rights reserved.
 
-Copyright (c) 2026 Abhisek Goswami
+1. Using Haq
+   Anyone may use the hosted Haq at https://haq.abhisek-goswami.com, free of
+   charge, and may link to it.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+2. Reading the source
+   The source code, rule packs and documentation are published so that anyone
+   can read and check how Haq works. Publishing them does not grant a licence
+   to copy, modify, merge, publish, distribute, sublicense, sell, host or build
+   on them, in whole or in part.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+3. Permission
+   Any use beyond sections 1 and 2, including forking for use outside GitHub,
+   self-hosting, embedding, or reusing the code, engines or rule packs,
+   needs prior written permission from Abhisek Goswami. Ask by opening an issue
+   at https://github.com/Abhisek-Goswami-personal/haq/issues.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+4. Contributions
+   By submitting an issue, pull request or other contribution, you agree that
+   Abhisek Goswami may use, change and publish it as part of Haq under these
+   terms, and you confirm you have the right to give it.
+
+5. No warranty
+   HAQ IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING FITNESS FOR A PARTICULAR PURPOSE. HAQ SHOWS LEGAL INFORMATION, NOT
+   LEGAL ADVICE. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES
+   OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH HAQ OR ITS USE.

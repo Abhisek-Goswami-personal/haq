@@ -6,6 +6,8 @@ order: 6
 
 Haq is a set of plain files: HTML, JavaScript, Python and JSON rule packs. There is no server and no API key, so you can integrate it in several ways. Pick the lightest one that fits.
 
+> **Permission first.** Linking to Haq (option 1) is free for everyone. Options 2 to 5 use Haq's code or rule packs, which are all rights reserved: [open an issue](https://github.com/Abhisek-Goswami-personal/haq/issues) to ask for written permission before you start.
+
 | You want to | Use |
 | --- | --- |
 | Point people to Haq from your site, app or helpdesk | [A link](#1-link-to-a-module) |

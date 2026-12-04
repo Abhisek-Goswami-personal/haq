@@ -1,6 +1,6 @@
 # Contributing to Haq
 
-Thank you for helping. The most useful contributions are **better rules**: a phrase that was missed, a rule that is out of date, or a new law. None of these need code.
+Thank you for helping. Haq is all rights reserved: every change is reviewed by the maintainer before it merges, and by contributing you agree to the contribution terms in [LICENSE](LICENSE) (section 4). The most useful contributions are **better rules**: a phrase that was missed, a rule that is out of date, or a new law. None of these need code.
 
 ## Fix or add a phrase
 

@@ -4,7 +4,7 @@
   "description": "Free legal and compliance information as per law. Not legal advice.",
   "type": "module",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "test": "node tests/test_engine.mjs && node tests/test_report.mjs && node tests/test_benefits.mjs",
     "build": "node scripts/build.mjs"

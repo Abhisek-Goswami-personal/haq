@@ -4,7 +4,7 @@ description: Free legal and compliance information as per law. Report abuse with
 order: 1
 ---
 
-**Haq: your right, your data.** Haq ("haq" means "right") bridges people to the rights, help and authorities that already exist. It is free, open source and private: everything runs on your device, and nothing you type or add is sent anywhere.
+**Haq: your right, your data.** Haq ("haq" means "right") bridges people to the rights, help and authorities that already exist. It is free, transparent and private: everything runs on your device, and nothing you type or add is sent anywhere.
 
 ## What Haq does
 
