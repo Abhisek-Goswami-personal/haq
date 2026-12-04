@@ -1,0 +1,71 @@
+// Build the Haq site into ./dist for Cloudflare.
+//
+//   node scripts/build.mjs
+//
+// 1. Validates every rule pack (stops the build on any problem).
+// 2. Copies the app, rule packs and examples into dist/.
+// 3. Writes dist/manifest.json with each pack's version, review and SHA-256.
+// 4. If HAQ_SIGNING_KEY is set (an Ed25519 private key, PEM), signs the
+//    manifest so apps can check it came from you. See docs/deploy.md.
+import { createHash, createPrivateKey, sign } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const dist = join(root, "dist");
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+
+// 1. Validate packs with the same checker the tests use.
+try {
+  execFileSync("python3", ["-m", "haq.validate"], { cwd: root, stdio: "inherit" });
+} catch (e) {
+  if (e.code === "ENOENT") {
+    console.warn("python3 not found: skipping pack validation here (GitHub Actions validates every change).");
+  } else {
+    console.error("Build stopped: fix the rule pack problems above.");
+    process.exit(1);
+  }
+}
+
+// 2. Copy files.
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(dist, { recursive: true });
+cpSync(join(root, "app"), dist, { recursive: true });
+cpSync(join(root, "packs"), join(dist, "packs"), { recursive: true });
+cpSync(join(root, "examples"), join(dist, "examples"), { recursive: true });
+
+// 3. Manifest.
+const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
+const packs = walk(join(dist, "packs")).filter((f) => f.endsWith(".json")).sort().map((file) => {
+  const bytes = readFileSync(file);
+  const p = JSON.parse(bytes);
+  return {
+    path: relative(dist, file),
+    id: p.id,
+    module: p.module,
+    version: p.version,
+    status: p.status,
+    reviewer_type: p.review.reviewer_type,
+    review_date: p.review.date,
+    sha256: createHash("sha256").update(bytes).digest("hex"),
+  };
+});
+const buildId = createHash("sha256").update(JSON.stringify(packs) + pkg.version + Date.now()).digest("hex").slice(0, 12);
+const manifest = { name: "haq", version: pkg.version, built: new Date().toISOString(), build_id: buildId, packs };
+
+// 4. Optional signature over the manifest without its signature field.
+if (process.env.HAQ_SIGNING_KEY) {
+  const key = createPrivateKey(process.env.HAQ_SIGNING_KEY.replace(/\\n/g, "\n"));
+  manifest.signature = sign(null, Buffer.from(JSON.stringify({ ...manifest, signature: undefined })), key).toString("base64");
+  console.log("Manifest signed.");
+} else {
+  console.log("HAQ_SIGNING_KEY not set: manifest is not signed (SHA-256 checks still run).");
+}
+writeFileSync(join(dist, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+
+// Give the service worker a fresh cache name for this build.
+const swPath = join(dist, "sw.js");
+writeFileSync(swPath, readFileSync(swPath, "utf8").replace("__BUILD_ID__", buildId));
+
+console.log(`Built Haq ${pkg.version} (${buildId}) with ${packs.length} rule packs into dist/.`);

@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static site for haq.abhisek-goswami.com.
+  // Build command: npm run build   Deploy command: npx wrangler deploy
+  "name": "haq",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

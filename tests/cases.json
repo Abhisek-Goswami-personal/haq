@@ -1,0 +1,48 @@
+[
+  {
+    "name": "sample notice: GDPR",
+    "file": "examples/sample-privacy-notice.md",
+    "pack": "packs/compliance/gdpr.json",
+    "expect": {"GDPR-01": "covered", "GDPR-02": "not-found", "GDPR-07": "covered", "GDPR-08": "covered", "GDPR-10": "missing", "GDPR-12": "not-found"},
+    "summary": {"total": 12, "covered": 9, "partly": 0, "missing": 1, "not-found": 2}
+  },
+  {
+    "name": "sample notice: DPDP",
+    "file": "examples/sample-privacy-notice.md",
+    "pack": "packs/compliance/dpdp.json",
+    "expect": {"DPDP-03": "covered", "DPDP-04": "missing", "DPDP-05": "covered", "DPDP-06": "missing"},
+    "summary": {"total": 7, "covered": 5, "partly": 0, "missing": 2, "not-found": 0}
+  },
+  {
+    "name": "partly covered: only some rights listed",
+    "text": "You have the right of access to your data and you can ask us to delete your account at any time.",
+    "pack": "packs/compliance/gdpr.json",
+    "expect": {"GDPR-08": "partly"}
+  },
+  {
+    "name": "word start only: 'restrict' must not match 'unrestricted'",
+    "text": "We give unrestricted reading of our public blog to everyone who visits it.",
+    "pack": "packs/compliance/gdpr.json",
+    "expect": {"GDPR-08": "missing"}
+  },
+  {
+    "name": "case does not matter",
+    "text": "YOU MAY LODGE A COMPLAINT WITH THE DATA PROTECTION AUTHORITY IN YOUR COUNTRY.",
+    "pack": "packs/compliance/gdpr.json",
+    "expect": {"GDPR-10": "covered"}
+  },
+  {
+    "name": "headings are a last resort for evidence",
+    "text": "## How long we keep data\nWe keep your notes for as long as your account is active.",
+    "pack": "packs/compliance/gdpr.json",
+    "expect": {"GDPR-07": "covered"},
+    "evidence": {"GDPR-07": "We keep your notes for as long as your account is active."}
+  },
+  {
+    "name": "empty text: required rules missing, optional rules not found",
+    "text": "",
+    "pack": "packs/compliance/dpdp.json",
+    "expect": {"DPDP-01": "missing", "DPDP-06": "missing"},
+    "summary": {"total": 7, "covered": 0, "partly": 0, "missing": 7, "not-found": 0}
+  }
+]

@@ -1,0 +1,223 @@
+{
+  "id": "benefits-india",
+  "name": "Government schemes (India, central)",
+  "module": "benefits",
+  "region": "IN",
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Abhisek Goswami",
+    "reviewer_type": "self",
+    "credential": "",
+    "date": "2026-12-04"
+  },
+  "intro": "Central government schemes you may be able to join, based on a few answers. States run many more schemes: search them all on myScheme.",
+  "catalogue": {
+    "title": "Search every central and state scheme on myScheme",
+    "url": "https://www.myscheme.gov.in/"
+  },
+  "profile": [
+    {"id": "age", "type": "number", "label": "Your age (years)"},
+    {"id": "sex", "type": "choice", "label": "You are", "options": [
+      {"id": "woman", "label": "A woman"},
+      {"id": "man", "label": "A man"},
+      {"id": "other", "label": "Another gender"}
+    ]},
+    {"id": "work", "type": "choice", "label": "Your main work", "options": [
+      {"id": "unorganised", "label": "Daily wage, gig, domestic, construction, street vending or other informal work"},
+      {"id": "farmer", "label": "Farming on land my family owns"},
+      {"id": "salaried", "label": "A salaried job"},
+      {"id": "self_employed", "label": "My own small business or trade"},
+      {"id": "student", "label": "Studying"},
+      {"id": "home", "label": "Homemaker"},
+      {"id": "retired", "label": "Retired"},
+      {"id": "none", "label": "Not working right now"}
+    ]},
+    {"id": "income", "type": "number", "label": "Your monthly income (₹)", "optional": true},
+    {"id": "taxpayer", "type": "choice", "label": "Income tax", "options": [
+      {"id": "never", "label": "I have never paid income tax"},
+      {"id": "past", "label": "I paid it in the past, but not last year"},
+      {"id": "recent", "label": "I pay it now, or paid it last year"}
+    ]},
+    {"id": "formal_cover", "type": "yesno", "label": "Are you a member of EPF, ESIC or government-funded NPS?"},
+    {"id": "bank", "type": "yesno", "label": "Do you have a savings account in a bank or post office?"},
+    {"id": "mother", "type": "yesno", "label": "Are you pregnant, or did you give birth in the last 9 months?"}
+  ],
+  "schemes": [
+    {
+      "id": "eshram",
+      "name": "e-Shram card",
+      "ministry": "Ministry of Labour and Employment",
+      "benefit": "A free national ID for unorganised workers. It links you to social security schemes, including the PM-SYM pension.",
+      "cost": "Free to register. Nobody may charge you for it.",
+      "documents": ["Aadhaar", "Mobile number linked to Aadhaar", "Savings bank account"],
+      "how": "Register yourself on the portal, or at the nearest Common Service Centre (CSC).",
+      "url": "https://eshram.gov.in/",
+      "phone": "14434",
+      "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2303053",
+      "rules": [
+        {"field": "age", "op": "gte", "value": 16, "why": "You must be at least 16."},
+        {"field": "age", "op": "lte", "value": 59, "why": "Registration is for ages 16 to 59."},
+        {"field": "work", "op": "in", "value": ["unorganised", "self_employed", "home", "farmer", "salaried", "none"], "why": "It is for workers."},
+        {"field": "formal_cover", "op": "eq", "value": false, "why": "Members of EPF or ESIC cannot register."},
+        {"field": "taxpayer", "op": "ne", "value": "recent", "why": "Income tax payers cannot register."}
+      ]
+    },
+    {
+      "id": "pm-sym",
+      "name": "PM Shram Yogi Maandhan (PM-SYM)",
+      "ministry": "Ministry of Labour and Employment",
+      "benefit": "A pension of at least ₹3,000 a month after age 60. The government matches what you pay in.",
+      "cost": "₹55 to ₹200 a month, depending on your age when you join.",
+      "documents": ["Aadhaar", "Savings bank or Jan Dhan account with IFSC"],
+      "how": "Enrol at a Common Service Centre (CSC) or on the Maandhan portal.",
+      "url": "https://maandhan.in/",
+      "source": "https://labour.gov.in/brief-pm-sym",
+      "rules": [
+        {"field": "age", "op": "gte", "value": 18, "why": "You must be 18 to 40 to join."},
+        {"field": "age", "op": "lte", "value": 40, "why": "You must be 18 to 40 to join."},
+        {"field": "work", "op": "in", "value": ["unorganised", "self_employed", "farmer"], "why": "It is for unorganised workers."},
+        {"field": "income", "op": "lte", "value": 15000, "why": "Your monthly income must be ₹15,000 or less."},
+        {"field": "formal_cover", "op": "eq", "value": false, "why": "Members of EPF, ESIC or NPS cannot join."},
+        {"field": "taxpayer", "op": "ne", "value": "recent", "why": "Income tax payers cannot join."}
+      ]
+    },
+    {
+      "id": "apy",
+      "name": "Atal Pension Yojana (APY)",
+      "ministry": "Ministry of Finance (PFRDA)",
+      "benefit": "A fixed pension of ₹1,000 to ₹5,000 a month from age 60, depending on what you pay in.",
+      "cost": "From ₹42 a month if you join at 18; more if you join later.",
+      "documents": ["Savings bank or post office account", "Aadhaar (recommended)"],
+      "how": "Ask your bank or post office, or use your bank's app.",
+      "url": "https://www.myscheme.gov.in/schemes/apy",
+      "phone": "1800110069",
+      "source": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+      "rules": [
+        {"field": "age", "op": "gte", "value": 18, "why": "You must be 18 to 40 to join."},
+        {"field": "age", "op": "lte", "value": 40, "why": "You must be 18 to 40 to join."},
+        {"field": "bank", "op": "eq", "value": true, "why": "You need a savings bank or post office account."},
+        {"field": "taxpayer", "op": "eq", "value": "never", "why": "Since 1 October 2022, anyone who is or has been an income tax payer cannot join."}
+      ]
+    },
+    {
+      "id": "pmjjby",
+      "name": "PM Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "ministry": "Ministry of Finance",
+      "benefit": "Life insurance of ₹2 lakh for your family if you die, from any cause.",
+      "cost": "₹436 a year, taken from your bank account.",
+      "documents": ["Savings bank or post office account", "Aadhaar"],
+      "how": "Ask your bank or post office, or use your bank's app.",
+      "url": "https://financialservices.gov.in/pmjjby",
+      "source": "https://financialservices.gov.in/pmjjby",
+      "rules": [
+        {"field": "age", "op": "gte", "value": 18, "why": "You must be 18 to 50 to join."},
+        {"field": "age", "op": "lte", "value": 50, "why": "You must be 18 to 50 to join."},
+        {"field": "bank", "op": "eq", "value": true, "why": "You need a savings bank or post office account."}
+      ]
+    },
+    {
+      "id": "pmsby",
+      "name": "PM Suraksha Bima Yojana (PMSBY)",
+      "ministry": "Ministry of Finance",
+      "benefit": "Accident insurance: ₹2 lakh for accidental death or total disability, ₹1 lakh for partial disability.",
+      "cost": "₹20 a year, taken from your bank account.",
+      "documents": ["Savings bank or post office account", "Aadhaar"],
+      "how": "Ask your bank or post office, or use your bank's app.",
+      "url": "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
+      "source": "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
+      "rules": [
+        {"field": "age", "op": "gte", "value": 18, "why": "You must be 18 to 70 to join."},
+        {"field": "age", "op": "lte", "value": 70, "why": "You must be 18 to 70 to join."},
+        {"field": "bank", "op": "eq", "value": true, "why": "You need a savings bank or post office account."}
+      ]
+    },
+    {
+      "id": "vay-vandana",
+      "name": "Ayushman Vay Vandana card (PM-JAY for 70+)",
+      "ministry": "Ministry of Health and Family Welfare",
+      "benefit": "Free hospital treatment of up to ₹5 lakh a year at empanelled hospitals, whatever your income.",
+      "cost": "Free.",
+      "documents": ["Aadhaar"],
+      "how": "Apply in the Ayushman app or on the beneficiary portal, or at an empanelled hospital.",
+      "url": "https://beneficiary.nha.gov.in/",
+      "phone": "14555",
+      "source": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2099545",
+      "rules": [
+        {"field": "age", "op": "gte", "value": 70, "why": "It is for people aged 70 and above."}
+      ]
+    },
+    {
+      "id": "pm-jay",
+      "name": "Ayushman Bharat PM-JAY (family card)",
+      "ministry": "Ministry of Health and Family Welfare",
+      "benefit": "Free hospital treatment of up to ₹5 lakh a year per family at empanelled hospitals.",
+      "cost": "Free.",
+      "documents": ["Aadhaar", "Ration card (helps the search)"],
+      "how": "Check whether your family is listed on the beneficiary portal or in the Ayushman app.",
+      "url": "https://beneficiary.nha.gov.in/",
+      "phone": "14555",
+      "source": "https://beneficiary.nha.gov.in/",
+      "check": "Families are covered based on government lists, not an application form. Search with your Aadhaar or ration card to see if your family is listed.",
+      "rules": [
+        {"field": "age", "op": "lt", "value": 70, "why": "At 70 and above, see the Vay Vandana card instead."}
+      ]
+    },
+    {
+      "id": "pm-kisan",
+      "name": "PM-KISAN",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "benefit": "₹6,000 a year, paid in three instalments of ₹2,000 to the family's bank account.",
+      "cost": "Free.",
+      "documents": ["Aadhaar", "Land records", "Bank account linked to Aadhaar"],
+      "how": "Register on the PM-KISAN portal (New Farmer Registration) or through a CSC.",
+      "url": "https://pmkisan.gov.in/",
+      "source": "https://exlink.pmkisan.gov.in/index.aspx",
+      "check": "Some families are excluded, such as professionals in practice (doctors, lawyers, engineers), pensioners getting ₹10,000 a month or more, and holders of constitutional posts.",
+      "rules": [
+        {"field": "work", "op": "eq", "value": "farmer", "why": "It is for farmer families who own cultivable land."},
+        {"field": "taxpayer", "op": "ne", "value": "recent", "why": "Anyone who paid income tax in the last assessment year is excluded."}
+      ]
+    },
+    {
+      "id": "pmmvy",
+      "name": "PM Matru Vandana Yojana (PMMVY)",
+      "ministry": "Ministry of Women and Child Development",
+      "benefit": "₹5,000 for the first child, in two instalments, and ₹6,000 for a second child if she is a girl.",
+      "cost": "Free.",
+      "documents": ["Aadhaar", "Bank or post office account linked to Aadhaar", "Mother and Child Protection card"],
+      "how": "Register at your Anganwadi centre or health facility, or on the PMMVY portal, within 270 days of the birth.",
+      "url": "https://pmmvy.wcd.gov.in/",
+      "source": "https://www.myscheme.gov.in/schemes/pmmvy",
+      "check": "Women in regular government or PSU jobs are not covered. You must also fall in one of the groups the scheme lists, such as e-Shram or ration card holders; check the official page.",
+      "rules": [
+        {"field": "sex", "op": "eq", "value": "woman", "why": "It is for pregnant women and new mothers."},
+        {"field": "mother", "op": "eq", "value": true, "why": "It is for pregnant women and mothers of a newborn."}
+      ]
+    },
+    {
+      "id": "nsp",
+      "name": "National Scholarship Portal (NSP)",
+      "ministry": "Government of India (many ministries)",
+      "benefit": "One place to apply for central and state scholarships, from school to postgraduate study.",
+      "cost": "Free.",
+      "documents": ["Aadhaar", "Marksheets", "Income and category certificates, where a scholarship asks"],
+      "how": "Register on the portal during the application window and pick the scholarships you qualify for.",
+      "url": "https://scholarships.gov.in/",
+      "source": "https://scholarships.gov.in/",
+      "check": "Each scholarship has its own rules, such as family income and course.",
+      "rules": [
+        {"field": "work", "op": "eq", "value": "student", "why": "It is for students."}
+      ]
+    }
+  ],
+  "sources": [
+    {"title": "myScheme: national platform for government schemes", "url": "https://www.myscheme.gov.in/"}
+  ],
+  "watch": [
+    "https://labour.gov.in/brief-pm-sym",
+    "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+    "https://financialservices.gov.in/pmjjby",
+    "https://www.myscheme.gov.in/schemes/pmmvy"
+  ]
+}

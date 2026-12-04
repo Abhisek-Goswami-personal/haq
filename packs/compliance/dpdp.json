@@ -1,0 +1,167 @@
+{
+  "id": "dpdp-notice",
+  "name": "India DPDP Act 2023: notice and rights",
+  "module": "compliance",
+  "jurisdiction": "India",
+  "law": "Digital Personal Data Protection Act, 2023 (Act No. 22 of 2023)",
+  "source": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf",
+  "watch": [
+    "https://www.indiacode.nic.in/handle/123456789/22037"
+  ],
+  "note": "Under the DPDP Rules 2025, the Act's notice and rights sections apply from 13 May 2027.",
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Abhisek Goswami",
+    "reviewer_type": "self",
+    "credential": "",
+    "date": "2026-12-04"
+  },
+  "rules": [
+    {
+      "id": "DPDP-01",
+      "title": "What personal data you collect, and why",
+      "reference": "Sec. 5(1)(i)",
+      "explain": "The notice must describe the personal data and the purpose it will be used for.",
+      "fix": "List the personal data you collect and the purpose for each.",
+      "checks": [
+        {
+          "name": "Personal data described",
+          "any": [
+            "personal data",
+            "information we collect",
+            "we collect"
+          ]
+        },
+        {
+          "name": "Purpose",
+          "any": [
+            "purpose",
+            "we use",
+            "in order to",
+            "to provide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DPDP-02",
+      "title": "How to withdraw consent",
+      "reference": "Sec. 5(1)(ii), 6(4)",
+      "explain": "People must be told how to withdraw consent, and it should be as easy as giving it.",
+      "fix": "Explain how to withdraw consent, for example a settings page or an email address.",
+      "checks": [
+        {
+          "name": "Withdrawal of consent",
+          "any": [
+            "withdraw",
+            "revoke",
+            "withdrawal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DPDP-03",
+      "title": "How to raise a grievance with you",
+      "reference": "Sec. 5(1)(ii), 13",
+      "explain": "People have a right to grievance redressal and must know how to use it.",
+      "fix": "Add how to raise a grievance with you, and who handles it.",
+      "checks": [
+        {
+          "name": "Grievance route",
+          "any": [
+            "grievance",
+            "redressal",
+            "raise a complaint",
+            "complaint to us"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DPDP-04",
+      "title": "How to complain to the Data Protection Board",
+      "reference": "Sec. 5(1)(iii)",
+      "explain": "People must be told how they can complain to the Data Protection Board of India.",
+      "fix": "Add that people can complain to the Data Protection Board of India, and how.",
+      "checks": [
+        {
+          "name": "Data Protection Board",
+          "any": [
+            "data protection board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DPDP-05",
+      "title": "Rights to access, correct and erase data",
+      "reference": "Sec. 11, 12",
+      "explain": "People can ask for a summary of their data, and for it to be corrected, completed, updated or erased.",
+      "fix": "Explain how people can access, correct and erase their personal data.",
+      "checks": [
+        {
+          "name": "Access",
+          "any": [
+            "access",
+            "summary of"
+          ]
+        },
+        {
+          "name": "Correction",
+          "any": [
+            "correct",
+            "rectif",
+            "update",
+            "complet"
+          ]
+        },
+        {
+          "name": "Erasure",
+          "any": [
+            "erase",
+            "erasure",
+            "delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DPDP-06",
+      "title": "Right to nominate",
+      "reference": "Sec. 14",
+      "explain": "People can nominate someone to use their rights if they die or cannot act.",
+      "fix": "Explain that people can nominate another person, and how.",
+      "checks": [
+        {
+          "name": "Nomination",
+          "any": [
+            "nominate",
+            "nominee",
+            "nomination"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DPDP-07",
+      "title": "Who can answer questions about data",
+      "reference": "Sec. 8(9)",
+      "explain": "You must publish the contact of your data protection officer, or a person who can answer questions about data processing.",
+      "fix": "Publish the name or role and contact of the person who answers data questions.",
+      "checks": [
+        {
+          "name": "Contact for data questions",
+          "any": [
+            "data protection officer",
+            "dpo",
+            "grievance officer",
+            "contact us",
+            "contact"
+          ]
+        }
+      ]
+    }
+  ]
+}

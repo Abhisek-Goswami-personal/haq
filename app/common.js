@@ -1,0 +1,76 @@
+// Shared by every Haq page: integrity-checked loading of rule packs,
+// the "rules updated" line, and offline support.
+import "./i18n.js";
+
+// Network requests go only to Haq's own files on this same site, plus an
+// optional translation server that the person chooses (see i18n.js).
+
+const MANIFEST_URL = "./manifest.json";
+let manifestPromise = null;
+
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+export async function sha256(data) {
+  const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
+  return hex(await crypto.subtle.digest("SHA-256", bytes));
+}
+
+// The manifest lists every pack with its SHA-256 fingerprint. It exists only
+// in the built site; during local development it is missing and checks are skipped.
+export function getManifest() {
+  if (!manifestPromise) {
+    manifestPromise = fetch(MANIFEST_URL, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+  }
+  return manifestPromise;
+}
+
+// Load a pack such as "packs/report/india.json" and check it against the manifest.
+export async function loadPack(path) {
+  const res = await fetch(`../${path}`);
+  if (!res.ok) throw new Error(`Could not load ${path}.`);
+  const buf = await res.arrayBuffer();
+  const manifest = await getManifest();
+  if (manifest) {
+    const entry = manifest.packs.find((p) => p.path === path);
+    if (!entry) throw new Error(`${path} is not listed in the manifest.`);
+    if ((await sha256(buf)) !== entry.sha256) throw new Error(`${path} failed its integrity check. Reload the page; if it persists, report it on GitHub.`);
+  }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
+// If the manifest is signed and a public key is published, check the signature.
+// Returns true (valid), false (invalid) or null (not signed / not supported).
+async function verifySignature(manifest) {
+  if (!manifest || !manifest.signature) return null;
+  try {
+    const pem = await fetch("./public-key.txt").then((r) => (r.ok ? r.text() : ""));
+    if (!pem.includes("PUBLIC KEY")) return null;
+    const der = Uint8Array.from(atob(pem.replace(/-----[^-]+-----|\s/g, "")), (c) => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey("spki", der, { name: "Ed25519" }, false, ["verify"]);
+    const { signature, ...rest } = manifest;
+    const sig = Uint8Array.from(atob(signature), (c) => c.charCodeAt(0));
+    return await crypto.subtle.verify({ name: "Ed25519" }, key, sig, new TextEncoder().encode(JSON.stringify(rest)));
+  } catch {
+    return null; // older browsers without Ed25519 support
+  }
+}
+
+async function showStatus() {
+  const el = document.getElementById("rules-status");
+  if (!el) return;
+  const m = await getManifest();
+  if (!m) { el.textContent = "Development build: rule packs are not integrity-checked."; return; }
+  const newest = m.packs.map((p) => p.review_date).sort().at(-1);
+  const sig = await verifySignature(m);
+  const sigText = sig === true ? " · manifest signature verified" : sig === false ? " · WARNING: manifest signature did not verify" : "";
+  el.textContent = `Haq ${m.version} · ${m.packs.length} rule packs · rules last reviewed ${newest} · each pack checked against its SHA-256 fingerprint${sigText}.`;
+  if (sig === false) el.classList.add("error");
+}
+
+showStatus();
+
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}

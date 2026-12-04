@@ -1,0 +1,67 @@
+{
+  "id": "linkedin",
+  "name": "LinkedIn",
+  "short_name": "LinkedIn",
+  "module": "platform",
+  "kind": "social-media",
+  "intermediary": true,
+  "version": "0.2.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Abhisek Goswami",
+    "reviewer_type": "self",
+    "credential": "",
+    "date": "2026-12-04"
+  },
+  "sources": [
+    {
+      "title": "LinkedIn Professional Community Policies",
+      "url": "https://www.linkedin.com/legal/professional-community-policies"
+    },
+    {
+      "title": "LinkedIn Grievance Officer and Nodal Contact Person for India",
+      "url": "https://www.linkedin.com/help/linkedin/answer/129239"
+    },
+    {
+      "title": "Grievance officers of social media platforms (Government of India)",
+      "url": "https://gac.gov.in/Home/getSSMIOfficerList"
+    }
+  ],
+  "watch": [
+    "https://www.linkedin.com/help/linkedin/answer/129239",
+    "https://gac.gov.in/Home/getSSMIOfficerList"
+  ],
+  "rules": [
+    {
+      "id": "LI-01",
+      "title": "No harassment or bullying",
+      "text": "LinkedIn's Professional Community Policies do not allow harassing, bullying, insulting or intimidating other members.",
+      "source": "https://www.linkedin.com/legal/professional-community-policies"
+    },
+    {
+      "id": "LI-02",
+      "title": "No unwanted advances or sexual content",
+      "text": "Unwanted romantic or sexual advances, sexual remarks and sexual content are not allowed on LinkedIn.",
+      "source": "https://www.linkedin.com/legal/professional-community-policies"
+    },
+    {
+      "id": "LI-03",
+      "title": "No threats",
+      "text": "Threats of violence or harm against anyone are not allowed.",
+      "source": "https://www.linkedin.com/legal/professional-community-policies"
+    }
+  ],
+  "report": {
+    "steps": [
+      "Open the message, post or profile, click the More (…) menu and choose Report.",
+      "Pick the reason that fits, such as harassment or inappropriate content.",
+      "Block the person if you do not want further contact; your report still stands.",
+      "Take a screenshot of the report confirmation and note the date."
+    ],
+    "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  "grievance": {
+    "text": "LinkedIn publishes its Grievance Officer for India, with an India Grievance Officer Form, on its help page. Use it if the report is not resolved.",
+    "url": "https://www.linkedin.com/help/linkedin/answer/129239"
+  }
+}

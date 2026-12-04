@@ -1,0 +1,79 @@
+# Haq
+
+**Free legal and compliance information as per law. Not legal advice.**
+
+Haq ("your right") bridges people to the rights, help and authorities that already exist. It is free, open source and private: everything runs on your device, and nothing you type or add is sent anywhere.
+
+**[Open Haq](https://haq.abhisek-goswami.com)** · **[Docs](https://abhisek-goswami.com/haq/)** · [Changelog](CHANGELOG.md) · [Disclaimer](DISCLAIMER.md)
+
+| Module | What it does |
+| --- | --- |
+| **Report** | For abuse or harassment, such as a cab driver's abuse or harassing messages on LinkedIn: the laws that may apply (BNS, with old IPC numbers), an evidence pack with SHA-256 file fingerprints, drafts to copy, and a step-by-step route to the platform, its grievance officer, the authorities and free legal aid |
+| **Benefits** | Shows the central government schemes in India you may be able to join, with reasons, documents to keep ready and official links |
+| **Compliance** | Checks a privacy notice against GDPR Article 13 and India's DPDP Act 2023, rule by rule, with evidence and fix tips. Also runs on the command line |
+
+> Haq shows legal information as per law. It is not legal advice. Only the police and courts decide what an offence is. Check every result and act at your own discretion.
+
+## Quick start
+
+**Use it:** open [haq.abhisek-goswami.com](https://haq.abhisek-goswami.com). Nothing to install; it also works offline after the first visit.
+
+**Run it locally** (Python 3.9+, no other installs):
+
+```bash
+git clone https://github.com/Abhisek-Goswami-personal/haq.git
+cd haq
+python3 -m http.server 8000      # then open http://localhost:8000/app/
+```
+
+**Check a privacy notice from the command line:**
+
+```bash
+python3 -m haq check examples/sample-privacy-notice.md
+```
+
+## Documentation
+
+| Guide | Covers |
+| --- | --- |
+| [Overview](docs/overview.md) | What Haq is, principles, current coverage |
+| [Install and use](docs/install.md) | Browser, offline, home screen, command line |
+| [Report module](docs/report-module.md) | The incident flow, escalation ladder, laws covered, evidence |
+| [Benefits module](docs/benefits.md) | Government schemes, eligibility rules, adding a scheme |
+| [Languages and translation](docs/translation.md) | Hindi and Bengali labels, optional LibreTranslate |
+| [Integration guide](docs/integration.md) | Links, CI checks, the JavaScript engines, your own packs, self-hosting |
+| [Rule packs and reviews](docs/rule-packs.md) | Pack format, the review field, how packs stay up to date |
+| [Build and deploy](docs/deploy.md) | CI, the build, signing, Cloudflare and GitHub setup |
+| [Contributing](CONTRIBUTING.md) | How to fix or add a rule |
+
+## Project layout
+
+```
+haq/
+├── app/                 The web app: hub, Report, Benefits, Compliance (HTML, CSS, JavaScript)
+├── haq/                 Python engine, command line and pack validator
+├── packs/
+│   ├── compliance/      gdpr.json, dpdp.json
+│   ├── report/          india.json: incidents, laws, routes, legal aid
+│   └── platforms/       uber.json, linkedin.json
+├── scripts/             build.mjs, keygen.mjs, watch_sources.py
+├── docs/                Documentation (also published on abhisek-goswami.com/haq)
+├── examples/            Sample notice and report
+└── tests/               Shared cases, Python and JavaScript tests
+```
+
+## Run the tests
+
+```bash
+python3 -m haq.validate
+python3 -m unittest discover -s tests -v
+node tests/test_engine.mjs
+node tests/test_report.mjs
+node scripts/build.mjs
+```
+
+GitHub Actions runs all of these on every push and pull request.
+
+## License
+
+[MIT](LICENSE) © 2026 Abhisek Goswami

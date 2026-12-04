@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haq Benefits: government schemes you may be able to join</title>
+<meta name="description" content="Answer a few questions and see the central government schemes in India you may be able to join: pensions, insurance, health cover, farmer support, maternity benefit and scholarships. Runs on your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com http://localhost:5000 http://127.0.0.1:5000; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ff2e7e">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <p class="brand notranslate"><a href="./" class="home"><span class="mark" aria-hidden="true">ह</span> Haq</a> <span class="tag" data-i18n="tag.benefits">Benefits · India</span></p>
+      <div class="langbar" id="langbar"></div>
+    </div>
+    <p class="lede" data-i18n="benefits.lede">Answer a few questions to see the central government schemes you may be able to join. Your answers stay on this device.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="b1">
+    <h2 id="b1"><span class="num">1</span> <span data-i18n="benefits.about">About you</span></h2>
+    <p class="muted" data-i18n="benefits.skip">Skip anything you would rather not answer. Haq will tell you what to check.</p>
+    <div id="profile" class="grid"></div>
+    <button type="button" class="btn primary big" id="go" data-i18n="benefits.go">Show schemes</button>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="result" hidden aria-labelledby="r-title">
+    <h2 id="r-title" data-i18n="benefits.results">Schemes for you</h2>
+    <div id="out"></div>
+  </section>
+
+  <aside class="notice"><strong data-i18n="notice.strong">Legal information as per law, not legal advice.</strong> <span data-i18n="benefits.notice">Scheme rules change. Always confirm on the official page before you apply, and never pay an agent to register you for a free scheme.</span></aside>
+</main>
+
+<footer class="wrap foot">
+  <p id="pack-review"></p>
+  <p id="rules-status"></p>
+  <p>Haq is free and open source (MIT). <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">Source and rule packs on GitHub</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+</footer>
+<script type="module" src="benefits.js"></script>
+<script type="module" src="common.js"></script>
+</body>
+</html>

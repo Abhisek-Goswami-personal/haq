@@ -1,0 +1,76 @@
+// Haq Benefits page. Answers are not stored or sent anywhere.
+import { matchSchemes } from "./benefits-engine.js";
+import { loadPack } from "./common.js";
+import { reviewLabel } from "./engine.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+
+let pack;
+
+async function init() {
+  try {
+    pack = await loadPack("packs/benefits/india.json");
+  } catch (e) {
+    $("error").textContent = `${e.message} If you opened this file directly, run it from a local server (see the README).`;
+    $("error").hidden = false;
+    return;
+  }
+  $("profile").innerHTML = pack.profile.map(field).join("");
+  $("pack-review").textContent = `Rule pack: ${pack.name}, v${pack.version}, ${pack.status === "verified" ? "verified" : "community draft"}. ${reviewLabel(pack)}.`;
+}
+
+function field(f) {
+  const id = `p-${f.id}`;
+  if (f.type === "number") {
+    return `<label>${esc(f.label)}${f.optional ? ' <span class="opt">optional</span>' : ""}<input id="${id}" type="number" inputmode="numeric" min="0"></label>`;
+  }
+  const opts = f.type === "yesno" ? [{ id: "yes", label: "Yes" }, { id: "no", label: "No" }] : f.options;
+  return `<fieldset class="wide"><legend>${esc(f.label)}</legend><div class="chips">${opts.map((o) =>
+    `<label class="chip"><input type="radio" name="${id}" value="${esc(o.id)}"> ${esc(o.label)}</label>`).join("")}</div></fieldset>`;
+}
+
+function readProfile() {
+  const p = {};
+  for (const f of pack.profile) {
+    const id = `p-${f.id}`;
+    if (f.type === "number") {
+      const v = $(id).value.trim();
+      p[f.id] = v === "" ? undefined : Number(v);
+    } else {
+      const v = document.querySelector(`input[name="${id}"]:checked`)?.value;
+      p[f.id] = v === undefined ? undefined : f.type === "yesno" ? v === "yes" : v;
+    }
+  }
+  return p;
+}
+
+function card(s, extra = "") {
+  return `<article class="pack scheme">
+    <h3>${esc(s.name)}</h3>
+    <p class="meta">${esc(s.ministry)}</p>
+    <p>${esc(s.benefit)}</p>
+    <p><strong>Cost:</strong> ${esc(s.cost)}</p>
+    ${extra}
+    <p><strong>Keep ready:</strong> ${s.documents.map(esc).join(", ")}</p>
+    <p><strong>How:</strong> ${esc(s.how)}</p>
+    <p class="links">${link(s.url, "Official page")}${s.phone ? ` · Helpline <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>` : ""}</p>
+  </article>`;
+}
+
+$("go").addEventListener("click", () => {
+  if (!pack) return;
+  const r = matchSchemes(pack, readProfile());
+  const checkExtra = (c) => `${c.missing.length ? `<p class="check-note"><strong>Check:</strong> ${c.missing.map(esc).join(" ")}</p>` : ""}${c.note ? `<p class="check-note">${esc(c.note)}</p>` : ""}`;
+  $("out").innerHTML = `
+    ${r.likely.length ? `<h3 class="group"><span class="pill covered">You may be eligible</span></h3>${r.likely.map((x) => card(x.scheme)).join("")}` : ""}
+    ${r.check.length ? `<h3 class="group"><span class="pill partly">Worth checking</span></h3>${r.check.map((x) => card(x.scheme, checkExtra(x))).join("")}` : ""}
+    ${!r.likely.length && !r.check.length ? "<p>No central scheme in Haq's list matched your answers. State schemes may still fit.</p>" : ""}
+    <p class="pack"><strong>${link(pack.catalogue.url, pack.catalogue.title)}</strong>. ${esc(pack.intro)}</p>
+    ${r.no.length ? `<details class="pack"><summary>Not a match (${r.no.length})</summary><ul>${r.no.map((x) => `<li><strong>${esc(x.scheme.name)}:</strong> ${esc(x.why)}</li>`).join("")}</ul></details>` : ""}`;
+  $("result").hidden = false;
+  $("r-title").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+init();

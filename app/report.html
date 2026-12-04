@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haq Report: from incident to proper action</title>
+<meta name="description" content="Turn abuse or harassment into a clean evidence pack and a clear legal route: the platform, the grievance officer, the authorities and free legal aid. Runs on your device. Legal information, not legal advice.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://libretranslate.com http://localhost:5000 http://127.0.0.1:5000; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ff2e7e">
+</head>
+<body>
+<div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> Call <a href="tel:112">112</a>. Women can also call the NCW helpline <a href="tel:14490">14490</a>.</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <p class="brand notranslate"><a href="./" class="home"><span class="mark" aria-hidden="true">ह</span> Haq</a> <span class="tag" data-i18n="tag.report">Report · India</span></p>
+      <div class="langbar" id="langbar"></div>
+    </div>
+    <p class="lede">Turn what happened into proof and a clear route: the platform, its grievance officer, the authorities and free legal aid. <strong>Everything stays on this device.</strong> Nothing is sent anywhere, and closing the page clears it.</p>
+  </div>
+</header>
+
+<main class="wrap" id="form">
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1"><span class="num">1</span> <span data-i18n="report.s1">What happened?</span></h2>
+    <div id="incidents" class="choices" role="radiogroup" aria-label="Type of incident"></div>
+    <h3 class="sub" data-i18n="report.where">Where did it happen?</h3>
+    <div id="platforms" class="chips" role="radiogroup" aria-label="Platform"></div>
+    <div id="services-wrap" hidden>
+      <h3 class="sub" data-i18n="report.service">Which service?</h3>
+      <div id="services" class="chips" role="radiogroup" aria-label="Service"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 id="s2"><span class="num">2</span> <span data-i18n="report.s2">A few quick questions</span></h2>
+    <p class="muted">Tick what is true. These decide which laws and routes Haq shows.</p>
+    <fieldset id="questions"><legend class="sr">Questions</legend></fieldset>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <h2 id="s3"><span class="num">3</span> <span data-i18n="report.s3">Details for your drafts</span> <span class="opt">optional</span></h2>
+    <div class="grid">
+      <label>Date<input type="date" id="d-date"></label>
+      <label>Time<input type="time" id="d-time"></label>
+      <label class="wide">Place or platform<input id="d-place" placeholder="e.g. Uber ride from Salt Lake to Howrah, or LinkedIn messages"></label>
+      <label class="wide">Trip ID, profile link or other reference<input id="d-reference"></label>
+      <label class="wide">Person involved<input id="d-other" placeholder="e.g. driver's name and vehicle number, or their profile name"></label>
+      <label class="wide">What happened, in your own words<textarea id="d-what" rows="5"></textarea></label>
+      <label class="wide">Witnesses<input id="d-witnesses" placeholder="Names and phone numbers, if any"></label>
+      <label>Platform ticket number<input id="d-ticket"></label>
+      <label>Your name<input id="d-name" autocomplete="name"></label>
+      <label class="wide">Your phone or address, for the police draft<input id="d-contact"></label>
+      <label class="wide">Reviewed by my lawyer<input id="d-lawyer" placeholder="Lawyer's name, if someone has checked your case"></label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s4">
+    <h2 id="s4"><span class="num">4</span> <span data-i18n="report.s4">Add your proof</span></h2>
+    <p class="muted">Screenshots, chat exports, ride receipts, audio or PDFs. Haq records when each file was added and makes a SHA-256 fingerprint, so you can show later that a file was not changed. Files never leave this device.</p>
+    <div class="row">
+      <label class="btn ghost" for="files">Add files</label>
+      <input id="files" type="file" multiple accept="image/*,.pdf,.txt,.zip,audio/*,video/*" class="sr">
+      <span id="file-count" class="muted" aria-live="polite"></span>
+    </div>
+    <ul id="file-list" class="files notranslate"></ul>
+  </section>
+
+  <button type="button" class="btn primary big" id="go" data-i18n="report.go">Show my route</button>
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+
+<section id="result" class="wrap" hidden aria-labelledby="r-title">
+  <div class="results-head">
+    <h2 id="r-title" data-i18n="report.route">Your route</h2>
+    <div class="row">
+      <button type="button" class="btn primary" id="print">Print or save evidence pack (PDF)</button>
+      <button type="button" class="btn ghost" id="dl-html">Download evidence pack</button>
+    </div>
+  </div>
+  <div id="out"></div>
+</section>
+
+<section id="pack-print" aria-hidden="true"></section>
+
+<aside class="wrap notice" aria-label="Disclaimer">
+  <strong data-i18n="notice.strong">Legal information as per law, not legal advice.</strong> Haq shows which laws <em>may</em> apply and where to go; only the police and courts decide what an offence is. Check every step and act at your own discretion. For help, call free legal aid on <a href="tel:15100">15100</a>.
+</aside>
+
+<footer class="wrap foot">
+  <p id="pack-review"></p>
+  <p id="rules-status"></p>
+  <p>Haq is free and open source (MIT). <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">Source and rule packs on GitHub</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+</footer>
+<script type="module" src="report.js"></script>
+<script type="module" src="common.js"></script>
+</body>
+</html>

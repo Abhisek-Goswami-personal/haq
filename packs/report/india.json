@@ -1,0 +1,146 @@
+{
+  "id": "report-india",
+  "name": "India: reporting abuse and harassment",
+  "module": "report",
+  "jurisdiction": "India",
+  "version": "0.2.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Abhisek Goswami",
+    "reviewer_type": "self",
+    "credential": "",
+    "date": "2026-12-04"
+  },
+  "sources": [
+    {"title": "Bharatiya Nyaya Sanhita, 2023 (BNS)", "url": "https://home.wb.gov.in/public/assets/frontend/pdf/bns_book_after_correction.pdf"},
+    {"title": "BNS and IPC corresponding sections (UP Police)", "url": "https://uppolice.gov.in/site/writereaddata/siteContent/Three%20New%20Major%20Acts/202406281710564823BNS_IPC_Comparative.pdf"},
+    {"title": "Information Technology Rules 2021: grievance officers and appeals", "url": "https://gac.gov.in/"},
+    {"title": "NALSA free legal aid", "url": "https://nalsa.gov.in/"},
+    {"title": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in/"},
+    {"title": "National Commission for Women: online complaints", "url": "https://ncwapps.nic.in/onlinecomplaintsv2/"}
+  ],
+  "watch": [
+    "https://gac.gov.in/Home/getSSMIOfficerList",
+    "https://nalsa.gov.in/",
+    "https://www.ncw.gov.in/ncw-cells/c-ni-cell/"
+  ],
+  "questions": [
+    {"id": "in_danger", "text": "Is anyone in danger right now?"},
+    {"id": "victim_woman", "text": "Is the person who was targeted a woman?"},
+    {"id": "threat", "text": "Did they threaten to harm the person, their family or property?"},
+    {"id": "sexual", "text": "Were there sexual remarks, requests, images or gestures?"},
+    {"id": "repeated", "text": "Did they keep contacting the person after being told to stop?"},
+    {"id": "false_claims", "text": "Did they spread false statements about the person to others?"},
+    {"id": "public_place", "text": "Did it happen in or near a public place, such as a street, station or market?"}
+  ],
+  "incidents": [
+    {
+      "id": "cab-abuse",
+      "title": "Abuse by a cab or bike-taxi driver",
+      "example": "During a ride, the driver shouts insults, uses obscene words or threatens you or your family.",
+      "platforms": ["uber", "other", "none"],
+      "laws": [
+        {"ref": "BNS 352", "old": "IPC 504", "title": "Intentional insult with intent to provoke breach of peace", "when": [], "note": "Courts have held that rude or abusive words alone may not be enough: the insult must be likely to provoke a breach of peace. It is usually non-cognizable, so police may record it and refer it to a magistrate."},
+        {"ref": "BNS 296", "old": "IPC 294", "title": "Obscene acts or words in or near a public place", "when": ["public_place"]},
+        {"ref": "BNS 351", "old": "IPC 503, 506", "title": "Criminal intimidation", "when": ["threat"]},
+        {"ref": "BNS 79", "old": "IPC 509", "title": "Word, gesture or act intended to insult the modesty of a woman", "when": ["victim_woman"]},
+        {"ref": "BNS 75", "old": "IPC 354A", "title": "Sexual harassment, including sexually coloured remarks", "when": ["victim_woman", "sexual"]}
+      ],
+      "routes": ["emergency", "platform_report", "platform_grievance", "police", "ncw", "consumer", "legal_aid"]
+    },
+    {
+      "id": "online-harassment",
+      "title": "Abusive, sexual or threatening messages online",
+      "example": "On LinkedIn or social media, someone sends insulting, sexual or threatening messages, or keeps messaging after you said stop.",
+      "platforms": ["linkedin", "other"],
+      "laws": [
+        {"ref": "BNS 351", "old": "IPC 503, 506", "title": "Criminal intimidation", "when": ["threat"]},
+        {"ref": "BNS 79", "old": "IPC 509", "title": "Word, gesture or act intended to insult the modesty of a woman", "when": ["victim_woman"]},
+        {"ref": "BNS 75", "old": "IPC 354A", "title": "Sexual harassment, including sexually coloured remarks", "when": ["victim_woman", "sexual"]},
+        {"ref": "BNS 78", "old": "IPC 354D", "title": "Stalking, including monitoring or repeated contact online after clear disinterest", "when": ["victim_woman", "repeated"]},
+        {"ref": "BNS 356", "old": "IPC 499, 500", "title": "Defamation", "when": ["false_claims"]},
+        {"ref": "IT Act 67", "old": "", "title": "Publishing or sending obscene material electronically (67A if sexually explicit)", "when": ["sexual"]},
+        {"ref": "BNS 352", "old": "IPC 504", "title": "Intentional insult with intent to provoke breach of peace", "when": [], "note": "Abusive words alone may not be enough; the insult must be likely to provoke a breach of peace."}
+      ],
+      "routes": ["emergency", "platform_report", "platform_grievance", "gac", "cybercrime", "ncw", "police", "legal_aid"]
+    }
+  ],
+  "routes": {
+    "emergency": {
+      "title": "Call 112 now",
+      "when": ["in_danger"],
+      "text": "112 is India's emergency number for police, fire and ambulance. Get safe first; everything else can wait.",
+      "phone": "112"
+    },
+    "platform_report": {
+      "title": "Report it on the platform",
+      "text": "Use the platform's own report option first and save the ticket or reference number. Haq shows the exact steps for the platform you chose."
+    },
+    "platform_grievance": {
+      "title": "Write to the platform's grievance officer",
+      "text": "If the report is closed without action, escalate to the platform's grievance officer in India, with your evidence pack and the ticket number.",
+      "deadline_intermediary": "For social media and other online platforms, the grievance officer must acknowledge a complaint within 24 hours and resolve it within 15 days (IT Rules 2021, Rule 3(2)). The government publishes the officers' contacts on the GAC website.",
+      "officer_list": "https://gac.gov.in/Home/getSSMIOfficerList"
+    },
+    "gac": {
+      "title": "Appeal to the Grievance Appellate Committee",
+      "when_platform": "intermediary",
+      "text": "If the grievance officer does not reply, or you disagree with the decision, you can appeal online.",
+      "deadline": "Appeal within 30 days of the grievance officer's decision or of the date a reply was due.",
+      "url": "https://gac.gov.in/"
+    },
+    "cybercrime": {
+      "title": "Report on the National Cyber Crime Reporting Portal",
+      "text": "For online harassment, threats or sexual content. Women- and child-related cyber crimes can be reported in a dedicated section. For online financial fraud, call 1930.",
+      "url": "https://cybercrime.gov.in/"
+    },
+    "ncw": {
+      "title": "Complain to the National Commission for Women",
+      "when": ["victim_woman"],
+      "text": "For women facing harassment or violence. Register online, or call the 24x7 NCW women helpline.",
+      "url": "https://ncwapps.nic.in/onlinecomplaintsv2/",
+      "phone": "14490"
+    },
+    "police": {
+      "title": "File a police complaint",
+      "text": "You can complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR). An electronic complaint must be signed within 3 days to be taken on record (BNSS Section 173). Ask for a copy or receipt of what is recorded."
+    },
+    "consumer": {
+      "title": "Raise it as a consumer complaint",
+      "text": "For a paid service such as a ride, you can also contact the National Consumer Helpline.",
+      "url": "https://consumerhelpline.gov.in/",
+      "phone": "1915"
+    },
+    "legal_aid": {
+      "title": "Get free legal help",
+      "text": "Free legal aid from the government is available to many people, including all women and children. Call the NALSA helpline or apply online.",
+      "url": "https://nalsa.gov.in/lsams",
+      "phone": "15100"
+    }
+  },
+  "legal_aid": {
+    "name": "NALSA free legal aid",
+    "phone": "15100",
+    "apply_url": "https://nalsa.gov.in/lsams",
+    "info_url": "https://nalsa.gov.in/",
+    "eligible": [
+      "Women and children",
+      "Members of Scheduled Castes and Scheduled Tribes",
+      "Persons with disabilities",
+      "Victims of trafficking, disasters or ethnic violence",
+      "Industrial workers and people in custody",
+      "People with income below the limit set by their state"
+    ]
+  },
+  "evidence": {
+    "law": "Electronic records such as screenshots and chats are accepted in court with a certificate under Section 63 of the Bharatiya Sakshya Adhiniyam (BSA), which replaced Section 65B of the Evidence Act. Keep the original files and devices.",
+    "tips": [
+      "Take screenshots of the full screen, showing the date, time and the person's profile or trip details.",
+      "Export the whole chat if the app allows it, not only single messages.",
+      "Keep the trip receipt, driver name, vehicle number and route.",
+      "Write down what happened as soon as you can, in your own words, with times.",
+      "Note the names and phone numbers of any witnesses.",
+      "Never edit or crop the originals; keep untouched copies."
+    ]
+  }
+}

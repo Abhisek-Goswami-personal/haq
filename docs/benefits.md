@@ -1,0 +1,55 @@
+---
+title: Benefits module
+description: How Haq matches a few answers against central government schemes in India, and how to add a scheme.
+order: 4
+---
+
+The Benefits module shows the central government schemes in India that a person may be able to join. They answer a few questions (age, work, income, income tax, bank account and so on), and Haq sorts every scheme into three groups:
+
+| Group | Means |
+| --- | --- |
+| **You may be eligible** | Every rule Haq knows passes. |
+| **Worth checking** | Nothing rules it out, but an answer was skipped, or the scheme needs a check Haq can't do (for example, whether a family is on the PM-JAY list). |
+| **Not a match** | At least one rule fails. Haq shows the reason. |
+
+Every answer can be skipped. Answers stay on the device.
+
+## Schemes in the India pack
+
+| Scheme | Who it is for | What it gives |
+| --- | --- | --- |
+| e-Shram card | Unorganised workers aged 16 to 59, not in EPF or ESIC, not income tax payers | A national ID that links to social security schemes |
+| PM-SYM | Unorganised workers aged 18 to 40 earning ₹15,000 a month or less | A pension of at least ₹3,000 a month from 60 |
+| Atal Pension Yojana | Ages 18 to 40 with a savings account, never an income tax payer (since 1 October 2022) | A pension of ₹1,000 to ₹5,000 a month from 60 |
+| PMJJBY | Ages 18 to 50 with a savings account | ₹2 lakh life cover for ₹436 a year |
+| PMSBY | Ages 18 to 70 with a savings account | ₹2 lakh accident cover for ₹20 a year |
+| Ayushman Vay Vandana | Everyone aged 70 and above | Free hospital care up to ₹5 lakh a year |
+| PM-JAY | Families on the government's list | Free hospital care up to ₹5 lakh a year per family |
+| PM-KISAN | Farmer families with land, with exclusions | ₹6,000 a year |
+| PMMVY | Pregnant women and new mothers, in the listed groups | ₹5,000 for the first child; ₹6,000 for a second child if she is a girl |
+| National Scholarship Portal | Students | One place to apply for scholarships |
+
+Every scheme links to its official page and lists the documents to keep ready. For state schemes, Haq links to [myScheme](https://www.myscheme.gov.in/), the government's catalogue of central and state schemes.
+
+## How a scheme is written
+
+A scheme in `packs/benefits/india.json` has plain facts and a list of rules. Each rule names a question, a test and the reason shown when it fails:
+
+```json
+{
+  "id": "apy",
+  "name": "Atal Pension Yojana (APY)",
+  "benefit": "A fixed pension of ₹1,000 to ₹5,000 a month from age 60.",
+  "url": "https://www.myscheme.gov.in/schemes/apy",
+  "source": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+  "rules": [
+    {"field": "age", "op": "gte", "value": 18, "why": "You must be 18 to 40 to join."},
+    {"field": "age", "op": "lte", "value": 40, "why": "You must be 18 to 40 to join."},
+    {"field": "taxpayer", "op": "eq", "value": "never", "why": "Since 1 October 2022, anyone who is or has been an income tax payer cannot join."}
+  ]
+}
+```
+
+Tests are `eq`, `ne`, `lt`, `lte`, `gt`, `gte` and `in`. Add `"check"` when a scheme needs something Haq can't test, such as a family list or a document. The validator checks that every rule uses a real question and a valid answer.
+
+Scheme amounts and limits change. Each pack lists its official pages under `watch`, so the weekly source watcher opens an issue when one of them changes.

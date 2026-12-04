@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haq Compliance: privacy notice checker (GDPR and India DPDP)</title>
+<meta name="description" content="Free, open-source check of a privacy notice against GDPR Article 13 and India's DPDP Act. Runs in your browser; nothing is uploaded. Legal information, not legal advice.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com http://localhost:5000 http://127.0.0.1:5000; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ff2e7e">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <p class="brand notranslate"><a href="./" class="home"><span class="mark" aria-hidden="true">ह</span> Haq</a> <span class="tag">Compliance</span></p>
+      <div class="langbar" id="langbar"></div>
+    </div>
+    <p class="lede">Check a privacy notice against <strong>GDPR Article 13</strong> and <strong>India's DPDP Act 2023</strong>, rule by rule. Free. Runs in your browser; your text is never uploaded.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="step1">
+    <h2 id="step1"><span class="num">1</span> Add your privacy notice</h2>
+    <label for="notice" class="sr">Privacy notice text</label>
+    <textarea id="notice" rows="12" placeholder="Paste your privacy notice here…" spellcheck="false"></textarea>
+    <div class="row">
+      <label class="btn ghost" for="file">Open a file (.txt, .md, .html)</label>
+      <input id="file" type="file" accept=".txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" class="sr">
+      <button type="button" class="btn ghost" id="sample">Try a sample notice</button>
+      <span id="filename" class="muted" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="step2">
+    <h2 id="step2"><span class="num">2</span> Choose the laws</h2>
+    <fieldset>
+      <legend class="sr">Laws to check against</legend>
+      <label class="check"><input type="checkbox" name="pack" value="gdpr" checked> GDPR (EU and EEA): Article 13</label>
+      <label class="check"><input type="checkbox" name="pack" value="dpdp" checked> India: DPDP Act 2023</label>
+    </fieldset>
+    <button type="button" class="btn primary" id="run">Check my notice</button>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="results" aria-labelledby="step3" hidden>
+    <div class="results-head">
+      <h2 id="step3"><span class="num">3</span> Your report</h2>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="onlyfix"> Show only items to fix</label>
+        <button type="button" class="btn ghost" id="dl-md">Download Markdown</button>
+        <button type="button" class="btn ghost" id="dl-json">Download JSON</button>
+      </div>
+    </div>
+    <div id="report" aria-live="polite"></div>
+  </section>
+
+  <aside class="notice" aria-label="Disclaimer">
+    <strong>Legal information, not legal advice.</strong> Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.
+  </aside>
+</main>
+
+<footer class="wrap foot">
+  <p id="rules-status"></p>
+  <p>Haq is free and open source (MIT). <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">Source, docs and rule packs on GitHub</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+</footer>
+<script type="module" src="compliance.js"></script>
+<script type="module" src="common.js"></script>
+</body>
+</html>

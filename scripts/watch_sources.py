@@ -1,0 +1,77 @@
+"""Check the official pages that rule packs depend on, and report changes.
+
+Reads the "watch" URLs from every pack, fetches each page, and compares a
+fingerprint of its visible text with the last run (.github/watch-state.json).
+Writes watch-report.md and sets the GitHub Actions output changed=true|false.
+
+Some sites block automated requests; those are listed as "could not check"
+so a person can look at them by hand.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / ".github/watch-state.json"
+TAGS = re.compile(r"<(script|style|noscript)\b.*?</\1>|<[^>]+>", re.S | re.I)
+SPACE = re.compile(r"\s+")
+
+
+def fingerprint(html: str) -> str:
+    text = SPACE.sub(" ", TAGS.sub(" ", html)).strip().lower()
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def fetch(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "haq-watch/1.0 (+https://github.com/Abhisek-Goswami-personal/haq)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def main() -> int:
+    watched: dict[str, list[str]] = {}
+    for path in sorted((ROOT / "packs").rglob("*.json")):
+        pack = json.loads(path.read_text(encoding="utf-8"))
+        for url in pack.get("watch", []):
+            watched.setdefault(url, []).append(str(path.relative_to(ROOT)))
+
+    old = json.loads(STATE.read_text()) if STATE.exists() else {}
+    new, changed, failed = dict(old), [], []
+    for url, packs in watched.items():
+        try:
+            fp = fingerprint(fetch(url))
+        except Exception as e:  # noqa: BLE001 - report every failure, keep going
+            failed.append((url, packs, str(e)[:120]))
+            continue
+        if url in old and old[url] != fp:
+            changed.append((url, packs))
+        new[url] = fp
+
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(new, indent=2, sort_keys=True) + "\n")
+
+    lines = ["The weekly check found changes on official pages used by Haq's rule packs.",
+             "A person must read each page, decide whether the law or policy changed, and update the pack in a pull request.", ""]
+    if changed:
+        lines += ["## Changed", ""] + [f"- [ ] {url} (used by {', '.join(p)})" for url, p in changed] + [""]
+    if failed:
+        lines += ["## Could not check (check by hand)", ""] + [f"- {url} (used by {', '.join(p)}): {err}" for url, p, err in failed] + [""]
+    (ROOT / "watch-report.md").write_text("\n".join(lines))
+
+    print(f"{len(watched)} sources: {len(changed)} changed, {len(failed)} could not be checked.")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write(f"changed={'true' if changed else 'false'}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,319 @@
+{
+  "id": "gdpr-art13",
+  "name": "GDPR Article 13: information in a privacy notice",
+  "module": "compliance",
+  "jurisdiction": "EU and EEA",
+  "law": "General Data Protection Regulation (EU) 2016/679",
+  "source": "https://gdpr-info.eu/art-13-gdpr/",
+  "watch": [
+    "https://gdpr-info.eu/art-13-gdpr/"
+  ],
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Abhisek Goswami",
+    "reviewer_type": "self",
+    "credential": "",
+    "date": "2026-12-04"
+  },
+  "rules": [
+    {
+      "id": "GDPR-01",
+      "title": "Who you are and how to contact you",
+      "reference": "Art. 13(1)(a)",
+      "explain": "People must know which organisation controls their data and how to reach it.",
+      "fix": "Add your organisation's legal name and a contact address or email for privacy questions.",
+      "checks": [
+        {
+          "name": "Identity of the controller",
+          "any": [
+            "data controller",
+            "the controller",
+            "controller of",
+            "operated by",
+            "we are",
+            "pvt ltd",
+            "private limited",
+            "ltd",
+            "gmbh",
+            "inc.",
+            "llc"
+          ]
+        },
+        {
+          "name": "Contact details",
+          "any": [
+            "contact us",
+            "contact",
+            "email",
+            "e-mail",
+            "write to",
+            "postal address"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-02",
+      "title": "Data protection officer's contact",
+      "reference": "Art. 13(1)(b)",
+      "conditional": true,
+      "explain": "If you have a data protection officer (DPO), people must be told how to contact them.",
+      "fix": "If you appointed a DPO, add their contact details. If not, you can ignore this point.",
+      "checks": [
+        {
+          "name": "DPO contact",
+          "any": [
+            "data protection officer",
+            "dpo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-03",
+      "title": "Why you process data, and the legal basis",
+      "reference": "Art. 13(1)(c)",
+      "explain": "Each purpose for using personal data needs a legal basis, such as consent, a contract or a legal obligation.",
+      "fix": "List each purpose and the legal basis you rely on for it.",
+      "checks": [
+        {
+          "name": "Purposes",
+          "any": [
+            "purpose",
+            "we use your",
+            "we use personal data",
+            "in order to",
+            "to provide"
+          ]
+        },
+        {
+          "name": "Legal basis",
+          "any": [
+            "legal basis",
+            "lawful basis",
+            "legal ground",
+            "article 6",
+            "art. 6",
+            "legitimate interest",
+            "legal obligation",
+            "performance of a contract",
+            "based on your consent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-04",
+      "title": "Your legitimate interests, if you rely on them",
+      "reference": "Art. 13(1)(d)",
+      "conditional": true,
+      "explain": "When the legal basis is legitimate interests, the notice must say what those interests are.",
+      "fix": "If you rely on legitimate interests, describe them, for example fraud prevention or product security.",
+      "checks": [
+        {
+          "name": "Legitimate interests described",
+          "any": [
+            "legitimate interest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-05",
+      "title": "Who receives the data",
+      "reference": "Art. 13(1)(e)",
+      "explain": "People must know who their data is shared with, or the types of recipients.",
+      "fix": "Name your recipients or their categories, such as hosting providers, payment processors or analytics tools.",
+      "checks": [
+        {
+          "name": "Recipients",
+          "any": [
+            "recipient",
+            "share your",
+            "shared with",
+            "third part",
+            "processor",
+            "service provider",
+            "disclose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-06",
+      "title": "Transfers outside the EU",
+      "reference": "Art. 13(1)(f)",
+      "conditional": true,
+      "explain": "If data leaves the EU or EEA, the notice must say so and name the safeguard used.",
+      "fix": "If you transfer data abroad, name the countries or regions and the safeguard, such as standard contractual clauses.",
+      "checks": [
+        {
+          "name": "International transfers",
+          "any": [
+            "outside the eu",
+            "outside the eea",
+            "outside the european",
+            "third countr",
+            "international transfer",
+            "standard contractual clauses",
+            "adequacy decision",
+            "transferred to"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-07",
+      "title": "How long you keep data",
+      "reference": "Art. 13(2)(a)",
+      "explain": "People must know the retention period, or how it is decided.",
+      "fix": "State how long each kind of data is kept, or the rule you use to decide.",
+      "checks": [
+        {
+          "name": "Retention period",
+          "any": [
+            "retain",
+            "retention",
+            "we keep",
+            "stored for",
+            "storage period",
+            "as long as",
+            "deleted after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-08",
+      "title": "People's rights over their data",
+      "reference": "Art. 13(2)(b)",
+      "explain": "The notice must explain the rights to access, rectify, erase, restrict, object and data portability.",
+      "fix": "List each of the six rights and explain how to use them.",
+      "checks": [
+        {
+          "name": "Access",
+          "any": [
+            "right of access",
+            "right to access",
+            "access your",
+            "copy of your"
+          ]
+        },
+        {
+          "name": "Rectification",
+          "any": [
+            "rectif",
+            "correct",
+            "inaccurate"
+          ]
+        },
+        {
+          "name": "Erasure",
+          "any": [
+            "erasure",
+            "erase",
+            "delete",
+            "right to be forgotten"
+          ]
+        },
+        {
+          "name": "Restriction",
+          "any": [
+            "restrict"
+          ]
+        },
+        {
+          "name": "Objection",
+          "any": [
+            "object to",
+            "right to object",
+            "objection"
+          ]
+        },
+        {
+          "name": "Portability",
+          "any": [
+            "portab"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-09",
+      "title": "Withdrawing consent",
+      "reference": "Art. 13(2)(c)",
+      "explain": "Where processing is based on consent, people must be told they can withdraw it at any time.",
+      "fix": "Explain that consent can be withdrawn at any time, and how.",
+      "checks": [
+        {
+          "name": "Withdrawal of consent",
+          "any": [
+            "withdraw",
+            "revoke",
+            "withdrawal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-10",
+      "title": "Complaining to a supervisory authority",
+      "reference": "Art. 13(2)(d)",
+      "explain": "People must be told they can complain to a data protection authority.",
+      "fix": "Add that people can lodge a complaint with their data protection authority, and name yours.",
+      "checks": [
+        {
+          "name": "Right to complain",
+          "any": [
+            "supervisory authority",
+            "data protection authority",
+            "lodge a complaint",
+            "right to complain",
+            "complaint with"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-11",
+      "title": "Whether giving data is required",
+      "reference": "Art. 13(2)(e)",
+      "explain": "People must know if they have to provide data, why, and what happens if they do not.",
+      "fix": "Say which data is required, why, and what happens if it is not provided.",
+      "checks": [
+        {
+          "name": "Requirement and consequences",
+          "any": [
+            "required",
+            "mandatory",
+            "obliged to provide",
+            "not obliged",
+            "if you do not provide",
+            "failure to provide",
+            "cannot provide the service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GDPR-12",
+      "title": "Automated decisions and profiling",
+      "reference": "Art. 13(2)(f)",
+      "conditional": true,
+      "explain": "If decisions are made automatically, including profiling, the notice must say so and explain the logic and effects.",
+      "fix": "If you use automated decisions or profiling, describe them. If you do not, saying so is clearer for readers.",
+      "checks": [
+        {
+          "name": "Automated decision-making",
+          "any": [
+            "automated decision",
+            "profiling",
+            "automated processing",
+            "automatically decide"
+          ]
+        }
+      ]
+    }
+  ]
+}
