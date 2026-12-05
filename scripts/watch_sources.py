@@ -21,12 +21,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / ".github/watch-state.json"
-TAGS = re.compile(r"<(script|style|noscript)\b.*?</\1>|<[^>]+>", re.S | re.I)
+TAGS = re.compile(r"<!--.*?-->|<(script|style|noscript|template)\b.*?</\1>|<[^>]+>", re.S | re.I)
+# Text that changes on every visit and says nothing about the law: clock times,
+# visitor counters and other long runs of digits (amounts in Indian notation have commas).
+NOISE = re.compile(r"\b\d{1,2}:\d{2}(:\d{2})?\s*([ap]\.?m\.?)?|\b\d{5,}\b|visitors?\s*(count|no\.?)?\s*:?\s*[\d,]+", re.I)
+VERSION = 2  # bump when the fingerprint changes, so old fingerprints aren't compared
 SPACE = re.compile(r"\s+")
 
 
 def fingerprint(html: str) -> str:
-    text = SPACE.sub(" ", TAGS.sub(" ", html)).strip().lower()
+    text = NOISE.sub(" ", SPACE.sub(" ", TAGS.sub(" ", html)).lower())
+    text = SPACE.sub(" ", text).strip()
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -50,7 +55,10 @@ def main() -> int:
                 watched[url].append(rel)
 
     old = json.loads(STATE.read_text()) if STATE.exists() else {}
-    new, changed, failed = dict(old), [], []
+    if old.get("_version") != VERSION:
+        old = {}  # fingerprints from an older method can't be compared; start again
+    new, changed, failed, noisy = dict(old), [], [], []
+    new["_version"] = VERSION
     for url, packs in watched.items():
         try:
             fp = fingerprint(fetch(url))
@@ -59,7 +67,17 @@ def main() -> int:
             print(f"could not check: {url} -> {str(e)[:120]}")
             continue
         if url in old and old[url] != fp:
-            changed.append((url, packs))
+            # Fetch once more. A real change looks the same twice; a page that changes on
+            # every visit (live counters, rotating banners) doesn't, so it isn't an alarm.
+            try:
+                again = fingerprint(fetch(url))
+            except Exception:  # noqa: BLE001
+                again = None
+            if again == fp:
+                changed.append((url, packs))
+            else:
+                noisy.append((url, packs))
+                print(f"changes on every visit: {url}")
         new[url] = fp
 
     STATE.parent.mkdir(exist_ok=True)
@@ -69,11 +87,13 @@ def main() -> int:
              "A person must read each page, decide whether the law or policy changed, and update the pack in a pull request.", ""]
     if changed:
         lines += ["## Changed", ""] + [f"- [ ] {url} (used by {', '.join(p)})" for url, p in changed] + [""]
+    if noisy:
+        lines += ["## Changes on every visit (check by hand)", ""] + [f"- {url} (used by {', '.join(p)})" for url, p in noisy] + [""]
     if failed:
         lines += ["## Could not check (check by hand)", ""] + [f"- {url} (used by {', '.join(p)}): {err}" for url, p, err in failed] + [""]
     (ROOT / "watch-report.md").write_text("\n".join(lines))
 
-    summary = f"{len(watched)} sources: {len(changed)} changed, {len(failed)} could not be checked."
+    summary = f"{len(watched)} sources: {len(changed)} changed, {len(noisy)} change on every visit, {len(failed)} could not be checked."
     if not old:
         summary += " First run: fingerprints saved as the starting point for next week."
     print(summary)
