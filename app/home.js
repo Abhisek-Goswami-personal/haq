@@ -22,7 +22,7 @@ if (welcome && store.get("welcome") !== "seen") {
   };
   document.getElementById("welcome-go").addEventListener("click", close);
   welcome.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-  setTimeout(() => document.getElementById("welcome-go").focus(), 60);
+  setTimeout(() => document.getElementById("welcome-go").focus({ preventScroll: true }), matchMedia("(prefers-reduced-motion: reduce)").matches ? 60 : 1900);
 }
 
 // ----- Did you know? -----

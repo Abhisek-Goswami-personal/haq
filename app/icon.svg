@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#ff2e7e"/><text x="256" y="350" font-family="Noto Sans Devanagari, Mangal, sans-serif" font-size="300" text-anchor="middle" fill="#fff">ह</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Haq logo">
+  <!-- Haq logo © 2026 Abhisek Goswami. All rights reserved. -->
+  <defs>
+    <linearGradient id="haq-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d8d"/>
+      <stop offset="1" stop-color="#d4114f"/>
+    </linearGradient>
+    <linearGradient id="haq-ink" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="336">
+      <stop offset="0" stop-color="#ff3d7f"/>
+      <stop offset="1" stop-color="#c7144e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#haq-bg)"/>
+  <path d="M256 92 L392 140 Q400 143 400 152 V246 C400 336 342 398 262 424 Q256 426 250 424 C170 398 112 336 112 246 V152 Q112 143 120 140 Z" fill="#fff"/>
+  <g fill="none" stroke="url(#haq-ink)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M198 186 V330"/>
+    <path d="M314 186 V330"/>
+    <path d="M198 262 L240 300 L314 226"/>
+  </g>
+</svg>

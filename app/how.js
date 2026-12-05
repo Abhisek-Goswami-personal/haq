@@ -90,6 +90,21 @@ async function init() {
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && box.classList.contains("theater")) exitTheater(); });
   pickModule("report");
   box.hidden = false;
+  autoplay(box);
+}
+
+// Plays on its own, like a muted video, while the demo is on screen. It pauses when you
+// scroll away and stops for good once you touch any control. Skipped for reduced motion.
+let auto = false, touched = false;
+function autoplay(box) {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  box.addEventListener("pointerdown", () => { touched = true; auto = false; }, { capture: true });
+  box.addEventListener("keydown", () => { touched = true; auto = false; }, { capture: true });
+  new IntersectionObserver(([e]) => {
+    if (touched || box.classList.contains("theater")) return;
+    if (e.isIntersecting && !timer) { auto = true; play(); }
+    else if (!e.isIntersecting && auto && timer) stop();
+  }, { threshold: 0.45 }).observe(box);
 }
 
 function pickModule(m) {
@@ -151,11 +166,11 @@ function nextCase() {
 
 function play() {
   $("how-play").textContent = "⏸ Pause";
-  show(0);
+  if (!auto || step === 3) show(0);
   clearInterval(timer);
   timer = setInterval(() => {
     if (step < 3) return show(step + 1);
-    if ($("how").classList.contains("theater")) return nextCase(); // keep playing, like a video
+    if ($("how").classList.contains("theater") || auto) return nextCase(); // keep playing, like a video
     stop();
   }, 3800);
 }

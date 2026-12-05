@@ -44,6 +44,9 @@ python3 -m haq check examples/sample-privacy-notice.md
 | [Privacy notice](PRIVACY.md) | Haq collects no personal data; checked 19 of 19 with its own checker |
 | [Integration guide](docs/integration.md) | Links, CI checks, the JavaScript engines, your own packs, self-hosting |
 | [Rule packs and reviews](docs/rule-packs.md) | Pack format, the review field, how packs stay up to date |
+| [Security testing](docs/security.md) | How Haq is attacked before each release, and the results |
+| [Troubleshooting](docs/troubleshooting.md) | Quick fixes when something doesn't work |
+| [Brand assets](docs/brand.md) | Logo, colours, type, motion, copyright |
 | [Build and deploy](docs/deploy.md) | CI, the build, signing, Cloudflare and GitHub setup |
 | [Contributing](CONTRIBUTING.md) | How to fix or add a rule |
 

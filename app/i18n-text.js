@@ -768,7 +768,8 @@ export const TEXT = {
   "You are": "आप हैं",
   "Income tax": "आयकर",
   "I have never paid income tax": "मैंने कभी आयकर नहीं दिया",
-  "Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.": "हक़ खुले, लिखे हुए नियमों से आपके टेक्स्ट में विषय खोजता है। यह नहीं बता सकता कि कोई विषय अच्छी तरह लिखा है या नहीं, और यह क़ानून के पालन की पुष्टि नहीं करता। हर नतीजा जाँचें और अपनी समझ से कदम उठाएँ; गंभीर मामलों में वकील या मुफ़्त कानूनी मदद से सलाह लें।"
+  "Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.": "हक़ खुले, लिखे हुए नियमों से आपके टेक्स्ट में विषय खोजता है। यह नहीं बता सकता कि कोई विषय अच्छी तरह लिखा है या नहीं, और यह क़ानून के पालन की पुष्टि नहीं करता। हर नतीजा जाँचें और अपनी समझ से कदम उठाएँ; गंभीर मामलों में वकील या मुफ़्त कानूनी मदद से सलाह लें।",
+  "Haq doesn't give legal advice on anyone's case.": "हक़ किसी के मामले पर कानूनी सलाह नहीं देता।"
  },
  "bn": {
   "Documents needed": "প্রয়োজনীয় কাগজপত্র",
@@ -1536,6 +1537,7 @@ export const TEXT = {
   "You are": "আপনি",
   "Income tax": "আয়কর",
   "I have never paid income tax": "আমি কখনও আয়কর দিইনি",
-  "Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.": "হক খোলা, লিখিত নিয়ম দিয়ে আপনার লেখায় বিষয় খোঁজে। কোনও বিষয় ভালোভাবে লেখা আছে কি না তা বলতে পারে না, আর আইন মানার নিশ্চয়তা দেয় না। প্রতিটি ফলাফল যাচাই করুন আর নিজের বিবেচনায় কাজ করুন; গুরুতর বিষয়ে উকিল বা বিনামূল্যে আইনি সাহায্যের পরামর্শ নিন।"
+  "Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.": "হক খোলা, লিখিত নিয়ম দিয়ে আপনার লেখায় বিষয় খোঁজে। কোনও বিষয় ভালোভাবে লেখা আছে কি না তা বলতে পারে না, আর আইন মানার নিশ্চয়তা দেয় না। প্রতিটি ফলাফল যাচাই করুন আর নিজের বিবেচনায় কাজ করুন; গুরুতর বিষয়ে উকিল বা বিনামূল্যে আইনি সাহায্যের পরামর্শ নিন।",
+  "Haq doesn't give legal advice on anyone's case.": "হক কারও ঘটনায় আইনি পরামর্শ দেয় না।"
  }
 };

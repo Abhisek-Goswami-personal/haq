@@ -29,22 +29,25 @@
 <div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:112">112</a>. <a href="report.html#sos" class="sos-link" data-i18n="em.sos">Open SOS</a></div>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-h" hidden>
   <div class="welcome-card">
-    <span class="welcome-mark" aria-hidden="true">ह</span>
-    <h1 id="welcome-h" class="w-in w1" data-i18n="welcome.title">Welcome to Haq</h1>
+    <img class="welcome-logo" src="logo.svg" alt="Haq logo" width="96" height="96">
+    <p class="welcome-word w-in w1 notranslate" aria-hidden="true">Haq</p>
     <p class="welcome-tag w-in w2" data-i18n="welcome.tag">Your data, your rights</p>
-    <ul class="welcome-list w-in w3">
-      <li><span data-icon="shieldcheck"></span><span data-i18n="welcome.p1">See which laws protect you, and where to go for help.</span></li>
-      <li><span data-icon="landmark"></span><span data-i18n="welcome.p2">Find government schemes you may get.</span></li>
-      <li><span data-icon="lock"></span><span data-i18n="welcome.p3">Everything stays on your phone. Free, with no sign-up.</span></li>
-    </ul>
-    <button type="button" class="btn primary welcome-go w-in w4" id="welcome-go" data-i18n="welcome.go">Get started</button>
-    <p class="muted small w-in w5" data-i18n="welcome.sos">In danger? Tap SOS at the top at any time.</p>
+    <div class="welcome-rest w-in w3">
+      <h1 id="welcome-h" class="welcome-title" data-i18n="welcome.title">Welcome to Haq</h1>
+      <ul class="welcome-list">
+        <li><span data-icon="shieldcheck"></span><span data-i18n="welcome.p1">See which laws protect you, and where to go for help.</span></li>
+        <li><span data-icon="landmark"></span><span data-i18n="welcome.p2">Find government schemes you may get.</span></li>
+        <li><span data-icon="lock"></span><span data-i18n="welcome.p3">Everything stays on your phone. Free, with no sign-up.</span></li>
+      </ul>
+      <button type="button" class="btn primary welcome-go" id="welcome-go" data-i18n="welcome.go">Get started</button>
+      <p class="muted small" data-i18n="welcome.sos">In danger? Tap SOS at the top at any time.</p>
+    </div>
   </div>
 </div>
 <header class="top">
   <div class="wrap">
     <div class="topbar">
-      <p class="brand notranslate"><a href="./" class="home"><span class="mark" aria-hidden="true">ह</span> Haq</a> <span class="tag" data-i18n="tag.home">your right, your data</span></p>
+      <p class="brand notranslate"><a href="./" class="home"><img class="mark" src="logo.svg" alt="" width="34" height="34"> Haq</a> <span class="tag" data-i18n="tag.home">your right, your data</span></p>
       <div class="topright"><a class="btn ghost small community" href="community.html" data-i18n="nav.community">💬 Community</a><div class="langbar" id="langbar"></div></div>
     </div>
   </div>
@@ -79,59 +82,23 @@
         <li><span data-icon="globe"></span> English, हिन्दी, বাংলা</li>
       </ul>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 420 380" class="art">
-        <defs>
-          <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d91"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
-          <linearGradient id="g-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123c50"/><stop offset="1" stop-color="#071c27"/></linearGradient>
-          <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#eaf6fb" stop-opacity=".9"/></linearGradient>
-          <radialGradient id="g-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff2e7e" stop-opacity=".35"/><stop offset="1" stop-color="#ff2e7e" stop-opacity="0"/></radialGradient>
-        </defs>
-        <circle cx="230" cy="190" r="170" fill="url(#g-glow)"/>
-        <circle cx="230" cy="190" r="128" fill="none" stroke="#ff2e7e" stroke-opacity=".18" stroke-dasharray="3 7"/>
-        <g class="art-phone">
-          <rect x="150" y="40" width="170" height="300" rx="30" fill="url(#g-ink)"/>
-          <rect x="160" y="52" width="150" height="276" rx="22" fill="url(#g-glass)"/>
-          <rect x="207" y="60" width="56" height="7" rx="3.5" fill="#0a2230" opacity=".15"/>
-          <rect x="176" y="86" width="64" height="9" rx="4.5" fill="#ff2e7e"/>
-          <rect x="176" y="104" width="112" height="7" rx="3.5" fill="#0a2230" opacity=".2"/>
-          <rect x="176" y="118" width="92" height="7" rx="3.5" fill="#0a2230" opacity=".14"/>
-          <g transform="translate(176 140)">
-            <rect width="118" height="40" rx="12" fill="#fff" stroke="#cfe6ee"/>
-            <circle cx="20" cy="20" r="9" fill="#ff2e7e" opacity=".15"/><path d="M16 20.5l3 3 6-6" stroke="#c2185b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="36" y="13" width="60" height="6" rx="3" fill="#0a2230" opacity=".28"/><rect x="36" y="24" width="44" height="5" rx="2.5" fill="#0a2230" opacity=".14"/>
-          </g>
-          <g transform="translate(176 188)">
-            <rect width="118" height="40" rx="12" fill="#fff" stroke="#cfe6ee"/>
-            <circle cx="20" cy="20" r="9" fill="#ff2e7e" opacity=".15"/><path d="M16 20.5l3 3 6-6" stroke="#c2185b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="36" y="13" width="52" height="6" rx="3" fill="#0a2230" opacity=".28"/><rect x="36" y="24" width="64" height="5" rx="2.5" fill="#0a2230" opacity=".14"/>
-          </g>
-          <rect x="176" y="250" width="118" height="34" rx="17" fill="url(#g-brand)"/>
-          <rect x="205" y="263" width="60" height="8" rx="4" fill="#fff" opacity=".9"/>
-        </g>
-        <g class="art-float a1" transform="translate(40 92)">
-          <rect width="128" height="56" rx="18" fill="#fff" stroke="#cfe6ee"/>
-          <path d="M28 14 16 18.5v8.4c0 6.4 4.6 12.2 12 14.1 7.4-1.9 12-7.7 12-14.1v-8.4z" fill="url(#g-brand)"/>
-          <path d="M23 27.5l3.5 3.5 6.5-6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="50" y="18" width="58" height="7" rx="3.5" fill="#0a2230" opacity=".7"/><rect x="50" y="31" width="44" height="6" rx="3" fill="#0a2230" opacity=".2"/>
-        </g>
-        <g class="art-float a2" transform="translate(292 70)">
-          <rect width="104" height="104" rx="26" fill="url(#g-brand)"/>
-          <path d="M52 30c-10.5 0-19 8.3-19 18.6C33 62 52 78 52 78s19-16 19-29.4C71 38.3 62.5 30 52 30z" fill="#fff" opacity=".95"/>
-          <circle cx="52" cy="48.5" r="7" fill="#c2185b"/>
-        </g>
-        <g class="art-float a3" transform="translate(300 236)">
-          <rect width="112" height="64" rx="20" fill="#0a2230"/>
-          <rect x="18" y="26" width="22" height="18" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M22 26v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#fff" stroke-width="2.4"/>
-          <text x="50" y="31" fill="#a9c6d1" font-size="10" font-family="system-ui,sans-serif">Sent to Haq</text>
-          <text x="50" y="47" fill="#fff" font-size="15" font-weight="800" font-family="system-ui,sans-serif">0 bytes</text>
-        </g>
-        <g class="art-float a4" transform="translate(54 262)">
-          <rect width="124" height="48" rx="24" fill="#fff" stroke="#cfe6ee"/>
-          <circle cx="24" cy="24" r="12" fill="#22c55e" opacity=".15"/><circle cx="24" cy="24" r="5" fill="#22c55e"/>
-          <text x="44" y="29" fill="#0a2230" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Route ready</text>
-        </g>
-      </svg>
+    <div class="hero-art hero-anim" aria-hidden="true">
+      <div class="ha-glow"></div>
+      <div class="ha-phone">
+        <div class="ha-notch"></div>
+        <div class="ha-screen">
+          <img class="ha-logo" src="logo.svg" alt="" width="40" height="40">
+          <div class="ha-scene ha-s1"><span class="ha-big" data-icon="lock"></span><b data-i18n="ha.s1">Your data stays on your phone</b><span data-i18n="ha.s1b">0 bytes sent to Haq</span></div>
+          <div class="ha-scene ha-s2"><span class="ha-big" data-icon="shieldcheck"></span><b data-i18n="ha.s2">Report what happened</b><span data-i18n="ha.s2b">Laws, route and complaints ready</span></div>
+          <div class="ha-scene ha-s3"><span class="ha-big" data-icon="sparkle"></span><b data-i18n="ha.s3">Know your rights</b><span data-i18n="ha.s3b">A new fact twice a day</span></div>
+          <div class="ha-scene ha-s4"><span class="ha-big" data-icon="landmark"></span><b data-i18n="ha.s4">Find government schemes</b><span data-i18n="ha.s4b">Pension, insurance, scholarships</span></div>
+          <div class="ha-dots"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <span class="ha-chip ha-c1"><span data-icon="lock"></span><span data-i18n="ha.c1">On your phone</span></span>
+      <span class="ha-chip ha-c2"><span data-icon="shield"></span><span data-i18n="ha.c2">Report</span></span>
+      <span class="ha-chip ha-c3"><span data-icon="sparkle"></span><span data-i18n="ha.c3">Did you know?</span></span>
+      <span class="ha-chip ha-c4"><span data-icon="landmark"></span><span data-i18n="ha.c4">Schemes</span></span>
     </div>
   </section>
 
@@ -203,9 +170,18 @@
     <details class="faq-q"><summary data-i18n="faq.g1.q">Do I need internet to use Haq?</summary><p data-i18n="faq.g1.a">Only the first time. After that, Haq works offline, including Hindi and Bengali. Calls, emails and official websites need your phone's network as usual.</p></details>
     <details class="faq-q"><summary data-i18n="faq.g2.q">Can I add Haq to my phone like an app?</summary><p data-i18n="faq.g2.a">Yes. In Chrome, tap ⋮ and then Add to Home screen. On iPhone, tap the Share button in Safari and then Add to Home Screen. There is nothing to download from an app store.</p></details>
     <details class="faq-q"><summary data-i18n="faq.g3.q">How up to date are the laws and contacts?</summary><p data-i18n="faq.g3.a">Every rule pack shows the date it was last checked and links to its official source. A weekly check watches those sources and flags any change so it can be reviewed.</p></details>
-    <details class="faq-q"><summary data-i18n="faq.g4.q">Who made Haq, and who checks it?</summary><p data-i18n="faq.g4.a">Haq is made by Abhisek Goswami and its community, from official sources. Packs marked "community draft" have not yet been reviewed by a lawyer; a lawyer's review marks a pack as verified.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.g4.q">Who made Haq, and who checks it?</summary><p data-i18n="faq.g4.a">Haq is made by Abhisek Goswami, using research from official sources and the help of generative AI tools, and it keeps growing. Packs marked &quot;community draft&quot; have not yet been reviewed by a lawyer; a lawyer's review marks a pack as verified.</p></details>
     <details class="faq-q"><summary data-i18n="faq.g5.q">Can I use Haq for someone else, like a friend or a parent?</summary><p data-i18n="faq.g5.a">Yes. You can report what happened to someone else and check schemes for a family member. Ask them first if you can, and let them decide what to send.</p></details>
     <details class="faq-q"><summary data-i18n="faq.g6.q">How do I switch to dark mode or another language?</summary><p data-i18n="faq.g6.a">Use the buttons at the top of any page: EN, हि or বা for the language, ☀ for light or dark, and i to learn how to read Haq in any other language.</p></details>
+  </section>
+  <section class="faq" aria-labelledby="faqt-h">
+    <h2 class="section-h" id="faqt-h" data-i18n="faq.trouble.title">Having trouble?</h2>
+    <details class="faq-q"><summary data-i18n="faq.t1.q">Haq looks old, or a new feature is missing</summary><p data-i18n="faq.t1.a">Open Haq with internet on, close it completely, then open it again. The new version loads then.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.t2.q">My location isn't found</summary><p data-i18n="faq.t2.a">Turn on your phone's location and allow it for this site in the browser settings. Indoors it can take up to 25 seconds. You can always type the place yourself.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.t3.q">Copy, download or install doesn't work</summary><p data-i18n="faq.t3.a">If you opened Haq from WhatsApp, Instagram or another app, open it in Chrome or Safari instead. Those in-app browsers often block these.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.t4.q">SOS calls or messages don't start</summary><p data-i18n="faq.t4.a">Calls need a phone that can make calls, and WhatsApp must be installed. If nothing happens, dial 112 from your phone straight away.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.t5.q">My app isn't in the list</summary><p data-i18n="faq.t5.a">Type its name anyway. Haq asks whether you paid, then shows the right place to complain.</p></details>
+    <p class="faq-more"><a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.docs">Read the full documentation</a> · <a href="https://abhisek-goswami.com/haq/troubleshooting/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.tips">More troubleshooting tips</a></p>
   </section>
   <section class="how" id="how" aria-labelledby="how-h" hidden>
     <button type="button" class="theater-close" id="how-exit" aria-label="Close full screen"><span data-icon="close"></span></button>
@@ -261,7 +237,7 @@
     <a class="fh" href="https://abhisek-goswami.com/#contact" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.feature">Request a feature</b><span data-i18n="foot.feature.t">Tell us what would help</span></a>
     <a class="fh" href="community.html"><b data-i18n="foot.community">Join the community</b><span data-i18n="foot.community.t">Ask, discuss and share ideas</span></a>
   </nav>
-  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami, all rights reserved.</span> <a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name and logo are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/#legal" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="common.js"></script>
 <script type="module" src="how.js"></script>

@@ -2,6 +2,14 @@
 
 ## 1.0.1
 
+- **Haq's own logo**: a white shield with an H whose crossbar becomes a tick, drawn as shapes so it looks the same everywhere. It is now the app icon and the header mark. Brand guide: `docs/brand.md`.
+- **Welcome**: the logo appears first, then "Haq", then "Your data, your rights", then the rest. Get started opens the app.
+- **Home**: an animated picture that loops through four ideas: your data stays on your phone, report, did you know, schemes.
+- "See how Haq works" plays by itself while it is on screen, pauses when you scroll away and stops once you touch it. Off for reduced motion.
+- Selected and pressed buttons dim slightly and lift with a soft shadow. The bottom tab bar on phones is a floating glass pill.
+- Alignment fixes for the logo, the 1, 2, 3 step numbers and the header buttons.
+- **Troubleshooting**: a "Having trouble?" section on Home, a full guide in `docs/troubleshooting.md`, and links to the documentation and tips at the end of every page's questions.
+- Footer: copyright for the Haq app, name and logo, with links to the imprint and the brand guide. "Who made Haq" now says it is made by Abhisek Goswami, with research from official sources and help from generative AI.
 - Phones: a floating, see-through bottom tab bar laid out as a 5-column grid (Home, Report, Schemes, Check, Community) with large touch targets, shadows and a clear active tab; compact header with the translation settings in a pop-up, Back and Next always in reach in the wizards, and shorter text boxes.
 - Home: a clearer opening. "What do you need?" says when to use each module, what you get and how long it takes, followed by "How Haq works, in 3 steps".
 - "See how Haq works" now covers all three modules (Report, Schemes, Privacy check) in an app-style preview with a progress bar.
