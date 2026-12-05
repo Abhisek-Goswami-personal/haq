@@ -718,3 +718,7 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
 .faq-q[open] summary::after{content:"–"}
 .faq-q p{margin:0 0 14px;color:var(--soft)}
 .launch-tag{justify-self:start}
+
+/* Documents needed: green ticks, not empty boxes */
+.sc-docs li{padding-left:28px}
+.sc-docs li::before{content:"✓";display:grid;place-items:center;left:0;top:.15em;width:18px;height:18px;border:0;border-radius:50%;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1fae6b,#118a52)}

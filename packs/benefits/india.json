@@ -135,9 +135,9 @@
       "benefit": "A free national ID for unorganised workers. It links you to social security schemes, including the PM-SYM pension.",
       "cost": "Free to register. Nobody may charge you for it.",
       "documents": [
-        "Aadhaar",
-        "Mobile number linked to Aadhaar",
-        "Savings bank account"
+        "Your Aadhaar number",
+        "Mobile number linked to your Aadhaar (for the OTP)",
+        "Your savings bank account number and IFSC"
       ],
       "how": "Register yourself on the portal, or at the nearest Common Service Centre (CSC).",
       "url": "https://eshram.gov.in/",
@@ -196,8 +196,9 @@
       "benefit": "A pension of at least ₹3,000 a month after age 60. The government matches what you pay in.",
       "cost": "₹55 to ₹200 a month, depending on your age when you join.",
       "documents": [
-        "Aadhaar",
-        "Savings bank or Jan Dhan account with IFSC"
+        "Your Aadhaar card",
+        "Your mobile number",
+        "Your savings bank or Jan Dhan account number with IFSC (the monthly contribution is auto-debited)"
       ],
       "how": "Enrol at a Common Service Centre (CSC) or on the Maandhan portal.",
       "url": "https://maandhan.in/",
@@ -258,8 +259,8 @@
       "benefit": "A fixed pension of ₹1,000 to ₹5,000 a month from age 60, depending on what you pay in.",
       "cost": "From ₹42 a month if you join at 18; more if you join later.",
       "documents": [
-        "Savings bank or post office account",
-        "Aadhaar (recommended)"
+        "Your savings bank or post office savings account (the contribution is auto-debited)",
+        "Your Aadhaar number (recommended)"
       ],
       "how": "Ask your bank or post office, or use your bank's app.",
       "url": "https://www.myscheme.gov.in/schemes/apy",
@@ -305,8 +306,9 @@
       "benefit": "Life insurance of ₹2 lakh for your family if you die, from any cause.",
       "cost": "₹436 a year, taken from your bank account.",
       "documents": [
-        "Savings bank or post office account",
-        "Aadhaar"
+        "Your savings bank or post office account (the yearly premium is auto-debited)",
+        "Your Aadhaar number",
+        "Your nominee's name and relationship to you"
       ],
       "how": "Ask your bank or post office, or use your bank's app.",
       "url": "https://financialservices.gov.in/pmjjby",
@@ -343,8 +345,9 @@
       "benefit": "Accident insurance: ₹2 lakh for accidental death or total disability, ₹1 lakh for partial disability.",
       "cost": "₹20 a year, taken from your bank account.",
       "documents": [
-        "Savings bank or post office account",
-        "Aadhaar"
+        "Your savings bank or post office account (the yearly premium is auto-debited)",
+        "Your Aadhaar number",
+        "Your nominee's name and relationship to you"
       ],
       "how": "Ask your bank or post office, or use your bank's app.",
       "url": "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
@@ -381,7 +384,7 @@
       "benefit": "Free hospital treatment of up to ₹5 lakh a year at empanelled hospitals, whatever your income.",
       "cost": "Free.",
       "documents": [
-        "Aadhaar"
+        "Your Aadhaar card (it shows you are 70 or older)"
       ],
       "how": "Apply in the Ayushman app or on the beneficiary portal, or at an empanelled hospital.",
       "url": "https://beneficiary.nha.gov.in/",
@@ -409,8 +412,8 @@
       "benefit": "Free hospital treatment of up to ₹5 lakh a year per family at empanelled hospitals.",
       "cost": "Free.",
       "documents": [
-        "Aadhaar",
-        "Ration card (helps the search)"
+        "Aadhaar card of the family member checking",
+        "Your family's ration card (helps find your family on the list)"
       ],
       "how": "Check whether your family is listed on the beneficiary portal or in the Ayushman app.",
       "url": "https://beneficiary.nha.gov.in/",
@@ -439,9 +442,9 @@
       "benefit": "₹6,000 a year, paid in three instalments of ₹2,000 to the family's bank account.",
       "cost": "Free.",
       "documents": [
-        "Aadhaar",
-        "Land records",
-        "Bank account linked to Aadhaar"
+        "Your Aadhaar card",
+        "Land records for the farm land in your name",
+        "Your bank account, linked to your Aadhaar (money is paid by direct transfer)"
       ],
       "how": "Register on the PM-KISAN portal (New Farmer Registration) or through a CSC.",
       "url": "https://pmkisan.gov.in/",
@@ -476,9 +479,9 @@
       "benefit": "₹5,000 for the first child, in two instalments, and ₹6,000 for a second child if she is a girl.",
       "cost": "Free.",
       "documents": [
-        "Aadhaar",
-        "Bank or post office account linked to Aadhaar",
-        "Mother and Child Protection card"
+        "The mother's Aadhaar card",
+        "The mother's bank or post office account, linked to her Aadhaar",
+        "Mother and Child Protection (MCP) card from the Anganwadi or health centre"
       ],
       "how": "Register at your Anganwadi centre or health facility, or on the PMMVY portal, within 270 days of the birth.",
       "url": "https://pmmvy.wcd.gov.in/",
@@ -511,9 +514,10 @@
       "benefit": "One place to apply for central and state scholarships, from school to postgraduate study.",
       "cost": "Free.",
       "documents": [
-        "Aadhaar",
-        "Marksheets",
-        "Income and category certificates, where a scholarship asks"
+        "The student's Aadhaar number",
+        "Marksheet of the last exam passed",
+        "Income and caste or category certificates, if the scholarship asks for them",
+        "A bank account in the student's name"
       ],
       "how": "Register on the portal during the application window and pick the scholarships you qualify for.",
       "url": "https://scholarships.gov.in/",
@@ -542,9 +546,9 @@
       "benefit": "Legal recognition as a transgender person. The certificate is needed for transgender welfare schemes such as Ayushman Bharat TG Plus and SMILE scholarships.",
       "cost": "Free.",
       "documents": [
-        "Aadhaar",
-        "Passport-size photo",
-        "Address proof"
+        "Your Aadhaar card",
+        "A recent passport-size photo of you",
+        "Proof of your current address"
       ],
       "how": "Apply on the National Portal for Transgender Persons, or at the District Magistrate's office if the portal is not working.",
       "url": "https://transgender.dosje.gov.in/",
@@ -571,8 +575,8 @@
       "benefit": "Health cover of up to ₹5 lakh a year at empanelled hospitals, including transgender-specific care.",
       "cost": "Free.",
       "documents": [
-        "Transgender certificate",
-        "Aadhaar"
+        "Your transgender certificate or identity card from the National Portal",
+        "Your Aadhaar card"
       ],
       "how": "Register through the National Portal for Transgender Persons; you then receive an Ayushman transgender health card.",
       "url": "https://transgender.dosje.gov.in/",
@@ -599,10 +603,10 @@
       "benefit": "₹13,500 a year for transgender students in Classes 9 to 12, including ITI and polytechnic courses at that level.",
       "cost": "Free.",
       "documents": [
-        "Transgender certificate",
-        "Aadhaar",
-        "Marksheets",
-        "Bank account"
+        "Your transgender certificate or identity card from the National Portal",
+        "Your Aadhaar card",
+        "Marksheet of your last exam",
+        "A bank account in your own name"
       ],
       "how": "Apply through the National Portal for Transgender Persons during the application window.",
       "url": "https://www.myscheme.gov.in/schemes/smile-scholarship",
@@ -635,7 +639,7 @@
       "benefit": "Safe shelter, food, medical care, counselling and skill training for transgender persons in need.",
       "cost": "Free.",
       "documents": [
-        "Transgender certificate, if you have one"
+        "Your transgender certificate or identity card, if you have one"
       ],
       "how": "Contact the nearest Garima Greh through the National Portal for Transgender Persons or the state social welfare department.",
       "url": "https://www.myscheme.gov.in/schemes/smile",

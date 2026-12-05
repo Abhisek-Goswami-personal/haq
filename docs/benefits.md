@@ -39,7 +39,7 @@ Since 25 May 2026, the transgender certificate is issued after a medical board's
 
 Every scheme card has three parts, each from an official source shown on the card:
 
-- **Documents needed**, as a checklist.
+- **Documents needed**, with a green tick for each. Each one says whose document it is and what exactly is needed, for example "Mobile number linked to your Aadhaar (for the OTP)".
 - **How to apply**, with the official page and helpline.
 - **If something goes wrong**: where to complain first (the scheme's helpline, grievance portal or email, or the bank or office that enrolled you), with a **Source** link. Every card also explains **CPGRAMS** ([pgportal.gov.in](https://pgportal.gov.in/)), the Government of India's free public grievance portal, as the next step if a complaint isn't solved.
 
@@ -56,7 +56,7 @@ A scheme in `packs/benefits/india.json` has plain facts and a list of rules. Eac
   "benefit": "A fixed pension of ₹1,000 to ₹5,000 a month from age 60.",
   "url": "https://www.myscheme.gov.in/schemes/apy",
   "source": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
-  "documents": ["Aadhaar", "Savings bank or post office account", "Mobile number"],
+  "documents": ["Your savings bank or post office savings account (the contribution is auto-debited)", "Your Aadhaar number (recommended)"],
   "how": "Ask your bank or post office, or use your bank's app.",
   "grievance": {
     "first": "Complain to your bank or post office first. If it isn't solved, lodge it on the Central Grievance Management System (CGMS).",
