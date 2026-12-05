@@ -1,4 +1,4 @@
-// Home: the one-time welcome screen and the "Did you know?" card.
+// Home: the opening (welcome or logo) and the "Did you know?" card.
 import { loadPack } from "./common.js";
 import { currentLang } from "./i18n.js";
 
@@ -7,24 +7,43 @@ const store = {
   set(k, v) { try { localStorage.setItem(`haq.${k}`, v); } catch { /* private mode */ } },
 };
 
-// ----- Welcome, shown once -----
+// ----- Opening -----
+// theme.js has already picked the mode before the page drew:
+//   welcome-full   the first time: logo, "Haq", the tagline, then the welcome and Get started
+//   welcome-splash every later opening: logo, "Haq", the tagline, then the app opens by itself
+// The app stays hidden underneath until the opening ends, then the welcome turns away like a
+// book cover. "Opened" is kept only for this visit (sessionStorage), so changing tabs doesn't replay it.
 const welcome = document.getElementById("welcome");
-if (welcome && store.get("welcome") !== "seen") {
+const root = document.documentElement;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const session = { set() { try { sessionStorage.setItem("haq.opened", "1"); } catch { /* private mode */ } } };
+if (welcome && root.classList.contains("welcoming")) {
+  root.setAttribute("data-welcome-ready", "");
+  const full = root.classList.contains("welcome-full");
   welcome.hidden = false;
-  document.documentElement.classList.add("welcoming");
+  let closed = false;
   const close = () => {
-    store.set("welcome", "seen");
-    const root = document.documentElement;
+    if (closed) return;
+    closed = true;
+    if (full) store.set("welcome", "seen");
+    session.set();
     welcome.classList.add("leaving");
-    root.classList.remove("welcoming");
+    root.classList.remove("welcoming", "welcome-full", "welcome-splash");
     root.classList.add("app-opening");
     const done = () => { welcome.hidden = true; root.classList.remove("app-opening"); };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) done();
+    if (calm) done();
     else setTimeout(done, 780);
   };
-  document.getElementById("welcome-go").addEventListener("click", close);
   welcome.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-  setTimeout(() => document.getElementById("welcome-go").focus({ preventScroll: true }), matchMedia("(prefers-reduced-motion: reduce)").matches ? 60 : 1900);
+  if (full) {
+    document.getElementById("welcome-go").addEventListener("click", close);
+    setTimeout(() => document.getElementById("welcome-go").focus({ preventScroll: true }), calm ? 60 : 1900);
+  } else {
+    welcome.addEventListener("click", close);
+    setTimeout(close, 2300);
+  }
+} else {
+  session.set();
 }
 
 // ----- Did you know? -----

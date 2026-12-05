@@ -1300,3 +1300,14 @@ html.app-opening body>:not(#welcome){animation:app-in .75s cubic-bezier(.2,.8,.2
 /* The header holds the fixed tab bar, so it only fades (a transform would move the bar) */
 html.app-opening body>header.top:not(#welcome){animation-name:app-fade}
 @keyframes app-fade{from{opacity:0}to{opacity:1}}
+
+/* Opening: shown before anything else. The app underneath stays hidden until it ends. */
+html.welcoming #welcome{display:grid!important;animation:none}
+html.welcoming body>:not(#welcome):not(.emergency){visibility:hidden}
+html.welcome-splash .welcome-rest{display:none}
+html.welcome-splash .welcome{cursor:pointer}
+
+/* How Haq works: numbers on one line, same padding in every card, words underneath */
+.flow{align-items:stretch}
+.flow li{justify-content:flex-start!important;padding:18px 12px!important;gap:10px}
+.flow .n{flex:none}
