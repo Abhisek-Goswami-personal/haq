@@ -39,8 +39,14 @@ def main() -> int:
     watched: dict[str, list[str]] = {}
     for path in sorted((ROOT / "packs").rglob("*.json")):
         pack = json.loads(path.read_text(encoding="utf-8"))
-        for url in pack.get("watch", []):
-            watched.setdefault(url, []).append(str(path.relative_to(ROOT)))
+        # Pages listed under "watch", plus the official source of every law and
+        # rule, so a change to the IT Act or BNS text on India Code is caught too.
+        urls = list(pack.get("watch", []))
+        urls += [x.get("source") for x in pack.get("laws", []) + pack.get("rules", [])]
+        for url in dict.fromkeys(u for u in urls if u and u.startswith("https://")):
+            rel = str(path.relative_to(ROOT))
+            if rel not in watched.setdefault(url, []):
+                watched[url].append(rel)
 
     old = json.loads(STATE.read_text()) if STATE.exists() else {}
     new, changed, failed = dict(old), [], []
