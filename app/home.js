@@ -51,9 +51,15 @@ if (welcome && root.classList.contains("welcoming")) {
 // so it works offline and nothing is fetched or sent. "Show another" moves to the next.
 const card = document.getElementById("fact");
 let facts = [];
+let all = [];
+// A fact can carry "from" / "until" dates (both included) for when a law changes.
+// The phone's own date picks the facts that are true today, so it switches by itself.
+const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const current = (list) => { const day = today(); return list.filter((f) => (f.from || "0000-00-00") <= day && day <= (f.until || "9999-12-31")); };
 let offset = 0;
 const slot = (d = new Date()) => Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 864e5) * 2 + (d.getHours() >= 12 ? 1 : 0);
 function draw() {
+  if (all.length) facts = current(all); // stays right if Haq is left open past midnight
   if (!facts.length) return;
   const f = facts[(slot() + offset) % facts.length];
   const lang = currentLang();
@@ -68,7 +74,7 @@ function draw() {
 }
 if (card) {
   loadPack("packs/awareness/india.json")
-    .then((p) => { facts = p.facts; draw(); })
+    .then((p) => { all = p.facts; facts = current(all); draw(); })
     .catch(() => { card.hidden = true; });
   document.getElementById("fact-next").addEventListener("click", () => {
     offset += 1;

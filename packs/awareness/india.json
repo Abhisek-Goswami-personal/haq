@@ -3,7 +3,7 @@
   "name": "Did you know? (India)",
   "module": "awareness",
   "jurisdiction": "IN",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -335,8 +335,8 @@
     },
     {
       "id": "bank-3days",
-      "law": "RBI circular on unauthorised electronic transactions (2017)",
-      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0",
+      "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
+      "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
       "en": {
         "title": "Report bank fraud within 3 days to lose nothing",
         "text": "If money leaves your account through a fraud that wasn't your fault, and you tell your bank within three working days, you can get the full amount back.",
@@ -351,12 +351,13 @@
         "title": "ব্যাংক প্রতারণা ৩ দিনে জানান, ক্ষতি শূন্য",
         "text": "আপনার দোষ ছাড়াই প্রতারণায় টাকা কাটলে, আর তিন কাজের দিনের মধ্যে ব্যাংককে জানালে, পুরো টাকা ফেরত পেতে পারেন।",
         "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর সাইবার প্রতারণার জন্য 1930-এ ফোন করুন।"
-      }
+      },
+      "until": "2026-12-31"
     },
     {
       "id": "bank-10days",
-      "law": "RBI circular on unauthorised electronic transactions (2017)",
-      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0",
+      "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
+      "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
       "en": {
         "title": "Banks must credit disputed fraud money within 10 days",
         "text": "Once you report an unauthorised electronic transaction, the bank must put the amount back in your account within 10 working days while it looks into it.",
@@ -371,6 +372,71 @@
         "title": "ব্যাংককে ১০ দিনে বিতর্কিত টাকা ফেরাতে হবে",
         "text": "অনুমতি ছাড়া হওয়া ইলেকট্রনিক লেনদেনের অভিযোগ করলে, তদন্ত চলার সময় ব্যাংককে ১০ কাজের দিনের মধ্যে টাকাটা আপনার অ্যাকাউন্টে জমা দিতে হয়।",
         "example": "ব্যাংকের দেওয়া অভিযোগ নম্বর রেখে দিন, আর ১০ কাজের দিন পরে অ্যাকাউন্ট দেখুন।"
+      },
+      "until": "2026-12-31"
+    },
+    {
+      "id": "bank-5days",
+      "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
+      "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+      "from": "2027-01-01",
+      "en": {
+        "title": "Report bank fraud within 5 days to lose nothing",
+        "text": "If money leaves your account through a breach that was neither your fault nor your bank's, and you report it within five calendar days, you get it all back. If your bank was at fault, you get it back whenever you report.",
+        "example": "Got an SMS for a payment you never made? Call your bank at once, and also report it on cybercrime.gov.in or by calling 1930."
+      },
+      "hi": {
+        "title": "बैंक धोखाधड़ी 5 दिन में बताएँ, नुकसान शून्य",
+        "text": "अगर ऐसी सेंधमारी से पैसा कटा जिसमें न आपकी ग़लती थी न बैंक की, और आपने पाँच दिन के अंदर शिकायत की, तो पूरी रक़म वापस मिलेगी। अगर ग़लती बैंक की थी, तो आप जब भी बताएँ, पैसा वापस मिलेगा।",
+        "example": "ऐसे भुगतान का SMS आया जो आपने किया ही नहीं? तुरंत बैंक को कॉल करें, और cybercrime.gov.in पर या 1930 पर कॉल करके भी शिकायत करें।"
+      },
+      "bn": {
+        "title": "ব্যাংক প্রতারণা ৫ দিনে জানান, ক্ষতি শূন্য",
+        "text": "যদি এমন কোনও ফাঁক দিয়ে টাকা কাটে যাতে আপনার দোষ নেই, ব্যাংকেরও নেই, আর পাঁচ দিনের মধ্যে অভিযোগ করেন, তাহলে পুরো টাকা ফেরত পাবেন। দোষ ব্যাংকের হলে, যখনই জানান, টাকা ফেরত পাবেন।",
+        "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর cybercrime.gov.in-এ বা 1930-এ ফোন করেও অভিযোগ জানান।"
+      }
+    },
+    {
+      "id": "bank-45days",
+      "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
+      "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+      "from": "2027-01-01",
+      "en": {
+        "title": "Your bank must answer a fraud complaint within 45 days",
+        "text": "Your bank has to look into a fraud complaint and give you its answer within 45 days, or 60 days for a transaction abroad. It is the bank's job to prove the fraud was your fault, not yours to prove it wasn't.",
+        "example": "Keep the complaint number your bank sends you. On a credit card, the disputed amount should show as a temporary credit within five days."
+      },
+      "hi": {
+        "title": "धोखाधड़ी की शिकायत का जवाब बैंक 45 दिन में दे",
+        "text": "बैंक को धोखाधड़ी की शिकायत की जाँच करके 45 दिन के अंदर जवाब देना होगा, विदेश में हुए लेन-देन के लिए 60 दिन। धोखाधड़ी आपकी ग़लती से हुई, यह साबित करना बैंक का काम है, आपका नहीं।",
+        "example": "बैंक से मिला शिकायत नंबर सँभालकर रखें। क्रेडिट कार्ड पर विवादित रक़म पाँच दिन के अंदर अस्थायी क्रेडिट के रूप में दिखनी चाहिए।"
+      },
+      "bn": {
+        "title": "প্রতারণার অভিযোগের উত্তর ব্যাংক দেবে ৪৫ দিনে",
+        "text": "ব্যাংককে প্রতারণার অভিযোগ খতিয়ে দেখে ৪৫ দিনের মধ্যে উত্তর দিতে হবে, বিদেশে হওয়া লেনদেনের জন্য ৬০ দিন। প্রতারণা আপনার দোষে হয়েছে, তা প্রমাণ করার দায় ব্যাংকের, আপনার নয়।",
+        "example": "ব্যাংকের দেওয়া অভিযোগ নম্বর রেখে দিন। ক্রেডিট কার্ডে বিতর্কিত টাকা পাঁচ দিনের মধ্যে অস্থায়ী ক্রেডিট হিসেবে দেখানোর কথা।"
+      }
+    },
+    {
+      "id": "bank-small-fraud",
+      "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
+      "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+      "from": "2027-01-01",
+      "until": "2027-12-31",
+      "en": {
+        "title": "Tricked into a small fraud? Up to ₹25,000 back",
+        "text": "If someone tricked you into sharing an OTP or PIN and you lost up to ₹50,000, your bank can pay you 85% of what you lost, up to ₹25,000, once in your life, if it finds your claim genuine.",
+        "example": "Report it on cybercrime.gov.in or by calling 1930, and to your bank, within five days of the fraud. This covers frauds in 2027."
+      },
+      "hi": {
+        "title": "छोटी ठगी में फँसे? ₹25,000 तक वापस",
+        "text": "अगर किसी ने धोखे से आपका OTP या PIN ले लिया और आपके ₹50,000 तक गए, तो बैंक आपको नुकसान का 85% दे सकता है, ज़्यादा से ज़्यादा ₹25,000, ज़िंदगी में एक बार, अगर उसे आपका दावा सच्चा लगे।",
+        "example": "ठगी के पाँच दिन के अंदर cybercrime.gov.in पर या 1930 पर कॉल करके, और अपने बैंक को, शिकायत करें। यह 2027 में हुई ठगी पर लागू है।"
+      },
+      "bn": {
+        "title": "ছোট প্রতারণার শিকার? ₹২৫,০০০ পর্যন্ত ফেরত",
+        "text": "কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে আর ₹৫০,০০০ পর্যন্ত খোয়া গেলে, ব্যাংক আপনাকে ক্ষতির ৮৫% দিতে পারে, সর্বোচ্চ ₹২৫,০০০, জীবনে একবার, যদি আপনার দাবি সত্যি বলে মনে করে।",
+        "example": "প্রতারণার পাঁচ দিনের মধ্যে cybercrime.gov.in-এ বা 1930-এ ফোন করে, আর নিজের ব্যাংকে, অভিযোগ জানান। এটা ২০২৭ সালে হওয়া প্রতারণার জন্য।"
       }
     },
     {
@@ -672,6 +738,7 @@
     "https://www.indiacode.nic.in/handle/123456789/2021",
     "https://www.indiacode.nic.in/handle/123456789/22037",
     "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026",
-    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"
+    "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543"
   ]
 }

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date, timedelta
 import sys
 from pathlib import Path
 
@@ -17,6 +18,13 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL = re.compile(r"^https://")
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$")
 OPS = {"eq", "ne", "lt", "lte", "gt", "gte", "in"}
+
+
+def _next_day(day: str) -> str:
+    try:
+        return (date.fromisoformat(day) + timedelta(days=1)).isoformat()
+    except ValueError:
+        return day
 
 
 def _need(obj: dict, keys: tuple, where: str, errors: list) -> None:
@@ -191,8 +199,20 @@ def validate_pack(pack: dict, name: str) -> list[str]:
                 for key in ("title", "text", "example"):
                     if not str((fact.get(lang) or {}).get(key, "")).strip():
                         errors.append(f"{where}: missing {lang} {key}")
-        if len(pack.get("facts", [])) < 14:
-            errors.append(f"{name}: needs at least 14 facts (one week, twice a day)")
+            # Optional "from" / "until" (YYYY-MM-DD, both days included) let a fact switch
+            # on or off when a law changes, by the phone's own date, with no update needed.
+            for key in ("from", "until"):
+                if key in fact and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(fact[key])):
+                    errors.append(f"{where}: {key} must be YYYY-MM-DD")
+            if fact.get("from") and fact.get("until") and fact["from"] > fact["until"]:
+                errors.append(f"{where}: from is after until")
+        # Every day needs enough facts: check today and each date where a fact starts or ends.
+        facts = pack.get("facts", [])
+        days = {date.today().isoformat()} | {f["from"] for f in facts if f.get("from")} | {_next_day(f["until"]) for f in facts if f.get("until")}
+        for day in sorted(days):
+            live = [f for f in facts if f.get("from", "0000-00-00") <= day <= f.get("until", "9999-12-31")]
+            if len(live) < 14:
+                errors.append(f"{name}: only {len(live)} facts on {day}; needs at least 14 (one week, twice a day)")
     elif module == "directory":
         _need(pack, ("apps", "steps", "grievance_text", "grievance_find", "paid_question", "sources"), name, errors)
         platform_ids = {p.stem for p in (ROOT / "packs" / "platforms").glob("*.json")}

@@ -2,6 +2,8 @@
 
 ## 1.0.1
 
+- **Bank fraud facts follow RBI's new rules.** RBI withdrew its 2017 circular on unauthorised electronic transactions; the rules moved into its Responsible Business Conduct Directions, 2025, and change for commercial banks from 1 January 2027 (Third Amendment Directions, 2026). Until 31 December, Haq shows the current 3-day and 10-day rules with the new source. From 1 January it shows the new rules: report within 5 days, an answer within 45 days, and one-time compensation of up to ₹25,000 for small frauds in 2027. Facts can now carry start and end dates, so the switch happens on the phone by itself. Found by the source watcher.
+- **Source watcher fixed.** It now keeps its fingerprints in the Actions cache (it never saved them before), runs Monday and Thursday, ignores counters and clock times, double-checks a change before raising an issue, and writes a summary on every run.
 - **Haq's own logo**: a white shield with an H whose crossbar becomes a tick, drawn as shapes so it looks the same everywhere. It is now the app icon and the header mark. Brand guide: `docs/brand.md`.
 - **Welcome**: the logo appears first, then "Haq", then "Your data, your rights", then the rest. Get started opens the app.
 - **Home**: an animated picture that loops through four ideas: your data stays on your phone, report, did you know, schemes.
