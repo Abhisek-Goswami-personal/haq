@@ -70,6 +70,6 @@ Haq isn't from an app store, so some browsers or antivirus tools call it an unkn
 
 1. Read the [full documentation](https://abhisek-goswami.com/haq/).
 2. Report a problem with the app on [GitHub](https://github.com/Abhisek-Goswami-personal/haq/issues/new/choose).
-3. Or [get in touch](https://abhisek-goswami.com/#contact).
+3. Or [email me for help](https://abhisek-goswami.com/haq/kb/#help).
 
 Please don't include personal details, photos of your case or anyone's contact in a report.
