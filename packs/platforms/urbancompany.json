@@ -1,0 +1,92 @@
+{
+  "id": "urbancompany",
+  "name": "Urban Company",
+  "short_name": "Urban Company",
+  "module": "platform",
+  "kind": "service",
+  "category": "Home services",
+  "intermediary": false,
+  "ecommerce": true,
+  "in_person": true,
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
+    "credential": "",
+    "date": "2026-12-05"
+  },
+  "sources": [
+    {
+      "title": "Urban Company terms of use",
+      "url": "https://www.urbancompany.com/terms"
+    },
+    {
+      "title": "Consumer Protection (E-Commerce) Rules, 2020: grievance officer duties (Lok Sabha answer)",
+      "url": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "watch": [
+    "https://www.urbancompany.com/terms"
+  ],
+  "rules": [
+    {
+      "id": "URC-01",
+      "title": "Report abuse by anyone on a booking",
+      "text": "Abuse, harassment or threats by anyone linked to a booking on Urban Company, whether a customer, a service professional or someone else in the home, can be reported through the app's Help section.",
+      "source": "https://www.urbancompany.com/helpcenter"
+    },
+    {
+      "id": "URC-02",
+      "title": "Urban Company must have a grievance officer",
+      "text": "As an e-commerce platform, Urban Company must publish a grievance officer for India who acknowledges complaints within 48 hours and resolves them within one month.",
+      "source": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "report": {
+    "steps": [
+      "If you feel unsafe while someone is in your home, go to a safe place and call 112.",
+      "Open the Urban Company app, go to Bookings, pick this booking and tap Help.",
+      "Describe what happened and who did it, and attach screenshots or photos.",
+      "Save the chat and note the ticket number."
+    ],
+    "url": "https://www.urbancompany.com/helpcenter"
+  },
+  "grievance": {
+    "text": "If support does not act, email Urban Company's grievance officer with your booking ID, the ticket number and your evidence pack.",
+    "email": "grievanceofficer@urbancompany.com",
+    "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+    "url": "https://www.urbancompany.com/helpcenter"
+  },
+  "services_question": "Who are you on Urban Company?",
+  "services": {
+    "customer": {
+      "label": "I booked a service",
+      "grievance": {
+        "text": "If support does not act, email Urban Company's grievance officer with your booking ID, the ticket number and your evidence pack.",
+        "email": "grievanceofficer@urbancompany.com",
+        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "url": "https://www.urbancompany.com/helpcenter"
+      }
+    },
+    "partner": {
+      "label": "I work on Urban Company (service professional)",
+      "worker": true,
+      "report": {
+        "steps": [
+          "If you are in danger, call 112. If the partner app has an emergency or SOS option, use it.",
+          "Open the Urban Company partner app, go to Help or Support, pick the order or job and report what happened.",
+          "Save the order or job ID, the name shown in the app, chats and call logs, and note the ticket number.",
+          "If you have a hub, store or team lead, tell them too and ask them to note it in writing."
+        ],
+        "url": "https://www.urbancompany.com/helpcenter"
+      },
+      "grievance": {
+        "text": "If partner support does not act, write to Urban Company's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
+        "email": "grievanceofficer@urbancompany.com",
+        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "url": "https://www.urbancompany.com/helpcenter"
+      }
+    }
+  }
+}

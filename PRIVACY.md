@@ -29,7 +29,7 @@ Haq can help an adult report abuse of a child, and a young person can use it too
 ## Who receives data
 
 - **Our hosting provider.** Haq is served by Cloudflare. Like any website host, Cloudflare receives your IP address and basic request details to deliver the pages and protect the site from attacks, under its own privacy policy (https://www.cloudflare.com/privacypolicy/). We do not receive these logs or use them to identify anyone.
-- **A translation server, only if you choose.** If you press "Translate the whole page", the text shown on the page is sent to the LibreTranslate server you pick. Your typed details, drafts and files are never sent.
+- **A translation server, only if you choose.** If you press "Translate the whole page", the text shown on the page is sent to the LibreTranslate server you pick. Anything you typed or a file you picked is left out, even where the page shows it back to you (for example in the summary or the SOS message), and so are drafts and files.
 - **People you choose to contact.** Complaints you send by email or paste into a portal go only to the recipient you choose, from your own email app or browser. In the SOS screen, calls and messages (with your location, if you shared it) open in your own phone, messaging or WhatsApp app, and go only to the person you choose when you press call or send. Haq never calls or messages anyone by itself.
 
 We do not sell or share personal data with anyone else.

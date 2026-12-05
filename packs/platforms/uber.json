@@ -75,7 +75,7 @@
   },
   "services": {
     "rides": {
-      "label": "Rides (car, auto, moto, intercity)",
+      "label": "Rides: I was the rider (car, auto, moto, intercity)",
       "available": true,
       "safety_line": "+918800688666",
       "support": {
@@ -89,6 +89,25 @@
         "url": "https://help.uber.com/"
       }
     },
+    "driver": {
+      "label": "Rides: I drive for Uber",
+      "worker": true,
+      "report": {
+        "steps": [
+          "If you are in danger, call 112. During a trip, the Safety Toolkit in the Uber Driver app has emergency options.",
+          "After the trip, open the Uber Driver app, go to Help, pick the trip and report the rider's behaviour.",
+          "Save the order or job ID, the name shown in the app, chats and call logs, and note the ticket number.",
+          "If you have a hub, store or team lead, tell them too and ask them to note it in writing."
+        ],
+        "url": "https://help.uber.com/"
+      },
+      "grievance": {
+        "text": "If partner support does not act, write to Uber's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
+        "email": "grievanceredressaloffice@uber.com",
+        "email_note": "This address is published by consumer complaint sites, not on uber.com. If it bounces, ask Uber support for the current grievance officer's contact.",
+        "url": "https://help.uber.com/"
+      }
+    },
     "eats": {
       "label": "Uber Eats (food and grocery delivery)",
       "available": false,
@@ -97,5 +116,6 @@
   },
   "ecommerce": true,
   "in_person": true,
-  "category": "Rides"
+  "category": "Rides",
+  "services_question": "Which Uber service, and who are you?"
 }

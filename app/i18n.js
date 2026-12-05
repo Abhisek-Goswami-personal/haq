@@ -25,7 +25,7 @@ const STRINGS = {
     "sos.efir.2": "बाकी सब: अपना राज्य चुनें और राज्य पुलिस पोर्टल पर शिकायत दर्ज करें:",
     "sos.efir.1": "ऑनलाइन दुर्व्यवहार, धमकी, बदली गई फ़ोटो या पैसों की धोखाधड़ी:",
     "sos.efir.title": "इसके बजाय ऑनलाइन रिपोर्ट करें (डिजिटल FIR)",
-    "eb.cases.text": "हर नमूना मामला नियमों का एक अलग हिस्सा दिखाने के लिए चुना गया है: आमने-सामने या किसी ऐप पर (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato), दुर्व्यवहार का प्रकार (यौन, शारीरिक, ज़ुबानी, ऑनलाइन), और किसके साथ हुआ (महिला, पुरुष, बच्चा, ट्रांसजेंडर व्यक्ति, LGBTQ+ जोड़ा, बुज़ुर्ग)। साथ में ये हक़ के लगभग हर कानून और शिकायत की लगभग हर जगह को कवर करते हैं। ये काल्पनिक मामले हैं, असली नहीं।",
+    "eb.cases.text": "हर नमूना मामला नियमों का एक अलग हिस्सा दिखाने के लिए चुना गया है: आमने-सामने या किसी ऐप पर (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), दुर्व्यवहार का प्रकार (यौन, शारीरिक, ज़ुबानी, ऑनलाइन), और किसके साथ हुआ (महिला, पुरुष, बच्चा, ट्रांसजेंडर व्यक्ति, LGBTQ+ जोड़ा, बुज़ुर्ग, डिलीवरी पार्टनर, घर पर सेवा देने वाली पेशेवर)। साथ में ये हक़ के लगभग हर कानून और शिकायत की लगभग हर जगह को कवर करते हैं। ये काल्पनिक मामले हैं, असली नहीं।",
     "eb.cases.about": "इन नमूना मामलों को कैसे चुना गया?",
     "launch.tag": "1.0.1 में नया",
     "launch.h": "हक़ 1.0.1 आ गया है",
@@ -190,7 +190,7 @@ const STRINGS = {
     "sos.efir.2": "বাকি সব: আপনার রাজ্য বেছে রাজ্য পুলিশ পোর্টালে অভিযোগ জানান:",
     "sos.efir.1": "অনলাইন হয়রানি, হুমকি, বিকৃত ছবি বা টাকার প্রতারণা:",
     "sos.efir.title": "বদলে অনলাইনে জানান (ডিজিটাল FIR)",
-    "eb.cases.text": "প্রতিটি নমুনা ঘটনা নিয়মের আলাদা একটি দিক দেখানোর জন্য বাছা হয়েছে: সামনাসামনি বা কোনও অ্যাপে (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato), হয়রানির ধরন (যৌন, শারীরিক, মৌখিক, অনলাইন), আর কার সঙ্গে ঘটেছে (মহিলা, পুরুষ, শিশু, ট্রান্সজেন্ডার ব্যক্তি, LGBTQ+ যুগল, বয়স্ক মানুষ)। সব মিলিয়ে এগুলি হক-এর প্রায় প্রতিটি আইন আর অভিযোগের প্রায় প্রতিটি জায়গা দেখায়। এগুলি কাল্পনিক ঘটনা, আসল নয়।",
+    "eb.cases.text": "প্রতিটি নমুনা ঘটনা নিয়মের আলাদা একটি দিক দেখানোর জন্য বাছা হয়েছে: সামনাসামনি বা কোনও অ্যাপে (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), হয়রানির ধরন (যৌন, শারীরিক, মৌখিক, অনলাইন), আর কার সঙ্গে ঘটেছে (মহিলা, পুরুষ, শিশু, ট্রান্সজেন্ডার ব্যক্তি, LGBTQ+ যুগল, বয়স্ক মানুষ, ডেলিভারি পার্টনার, বাড়িতে পরিষেবা দেওয়া পেশাদার)। সব মিলিয়ে এগুলি হক-এর প্রায় প্রতিটি আইন আর অভিযোগের প্রায় প্রতিটি জায়গা দেখায়। এগুলি কাল্পনিক ঘটনা, আসল নয়।",
     "eb.cases.about": "এই নমুনা ঘটনাগুলি কীভাবে বাছা হয়েছে?",
     "launch.tag": "1.0.1-এ নতুন",
     "launch.h": "হক 1.0.1 চালু হয়েছে",
@@ -358,7 +358,10 @@ const english = new WeakMap(); // original English of each translated node
 // The current language, and a lookup for text that scripts draw (keyed by the
 // English). Pages listen for "haq:lang" to redraw that text.
 export const currentLang = () => store.get("lang", "en");
-export const t = (en, extra) => (currentLang() !== "en" && ((extra && extra[currentLang()]?.[en]) || TEXT[currentLang()]?.[en])) || en;
+// Only a dictionary's own text counts, so words like "toString" or "__proto__"
+// that someone types are never swapped for something built into JavaScript.
+const own = (o, k) => (o && typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k) && typeof o[k] === "string" ? o[k] : undefined);
+export const t = (en, extra) => (currentLang() !== "en" && (own(extra?.[currentLang()], en) || own(TEXT[currentLang()], en))) || en;
 
 // Offline translation of text that scripts and rule packs draw: any text on the
 // page that matches the dictionary (keyed by the English) is swapped, also when
@@ -371,10 +374,12 @@ const PACKLINE_T = { hi: "नियम पैक: $1, $2, $3। आधिका�
 const GRIEV = /^Grievance officer: (.*) · rule pack (v[\d.]+), Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/;
 const GRIEV_T = { hi: "शिकायत अधिकारी: $1 · नियम पैक $2, आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $3)", bn: "অভিযোগ অফিসার: $1 · নিয়ম প্যাক $2, সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $3)" };
 function lookup(en, lang) {
-  const d = TEXT[lang] || {};
+  const dict = TEXT[lang] || {};
+  const d = new Proxy(dict, { get: (o, k) => own(o, k) });
   if (d[en]) return d[en];
   const pre = en.match(/^([:·,.]\s*)(.+)$/);
   if (pre && d[pre[2]]) return pre[1] + d[pre[2]];
+  if (en.endsWith(":") && d[en.slice(0, -1)]) return d[en.slice(0, -1)] + ":";
   const pl = en.match(PACKLINE);
   if (pl && PACKLINE_T[lang]) return PACKLINE_T[lang].replace("$1", d[pl[1]] || pl[1]).replace("$2", pl[2]).replace("$3", d[pl[3]] || pl[3]).replace("$4", pl[4]);
   const g = en.match(GRIEV);
@@ -433,7 +438,7 @@ function applyBuiltIn(lang) {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     if (!english.has(el)) english.set(el, el.textContent);
-    const t = lang !== "en" && STRINGS[lang]?.[el.dataset.i18n];
+    const t = lang !== "en" && own(STRINGS[lang], el.dataset.i18n);
     el.textContent = t || english.get(el);
   });
   translatePage(document.body, lang);
@@ -443,11 +448,25 @@ function applyBuiltIn(lang) {
 // ----- Machine translation -----
 const SKIP = new Set(["SCRIPT", "STYLE", "PRE", "CODE", "TEXTAREA", "INPUT", "SELECT", "OPTION"]);
 
+// What the person typed or picked (names, places, phone numbers, file names).
+// Page text that contains any of it is never sent to a translation server.
+function typedValues() {
+  const vals = [];
+  for (const el of document.querySelectorAll("input, textarea")) {
+    if (["checkbox", "radio", "button", "submit", "hidden", "range", "color"].includes(el.type)) continue;
+    if (el.type === "file") { for (const f of el.files || []) vals.push(f.name); continue; }
+    const v = (el.value || "").trim();
+    if (v.length >= 3) vals.push(v);
+  }
+  return vals.flatMap((v) => [v, ...v.split(/[\n,]+/).map((x) => x.trim()).filter((x) => x.length >= 4)]);
+}
 function textNodes(root) {
   const nodes = [];
+  const typed = typedValues();
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(n) {
       if (!/\p{L}/u.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      if (typed.some((v) => n.nodeValue.includes(v))) return NodeFilter.FILTER_REJECT;
       for (let el = n.parentElement; el && el !== root.parentElement; el = el.parentElement) {
         if (SKIP.has(el.tagName) || el.closest("[data-i18n],.notranslate,#langbar,#pack-print")) return NodeFilter.FILTER_REJECT;
       }

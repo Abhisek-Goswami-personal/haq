@@ -1,10 +1,10 @@
 // Tests for the Report engine. Run: node tests/test_report.mjs
 import { readFileSync } from "node:fs";
-import { buildReport, drafts, lawsFor, matches, parseCoords, mailtoLink, EXAMPLES } from "../app/report-engine.js";
+import { buildReport, drafts, lawsFor, matches, parseCoords, mailtoLink, EXAMPLES, textSuggestions } from "../app/report-engine.js";
 
 const load = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 const pack = load("packs/report/india.json");
-const P = Object.fromEntries(["instagram", "facebook", "linkedin", "uber", "rapido", "zomato"].map((id) => [id, load(`packs/platforms/${id}.json`)]));
+const P = Object.fromEntries(["instagram", "facebook", "linkedin", "uber", "ola", "rapido", "zomato", "swiggy", "blinkit", "zepto", "urbancompany"].map((id) => [id, load(`packs/platforms/${id}.json`)]));
 
 let failed = 0;
 function test(name, fn) {
@@ -160,6 +160,40 @@ test("drafts use only the laws the person chose, plus their own", () => {
   if (!/BNS 85 \(cruelty\)/.test(d.police.body)) throw new Error("custom law missing");
   if (r.laws[1] && d.police.body.includes(r.laws[1].title)) throw new Error("unticked law included");
   if (!/The person affected: A 74-year-old man/.test(d.police.body)) throw new Error("affected missing");
+});
+
+test("typed words suggest answers and laws, never on their own", () => {
+  const base = { place: "in_person", types: ["verbal"], victims: ["woman"], answers: {} };
+  const s = textSuggestions(pack, base, "He slapped me, showed a knife and said he would kill me");
+  const all = s.flatMap((h) => h.laws.map((l) => l.ref));
+  for (const r of ["BNS 115(2)", "BNS 118", "BNS 351"]) has(all, r, "suggested");
+  eq(textSuggestions(pack, base, "my business partner rode past").length, 0, "no false match on bus/rod");
+  eq(textSuggestions(pack, base, "").length, 0, "empty text");
+  has(textSuggestions(pack, base, "उसने थप्पड़ मारा").flatMap((h) => h.facts), "type:physical", "Hindi");
+  has(textSuggestions(pack, base, "সে আমাকে চড় মেরেছে").flatMap((h) => h.facts), "type:physical", "Bengali");
+  has(textSuggestions(pack, base, "someone hacked my account").flatMap((h) => h.laws.map((l) => l.ref)), "IT Act 66C", "IT Act");
+  const done = textSuggestions(pack, { ...base, types: ["verbal", "physical"] }, "he slapped me");
+  eq(done.some((h) => h.facts.includes("type:physical")), false, "already answered");
+});
+
+test("IT Act: account misuse, impersonation and the 66A note", () => {
+  const r = buildReport({ pack, place: "app", platform: P.instagram, types: ["online"], answers: { account: true, impersonation: true } });
+  for (const x of ["IT Act 66", "IT Act 66C", "IT Act 66D", "BNS 319(2)"]) has(refs(r), x, "laws");
+  has(ids(r), "cybercrime", "routes");
+  if (!r.notes.some((n) => n.includes("66A"))) throw new Error("66A note missing");
+});
+
+test("workers on delivery, ride and home-service apps get partner routes", () => {
+  for (const id of ["zomato", "swiggy", "blinkit", "zepto", "urbancompany", "ola", "rapido"]) {
+    const w = buildReport({ pack, place: "app", platform: P[id], service: "partner", types: ["physical"] });
+    const c = buildReport({ pack, place: "app", platform: P[id], service: "customer", types: ["physical"] });
+    eq(w.service.worker, true, `${id} worker`);
+    hasNot(ids(w), "consumer", `${id} worker routes`); has(ids(c), "consumer", `${id} customer routes`);
+    eq(w.routes.find((x) => x.id === "platform_grievance").deadline, null, `${id} worker deadline`);
+    if (!/partner app/.test(w.routes.find((x) => x.id === "platform_report").steps.join(" "))) throw new Error(`${id}: partner steps missing`);
+    if (!P[id].rules.length || P[id].rules.some((x) => /misconduct by a delivery partner|captain misconduct/i.test(x.title))) throw new Error(`${id}: rules should cover anyone`);
+  }
+  eq(buildReport({ pack, place: "app", platform: P.uber, service: "driver", types: ["verbal"] }).service.worker, true, "uber driver");
 });
 
 // Written information for an FIR follows Section 173 BNSS and the FIR form's order.

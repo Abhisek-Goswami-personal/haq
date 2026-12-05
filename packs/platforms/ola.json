@@ -1,0 +1,91 @@
+{
+  "id": "ola",
+  "name": "Ola",
+  "short_name": "Ola",
+  "module": "platform",
+  "kind": "service",
+  "category": "Rides",
+  "intermediary": false,
+  "ecommerce": true,
+  "in_person": true,
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
+    "credential": "",
+    "date": "2026-12-05"
+  },
+  "sources": [
+    {
+      "title": "Ola terms of use",
+      "url": "https://www.olacabs.com/terms"
+    },
+    {
+      "title": "Consumer Protection (E-Commerce) Rules, 2020: grievance officer duties (Lok Sabha answer)",
+      "url": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "watch": [
+    "https://www.olacabs.com/terms"
+  ],
+  "rules": [
+    {
+      "id": "OLA-01",
+      "title": "Report abuse by anyone on a ride",
+      "text": "Abuse, harassment or threats on an Ola ride, by a rider or a driver, can be reported to Ola support from the ride's page in the app.",
+      "source": "https://www.olacabs.com/"
+    },
+    {
+      "id": "OLA-02",
+      "title": "Ola must have a grievance officer",
+      "text": "As an e-commerce platform, Ola must publish a grievance officer for India who acknowledges complaints within 48 hours and resolves them within one month.",
+      "source": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "report": {
+    "steps": [
+      "During the ride, if you feel unsafe, use the app's emergency option or call 112.",
+      "After the ride: open the Ola app, go to your rides, pick this ride and report the issue to support.",
+      "Save the ride ID (CRN) and the ticket number."
+    ],
+    "url": "https://www.olacabs.com/"
+  },
+  "grievance": {
+    "text": "If support does not act, email Ola's grievance officer with your ride ID (CRN), the ticket number and your evidence pack.",
+    "email": "grievance@olacabs.com",
+    "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+    "url": "https://www.olacabs.com/"
+  },
+  "services_question": "Who are you on Ola?",
+  "services": {
+    "customer": {
+      "label": "I was the rider",
+      "grievance": {
+        "text": "If support does not act, email Ola's grievance officer with your ride ID (CRN), the ticket number and your evidence pack.",
+        "email": "grievance@olacabs.com",
+        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "url": "https://www.olacabs.com/"
+      }
+    },
+    "partner": {
+      "label": "I drive for Ola",
+      "worker": true,
+      "report": {
+        "steps": [
+          "If you are in danger, call 112. If the partner app has an emergency or SOS option, use it.",
+          "Open the Ola partner app, go to Help or Support, pick the order or job and report what happened.",
+          "Save the order or job ID, the name shown in the app, chats and call logs, and note the ticket number.",
+          "If you have a hub, store or team lead, tell them too and ask them to note it in writing."
+        ],
+        "url": "https://www.olacabs.com/"
+      },
+      "grievance": {
+        "text": "If partner support does not act, write to Ola's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
+        "email": "grievance@olacabs.com",
+        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "url": "https://www.olacabs.com/"
+      }
+    }
+  }
+}

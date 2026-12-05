@@ -829,3 +829,10 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
 }
 @media print{#pack-print .fir tr{break-inside:avoid}#pack-print .fir td,#pack-print .fir th{padding:3pt 6pt;font-size:10pt;line-height:1.3}#pack-print .fir .loc{font-size:8.5pt}#pack-print .fir table.sign td{padding-top:6pt}#pack-print .fir .lines span{height:16pt}}
 .sos-efir{margin:10px 0;font-size:14px}.sos-efir summary{cursor:pointer;font-weight:600;color:#c2185b}.sos-efir ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+
+/* Law suggestions from what the person typed */
+.text-hints{margin-top:10px;padding:10px 12px;border:1px dashed #c2185b;border-radius:12px;background:#fff7fa}
+.text-hints ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.text-hints li p{margin:0 0 4px}
+.text-hints .said{font-weight:600;color:#c2185b}
+@media print{.text-hints{display:none!important}}

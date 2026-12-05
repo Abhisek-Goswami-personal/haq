@@ -8,7 +8,7 @@
   "intermediary": false,
   "ecommerce": true,
   "in_person": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -32,8 +32,8 @@
   "rules": [
     {
       "id": "RAP-01",
-      "title": "Report captain misconduct",
-      "text": "Abuse, harassment or threats by a captain (driver) can be reported to Rapido through the ride's help section in the app.",
+      "title": "Report abuse by anyone on a ride",
+      "text": "Abuse, harassment or threats on a Rapido ride, by a customer or a captain (driver), can be reported to Rapido through the ride's help section in the app.",
       "source": "https://www.rapido.bike/"
     },
     {
@@ -46,7 +46,7 @@
   "report": {
     "steps": [
       "During a ride, press the SOS button in the app to alert Rapido's emergency team, or call 112.",
-      "After the ride: open the app, go to My Rides, pick the ride and tap Help to report the captain.",
+      "After the ride: open the app, go to My Rides, pick the ride and tap Help to report what happened.",
       "Save the ride ID and the ticket reference."
     ],
     "url": "https://www.rapido.bike/"
@@ -56,5 +56,36 @@
     "email": "grievances@rapido.bike",
     "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
     "url": "https://www.rapido.bike/"
+  },
+  "services_question": "Who are you on Rapido?",
+  "services": {
+    "customer": {
+      "label": "I was the customer",
+      "grievance": {
+        "text": "If support does not act, email Rapido's grievance officer with your ride ID, ticket reference and evidence pack.",
+        "email": "grievances@rapido.bike",
+        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "url": "https://www.rapido.bike/"
+      }
+    },
+    "partner": {
+      "label": "I ride for Rapido (captain)",
+      "worker": true,
+      "report": {
+        "steps": [
+          "If you are in danger, call 112. If the partner app has an emergency or SOS option, use it.",
+          "Open the Rapido partner app, go to Help or Support, pick the order or job and report what happened.",
+          "Save the order or job ID, the name shown in the app, chats and call logs, and note the ticket number.",
+          "If you have a hub, store or team lead, tell them too and ask them to note it in writing."
+        ],
+        "url": "https://www.rapido.bike/"
+      },
+      "grievance": {
+        "text": "If partner support does not act, write to Rapido's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
+        "email": "grievances@rapido.bike",
+        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "url": "https://www.rapido.bike/"
+      }
+    }
   }
 }

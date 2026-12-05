@@ -1,0 +1,95 @@
+{
+  "id": "zepto",
+  "name": "Zepto",
+  "short_name": "Zepto",
+  "module": "platform",
+  "kind": "service",
+  "category": "Quick delivery",
+  "intermediary": false,
+  "ecommerce": true,
+  "in_person": true,
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
+    "credential": "",
+    "date": "2026-12-05"
+  },
+  "sources": [
+    {
+      "title": "Zepto terms of use",
+      "url": "https://www.zepto.com/terms-of-service"
+    },
+    {
+      "title": "Zepto privacy notice (grievance officer)",
+      "url": "https://www.zepto.com/s/privacy-policy"
+    },
+    {
+      "title": "Consumer Protection (E-Commerce) Rules, 2020: grievance officer duties (Lok Sabha answer)",
+      "url": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "watch": [
+    "https://www.zepto.com/terms-of-service"
+  ],
+  "rules": [
+    {
+      "id": "ZEP-01",
+      "title": "Report abuse by anyone on an order",
+      "text": "Abuse, harassment or threats by anyone linked to an order or booking on Zepto, whether a customer, a delivery partner or staff, can be reported through the app's Help or Support section.",
+      "source": "https://www.zepto.com/"
+    },
+    {
+      "id": "ZEP-02",
+      "title": "Zepto must have a grievance officer",
+      "text": "As an e-commerce platform, Zepto must publish a grievance officer for India who acknowledges complaints within 48 hours and resolves them within one month.",
+      "source": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "report": {
+    "steps": [
+      "Open the Zepto app, go to My Orders, pick this order and tap Need Help.",
+      "Describe what happened and who did it, and attach screenshots if the chat allows it.",
+      "Save the chat and note the ticket or chat reference."
+    ],
+    "url": "https://www.zepto.com/"
+  },
+  "grievance": {
+    "text": "If support does not act, email Zepto's grievance officer with your order ID, the chat reference and your evidence pack.",
+    "email": "grievances@zepto.com",
+    "email_note": "This address is published by consumer complaint sites. Zepto's own privacy notice names a grievance officer at legal@zepto.com for questions about personal data. If the first address bounces, ask in-app support for the current contact.",
+    "url": "https://www.zepto.com/terms-of-service"
+  },
+  "services_question": "Who are you on Zepto?",
+  "services": {
+    "customer": {
+      "label": "I ordered on Zepto",
+      "grievance": {
+        "text": "If support does not act, email Zepto's grievance officer with your order ID, the chat reference and your evidence pack.",
+        "email": "grievances@zepto.com",
+        "email_note": "This address is published by consumer complaint sites. Zepto's own privacy notice names a grievance officer at legal@zepto.com for questions about personal data. If the first address bounces, ask in-app support for the current contact.",
+        "url": "https://www.zepto.com/terms-of-service"
+      }
+    },
+    "partner": {
+      "label": "I work on Zepto (delivery partner)",
+      "worker": true,
+      "report": {
+        "steps": [
+          "If you are in danger, call 112. If the partner app has an emergency or SOS option, use it.",
+          "Open the Zepto partner app, go to Help or Support, pick the order or job and report what happened.",
+          "Save the order or job ID, the name shown in the app, chats and call logs, and note the ticket number.",
+          "If you have a hub, store or team lead, tell them too and ask them to note it in writing."
+        ],
+        "url": "https://www.zepto.com/"
+      },
+      "grievance": {
+        "text": "If partner support does not act, write to Zepto's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
+        "email": "grievances@zepto.com",
+        "email_note": "This address is published by consumer complaint sites. Zepto's own privacy notice names a grievance officer at legal@zepto.com for questions about personal data. If the first address bounces, ask in-app support for the current contact.",
+        "url": "https://www.zepto.com/terms-of-service"
+      }
+    }
+  }
+}

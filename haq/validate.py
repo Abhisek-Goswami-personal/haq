@@ -89,6 +89,14 @@ def validate_pack(pack: dict, name: str) -> list[str]:
             if law.get("source") and not URL.match(law["source"]):
                 errors.append(f"{name} law {law.get('ref')}: source must use https")
             check_when(law.get("when"), f"{name} law {law.get('ref')}")
+        # Words in what the person types can suggest an answer (never a verdict).
+        for i, hint in enumerate(pack.get("text_hints", [])):
+            facts = hint.get("facts") or []
+            if not facts or any(f not in known or f.startswith(("place:", "victim:")) for f in facts):
+                errors.append(f"{name} text hint {i}: facts must be type: or q: conditions the person can answer")
+            words = hint.get("words") or []
+            if not words or any(not isinstance(w, str) or not w.strip() or w != w.lower() for w in words):
+                errors.append(f"{name} text hint {i}: words must be non-empty lowercase text")
         for i, note in enumerate(pack.get("notes", [])):
             _need(note, ("when", "text"), f"{name} note {i}", errors)
             check_when(note.get("when"), f"{name} note {i}")

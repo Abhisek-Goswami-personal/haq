@@ -39,6 +39,14 @@
 - **How the sample cases were chosen:** a short note on Report.
 - Fix: the radio circle in Schemes answers now sits beside its text, not above it.
 - Fix: on phones, the machine-translation button moved into the ⚙ settings so it no longer covers the banner.
+- **Laws suggested from what you write:** while you describe what happened, Haq picks out words in English, Hinglish, Hindi or Bengali (for example "slapped", "थप्पड़", "চড়", "knife", "hacked") and suggests the matching answer and the laws it would bring in. Nothing changes until you tap **Yes, add this answer**. All on your device.
+- **More of the IT Act, 2000:** getting into an account or phone without permission (Section 66 with 43), identity theft (66C), cheating by pretending to be someone else online (66D, with BNS 319(2)) and sexually explicit material (67A), with two new questions. For anything online, a note that Section 66A was struck down in 2015 and can't be used.
+- **New apps:** Swiggy, Blinkit, Zepto, Urban Company and Ola, each with how to report in the app, its grievance officer and the legal deadline.
+- **For the people who work on these apps too:** on ride, delivery and home-service apps (including Uber, Rapido and Zomato), Haq asks who you are on the app. Delivery partners, drivers, captains and service professionals get their own steps: the partner app's help or SOS, the grievance officer, and the state labour department or a gig workers' union. The app rules now cover abuse by anyone on an order or ride.
+- **Two new sample cases:** a Zepto delivery partner hit by a customer, and an Urban Company beautician harassed at a booking.
+- **Security testing before release:** script injection in every field, poisoned links, stored values and rule packs, clickjacking, data leaving the page, and a tampered pack. See `docs/security.md` and `security/run.sh`.
+- Fix: the optional whole-page translation no longer sends anything you typed (such as a place or an SOS contact's name shown on the page).
+- Fix: in Hindi and Bengali, typed words like "toString" are no longer mistranslated.
 - No security settings changed.
 
 ## 1.0.0: first stable release (2026-12-04)

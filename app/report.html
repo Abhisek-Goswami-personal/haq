@@ -41,7 +41,7 @@
       <button type="button" class="btn ghost small eb-reset" id="clear-all"><span data-icon="refresh"></span> <span data-i18n="eb.reset">Start over</span></button>
     </div>
     <details class="eb-about"><summary data-i18n="eb.cases.about">How were these sample cases chosen?</summary>
-      <p data-i18n="eb.cases.text">Each sample case was chosen to show a different part of the rules: in person or on an app (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato), the kind of abuse (sexual, physical, verbal, online), and who it happened to (a woman, a man, a child, a transgender person, an LGBTQ+ couple, an older person). Together they cover nearly every law and place to complain that Haq knows. They are made-up cases, not real ones.</p></details>
+      <p data-i18n="eb.cases.text">Each sample case was chosen to show a different part of the rules: in person or on an app (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), the kind of abuse (sexual, physical, verbal, online), and who it happened to (a woman, a man, a child, a transgender person, an LGBTQ+ couple, an older person, a delivery partner, a home-service professional). Together they cover nearly every law and place to complain that Haq knows. They are made-up cases, not real ones.</p></details>
   </div>
 </header>
 
@@ -70,11 +70,11 @@
             <select id="platform"></select>
           </label>
           <label class="field" id="app-name-wrap" hidden>Name of the app or website
-            <input id="app-name" placeholder="e.g. Swiggy, Ola, Snapchat, X (Twitter)">
+            <input id="app-name" placeholder="e.g. Snapchat, X (Twitter), Meesho">
           </label>
           <div id="platform-card" class="platform-card" aria-live="polite"></div>
           <div id="services-wrap" hidden>
-            <h3 class="sub" data-i18n="report.service">Which service?</h3>
+            <h3 class="sub" id="services-q">Which service?</h3>
             <div id="services" class="chips" role="radiogroup" aria-label="Service"></div>
           </div>
         </div>
@@ -141,6 +141,7 @@
           <label class="wide">Trip, order, profile or message reference<input id="d-reference" placeholder="e.g. Uber trip ID 7f3a-21c9, or instagram.com/username"></label>
           <label class="wide">Person involved<input id="d-other" placeholder="e.g. Driver Ramesh, white Dzire HR 26 XX 1234, or the profile name"></label>
           <label class="wide">What happened, in your own words<textarea id="d-what" rows="6"></textarea></label>
+          <div id="text-hints" class="wide text-hints" aria-live="polite" hidden></div>
           <label class="wide">Witnesses<input id="d-witnesses" placeholder="e.g. Security guard at the gate, 98xxxxxx00"></label>
           <label>Platform ticket number<input id="d-ticket" placeholder="e.g. Ticket 449128"></label>
           <label>Your name<input id="d-name" autocomplete="name" placeholder="e.g. Asha Verma"></label>
@@ -189,6 +190,7 @@
       <details id="live-box" open>
         <summary><span id="live-title">Laws that may apply</span> <span id="live-count" class="count">0</span></summary>
         <ul id="live-laws"></ul>
+        <div id="live-hints" class="text-hints" hidden></div>
         <p class="muted small">Updates as you answer. Only the police and courts decide what an offence is.</p>
       </details>
     </aside>

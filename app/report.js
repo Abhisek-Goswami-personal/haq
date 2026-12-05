@@ -1,13 +1,13 @@
 // Haq Report page (v0.4): a step-by-step flow with a live law panel.
 // Nothing typed or added here is stored or sent anywhere.
-import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
+import { buildReport, drafts, lawsFor, textSuggestions, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
 import { PLACES } from "./places-in.js";
 import { icon } from "./icons.js";
 import { loadPack, sha256 } from "./common.js";
 import { t, currentLang } from "./i18n.js";
 import { reviewLabel } from "./engine.js";
 
-const PLATFORM_IDS = ["instagram", "facebook", "linkedin", "uber", "rapido", "zomato"];
+const PLATFORM_IDS = ["instagram", "facebook", "linkedin", "uber", "ola", "rapido", "zomato", "swiggy", "blinkit", "zepto", "urbancompany"];
 const STEPS = ["Where", "What", "Who", "Details", "Proof", "Review"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -55,7 +55,15 @@ async function init() {
 
   // Any change anywhere refreshes the dependent parts and the live law panel.
   $("form").addEventListener("change", refresh);
-  $("form").addEventListener("input", (e) => { if (e.target.id === "maps-link") readMapsLink(); });
+  let typing;
+  $("form").addEventListener("input", (e) => {
+    if (e.target.id === "maps-link") readMapsLink();
+    if (e.target.id === "d-what" || e.target.id === "other-text") { clearTimeout(typing); typing = setTimeout(renderLive, 350); }
+  });
+  for (const id of ["text-hints", "live-hints"]) $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("[data-facts]");
+    if (b) addFacts(b.dataset.facts.split(" "));
+  });
   $("step-nav").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) goTo(Number(b.dataset.go)); });
   $("next").addEventListener("click", () => validate(step) && goTo(step + 1));
   $("back").addEventListener("click", () => goTo(step - 1));
@@ -122,15 +130,18 @@ function renderPlatformCard(plat) {
   const svcBefore = service();
   const services = plat.services;
   $("services-wrap").hidden = !services;
-  if (services && !document.querySelector('input[name="service"]')) {
+  if (services && $("services").dataset.for !== plat.id) {
+    $("services").dataset.for = plat.id;
     $("services").innerHTML = Object.entries(services).map(([sid, s], i) => `
       <label class="chip"><input type="radio" name="service" value="${esc(sid)}"${i === 0 ? " checked" : ""}> ${esc(s.label)}</label>`).join("");
-  } else if (!services) $("services").innerHTML = "";
+  } else if (!services) { $("services").innerHTML = ""; delete $("services").dataset.for; }
   if (svcBefore && services?.[svcBefore]) document.querySelector(`input[name="service"][value="${svcBefore}"]`).checked = true;
 
   const svc = services ? services[service()] : null;
   const g = (svc && svc.grievance) || plat.grievance;
-  const law = plat.intermediary ? "By law (IT Rules 2021), the app's grievance officer must resolve your complaint within 7 days" : plat.ecommerce ? "By law (E-Commerce Rules 2020), the app's grievance officer must resolve your complaint within one month" : "";
+  const worker = Boolean(svc && svc.worker);
+  $("services-q").textContent = plat.services_question || "Which service?";
+  const law = worker ? "" : plat.intermediary ? "By law (IT Rules 2021), the app's grievance officer must resolve your complaint within 7 days" : plat.ecommerce ? "By law (E-Commerce Rules 2020), the app's grievance officer must resolve your complaint within one month" : "";
   $("platform-card").innerHTML = `
     <div class="pc-head"><strong>${esc(plat.name)}</strong> <span class="pill">${esc(plat.category)}</span>${law ? ` <span class="pill soft">${esc(law)}</span>` : ""}</div>
     ${svc && svc.available === false ? `<p class="notice svc">${esc(svc.note)}</p>` : `
@@ -145,6 +156,40 @@ function renderLive() {
   $("live-laws").innerHTML = laws.length
     ? laws.map((l) => `<li class="pop"><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(${esc(l.old)})</span>` : ""}<br>${esc(l.title)}</li>`).join("")
     : `<li class="muted">Choose what happened to see the laws.</li>`;
+  renderHints();
+}
+
+// Words the person typed can point to answers they haven't given yet. Haq shows
+// the laws those answers would bring in; nothing changes until they tap Add.
+function factLabel(f) {
+  const [kind, id] = f.split(":");
+  if (kind === "type") return pack.types.find((x) => x.id === id)?.label || id;
+  return pack.questions.find((x) => x.id === id)?.text || id;
+}
+let lastHints = null;
+function renderHints() {
+  const text = [$("d-what").value, checked("type").includes("other") ? $("other-text").value : ""].join(" ");
+  const list = textSuggestions(pack, input(), text);
+  const html = list.length ? `<p class="small"><strong>${t("From what you wrote")}</strong> <span class="muted">${t("Add an answer only if it is true.")}</span></p>
+    <ul>${list.map((h) => `<li><p><span class="notranslate said">“${h.words.slice(0, 2).map(esc).join("”, “")}”</span> → <span>${esc(factLabel(h.facts[h.facts.length - 1]))}</span></p>
+      <p class="small">${h.laws.map((l) => `<strong>${esc(l.ref)}</strong> <span>${esc(l.title)}</span>`).join("<br>")}</p>
+      <button type="button" class="btn ghost small" data-facts="${esc(h.facts.join(" "))}">${t("Yes, add this answer")}</button></li>`).join("")}</ul>` : "";
+  // Redraw only when something changed, so a tap on Add is not lost when the
+  // text box loses focus and the form refreshes.
+  if (html === lastHints) return;
+  lastHints = html;
+  for (const id of ["text-hints", "live-hints"]) { $(id).innerHTML = html; $(id).hidden = !html; }
+}
+function addFacts(facts) {
+  for (const f of facts) {
+    const [kind, id] = f.split(":");
+    const box = document.querySelector(`input[name="${kind === "type" ? "type" : "q"}"][value="${CSS.escape(id)}"]`);
+    if (box && !box.checked) {
+      box.checked = true;
+      if (kind === "q" && URGENT[id]) showAlert(id);
+    }
+  }
+  refresh();
 }
 
 // ---------- Steps ----------
@@ -696,4 +741,4 @@ function showError(msg) { $("error").textContent = msg; $("error").hidden = fals
 init();
 
 // Language changed: draw the route again so its labels follow.
-document.addEventListener("haq:lang", () => { if (last) regen(); });
+document.addEventListener("haq:lang", () => { renderLive(); if (last) regen(); });

@@ -44,6 +44,42 @@ export function lawsFor(pack, input) {
 }
 
 /**
+ * Words in what the person typed can point to answers they haven't given yet,
+ * and so to more laws. Runs on the device; nothing is decided for the person.
+ * A word ending in "=" must stand alone; other words match the start of a word
+ * (English) or anywhere (Hindi, Bengali). Returns [{facts, words, laws}].
+ */
+export function textSuggestions(pack, input, text = "") {
+  const low = ` ${String(text).toLowerCase().replace(/\s+/g, " ")} `;
+  if (!low.trim() || !pack.text_hints) return [];
+  const tokens = tokensFor(input);
+  const have = new Set(pack.laws.filter((l) => matches(l.when, tokens)).map((l) => l.ref));
+  const found = (w) => {
+    const exact = w.endsWith("=");
+    const word = exact ? w.slice(0, -1) : w;
+    if (!/^[a-z0-9 '()-]+$/.test(word)) return low.includes(word);
+    const re = new RegExp(`(^|[^a-z0-9])${word.replace(/[()]/g, "\\$&")}${exact ? "(?![a-z0-9])" : ""}`);
+    return re.test(low);
+  };
+  // Look at every matched word together (a knife and a slap together point to
+  // BNS 118), then credit each new law to the words whose answer it relies on.
+  const hits = pack.text_hints
+    .filter((h) => !h.facts.every((f) => tokens.has(f)))
+    .map((h) => ({ facts: h.facts, words: h.words.filter(found) }))
+    .filter((h) => h.words.length);
+  const all = new Set([...tokens, ...hits.flatMap((h) => h.facts)]);
+  const out = hits.map((h) => ({ facts: h.facts, words: h.words.map((w) => w.replace(/=$/, "").trim()), laws: [] }));
+  for (const l of pack.laws) {
+    if (have.has(l.ref) || !matches(l.when, all)) continue;
+    const pick = (list) => out.find((x) => x.facts.some((f) => (list || []).includes(f) && !tokens.has(f)));
+    const h = pick(l.when.all) || pick(l.when.any) || out[0];
+    h.laws.push(l);
+  }
+  return out.filter((h) => h.laws.length);
+  return out;
+}
+
+/**
  * @param {object} o
  * @param {object} o.pack         report pack (packs/report/india.json)
  * @param {object|null} o.platform  platform pack, or null
@@ -67,6 +103,10 @@ export function buildReport({ pack, platform = null, place = "in_person", types 
   const tokens = tokensFor({ place, types, victims, answers, platform: activePlatform });
   const laws = pack.laws.filter((l) => matches(l.when, tokens));
   const notes = (pack.notes || []).filter((n) => matches(n.when, tokens)).map((n) => n.text);
+  // A person who works on the app (delivery partner, driver, professional)
+  // gets the partner routes; consumer-only routes and deadlines don't apply.
+  const worker = Boolean(svc && svc.worker && !svcUnavailable);
+  if (worker) tokens.add("platform:worker");
   const routes = [];
 
   for (const id of pack.route_order) {
@@ -85,8 +125,8 @@ export function buildReport({ pack, platform = null, place = "in_person", types 
     if (id === "platform_report") {
       if (activePlatform) {
         route.title = `Report it on ${name}`;
-        route.steps = activePlatform.report.steps;
-        route.url = activePlatform.report.url;
+        route.steps = (svc && svc.report && svc.report.steps) || activePlatform.report.steps;
+        route.url = (svc && svc.report && svc.report.url) || activePlatform.report.url;
         if (svc && svc.safety_line) route.phone = svc.safety_line;
       } else {
         route.text = "Use the app's own report or help option first, and save any ticket or reference number.";
@@ -102,7 +142,7 @@ export function buildReport({ pack, platform = null, place = "in_person", types 
         route.email = g.email || null;
         route.emailNote = g.email_note || g.form_note || null;
         route.action = g.email ? "email" : "portal";
-        route.deadline = activePlatform.intermediary ? base.deadline_intermediary
+        route.deadline = worker ? null : activePlatform.intermediary ? base.deadline_intermediary
           : activePlatform.ecommerce ? base.deadline_ecommerce : null;
         if (activePlatform.intermediary) route.extraUrl = { label: "Official list of grievance officers", url: base.officer_list };
       } else {
@@ -122,7 +162,7 @@ export function buildReport({ pack, platform = null, place = "in_person", types 
     laws, notes, routes,
     platformRules: activePlatform ? activePlatform.rules : [],
     platformName: platform ? platform.short_name || platform.name : null,
-    service: svc ? { id: svcId, label: svc.label, available: !svcUnavailable, note: svc.note || null } : null,
+    service: svc ? { id: svcId, label: svc.label, available: !svcUnavailable, note: svc.note || null, worker } : null,
     legalAid: pack.legal_aid,
     evidence: pack.evidence,
     title: titleFor(pack, types),
@@ -398,6 +438,18 @@ export function firInformation(f = {}, now = new Date(), lang = "en") {
 }
 
 export const EXAMPLES = [
+  {
+    id: "zepto-partner", label: "Customer slapped a Zepto delivery partner",
+    place: "app", platform: "zepto", service: "partner", types: ["physical", "verbal"], victims: ["anyone"],
+    answers: { injury: true, threat: true },
+    details: { yourName: "Sunil Yadav", contact: "98xxxxxx64", date: "2026-12-03", time: "20:50", place: "Gate 2, Tower B, Sector 62, Noida", reference: "Zepto order ID 7731045", otherPerson: "Customer at flat 1204 (name shown in the app: 'Vikram')", witnesses: "Building guard at gate 2", ticket: "Zepto partner ticket 30219", whatHappened: "The order was four minutes late. The customer shouted abuses at me, slapped me and pushed me against the gate. My lip was bleeding. He said he would have me beaten if I came to the building again." },
+  },
+  {
+    id: "urbancompany-pro", label: "Customer harassed an Urban Company beautician",
+    place: "app", platform: "urbancompany", service: "partner", types: ["sexual", "verbal"], victims: ["woman"],
+    answers: { repeated: true },
+    details: { yourName: "Pooja Das", contact: "98xxxxxx83", date: "2026-11-29", time: "16:30", place: "Customer's flat, Salt Lake Sector 2, Kolkata", reference: "Urban Company booking ID UC-5582190", otherPerson: "Man who made the booking", witnesses: "", ticket: "Urban Company partner ticket 77410", whatHappened: "During a salon booking at home, the man who booked made sexual comments and touched my waist. Since then he keeps calling and messaging my personal number asking to meet, even after I told him to stop." },
+  },
   {
     id: "uber-driver", label: "Uber driver abused my mother",
     place: "app", platform: "uber", service: "rides", types: ["verbal"], victims: ["woman"],

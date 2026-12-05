@@ -10,10 +10,10 @@ The Report module helps someone who faced abuse turn it into proof and a clear r
 
 | Step | What the person does |
 | --- | --- |
-| 1. Where | In person, or on an app. For an app, they pick it from the list: Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, or another app. The platform's rules, grievance officer and deadline appear at once. For in-person abuse and for rides and deliveries, they can record the location with **Use my live location** (GPS, with accuracy, time and a fingerprint), pick the town from on-device suggestions, or paste a Google Maps link. |
+| 1. Where | In person, or on an app. For an app, they pick it from the list: Instagram, Facebook, LinkedIn, Uber, Ola, Rapido, Zomato, Swiggy, Blinkit, Zepto, Urban Company, or another app. The platform's rules, grievance officer and deadline appear at once. For ride, delivery and home-service apps, Haq also asks **who they are on the app**: the customer, or someone who works on it (a delivery partner, driver, captain or service professional). Each gets its own steps: customers use the app's Help section and the consumer routes; workers use the partner app's help or SOS, the company's grievance officer, and their state labour department or a gig workers' union. The laws, police and legal-aid routes are the same for everyone. For in-person abuse and for rides and deliveries, they can record the location with **Use my live location** (GPS, with accuracy, time and a fingerprint), pick the town from on-device suggestions, or paste a Google Maps link. |
 | 2. What | Sexual harassment or abuse, physical fight or assault, verbal abuse or threats, online bullying, or something else (with a description). More than one can be chosen. |
-| 3. Who | Anyone, a woman, a child under 18, a transgender person, someone targeted for being LGBTQ+, or someone else (described in a box). Then quick yes/no questions: danger, threats, injury, weapon, being blocked, repeated contact, private images, false claims, public place. |
-| 4. Details | Date, time, references, the person involved, what happened, witnesses. Every box shows an example. |
+| 3. Who | Anyone, a woman, a child under 18, a transgender person, someone targeted for being LGBTQ+, or someone else (described in a box). Then quick yes/no questions: danger, threats, injury, weapon, being blocked, repeated contact, private images, account or phone misuse, pretending to be someone else, false claims, public place. |
+| 4. Details | Date, time, references, the person involved, what happened, witnesses. Every box shows an example. While the person writes what happened, Haq suggests answers and laws from their words (see below). |
 | 5. Proof | Files get a SHA-256 fingerprint on the device. |
 | 6. Review | "I reviewed it myself" or "A lawyer reviewed it" (with the lawyer's name and, optionally, Bar enrolment number), and a confirmation that the details are true. |
 
@@ -28,6 +28,12 @@ A panel beside the steps (at the top on phones) shows **the laws that may apply*
 | Police | **Download complaint (PDF)**: a signed-ready letter with the facts, the laws that may apply and the list of evidence files. |
 | Helplines | One-tap call buttons: 112, 181 (women), 1098 (children), 14490 (NCW), 1930 (cyber fraud), 1915 (consumer), 15100 (legal aid). |
 
+## Suggestions from what the person writes
+
+While someone types what happened, Haq reads the words on the device and suggests answers they haven't given yet, with the laws each answer would bring in. For example, "slapped", "थप्पड़" or "চড়" points to physical assault (BNS 115(2), BNS 131); "knife" to a weapon (BNS 118); "hacked my account" to IT Act 66 and 66C. The suggestions appear under the text box and in the laws panel. Nothing changes until the person taps **Yes, add this answer**, which ticks the matching answer, so the routes update as well (for example the 108 ambulance prompt for an injury).
+
+The words live in the rule pack (`text_hints` in `packs/report/india.json`), in English, Hinglish, Hindi and Bengali. A word ending in `=` must stand alone, so "bus" doesn't match "business". Words like बस and বাস are left out because they usually mean something else ("enough", "live"). Suggestions are hints, not findings: the person decides what is true.
+
 ## Laws covered
 
 | Situation | Laws that may apply |
@@ -36,21 +42,25 @@ A panel beside the steps (at the top on phones) shows **the laws that may apply*
 | Threats | BNS 351 (IPC 503, 506) |
 | Physical assault | BNS 131 (IPC 352), BNS 115(2) (IPC 323); BNS 117(2) (IPC 325) for serious injury; BNS 118 for weapons; BNS 126(2) (IPC 341) for being blocked |
 | False claims | BNS 356 (IPC 499, 500) |
-| Private images | IT Act 66E; IT Act 67 for obscene material online |
+| Private images | IT Act 66E; IT Act 67 for obscene material online; IT Act 67A for sexually explicit material |
+| Account or phone misuse | IT Act 66 (with section 43), IT Act 66C (identity theft) |
+| Pretending to be someone else | IT Act 66D (cheating by personation online), BNS 319(2) (IPC 419) |
 | Women | BNS 74 (IPC 354), 75 (354A), 77 (354C), 78 (354D), 79 (509) |
 | Children under 18 | POCSO Sections 7–8 and 11–12, IT Act 67B, Juvenile Justice Act Section 75. POCSO protects children of every gender, and anyone who knows of a sexual offence against a child must report it (Section 19). |
 | Transgender persons | Transgender Persons (Protection of Rights) Act, Section 18(d). Since 25 May 2026 the Act covers a narrower group of people; the amendment is being challenged in the Supreme Court. |
 | LGBTQ+ | No separate offence exists for abuse aimed at sexual orientation, so Haq shows the general laws and says so plainly. |
+
+For anything online, Haq notes that IT Act section 66A was struck down by the Supreme Court in 2015 (Shreya Singhal v. Union of India), so no one can be charged under it.
 
 Haq also notes that the BNS sections on sexual harassment protect women, so for an adult man it points to the general laws on hurt, threats, obscene material and privacy.
 
 ## Platform deadlines
 
 - **Social media (Instagram, Facebook, LinkedIn):** the grievance officer must acknowledge within 24 hours and resolve within **7 days** (IT Rules 2021, Rule 3(2), as amended from 20 February 2026). Complaints about intimate or morphed images must be acted on within 2 hours. Appeals go to the Grievance Appellate Committee within 30 days.
-- **Rides and deliveries (Uber, Rapido, Zomato):** as e-commerce platforms, the grievance officer must acknowledge within 48 hours and resolve within **one month** (Consumer Protection (E-Commerce) Rules 2020, Rule 4(5)).
+- **Rides, deliveries and home services (Uber, Ola, Rapido, Zomato, Swiggy, Blinkit, Zepto, Urban Company):** as e-commerce platforms, the grievance officer must acknowledge within 48 hours and resolve within **one month** (Consumer Protection (E-Commerce) Rules 2020, Rule 4(5)). This deadline is for consumers, so Haq leaves it out when the person works on the app.
 - **Uber Eats** has not operated in India since January 2020, when Zomato bought it, so Haq says so and points to the consumer helpline.
 
-Grievance contacts come from the Government of India's list on gac.gov.in where possible. Where a contact comes only from consumer complaint sites (Uber, Zomato, Rapido), Haq says so next to it.
+Grievance contacts come from the Government of India's list on gac.gov.in where possible. Swiggy's grievance officer comes from its own terms of use. Where a contact comes only from consumer complaint sites (Uber, Ola, Zomato, Rapido, Blinkit, Zepto, Urban Company), Haq says so next to it and says to ask in-app support if the address bounces.
 
 ## Evidence in court
 

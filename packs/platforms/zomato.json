@@ -8,7 +8,7 @@
   "intermediary": false,
   "ecommerce": true,
   "in_person": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -32,8 +32,8 @@
   "rules": [
     {
       "id": "ZOM-01",
-      "title": "Report misconduct by a delivery partner",
-      "text": "Abuse, harassment or threats by a delivery partner can be reported to Zomato through the order's help section in the app.",
+      "title": "Report abuse by anyone on an order",
+      "text": "Abuse, harassment or threats by anyone linked to an order on Zomato, whether a customer, a delivery partner or restaurant staff, can be reported through the order's help section in the app.",
       "source": "https://www.zomato.com/policies/terms-of-service/"
     },
     {
@@ -46,7 +46,7 @@
   "report": {
     "steps": [
       "Open the Zomato app, go to your orders and pick this order.",
-      "Tap Help (or chat with support) and describe the delivery partner's behaviour.",
+      "Tap Help (or chat with support) and describe what happened and who did it.",
       "Attach screenshots if the chat allows it, and save the chat.",
       "Note the ticket or chat reference."
     ],
@@ -57,5 +57,36 @@
     "email": "grievance@zomato.com",
     "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
     "url": "https://www.zomato.com/policies/terms-of-service/"
+  },
+  "services_question": "Who are you on Zomato?",
+  "services": {
+    "customer": {
+      "label": "I ordered on Zomato",
+      "grievance": {
+        "text": "If support does not act, email Zomato's grievance officer with your order ID, the chat reference and your evidence pack.",
+        "email": "grievance@zomato.com",
+        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "url": "https://www.zomato.com/policies/terms-of-service/"
+      }
+    },
+    "partner": {
+      "label": "I work on Zomato (delivery partner)",
+      "worker": true,
+      "report": {
+        "steps": [
+          "If you are in danger, call 112. If the partner app has an emergency or SOS option, use it.",
+          "Open the Zomato partner app, go to Help or Support, pick the order or job and report what happened.",
+          "Save the order or job ID, the name shown in the app, chats and call logs, and note the ticket number.",
+          "If you have a hub, store or team lead, tell them too and ask them to note it in writing."
+        ],
+        "url": "https://www.zomato.com/"
+      },
+      "grievance": {
+        "text": "If partner support does not act, write to Zomato's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
+        "email": "grievance@zomato.com",
+        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "url": "https://www.zomato.com/policies/terms-of-service/"
+      }
+    }
   }
 }

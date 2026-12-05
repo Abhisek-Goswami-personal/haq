@@ -1,0 +1,97 @@
+{
+  "id": "swiggy",
+  "name": "Swiggy",
+  "short_name": "Swiggy",
+  "module": "platform",
+  "kind": "service",
+  "category": "Food and grocery delivery",
+  "intermediary": false,
+  "ecommerce": true,
+  "in_person": true,
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
+    "credential": "",
+    "date": "2026-12-05"
+  },
+  "sources": [
+    {
+      "title": "Swiggy terms of use",
+      "url": "https://www.swiggy.com/terms-and-conditions"
+    },
+    {
+      "title": "Consumer Protection (E-Commerce) Rules, 2020: grievance officer duties (Lok Sabha answer)",
+      "url": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "watch": [
+    "https://www.swiggy.com/terms-and-conditions"
+  ],
+  "rules": [
+    {
+      "id": "SWG-01",
+      "title": "No harassment or abuse of anyone",
+      "text": "Swiggy's terms forbid using the app, or information from it, to harass, abuse or harm another person, and forbid discriminating against buyers, merchants or delivery partners. Breaking this can cost a person access to the app.",
+      "source": "https://www.swiggy.com/terms-and-conditions"
+    },
+    {
+      "id": "SWG-03",
+      "title": "Report abuse by anyone on an order",
+      "text": "Abuse, harassment or threats by anyone linked to an order or booking on Swiggy, whether a customer, a delivery partner or staff, can be reported through the app's Help or Support section.",
+      "source": "https://www.swiggy.com/"
+    },
+    {
+      "id": "SWG-02",
+      "title": "Swiggy must have a grievance officer",
+      "text": "As an e-commerce platform, Swiggy must publish a grievance officer for India who acknowledges complaints within 48 hours and resolves them within one month.",
+      "source": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+    }
+  ],
+  "report": {
+    "steps": [
+      "Open the Swiggy app, go to Help or your orders, pick this order and tap Get Help to chat with support.",
+      "Describe what happened and who did it, and attach screenshots if the chat allows it.",
+      "Save the chat and note the ticket or chat reference."
+    ],
+    "url": "https://www.swiggy.com/"
+  },
+  "grievance": {
+    "text": "If support does not act, email Swiggy's grievance officer with your order ID, the chat reference and your evidence pack.",
+    "email": "support@swiggy.in",
+    "email_note": "Swiggy's terms of use name Saurabh Deshpande as its Grievance and Nodal Officer at this address (Monday to Friday, 9:00 to 18:00). Instamart orders are run by a separate company, Swiggy Instamart Private Limited.",
+    "url": "https://www.swiggy.com/terms-and-conditions"
+  },
+  "services_question": "Who are you on Swiggy?",
+  "services": {
+    "customer": {
+      "label": "I ordered on Swiggy",
+      "grievance": {
+        "text": "If support does not act, email Swiggy's grievance officer with your order ID, the chat reference and your evidence pack.",
+        "email": "support@swiggy.in",
+        "email_note": "Swiggy's terms of use name Saurabh Deshpande as its Grievance and Nodal Officer at this address (Monday to Friday, 9:00 to 18:00). Instamart orders are run by a separate company, Swiggy Instamart Private Limited.",
+        "url": "https://www.swiggy.com/terms-and-conditions"
+      }
+    },
+    "partner": {
+      "label": "I work on Swiggy (delivery partner)",
+      "worker": true,
+      "report": {
+        "steps": [
+          "If you are in danger, call 112. If the partner app has an emergency or SOS option, use it.",
+          "Open the Swiggy partner app, go to Help or Support, pick the order or job and report what happened.",
+          "Save the order or job ID, the name shown in the app, chats and call logs, and note the ticket number.",
+          "If you have a hub, store or team lead, tell them too and ask them to note it in writing."
+        ],
+        "url": "https://www.swiggy.com/"
+      },
+      "grievance": {
+        "text": "If partner support does not act, write to Swiggy's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
+        "email": "support@swiggy.in",
+        "email_note": "Swiggy's terms of use name Saurabh Deshpande as its Grievance and Nodal Officer at this address (Monday to Friday, 9:00 to 18:00). Instamart orders are run by a separate company, Swiggy Instamart Private Limited.",
+        "url": "https://www.swiggy.com/terms-and-conditions"
+      }
+    }
+  }
+}

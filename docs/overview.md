@@ -35,7 +35,7 @@ On phones, Haq works like an app: a bottom tab bar for Home, Report, Schemes, Ch
 
 India first, worldwide by design. Version 1.0 covers:
 
-- **Report:** abuse anywhere, in person or on an app: sexual harassment, physical fights, verbal abuse or threats, online bullying, or something else. 21 laws, 12 routes and platform packs for Instagram, Facebook, LinkedIn, Uber, Rapido and Zomato, with 14 sample cases.
+- **Report:** abuse anywhere, in person or on an app: sexual harassment, physical fights, verbal abuse or threats, online bullying, or something else. 26 laws (BNS, IT Act 2000, POCSO, JJ Act, Transgender Persons Act), 12 routes and platform packs for Instagram, Facebook, LinkedIn, Uber, Ola, Rapido, Zomato, Swiggy, Blinkit, Zepto and Urban Company, for customers and for the people who work on those apps, with 16 sample cases. Suggests laws from the words the person types.
 - **Benefits:** 14 central government schemes, including schemes for transgender persons.
 - **Compliance:** GDPR Article 13 (12 rules) and the DPDP Act 2023 (7 rules).
 - **Languages:** English, Hindi and Bengali, plus optional machine translation.

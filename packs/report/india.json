@@ -3,7 +3,7 @@
   "name": "Report abuse (India)",
   "module": "report",
   "jurisdiction": "IN",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -114,6 +114,14 @@
     {
       "id": "images",
       "text": "Did they take, share or threaten to share private or intimate images?"
+    },
+    {
+      "id": "account",
+      "text": "Did they get into the person's account or phone, or use their password, OTP or ID without permission?"
+    },
+    {
+      "id": "impersonation",
+      "text": "Did they pretend to be someone else, such as with a fake profile, to cheat or trick the person?"
     },
     {
       "id": "false_claims",
@@ -355,6 +363,63 @@
       "source": "https://wcd.nic.in/sites/default/files/POCSO%20Act,%202012.pdf"
     },
     {
+      "ref": "IT Act 66",
+      "title": "Getting into someone's computer, phone or account without permission, dishonestly or fraudulently",
+      "when": {
+        "all": [
+          "q:account"
+        ]
+      },
+      "note": "Covers the acts listed in section 43 of the IT Act, such as accessing an account or device without the owner's permission or damaging its data.",
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+    },
+    {
+      "ref": "IT Act 66C",
+      "title": "Identity theft: fraudulently using someone's password, electronic signature or other unique identification",
+      "when": {
+        "all": [
+          "q:account"
+        ]
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+    },
+    {
+      "ref": "IT Act 66D",
+      "title": "Cheating by pretending to be someone else, using a phone, computer or the internet",
+      "when": {
+        "all": [
+          "q:impersonation"
+        ]
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+    },
+    {
+      "ref": "BNS 319(2)",
+      "old": "IPC 419",
+      "title": "Cheating by personation",
+      "when": {
+        "all": [
+          "q:impersonation"
+        ]
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+    },
+    {
+      "ref": "IT Act 67A",
+      "title": "Publishing or sending material showing sexually explicit acts electronically",
+      "when": {
+        "all": [
+          "q:images",
+          "type:sexual"
+        ],
+        "any": [
+          "type:online",
+          "place:app"
+        ]
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+    },
+    {
       "ref": "IT Act 67B",
       "title": "Material depicting children in sexually explicit acts",
       "when": {
@@ -420,6 +485,15 @@
         ]
       },
       "text": "If the child is in danger, call 112 or the child helpline 1098 (both connect to emergency services)."
+    },
+    {
+      "when": {
+        "any": [
+          "type:online",
+          "place:app"
+        ]
+      },
+      "text": "Section 66A of the IT Act was struck down by the Supreme Court in 2015 (Shreya Singhal v. Union of India). No one can be charged under it. If a complaint or FIR mentions it, ask for the correct sections."
     }
   ],
   "routes": {
@@ -509,7 +583,9 @@
         "any": [
           "type:online",
           "platform:intermediary",
-          "q:images"
+          "q:images",
+          "q:account",
+          "q:impersonation"
         ]
       },
       "text": "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930.",
@@ -539,6 +615,9 @@
       "when": {
         "all": [
           "platform:ecommerce"
+        ],
+        "none": [
+          "platform:worker"
         ]
       },
       "text": "For a paid service such as a ride or a delivery, you can also contact the National Consumer Helpline.",
@@ -648,5 +727,372 @@
     "https://www.indiacode.nic.in/bitstream/123456789/13091/1/A2019-40.pdf",
     "https://gac.gov.in/Home/getSSMIOfficerList",
     "https://www.myscheme.gov.in/schemes/whl-181"
+  ],
+  "text_hints": [
+    {
+      "facts": [
+        "type:physical"
+      ],
+      "words": [
+        "slap",
+        "hit me",
+        "hit him",
+        "hit her",
+        "punch",
+        "kick",
+        "push",
+        "shov",
+        "beat",
+        "grab",
+        "attack",
+        "assault",
+        "thappad",
+        "maara",
+        "mara=",
+        "peeta",
+        "pita",
+        "dhakka",
+        "थप्पड़",
+        "मारा",
+        "पीटा",
+        "धक्का",
+        "हमला",
+        "चड़",
+        "চড়",
+        "মেরেছে",
+        "মারধর",
+        "ধাক্কা",
+        "আক্রমণ",
+        "ঘুষি"
+      ]
+    },
+    {
+      "facts": [
+        "q:injury"
+      ],
+      "words": [
+        "hurt",
+        "injur",
+        "bleed",
+        "blood",
+        "wound",
+        "bruise",
+        "swollen",
+        "chot",
+        "khoon",
+        "चोट",
+        "खून",
+        "घायल",
+        "আঘাত",
+        "রক্ত",
+        "চোট",
+        "জখম"
+      ]
+    },
+    {
+      "facts": [
+        "q:injury",
+        "q:serious_injury"
+      ],
+      "words": [
+        "fracture",
+        "broken bone",
+        "broke my",
+        "hospital",
+        "stitches",
+        "teeth",
+        "tooth",
+        "haddi",
+        "हड्डी",
+        "अस्पताल",
+        "टांके",
+        "दाँत",
+        "হাড় ভে",
+        "হাসপাতাল",
+        "সেলাই",
+        "দাঁত"
+      ]
+    },
+    {
+      "facts": [
+        "q:weapon"
+      ],
+      "words": [
+        "knife",
+        "blade",
+        "rod=",
+        "stick=",
+        "gun",
+        "pistol",
+        "acid",
+        "bottle",
+        "brick",
+        "chaku",
+        "danda",
+        "चाकू",
+        "डंडा",
+        "रॉड",
+        "बंदूक",
+        "तेज़ाब",
+        "तेजाब",
+        "ছুরি",
+        "লাঠি",
+        "রড",
+        "বন্দুক",
+        "অ্যাসিড",
+        "rods=",
+        "sticks="
+      ]
+    },
+    {
+      "facts": [
+        "q:threat"
+      ],
+      "words": [
+        "threat",
+        "kill",
+        "will harm",
+        "come back",
+        "finish you",
+        "dhamki",
+        "jaan se",
+        "धमकी",
+        "जान से",
+        "मार डाल",
+        "হুমকি",
+        "মেরে ফেল",
+        "খুন"
+      ]
+    },
+    {
+      "facts": [
+        "q:restrained"
+      ],
+      "words": [
+        "locked",
+        "blocked my way",
+        "not let me leave",
+        "wouldn't let me",
+        "would not let me",
+        "stopped me from leaving",
+        "held me",
+        "rok liya",
+        "रोक लिया",
+        "जाने नहीं",
+        "বন্ধ করে",
+        "আটকে",
+        "যেতে দেয়নি"
+      ]
+    },
+    {
+      "facts": [
+        "q:repeated"
+      ],
+      "words": [
+        "follow",
+        "stalk",
+        "keeps messag",
+        "keep messag",
+        "every day",
+        "again and again",
+        "new account",
+        "won't stop",
+        "peecha",
+        "पीछा",
+        "बार-बार",
+        "रोज़",
+        "रोज",
+        "পিছু",
+        "বারবার",
+        "রোজ",
+        "অনুসরণ"
+      ]
+    },
+    {
+      "facts": [
+        "q:images"
+      ],
+      "words": [
+        "photo",
+        "picture",
+        "video",
+        "nude",
+        "morph",
+        "intimate",
+        "private pic",
+        "recorded me",
+        "filmed",
+        "pic=",
+        "फ़ोटो",
+        "फोटो",
+        "वीडियो",
+        "तस्वीर",
+        "ছবি",
+        "ভিডিও"
+      ]
+    },
+    {
+      "facts": [
+        "q:false_claims"
+      ],
+      "words": [
+        "rumour",
+        "rumor",
+        "lies about",
+        "lying about",
+        "false",
+        "defam",
+        "spreading",
+        "jhooth",
+        "afwah",
+        "अफ़वाह",
+        "अफवाह",
+        "झूठ",
+        "গুজব",
+        "মিথ্যা"
+      ]
+    },
+    {
+      "facts": [
+        "q:account"
+      ],
+      "words": [
+        "hack",
+        "password",
+        "otp=",
+        "my account",
+        "logged in",
+        "login",
+        "took over",
+        "sim swap",
+        "हैक",
+        "पासवर्ड",
+        "ओटीपी",
+        "হ্যাক",
+        "পাসওয়ার্ড",
+        "ওটিপি"
+      ]
+    },
+    {
+      "facts": [
+        "q:impersonation"
+      ],
+      "words": [
+        "fake profile",
+        "fake account",
+        "pretend",
+        "posing as",
+        "impersonat",
+        "in my name",
+        "using my photos",
+        "fraud",
+        "scam",
+        "cheat",
+        "नकली प्रोफ़ाइल",
+        "फ़र्ज़ी",
+        "फर्जी",
+        "धोखा",
+        "ठगी",
+        "নকল প্রোফাইল",
+        "ভুয়ো",
+        "প্রতারণা",
+        "ঠকিয়ে"
+      ]
+    },
+    {
+      "facts": [
+        "type:sexual"
+      ],
+      "words": [
+        "touch",
+        "grop",
+        "sexual",
+        "molest",
+        "flash",
+        "indecent",
+        "private part",
+        "eve teas",
+        "chhed",
+        "छेड़",
+        "छुआ",
+        "अश्लील",
+        "यौन",
+        "শ্লীলতাহানি",
+        "যৌন",
+        "অশ্লীল"
+      ]
+    },
+    {
+      "facts": [
+        "type:verbal"
+      ],
+      "words": [
+        "abuse",
+        "abusive",
+        "insult",
+        "swear",
+        "slur",
+        "gaali",
+        "gali=",
+        "galli",
+        "shout",
+        "obscene word",
+        "गाली",
+        "अपमान",
+        "চিৎকার",
+        "গালি",
+        "অপমান",
+        "গালাগালি"
+      ]
+    },
+    {
+      "facts": [
+        "type:online"
+      ],
+      "words": [
+        "message",
+        "dm=",
+        "instagram",
+        "whatsapp",
+        "facebook",
+        "post",
+        "comment",
+        "online",
+        "social media",
+        "मैसेज",
+        "ऑनलाइन",
+        "মেসেজ",
+        "অনলাইন",
+        "dms=",
+        "dmed"
+      ]
+    },
+    {
+      "facts": [
+        "q:public_place"
+      ],
+      "words": [
+        "bus=",
+        "train=",
+        "station",
+        "market",
+        "road",
+        "street",
+        "metro",
+        "park",
+        "bazaar",
+        "bazar",
+        "ट्रेन",
+        "स्टेशन",
+        "बाज़ार",
+        "सड़क",
+        "ট্রেন",
+        "স্টেশন",
+        "বাজার",
+        "রাস্তা",
+        "buses=",
+        "trains="
+      ]
+    }
   ]
 }
