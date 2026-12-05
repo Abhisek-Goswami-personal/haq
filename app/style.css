@@ -722,3 +722,70 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
 /* Documents needed: green ticks, not empty boxes */
 .sc-docs li{padding-left:28px}
 .sc-docs li::before{content:"✓";display:grid;place-items:center;left:0;top:.15em;width:18px;height:18px;border:0;border-radius:50%;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1fae6b,#118a52)}
+
+/* ===== Phone layout, in the spirit of iOS: compact, clear, one glance ===== */
+.path-short,.launch-short{display:none}
+.how-panel{position:relative}
+.device .how-panel{overflow:hidden}
+.device .how-panel.overflow{overflow:auto}
+.how-panel .fit{transform-origin:0 0}
+.path,.faq-q summary,.how-case,.how-tabs button,.btn,.launch-x{transition:transform .15s ease,box-shadow .2s ease}
+.path:active,.how-case:active,.btn:active,.faq-q summary:active{transform:scale(.97)}
+
+@media (max-width:720px){
+  /* banner: one line instead of a list */
+  .launch{gap:10px;padding:14px 46px 14px 14px;margin-top:10px}
+  .launch ul{display:none}
+  .launch-short{display:block;margin:0;font-size:14.5px;color:var(--soft)}
+  .launch h2{font-size:17px;margin:0 0 2px}
+  .launch-act .btn{min-height:40px}
+
+  /* hero: tighter, art smaller, trust chips in one swipeable row */
+  .hero{gap:14px}
+  .hero h1{font-size:clamp(34px,10vw,44px)}
+  .hero-art{max-width:260px;margin:0 auto}
+  .trust{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .trust::-webkit-scrollbar{display:none}
+  .trust li{flex:none}
+
+  /* "What do you need?": an inset grouped list, like iOS Settings */
+  .paths{display:grid;gap:0;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lift)}
+  .path{display:grid;grid-template-columns:44px 1fr 14px;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px 16px;border:0;border-radius:0;box-shadow:none;background:transparent;position:relative}
+  .path + .path::before{content:"";position:absolute;top:0;left:72px;right:0;height:1px;background:var(--line)}
+  .path::after{content:"›";position:static;inset:auto;width:auto;height:auto;border-radius:0;background:none;opacity:1;transform:none;grid-column:3;grid-row:1/3;font-size:28px;line-height:1;color:var(--soft);font-weight:300}
+  .path-top{display:contents}
+  .path-ico{grid-column:1;grid-row:1/3;width:44px;height:44px;margin:0}
+  .path-time{display:none}
+  .path h3{grid-column:2;margin:0;font-size:16.5px}
+  .path-short{display:block;grid-column:2;margin:2px 0 0;font-size:13.5px;color:var(--soft)}
+  .path > p:not(.path-short),.path .go{display:none}
+
+  /* three steps side by side */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .flow li{padding:12px 10px;text-align:center;align-items:center}
+  .flow li > span:not(.n){display:none}
+  .flow li b{font-size:13.5px;line-height:1.25}
+  .flow li::after{display:none}
+
+  /* demo: cases swipe in one row; the frame is a fixed rectangle */
+  .how-cases{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .how-cases::-webkit-scrollbar{display:none}
+  .how-case{flex:none;white-space:nowrap}
+  .device{aspect-ratio:3/4}
+}
+/* Phones held sideways, full screen: numbers-only steps and slim controls,
+   so the frame gets the space and each step fits at a readable size. */
+@media (max-height:520px) and (orientation:landscape){
+  .how.theater .how-stage{grid-template-columns:52px minmax(0,1fr)!important;gap:8px}
+  .how.theater .how-stage .how-steps .lbl{display:none}
+  .how.theater .how-stage .how-steps button{justify-content:center;padding:6px 0}
+  .how.theater .device .how-nav{padding:4px 8px}
+  .how.theater .device .how-nav .btn{min-height:30px;padding:3px 12px;font-size:13px}
+  .how.theater .device .how-panel{padding:8px 14px}
+  .how.theater .how-tabs button{padding:4px 10px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .how.theater{grid-template-rows:auto auto minmax(0,1fr)!important}
+  .how.theater .how-nav > *{min-height:30px!important;padding:3px 12px!important;font-size:13px!important}
+}
+@media (max-width:720px){.how.theater .device-bar{display:none}.how.theater .device .how-panel{padding:12px 14px}}

@@ -22,6 +22,8 @@
 - **Schemes:** every card now shows **Documents needed** with green ticks and specific wording (whose document, and exactly what is needed), **How to apply**, and **If something goes wrong** with the scheme's own grievance route and its source, plus CPGRAMS as the next step.
 - **Weekly source check** now also watches every scheme's official page and grievance page, so changes to documents or complaint routes are flagged.
 - **What's new banner** on the home page for 1.0.1 (closing it is remembered on your device only).
+- **Clearer phone layout, in the spirit of iOS:** the home page's three modules are now a compact list with icons and chevrons, the 1.0.1 banner is one line, the three steps sit side by side, trust chips and sample cases swipe in one row, and taps give a press effect. The home page is about 30% shorter on phones.
+- **The demo plays like a video:** each step is scaled to fit its frame, so the whole step is visible at a glance with no scrolling, on phones (upright or sideways) and laptops.
 - **Demo player keeps its shape:** a 16:10 frame on laptops and tablets, a frame that fits the screen on phones, and content that scrolls inside instead of stretching it.
 - **Search and AI assistants:** clearer titles, canonical links, `robots.txt`, `sitemap.xml`, `llms.txt`, structured data (WebApplication, FAQ, breadcrumbs) and a **Questions people ask** section on the home page.
 - **Share preview:** links to Haq now show a picture card (1200×630) with the title and description on WhatsApp, LinkedIn, X and others.

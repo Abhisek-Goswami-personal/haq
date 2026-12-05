@@ -172,7 +172,8 @@ function show(i) {
   const [title, lead] = MODULES[mod].steps[i];
   const body = mod === "report" ? reportBody(i) : mod === "benefits" ? benefitsBody(i) : complianceBody(i);
   const panel = $("how-panel");
-  panel.innerHTML = `<p class="how-kicker">Step ${i + 1} of 4</p><h3>${esc(title)}</h3><p class="muted">${esc(lead)}</p>${body}`;
+  panel.innerHTML = `<div class="fit"><p class="how-kicker">Step ${i + 1} of 4</p><h3>${esc(title)}</h3><p class="muted">${esc(lead)}</p>${body}</div>`;
+  fitPanel();
   panel.classList.remove("swap");
   void panel.offsetWidth; // restart the entry animation
   panel.classList.add("swap");
@@ -251,4 +252,34 @@ init();
     box.hidden = true;
     try { localStorage.setItem(KEY, "closed"); } catch { /* storage blocked */ }
   });
+}
+
+// The demo is shown like a video: each step is scaled to fit the frame,
+// so the whole step is visible at a glance, with no scrolling inside.
+function fitPanel() {
+  const panel = document.getElementById("how-panel");
+  const box = panel?.querySelector(".fit");
+  if (!box) return;
+  const cs = getComputedStyle(panel);
+  const w = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const h = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  if (w <= 0 || h <= 0) return;
+  let s = 1;
+  for (let k = 0; k < 4; k++) {
+    box.style.width = `${w / s}px`;
+    box.style.transform = "none";
+    const need = box.scrollHeight;
+    const next = Math.min(1, h / need);
+    if (Math.abs(next - s) < 0.01) { s = next; break; }
+    s = Math.max(0.5, next);
+  }
+  box.style.width = `${w / s}px`;
+  box.style.transform = `scale(${s})`;
+  panel.classList.toggle("overflow", s <= 0.5 && box.scrollHeight * s > h + 4);
+}
+{
+  const panel = document.getElementById("how-panel");
+  if (panel && "ResizeObserver" in window) new ResizeObserver(() => fitPanel()).observe(panel);
+  window.addEventListener("orientationchange", () => setTimeout(fitPanel, 300));
+  document.addEventListener("fullscreenchange", () => setTimeout(fitPanel, 100));
 }
