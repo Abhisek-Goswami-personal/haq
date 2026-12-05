@@ -2,6 +2,8 @@
 
 ## 1.0.1
 
+- Report: for an app Haq doesn't know, the message now confirms your answer to Did you pay? and says which route you will get.
+- Privacy notice: a short line in Hindi and Bengali explains why the notice is in English and where to get help.
 - Footer help links fixed: Having trouble? opens the knowledge base, Still stuck? opens the help contact, Request a feature and Ask for this app go to the Ideas board on GitHub Discussions, and Join the community opens Discussions directly. Privacy contacts point to the help contact instead of the hiring contact section.
 - **Bank fraud facts follow RBI's new rules.** RBI withdrew its 2017 circular on unauthorised electronic transactions; the rules moved into its Responsible Business Conduct Directions, 2025, and change for commercial banks from 1 January 2027 (Third Amendment Directions, 2026). Until 31 December, Haq shows the current 3-day and 10-day rules with the new source. From 1 January it shows the new rules: report within 5 days, an answer within 45 days, and one-time compensation of up to ₹25,000 for small frauds in 2027. Facts can now carry start and end dates, so the switch happens on the phone by itself. Found by the source watcher.
 - **Source watcher fixed.** It now keeps its fingerprints in the Actions cache (it never saved them before), runs Monday and Thursday, ignores counters and clock times, double-checks a change before raising an issue, and writes a summary on every run.

@@ -140,14 +140,21 @@ function renderAppMatch() {
   const show = platformId() === "other" && Boolean(name) && Boolean(dir);
   const entry = show ? findApp(dir, name) : null;
   $("paid-wrap").hidden = !show || Boolean(entry);
-  $("paid-unsure").hidden = $("paid-wrap").hidden || checked("paid")[0] !== "unsure";
+  $("paid-unsure").hidden = true; // the message above now says the same thing
   // The step-by-step guide helps with any app that has no full Haq pack.
   $("any-app-guide").hidden = platformId() !== "other" || Boolean(entry && entry.pack);
   const add = `<a href="${esc(ADD_APP)}" target="_blank" rel="noopener noreferrer">${t(entry ? "Ask for full steps for this app" : "Ask for this app to be added")}</a>`;
   let html = "";
   if (entry && entry.pack) html = `✓ <span>${t("Haq has full steps for this app.")}</span>`;
   else if (entry) html = `✓ <span>${t("Found in Haq's list of apps.")}</span> ${add}`;
-  else if (show) html = `<span>${t("Haq doesn't know this app yet. Answer one question so it can show the right route.")}</span> ${add}`;
+  else if (show) {
+    const paid = checked("paid")[0];
+    const said = paid === "yes" ? "Got it: a paid service. Haq will show the app's grievance officer first, then the National Consumer Helpline."
+      : paid === "no" ? "Got it: a free app. Haq will show the app's grievance officer, then the Grievance Appellate Committee and cyber crime."
+      : paid === "unsure" ? "Not sure is fine. Haq will show the general route, and you can change your answer at any time."
+      : "Haq doesn't know this app yet. Answer one question so it can show the right route.";
+    html = `<span>${t(said)}</span> ${add}`;
+  }
   $("app-match").innerHTML = html;
   $("app-match").hidden = !html;
 }

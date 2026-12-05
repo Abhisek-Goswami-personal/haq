@@ -769,7 +769,10 @@ export const TEXT = {
   "Income tax": "आयकर",
   "I have never paid income tax": "मैंने कभी आयकर नहीं दिया",
   "Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.": "हक़ खुले, लिखे हुए नियमों से आपके टेक्स्ट में विषय खोजता है। यह नहीं बता सकता कि कोई विषय अच्छी तरह लिखा है या नहीं, और यह क़ानून के पालन की पुष्टि नहीं करता। हर नतीजा जाँचें और अपनी समझ से कदम उठाएँ; गंभीर मामलों में वकील या मुफ़्त कानूनी मदद से सलाह लें।",
-  "Haq doesn't give legal advice on anyone's case.": "हक़ किसी के मामले पर कानूनी सलाह नहीं देता।"
+  "Haq doesn't give legal advice on anyone's case.": "हक़ किसी के मामले पर कानूनी सलाह नहीं देता।",
+  "Got it: a paid service. Haq will show the app's grievance officer first, then the National Consumer Helpline.": "ठीक है: यह पैसे वाली सेवा है। हक़ पहले ऐप के शिकायत अधिकारी को, फिर राष्ट्रीय उपभोक्ता हेल्पलाइन को दिखाएगा।",
+  "Got it: a free app. Haq will show the app's grievance officer, then the Grievance Appellate Committee and cyber crime.": "ठीक है: यह मुफ़्त ऐप है। हक़ ऐप के शिकायत अधिकारी, फिर शिकायत अपील समिति और साइबर क्राइम को दिखाएगा।",
+  "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "पक्का नहीं पता, कोई बात नहीं। हक़ सामान्य रास्ता दिखाएगा, और आप कभी भी अपना जवाब बदल सकते हैं।"
  },
  "bn": {
   "Documents needed": "প্রয়োজনীয় কাগজপত্র",
@@ -1538,6 +1541,9 @@ export const TEXT = {
   "Income tax": "আয়কর",
   "I have never paid income tax": "আমি কখনও আয়কর দিইনি",
   "Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.": "হক খোলা, লিখিত নিয়ম দিয়ে আপনার লেখায় বিষয় খোঁজে। কোনও বিষয় ভালোভাবে লেখা আছে কি না তা বলতে পারে না, আর আইন মানার নিশ্চয়তা দেয় না। প্রতিটি ফলাফল যাচাই করুন আর নিজের বিবেচনায় কাজ করুন; গুরুতর বিষয়ে উকিল বা বিনামূল্যে আইনি সাহায্যের পরামর্শ নিন।",
-  "Haq doesn't give legal advice on anyone's case.": "হক কারও ঘটনায় আইনি পরামর্শ দেয় না।"
+  "Haq doesn't give legal advice on anyone's case.": "হক কারও ঘটনায় আইনি পরামর্শ দেয় না।",
+  "Got it: a paid service. Haq will show the app's grievance officer first, then the National Consumer Helpline.": "বুঝেছি: এটা টাকা দিয়ে নেওয়া পরিষেবা। হক আগে অ্যাপের অভিযোগ আধিকারিক, তারপর জাতীয় উপভোক্তা হেল্পলাইন দেখাবে।",
+  "Got it: a free app. Haq will show the app's grievance officer, then the Grievance Appellate Committee and cyber crime.": "বুঝেছি: এটা বিনামূল্যের অ্যাপ। হক অ্যাপের অভিযোগ আধিকারিক, তারপর অভিযোগ আপিল কমিটি আর সাইবার ক্রাইম দেখাবে।",
+  "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "নিশ্চিত না হলেও চলবে। হক সাধারণ পথ দেখাবে, আর আপনি যেকোনো সময় উত্তর বদলাতে পারেন।"
  }
 };

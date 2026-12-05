@@ -1,6 +1,6 @@
 # Privacy notice and imprint
 
-Haq: your right, your data. Last updated: 4 December 2026.
+Haq: your right, your data. Last updated: 6 December 2026.
 
 ## Imprint
 
