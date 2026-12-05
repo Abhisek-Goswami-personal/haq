@@ -1,7 +1,8 @@
 """Check the official pages that rule packs depend on, and report changes.
 
 Reads the "watch" URLs from every pack, fetches each page, and compares a
-fingerprint of its visible text with the last run (.github/watch-state.json).
+fingerprint of its visible text with the last run (.github/watch-state.json,
+kept between runs in the GitHub Actions cache).
 Writes watch-report.md and sets the GitHub Actions output changed=true|false.
 
 Some sites block automated requests; those are listed as "could not check"
@@ -71,7 +72,15 @@ def main() -> int:
         lines += ["## Could not check (check by hand)", ""] + [f"- {url} (used by {', '.join(p)}): {err}" for url, p, err in failed] + [""]
     (ROOT / "watch-report.md").write_text("\n".join(lines))
 
-    print(f"{len(watched)} sources: {len(changed)} changed, {len(failed)} could not be checked.")
+    summary = f"{len(watched)} sources: {len(changed)} changed, {len(failed)} could not be checked."
+    if not old:
+        summary += " First run: fingerprints saved as the starting point for next week."
+    print(summary)
+    # Every run leaves a readable report on the run's page, even when nothing changed.
+    step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary:
+        with open(step_summary, "a", encoding="utf-8") as f:
+            f.write(f"### Official sources\n\n{summary}\n\n" + "\n".join(lines[3:]) + "\n")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a") as f:
