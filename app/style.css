@@ -441,3 +441,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--pink)!important;box-s
 .pill.missing{background:var(--badbg);color:var(--bad)}
 .pill.not-found{background:var(--nabg);color:var(--na)}
 @media (max-width:720px){textarea{max-height:42vh}}
+
+/* Bottom tab bar on phones: floating glass grid with clear active state */
+@media (max-width:720px){
+  :root{--tabbar:76px}
+  .appnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:24px;border:1px solid light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));border-bottom:1px solid light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));background:light-dark(rgba(255,255,255,.62),rgba(12,50,66,.62));backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 10px 30px -8px light-dark(rgba(6,34,46,.35),rgba(0,0,0,.7)),0 2px 6px light-dark(rgba(6,34,46,.12),rgba(0,0,0,.4)),inset 0 1px 0 light-dark(rgba(255,255,255,.8),rgba(255,255,255,.06))}
+  .appnav a{min-height:54px;justify-content:center;gap:3px;padding:6px 2px;border-radius:18px;font-size:11.5px;font-weight:700;transition:background-color .2s,color .2s,transform .15s var(--ease)}
+  .appnav a:active{transform:scale(.92)}
+  .appnav a[aria-current="page"]{background:linear-gradient(135deg,#ff2e7e,#e0156a);color:#fff;box-shadow:0 8px 18px -8px rgba(255,46,126,.9)}
+  .appnav svg{width:23px;height:23px}
+  body.has-appnav{padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 18px)}
+  .wizard-nav{bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 10px);border-radius:18px;margin:8px 0;padding:8px 10px;box-shadow:0 8px 24px -14px light-dark(rgba(6,34,46,.35),rgba(0,0,0,.7))}
+}

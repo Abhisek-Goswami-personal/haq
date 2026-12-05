@@ -2,7 +2,7 @@
 
 ## 1.0.1 (not yet released)
 
-- Phones: app-style bottom tab bar (Home, Report, Schemes, Check, Community), compact header with the translation settings in a pop-up, Back and Next always in reach in the wizards, and shorter text boxes.
+- Phones: a floating, see-through bottom tab bar laid out as a 5-column grid (Home, Report, Schemes, Check, Community) with large touch targets, shadows and a clear active tab; compact header with the translation settings in a pop-up, Back and Next always in reach in the wizards, and shorter text boxes.
 - Home: a clearer opening. "What do you need?" says when to use each module, what you get and how long it takes, followed by "How Haq works, in 3 steps".
 - "See how Haq works" now covers all three modules (Report, Schemes, Privacy check) in an app-style preview with a progress bar.
 - Schemes: links such as `benefits.html#example=farmer` open a sample person. Report and Schemes also react when the link changes, and Start over clears it.
