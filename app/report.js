@@ -2,6 +2,7 @@
 // Nothing typed or added here is stored or sent anywhere.
 import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, locationText, EXAMPLES } from "./report-engine.js";
 import { PLACES } from "./places-in.js";
+import { icon } from "./icons.js";
 import { loadPack, sha256 } from "./common.js";
 import { reviewLabel } from "./engine.js";
 
@@ -25,7 +26,7 @@ async function init() {
 
   $("places").innerHTML = pack.places.map((p) => `
     <label class="tile"><input type="radio" name="place" value="${esc(p.id)}">
-      <span class="ico" aria-hidden="true">${p.id === "in_person" ? "🧍" : "📱"}</span>
+      <span class="ico" aria-hidden="true">${icon(p.id === "in_person" ? "person" : "phone")}</span>
       <strong>${esc(p.label)}</strong><span class="muted">${esc(p.hint)}</span></label>`).join("");
 
   const groups = {};
@@ -34,10 +35,10 @@ async function init() {
     Object.entries(groups).map(([g, list]) => `<optgroup label="${esc(g)}">${list.map((p) => `<option value="${p.id}">${esc(p.short_name)}</option>`).join("")}</optgroup>`).join("") +
     `<optgroup label="Not listed"><option value="other">Another app or website</option></optgroup>`;
 
-  const ICONS = { sexual: "🚫", physical: "✋", verbal: "🗣️", online: "💬", other: "✏️" };
+  const ICONS = { sexual: "hand", physical: "bolt", verbal: "megaphone", online: "at", other: "dots" };
   $("types").innerHTML = pack.types.map((t) => `
     <label class="tile"><input type="checkbox" name="type" value="${esc(t.id)}">
-      <span class="ico" aria-hidden="true">${ICONS[t.id] || "•"}</span>
+      <span class="ico" aria-hidden="true">${icon(ICONS[t.id] || "dots")}</span>
       <strong>${esc(t.label)}</strong><span class="muted">${esc(t.hint)}</span></label>`).join("");
 
   $("victims").innerHTML = pack.victims.map((v) => `
@@ -304,7 +305,7 @@ URGENT.serious_injury = URGENT.injury;
 
 function showAlert(kind) {
   const u = URGENT[kind];
-  $("alert-body").innerHTML = `<p class="alert-icon" aria-hidden="true">${kind === "in_danger" ? "🚨" : "🚑"}</p>
+  $("alert-body").innerHTML = `<p class="alert-icon" aria-hidden="true">${icon(kind === "in_danger" ? "siren" : "ambulance")}</p>
     <h2 id="alert-title">${u.title}</h2><p>${u.text}</p>
     <div class="alert-calls">${u.calls.map(([n, l], i) => `<a class="btn ${i === 0 ? "primary big" : "ghost"}" href="tel:${n}">📞 ${l}: ${n}</a>`).join("")}</div>
     <p class="muted small">${u.tip}</p>`;

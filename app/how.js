@@ -81,6 +81,11 @@ async function init() {
   $("how-next").addEventListener("click", () => { stop(); show(Math.min(step + 1, 3)); });
   $("how-back").addEventListener("click", () => { stop(); show(Math.max(step - 1, 0)); });
   $("how-play").addEventListener("click", () => (timer ? stop() : play()));
+  $("how-watch").addEventListener("click", enterTheater);
+  $("how-full").addEventListener("click", () => (box.classList.contains("theater") ? exitTheater() : enterTheater()));
+  $("how-exit").addEventListener("click", exitTheater);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("theater")) exitTheater(); });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && box.classList.contains("theater")) exitTheater(); });
   pickModule("report");
   box.hidden = false;
 }
@@ -116,10 +121,41 @@ function pickCase(id) {
   show(0);
 }
 
+// Full screen: on phones it fills the screen in portrait or landscape,
+// on laptops it fills the window. Uses the browser's full screen mode where
+// allowed, and a full-window view everywhere else (for example on iPhone).
+function enterTheater() {
+  const box = $("how");
+  box.classList.add("theater");
+  document.documentElement.classList.add("no-scroll");
+  if (box.requestFullscreen && !document.fullscreenElement) box.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+  $("how-exit").focus();
+  play();
+}
+function exitTheater() {
+  const box = $("how");
+  box.classList.remove("theater");
+  document.documentElement.classList.remove("no-scroll");
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  stop();
+  $("how-watch").focus();
+}
+
+function nextCase() {
+  const cases = [...document.querySelectorAll(".how-case")];
+  const i = cases.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+  pickCase(cases[(i + 1) % cases.length].dataset.case);
+}
+
 function play() {
   $("how-play").textContent = "⏸ Pause";
   show(0);
-  timer = setInterval(() => (step >= 3 ? stop() : show(step + 1)), 3800);
+  clearInterval(timer);
+  timer = setInterval(() => {
+    if (step < 3) return show(step + 1);
+    if ($("how").classList.contains("theater")) return nextCase(); // keep playing, like a video
+    stop();
+  }, 3800);
 }
 function stop() {
   clearInterval(timer);

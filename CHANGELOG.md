@@ -11,6 +11,10 @@
 - Report: **live location record** for in-person incidents. One tap follows the device's GPS until it is accurate (or 25 seconds), then records the position, accuracy, altitude if known, the exact time (local and UTC), the nearest town and a SHA-256 fingerprint of the record. It goes into the complaints and evidence pack only if the person sends them.
 - Report: a **Town or city** box that suggests from a built-in list of 127 Indian cities and towns as you type, all on the device. Picking one adds the town's approximate centre if there is no GPS or Maps location yet.
 - Report: **urgent help the moment it matters**. Turning on "Is anyone in danger right now?" opens a full-screen prompt to call 112 (with 181 and 1098); turning on "Was anyone injured?" opens one for a 108 ambulance and asks for a medical report. A red banner with call links stays at the top while either is on.
+- **Full-screen demo player.** "Watch full screen" plays the demo like a video, moving through every sample by itself. On laptops and phones held sideways it shows the steps beside the app; on phones held upright the app fills the screen. It uses the browser's full-screen mode where allowed and a full-window view elsewhere (for example on iPhone). Esc or ✕ closes it.
+- **More premium look.** A refined palette in the same family as abhisek-goswami.com, a deeper pink gradient, a dark showcase panel for the demo, and a hero illustration. Emoji icons are replaced by Haq's own drawn icon set (`app/icons.js`).
+- **Language switch:** a segmented EN · हि · বা pill with a sliding highlight, and a gear button for translation settings.
+- **Sample bars** on Report and Schemes are now cards with an icon, a short explanation, a styled menu and a Start over button.
 - No security settings changed.
 
 ## 1.0.0: first stable release (2026-12-04)

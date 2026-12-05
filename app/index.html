@@ -23,34 +23,90 @@
 </header>
 <main class="wrap">
   <section class="hero" aria-labelledby="hero-h">
-    <p class="eyebrow"><span class="dot-live" aria-hidden="true"></span> <span data-i18n="hero.eyebrow">Free · No sign-up · For everyone in India</span></p>
-    <h1 id="hero-h"><span data-i18n="hero.title1">Know your rights.</span> <em data-i18n="hero.title2">Keep your data.</em></h1>
-    <p class="hero-sub" data-i18n="hero.sub">Haq is a free helper. Tell it what happened or what you need, and it shows what the law says and where to go. You stay in control: Haq never sends anything for you.</p>
-    <ul class="trust">
-      <li><span aria-hidden="true">🔒</span> <span data-i18n="trust.device">Nothing you type leaves your device</span></li>
-      <li><span aria-hidden="true">📜</span> <span data-i18n="trust.sources">Every rule links to an official source</span></li>
-      <li><span aria-hidden="true">🗣️</span> English, हिन्दी, বাংলা</li>
-    </ul>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot-live" aria-hidden="true"></span> <span data-i18n="hero.eyebrow">Free · No sign-up · For everyone in India</span></p>
+      <h1 id="hero-h"><span data-i18n="hero.title1">Know your rights.</span> <em data-i18n="hero.title2">Keep your data.</em></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Haq is a free helper. Tell it what happened or what you need, and it shows what the law says and where to go. You stay in control: Haq never sends anything for you.</p>
+      <ul class="trust">
+        <li><span data-icon="lock"></span> <span data-i18n="trust.device">Nothing you type leaves your device</span></li>
+        <li><span data-icon="badge"></span> <span data-i18n="trust.sources">Every rule links to an official source</span></li>
+        <li><span data-icon="globe"></span> English, हिन्दी, বাংলা</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 380" class="art">
+        <defs>
+          <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d91"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+          <linearGradient id="g-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123c50"/><stop offset="1" stop-color="#071c27"/></linearGradient>
+          <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#eaf6fb" stop-opacity=".9"/></linearGradient>
+          <radialGradient id="g-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff2e7e" stop-opacity=".35"/><stop offset="1" stop-color="#ff2e7e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="230" cy="190" r="170" fill="url(#g-glow)"/>
+        <circle cx="230" cy="190" r="128" fill="none" stroke="#ff2e7e" stroke-opacity=".18" stroke-dasharray="3 7"/>
+        <g class="art-phone">
+          <rect x="150" y="40" width="170" height="300" rx="30" fill="url(#g-ink)"/>
+          <rect x="160" y="52" width="150" height="276" rx="22" fill="url(#g-glass)"/>
+          <rect x="207" y="60" width="56" height="7" rx="3.5" fill="#0a2230" opacity=".15"/>
+          <rect x="176" y="86" width="64" height="9" rx="4.5" fill="#ff2e7e"/>
+          <rect x="176" y="104" width="112" height="7" rx="3.5" fill="#0a2230" opacity=".2"/>
+          <rect x="176" y="118" width="92" height="7" rx="3.5" fill="#0a2230" opacity=".14"/>
+          <g transform="translate(176 140)">
+            <rect width="118" height="40" rx="12" fill="#fff" stroke="#cfe6ee"/>
+            <circle cx="20" cy="20" r="9" fill="#ff2e7e" opacity=".15"/><path d="M16 20.5l3 3 6-6" stroke="#c2185b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="36" y="13" width="60" height="6" rx="3" fill="#0a2230" opacity=".28"/><rect x="36" y="24" width="44" height="5" rx="2.5" fill="#0a2230" opacity=".14"/>
+          </g>
+          <g transform="translate(176 188)">
+            <rect width="118" height="40" rx="12" fill="#fff" stroke="#cfe6ee"/>
+            <circle cx="20" cy="20" r="9" fill="#ff2e7e" opacity=".15"/><path d="M16 20.5l3 3 6-6" stroke="#c2185b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="36" y="13" width="52" height="6" rx="3" fill="#0a2230" opacity=".28"/><rect x="36" y="24" width="64" height="5" rx="2.5" fill="#0a2230" opacity=".14"/>
+          </g>
+          <rect x="176" y="250" width="118" height="34" rx="17" fill="url(#g-brand)"/>
+          <rect x="205" y="263" width="60" height="8" rx="4" fill="#fff" opacity=".9"/>
+        </g>
+        <g class="art-float a1" transform="translate(40 92)">
+          <rect width="128" height="56" rx="18" fill="#fff" stroke="#cfe6ee"/>
+          <path d="M28 14 16 18.5v8.4c0 6.4 4.6 12.2 12 14.1 7.4-1.9 12-7.7 12-14.1v-8.4z" fill="url(#g-brand)"/>
+          <path d="M23 27.5l3.5 3.5 6.5-6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="50" y="18" width="58" height="7" rx="3.5" fill="#0a2230" opacity=".7"/><rect x="50" y="31" width="44" height="6" rx="3" fill="#0a2230" opacity=".2"/>
+        </g>
+        <g class="art-float a2" transform="translate(292 70)">
+          <rect width="104" height="104" rx="26" fill="url(#g-brand)"/>
+          <path d="M52 30c-10.5 0-19 8.3-19 18.6C33 62 52 78 52 78s19-16 19-29.4C71 38.3 62.5 30 52 30z" fill="#fff" opacity=".95"/>
+          <circle cx="52" cy="48.5" r="7" fill="#c2185b"/>
+        </g>
+        <g class="art-float a3" transform="translate(300 236)">
+          <rect width="112" height="64" rx="20" fill="#0a2230"/>
+          <rect x="18" y="26" width="22" height="18" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M22 26v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#fff" stroke-width="2.4"/>
+          <text x="50" y="31" fill="#a9c6d1" font-size="10" font-family="system-ui,sans-serif">Sent to Haq</text>
+          <text x="50" y="47" fill="#fff" font-size="15" font-weight="800" font-family="system-ui,sans-serif">0 bytes</text>
+        </g>
+        <g class="art-float a4" transform="translate(54 262)">
+          <rect width="124" height="48" rx="24" fill="#fff" stroke="#cfe6ee"/>
+          <circle cx="24" cy="24" r="12" fill="#22c55e" opacity=".15"/><circle cx="24" cy="24" r="5" fill="#22c55e"/>
+          <text x="44" y="29" fill="#0a2230" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Route ready</text>
+        </g>
+      </svg>
+    </div>
   </section>
 
   <h2 class="section-h" data-i18n="paths.title">What do you need?</h2>
   <div class="paths">
     <a class="path" href="report.html">
-      <span class="path-top"><span class="path-ico" aria-hidden="true">🛡️</span><span class="path-time" data-i18n="paths.time5">About 5 min</span></span>
+      <span class="path-top"><span class="path-ico" data-icon="shieldcheck"></span><span class="path-time" data-i18n="paths.time5">About 5 min</span></span>
       <h3 data-i18n="home.report.title">Report abuse or harassment</h3>
       <p><b data-i18n="paths.when">Use this when</b> <span data-i18n="paths.report.when">someone harassed, threatened, hurt or abused you or someone you know: in person, or on an app like Instagram, Uber or Zomato.</span></p>
       <p class="path-get"><b data-i18n="paths.get">You get</b> <span data-i18n="paths.report.get">the laws that may apply, where to go first and next, and complaints ready to send.</span></p>
       <span class="go" data-i18n="home.report.go">Start a report →</span>
     </a>
     <a class="path" href="benefits.html">
-      <span class="path-top"><span class="path-ico" aria-hidden="true">🏛️</span><span class="path-time" data-i18n="paths.time2">About 2 min</span></span>
+      <span class="path-top"><span class="path-ico" data-icon="landmark"></span><span class="path-time" data-i18n="paths.time2">About 2 min</span></span>
       <h3 data-i18n="home.benefits.title">Find government schemes</h3>
       <p><b data-i18n="paths.when">Use this when</b> <span data-i18n="paths.benefits.when">you want to know which government schemes you may get: pension, insurance, free hospital care, maternity benefit or scholarships.</span></p>
       <p class="path-get"><b data-i18n="paths.get">You get</b> <span data-i18n="paths.benefits.get">schemes sorted by how likely you are to qualify, the documents to keep ready and the official link.</span></p>
       <span class="go" data-i18n="home.benefits.go">See schemes →</span>
     </a>
     <a class="path" href="compliance.html">
-      <span class="path-top"><span class="path-ico" aria-hidden="true">📄</span><span class="path-time" data-i18n="paths.time1">About 1 min</span></span>
+      <span class="path-top"><span class="path-ico" data-icon="doc"></span><span class="path-time" data-i18n="paths.time1">About 1 min</span></span>
       <h3 data-i18n="home.compliance.title">Check a privacy notice</h3>
       <p><b data-i18n="paths.when">Use this when</b> <span data-i18n="paths.compliance.when">you run a website, app or business and want to know if your privacy notice meets India's DPDP Act and the GDPR.</span></p>
       <p class="path-get"><b data-i18n="paths.get">You get</b> <span data-i18n="paths.compliance.get">a rule-by-rule result, the sentence that matched, and a fix for every gap.</span></p>
@@ -68,20 +124,22 @@
   </section>
 
   <section class="how" id="how" aria-labelledby="how-h" hidden>
+    <button type="button" class="theater-close" id="how-exit" aria-label="Close full screen"><span data-icon="close"></span></button>
     <div class="how-head">
       <h2 id="how-h" class="section-h" data-i18n="how.title">See how Haq works</h2>
+      <button type="button" class="btn watch" id="how-watch"><span data-icon="play"></span> Watch full screen</button>
       <p class="muted" data-i18n="how.lead">Pick a module and a sample, then step through it. This runs Haq's real rules, in your browser.</p>
     </div>
     <div class="how-tabs" id="how-tabs" role="tablist" aria-label="Modules">
-      <button type="button" role="tab" data-mod="report" aria-selected="true" aria-controls="how-device">🛡️ <span>Report</span></button>
-      <button type="button" role="tab" data-mod="benefits" aria-selected="false" aria-controls="how-device" tabindex="-1">🏛️ <span>Schemes</span></button>
-      <button type="button" role="tab" data-mod="compliance" aria-selected="false" aria-controls="how-device" tabindex="-1">📄 <span>Privacy check</span></button>
+      <button type="button" role="tab" data-mod="report" aria-selected="true" aria-controls="how-device"><span data-icon="shield"></span> <span>Report</span></button>
+      <button type="button" role="tab" data-mod="benefits" aria-selected="false" aria-controls="how-device" tabindex="-1"><span data-icon="landmark"></span> <span>Schemes</span></button>
+      <button type="button" role="tab" data-mod="compliance" aria-selected="false" aria-controls="how-device" tabindex="-1"><span data-icon="doc"></span> <span>Privacy check</span></button>
     </div>
     <div class="how-cases" id="how-cases" role="group" aria-label="Samples"></div>
     <div class="how-stage">
       <ol class="how-steps" id="how-steps" aria-label="Steps"></ol>
       <div class="device" id="how-device" role="tabpanel" aria-label="Preview">
-        <div class="device-bar" aria-hidden="true"><span class="device-dots"><i></i><i></i><i></i></span><span class="device-url">haq.abhisek-goswami.com</span></div>
+        <div class="device-bar"><span class="device-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="device-url" aria-hidden="true">haq.abhisek-goswami.com</span><button type="button" class="device-btn" id="how-full" aria-label="Full screen"><span data-icon="expand"></span></button></div>
         <div class="device-progress" aria-hidden="true"><span id="how-bar"></span></div>
         <div class="how-panel" id="how-panel" aria-live="polite"></div>
         <div class="how-nav">

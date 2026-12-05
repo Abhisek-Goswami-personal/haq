@@ -239,8 +239,9 @@ function langBar() {
   if (!bar) return;
   const lang = store.get("lang", "en");
   bar.innerHTML = `
-    <label class="lang"><span data-i18n="lang.label">Language</span>
-      <select id="lang-select">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
+    <label class="lang sr"><span data-i18n="lang.label">Language</span>
+      <select id="lang-select" tabindex="-1">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
+    <div class="lang-seg notranslate" role="radiogroup" aria-label="Language">${LANGS.map(([id, name]) => `<button type="button" role="radio" data-lang="${id}" aria-checked="${id === lang}" lang="${id}" title="${name}">${{ en: "EN", hi: "हि", bn: "বা" }[id] || name}</button>`).join("")}<span class="lang-glider" aria-hidden="true"></span></div>
     <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${lang === "en" ? " hidden" : ""}>Translate the whole page (machine translation)</button>
     <details class="mt-settings"><summary data-i18n="lang.settings">Translation settings</summary><div class="mt-pop">
       <p class="muted" data-i18n="lang.note">The page's text is sent to the LibreTranslate server you choose. Your typed details, drafts and files are not sent. The English text is the reference.</p>
@@ -252,11 +253,35 @@ function langBar() {
   document.getElementById("mt-key").value = store.get("lt.key", "");
   document.getElementById("mt-server").value = store.get("lt.server", DEFAULT_SERVER);
   const select = document.getElementById("lang-select");
+  const seg = bar.querySelector(".lang-seg");
+  const markSeg = () => seg.querySelectorAll("[data-lang]").forEach((b, i) => {
+    const on = b.dataset.lang === select.value;
+    b.setAttribute("aria-checked", String(on));
+    b.tabIndex = on ? 0 : -1;
+    if (on) seg.style.setProperty("--i", i);
+  });
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lang]");
+    if (!b || b.dataset.lang === select.value) return;
+    select.value = b.dataset.lang;
+    select.dispatchEvent(new Event("change"));
+  });
+  seg.addEventListener("keydown", (e) => {
+    const btns = [...seg.querySelectorAll("[data-lang]")];
+    const i = btns.findIndex((b) => b.dataset.lang === select.value);
+    const n = e.key === "ArrowRight" ? (i + 1) % btns.length : e.key === "ArrowLeft" ? (i - 1 + btns.length) % btns.length : -1;
+    if (n < 0) return;
+    e.preventDefault();
+    btns[n].focus();
+    btns[n].click();
+  });
+  markSeg();
   select.addEventListener("change", () => {
     store.set("lang", select.value);
     restoreMachine();
     applyBuiltIn(select.value);
     document.getElementById("mt-go").hidden = select.value === "en";
+    markSeg();
   });
   document.getElementById("mt-save").addEventListener("click", () => {
     const server = document.getElementById("mt-server").value.trim() || DEFAULT_SERVER;
