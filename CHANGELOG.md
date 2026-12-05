@@ -20,6 +20,7 @@
 - Privacy notice: covers the optional remembered SOS contact and messages sent from the SOS screen (still 12/12 GDPR, 7/7 DPDP).
 - **You choose the laws.** On the route page every law shows a **Source** link to its official text. Nothing is ticked at first: read each one and tick what fits, or use **Select all** and **Clear**.
 - **Schemes:** every card now shows **Documents needed** as a checklist, **How to apply**, and **If something goes wrong** with the scheme's own grievance route and its source, plus CPGRAMS as the next step.
+- **Weekly source check** now also watches every scheme's official page and grievance page, so changes to documents or complaint routes are flagged.
 - **What's new banner** on the home page for 1.0.1 (closing it is remembered on your device only).
 - **Demo player keeps its shape:** a 16:10 frame on laptops and tablets, a frame that fits the screen on phones, and content that scrolls inside instead of stretching it.
 - **Search and AI assistants:** clearer titles, canonical links, `robots.txt`, `sitemap.xml`, `llms.txt`, structured data (WebApplication, FAQ, breadcrumbs) and a **Questions people ask** section on the home page.

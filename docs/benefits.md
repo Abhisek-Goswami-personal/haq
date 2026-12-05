@@ -74,4 +74,4 @@ A scheme in `packs/benefits/india.json` has plain facts and a list of rules. Eac
 
 Tests are `eq`, `ne`, `lt`, `lte`, `gt`, `gte` and `in`. Add `"check"` when a scheme needs something Haq can't test, such as a family list or a document. The validator checks that every rule uses a real question and a valid answer, and that a `grievance` has a first step and an `https` source. `grievance.portal`, `phone` and `email` are optional.
 
-Scheme amounts and limits change. Each pack lists its official pages under `watch`, so the weekly source watcher opens an issue when one of them changes.
+Scheme amounts and limits change. Each pack lists its official pages under `watch`, so the weekly source watcher opens an issue when one of them changes. For schemes this covers each scheme's official page and its grievance page or portal, so a change to the documents, a helpline or a complaint route is flagged for review. The watcher only says that a page changed; a person checks what changed and updates the pack.
