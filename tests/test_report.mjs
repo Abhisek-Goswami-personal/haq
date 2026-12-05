@@ -1,9 +1,10 @@
 // Tests for the Report engine. Run: node tests/test_report.mjs
 import { readFileSync } from "node:fs";
-import { buildReport, drafts, lawsFor, matches, parseCoords, mailtoLink, EXAMPLES, textSuggestions } from "../app/report-engine.js";
+import { buildReport, drafts, lawsFor, matches, parseCoords, mailtoLink, EXAMPLES, textSuggestions, findApp, directoryPlatform } from "../app/report-engine.js";
 
 const load = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 const pack = load("packs/report/india.json");
+const dir = load("packs/directory/india.json");
 const P = Object.fromEntries(["instagram", "facebook", "linkedin", "uber", "ola", "rapido", "zomato", "swiggy", "blinkit", "zepto", "urbancompany"].map((id) => [id, load(`packs/platforms/${id}.json`)]));
 
 let failed = 0;
@@ -194,6 +195,26 @@ test("workers on delivery, ride and home-service apps get partner routes", () =>
     if (!P[id].rules.length || P[id].rules.some((x) => /misconduct by a delivery partner|captain misconduct/i.test(x.title))) throw new Error(`${id}: rules should cover anyone`);
   }
   eq(buildReport({ pack, place: "app", platform: P.uber, service: "driver", types: ["verbal"] }).service.worker, true, "uber driver");
+});
+
+test("another app: search by name, official contacts, and one question when unknown", () => {
+  eq(findApp(dir, "  Snap Chat ").name, "Snapchat", "spaces and case");
+  eq(findApp(dir, "twitter").name, "X (Twitter)", "alias");
+  eq(directoryPlatform(dir, "instamart").pack, "swiggy", "full pack used");
+  const snap = buildReport({ pack, place: "app", platform: directoryPlatform(dir, "snapchat").platform, types: ["online"] });
+  const sg = snap.routes.find((x) => x.id === "platform_grievance");
+  eq(sg.email, "grievance-officer-in@snap.com", "GAC email"); has(ids(snap), "gac", "routes"); has(ids(snap), "cybercrime", "routes");
+  if (!/7 days/.test(sg.deadline)) throw new Error("social media deadline missing");
+  eq(snap.platformRules.length, 0, "no guessed rules");
+  const paid = buildReport({ pack, place: "app", platform: directoryPlatform(dir, "Some new shop", "yes").platform, types: ["verbal"] });
+  has(ids(paid), "consumer", "paid unknown app gets the consumer helpline"); hasNot(ids(paid), "gac", "paid routes");
+  const pg = paid.routes.find((x) => x.id === "platform_grievance");
+  eq(pg.action, "info", "no contact known"); if (!/one month/.test(pg.deadline)) throw new Error("e-commerce deadline missing");
+  const social = buildReport({ pack, place: "app", platform: directoryPlatform(dir, "Some new chat", "no").platform, types: ["verbal"] });
+  has(ids(social), "gac", "social unknown app"); has(ids(social), "cybercrime", "social unknown app"); hasNot(ids(social), "consumer", "social");
+  eq(directoryPlatform(dir, "Some new chat", "unsure"), null, "not sure keeps the general route");
+  eq(directoryPlatform(dir, "", "yes"), null, "no name");
+  for (const a of dir.apps) if (a.pack && !P[a.pack]) throw new Error(`${a.name}: missing pack ${a.pack}`);
 });
 
 // Written information for an FIR follows Section 173 BNSS and the FIR form's order.

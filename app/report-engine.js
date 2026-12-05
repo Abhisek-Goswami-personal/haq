@@ -44,6 +44,46 @@ export function lawsFor(pack, input) {
 }
 
 /**
+ * Apps not in Haq's full list: find a typed name in the directory pack
+ * (packs/directory/india.json), ignoring case, spaces and punctuation.
+ */
+const appKey = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+export function findApp(dir, name) {
+  const k = appKey(name);
+  if (!dir || !k) return null;
+  return dir.apps.find((a) => [a.name, ...(a.aliases || [])].some((n) => appKey(n) === k)) || null;
+}
+
+/**
+ * A platform built from the directory, or from one answer for an unknown app:
+ * paid = "yes" (an order, ride, booking or service) or "no" (social, messaging).
+ * Returns { pack } when Haq has a full pack, { platform, entry } otherwise, or
+ * null when nothing is known yet. Rules stay empty: Haq doesn't guess an app's rules.
+ */
+export function directoryPlatform(dir, name, paid = null) {
+  const entry = findApp(dir, name);
+  if (entry && entry.pack) return { pack: entry.pack, entry };
+  const kind = entry ? entry.kind : paid === "yes" ? "ecommerce" : paid === "no" ? "social" : null;
+  if (!dir || !kind || !String(name || "").trim()) return null;
+  const g = entry && entry.grievance;
+  const gacList = (dir.sources || []).find((s) => /gac\.gov\.in/.test(s.url))?.url;
+  const label = entry ? entry.name : String(name).trim();
+  return {
+    entry,
+    platform: {
+      id: "other", name: label, short_name: label, directory: true, known: Boolean(entry),
+      category: entry ? entry.category : kind === "ecommerce" ? "Paid service" : "Social media or messaging",
+      intermediary: kind === "social", ecommerce: kind === "ecommerce", in_person: Boolean(entry && entry.in_person),
+      version: dir.version, status: dir.status, review: dir.review, rules: [],
+      report: { steps: dir.steps, url: entry ? entry.url : null },
+      grievance: g
+        ? { text: dir.grievance_text, email: g.email || null, url: g.url || entry.url, email_note: g.source === gacList ? dir.grievance_gac_note : g.source ? "From the company's own grievance page." : null }
+        : { text: dir.grievance_find, email: null, url: entry ? entry.url : null },
+    },
+  };
+}
+
+/**
  * Words in what the person typed can point to answers they haven't given yet,
  * and so to more laws. Runs on the device; nothing is decided for the person.
  * A word ending in "=" must stand alone; other words match the start of a word
@@ -141,7 +181,7 @@ export function buildReport({ pack, platform = null, place = "in_person", types 
         route.url = g.url;
         route.email = g.email || null;
         route.emailNote = g.email_note || g.form_note || null;
-        route.action = g.email ? "email" : "portal";
+        route.action = g.email ? "email" : g.url ? "portal" : "info";
         route.deadline = worker ? null : activePlatform.intermediary ? base.deadline_intermediary
           : activePlatform.ecommerce ? base.deadline_ecommerce : null;
         if (activePlatform.intermediary) route.extraUrl = { label: "Official list of grievance officers", url: base.officer_list };

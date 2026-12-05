@@ -1,6 +1,6 @@
 // Haq Report page (v0.4): a step-by-step flow with a live law panel.
 // Nothing typed or added here is stored or sent anywhere.
-import { buildReport, drafts, lawsFor, textSuggestions, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
+import { buildReport, drafts, lawsFor, textSuggestions, findApp, directoryPlatform, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
 import { PLACES } from "./places-in.js";
 import { icon } from "./icons.js";
 import { loadPack, sha256 } from "./common.js";
@@ -14,17 +14,23 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const tel = (n) => `<a class="btn ghost small" href="tel:${esc(n)}">📞 Call ${esc(n)}</a>`;
 const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label || url)}</a>`;
 
-let pack, platforms = {}, files = [], last = null, step = 1, coords = null;
+let pack, dir = null, platforms = {}, files = [], last = null, step = 1, coords = null;
 
 // ---------- Setup ----------
 async function init() {
   try {
     pack = await loadPack("packs/report/india.json");
     for (const id of PLATFORM_IDS) platforms[id] = await loadPack(`packs/platforms/${id}.json`);
+    // The app directory only adds suggestions; Report works without it.
+    dir = await loadPack("packs/directory/india.json").catch(() => null);
   } catch (e) {
     return showError(`${e.message} If you opened this file directly, run it from a local server (see the README).`);
   }
 
+  if (dir) {
+    $("apps-list").innerHTML = dir.apps.map((a) => `<option value="${esc(a.name)}"></option>`).join("");
+    $("paid-q").textContent = dir.paid_question;
+  }
   $("places").innerHTML = pack.places.map((p) => `
     <label class="tile"><input type="radio" name="place" value="${esc(p.id)}">
       <span class="ico" aria-hidden="true">${icon(p.id === "in_person" ? "person" : "phone")}</span>
@@ -59,6 +65,7 @@ async function init() {
   $("form").addEventListener("input", (e) => {
     if (e.target.id === "maps-link") readMapsLink();
     if (e.target.id === "d-what" || e.target.id === "other-text") { clearTimeout(typing); typing = setTimeout(renderLive, 350); }
+    if (e.target.id === "app-name") { clearTimeout(typing); typing = setTimeout(refresh, 250); }
   });
   for (const id of ["text-hints", "live-hints"]) $(id).addEventListener("click", (e) => {
     const b = e.target.closest("[data-facts]");
@@ -95,7 +102,13 @@ async function init() {
 const checked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
 const place = () => checked("place")[0] || null;
 const platformId = () => (place() === "app" ? $("platform").value : "");
-const platform = () => platforms[platformId()] || null;
+// "Another app": a typed name found in the directory, or one answer about payment.
+const otherApp = () => directoryPlatform(dir, $("app-name").value, checked("paid")[0] || null);
+const platform = () => {
+  if (platformId() !== "other") return platforms[platformId()] || null;
+  const r = otherApp();
+  return r ? (r.pack ? platforms[r.pack] || null : r.platform) : null;
+};
 const service = () => checked("service")[0] || null;
 const answers = () => Object.fromEntries([...document.querySelectorAll('input[name="q"]')].map((c) => [c.value, c.checked && !c.closest("[data-only-if][hidden]")]));
 const input = () => ({ place: place(), types: checked("type"), victims: checked("victim"), answers: answers(), platform: platform() });
@@ -108,6 +121,7 @@ function refresh() {
   $("age-wrap").hidden = !checked("victim").includes("child");
   $("affected-wrap").hidden = !checked("victim").includes("other");
   $("app-name-wrap").hidden = platformId() !== "other";
+  renderAppMatch();
   document.querySelectorAll("[data-only-if]").forEach((el) => { el.hidden = !document.querySelector(`input[name="q"][value="${el.dataset.onlyIf}"]`).checked; });
   updateUrgent();
   $("lawyer-wrap").hidden = checked("reviewer")[0] !== "lawyer";
@@ -117,6 +131,25 @@ function refresh() {
   const first = pack.types.find((t) => checked("type").includes(t.id));
   $("d-what").placeholder = `Example: ${first ? first.sample : pack.types[0].sample}`;
   $("other-text").placeholder = `Example: ${pack.types.find((t) => t.id === "other").sample}`;
+}
+
+// What Haq found for the app name the person typed.
+const ADD_APP = "https://github.com/Abhisek-Goswami-personal/haq/discussions/new?category=ideas&title=";
+function renderAppMatch() {
+  const name = $("app-name").value.trim();
+  const show = platformId() === "other" && Boolean(name) && Boolean(dir);
+  const entry = show ? findApp(dir, name) : null;
+  $("paid-wrap").hidden = !show || Boolean(entry);
+  $("paid-unsure").hidden = $("paid-wrap").hidden || checked("paid")[0] !== "unsure";
+  // The step-by-step guide helps with any app that has no full Haq pack.
+  $("any-app-guide").hidden = platformId() !== "other" || Boolean(entry && entry.pack);
+  const add = `<a href="${esc(ADD_APP + encodeURIComponent(`Add app: ${name}`))}" target="_blank" rel="noopener noreferrer">${t(entry ? "Ask for full steps for this app" : "Ask for this app to be added")}</a>`;
+  let html = "";
+  if (entry && entry.pack) html = `✓ <span>${t("Haq has full steps for this app.")}</span>`;
+  else if (entry) html = `✓ <span>${t("Found in Haq's list of apps.")}</span> ${add}`;
+  else if (show) html = `<span>${t("Haq doesn't know this app yet. Answer one question so it can show the right route.")}</span> ${add}`;
+  $("app-match").innerHTML = html;
+  $("app-match").hidden = !html;
 }
 
 // Choosing a platform shows its rules, grievance officer and deadlines at once.
@@ -145,8 +178,8 @@ function renderPlatformCard(plat) {
   $("platform-card").innerHTML = `
     <div class="pc-head"><strong>${esc(plat.name)}</strong> <span class="pill">${esc(plat.category)}</span>${law ? ` <span class="pill soft">${esc(law)}</span>` : ""}</div>
     ${svc && svc.available === false ? `<p class="notice svc">${esc(svc.note)}</p>` : `
-    <ul class="pc-rules">${plat.rules.map((r) => `<li>${esc(r.title)}</li>`).join("")}</ul>
-    <p class="muted small">Grievance officer: ${g.email ? esc(g.email) : "official complaint form"} · rule pack v${esc(plat.version)}, ${esc(reviewLabel(plat))}</p>`}`;
+    ${plat.rules.length ? `<ul class="pc-rules">${plat.rules.map((r) => `<li>${esc(r.title)}</li>`).join("")}</ul>` : ""}
+    <p class="muted small">Grievance officer: ${g.email ? esc(g.email) : g.url ? "official complaint form" : t("find it in the app's Help or Legal pages")} · rule pack v${esc(plat.version)}, ${esc(reviewLabel(plat))}</p>`}`;
 }
 
 function renderLive() {
@@ -568,6 +601,7 @@ function actionsFor(r, dr) {
   if (r.action === "email" && r.email && draft) btns.push(`<a class="btn primary small" href="${esc(mailtoLink(r.email, draft))}">✉️ Open email, complaint filled in</a>`, copyBtn);
   else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>⬇️ Download FIR information (PDF)</button>`, copyBtn);
   else if ((r.action === "portal" || r.action === "email") && r.url) btns.push(draft ? `<button type="button" class="btn primary small" data-copy-open="${key}" data-url="${esc(r.url)}">📋 Copy complaint and open the portal</button>` : `<a class="btn primary small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the official page</a>`);
+  else if (r.action === "info" && draft) btns.push(copyBtn);
   else if (r.action === "steps") { if (r.url) btns.push(`<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the platform</a>`); btns.push(copyBtn); }
   return btns.filter(Boolean).join(" ");
 }

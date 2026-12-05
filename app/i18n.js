@@ -83,6 +83,15 @@ const STRINGS = {
     "sos.fir.what": "क्या हुआ, कुछ शब्दों में (वैकल्पिक)",
     "sos.fir.woman": "मैं महिला हूँ और यह यौन अपराध था (इसे महिला अधिकारी को दर्ज करना चाहिए)",
     "sos.fir.go": "FIR की जानकारी डाउनलोड करें (PDF)",
+    "anyapp.title": "किसी भी ऐप पर शिकायत कैसे करें, कदम-दर-कदम",
+    "anyapp.1": "पहले सबूत सेव करें: अकाउंट का नाम या प्रोफ़ाइल, मैसेज या पोस्ट, और ऑर्डर या बुकिंग के स्क्रीनशॉट लें, जिनमें तारीख़ और समय दिखे। हो सके तो प्रोफ़ाइल का लिंक कॉपी करें।",
+    "anyapp.2": "ऐप के अंदर रिपोर्ट करें: प्रोफ़ाइल, पोस्ट, चैट, ऑर्डर या बुकिंग खोलें और Report, Help या ⋯ मेन्यू दबाएँ। न मिले, तो Settings में जाएँ, फिर Help या Support में। टिकट या रेफ़रेंस नंबर सेव करें।",
+    "anyapp.3": "शिकायत अधिकारी ढूँढें: भारत में इस्तेमाल होने वाले हर ऐप को भारत के लिए एक शिकायत अधिकारी का नाम बताना होता है। ऐप की Settings, Help, Legal, Terms या Privacy पेज में, या उसकी वेबसाइट के सबसे नीचे देखें। बड़े सोशल मीडिया ऐप सरकार की सूची gac.gov.in पर भी हैं।",
+    "anyapp.4": "शिकायत अधिकारी को लिखें: क्या हुआ, कब, कौन-सा अकाउंट या ऑर्डर, और अपना टिकट नंबर बताएँ, और सबूत पैक लगाएँ। हक़ यह शिकायत कॉपी करने के लिए तैयार करता है।",
+    "anyapp.5": "समय-सीमा जानें: सोशल मीडिया और मैसेजिंग ऐप को 24 घंटे में जवाब देना और 7 दिनों में शिकायत का हल करना होता है। शॉपिंग, राइड, डिलीवरी और बुकिंग ऐप को 48 घंटे में जवाब देना और एक महीने में हल करना होता है।",
+    "anyapp.6": "अगर ऐप मदद न करे: सोशल मीडिया के लिए 30 दिनों के अंदर gac.gov.in पर शिकायत अपील समिति में अपील करें। जिस चीज़ के पैसे दिए, उसके लिए राष्ट्रीय उपभोक्ता हेल्पलाइन 1915 पर कॉल करें या consumerhelpline.gov.in पर शिकायत करें।",
+    "anyapp.7": "अगर यह अपराध है, तो ऐप का इंतज़ार ज़रूरी नहीं: ऑनलाइन गाली-गलौज, धमकी, नकली प्रोफ़ाइल या तस्वीरों के ग़लत इस्तेमाल की शिकायत cybercrime.gov.in पर करें (पैसों की ठगी में तुरंत 1930 पर कॉल करें), या हक़ की तैयार FIR जानकारी लेकर किसी भी थाने जाएँ।",
+    "anyapp.unsure": "पक्का नहीं पता कि पैसे दिए या नहीं? हक़ सामान्य रास्ता दिखाता है। आप कभी भी जवाब बदल सकते हैं।",
     "sos.fir.note": "कुछ भी कहीं नहीं भेजा जाता। अगर पुलिस मना करे, तो इसे डाक से पुलिस अधीक्षक (SP) को भेजें (धारा 173(4), BNSS)।",
     "sos.more": "और मदद",
     "sos.181": "महिला हेल्पलाइन 181",
@@ -114,6 +123,16 @@ const STRINGS = {
     "lang.server": "सर्वर",
     "lang.key": "API कुंजी (यदि ज़रूरी हो)",
     "lang.save": "सहेजें",
+    "lang.help.btn": "अनुवाद कैसे होता है",
+    "lang.help.title": "हक़ को अपनी भाषा में पढ़ें",
+    "lang.help.builtin": "हिंदी और बांग्ला पहले से मौजूद हैं। ऊपर हि या বা दबाएँ। यह बिना इंटरनेट के भी चलता है, और कुछ भी कहीं नहीं भेजा जाता।",
+    "lang.help.other": "कोई और भाषा? सबसे आसान तरीका है आपके फ़ोन या ब्राउज़र का अपना Translate:",
+    "lang.help.chromephone": "फ़ोन पर Chrome: ऊपर दाईं ओर ⋮ दबाएँ, फिर Translate, और अपनी भाषा चुनें।",
+    "lang.help.chromepc": "कंप्यूटर पर Chrome या Edge: पेज पर राइट-क्लिक करें और Translate चुनें।",
+    "lang.help.safari": "iPhone पर Safari: एड्रेस बार में aA बटन दबाएँ, फिर Translate (अगर आपका iPhone यह देता हो)।",
+    "lang.help.warn": "ध्यान दें: ब्राउज़र का Translate पेज का टेक्स्ट ब्राउज़र की कंपनी को भेज सकता है। इसे पढ़ने के लिए इस्तेमाल करें, और निजी जानकारी भरने से पहले बंद कर दें।",
+    "lang.help.own": "हक़ का अपना पेज अनुवाद आपकी भरी जानकारी को निजी रखता है: ⚙ अनुवाद सेटिंग्स खोलें, एक LibreTranslate सर्वर और उसकी API कुंजी डालें, फिर पूरा पेज अनुवाद करें दबाएँ। कुंजी libretranslate.com से ख़रीदी जा सकती है, या कोई तकनीकी जानकार आपके लिए मुफ़्त LibreTranslate सर्वर बना सकता है।",
+    "lang.help.ref": "अगर कोई बात ज़रूरी है, तो अंग्रेज़ी में जाँच लें। वही मूल पाठ है।",
     "emergency.text": "अभी खतरे में हैं?",
     "notice.strong": "कानून के अनुसार कानूनी जानकारी, कानूनी सलाह नहीं।",
     "home.lede": "कानून के अनुसार मुफ़्त कानूनी और अनुपालन जानकारी। हक़ आपको उन अधिकारों, मदद और अधिकारियों तक पहुँचाता है जो पहले से मौजूद हैं। सब कुछ आपके डिवाइस पर चलता है।",
@@ -248,6 +267,15 @@ const STRINGS = {
     "sos.fir.what": "কী ঘটেছে, কয়েকটি কথায় (ঐচ্ছিক)",
     "sos.fir.woman": "আমি মহিলা এবং এটি যৌন অপরাধ ছিল (এটি একজন মহিলা অফিসারের লেখা উচিত)",
     "sos.fir.go": "FIR-এর তথ্য ডাউনলোড করুন (PDF)",
+    "anyapp.title": "যে কোনও অ্যাপে কীভাবে রিপোর্ট করবেন, ধাপে ধাপে",
+    "anyapp.1": "আগে প্রমাণ রাখুন: অ্যাকাউন্টের নাম বা প্রোফাইল, মেসেজ বা পোস্ট, আর অর্ডার বা বুকিংয়ের স্ক্রিনশট নিন, যাতে তারিখ ও সময় দেখা যায়। পারলে প্রোফাইলের লিঙ্ক কপি করুন।",
+    "anyapp.2": "অ্যাপের ভেতরে রিপোর্ট করুন: প্রোফাইল, পোস্ট, চ্যাট, অর্ডার বা বুকিং খুলে Report, Help বা ⋯ মেনু চাপুন। না পেলে Settings-এ যান, তারপর Help বা Support-এ। টিকিট বা রেফারেন্স নম্বর রেখে দিন।",
+    "anyapp.3": "অভিযোগ অফিসার খুঁজুন: ভারতে ব্যবহৃত প্রতিটি অ্যাপকে ভারতের জন্য একজন অভিযোগ অফিসারের নাম জানাতে হয়। অ্যাপের Settings, Help, Legal, Terms বা Privacy পাতায়, বা তার ওয়েবসাইটের একেবারে নিচে দেখুন। বড় সোশ্যাল মিডিয়া অ্যাপগুলি সরকারের তালিকা gac.gov.in-এও আছে।",
+    "anyapp.4": "অভিযোগ অফিসারকে লিখুন: কী ঘটেছে, কখন, কোন অ্যাকাউন্ট বা অর্ডার, আর আপনার টিকিট নম্বর জানান, আর প্রমাণ প্যাক যোগ করুন। হক এই অভিযোগ কপি করার জন্য তৈরি করে দেয়।",
+    "anyapp.5": "সময়সীমা জানুন: সোশ্যাল মিডিয়া ও মেসেজিং অ্যাপকে 24 ঘণ্টার মধ্যে উত্তর দিতে আর 7 দিনের মধ্যে অভিযোগের নিষ্পত্তি করতে হয়। কেনাকাটা, রাইড, ডেলিভারি ও বুকিং অ্যাপকে 48 ঘণ্টার মধ্যে উত্তর দিতে আর এক মাসের মধ্যে নিষ্পত্তি করতে হয়।",
+    "anyapp.6": "অ্যাপ সাহায্য না করলে: সোশ্যাল মিডিয়ার ক্ষেত্রে 30 দিনের মধ্যে gac.gov.in-এ অভিযোগ আপিল কমিটিতে আপিল করুন। যে জিনিসের জন্য টাকা দিয়েছেন, তার জন্য জাতীয় উপভোক্তা হেল্পলাইন 1915-এ ফোন করুন বা consumerhelpline.gov.in-এ অভিযোগ করুন।",
+    "anyapp.7": "অপরাধ হলে অ্যাপের জন্য অপেক্ষা করতে হবে না: অনলাইনে গালিগালাজ, হুমকি, নকল প্রোফাইল বা ছবির অপব্যবহারের রিপোর্ট cybercrime.gov.in-এ করুন (টাকার প্রতারণায় সঙ্গে সঙ্গে 1930-এ ফোন করুন), বা হক-এর তৈরি FIR তথ্য নিয়ে যে কোনও থানায় যান।",
+    "anyapp.unsure": "টাকা দিয়েছিলেন কি না নিশ্চিত নন? হক সাধারণ পথ দেখায়। আপনি যে কোনও সময় উত্তর বদলাতে পারেন।",
     "sos.fir.note": "কিছুই কোথাও পাঠানো হয় না। পুলিশ রাজি না হলে এটি ডাকে পুলিশ সুপারকে (SP) পাঠান (ধারা 173(4), BNSS)।",
     "sos.more": "আরও সাহায্য",
     "sos.181": "মহিলা হেল্পলাইন 181",
@@ -279,6 +307,16 @@ const STRINGS = {
     "lang.server": "সার্ভার",
     "lang.key": "API কী (দরকার হলে)",
     "lang.save": "সেভ করুন",
+    "lang.help.btn": "অনুবাদ কীভাবে হয়",
+    "lang.help.title": "হক নিজের ভাষায় পড়ুন",
+    "lang.help.builtin": "হিন্দি আর বাংলা আগে থেকেই আছে। ওপরে हि বা বা চাপুন। ইন্টারনেট ছাড়াও চলে, আর কিছুই কোথাও পাঠানো হয় না।",
+    "lang.help.other": "অন্য ভাষা? সবচেয়ে সহজ উপায় হল আপনার ফোন বা ব্রাউজারের নিজের Translate:",
+    "lang.help.chromephone": "ফোনে Chrome: ওপরে ডান দিকে ⋮ চাপুন, তারপর Translate, আর আপনার ভাষা বাছুন।",
+    "lang.help.chromepc": "কম্পিউটারে Chrome বা Edge: পাতায় রাইট-ক্লিক করে Translate বাছুন।",
+    "lang.help.safari": "iPhone-এ Safari: অ্যাড্রেস বারে aA বোতাম চাপুন, তারপর Translate (আপনার iPhone-এ থাকলে)।",
+    "lang.help.warn": "খেয়াল রাখুন: ব্রাউজারের Translate পাতার লেখা ব্রাউজারের সংস্থার কাছে পাঠাতে পারে। পড়ার জন্য ব্যবহার করুন, আর ব্যক্তিগত তথ্য লেখার আগে বন্ধ করে দিন।",
+    "lang.help.own": "হক-এর নিজের পাতা অনুবাদ আপনার লেখা তথ্য গোপন রাখে: ⚙ অনুবাদের সেটিংস খুলুন, একটি LibreTranslate সার্ভার আর তার API কী দিন, তারপর পুরো পাতা অনুবাদ করুন চাপুন। কী libretranslate.com থেকে কেনা যায়, বা কোনও প্রযুক্তি-জানা মানুষ আপনার জন্য বিনামূল্যে LibreTranslate সার্ভার বানিয়ে দিতে পারেন।",
+    "lang.help.ref": "কোনও কথা জরুরি হলে ইংরেজিতে মিলিয়ে নিন। সেটাই মূল লেখা।",
     "emergency.text": "এখনই বিপদে আছেন?",
     "notice.strong": "আইন অনুযায়ী আইনি তথ্য, আইনি পরামর্শ নয়।",
     "home.lede": "আইন অনুযায়ী বিনামূল্যে আইনি ও কমপ্লায়েন্স তথ্য। হক আপনাকে আগে থেকেই থাকা অধিকার, সাহায্য আর কর্তৃপক্ষের কাছে পৌঁছে দেয়। সবকিছু আপনার ডিভাইসেই চলে।",
@@ -371,6 +409,11 @@ const pageOriginal = new Map(); // text node or element -> English
 const NO = "script,style,textarea,pre,code,input,#pack-print,.notranslate,[data-i18n]";
 const PACKLINE = /^Rule pack: (.*), (v[\d.]+), (community draft|verified)\. Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)\.$/;
 const PACKLINE_T = { hi: "नियम पैक: $1, $2, $3। आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $4)।", bn: "নিয়ম প্যাক: $1, $2, $3। সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $4)।" };
+// Route titles that carry any app's name, so apps outside the full list read well too.
+const NAMED = [
+  [/^Report it on (.+)$/, { hi: "$1 पर रिपोर्ट करें", bn: "$1-এ রিপোর্ট করুন" }],
+  [/^Escalate to (.+)'s grievance officer$/, { hi: "$1 के शिकायत अधिकारी तक ले जाएँ", bn: "$1-এর অভিযোগ অফিসারের কাছে নিয়ে যান" }],
+];
 const GRIEV = /^Grievance officer: (.*) · rule pack (v[\d.]+), Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/;
 const GRIEV_T = { hi: "शिकायत अधिकारी: $1 · नियम पैक $2, आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $3)", bn: "অভিযোগ অফিসার: $1 · নিয়ম প্যাক $2, সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $3)" };
 function lookup(en, lang) {
@@ -380,6 +423,7 @@ function lookup(en, lang) {
   const pre = en.match(/^([:·,.]\s*)(.+)$/);
   if (pre && d[pre[2]]) return pre[1] + d[pre[2]];
   if (en.endsWith(":") && d[en.slice(0, -1)]) return d[en.slice(0, -1)] + ":";
+  for (const [re, tr] of NAMED) { const m = en.match(re); if (m && tr[lang]) return tr[lang].replace("$1", m[1]); }
   const pl = en.match(PACKLINE);
   if (pl && PACKLINE_T[lang]) return PACKLINE_T[lang].replace("$1", d[pl[1]] || pl[1]).replace("$2", pl[2]).replace("$3", d[pl[3]] || pl[3]).replace("$4", pl[4]);
   const g = en.match(GRIEV);
@@ -519,6 +563,15 @@ function langBar() {
     <label class="lang sr"><span data-i18n="lang.label">Language</span>
       <select id="lang-select" tabindex="-1">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
     <div class="lang-seg notranslate" role="radiogroup" aria-label="Language">${LANGS.map(([id, name]) => `<button type="button" role="radio" data-lang="${id}" aria-checked="${id === lang}" lang="${id}" title="${name}">${{ en: "EN", hi: "हि", bn: "বা" }[id] || name}</button>`).join("")}<span class="lang-glider" aria-hidden="true"></span></div>
+    <details class="mt-help"><summary aria-label="How translation works" title="How translation works"><span aria-hidden="true">i</span></summary><div class="mt-pop">
+      <h3 data-i18n="lang.help.title">Read Haq in your language</h3>
+      <p data-i18n="lang.help.builtin">Hindi and Bengali are built in. Tap हि or বা at the top. It works even without internet, and nothing is sent anywhere.</p>
+      <p data-i18n="lang.help.other">Another language? The easiest way is your phone's or browser's own Translate:</p>
+      <ul><li data-i18n="lang.help.chromephone">Chrome on a phone: tap ⋮ at the top right, then Translate, and pick your language.</li><li data-i18n="lang.help.chromepc">Chrome or Edge on a computer: right-click the page and choose Translate.</li><li data-i18n="lang.help.safari">Safari on iPhone: tap the aA button in the address bar, then Translate (if your iPhone offers it).</li></ul>
+      <p class="mt-tip" data-i18n="lang.help.warn">Tip: your browser's Translate may send the page's text to the company behind the browser. Use it to read, and turn it off before you type personal details.</p>
+      <p data-i18n="lang.help.own">Haq's own page translation keeps what you type private: open ⚙ Translation settings, add a LibreTranslate server and its API key, then tap Translate the whole page. A key can be bought from libretranslate.com, or someone technical can set up a free LibreTranslate server for you.</p>
+      <p class="muted" data-i18n="lang.help.ref">If something matters, check the English. It is the reference.</p>
+    </div></details>
     <details class="mt-settings"><summary data-i18n="lang.settings">Translation settings</summary><div class="mt-pop">
       <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${lang === "en" ? " hidden" : ""}>Translate the whole page (machine translation)</button>
       <p class="muted" data-i18n="lang.note">The page's text is sent to the LibreTranslate server you choose. Your typed details, drafts and files are not sent. The English text is the reference.</p>
@@ -527,6 +580,8 @@ function langBar() {
       <button type="button" class="btn ghost small" id="mt-save" data-i18n="lang.save">Save</button>
       <p id="mt-msg" class="muted" aria-live="polite"></p>
     </div></details>`;
+  const pops = [...bar.querySelectorAll("details")];
+  pops.forEach((d) => d.addEventListener("toggle", () => { if (d.open) pops.forEach((o) => { if (o !== d) o.open = false; }); }));
   document.getElementById("mt-key").value = store.get("lt.key", "");
   document.getElementById("mt-server").value = store.get("lt.server", DEFAULT_SERVER);
   const select = document.getElementById("lang-select");

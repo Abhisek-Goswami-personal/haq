@@ -1,0 +1,597 @@
+{
+  "id": "directory-india",
+  "name": "Apps and websites (India)",
+  "module": "directory",
+  "jurisdiction": "IN",
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
+    "credential": "",
+    "date": "2026-12-05"
+  },
+  "note": "Typing an app's name searches this list on the device. Apps with a full Haq pack use it. Grievance contacts come from the Government of India's list (gac.gov.in) or the company's own page; for the rest, Haq links to the app's site.",
+  "steps": [
+    "Before you report, take screenshots of the profile, the messages or posts, and the date and time.",
+    "In the app, open the profile, post, message, order or booking and look for Report, Help or the ⋯ (More) menu.",
+    "If you can't find it, go to Settings, then Help or Support, and report the problem there.",
+    "Save any ticket or reference number the app gives you."
+  ],
+  "grievance_text": "If the app does not act, write to its grievance officer for India with your ticket number and evidence pack.",
+  "grievance_gac_note": "From the Government of India's list of grievance officers (gac.gov.in).",
+  "grievance_find": "Look for \"Grievance Officer\" in the app's Settings, Help, Legal, Terms or Privacy pages. Apps used in India must publish one, with a way to reach them. Write to them with your ticket number and evidence pack.",
+  "paid_question": "Did you pay for something on this app, such as an order, a ride, a booking or a service?",
+  "sources": [
+    {
+      "title": "Grievance officers of significant social media intermediaries (Government of India)",
+      "url": "https://gac.gov.in/Home/getSSMIOfficerList"
+    },
+    {
+      "title": "Flipkart grievance redressal mechanism",
+      "url": "https://www.flipkart.com/pages/grievance-redressal-mechanism"
+    }
+  ],
+  "watch": [
+    "https://gac.gov.in/Home/getSSMIOfficerList",
+    "https://www.flipkart.com/pages/grievance-redressal-mechanism"
+  ],
+  "apps": [
+    {
+      "name": "Instagram",
+      "aliases": [
+        "insta",
+        "ig"
+      ],
+      "kind": "social",
+      "category": "Social media",
+      "url": "https://www.instagram.com/",
+      "pack": "instagram"
+    },
+    {
+      "name": "Facebook",
+      "aliases": [
+        "fb",
+        "meta",
+        "messenger"
+      ],
+      "kind": "social",
+      "category": "Social media",
+      "url": "https://www.facebook.com/",
+      "pack": "facebook"
+    },
+    {
+      "name": "LinkedIn",
+      "aliases": [
+        "linked in"
+      ],
+      "kind": "social",
+      "category": "Professional network",
+      "url": "https://www.linkedin.com/",
+      "pack": "linkedin"
+    },
+    {
+      "name": "Uber",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Rides",
+      "url": "https://www.uber.com/in/",
+      "in_person": true,
+      "pack": "uber"
+    },
+    {
+      "name": "Ola",
+      "aliases": [
+        "ola cabs",
+        "olacabs"
+      ],
+      "kind": "ecommerce",
+      "category": "Rides",
+      "url": "https://www.olacabs.com/",
+      "in_person": true,
+      "pack": "ola"
+    },
+    {
+      "name": "Rapido",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Rides",
+      "url": "https://www.rapido.bike/",
+      "in_person": true,
+      "pack": "rapido"
+    },
+    {
+      "name": "Zomato",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Food delivery",
+      "url": "https://www.zomato.com/",
+      "in_person": true,
+      "pack": "zomato"
+    },
+    {
+      "name": "Swiggy",
+      "aliases": [
+        "instamart",
+        "swiggy instamart"
+      ],
+      "kind": "ecommerce",
+      "category": "Food and grocery delivery",
+      "url": "https://www.swiggy.com/",
+      "in_person": true,
+      "pack": "swiggy"
+    },
+    {
+      "name": "Blinkit",
+      "aliases": [
+        "grofers",
+        "blink it"
+      ],
+      "kind": "ecommerce",
+      "category": "Quick delivery",
+      "url": "https://blinkit.com/",
+      "in_person": true,
+      "pack": "blinkit"
+    },
+    {
+      "name": "Zepto",
+      "aliases": [
+        "zeptonow"
+      ],
+      "kind": "ecommerce",
+      "category": "Quick delivery",
+      "url": "https://www.zepto.com/",
+      "in_person": true,
+      "pack": "zepto"
+    },
+    {
+      "name": "Urban Company",
+      "aliases": [
+        "urbanclap",
+        "uc"
+      ],
+      "kind": "ecommerce",
+      "category": "Home services",
+      "url": "https://www.urbancompany.com/",
+      "in_person": true,
+      "pack": "urbancompany"
+    },
+    {
+      "name": "WhatsApp",
+      "aliases": [
+        "whats app",
+        "wa"
+      ],
+      "kind": "social",
+      "category": "Messaging",
+      "url": "https://www.whatsapp.com/",
+      "grievance": {
+        "email": "grievance_officer_wa@support.whatsapp.com",
+        "url": "https://www.whatsapp.com/",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "YouTube",
+      "aliases": [
+        "yt",
+        "you tube"
+      ],
+      "kind": "social",
+      "category": "Video",
+      "url": "https://www.youtube.com/",
+      "grievance": {
+        "email": "support-in@google.com",
+        "url": "https://www.youtube.com/",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "X (Twitter)",
+      "aliases": [
+        "x",
+        "twitter"
+      ],
+      "kind": "social",
+      "category": "Social media",
+      "url": "https://x.com/",
+      "grievance": {
+        "url": "https://help.x.com/en/rules-and-policies/x-india",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "Snapchat",
+      "aliases": [
+        "snap"
+      ],
+      "kind": "social",
+      "category": "Social media",
+      "url": "https://www.snapchat.com/",
+      "grievance": {
+        "email": "grievance-officer-in@snap.com",
+        "url": "https://www.snapchat.com/",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "ShareChat",
+      "aliases": [
+        "share chat"
+      ],
+      "kind": "social",
+      "category": "Social media",
+      "url": "https://sharechat.com/",
+      "grievance": {
+        "email": "grievance@sharechat.co.in",
+        "url": "https://sharechat.com/",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "Quora",
+      "aliases": [],
+      "kind": "social",
+      "category": "Questions and answers",
+      "url": "https://www.quora.com/",
+      "grievance": {
+        "email": "rgo@quora.com",
+        "url": "https://www.quora.com/",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "JioChat",
+      "aliases": [
+        "jio chat"
+      ],
+      "kind": "social",
+      "category": "Messaging",
+      "url": "https://www.jiochat.com/",
+      "grievance": {
+        "email": "grievance.officer@jio.com",
+        "url": "https://www.jiochat.com/",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "Josh",
+      "aliases": [
+        "josh app"
+      ],
+      "kind": "social",
+      "category": "Short video",
+      "url": "https://myjosh.in/",
+      "grievance": {
+        "email": "grievance.officer@myjosh.in",
+        "url": "https://myjosh.in/",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "Telegram",
+      "aliases": [
+        "tg"
+      ],
+      "kind": "social",
+      "category": "Messaging",
+      "url": "https://telegram.org/",
+      "grievance": {
+        "email": "grievance-in@telegram.org",
+        "url": "https://telegram.org/",
+        "source": "https://gac.gov.in/Home/getSSMIOfficerList"
+      }
+    },
+    {
+      "name": "Threads",
+      "aliases": [],
+      "kind": "social",
+      "category": "Social media",
+      "url": "https://www.threads.net/"
+    },
+    {
+      "name": "Reddit",
+      "aliases": [],
+      "kind": "social",
+      "category": "Social media",
+      "url": "https://www.reddit.com/"
+    },
+    {
+      "name": "Pinterest",
+      "aliases": [],
+      "kind": "social",
+      "category": "Social media",
+      "url": "https://www.pinterest.com/"
+    },
+    {
+      "name": "Discord",
+      "aliases": [],
+      "kind": "social",
+      "category": "Messaging",
+      "url": "https://discord.com/"
+    },
+    {
+      "name": "Signal",
+      "aliases": [],
+      "kind": "social",
+      "category": "Messaging",
+      "url": "https://signal.org/"
+    },
+    {
+      "name": "Truecaller",
+      "aliases": [],
+      "kind": "social",
+      "category": "Calls and messages",
+      "url": "https://www.truecaller.com/"
+    },
+    {
+      "name": "Moj",
+      "aliases": [],
+      "kind": "social",
+      "category": "Short video",
+      "url": "https://mojapp.in/"
+    },
+    {
+      "name": "Tinder",
+      "aliases": [],
+      "kind": "social",
+      "category": "Dating",
+      "url": "https://tinder.com/"
+    },
+    {
+      "name": "Bumble",
+      "aliases": [],
+      "kind": "social",
+      "category": "Dating",
+      "url": "https://bumble.com/"
+    },
+    {
+      "name": "Hinge",
+      "aliases": [],
+      "kind": "social",
+      "category": "Dating",
+      "url": "https://hinge.co/"
+    },
+    {
+      "name": "Battlegrounds Mobile India (BGMI)",
+      "aliases": [
+        "bgmi",
+        "pubg",
+        "battlegrounds"
+      ],
+      "kind": "social",
+      "category": "Online gaming",
+      "url": "https://www.battlegroundsmobileindia.com/"
+    },
+    {
+      "name": "OLX",
+      "aliases": [],
+      "kind": "social",
+      "category": "Classifieds",
+      "url": "https://www.olx.in/"
+    },
+    {
+      "name": "Quikr",
+      "aliases": [],
+      "kind": "social",
+      "category": "Classifieds",
+      "url": "https://www.quikr.com/"
+    },
+    {
+      "name": "Justdial",
+      "aliases": [
+        "just dial"
+      ],
+      "kind": "social",
+      "category": "Local search",
+      "url": "https://www.justdial.com/"
+    },
+    {
+      "name": "Flipkart",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Shopping",
+      "url": "https://www.flipkart.com/",
+      "in_person": false,
+      "grievance": {
+        "email": "grievance.officer@flipkart.com",
+        "url": "https://www.flipkart.com/pages/grievance-redressal-mechanism",
+        "source": "https://www.flipkart.com/pages/grievance-redressal-mechanism"
+      }
+    },
+    {
+      "name": "Amazon",
+      "aliases": [
+        "amazon india",
+        "amazon.in",
+        "amazon fresh"
+      ],
+      "kind": "ecommerce",
+      "category": "Shopping",
+      "url": "https://www.amazon.in/",
+      "in_person": false
+    },
+    {
+      "name": "Myntra",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Shopping",
+      "url": "https://www.myntra.com/",
+      "in_person": false
+    },
+    {
+      "name": "Meesho",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Shopping",
+      "url": "https://www.meesho.com/",
+      "in_person": false
+    },
+    {
+      "name": "AJIO",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Shopping",
+      "url": "https://www.ajio.com/",
+      "in_person": false
+    },
+    {
+      "name": "Nykaa",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Shopping",
+      "url": "https://www.nykaa.com/",
+      "in_person": false
+    },
+    {
+      "name": "JioMart",
+      "aliases": [
+        "jio mart"
+      ],
+      "kind": "ecommerce",
+      "category": "Shopping and grocery",
+      "url": "https://www.jiomart.com/",
+      "in_person": true
+    },
+    {
+      "name": "BigBasket",
+      "aliases": [
+        "big basket",
+        "bb now"
+      ],
+      "kind": "ecommerce",
+      "category": "Grocery delivery",
+      "url": "https://www.bigbasket.com/",
+      "in_person": true
+    },
+    {
+      "name": "Licious",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Food delivery",
+      "url": "https://www.licious.in/",
+      "in_person": true
+    },
+    {
+      "name": "Domino's",
+      "aliases": [
+        "dominos"
+      ],
+      "kind": "ecommerce",
+      "category": "Food delivery",
+      "url": "https://www.dominos.co.in/",
+      "in_person": true
+    },
+    {
+      "name": "Dunzo",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Delivery",
+      "url": "https://www.dunzo.com/",
+      "in_person": true
+    },
+    {
+      "name": "Porter",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Goods transport",
+      "url": "https://porter.in/",
+      "in_person": true
+    },
+    {
+      "name": "inDrive",
+      "aliases": [
+        "indriver",
+        "in drive"
+      ],
+      "kind": "ecommerce",
+      "category": "Rides",
+      "url": "https://indrive.com/",
+      "in_person": true
+    },
+    {
+      "name": "Namma Yatri",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Rides",
+      "url": "https://nammayatri.in/",
+      "in_person": true
+    },
+    {
+      "name": "redBus",
+      "aliases": [
+        "red bus"
+      ],
+      "kind": "ecommerce",
+      "category": "Bus tickets",
+      "url": "https://www.redbus.in/",
+      "in_person": true
+    },
+    {
+      "name": "MakeMyTrip",
+      "aliases": [
+        "make my trip",
+        "mmt"
+      ],
+      "kind": "ecommerce",
+      "category": "Travel",
+      "url": "https://www.makemytrip.com/",
+      "in_person": true
+    },
+    {
+      "name": "Goibibo",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Travel",
+      "url": "https://www.goibibo.com/",
+      "in_person": true
+    },
+    {
+      "name": "OYO",
+      "aliases": [
+        "oyo rooms"
+      ],
+      "kind": "ecommerce",
+      "category": "Hotels",
+      "url": "https://www.oyorooms.com/",
+      "in_person": true
+    },
+    {
+      "name": "Airbnb",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Stays",
+      "url": "https://www.airbnb.co.in/",
+      "in_person": true
+    },
+    {
+      "name": "BookMyShow",
+      "aliases": [
+        "book my show",
+        "bms"
+      ],
+      "kind": "ecommerce",
+      "category": "Tickets",
+      "url": "https://in.bookmyshow.com/",
+      "in_person": true
+    },
+    {
+      "name": "Practo",
+      "aliases": [],
+      "kind": "ecommerce",
+      "category": "Health",
+      "url": "https://www.practo.com/",
+      "in_person": true
+    },
+    {
+      "name": "NoBroker",
+      "aliases": [
+        "no broker"
+      ],
+      "kind": "ecommerce",
+      "category": "Homes and home services",
+      "url": "https://www.nobroker.in/",
+      "in_person": true
+    }
+  ]
+}

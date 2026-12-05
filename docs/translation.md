@@ -8,7 +8,7 @@ Haq works in two layers.
 
 **Built in, offline.** Every page comes in English, Hindi (हिन्दी) and Bengali (বাংলা): the labels and buttons, and also the text the rule packs draw, such as the Report routes, platform rules, law titles and notes, scheme details, documents, how to apply and grievance routes. Names, phone numbers and web addresses stay as they are, and what you type is never changed. Pick a language with the **EN · हि · বা** switch at the top of any page. Nothing is sent anywhere, and the choice is remembered on that device.
 
-**Machine translation, optional.** For another language, or to check a page with a second translation, press **Translate the whole page** (it appears once you pick Hindi or Bengali; the server is set under the ⚙ settings button). Haq sends the page's text to a [LibreTranslate](https://libretranslate.com/) server and shows the result.
+**Machine translation, optional.** For another language, or to check a page with a second translation (see *Reading Haq in any other language* below for the easier option, your browser's own Translate), press **Translate the whole page** (it appears once you pick Hindi or Bengali; the server is set under the ⚙ settings button). Haq sends the page's text to a [LibreTranslate](https://libretranslate.com/) server and shows the result.
 
 ## What is and isn't sent
 
@@ -25,6 +25,21 @@ LibreTranslate is free and open source. You can:
 - **Use libretranslate.com**, which needs an API key.
 
 The hosted Haq only allows `https://libretranslate.com`, so that every connection is encrypted. To use another server, such as a LibreTranslate on your own computer (`http://localhost:5000`) or your own `https://` server, add it to `connect-src` in `app/_headers` and in the `<meta>` tag of each page, then run or deploy your own copy of Haq.
+
+## Reading Haq in any other language
+
+Every page has a small **i** button next to the ⚙ settings button. It explains, in plain words and in English, Hindi and Bengali, the three ways to read Haq in your language:
+
+1. **Hindi and Bengali are built in.** Tap हि or বা at the top. They work without internet, and nothing is sent anywhere.
+2. **For any other language, use your phone's or browser's own Translate.** It is the easiest way and needs no setup:
+   - Chrome on a phone: tap ⋮ at the top right, then **Translate**, and pick your language.
+   - Chrome or Edge on a computer: right-click the page and choose **Translate**.
+   - Safari on iPhone: tap **aA** in the address bar, then **Translate** (where the iPhone offers it).
+
+   The browser's Translate may send the page's text to the company behind the browser, so the i button suggests using it to read and turning it off before typing personal details.
+3. **Haq's own page translation keeps typed details private.** Open ⚙ **Translation settings**, add a LibreTranslate server and its API key, and press **Translate the whole page**. Anything the person typed, or a file name they picked, is left out of what is sent. A key can be bought from [libretranslate.com](https://libretranslate.com/), or someone technical can run a free LibreTranslate server (it is open source).
+
+Whichever way is used, the English text is the reference: if something matters, check the English.
 
 ## How the built-in translation works
 

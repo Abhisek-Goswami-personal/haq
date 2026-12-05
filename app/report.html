@@ -70,8 +70,31 @@
             <select id="platform"></select>
           </label>
           <label class="field" id="app-name-wrap" hidden>Name of the app or website
-            <input id="app-name" placeholder="e.g. Snapchat, X (Twitter), Meesho">
+            <input id="app-name" placeholder="e.g. Snapchat, X (Twitter), Meesho" list="apps-list" autocomplete="off">
           </label>
+          <datalist id="apps-list"></datalist>
+          <p id="app-match" class="app-match" aria-live="polite" hidden></p>
+          <fieldset id="paid-wrap" class="paid-wrap" hidden>
+            <legend id="paid-q">Did you pay for something on this app, such as an order, a ride, a booking or a service?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="paid" value="yes"> <span>Yes, I paid</span></label>
+              <label class="chip"><input type="radio" name="paid" value="no"> <span>No, it's social media, chat or a game</span></label>
+              <label class="chip"><input type="radio" name="paid" value="unsure"> <span>Not sure</span></label>
+            </div>
+          </fieldset>
+          <p id="paid-unsure" class="muted small" data-i18n="anyapp.unsure" hidden>Not sure if you paid? Haq shows the general route. You can change your answer at any time.</p>
+          <details id="any-app-guide" class="any-app-guide" hidden>
+            <summary data-i18n="anyapp.title">How to report on any app, step by step</summary>
+            <ol>
+              <li data-i18n="anyapp.1">Save the proof first: screenshots of the account name or profile, the messages or posts, and the order or booking, with the date and time showing. Copy the profile link if you can.</li>
+              <li data-i18n="anyapp.2">Report it inside the app: open the profile, post, chat, order or booking and tap Report, Help or the ⋯ menu. If you can't find it, try Settings, then Help or Support. Save the ticket or reference number.</li>
+              <li data-i18n="anyapp.3">Find the grievance officer: every app used in India must name a grievance officer for India. Look in the app's Settings, Help, Legal, Terms or Privacy pages, or at the bottom of its website. Big social media apps are also on the government's list at gac.gov.in.</li>
+              <li data-i18n="anyapp.4">Write to the grievance officer: say what happened, when, which account or order, and your ticket number, and attach your evidence pack. Haq prepares this complaint for you to copy.</li>
+              <li data-i18n="anyapp.5">Know the deadlines: social media and messaging apps must reply within 24 hours and resolve your complaint within 7 days. Shopping, ride, delivery and booking apps must reply within 48 hours and resolve it within one month.</li>
+              <li data-i18n="anyapp.6">If the app doesn't help: for social media, appeal to the Grievance Appellate Committee at gac.gov.in within 30 days. For something you paid for, call the National Consumer Helpline on 1915 or complain at consumerhelpline.gov.in.</li>
+              <li data-i18n="anyapp.7">If it is a crime, you don't have to wait for the app: report online abuse, threats, fake profiles or image misuse at cybercrime.gov.in (for money fraud, call 1930 at once), or go to any police station with the FIR information Haq prepares.</li>
+            </ol>
+          </details>
           <div id="platform-card" class="platform-card" aria-live="polite"></div>
           <div id="services-wrap" hidden>
             <h3 class="sub" id="services-q">Which service?</h3>

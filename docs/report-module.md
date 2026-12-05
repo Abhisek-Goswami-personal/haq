@@ -28,6 +28,37 @@ A panel beside the steps (at the top on phones) shows **the laws that may apply*
 | Police | **Download complaint (PDF)**: a signed-ready letter with the facts, the laws that may apply and the list of evidence files. |
 | Helplines | One-tap call buttons: 112, 181 (women), 1098 (children), 14490 (NCW), 1930 (cyber fraud), 1915 (consumer), 15100 (legal aid). |
 
+## Apps without a full Haq pack
+
+Haq can't have full steps for every app, so "Another app or website" still leads somewhere useful.
+
+**1. Search as you type.** The name box suggests apps from a built-in list of about 50 apps used in India (`packs/directory/india.json`). The search runs on the phone, so the name never leaves it. Spaces, capitals and common short names don't matter: "snap chat", "twitter", "insta" or "instamart" all match.
+
+- **Apps with a full pack** (for example "instamart" → Swiggy) use the full steps, rules and roles.
+- **Apps in the list** get their type, the right legal deadline and the official grievance contact where one is published. Contacts for social media apps come from the Government of India's list of grievance officers on gac.gov.in (WhatsApp, YouTube, X, Snapchat, ShareChat, Quora, JioChat, Josh, Telegram). Flipkart's comes from its own grievance page. For other apps, Haq links to the app's own website and says where to look.
+
+**2. One question when Haq doesn't know the app:** "Did you pay for something on this app, such as an order, a ride, a booking or a service?"
+
+| Answer | Route |
+| --- | --- |
+| Yes, I paid | Report in the app, then its grievance officer (reply within 48 hours, resolved within **one month**, Consumer Protection (E-Commerce) Rules 2020), then the **National Consumer Helpline** (1915, consumerhelpline.gov.in) |
+| No, it's social media, chat or a game | Report in the app, then its grievance officer (reply within 24 hours, resolved within **7 days**, IT Rules 2021), then the **Grievance Appellate Committee** (gac.gov.in, within 30 days), and the **National Cyber Crime Reporting Portal** |
+| Not sure | The general route, which can be changed at any time |
+
+Police, the FIR information PDF, helplines, NCW and free legal aid are offered for every app, as always. Haq never guesses an app's own rules, so none are shown for apps without a full pack.
+
+**3. Step-by-step guide in the app.** Under the name box, **How to report on any app, step by step** explains, in English, Hindi and Bengali:
+
+1. Save the proof first: screenshots of the profile, messages or posts, and the order or booking, with date and time; copy the profile link.
+2. Report it inside the app: Report, Help or the ⋯ menu; otherwise Settings → Help or Support. Save the ticket number.
+3. Find the grievance officer: every app used in India must name one. Look in Settings, Help, Legal, Terms or Privacy, or at the bottom of the website. Big social media apps are on gac.gov.in.
+4. Write to the grievance officer with what happened, when, the account or order, the ticket number and the evidence pack (Haq prepares the complaint).
+5. Know the deadlines: 7 days for social media and messaging; one month for shopping, ride, delivery and booking apps.
+6. If the app doesn't help: the Grievance Appellate Committee for social media (within 30 days), or the National Consumer Helpline for something paid for.
+7. If it is a crime, don't wait for the app: cybercrime.gov.in (1930 for money fraud) or any police station.
+
+**4. Ask for the app to be added.** A link opens a new idea on Haq's GitHub Discussions titled "Add app:" followed by the name. Nothing is sent unless the person opens it and posts. The weekly check watches the government list and the grievance pages in the directory.
+
 ## Suggestions from what the person writes
 
 While someone types what happened, Haq reads the words on the device and suggests answers they haven't given yet, with the laws each answer would bring in. For example, "slapped", "थप्पड़" or "চড়" points to physical assault (BNS 115(2), BNS 131); "knife" to a weapon (BNS 118); "hacked my account" to IT Act 66 and 66C. The suggestions appear under the text box and in the laws panel. Nothing changes until the person taps **Yes, add this answer**, which ticks the matching answer, so the routes update as well (for example the 108 ambulance prompt for an injury).

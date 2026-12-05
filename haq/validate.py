@@ -176,6 +176,30 @@ def validate_pack(pack: dict, name: str) -> list[str]:
                     errors.append(f"{name} {sid}: '{f['id']}' needs true or false")
                 elif f["type"] == "number" and not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals):
                     errors.append(f"{name} {sid}: '{f['id']}' needs a number")
+    elif module == "directory":
+        _need(pack, ("apps", "steps", "grievance_text", "grievance_find", "paid_question", "sources"), name, errors)
+        platform_ids = {p.stem for p in (ROOT / "packs" / "platforms").glob("*.json")}
+        seen = {}
+        for app in pack.get("apps", []):
+            where = f"{name} app {app.get('name', '?')}"
+            _need(app, ("name", "kind", "category", "url"), where, errors)
+            if app.get("kind") not in {"social", "ecommerce"}:
+                errors.append(f"{where}: kind must be social or ecommerce")
+            if app.get("url") and not URL.match(app["url"]):
+                errors.append(f"{where}: url must use https")
+            if app.get("pack") and app["pack"] not in platform_ids:
+                errors.append(f"{where}: no platform pack '{app['pack']}'")
+            g = app.get("grievance") or {}
+            if g.get("email") and not EMAIL.match(g["email"]):
+                errors.append(f"{where}: invalid grievance email {g['email']}")
+            for key in ("url", "source"):
+                if g.get(key) and not URL.match(g[key]):
+                    errors.append(f"{where}: grievance {key} must use https")
+            for n in [app.get("name", ""), *app.get("aliases", [])]:
+                k = "".join(ch for ch in n.lower() if ch.isalnum())
+                if k in seen and seen[k] != app.get("name"):
+                    errors.append(f"{where}: '{n}' is also used by {seen[k]}")
+                seen[k] = app.get("name")
     else:
         errors.append(f"{name}: unknown module '{module}'")
     return errors
