@@ -37,7 +37,13 @@ Since 25 May 2026, the transgender certificate is issued after a medical board's
 
 **Try a sample person** fills in a sample person (a delivery worker, a farmer, a new mother, a transgender student, a senior citizen, a salaried taxpayer), and a live counter shows how many schemes fit as you answer.
 
-Every scheme links to its official page and lists the documents to keep ready. For state schemes, Haq links to [myScheme](https://www.myscheme.gov.in/), the government's catalogue of central and state schemes.
+Every scheme card has three parts, each from an official source shown on the card:
+
+- **Documents needed**, as a checklist.
+- **How to apply**, with the official page and helpline.
+- **If something goes wrong**: where to complain first (the scheme's helpline, grievance portal or email, or the bank or office that enrolled you), with a **Source** link. Every card also explains **CPGRAMS** ([pgportal.gov.in](https://pgportal.gov.in/)), the Government of India's free public grievance portal, as the next step if a complaint isn't solved.
+
+The card ends with the official page the scheme details come from. For state schemes, Haq links to [myScheme](https://www.myscheme.gov.in/), the government's catalogue of central and state schemes.
 
 ## How a scheme is written
 
@@ -50,6 +56,14 @@ A scheme in `packs/benefits/india.json` has plain facts and a list of rules. Eac
   "benefit": "A fixed pension of ₹1,000 to ₹5,000 a month from age 60.",
   "url": "https://www.myscheme.gov.in/schemes/apy",
   "source": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+  "documents": ["Aadhaar", "Savings bank or post office account", "Mobile number"],
+  "how": "Ask your bank or post office, or use your bank's app.",
+  "grievance": {
+    "first": "Complain to your bank or post office first. If it isn't solved, lodge it on the Central Grievance Management System (CGMS).",
+    "portal": "https://www.npscra.proteantech.in/nps-grievances-sg.php",
+    "phone": "18002100080",
+    "source": "https://pfrda.org.in/web/pfrda/compliance/grievance"
+  },
   "rules": [
     {"field": "age", "op": "gte", "value": 18, "why": "You must be 18 to 40 to join."},
     {"field": "age", "op": "lte", "value": 40, "why": "You must be 18 to 40 to join."},
@@ -58,6 +72,6 @@ A scheme in `packs/benefits/india.json` has plain facts and a list of rules. Eac
 }
 ```
 
-Tests are `eq`, `ne`, `lt`, `lte`, `gt`, `gte` and `in`. Add `"check"` when a scheme needs something Haq can't test, such as a family list or a document. The validator checks that every rule uses a real question and a valid answer.
+Tests are `eq`, `ne`, `lt`, `lte`, `gt`, `gte` and `in`. Add `"check"` when a scheme needs something Haq can't test, such as a family list or a document. The validator checks that every rule uses a real question and a valid answer, and that a `grievance` has a first step and an `https` source. `grievance.portal`, `phone` and `email` are optional.
 
 Scheme amounts and limits change. Each pack lists its official pages under `watch`, so the weekly source watcher opens an issue when one of them changes.

@@ -86,6 +86,8 @@ def validate_pack(pack: dict, name: str) -> list[str]:
 
         for law in pack.get("laws", []):
             _need(law, ("ref", "title", "when"), f"{name} law {law.get('ref', '?')}", errors)
+            if law.get("source") and not URL.match(law["source"]):
+                errors.append(f"{name} law {law.get('ref')}: source must use https")
             check_when(law.get("when"), f"{name} law {law.get('ref')}")
         for i, note in enumerate(pack.get("notes", [])):
             _need(note, ("when", "text"), f"{name} note {i}", errors)
@@ -142,6 +144,12 @@ def validate_pack(pack: dict, name: str) -> list[str]:
             for key in ("url", "source"):
                 if sc.get(key) and not URL.match(sc[key]):
                     errors.append(f"{name} {sid}: {key} must use https")
+            g = sc.get("grievance")
+            if g is not None:
+                _need(g, ("first", "source"), f"{name} {sid} grievance", errors)
+                for key in ("portal", "source"):
+                    if g.get(key) and not URL.match(g[key]):
+                        errors.append(f"{name} {sid}: grievance {key} must use https")
             for r in sc.get("rules", []):
                 _need(r, ("field", "op", "why"), f"{name} {sid} rule", errors)
                 if r.get("op") not in OPS:

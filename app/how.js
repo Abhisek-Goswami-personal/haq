@@ -239,3 +239,16 @@ function complianceBody(i) {
 }
 
 init();
+
+// "What's new" banner: closing it is remembered on this device only.
+{
+  const KEY = "haq.launch.1.0.1";
+  const box = document.getElementById("launch");
+  let closed = false;
+  try { closed = localStorage.getItem(KEY) === "closed"; } catch { /* storage blocked */ }
+  if (box && closed) box.hidden = true;
+  document.getElementById("launch-x")?.addEventListener("click", () => {
+    box.hidden = true;
+    try { localStorage.setItem(KEY, "closed"); } catch { /* storage blocked */ }
+  });
+}

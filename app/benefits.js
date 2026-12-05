@@ -1,5 +1,6 @@
 // Haq Benefits page. Answers are not stored or sent anywhere.
 import { matchSchemes } from "./benefits-engine.js";
+import { icon } from "./icons.js";
 import { loadPack } from "./common.js";
 import { reviewLabel } from "./engine.js";
 
@@ -60,6 +61,20 @@ function readProfile() {
   return p;
 }
 
+function grievance(g) {
+  if (!g) return "";
+  const bits = [
+    g.portal ? link(g.portal, "Complaint portal") : "",
+    g.phone ? `Call <a href="tel:${esc(g.phone)}">${esc(g.phone)}</a>` : "",
+    g.email ? `Email <a href="mailto:${esc(g.email)}">${esc(g.email)}</a>` : "",
+  ].filter(Boolean).join(" · ");
+  return `<div class="sc-block sc-griev"><h4>${icon("megaphone")} If something goes wrong</h4>
+    <p>${esc(g.first)}</p>${bits ? `<p class="links">${bits}</p>` : ""}
+    ${pack.escalation ? `<p class="muted small">${esc(pack.escalation.text)} ${link(pack.escalation.url, "Open CPGRAMS")}</p>` : ""}
+    <p class="src">Source: ${link(g.source, host(g.source))}</p></div>`;
+}
+function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "official page"; } }
+
 function card(s, extra = "") {
   return `<article class="pack scheme">
     <h3>${esc(s.name)}</h3>
@@ -67,9 +82,13 @@ function card(s, extra = "") {
     <p>${esc(s.benefit)}</p>
     <p><strong>Cost:</strong> ${esc(s.cost)}</p>
     ${extra}
-    <p><strong>Keep ready:</strong> ${s.documents.map(esc).join(", ")}</p>
-    <p><strong>How:</strong> ${esc(s.how)}</p>
-    <p class="links">${link(s.url, "Official page")}${s.phone ? ` · Helpline <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>` : ""}</p>
+    <div class="sc-block"><h4>${icon("doc")} Documents needed</h4>
+      <ul class="sc-docs">${s.documents.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
+    <div class="sc-block"><h4>${icon("pin")} How to apply</h4>
+      <p>${esc(s.how)}</p>
+      <p class="links">${link(s.url, "Official page")}${s.phone ? ` · Helpline <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>` : ""}</p></div>
+    ${grievance(s.grievance)}
+    <p class="src">Scheme details from: ${link(s.source, host(s.source))}</p>
   </article>`;
 }
 

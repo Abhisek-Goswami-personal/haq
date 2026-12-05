@@ -3,7 +3,7 @@
   "name": "Report abuse (India)",
   "module": "report",
   "jurisdiction": "IN",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -135,7 +135,8 @@
           "type:online"
         ]
       },
-      "note": "Rude or abusive words alone may not be enough: the insult must be likely to provoke a breach of peace."
+      "note": "Rude or abusive words alone may not be enough: the insult must be likely to provoke a breach of peace.",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 351",
@@ -145,7 +146,8 @@
         "all": [
           "q:threat"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 296",
@@ -159,7 +161,8 @@
           "type:verbal",
           "type:sexual"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 115(2)",
@@ -170,7 +173,8 @@
           "type:physical",
           "q:injury"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 117(2)",
@@ -180,7 +184,8 @@
         "all": [
           "q:serious_injury"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 118",
@@ -194,7 +199,8 @@
           "type:physical",
           "q:injury"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 131",
@@ -205,7 +211,8 @@
           "type:physical",
           "type:sexual"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 126(2)",
@@ -215,7 +222,8 @@
         "all": [
           "q:restrained"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 356",
@@ -225,7 +233,8 @@
         "all": [
           "q:false_claims"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "IT Act 66E",
@@ -234,7 +243,8 @@
         "all": [
           "q:images"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
     },
     {
       "ref": "IT Act 67",
@@ -247,7 +257,8 @@
           "type:online",
           "place:app"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
     },
     {
       "ref": "BNS 74",
@@ -262,7 +273,8 @@
           "type:physical"
         ]
       },
-      "note": "Applies when force was used with that intent."
+      "note": "Applies when force was used with that intent.",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 75",
@@ -273,7 +285,8 @@
           "victim:woman",
           "type:sexual"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 77",
@@ -284,7 +297,8 @@
           "victim:woman",
           "q:images"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 78",
@@ -295,7 +309,8 @@
           "victim:woman",
           "q:repeated"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "BNS 79",
@@ -310,7 +325,8 @@
           "type:sexual",
           "type:online"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
     },
     {
       "ref": "POCSO 7, 8",
@@ -321,7 +337,8 @@
           "type:sexual"
         ]
       },
-      "note": "POCSO protects every child under 18, of any gender. Anyone who knows of a sexual offence against a child must report it to the police or the Special Juvenile Police Unit (POCSO Section 19)."
+      "note": "POCSO protects every child under 18, of any gender. Anyone who knows of a sexual offence against a child must report it to the police or the Special Juvenile Police Unit (POCSO Section 19).",
+      "source": "https://wcd.nic.in/sites/default/files/POCSO%20Act,%202012.pdf"
     },
     {
       "ref": "POCSO 11, 12",
@@ -334,7 +351,8 @@
           "type:sexual",
           "type:online"
         ]
-      }
+      },
+      "source": "https://wcd.nic.in/sites/default/files/POCSO%20Act,%202012.pdf"
     },
     {
       "ref": "IT Act 67B",
@@ -344,7 +362,8 @@
           "victim:child",
           "q:images"
         ]
-      }
+      },
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
     },
     {
       "ref": "JJ Act 75",
@@ -358,7 +377,8 @@
           "type:verbal"
         ]
       },
-      "note": "Applies when the person has charge of the child, such as a parent, guardian, employer or staff of an institution."
+      "note": "Applies when the person has charge of the child, such as a parent, guardian, employer or staff of an institution.",
+      "source": "https://www.indiacode.nic.in/handle/123456789/2148"
     },
     {
       "ref": "Transgender Persons Act 18(d)",
@@ -368,7 +388,8 @@
           "victim:transgender"
         ]
       },
-      "note": "Punishable with 6 months to 2 years and a fine. Since 25 May 2026 the Act covers a narrower group of people (amended Section 2(k)), and the amendment is being challenged in the Supreme Court. The general laws listed here also apply."
+      "note": "Punishable with 6 months to 2 years and a fine. Since 25 May 2026 the Act covers a narrower group of people (amended Section 2(k)), and the amendment is being challenged in the Supreme Court. The general laws listed here also apply.",
+      "source": "https://www.indiacode.nic.in/bitstream/123456789/13091/1/A2019-40.pdf"
     }
   ],
   "notes": [
@@ -613,6 +634,14 @@
     {
       "title": "NALSA legal aid",
       "url": "https://nalsa.gov.in/"
+    },
+    {
+      "title": "Information Technology Act, 2000 (India Code)",
+      "url": "https://www.indiacode.nic.in/handle/123456789/1999"
+    },
+    {
+      "title": "Juvenile Justice (Care and Protection of Children) Act, 2015 (India Code)",
+      "url": "https://www.indiacode.nic.in/handle/123456789/2148"
     }
   ],
   "watch": [

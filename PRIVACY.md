@@ -20,7 +20,7 @@ Haq does not collect personal data. The app runs entirely in your browser. What 
 
 We process no personal data for our own purposes, so we do not rely on consent, contract or legitimate interests as a legal basis, and we do not process data in our legitimate interests.
 
-Your browser's local storage keeps only your language choice, the translation server address and key if you set them, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
+Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
 
 ## Children
 

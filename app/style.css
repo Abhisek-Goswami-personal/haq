@@ -665,3 +665,56 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
 
 .sos-app h3 .i{width:20px;height:20px;color:var(--good)}
 .sos-app{background:color-mix(in srgb,var(--goodbg) 45%,var(--card))}
+
+/* Demo frame keeps its shape like a video: it never stretches with the content
+   or the screen. Inline: 16:10 on wide screens, a tall phone shape on phones.
+   Full screen: the largest frame of that shape that fits the space. */
+.device-fit{min-width:0;min-height:0}
+.device{display:flex;flex-direction:column;aspect-ratio:16/10}
+.device .how-panel{flex:1;min-height:0!important;overflow:auto;overscroll-behavior:contain}
+@media (max-width:720px){.device{aspect-ratio:9/14}}
+.how.theater .device-fit{container-type:size;height:100%;display:grid;place-items:center}
+.how.theater .device{--r:1.6;aspect-ratio:16/10;height:auto;width:min(100cqw,calc(100cqh * var(--r)))}
+@media (orientation:portrait){.how.theater .device{--r:.5625;aspect-ratio:9/16}}
+@media (orientation:portrait) and (min-width:721px){.how.theater .device{--r:.75;aspect-ratio:3/4}}
+@media (max-width:720px),(max-height:520px){.how.theater .device{aspect-ratio:auto;width:100%;height:100%}}
+
+/* 1.0.1 "What's new" banner */
+.launch{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:14px 22px;align-items:center;margin:16px 0 6px;padding:18px 52px 18px 20px;border-radius:22px;
+  background:linear-gradient(135deg,color-mix(in srgb,#ff2e7e 10%,var(--card)),color-mix(in srgb,#06222e 6%,var(--card)));border:1px solid color-mix(in srgb,#ff2e7e 25%,var(--line));box-shadow:var(--shadow-lift)}
+.launch[hidden]{display:none}
+.launch-tag{display:inline-flex;align-items:center;gap:6px;align-self:start;white-space:nowrap;font-size:12.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:999px;padding:6px 12px}
+.launch-tag .i{width:14px;height:14px}
+.launch h2{font-size:clamp(18px,2.2vw,22px);margin:0 0 6px}
+.launch ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14.5px;color:var(--soft)}
+.launch ul b{color:var(--ink)}
+.launch-act{display:flex;flex-direction:column;gap:8px}
+.launch-x{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer}
+.launch-x .i{width:16px;height:16px}
+@media (max-width:720px){.launch{grid-template-columns:1fr;padding:16px 48px 16px 16px}.launch-act{flex-direction:row;flex-wrap:wrap}}
+
+/* Laws you choose, with their sources; scheme details */
+.lawbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bg) 70%,var(--card));border:1px solid var(--line)}
+.lawbar p{margin:0}
+.lawbar-btns{display:flex;gap:8px}
+.src{margin:4px 0 0 30px;font-size:12.5px;color:var(--soft)}
+.src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.scheme .src{margin-left:0}
+.sc-block{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.sc-block h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px}
+.sc-block h4 .i{width:18px;height:18px;color:#c2185b}
+.sc-block p{margin:4px 0}
+.sc-docs{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.sc-docs li{position:relative;padding-left:24px}
+.sc-docs li::before{content:"";position:absolute;left:2px;top:.35em;width:13px;height:13px;border-radius:4px;border:2px solid color-mix(in srgb,#c2185b 60%,var(--line))}
+.sc-griev{background:color-mix(in srgb,#ff2e7e 4%,transparent);border-radius:12px;padding:12px;border-top:0;margin-top:14px}
+
+/* FAQ */
+.faq{margin:28px 0}
+.faq-q{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:8px 0;padding:0 16px}
+.faq-q summary{cursor:pointer;padding:14px 0;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq-q summary::-webkit-details-marker{display:none}
+.faq-q summary::after{content:"+";font-weight:700;color:#c2185b}
+.faq-q[open] summary::after{content:"–"}
+.faq-q p{margin:0 0 14px;color:var(--soft)}
+.launch-tag{justify-self:start}

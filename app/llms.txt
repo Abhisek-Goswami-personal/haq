@@ -1,0 +1,26 @@
+# Haq
+
+> Haq (हक़, "right" in Hindi) is a free, private web app for India by Abhisek Goswami. It helps people turn what happened into the laws that may apply and where to complain, get help in an emergency, find government schemes, and check privacy notices. It gives legal information, not legal advice. Everything runs on the user's device: no sign-up, no tracking, no ads, and Haq never sends anything for the user.
+
+Version 1.0.1 (December 2026). Languages: English, Hindi, Bengali. Source: https://github.com/Abhisek-Goswami-personal/haq (public, all rights reserved).
+
+## Modules
+
+- [Report](https://haq.abhisek-goswami.com/report): abuse in person or on an app (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato). Shows laws that may apply (BNS, IT Act, POCSO, JJ Act, Transgender Persons Act), each with its official source; the user reads and ticks the ones that fit. Gives the route: platform grievance officer and deadline (social media 7 days; ride and delivery apps one month), cyber crime portal, NCW, police, helplines, and ready complaints by email, portal or PDF.
+- [SOS](https://haq.abhisek-goswami.com/report#sos): when it is happening now. Call 112 in one tap, share live location only if the user agrees, and send a prepared message to a trusted contact through the phone's own apps. Recommends the Government's 112 India app.
+- [Benefits](https://haq.abhisek-goswami.com/benefits): 14 central government schemes (e-Shram, PM-SYM, APY, PMJJBY, PMSBY, PM-JAY, Ayushman Vay Vandana, PM-KISAN, PMMVY, NSP, transgender certificate, AB PM-JAY TG Plus, SMILE scholarship, Garima Greh), with documents needed, how to apply, and the grievance route, plus CPGRAMS for escalation.
+- [Privacy check](https://haq.abhisek-goswami.com/compliance): checks a privacy notice against GDPR Article 13 and India's DPDP Act 2023 and Rules 2025, and suggests fixes.
+
+## Key facts
+
+- Emergency: 112. Women: 181. Children: 1098. Ambulance: 108. Cyber fraud: 1930. Free legal aid (NALSA): 15100.
+- Only the police and courts decide what an offence is.
+- Rule packs list their official sources and review status; they are community drafts, not yet reviewed by a lawyer.
+
+## Documentation
+
+- [Overview](https://abhisek-goswami.com/haq/overview/)
+- [Report module](https://abhisek-goswami.com/haq/report-module/)
+- [Benefits module](https://abhisek-goswami.com/haq/benefits/)
+- [Rule packs and reviews](https://abhisek-goswami.com/haq/rule-packs/)
+- [Privacy notice](https://haq.abhisek-goswami.com/privacy)

@@ -3,7 +3,7 @@
   "name": "Government schemes (India, central)",
   "module": "benefits",
   "region": "IN",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -181,7 +181,13 @@
           "value": "recent",
           "why": "Income tax payers cannot register."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Call the e-Shram helpdesk (daily, 9 am to 6 pm), or raise a grievance on the e-Shram grievance portal.",
+        "portal": "https://gms.eshram.gov.in/",
+        "phone": "14434",
+        "source": "https://eshram.gov.in/grievance"
+      }
     },
     {
       "id": "pm-sym",
@@ -237,7 +243,13 @@
           "value": "recent",
           "why": "Income tax payers cannot join."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Call the helpline, or use the grievance section on the Maandhan portal.",
+        "portal": "https://maandhan.in/",
+        "phone": "14434",
+        "source": "https://www.india.gov.in/spotlight/pradhanmantri-shram-yogi-maan-dhan-pm-sym-pension-scheme-unorganised-workers"
+      }
     },
     {
       "id": "apy",
@@ -278,7 +290,13 @@
           "value": "never",
           "why": "Since 1 October 2022, anyone who is or has been an income tax payer cannot join."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Complain to your bank or post office first. If it isn't solved, lodge it on the Central Grievance Management System (CGMS). After that, you can appeal to the PFRDA Ombudsman.",
+        "portal": "https://www.npscra.proteantech.in/nps-grievances-sg.php",
+        "phone": "18002100080",
+        "source": "https://pfrda.org.in/web/pfrda/compliance/grievance"
+      }
     },
     {
       "id": "pmjjby",
@@ -312,7 +330,11 @@
           "value": true,
           "why": "You need a savings bank or post office account."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Ask the grievance or nodal officer at the bank branch where you enrolled. For a claim, get the claim reference number in writing.",
+        "source": "https://centralbank.bank.in/en/customer_care"
+      }
     },
     {
       "id": "pmsby",
@@ -346,7 +368,11 @@
           "value": true,
           "why": "You need a savings bank or post office account."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Ask the grievance or nodal officer at the bank branch where you enrolled. For a claim, get the claim reference number in writing.",
+        "source": "https://centralbank.bank.in/en/customer_care"
+      }
     },
     {
       "id": "vay-vandana",
@@ -368,7 +394,13 @@
           "value": 70,
           "why": "It is for people aged 70 and above."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Call 14555, or lodge a complaint on the Central Grievance Redressal Management System (CGRMS). If it isn't solved, it goes to the District and then the State Grievance Redressal Committee.",
+        "portal": "https://cgrms.pmjay.gov.in/GRMS/loginnew.htm",
+        "phone": "14555",
+        "source": "https://nha.gov.in/img/resources/OM-Grievance-Redressal-Guideline-Dec-2021.pdf"
+      }
     },
     {
       "id": "pm-jay",
@@ -392,7 +424,13 @@
           "value": 70,
           "why": "At 70 and above, see the Vay Vandana card instead."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Call 14555, or lodge a complaint on the Central Grievance Redressal Management System (CGRMS). If it isn't solved, it goes to the District and then the State Grievance Redressal Committee.",
+        "portal": "https://cgrms.pmjay.gov.in/GRMS/loginnew.htm",
+        "phone": "14555",
+        "source": "https://nha.gov.in/img/resources/OM-Grievance-Redressal-Guideline-Dec-2021.pdf"
+      }
     },
     {
       "id": "pm-kisan",
@@ -422,7 +460,14 @@
           "value": "recent",
           "why": "Anyone who paid income tax in the last assessment year is excluded."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Raise a query on the PM-KISAN grievance page with your Aadhaar, account or mobile number, or call the helpline.",
+        "portal": "https://pmkisan.gov.in/Grievance.aspx",
+        "phone": "155261",
+        "email": "pmkisan-ict@gov.in",
+        "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251120700401.pdf"
+      }
     },
     {
       "id": "pmmvy",
@@ -452,7 +497,12 @@
           "value": true,
           "why": "It is for pregnant women and new mothers."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Call the POSHAN and PMMVY helpline 1515 (earlier 14408), or ask your Anganwadi worker.",
+        "phone": "1515",
+        "source": "https://www.lokmattimes.com/health/centre-announces-new-helpline-number-for-poshan-pmmvy-schemes/amp"
+      }
     },
     {
       "id": "nsp",
@@ -476,7 +526,14 @@
           "value": "student",
           "why": "It is for students."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Call or email the NSP helpdesk (8 am to 8 pm). For verification or payment problems, write to the grievance officer of the ministry that runs your scholarship.",
+        "portal": "https://scholarships.gov.in/public/nodalOfficersList/grievance_redressal_officer.pdf",
+        "phone": "01206619540",
+        "email": "helpdesk@nsp.gov.in",
+        "source": "https://scholarships.gov.in/terms-conditions"
+      }
     },
     {
       "id": "tg-certificate",
@@ -500,7 +557,12 @@
           "value": "transgender",
           "why": "It is for transgender persons."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Use the grievance option on the National Portal for Transgender Persons, for example if your application is delayed.",
+        "portal": "https://transgender.dosje.gov.in/",
+        "source": "https://devmosje.negd.in/?p=28486"
+      }
     },
     {
       "id": "ab-tg-plus",
@@ -523,7 +585,12 @@
           "value": "transgender",
           "why": "It is for transgender persons."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Use the grievance option on the National Portal for Transgender Persons, for example if your application is delayed.",
+        "portal": "https://transgender.dosje.gov.in/",
+        "source": "https://devmosje.negd.in/?p=28486"
+      }
     },
     {
       "id": "smile-scholarship",
@@ -554,7 +621,12 @@
           "value": "student",
           "why": "It is for students."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Use the grievance option on the National Portal for Transgender Persons, for example if your application is delayed.",
+        "portal": "https://transgender.dosje.gov.in/",
+        "source": "https://devmosje.negd.in/?p=28486"
+      }
     },
     {
       "id": "garima-greh",
@@ -576,7 +648,12 @@
           "value": "transgender",
           "why": "It is for transgender persons."
         }
-      ]
+      ],
+      "grievance": {
+        "first": "Speak to the Garima Greh first. If it isn't solved, complain to the Ministry of Social Justice and Empowerment on CPGRAMS.",
+        "portal": "https://pgportal.gov.in/",
+        "source": "https://pgportal.gov.in/Home/"
+      }
     }
   ],
   "sources": [
@@ -587,6 +664,22 @@
     {
       "title": "PIB: welfare of transgender persons (SMILE, Ayushman Bharat TG Plus, Garima Greh), April 2026",
       "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026420851801.pdf"
+    },
+    {
+      "title": "CPGRAMS, public grievance portal (DARPG)",
+      "url": "https://pgportal.gov.in/"
+    },
+    {
+      "title": "PM-JAY grievance redressal guidelines (NHA)",
+      "url": "https://nha.gov.in/img/resources/OM-Grievance-Redressal-Guideline-Dec-2021.pdf"
+    },
+    {
+      "title": "e-Shram grievance (Ministry of Labour)",
+      "url": "https://eshram.gov.in/grievance"
+    },
+    {
+      "title": "PFRDA grievance redressal",
+      "url": "https://pfrda.org.in/web/pfrda/compliance/grievance"
     }
   ],
   "watch": [
@@ -678,5 +771,11 @@
         "mother": false
       }
     }
-  ]
+  ],
+  "escalation": {
+    "title": "Still not solved?",
+    "text": "Lodge a complaint on CPGRAMS, the Government of India's public grievance portal. It reaches every central ministry and state, is free, and gives you a number to track it. Grievances should be resolved within 30 days.",
+    "url": "https://pgportal.gov.in/",
+    "source": "https://mib.gov.in/sites/default/files/Grievance%20Redressal%20Mechanism.pdf"
+  }
 }

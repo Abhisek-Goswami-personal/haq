@@ -59,3 +59,17 @@ python3 scripts/privacy_page.py
 ```
 
 This rebuilds `app/privacy.html` and re-runs Haq's own GDPR and DPDP checks, printing the result at the bottom of the page. The tests also check `PRIVACY.md` on every push, so a notice that loses a required item fails the build.
+
+## Search and AI assistants
+
+The site helps search engines and AI assistants describe Haq correctly. None of this changes the security headers.
+
+| File | What it does |
+|---|---|
+| `app/robots.txt` | Lets every crawler in and points to the sitemap. |
+| `app/sitemap.xml` | Lists the public pages. Update `lastmod` when a page changes. |
+| `app/llms.txt` | A short plain-text summary of Haq, its modules and key facts, for AI assistants. |
+| Structured data | The home page has `WebSite`, `WebApplication` and `FAQPage` data (JSON-LD), and each module page has a breadcrumb. JSON-LD is data, not a script, so the strict Content Security Policy is unchanged. |
+| Share tags | Every page has Open Graph tags and `share.jpg` (1200×630), so links show a picture card. |
+
+The home page's **Questions people ask** section and the `FAQPage` data hold the same text: change both together.

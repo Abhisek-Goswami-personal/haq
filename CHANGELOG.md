@@ -18,6 +18,11 @@
 - **SOS: "Is it happening right now?"** A red card at the top of Report (and "Open SOS" in the emergency strip on Report and Home) opens a full-screen SOS screen: a big **Call 112** button, live location only after the person taps "Yes, use my location", and one-tap **Call**, **Text my location**, **WhatsApp** or **Share** for someone they trust, with the message ready. Nothing is called or sent without the person's tap; the contact is remembered only if they tick the box. "I'm safe now" carries the location into the report.
 - SOS also recommends installing the Government of India's **112 India** app in advance, for automatic alerts.
 - Privacy notice: covers the optional remembered SOS contact and messages sent from the SOS screen (still 12/12 GDPR, 7/7 DPDP).
+- **You choose the laws.** On the route page every law shows a **Source** link to its official text. Nothing is ticked at first: read each one and tick what fits, or use **Select all** and **Clear**.
+- **Schemes:** every card now shows **Documents needed** as a checklist, **How to apply**, and **If something goes wrong** with the scheme's own grievance route and its source, plus CPGRAMS as the next step.
+- **What's new banner** on the home page for 1.0.1 (closing it is remembered on your device only).
+- **Demo player keeps its shape:** a 16:10 frame on laptops and tablets, a frame that fits the screen on phones, and content that scrolls inside instead of stretching it.
+- **Search and AI assistants:** clearer titles, canonical links, `robots.txt`, `sitemap.xml`, `llms.txt`, structured data (WebApplication, FAQ, breadcrumbs) and a **Questions people ask** section on the home page.
 - **Share preview:** links to Haq now show a picture card (1200×630) with the title and description on WhatsApp, LinkedIn, X and others.
 - No security settings changed.
 

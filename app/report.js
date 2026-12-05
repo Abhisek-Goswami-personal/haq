@@ -491,7 +491,7 @@ $("go").addEventListener("click", () => {
   for (const n of [1, 2, 6]) if (!validate(n)) { if (n !== 6) goTo(n); return showError($("error").textContent); }
   const report = buildReport({ pack, platform: platform(), place: place(), types: checked("type"), victims: checked("victim"), answers: answers(), service: service() });
   const d = details();
-  last = { report, details: d, chosen: new Set(report.laws.map((l) => l.ref)), custom: [] };
+  last = { report, details: d, chosen: new Set(), custom: [] };
   regen();
   $("form").hidden = true;
   $("result").hidden = false;
@@ -526,16 +526,24 @@ function regen() {
   window.scrollTo(0, y);
 }
 
+function lawSourceName(u) {
+  const s = (pack.sources || []).find((x) => x.url === u);
+  return s ? s.title : "official text";
+}
 function lawRow(l, on) {
   return `<li><label class="lawpick"><input type="checkbox" data-law="${esc(l.ref)}"${on ? " checked" : ""}>
-    <span><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(earlier ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</span></label></li>`;
+    <span><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(earlier ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</span></label>
+    ${l.source ? `<p class="src">Source: ${link(l.source, lawSourceName(l.source))}</p>` : ""}</li>`;
 }
 
 function render({ report, drafts: dr }) {
   const matched = new Set(report.laws.map((l) => l.ref));
   const lawItems = report.laws.map((l) => lawRow(l, last.chosen.has(l.ref))).join("");
   const more = pack.laws.filter((l) => !matched.has(l.ref));
+  const picked = report.laws.filter((l) => last.chosen.has(l.ref)).length;
   const lawPicker = `
+    <div class="lawbar"><p class="small"><strong>Read each law, then tick the ones that fit what happened.</strong> ${picked} of ${report.laws.length} ticked.</p>
+      ${report.laws.length ? `<span class="lawbar-btns"><button type="button" class="btn ghost small" id="laws-all">Select all</button><button type="button" class="btn ghost small" id="laws-none">Clear</button></span>` : ""}</div>
     ${lawItems ? `<ul class="lawlist">${lawItems}</ul>` : "<p>No specific section matched your answers. You can add one below.</p>"}
     ${last.custom.length ? `<ul class="lawlist">${last.custom.map((t, i) => `<li><label class="lawpick"><input type="checkbox" checked data-custom="${i}"><span>${esc(t)} <span class="muted">(added by you)</span></span></label></li>`).join("")}</ul>` : ""}
     <details class="morelaws"><summary>Add other laws (optional)</summary>
@@ -588,6 +596,8 @@ function render({ report, drafts: dr }) {
     if (open) $("out").querySelector(".morelaws").open = true;
   }));
   $("out").querySelectorAll("[data-custom]").forEach((c) => c.addEventListener("change", () => { last.custom.splice(Number(c.dataset.custom), 1); regen(); }));
+  $("laws-all")?.addEventListener("click", () => { report.laws.forEach((l) => last.chosen.add(l.ref)); regen(); });
+  $("laws-none")?.addEventListener("click", () => { last.chosen.clear(); regen(); });
   $("add-law").addEventListener("click", () => {
     const t = $("custom-law").value.trim();
     if (!t) return;
