@@ -164,3 +164,13 @@ test("drafts use only the laws the person chose, plus their own", () => {
 
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll report tests passed.");
 process.exit(failed ? 1 : 0);
+
+// Location record text used in complaints and the evidence pack
+{
+  const { locationText } = await import("../app/report-engine.js");
+  const gps = locationText({ lat: 22.5867, lng: 88.4171, accuracy: 9.4, capturedAt: "2026-12-05T03:24:37.004Z", method: "gps" });
+  if (!gps.includes("accurate to about 9 m") || !gps.includes("recorded 2026-12-05T03:24:37.004Z by device GPS")) throw new Error("GPS location text: " + gps);
+  const city = locationText({ lat: 23.83, lng: 91.29, method: "city" });
+  if (!city.includes("approximate town centre")) throw new Error("City location text: " + city);
+  console.log("ok - location record text");
+}

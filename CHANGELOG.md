@@ -8,6 +8,9 @@
 - Schemes: links such as `benefits.html#example=farmer` open a sample person. Report and Schemes also react when the link changes, and Start over clears it.
 - Look and feel: softer shadows, press and hover effects, smooth step transitions. Turned off for people who ask their device for reduced motion.
 - Fix: status pills on the Privacy check page show green, orange and red again instead of all pink.
+- Report: **live location record** for in-person incidents. One tap follows the device's GPS until it is accurate (or 25 seconds), then records the position, accuracy, altitude if known, the exact time (local and UTC), the nearest town and a SHA-256 fingerprint of the record. It goes into the complaints and evidence pack only if the person sends them.
+- Report: a **Town or city** box that suggests from a built-in list of 127 Indian cities and towns as you type, all on the device. Picking one adds the town's approximate centre if there is no GPS or Maps location yet.
+- Report: **urgent help the moment it matters**. Turning on "Is anyone in danger right now?" opens a full-screen prompt to call 112 (with 181 and 1098); turning on "Was anyone injured?" opens one for a 108 ambulance and asks for a medical report. A red banner with call links stays at the top while either is on.
 - No security settings changed.
 
 ## 1.0.0: first stable release (2026-12-04)

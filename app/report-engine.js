@@ -161,8 +161,18 @@ export const mapsLink = ({ lat, lng }) => `https://www.google.com/maps/search/?a
 
 const line = (label, value) => (value ? `${label}: ${value}\n` : "");
 
+// "22.572600, 88.363900, accurate to about 12 m, recorded 2026-12-05T03:25:10.000Z by device GPS"
+export function locationText(c) {
+  if (!c) return "";
+  let t = `${c.lat.toFixed(6)}, ${c.lng.toFixed(6)}`;
+  if (c.method === "city") return `${t} (approximate town centre)`;
+  if (c.accuracy) t += `, accurate to about ${Math.round(c.accuracy)} m`;
+  if (c.capturedAt) t += `, recorded ${c.capturedAt}${c.method === "gps" ? " by device GPS" : ""}`;
+  return t;
+}
+
 function facts(report, d) {
-  const loc = d.coords ? `${d.coords.lat.toFixed(6)}, ${d.coords.lng.toFixed(6)} (${mapsLink(d.coords)})` : "";
+  const loc = d.coords ? `${locationText(d.coords)} (${mapsLink(d.coords)})${d.coords.fingerprint ? `; location record fingerprint (SHA-256): ${d.coords.fingerprint}` : ""}` : "";
   return (
     line("Date and time", [d.date, d.time].filter(Boolean).join(" ")) +
     line("Place", d.place) +

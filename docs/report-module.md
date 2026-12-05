@@ -55,3 +55,20 @@ Grievance contacts come from the Government of India's list on gac.gov.in where 
 ## Evidence in court
 
 Screenshots and chats are accepted in court with a certificate under Section 63 of the Bharatiya Sakshya Adhiniyam (BSA), which replaced Section 65B of the Evidence Act. The evidence pack lists every file with its SHA-256 fingerprint, so anyone can check later that a file was not changed.
+
+## Location, for in-person incidents
+
+Location is optional and never leaves the device unless the person sends a complaint that includes it.
+
+- **Use my live location** follows the device's GPS for up to 25 seconds, stopping early once it is accurate to 15 m. It records the position, accuracy, altitude if the phone gives it, the exact time (local and UTC), the nearest town, and a SHA-256 fingerprint of the record, so the person can show later that it was not changed. This is most useful if they are still where it happened.
+- **Town or city** suggests from a built-in list of Indian cities and towns (`app/places-in.js`) as you type. Nothing is looked up online. If there is no GPS or Maps location yet, choosing a town adds its approximate centre, clearly marked as approximate.
+- **Paste a Google Maps link or coordinates** still works, for a place the person is not at now.
+
+## Urgent help
+
+Two quick questions trigger an immediate prompt, before anything else:
+
+- **Is anyone in danger right now?** opens a full-screen prompt to call **112**, with the women (181) and child (1098) helplines.
+- **Was anyone injured?** opens a prompt to call **108** for a free ambulance, or 112, and reminds the person to ask the doctor for a medical report.
+
+While either is on, a red banner with call links stays at the top of the page. Haq never calls or messages anyone itself: the buttons open the phone's dialler.

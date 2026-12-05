@@ -30,6 +30,7 @@
 </header>
 
 <main class="wrap wizard" id="form">
+  <div id="urgent" class="urgent" role="alert" hidden></div>
   <nav class="stepper" aria-label="Steps">
     <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
     <ol id="step-nav"></ol>
@@ -60,17 +61,27 @@
         <div id="location-wrap" class="location" hidden>
           <h3 class="sub">Where exactly? <span class="opt">optional</span></h3>
           <p class="muted">Your location stays on this device. It is only added to the complaints you choose to send.</p>
-          <div class="row">
-            <button type="button" class="btn ghost" id="locate">📍 Use my current location</button>
-            <span id="locate-msg" class="muted" aria-live="polite"></span>
+          <div class="loc-live">
+            <button type="button" class="btn primary" id="locate"><span aria-hidden="true">📍</span> <span id="locate-label">Use my live location</span></button>
+            <p class="muted small">Best if you are still where it happened. Haq records the position, how accurate it is and the exact time, which helps an investigation.</p>
+            <div id="loc-meter" class="loc-meter" hidden><span class="loc-pulse" aria-hidden="true"></span><span id="locate-msg" aria-live="polite"></span></div>
           </div>
-          <label class="field">Or paste a Google Maps link, or coordinates
-            <input id="maps-link" placeholder="e.g. https://www.google.com/maps/@22.5726,88.3639,17z or 22.5726, 88.3639">
-          </label>
+          <div id="loc-record" class="loc-record" hidden></div>
+          <div class="grid">
+            <label class="field">Town or city
+              <input id="d-city" list="places-list" autocomplete="off" placeholder="Start typing, e.g. Kolkata">
+            </label>
+            <label class="field">Address or landmark
+              <input id="d-place" placeholder="e.g. Outside Gate 2, Salt Lake Stadium">
+            </label>
+          </div>
+          <datalist id="places-list"></datalist>
+          <details class="more-loc"><summary>Paste a Google Maps link or coordinates instead</summary>
+            <label class="field">Google Maps link or coordinates
+              <input id="maps-link" placeholder="e.g. https://www.google.com/maps/@22.5726,88.3639,17z or 22.5726, 88.3639">
+            </label>
+          </details>
           <p id="coords" class="coords" aria-live="polite"></p>
-          <label class="field">Address or landmark
-            <input id="d-place" placeholder="e.g. Outside Gate 2, Salt Lake Stadium, Kolkata">
-          </label>
         </div>
       </section>
 
@@ -190,6 +201,10 @@
   <p>Haq is free to use. © 2026 Abhisek Goswami, all rights reserved. <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">Source and rule packs on GitHub</a> · <a href="community.html">Community</a> · <a href="privacy.html">Privacy</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="report.js"></script>
+<dialog id="alert-dialog" class="alert-dialog" aria-labelledby="alert-title">
+  <div id="alert-body"></div>
+  <button type="button" class="btn ghost" id="alert-close">I'm safe for now, continue</button>
+</dialog>
 <script type="module" src="common.js"></script>
 </body>
 </html>

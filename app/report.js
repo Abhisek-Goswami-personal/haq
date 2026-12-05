@@ -1,6 +1,7 @@
 // Haq Report page (v0.4): a step-by-step flow with a live law panel.
 // Nothing typed or added here is stored or sent anywhere.
-import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, EXAMPLES } from "./report-engine.js";
+import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, locationText, EXAMPLES } from "./report-engine.js";
+import { PLACES } from "./places-in.js";
 import { loadPack, sha256 } from "./common.js";
 import { reviewLabel } from "./engine.js";
 
@@ -57,6 +58,13 @@ async function init() {
   $("next").addEventListener("click", () => validate(step) && goTo(step + 1));
   $("back").addEventListener("click", () => goTo(step - 1));
   $("locate").addEventListener("click", locate);
+  $("places-list").innerHTML = PLACES.map(([n, st]) => `<option value="${esc(n)}, ${esc(st)}"></option>`).join("");
+  $("d-city").addEventListener("change", cityPicked);
+  $("questions").addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.name === "q" && t.checked && URGENT[t.value]) showAlert(t.value);
+  });
+  $("alert-close").addEventListener("click", () => $("alert-dialog").close());
   $("example").addEventListener("change", () => $("example").value && loadExample($("example").value));
   $("clear-all").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
   $("edit").addEventListener("click", () => { $("result").hidden = true; $("form").hidden = false; goTo(6); });
@@ -90,6 +98,7 @@ function refresh() {
   $("affected-wrap").hidden = !checked("victim").includes("other");
   $("app-name-wrap").hidden = platformId() !== "other";
   document.querySelectorAll("[data-only-if]").forEach((el) => { el.hidden = !document.querySelector(`input[name="q"][value="${el.dataset.onlyIf}"]`).checked; });
+  updateUrgent();
   $("lawyer-wrap").hidden = checked("reviewer")[0] !== "lawyer";
   renderPlatformCard(plat);
   renderLive();
@@ -169,7 +178,7 @@ function renderSummary() {
   const row = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : "");
   $("summary").innerHTML = `<dl>
     ${row("Where", place() === "app" ? (plat ? plat.short_name : $("app-name").value || "Another app or website") + (plat?.services ? ` (${plat.services[service()]?.label})` : "") : "In person")}
-    ${row("Location", [$("d-place").value, coords && `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`].filter(Boolean).join(" · "))}
+    ${row("Location", [[$("d-place").value, $("d-city").value].filter(Boolean).join(", "), coords && locationText(coords)].filter(Boolean).join(" · "))}
     ${row("What happened", typeLabels.join(", "))}
     ${row("The person is", affectedText())}
     ${row("Confirmed", yes.join(" · "))}
@@ -185,31 +194,136 @@ function affectedText() {
 }
 
 // ---------- Location ----------
+// Everything here runs on the device: the browser's own GPS, and a built-in
+// list of places. Nothing is looked up online.
+let watchId = null, watchTimer = null, best = null;
+
 function setCoords(c, source) {
   coords = c;
-  $("coords").innerHTML = c
+  $("coords").innerHTML = c && c.method !== "gps"
     ? `📍 ${c.lat.toFixed(6)}, ${c.lng.toFixed(6)} <span class="muted">(${esc(source)})</span> · ${link(mapsLink(c), "Open in Google Maps")}`
     : "";
+  if (!c || c.method !== "gps") $("loc-record").hidden = true;
+}
+
+const km = (a, b) => {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+function nearestPlace(c) {
+  let bestP = null, d = Infinity;
+  for (const [n, st, lat, lng] of PLACES) { const x = km(c, { lat, lng }); if (x < d) { d = x; bestP = { name: n, state: st, km: x }; } }
+  return bestP;
+}
+
+function cityPicked() {
+  const v = $("d-city").value.trim().toLowerCase();
+  const hit = PLACES.find(([n, st]) => `${n}, ${st}`.toLowerCase() === v || n.toLowerCase() === v);
+  if (!hit || (coords && (coords.method === "gps" || coords.method === "link"))) return;
+  setCoords({ lat: hit[2], lng: hit[3], method: "city" }, `approximate centre of ${hit[0]}; use your live location or a Maps link for the exact spot`);
+}
+
+async function renderRecord(c) {
+  const near = nearestPlace(c);
+  if (near && near.km < 40 && !$("d-city").value) $("d-city").value = `${near.name}, ${near.state}`;
+  const when = new Date(c.capturedAt);
+  const canonical = JSON.stringify({ lat: c.lat, lng: c.lng, accuracy_m: Math.round(c.accuracy), captured_at: c.capturedAt, method: "device GPS" });
+  c.fingerprint = await sha256(new TextEncoder().encode(canonical));
+  if (coords !== c) return;
+  $("loc-record").innerHTML = `
+    <p class="lr-head"><span aria-hidden="true">🛰️</span> <strong>Location record</strong> <span class="pill soft">device GPS</span></p>
+    <dl>
+      <dt>Position</dt><dd>${c.lat.toFixed(6)}, ${c.lng.toFixed(6)} · ${link(mapsLink(c), "Open in Google Maps")}</dd>
+      <dt>Accuracy</dt><dd>about ${Math.round(c.accuracy)} m${c.altitude != null ? ` · altitude ${Math.round(c.altitude)} m` : ""}</dd>
+      <dt>Recorded</dt><dd>${esc(when.toLocaleString())} <span class="muted">(${esc(c.capturedAt)})</span></dd>
+      ${near ? `<dt>Near</dt><dd>${esc(near.name)}, ${esc(near.state)} <span class="muted">(${near.km < 1 ? "under 1" : Math.round(near.km)} km from the town centre)</span></dd>` : ""}
+      <dt>Fingerprint</dt><dd><code>${esc(c.fingerprint)}</code></dd>
+    </dl>
+    <p class="muted small">The fingerprint lets you show later that this record was not changed. It goes into your complaints and evidence pack only if you send them.</p>`;
+  $("loc-record").hidden = false;
+}
+
+function fromPosition(pos) {
+  const c = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy, altitude: pos.coords.altitude, capturedAt: new Date(pos.timestamp || Date.now()).toISOString(), method: "gps" };
+  setCoords(c);
+  renderRecord(c);
+}
+
+function stopLocate() {
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  clearTimeout(watchTimer);
+  watchId = null;
+  $("loc-meter").classList.remove("live");
+  $("locate-label").textContent = best ? "Update live location" : "Use my live location";
+  if (best) $("locate-msg").textContent = `Location recorded, accurate to about ${Math.round(best.coords.accuracy)} m.`;
 }
 
 function locate() {
-  if (!navigator.geolocation) return ($("locate-msg").textContent = "This browser can't share location. Paste a Google Maps link instead.");
-  $("locate-msg").textContent = "Finding your location…";
-  navigator.geolocation.getCurrentPosition(
+  if (watchId !== null) return stopLocate();
+  if (!navigator.geolocation) {
+    $("loc-meter").hidden = false;
+    $("locate-msg").textContent = "This browser can't share location. Type the town and landmark, or paste a Google Maps link.";
+    return;
+  }
+  best = null;
+  $("loc-meter").hidden = false;
+  $("loc-meter").classList.add("live");
+  $("locate-label").textContent = "Stop";
+  $("locate-msg").textContent = "Finding you… allow location if your phone asks.";
+  watchId = navigator.geolocation.watchPosition(
     (pos) => {
-      setCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude }, `from this device, accurate to about ${Math.round(pos.coords.accuracy)} m`);
-      $("locate-msg").textContent = "";
+      if (!best || pos.coords.accuracy < best.coords.accuracy) { best = pos; fromPosition(pos); }
+      $("locate-msg").textContent = `Live: accurate to about ${Math.round(best.coords.accuracy)} m${best.coords.accuracy > 15 ? ", improving…" : ""}`;
+      if (best.coords.accuracy <= 15) stopLocate();
     },
-    () => ($("locate-msg").textContent = "Location was not shared. You can paste a Google Maps link instead."),
-    { enableHighAccuracy: true, timeout: 15000 },
+    () => { stopLocate(); if (!best) $("locate-msg").textContent = "Location was not shared. Type the town and landmark, or paste a Google Maps link."; },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 },
   );
+  watchTimer = setTimeout(stopLocate, 25000);
+}
+
+// ---------- Urgent help: shown the moment someone turns on danger or injury ----------
+const URGENT = {
+  in_danger: {
+    title: "Get safe first",
+    text: "If anyone is in danger right now, call <b>112</b>. It reaches police, ambulance and fire, free, at any time.",
+    calls: [["112", "Emergency"], ["181", "Women helpline"], ["1098", "Child helpline"]],
+    tip: "When you call, say exactly where you are. Your live location in Haq can help you read it out.",
+    banner: "Someone may be in danger. Call 112 now.",
+  },
+  injury: {
+    title: "Get medical help now",
+    text: "If someone is hurt, call <b>108</b> for a free ambulance, or <b>112</b>.",
+    calls: [["108", "Ambulance"], ["112", "Emergency"]],
+    tip: "Ask the doctor for a medical report. It records the injuries and is strong evidence later.",
+    banner: "Someone is injured. Call 108 for an ambulance.",
+  },
+};
+URGENT.serious_injury = URGENT.injury;
+
+function showAlert(kind) {
+  const u = URGENT[kind];
+  $("alert-body").innerHTML = `<p class="alert-icon" aria-hidden="true">${kind === "in_danger" ? "🚨" : "🚑"}</p>
+    <h2 id="alert-title">${u.title}</h2><p>${u.text}</p>
+    <div class="alert-calls">${u.calls.map(([n, l], i) => `<a class="btn ${i === 0 ? "primary big" : "ghost"}" href="tel:${n}">📞 ${l}: ${n}</a>`).join("")}</div>
+    <p class="muted small">${u.tip}</p>`;
+  const d = $("alert-dialog");
+  if (!d.open) d.showModal();
+}
+
+function updateUrgent() {
+  const on = checked("q").filter((q) => URGENT[q]);
+  const kinds = [...new Set(on.map((q) => (q === "serious_injury" ? "injury" : q)))];
+  $("urgent").hidden = !kinds.length;
+  $("urgent").innerHTML = kinds.map((k) => `<p><strong>${k === "in_danger" ? "🚨" : "🚑"} ${URGENT[k].banner}</strong> ${URGENT[k].calls.slice(0, 2).map(([n]) => `<a href="tel:${n}">Call ${n}</a>`).join(" · ")}</p>`).join("");
 }
 
 function readMapsLink() {
   const v = $("maps-link").value.trim();
   if (!v) return;
   const c = parseCoords(v);
-  if (c) setCoords(c, "from the link");
+  if (c) setCoords({ ...c, method: "link" }, "from the link");
   else $("coords").textContent = /goo\.gl|maps\.app/.test(v)
     ? "Short links can't be read offline. Open the link, then copy the full address from the browser, or use your current location."
     : "No coordinates found in that link.";
@@ -256,6 +370,7 @@ function loadExample(id) {
   $("app-name").value = x.appName || "";
   const set = { "d-date": d.date, "d-time": d.time, "d-place": d.place, "d-reference": d.reference, "d-other": d.otherPerson, "d-what": d.whatHappened, "d-witnesses": d.witnesses, "d-ticket": d.ticket, "d-name": d.yourName, "d-contact": d.contact };
   Object.entries(set).forEach(([k, v]) => ($(k).value = v || ""));
+  $("d-city").value = "";
   setCoords(null);
   document.querySelector('input[name="reviewer"][value="self"]').checked = true;
   $("confirm").checked = true;
@@ -270,7 +385,7 @@ function details() {
   const what = [v("d-what"), other].filter(Boolean).join("\n\n");
   const age = v("child-age");
   return {
-    date: v("d-date"), time: v("d-time"), place: v("d-place"), coords, reference: v("d-reference"), otherPerson: v("d-other"),
+    date: v("d-date"), time: v("d-time"), place: [v("d-place"), v("d-city")].filter(Boolean).join(", "), coords, reference: v("d-reference"), otherPerson: v("d-other"),
     whatHappened: age ? `${what}${what ? "\n\n" : ""}The child is ${age} years old.` : what,
     witnesses: v("d-witnesses"), ticket: v("d-ticket"), yourName: v("d-name"), contact: v("d-contact"),
     appName: platformId() === "other" ? v("app-name") : "", affected: affectedText(),
@@ -423,7 +538,7 @@ function packHtml(data, imgSrc) {
   <h1>Evidence pack</h1>
   <p class="small">Made with Haq on ${esc(new Date().toLocaleString())}. Haq shows legal information as per law; it is not legal advice.</p>
   <h2>Incident</h2>
-  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", d.affected || victims)}${row("App or website", d.appName)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Coordinates", d.coords && `${d.coords.lat.toFixed(6)}, ${d.coords.lng.toFixed(6)} (${mapsLink(d.coords)})`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : "Self")}</table>
+  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", d.affected || victims)}${row("App or website", d.appName)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Location record", d.coords && `${locationText(d.coords)} (${mapsLink(d.coords)})${d.coords.fingerprint ? `, record fingerprint SHA-256 ${d.coords.fingerprint}` : ""}`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : "Self")}</table>
   ${d.whatHappened ? `<h2>What happened</h2><p class="pre">${esc(d.whatHappened)}</p>` : ""}
   ${yes ? `<h2>Facts confirmed</h2><ul>${yes}</ul>` : ""}
   <h2>Laws that may apply</h2>
