@@ -73,3 +73,16 @@ The site helps search engines and AI assistants describe Haq correctly. None of 
 | Share tags | Every page has Open Graph tags and `share.jpg` (1200×630), so links show a picture card. |
 
 The home page's **Questions people ask** section and the `FAQPage` data hold the same text: change both together.
+
+## Running the source watcher from India (optional, free)
+
+GitHub's own servers are in the US, and many Indian government sites block them, so about half the sources show as "could not check". To check them from India, run the watcher on your own computer:
+
+1. On GitHub: **Settings → Actions → Runners → New self-hosted runner**, pick your computer's system, and follow the commands it shows. When it asks for extra labels, type `india`.
+2. Start the runner (`./run.sh`, or `run.cmd` on Windows), or install it as a service so it starts with the computer: `./svc.sh install` then `./svc.sh start` on a Mac (no `sudo`), `sudo ./svc.sh install` and `sudo ./svc.sh start` on Linux, or answer Yes to "run as service" on Windows. On a Mac, choose ARM64 for Apple chips (M1 and later) and x64 for Intel. The runner only works while the computer is awake.
+3. On GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**, name `WATCH_RUNNER`, value `india`.
+4. **Actions → watch official sources → Run workflow** to test it.
+
+If the computer is off at run time, the job waits and runs when it comes back (up to a day). To go back to GitHub's servers, delete the `WATCH_RUNNER` variable.
+
+Safety: the repository is public, so keep **Settings → Actions → General → Fork pull request workflows** on "Require approval for all external contributors", and never approve a run you haven't read. Only the watcher uses the `india` runner.

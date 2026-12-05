@@ -16,7 +16,16 @@ permissions:
 
 jobs:
   watch:
-    runs-on: ubuntu-latest
+    # Runs on GitHub's servers (in the US) by default. Many Indian government sites block
+    # requests from outside India, so you can run it from a machine in India instead:
+    # install a self-hosted runner with the label "india" and set the repository variable
+    # WATCH_RUNNER to "india" (Settings > Secrets and variables > Actions > Variables).
+    # This workflow only runs on its schedule or by hand, never for pull requests.
+    runs-on: ${{ vars.WATCH_RUNNER == 'india' && fromJSON('["self-hosted", "india"]') || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash   # on Windows this is Git Bash (comes with Git for Windows)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,8 +49,13 @@ jobs:
           key: watch-state-${{ github.run_id }}
       - name: Open an issue for changed sources
         if: steps.check.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TITLE="Official source changed: review rule packs ($(date -u +%Y-%m-%d))"
-          gh issue create --title "$TITLE" --body-file watch-report.md --label "law-change" || gh issue create --title "$TITLE" --body-file watch-report.md
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const day = new Date().toISOString().slice(0, 10);
+            const issue = { owner: context.repo.owner, repo: context.repo.repo,
+              title: `Official source changed: review rule packs (${day})`,
+              body: fs.readFileSync("watch-report.md", "utf8") };
+            try { await github.rest.issues.create({ ...issue, labels: ["law-change"] }); }
+            catch { await github.rest.issues.create(issue); }
