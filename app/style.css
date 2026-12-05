@@ -796,3 +796,4 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
 .eb-about summary{cursor:pointer;color:#c2185b;font-weight:600}
 .eb-about ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--soft)}
 .eb-about p{margin:8px 0 0;color:var(--soft)}
+@media (max-width:720px){html{scroll-padding-bottom:110px;scroll-padding-top:16px}}
