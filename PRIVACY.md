@@ -20,7 +20,7 @@ Haq does not collect personal data. The app runs entirely in your browser. What 
 
 We process no personal data for our own purposes, so we do not rely on consent, contract or legitimate interests as a legal basis, and we do not process data in our legitimate interests.
 
-Your browser's local storage keeps only your language choice and, if you set them, the translation server address and key. They stay on your device and you can clear them at any time in your browser settings.
+Your browser's local storage keeps only your language choice, the translation server address and key if you set them, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
 
 ## Children
 
@@ -30,7 +30,7 @@ Haq can help an adult report abuse of a child, and a young person can use it too
 
 - **Our hosting provider.** Haq is served by Cloudflare. Like any website host, Cloudflare receives your IP address and basic request details to deliver the pages and protect the site from attacks, under its own privacy policy (https://www.cloudflare.com/privacypolicy/). We do not receive these logs or use them to identify anyone.
 - **A translation server, only if you choose.** If you press "Translate the whole page", the text shown on the page is sent to the LibreTranslate server you pick. Your typed details, drafts and files are never sent.
-- **People you choose to contact.** Complaints you send by email or paste into a portal go only to the recipient you choose, from your own email app or browser.
+- **People you choose to contact.** Complaints you send by email or paste into a portal go only to the recipient you choose, from your own email app or browser. In the SOS screen, calls and messages (with your location, if you shared it) open in your own phone, messaging or WhatsApp app, and go only to the person you choose when you press call or send. Haq never calls or messages anyone by itself.
 
 We do not sell or share personal data with anyone else.
 

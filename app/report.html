@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#ff2e7e">
 </head>
 <body>
-<div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> Call <a href="tel:112">112</a>. Women: <a href="tel:181">181</a>. Children: <a href="tel:1098">1098</a>.</div>
+<div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> Call <a href="tel:112">112</a>. Women: <a href="tel:181">181</a>. Children: <a href="tel:1098">1098</a>. <a href="#sos" class="sos-link">Open SOS</a></div>
 
 <header class="top">
   <div class="wrap">
@@ -31,6 +31,11 @@
 </header>
 
 <main class="wrap wizard" id="form">
+  <button type="button" class="sos-card" id="sos-open">
+    <span class="sos-ring" aria-hidden="true">SOS</span>
+    <span class="sos-text"><b>Is it happening right now?</b><span>Someone is following you, or you're not safe. Get help in one tap.</span></span>
+    <span class="sos-go" aria-hidden="true">→</span>
+  </button>
   <div id="urgent" class="urgent" role="alert" hidden></div>
   <nav class="stepper" aria-label="Steps">
     <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
@@ -202,6 +207,51 @@
   <p>Haq is free to use. © 2026 Abhisek Goswami, all rights reserved. <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">Source and rule packs on GitHub</a> · <a href="community.html">Community</a> · <a href="privacy.html">Privacy</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="report.js"></script>
+<dialog id="sos" class="sos" aria-labelledby="sos-title">
+  <div class="sos-head">
+    <span class="sos-ring small" aria-hidden="true">SOS</span>
+    <h2 id="sos-title">You're not alone. Let's get you help.</h2>
+    <button type="button" class="sos-x" id="sos-close" aria-label="Close"><span data-icon="close"></span></button>
+  </div>
+  <a class="sos-call" href="tel:112"><span data-icon="siren"></span> Call 112 now</a>
+  <p class="sos-note">Opens your phone's dialler with 112 ready. Haq can't call or message anyone without your tap. Tip: on many smartphones, pressing the power button 3 times quickly starts a 112 panic call.</p>
+
+  <section class="sos-step">
+    <h3><span class="sos-n">1</span> Share where you are <span class="opt">your choice</span></h3>
+    <p class="muted small">Haq reads your phone's GPS so you can tell the 112 operator, or someone you trust, exactly where you are. It stays on this phone.</p>
+    <button type="button" class="btn primary" id="sos-loc-go"><span data-icon="pin"></span> Yes, use my location</button>
+    <div id="sos-loc-out" class="sos-loc" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="sos-step">
+    <h3><span class="sos-n">2</span> Tell someone you trust <span class="opt">your choice</span></h3>
+    <div class="grid">
+      <label class="field">Their name <input id="sos-name" autocomplete="off" placeholder="e.g. Didi"></label>
+      <label class="field">Their phone <input id="sos-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="e.g. 98765 43210"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="sos-remember"> Remember this contact on this phone</label>
+    <div class="sos-actions">
+      <a class="btn" id="sos-call-c" aria-disabled="true"><span data-icon="phone"></span> Call</a>
+      <a class="btn" id="sos-sms" aria-disabled="true"><span data-icon="chat"></span> Text my location</a>
+      <a class="btn" id="sos-wa" aria-disabled="true" target="_blank" rel="noopener noreferrer"><span data-icon="chat"></span> WhatsApp</a>
+      <button type="button" class="btn" id="sos-share"><span data-icon="users"></span> Share…</button>
+    </div>
+    <p class="muted small">Each button opens your phone's own app with the message ready. You choose whether to send it.</p>
+    <details class="sos-preview"><summary>See the message</summary><p id="sos-msg"></p></details>
+  </section>
+
+  <section class="sos-step">
+    <h3><span class="sos-n">3</span> More help</h3>
+    <div class="sos-lines">
+      <a class="btn ghost" href="tel:181">Women helpline 181</a>
+      <a class="btn ghost" href="tel:1098">Child helpline 1098</a>
+      <a class="btn ghost" href="tel:108">Ambulance 108</a>
+    </div>
+    <p class="muted small">If someone is following you and you can do so safely, move towards a busy, well-lit place such as a shop, and stay on the phone.</p>
+  </section>
+
+  <button type="button" class="btn ghost sos-done" id="sos-done">I'm safe now: record what happened</button>
+</dialog>
 <dialog id="alert-dialog" class="alert-dialog" aria-labelledby="alert-title">
   <div id="alert-body"></div>
   <button type="button" class="btn ghost" id="alert-close">I'm safe for now, continue</button>

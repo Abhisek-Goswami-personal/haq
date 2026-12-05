@@ -174,3 +174,13 @@ process.exit(failed ? 1 : 0);
   if (!city.includes("approximate town centre")) throw new Error("City location text: " + city);
   console.log("ok - location record text");
 }
+
+// SOS message the person can send to someone they trust
+{
+  const { sosMessage } = await import("../app/report-engine.js");
+  const m = sosMessage({ lat: 22.5867, lng: 88.4171, accuracy: 9, capturedAt: "2026-12-05T03:24:37Z", method: "gps" }, "Didi");
+  if (!m.startsWith("Didi, I need help.") || !m.includes("https://maps.google.com/?q=22.586700,88.417100") || !m.includes("about 9 m") || !m.includes("112")) throw new Error("SOS message: " + m);
+  const n = sosMessage(null);
+  if (!n.includes("call 112") || n.includes("maps.google")) throw new Error("SOS message without location: " + n);
+  console.log("ok - SOS message");
+}

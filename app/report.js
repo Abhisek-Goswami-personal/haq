@@ -1,6 +1,6 @@
 // Haq Report page (v0.4): a step-by-step flow with a live law panel.
 // Nothing typed or added here is stored or sent anywhere.
-import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, locationText, EXAMPLES } from "./report-engine.js";
+import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES } from "./report-engine.js";
 import { PLACES } from "./places-in.js";
 import { icon } from "./icons.js";
 import { loadPack, sha256 } from "./common.js";
@@ -66,6 +66,7 @@ async function init() {
     if (t.name === "q" && t.checked && URGENT[t.value]) showAlert(t.value);
   });
   $("alert-close").addEventListener("click", () => $("alert-dialog").close());
+  initSos();
   $("example").addEventListener("change", () => $("example").value && loadExample($("example").value));
   $("clear-all").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
   $("edit").addEventListener("click", () => { $("result").hidden = true; $("form").hidden = false; goTo(6); });
@@ -282,6 +283,98 @@ function locate() {
     { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 },
   );
   watchTimer = setTimeout(stopLocate, 25000);
+}
+
+// ---------- SOS: "it's happening right now" ----------
+// Every action waits for the person's tap: location only after "Yes, use my
+// location", and calls and messages open the phone's own dialler or app with
+// everything ready, so the person decides whether to call or send.
+const SOS_KEY = "haq.sos.contact";
+let sosWatch = null, sosBest = null;
+
+function sosStore(get, value) {
+  try {
+    if (get) return JSON.parse(localStorage.getItem(SOS_KEY) || "null");
+    if (value) localStorage.setItem(SOS_KEY, JSON.stringify(value)); else localStorage.removeItem(SOS_KEY);
+  } catch { return null; }
+}
+
+function sosLinks() {
+  const name = $("sos-name").value.trim();
+  const raw = $("sos-phone").value.trim();
+  const digits = raw.replace(/[^\d+]/g, "");
+  const intl = digits.replace(/^\+/, "").replace(/^0/, "");
+  const wa = intl.length === 10 ? `91${intl}` : intl;
+  const c = sosBest ? fromPos(sosBest) : coords && coords.method === "gps" ? coords : null;
+  const msg = sosMessage(c, name);
+  $("sos-msg").textContent = msg;
+  const ok = digits.replace(/\D/g, "").length >= 6;
+  const set = (id, href) => { const a = $(id); if (ok) { a.href = href; a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); } };
+  set("sos-call-c", `tel:${digits}`);
+  set("sos-sms", `sms:${digits}?&body=${encodeURIComponent(msg)}`);
+  set("sos-wa", `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`);
+  $("sos-call-c").lastChild.textContent = name ? ` Call ${name}` : " Call";
+  if ($("sos-remember").checked && ok) sosStore(false, { name, phone: raw });
+}
+
+const fromPos = (pos) => ({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy, altitude: pos.coords.altitude, capturedAt: new Date(pos.timestamp || Date.now()).toISOString(), method: "gps" });
+
+function sosLocate() {
+  const out = $("sos-loc-out");
+  out.hidden = false;
+  if (!navigator.geolocation) { out.innerHTML = "<p>This phone can't share location here. Tell the operator the nearest landmark.</p>"; return; }
+  out.innerHTML = '<p class="sos-live"><span class="loc-pulse" aria-hidden="true"></span> Finding you… allow location if your phone asks.</p>';
+  $("sos-loc-go").hidden = true;
+  sosWatch = navigator.geolocation.watchPosition((pos) => {
+    if (!sosBest || pos.coords.accuracy <= sosBest.coords.accuracy || Date.now() - sosBest.timestamp > 15000) sosBest = pos;
+    const c = fromPos(sosBest);
+    const near = nearestPlace(c);
+    out.innerHTML = `<p class="sos-live"><span class="loc-pulse" aria-hidden="true"></span> Live, accurate to about ${Math.round(c.accuracy)} m</p>
+      <p class="sos-coords">${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}</p>
+      <p class="muted small">${near && near.km < 40 ? `Near ${esc(near.name)}, ${esc(near.state)} · ` : ""}${link(mapsLink(c), "Open in Google Maps")} · Read these numbers to the 112 operator if they ask.</p>`;
+    setCoords(c);
+    renderRecord(c);
+    sosLinks();
+  }, () => { out.innerHTML = "<p>Location was not shared. Tell the operator the nearest landmark, shop or road.</p>"; $("sos-loc-go").hidden = false; },
+  { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+}
+
+function sosStop() {
+  if (sosWatch !== null) navigator.geolocation.clearWatch(sosWatch);
+  sosWatch = null;
+}
+
+function openSos() {
+  const saved = sosStore(true);
+  if (saved && !$("sos-phone").value) { $("sos-name").value = saved.name || ""; $("sos-phone").value = saved.phone || ""; $("sos-remember").checked = true; }
+  sosLinks();
+  const d = $("sos");
+  if (!d.open) d.showModal();
+}
+
+function initSos() {
+  $("sos-open").addEventListener("click", openSos);
+  document.querySelectorAll('a[href="#sos"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openSos(); }));
+  $("sos-close").addEventListener("click", () => $("sos").close());
+  $("sos").addEventListener("close", sosStop);
+  $("sos-loc-go").addEventListener("click", sosLocate);
+  ["sos-name", "sos-phone"].forEach((id) => $(id).addEventListener("input", sosLinks));
+  $("sos-remember").addEventListener("change", () => { if (!$("sos-remember").checked) sosStore(false, null); sosLinks(); });
+  document.querySelectorAll("#sos .sos-actions a").forEach((a) => a.addEventListener("click", (e) => { if (a.getAttribute("aria-disabled") === "true") { e.preventDefault(); $("sos-phone").focus(); } }));
+  $("sos-share").addEventListener("click", async () => {
+    sosLinks();
+    const text = $("sos-msg").textContent;
+    if (navigator.share) { try { await navigator.share({ text }); } catch {} }
+    else { try { await navigator.clipboard.writeText(text); $("sos-share").lastChild.textContent = " Copied"; } catch {} }
+  });
+  $("sos-done").addEventListener("click", () => {
+    $("sos").close();
+    const inPerson = document.querySelector('input[name="place"][value="in_person"]');
+    if (inPerson && !place()) { inPerson.checked = true; refresh(); }
+    goTo(1);
+    $("form").scrollIntoView({ behavior: "smooth" });
+  });
+  if (location.hash === "#sos") openSos();
 }
 
 // ---------- Urgent help: shown the moment someone turns on danger or injury ----------

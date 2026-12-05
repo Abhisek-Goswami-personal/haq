@@ -64,6 +64,17 @@ Location is optional and never leaves the device unless the person sends a compl
 - **Town or city** suggests from a built-in list of Indian cities and towns (`app/places-in.js`) as you type. Nothing is looked up online. If there is no GPS or Maps location yet, choosing a town adds its approximate centre, clearly marked as approximate.
 - **Paste a Google Maps link or coordinates** still works, for a place the person is not at now.
 
+## SOS: when it is happening right now
+
+A red **Is it happening right now?** card sits at the top of the Report page, and the emergency strip on the Report and Home pages has an **Open SOS** link (`report.html#sos`). It opens a full-screen SOS screen. Every step waits for the person's tap:
+
+1. **Call 112 now** opens the phone's dialler with 112 ready. The screen also mentions that on many smartphones, pressing the power button 3 times quickly starts a 112 panic call.
+2. **Share where you are.** Only after the person taps **Yes, use my location** does Haq read the GPS. It shows the position in large numbers to read out to the 112 operator, updates while the screen is open, and keeps a location record for the report.
+3. **Tell someone you trust.** The person types a name and phone number. **Call**, **Text my location** (SMS), **WhatsApp** and **Share** open the phone's own apps with the message ready, including a Google Maps link to the live location if shared. The person presses send. The contact is remembered on the phone only if they tick **Remember this contact on this phone**.
+4. **More help:** women 181, children 1098, ambulance 108, and a short safety tip.
+
+**I'm safe now: record what happened** closes the screen and starts the report, with the location already recorded. Haq never calls or messages anyone by itself: websites can't, and Haq wouldn't without the person's tap.
+
 ## Urgent help
 
 Two quick questions trigger an immediate prompt, before anything else:

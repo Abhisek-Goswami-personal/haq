@@ -161,6 +161,15 @@ export const mapsLink = ({ lat, lng }) => `https://www.google.com/maps/search/?a
 
 const line = (label, value) => (value ? `${label}: ${value}\n` : "");
 
+// The SOS message a person can send to someone they trust (they press send).
+export function sosMessage(c, name = "") {
+  const hi = name ? `${name}, I need help.` : "I need help.";
+  if (!c) return `${hi} I don't feel safe right now. Please call me, or call 112.`;
+  const t = c.capturedAt ? new Date(c.capturedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  const acc = c.accuracy ? `, accurate to about ${Math.round(c.accuracy)} m` : "";
+  return `${hi} I don't feel safe right now. My location${t ? ` at ${t}` : ""}: https://maps.google.com/?q=${c.lat.toFixed(6)},${c.lng.toFixed(6)}${acc}. Please call me, or call 112.`;
+}
+
 // "22.572600, 88.363900, accurate to about 12 m, recorded 2026-12-05T03:25:10.000Z by device GPS"
 export function locationText(c) {
   if (!c) return "";
