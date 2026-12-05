@@ -1275,3 +1275,28 @@ h2:has(>.num),h3:has(>.num){display:flex;align-items:center;gap:10px}
 .faq-more a{color:var(--pinkink);text-decoration:none}
 .faq-more a:hover{text-decoration:underline}
 [data-theme="dark"] .faq-more a{color:#ff6b9c}
+/* Gear: the icon is drawn on its own layer, dead centre, whatever the hidden label does */
+.mt-settings summary{position:relative;box-shadow:none!important;overflow:hidden;color:transparent!important}
+.mt-settings summary::before{position:absolute;inset:0;margin:auto;width:18px;height:18px;color:var(--ink);background:var(--ink)}
+.mt-settings[open] summary{transform:none}
+.mt-settings[open] summary::before{transform:rotate(60deg);transition:transform .25s var(--ease)}
+
+/* How Haq works: number and words centred in every card */
+.flow li{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.flow .n{margin:0 auto}
+
+/* Documentation and tips, one under the other */
+.faq-more{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:15px}
+.faq-more .sep{display:none}
+
+/* Get started: the welcome turns away like a book cover while the app rises into place */
+.welcome.leaving{animation:wl-turn .72s cubic-bezier(.55,.05,.35,1) both;transform-origin:0 50%;backface-visibility:hidden;pointer-events:none}
+.welcome.leaving::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.18));animation:wl-shade .72s ease both;pointer-events:none}
+@keyframes wl-turn{0%{transform:perspective(1400px) rotateY(0);opacity:1}70%{opacity:1}100%{transform:perspective(1400px) rotateY(-100deg);opacity:0}}
+@keyframes wl-shade{from{opacity:0}to{opacity:1}}
+html.app-opening body>:not(#welcome){animation:app-in .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes app-in{0%{opacity:0;transform:scale(.94) translateY(14px);filter:blur(4px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.welcome.leaving,.welcome.leaving::after,html.app-opening body>:not(#welcome){animation:none!important}}
+/* The header holds the fixed tab bar, so it only fades (a transform would move the bar) */
+html.app-opening body>header.top:not(#welcome){animation-name:app-fade}
+@keyframes app-fade{from{opacity:0}to{opacity:1}}

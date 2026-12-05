@@ -14,11 +14,13 @@ if (welcome && store.get("welcome") !== "seen") {
   document.documentElement.classList.add("welcoming");
   const close = () => {
     store.set("welcome", "seen");
+    const root = document.documentElement;
     welcome.classList.add("leaving");
-    document.documentElement.classList.remove("welcoming");
-    const done = () => { welcome.hidden = true; };
+    root.classList.remove("welcoming");
+    root.classList.add("app-opening");
+    const done = () => { welcome.hidden = true; root.classList.remove("app-opening"); };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) done();
-    else setTimeout(done, 380);
+    else setTimeout(done, 780);
   };
   document.getElementById("welcome-go").addEventListener("click", close);
   welcome.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });

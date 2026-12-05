@@ -7,7 +7,7 @@
 - **Home**: an animated picture that loops through four ideas: your data stays on your phone, report, did you know, schemes.
 - "See how Haq works" plays by itself while it is on screen, pauses when you scroll away and stops once you touch it. Off for reduced motion.
 - Selected and pressed buttons dim slightly and lift with a soft shadow. The bottom tab bar on phones is a floating glass pill.
-- Alignment fixes for the logo, the 1, 2, 3 step numbers and the header buttons.
+- Alignment fixes for the logo, the 1, 2, 3 step numbers and the settings gear. Tapping Get started turns the welcome away like a book cover while the app rises into place.
 - **Troubleshooting**: a "Having trouble?" section on Home, a full guide in `docs/troubleshooting.md`, and links to the documentation and tips at the end of every page's questions.
 - Footer: copyright for the Haq app, name and logo, with links to the imprint and the brand guide. "Who made Haq" now says it is made by Abhisek Goswami, with research from official sources and help from generative AI.
 - Phones: a floating, see-through bottom tab bar laid out as a 5-column grid (Home, Report, Schemes, Check, Community) with large touch targets, shadows and a clear active tab; compact header with the translation settings in a pop-up, Back and Next always in reach in the wizards, and shorter text boxes.
