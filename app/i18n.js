@@ -113,9 +113,9 @@ const STRINGS = {
     "nav.community": "💬 समुदाय",
     "tag.community": "समुदाय",
     "community.title": "आपके साथ, खुले में बना",
-    "community.open": "चर्चाएँ खोलें →",
+    "community.open": "चर्चाएँ खोलें",
     "home.community.title": "समुदाय से जुड़ें",
-    "home.community.go": "चर्चा खोलें →",
+    "home.community.go": "चर्चा खोलें",
     "lang.label": "भाषा",
     "lang.machine": "पूरा पेज अनुवाद करें (मशीन अनुवाद)",
     "lang.settings": "अनुवाद सेटिंग्स",
@@ -133,16 +133,104 @@ const STRINGS = {
     "lang.help.warn": "ध्यान दें: ब्राउज़र का Translate पेज का टेक्स्ट ब्राउज़र की कंपनी को भेज सकता है। इसे पढ़ने के लिए इस्तेमाल करें, और निजी जानकारी भरने से पहले बंद कर दें।",
     "lang.help.own": "हक़ का अपना पेज अनुवाद आपकी भरी जानकारी को निजी रखता है: ⚙ अनुवाद सेटिंग्स खोलें, एक LibreTranslate सर्वर और उसकी API कुंजी डालें, फिर पूरा पेज अनुवाद करें दबाएँ। कुंजी libretranslate.com से ख़रीदी जा सकती है, या कोई तकनीकी जानकार आपके लिए मुफ़्त LibreTranslate सर्वर बना सकता है।",
     "lang.help.ref": "अगर कोई बात ज़रूरी है, तो अंग्रेज़ी में जाँच लें। वही मूल पाठ है।",
+    "home.community.text": "GitHub Discussions पर सवाल पूछें, कोई कानून, प्लेटफ़ॉर्म या योजना सुझाएँ, ग़लती बताएँ, या नियम पैक जाँचने में मदद करें।",
+    "community.lede": "हक़ मुफ़्त है और इसकी कम्युनिटी इसे चलाती है। सवाल पूछें, कोई कानून, प्लेटफ़ॉर्म या योजना सुझाएँ, ग़लती बताएँ, अनुवाद करें, या नियम पैक जाँचें। हर बातचीत GitHub Discussions पर सबके लिए खुली है, ताकि अगले व्यक्ति को भी जवाब मिले।",
+    "faq.g1.q": "क्या हक़ के लिए इंटरनेट चाहिए?",
+    "faq.g1.a": "सिर्फ़ पहली बार। उसके बाद हक़ बिना इंटरनेट के चलता है, हिंदी और बांग्ला भी। कॉल, ईमेल और सरकारी वेबसाइटों के लिए हमेशा की तरह फ़ोन का नेटवर्क चाहिए।",
+    "faq.g2.q": "क्या हक़ को फ़ोन पर ऐप की तरह जोड़ सकते हैं?",
+    "faq.g2.a": "हाँ। Chrome में ⋮ दबाएँ, फिर Add to Home screen। iPhone पर Safari में Share बटन दबाएँ, फिर Add to Home Screen। ऐप स्टोर से कुछ डाउनलोड नहीं करना।",
+    "faq.g3.q": "कानून और संपर्क कितने ताज़ा हैं?",
+    "faq.g3.a": "हर नियम पैक में आख़िरी जाँच की तारीख़ और आधिकारिक स्रोत का लिंक होता है। हर हफ़्ते एक जाँच उन स्रोतों पर नज़र रखती है और बदलाव होने पर उसे दिखाती है ताकि उसे परखा जा सके।",
+    "faq.g4.q": "हक़ किसने बनाया, और इसे कौन जाँचता है?",
+    "faq.g4.a": "हक़ को अभिषेक गोस्वामी और इसकी कम्युनिटी ने आधिकारिक स्रोतों से बनाया है। \"सामुदायिक मसौदा\" वाले पैक अभी किसी वकील ने नहीं जाँचे; वकील की जाँच के बाद पैक \"जाँचा हुआ\" बनता है।",
+    "faq.g5.q": "क्या मैं हक़ किसी और के लिए, जैसे दोस्त या माता-पिता के लिए, इस्तेमाल कर सकता/सकती हूँ?",
+    "faq.g5.a": "हाँ। आप किसी और के साथ हुई घटना की शिकायत कर सकते हैं और परिवार के सदस्य के लिए योजनाएँ देख सकते हैं। हो सके तो पहले उनसे पूछें, और भेजने का फ़ैसला उन्हें करने दें।",
+    "faq.g6.q": "डार्क मोड या दूसरी भाषा कैसे चुनें?",
+    "faq.g6.a": "किसी भी पेज के ऊपर के बटन इस्तेमाल करें: भाषा के लिए EN, हि या বা, लाइट या डार्क के लिए ☀, और किसी और भाषा में पढ़ने का तरीका जानने के लिए i।",
+    "faq.general.title": "सामान्य सवाल",
+    "welcome.title": "हक़ में आपका स्वागत है",
+    "welcome.tag": "आपका डेटा, आपके अधिकार",
+    "welcome.p1": "जानें कौन-से कानून आपकी रक्षा करते हैं, और मदद के लिए कहाँ जाएँ।",
+    "welcome.p2": "ऐसी सरकारी योजनाएँ खोजें जो आपको मिल सकती हैं।",
+    "welcome.p3": "सब कुछ आपके फ़ोन पर ही रहता है। मुफ़्त, बिना साइन-अप।",
+    "welcome.go": "शुरू करें",
+    "welcome.sos": "ख़तरे में हैं? ऊपर कभी भी SOS दबाएँ।",
+    "fact.kicker": "क्या आप जानते हैं?",
+    "fact.example": "उदाहरण के लिए",
+    "fact.source": "कानून पढ़ें",
+    "fact.next": "दूसरा दिखाएँ",
+    "fact.note": "दिन में दो बार नई जानकारी। कानूनी जानकारी, कानूनी सलाह नहीं।",
+    "tabfeat.title": "यहाँ आप क्या कर सकते हैं",
+    "feat.report.1": "SOS: 112 पर कॉल करें और अपनी लोकेशन भेजें",
+    "feat.report.2": "लागू हो सकने वाले कानून, स्रोत के साथ देखें",
+    "feat.report.3": "शिकायतें और FIR फ़ॉर्म तैयार पाएँ",
+    "feat.report.4": "किसी भी ऐप पर शिकायत करें, उन पर भी जिन्हें हक़ नहीं जानता",
+    "feat.benefits.1": "कुछ आसान सवालों के जवाब दें",
+    "feat.benefits.2": "देखें कौन-सी योजनाएँ मिल सकती हैं",
+    "feat.benefits.3": "जानें कौन-से दस्तावेज़ तैयार रखें",
+    "feat.benefits.4": "जानें आवेदन कैसे करें और शिकायत कहाँ करें",
+    "feat.compliance.1": "प्राइवेसी नोटिस चिपकाएँ या अपलोड करें",
+    "feat.compliance.2": "भारत के DPDP Act और GDPR से जाँचें",
+    "feat.compliance.3": "देखें क्या छूटा है और कैसे ठीक करें",
+    "feat.community.1": "सवाल पूछें और सुझाव दें",
+    "feat.community.2": "कोई कानून, ऐप या योजना सुझाएँ",
+    "feat.community.3": "जाँचने और अनुवाद में मदद करें",
+    "tabfaq.title": "इस पेज के बारे में सवाल",
+    "faq.proof.q": "मेरे स्क्रीनशॉट और सबूत कहाँ जाते हैं?",
+    "faq.proof.a": "कहीं नहीं। वे आपके फ़ोन पर ही रहते हैं। हक़ उन्हें सिर्फ़ आपके फ़ोन पर पढ़कर एक डिजिटल फ़िंगरप्रिंट बनाता है, ताकि आप बाद में दिखा सकें कि उनमें बदलाव नहीं हुआ। शिकायत भेजते समय आप उन्हें ख़ुद लगाते हैं।",
+    "faq.report.q2": "क्या हक़ मेरे लिए शिकायत करेगा या पुलिस को बुलाएगा?",
+    "faq.report.a2": "नहीं। हक़ सब कुछ तैयार करता है, पर फ़ैसला और भेजना आप ख़ुद करते हैं। आपात स्थिति में 112 पर कॉल करने के लिए SOS दबाएँ।",
+    "faq.report.q3": "अगर मुझे पता न हो कि कौन-सा कानून लागू होता है?",
+    "faq.report.a3": "बस सवालों के जवाब दें, या अपने शब्दों में लिखें कि क्या हुआ। हक़ लागू हो सकने वाले कानून सुझाता है। अपराध हुआ या नहीं, यह सिर्फ़ पुलिस और अदालत तय करती हैं।",
+    "faq.report.q4": "क्या FIR फ़ॉर्म ही FIR है?",
+    "faq.report.a4": "नहीं। यह पुलिस के फ़ॉर्मेट में आपकी लिखी जानकारी है। पुलिस के दर्ज करने पर ही यह FIR बनती है, और उन्हें आपको इसकी मुफ़्त कॉपी देनी होती है।",
+    "faq.report.q5": "क्या मैं किसी और के लिए शिकायत कर सकता/सकती हूँ?",
+    "faq.report.a5": "हाँ। आप किसी दोस्त, परिवार के सदस्य या बच्चे के लिए शिकायत कर सकते हैं। तीसरे कदम में चुनें कि यह किसके साथ हुआ।",
+    "faq.benefits.q1": "क्या मुझे यहाँ आधार या आय का सबूत देना होगा?",
+    "faq.benefits.a1": "नहीं। हक़ आपके फ़ोन पर सिर्फ़ आसान सवाल पूछता है। दस्तावेज़ तभी चाहिए जब आप आधिकारिक वेबसाइट या दफ़्तर में आवेदन करें।",
+    "faq.benefits.q2": "क्या यह आवेदन है?",
+    "faq.benefits.a2": "नहीं। हक़ दिखाता है कि कौन-सी योजनाएँ मिल सकती हैं और आवेदन कैसे करें। आवेदन आप ख़ुद आधिकारिक वेबसाइट या दफ़्तर में करते हैं।",
+    "faq.benefits.q3": "यह \"मिल सकती है\" क्यों कहता है?",
+    "faq.benefits.a3": "हर योजना के अपने नियम और जाँच होती है। हक़ एक तुरंत पहली जाँच देता है। आख़िरी फ़ैसला विभाग करता है।",
+    "faq.benefits.q4": "कौन-सी योजनाएँ शामिल हैं?",
+    "faq.benefits.a4": "14 केंद्र सरकारी योजनाएँ, जैसे पेंशन, बीमा, मुफ़्त अस्पताल इलाज, मातृत्व लाभ और छात्रवृत्ति। राज्य की योजनाएँ बाद में आएँगी।",
+    "faq.compliance.q1": "यह किसके लिए है?",
+    "faq.compliance.a1": "हर उस व्यक्ति के लिए जो वेबसाइट, ऐप या कारोबार चलाता है और अपनी प्राइवेसी नोटिस जाँचना चाहता है।",
+    "faq.compliance.q2": "क्या मेरी नोटिस कहीं अपलोड होती है?",
+    "faq.compliance.a2": "नहीं। जाँच आपके डिवाइस पर होती है, और आप जो चिपकाते हैं वह कहीं नहीं भेजा जाता।",
+    "faq.compliance.q3": "क्या पास होने का मतलब है कि मेरी कंपनी कानून मानती है?",
+    "faq.compliance.a3": "नहीं। यह जाँचता है कि आपकी नोटिस में क्या लिखा है, आपकी कंपनी क्या करती है यह नहीं। इसे पहली जाँच मानें, और सलाह के लिए वकील से पूछें।",
+    "faq.community.q1": "क्या मुझे GitHub अकाउंट चाहिए?",
+    "faq.community.a1": "सिर्फ़ पोस्ट करने के लिए। चर्चाएँ कोई भी पढ़ सकता है।",
+    "faq.community.q2": "किसी कानून या संपर्क में ग़लती कैसे बताऊँ?",
+    "faq.community.a2": "किसी भी पेज के नीचे \"समस्या बताएँ\" इस्तेमाल करें, या कम्युनिटी में पोस्ट करें।",
+    "faq.community.q3": "क्या मैं हक़ के अनुवाद में मदद कर सकता/सकती हूँ?",
+    "faq.community.a3": "हाँ। और भारतीय भाषाओं में अनुवाद का स्वागत है। कम्युनिटी में नमस्ते कहें।",
+    "foot.issue": "समस्या बताएँ",
+    "foot.issue.t": "कुछ काम नहीं कर रहा? GitHub पर बताएँ।",
+    "foot.trouble": "दिक़्क़त हो रही है?",
+    "foot.trouble.t": "गाइड पढ़ें",
+    "foot.stuck": "फिर भी अटके हैं?",
+    "foot.stuck.t": "हमसे संपर्क करें",
+    "foot.feature": "नई सुविधा माँगें",
+    "foot.feature.t": "बताएँ क्या मददगार होगा",
+    "foot.community": "कम्युनिटी से जुड़ें",
+    "foot.community.t": "पूछें, चर्चा करें और सुझाव दें",
+    "foot.legal": "हक़ मुफ़्त है। © 2026 अभिषेक गोस्वामी, सर्वाधिकार सुरक्षित।",
+    "foot.docs": "दस्तावेज़",
+    "foot.privacy": "प्राइवेसी",
+    "foot.made": "बनाया",
+    "theme.toggle": "डार्क मोड",
     "emergency.text": "अभी खतरे में हैं?",
     "notice.strong": "कानून के अनुसार कानूनी जानकारी, कानूनी सलाह नहीं।",
     "home.lede": "कानून के अनुसार मुफ़्त कानूनी और अनुपालन जानकारी। हक़ आपको उन अधिकारों, मदद और अधिकारियों तक पहुँचाता है जो पहले से मौजूद हैं। सब कुछ आपके डिवाइस पर चलता है।",
     "home.report.title": "दुर्व्यवहार या उत्पीड़न की शिकायत",
-    "home.report.go": "शिकायत शुरू करें →",
+    "home.report.go": "शिकायत शुरू करें",
     "home.benefits.title": "सरकारी योजनाएँ खोजें",
     "home.benefits.text": "पेंशन, बीमा, मुफ़्त इलाज, किसान सहायता, मातृत्व लाभ और छात्रवृत्ति। कुछ सवालों के जवाब दें और देखें कि आप किन केंद्रीय योजनाओं से जुड़ सकते हैं।",
-    "home.benefits.go": "योजनाएँ देखें →",
+    "home.benefits.go": "योजनाएँ देखें",
     "home.compliance.title": "प्राइवेसी नोटिस जाँचें",
-    "home.compliance.go": "नोटिस जाँचें →",
+    "home.compliance.go": "नोटिस जाँचें",
     "home.aid.title": "मुफ़्त कानूनी मदद",
     "nav.home": "होम",
     "nav.report": "शिकायत",
@@ -297,9 +385,9 @@ const STRINGS = {
     "nav.community": "💬 কমিউনিটি",
     "tag.community": "কমিউনিটি",
     "community.title": "আপনার সঙ্গে, খোলাখুলি তৈরি",
-    "community.open": "আলোচনা খুলুন →",
+    "community.open": "আলোচনা খুলুন",
     "home.community.title": "কমিউনিটিতে যোগ দিন",
-    "home.community.go": "আলোচনা খুলুন →",
+    "home.community.go": "আলোচনা খুলুন",
     "lang.label": "ভাষা",
     "lang.machine": "পুরো পাতা অনুবাদ করুন (মেশিন অনুবাদ)",
     "lang.settings": "অনুবাদের সেটিংস",
@@ -317,16 +405,104 @@ const STRINGS = {
     "lang.help.warn": "খেয়াল রাখুন: ব্রাউজারের Translate পাতার লেখা ব্রাউজারের সংস্থার কাছে পাঠাতে পারে। পড়ার জন্য ব্যবহার করুন, আর ব্যক্তিগত তথ্য লেখার আগে বন্ধ করে দিন।",
     "lang.help.own": "হক-এর নিজের পাতা অনুবাদ আপনার লেখা তথ্য গোপন রাখে: ⚙ অনুবাদের সেটিংস খুলুন, একটি LibreTranslate সার্ভার আর তার API কী দিন, তারপর পুরো পাতা অনুবাদ করুন চাপুন। কী libretranslate.com থেকে কেনা যায়, বা কোনও প্রযুক্তি-জানা মানুষ আপনার জন্য বিনামূল্যে LibreTranslate সার্ভার বানিয়ে দিতে পারেন।",
     "lang.help.ref": "কোনও কথা জরুরি হলে ইংরেজিতে মিলিয়ে নিন। সেটাই মূল লেখা।",
+    "home.community.text": "GitHub Discussions-এ প্রশ্ন করুন, কোনও আইন, প্ল্যাটফর্ম বা প্রকল্প সুপারিশ করুন, ভুল জানান, বা নিয়ম প্যাক যাচাইয়ে সাহায্য করুন।",
+    "community.lede": "হক বিনামূল্যে, আর কমিউনিটি এটি চালায়। প্রশ্ন করুন, কোনও আইন, প্ল্যাটফর্ম বা প্রকল্প সুপারিশ করুন, ভুল ধরিয়ে দিন, অনুবাদ করুন, বা নিয়ম প্যাক যাচাই করুন। প্রতিটি আলোচনা GitHub Discussions-এ সবার জন্য খোলা, যাতে পরের মানুষও উত্তর পান।",
+    "faq.g1.q": "হক ব্যবহার করতে কি ইন্টারনেট লাগে?",
+    "faq.g1.a": "শুধু প্রথমবার। তারপর হক ইন্টারনেট ছাড়াই চলে, হিন্দি আর বাংলাও। কল, ইমেল আর সরকারি ওয়েবসাইটের জন্য বরাবরের মতো ফোনের নেটওয়ার্ক লাগে।",
+    "faq.g2.q": "হক কি ফোনে অ্যাপের মতো রাখা যায়?",
+    "faq.g2.a": "হ্যাঁ। Chrome-এ ⋮ চাপুন, তারপর Add to Home screen। iPhone-এ Safari-তে Share বোতাম চাপুন, তারপর Add to Home Screen। অ্যাপ স্টোর থেকে কিছু ডাউনলোড করতে হয় না।",
+    "faq.g3.q": "আইন আর যোগাযোগ কতটা হালনাগাদ?",
+    "faq.g3.a": "প্রতিটি নিয়ম প্যাকে শেষ যাচাইয়ের তারিখ আর সরকারি উৎসের লিঙ্ক থাকে। প্রতি সপ্তাহে একটি যাচাই সেই উৎসগুলিতে নজর রাখে, আর কোনও বদল হলে জানিয়ে দেয় যাতে তা পরীক্ষা করা যায়।",
+    "faq.g4.q": "হক কে বানিয়েছেন, আর কে যাচাই করেন?",
+    "faq.g4.a": "হক বানিয়েছেন অভিষেক গোস্বামী আর তার কমিউনিটি, সরকারি উৎস থেকে। \"কমিউনিটি খসড়া\" চিহ্নিত প্যাক এখনও কোনও উকিল যাচাই করেননি; উকিলের যাচাইয়ের পর প্যাক \"যাচাই করা\" হয়।",
+    "faq.g5.q": "আমি কি অন্য কারও জন্য, যেমন বন্ধু বা বাবা-মায়ের জন্য, হক ব্যবহার করতে পারি?",
+    "faq.g5.a": "হ্যাঁ। অন্য কারও সঙ্গে যা ঘটেছে তার রিপোর্ট করতে পারেন, আর পরিবারের কারও জন্য প্রকল্প দেখতে পারেন। পারলে আগে তাঁদের জিজ্ঞেস করুন, আর কী পাঠাবেন তা তাঁদেরই ঠিক করতে দিন।",
+    "faq.g6.q": "ডার্ক মোড বা অন্য ভাষা কীভাবে বাছব?",
+    "faq.g6.a": "যে কোনও পাতার ওপরের বোতাম ব্যবহার করুন: ভাষার জন্য EN, हि বা বা, লাইট বা ডার্কের জন্য ☀, আর অন্য ভাষায় পড়ার উপায় জানতে i।",
+    "faq.general.title": "সাধারণ প্রশ্ন",
+    "welcome.title": "হক-এ আপনাকে স্বাগত",
+    "welcome.tag": "আপনার তথ্য, আপনার অধিকার",
+    "welcome.p1": "জানুন কোন আইন আপনাকে রক্ষা করে, আর সাহায্যের জন্য কোথায় যাবেন।",
+    "welcome.p2": "যে সরকারি প্রকল্প আপনি পেতে পারেন, তা খুঁজুন।",
+    "welcome.p3": "সবকিছু আপনার ফোনেই থাকে। বিনামূল্যে, সাইন-আপ ছাড়া।",
+    "welcome.go": "শুরু করুন",
+    "welcome.sos": "বিপদে আছেন? ওপরে যে কোনও সময় SOS চাপুন।",
+    "fact.kicker": "আপনি কি জানেন?",
+    "fact.example": "যেমন",
+    "fact.source": "আইনটি পড়ুন",
+    "fact.next": "আরেকটা দেখুন",
+    "fact.note": "দিনে দু'বার নতুন তথ্য। আইনি তথ্য, আইনি পরামর্শ নয়।",
+    "tabfeat.title": "এখানে আপনি কী করতে পারেন",
+    "feat.report.1": "SOS: 112-এ ফোন করুন আর লোকেশন পাঠান",
+    "feat.report.2": "প্রযোজ্য হতে পারে এমন আইন, সূত্র সহ দেখুন",
+    "feat.report.3": "অভিযোগ আর FIR ফর্ম তৈরি পান",
+    "feat.report.4": "যে কোনও অ্যাপে রিপোর্ট করুন, হক যেগুলো চেনে না সেগুলোতেও",
+    "feat.benefits.1": "কয়েকটা সহজ প্রশ্নের উত্তর দিন",
+    "feat.benefits.2": "দেখুন কোন প্রকল্প পেতে পারেন",
+    "feat.benefits.3": "জানুন কোন নথি তৈরি রাখবেন",
+    "feat.benefits.4": "জানুন কীভাবে আবেদন করবেন আর কোথায় অভিযোগ করবেন",
+    "feat.compliance.1": "প্রাইভেসি নোটিস পেস্ট বা আপলোড করুন",
+    "feat.compliance.2": "ভারতের DPDP Act আর GDPR অনুযায়ী যাচাই করুন",
+    "feat.compliance.3": "দেখুন কী বাদ পড়েছে আর কীভাবে ঠিক করবেন",
+    "feat.community.1": "প্রশ্ন করুন আর ভাবনা জানান",
+    "feat.community.2": "কোনও আইন, অ্যাপ বা প্রকল্প সুপারিশ করুন",
+    "feat.community.3": "যাচাই আর অনুবাদে সাহায্য করুন",
+    "tabfaq.title": "এই পাতা নিয়ে প্রশ্ন",
+    "faq.proof.q": "আমার স্ক্রিনশট আর প্রমাণ কোথায় যায়?",
+    "faq.proof.a": "কোথাও না। সেগুলো আপনার ফোনেই থাকে। হক শুধু আপনার ফোনে সেগুলো পড়ে একটি ডিজিটাল ফিঙ্গারপ্রিন্ট বানায়, যাতে পরে দেখাতে পারেন যে বদলানো হয়নি। অভিযোগ পাঠানোর সময় আপনি নিজেই সেগুলো যোগ করেন।",
+    "faq.report.q2": "হক কি আমার হয়ে অভিযোগ করবে বা পুলিশ ডাকবে?",
+    "faq.report.a2": "না। হক সব তৈরি করে দেয়, কিন্তু সিদ্ধান্ত আর পাঠানো আপনার। জরুরি অবস্থায় 112-এ ফোন করতে SOS চাপুন।",
+    "faq.report.q3": "কোন আইন প্রযোজ্য না জানলে কী করব?",
+    "faq.report.a3": "শুধু প্রশ্নের উত্তর দিন, বা নিজের কথায় লিখুন কী ঘটেছে। হক প্রযোজ্য হতে পারে এমন আইন সুপারিশ করে। অপরাধ হয়েছে কি না, তা শুধু পুলিশ আর আদালত ঠিক করে।",
+    "faq.report.q4": "FIR ফর্মই কি FIR?",
+    "faq.report.a4": "না। এটি পুলিশের ফর্ম্যাটে আপনার লিখিত তথ্য। পুলিশ নথিভুক্ত করলে তবেই এটি FIR হয়, আর তাঁদের আপনাকে বিনামূল্যে কপি দিতে হয়।",
+    "faq.report.q5": "আমি কি অন্য কারও হয়ে রিপোর্ট করতে পারি?",
+    "faq.report.a5": "হ্যাঁ। বন্ধু, পরিবারের কেউ বা কোনও শিশুর হয়ে রিপোর্ট করতে পারেন। তৃতীয় ধাপে বাছুন কার সঙ্গে ঘটেছে।",
+    "faq.benefits.q1": "এখানে কি আধার বা আয়ের প্রমাণ দিতে হবে?",
+    "faq.benefits.a1": "না। হক আপনার ফোনে শুধু সহজ প্রশ্ন করে। নথি লাগে শুধু সরকারি ওয়েবসাইট বা অফিসে আবেদন করার সময়।",
+    "faq.benefits.q2": "এটা কি আবেদন?",
+    "faq.benefits.a2": "না। হক দেখায় কোন প্রকল্প পেতে পারেন আর কীভাবে আবেদন করবেন। আবেদন আপনি নিজেই সরকারি ওয়েবসাইটে বা অফিসে করেন।",
+    "faq.benefits.q3": "\"পেতে পারেন\" কেন লেখা?",
+    "faq.benefits.a3": "প্রতিটি প্রকল্পের নিজস্ব নিয়ম আর যাচাই আছে। হক একটা দ্রুত প্রথম যাচাই দেয়। চূড়ান্ত সিদ্ধান্ত বিভাগের।",
+    "faq.benefits.q4": "কোন প্রকল্পগুলো আছে?",
+    "faq.benefits.a4": "১৪টি কেন্দ্রীয় সরকারি প্রকল্প, যেমন পেনশন, বিমা, বিনামূল্যে হাসপাতালের চিকিৎসা, মাতৃত্বকালীন সুবিধা আর বৃত্তি। রাজ্যের প্রকল্প পরে আসবে।",
+    "faq.compliance.q1": "এটা কার জন্য?",
+    "faq.compliance.a1": "যিনি ওয়েবসাইট, অ্যাপ বা ব্যবসা চালান আর নিজের প্রাইভেসি নোটিস যাচাই করতে চান, তাঁদের সবার জন্য।",
+    "faq.compliance.q2": "আমার নোটিস কি কোথাও আপলোড হয়?",
+    "faq.compliance.a2": "না। যাচাই আপনার ডিভাইসেই হয়, আর যা পেস্ট করেন তা কোথাও পাঠানো হয় না।",
+    "faq.compliance.q3": "পাস করা মানে কি আমার সংস্থা আইন মানছে?",
+    "faq.compliance.a3": "না। এটা দেখে আপনার নোটিসে কী লেখা আছে, আপনার সংস্থা কী করে তা নয়। একে প্রথম যাচাই হিসেবে নিন, আর পরামর্শের জন্য উকিলকে জিজ্ঞেস করুন।",
+    "faq.community.q1": "আমার কি GitHub অ্যাকাউন্ট লাগবে?",
+    "faq.community.a1": "শুধু পোস্ট করার জন্য। আলোচনা যে কেউ পড়তে পারেন।",
+    "faq.community.q2": "কোনও আইন বা যোগাযোগে ভুল কীভাবে জানাব?",
+    "faq.community.a2": "যে কোনও পাতার নিচে \"সমস্যা জানান\" ব্যবহার করুন, বা কমিউনিটিতে পোস্ট করুন।",
+    "faq.community.q3": "আমি কি হক-এর অনুবাদে সাহায্য করতে পারি?",
+    "faq.community.a3": "হ্যাঁ। আরও ভারতীয় ভাষায় অনুবাদ স্বাগত। কমিউনিটিতে এসে নমস্কার জানান।",
+    "foot.issue": "সমস্যা জানান",
+    "foot.issue.t": "কিছু কাজ করছে না? GitHub-এ জানান।",
+    "foot.trouble": "অসুবিধা হচ্ছে?",
+    "foot.trouble.t": "গাইড পড়ুন",
+    "foot.stuck": "এখনও আটকে আছেন?",
+    "foot.stuck.t": "যোগাযোগ করুন",
+    "foot.feature": "নতুন সুবিধা চান",
+    "foot.feature.t": "জানান কী কাজে লাগবে",
+    "foot.community": "কমিউনিটিতে যোগ দিন",
+    "foot.community.t": "জিজ্ঞেস করুন, আলোচনা করুন, ভাবনা জানান",
+    "foot.legal": "হক বিনামূল্যে ব্যবহার করা যায়। © 2026 অভিষেক গোস্বামী, সর্বস্বত্ব সংরক্ষিত।",
+    "foot.docs": "ডকুমেন্টেশন",
+    "foot.privacy": "গোপনীয়তা",
+    "foot.made": "তৈরি করেছেন",
+    "theme.toggle": "ডার্ক মোড",
     "emergency.text": "এখনই বিপদে আছেন?",
     "notice.strong": "আইন অনুযায়ী আইনি তথ্য, আইনি পরামর্শ নয়।",
     "home.lede": "আইন অনুযায়ী বিনামূল্যে আইনি ও কমপ্লায়েন্স তথ্য। হক আপনাকে আগে থেকেই থাকা অধিকার, সাহায্য আর কর্তৃপক্ষের কাছে পৌঁছে দেয়। সবকিছু আপনার ডিভাইসেই চলে।",
     "home.report.title": "দুর্ব্যবহার বা হয়রানির অভিযোগ",
-    "home.report.go": "অভিযোগ শুরু করুন →",
+    "home.report.go": "অভিযোগ শুরু করুন",
     "home.benefits.title": "সরকারি প্রকল্প খুঁজুন",
     "home.benefits.text": "পেনশন, বিমা, বিনামূল্যে চিকিৎসা, কৃষক সহায়তা, মাতৃত্বকালীন সুবিধা আর বৃত্তি। কয়েকটি প্রশ্নের উত্তর দিন, দেখুন কোন কেন্দ্রীয় প্রকল্পে যোগ দিতে পারেন।",
-    "home.benefits.go": "প্রকল্প দেখুন →",
+    "home.benefits.go": "প্রকল্প দেখুন",
     "home.compliance.title": "প্রাইভেসি নোটিস যাচাই করুন",
-    "home.compliance.go": "নোটিস যাচাই করুন →",
+    "home.compliance.go": "নোটিস যাচাই করুন",
     "home.aid.title": "বিনামূল্যে আইনি সাহায্য",
     "nav.home": "হোম",
     "nav.report": "অভিযোগ",
@@ -410,20 +586,52 @@ const NO = "script,style,textarea,pre,code,input,#pack-print,.notranslate,[data-
 const PACKLINE = /^Rule pack: (.*), (v[\d.]+), (community draft|verified)\. Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)\.$/;
 const PACKLINE_T = { hi: "नियम पैक: $1, $2, $3। आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $4)।", bn: "নিয়ম প্যাক: $1, $2, $3। সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $4)।" };
 // Route titles that carry any app's name, so apps outside the full list read well too.
+// $1, $2… are filled with the matching part, itself translated when the dictionary knows it.
 const NAMED = [
   [/^Report it on (.+)$/, { hi: "$1 पर रिपोर्ट करें", bn: "$1-এ রিপোর্ট করুন" }],
   [/^Escalate to (.+)'s grievance officer$/, { hi: "$1 के शिकायत अधिकारी तक ले जाएँ", bn: "$1-এর অভিযোগ অফিসারের কাছে নিয়ে যান" }],
+  [/^Step (\d+) of (\d+)$/, { hi: "चरण $1 / $2", bn: "ধাপ $1 / $2" }],
+  [/^On an app: (.+)$/, { hi: "ऐप पर: $1", bn: "অ্যাপে: $1" }],
+  [/^(.+): (yes|no)$/, { hi: "$1: $2", bn: "$1: $2" }],
+  [/^and (\d+) more$/, { hi: "और $1", bn: "আরও $1টি" }],
+  [/^(\d+) may fit$/, { hi: "$1 मिल सकती हैं", bn: "$1টি পেতে পারেন" }],
+  [/^(\d+) worth checking$/, { hi: "$1 जाँचने लायक", bn: "$1টি যাচাই করার মতো" }],
+  [/^(\d+) don't fit$/, { hi: "$1 नहीं मिलतीं", bn: "$1টি মেলে না" }],
+  [/^(\d+) of (\d+) covered$/, { hi: "$2 में से $1 पूरे", bn: "$2টির মধ্যে $1টি আছে" }],
+  [/^(\d+) covered$/, { hi: "$1 पूरे", bn: "$1টি আছে" }],
+  [/^(\d+) partly$/, { hi: "$1 आंशिक", bn: "$1টি আংশিক" }],
+  [/^(\d+) missing$/, { hi: "$1 छूटे हुए", bn: "$1টি নেই" }],
+  [/^(\d+) may not apply$/, { hi: "$1 शायद लागू नहीं", bn: "$1টি হয়তো প্রযোজ্য নয়" }],
+  [/^(\d+) of (\d+) laws and (\d+) routes match\.$/, { hi: "$2 में से $1 कानून और $3 रास्ते मेल खाते हैं।", bn: "$2টির মধ্যে $1টি আইন আর $3টি পথ মেলে।" }],
+  [/^Haq checked (\d+) central schemes against these answers\.$/, { hi: "हक़ ने इन जवाबों पर $1 केंद्रीय योजनाएँ जाँचीं।", bn: "হক এই উত্তরগুলো দিয়ে $1টি কেন্দ্রীয় প্রকল্প যাচাই করেছে।" }],
+  [/^For (.+), keep ready:$/, { hi: "$1 के लिए तैयार रखें:", bn: "$1-এর জন্য তৈরি রাখুন:" }],
+  [/^Example of a reason: (.+?): (.+)$/, { hi: "वजह का एक उदाहरण: $1: $2", bn: "কারণের একটি উদাহরণ: $1: $2" }],
+  [/^Haq shows official deadlines too, for example: (.+)$/, { hi: "हक़ आधिकारिक समय-सीमा भी दिखाता है, जैसे: $1", bn: "হক সরকারি সময়সীমাও দেখায়, যেমন: $1" }],
+  [/^Matched sentence, as evidence: (.+)$/, { hi: "मिला हुआ वाक्य, सबूत के तौर पर: $1", bn: "মিলে যাওয়া বাক্য, প্রমাণ হিসেবে: $1" }],
+  [/^Complaints ready for (.+), its grievance officer, the police and free legal aid\.$/, { hi: "$1, उसके शिकायत अधिकारी, पुलिस और मुफ़्त कानूनी मदद के लिए शिकायतें तैयार हैं।", bn: "$1, তার অভিযোগ অফিসার, পুলিশ আর বিনামূল্যে আইনি সাহায্যের জন্য অভিযোগ তৈরি।" }],
+  [/^₹([\d,]+) a month$/, { hi: "₹$1 महीना", bn: "মাসে ₹$1" }],
+  [/^Haq (\S+) · (\d+) rule packs · rules last reviewed ([\d-]+) · each pack checked against its SHA-256 fingerprint\.$/, { hi: "हक़ $1 · $2 नियम पैक · नियम आख़िरी बार जाँचे गए $3 · हर पैक उसके SHA-256 फ़िंगरप्रिंट से जाँचा गया।", bn: "হক $1 · $2টি নিয়ম প্যাক · নিয়ম শেষ যাচাই $3 · প্রতিটি প্যাক তার SHA-256 ফিঙ্গারপ্রিন্টের সঙ্গে মেলানো।" }],
+  [/^Rule pack (v[\d.]+) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\) ·$/, { hi: "नियम पैक $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2) ·", bn: "নিয়ম প্যাক $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2) ·" }],
 ];
+// Other dictionaries (for example a rule pack's own Hindi and Bengali) can join the lookup.
+const EXTRA = [];
+export function addDictionary(dict) { if (dict && !EXTRA.includes(dict)) EXTRA.push(dict); }
 const GRIEV = /^Grievance officer: (.*) · rule pack (v[\d.]+), Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/;
 const GRIEV_T = { hi: "शिकायत अधिकारी: $1 · नियम पैक $2, आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $3)", bn: "অভিযোগ অফিসার: $1 · নিয়ম প্যাক $2, সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $3)" };
 function lookup(en, lang) {
   const dict = TEXT[lang] || {};
   const d = new Proxy(dict, { get: (o, k) => own(o, k) });
   if (d[en]) return d[en];
+  for (const x of EXTRA) { const v = own(x[lang], en); if (v) return v; }
+  // A question shown without its question mark (as in the demo) still matches.
+  if (!en.endsWith("?")) { const q = d[`${en}?`] || EXTRA.map((x) => own(x[lang], `${en}?`)).find(Boolean); if (q) return q.replace(/[?？]$/, ""); }
   const pre = en.match(/^([:·,.]\s*)(.+)$/);
   if (pre && d[pre[2]]) return pre[1] + d[pre[2]];
   if (en.endsWith(":") && d[en.slice(0, -1)]) return d[en.slice(0, -1)] + ":";
-  for (const [re, tr] of NAMED) { const m = en.match(re); if (m && tr[lang]) return tr[lang].replace("$1", m[1]); }
+  for (const [re, tr] of NAMED) {
+    const m = en.match(re);
+    if (m && tr[lang]) return tr[lang].replace(/\$(\d)/g, (_, k) => (m[k] && m[k] !== en && lookup(m[k], lang)) || m[k] || "");
+  }
   const pl = en.match(PACKLINE);
   if (pl && PACKLINE_T[lang]) return PACKLINE_T[lang].replace("$1", d[pl[1]] || pl[1]).replace("$2", pl[2]).replace("$3", d[pl[3]] || pl[3]).replace("$4", pl[4]);
   const g = en.match(GRIEV);
@@ -450,14 +658,16 @@ function translatePage(root, lang) {
   const els = root.nodeType === 1 ? [root, ...root.querySelectorAll("*")] : [];
   for (const el of els) {
     if (el.closest(NO) && !el.matches("input,textarea")) continue;
-    if (el.matches("input[placeholder],textarea[placeholder]")) {
-      // A placeholder the page changed since we translated it is new English.
-      const en = el.placeholder !== el.dataset.trPlaceholder ? el.placeholder : el.dataset.enPlaceholder || el.placeholder;
-      const t = lang === "en" ? null : lookup(en.trim(), lang);
-      const want = t || en;
-      el.dataset.enPlaceholder = en;
-      el.dataset.trPlaceholder = want;
-      if (el.placeholder !== want) el.placeholder = want;
+    for (const attr of ["placeholder", "aria-label", "title"]) {
+      if (!el.hasAttribute(attr)) continue;
+      const cur = el.getAttribute(attr);
+      const key = `tr${attr.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`;
+      const en = cur !== el.dataset[key] ? cur : el.dataset[`en${key.slice(2)}`] || cur;
+      const t2 = lang === "en" ? null : lookup(en.trim(), lang);
+      const want = t2 || en;
+      el.dataset[`en${key.slice(2)}`] = en;
+      el.dataset[key] = want;
+      if (cur !== want) el.setAttribute(attr, want);
     }
     for (const n of el.childNodes) if (n.nodeType === 3) translateNode(n, lang);
   }
@@ -472,10 +682,10 @@ function watchPage() {
     const lang = store.get("lang", "en");
     if (translating || lang === "en") return;
     for (const m of list) {
-      if (m.type === "attributes") { if (m.target.placeholder !== m.target.dataset.trPlaceholder) translatePage(m.target, lang); continue; }
+      if (m.type === "attributes") { const a = m.attributeName; const k = `tr${a.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`; if (m.target.getAttribute(a) !== m.target.dataset[k]) translatePage(m.target, lang); continue; }
       for (const n of m.addedNodes) translatePage(n, lang);
     }
-  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder"] });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title"] });
 }
 
 function applyBuiltIn(lang) {
@@ -563,6 +773,7 @@ function langBar() {
     <label class="lang sr"><span data-i18n="lang.label">Language</span>
       <select id="lang-select" tabindex="-1">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
     <div class="lang-seg notranslate" role="radiogroup" aria-label="Language">${LANGS.map(([id, name]) => `<button type="button" role="radio" data-lang="${id}" aria-checked="${id === lang}" lang="${id}" title="${name}">${{ en: "EN", hi: "हि", bn: "বা" }[id] || name}</button>`).join("")}<span class="lang-glider" aria-hidden="true"></span></div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" title="Dark mode" aria-label="Dark mode"><span class="tt-sun" aria-hidden="true">☀</span><span class="tt-moon" aria-hidden="true">☾</span></button>
     <details class="mt-help"><summary aria-label="How translation works" title="How translation works"><span aria-hidden="true">i</span></summary><div class="mt-pop">
       <h3 data-i18n="lang.help.title">Read Haq in your language</h3>
       <p data-i18n="lang.help.builtin">Hindi and Bengali are built in. Tap हि or বা at the top. It works even without internet, and nothing is sent anywhere.</p>
@@ -580,6 +791,22 @@ function langBar() {
       <button type="button" class="btn ghost small" id="mt-save" data-i18n="lang.save">Save</button>
       <p id="mt-msg" class="muted" aria-live="polite"></p>
     </div></details>`;
+  const tt = document.getElementById("theme-toggle");
+  const markTheme = () => {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    tt.setAttribute("aria-pressed", String(dark));
+    const label = t("Dark mode");
+    tt.title = label; tt.setAttribute("aria-label", label);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#1c1c1e" : "#f5f5f7");
+  };
+  tt.addEventListener("click", () => {
+    const dark = document.documentElement.getAttribute("data-theme") !== "dark";
+    if (dark) document.documentElement.setAttribute("data-theme", "dark"); else document.documentElement.removeAttribute("data-theme");
+    store.set("theme", dark ? "dark" : "light");
+    markTheme();
+  });
+  markTheme();
+  document.addEventListener("haq:lang", markTheme);
   const pops = [...bar.querySelectorAll("details")];
   pops.forEach((d) => d.addEventListener("toggle", () => { if (d.open) pops.forEach((o) => { if (o !== d) o.open = false; }); }));
   document.getElementById("mt-key").value = store.get("lt.key", "");

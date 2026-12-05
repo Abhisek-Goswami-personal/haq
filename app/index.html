@@ -6,6 +6,7 @@
 <title>Haq: know your rights in India. Free, private, no sign-up</title>
 <meta name="description" content="Free app for India: report harassment or abuse (in person, Instagram, Uber, Zomato and more), see the laws that may apply and where to complain, SOS 112, find government schemes. Runs on your device.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -26,6 +27,20 @@
 </head>
 <body>
 <div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:112">112</a>. <a href="report.html#sos" class="sos-link" data-i18n="em.sos">Open SOS</a></div>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-h" hidden>
+  <div class="welcome-card">
+    <span class="welcome-mark" aria-hidden="true">ह</span>
+    <h1 id="welcome-h" class="w-in w1" data-i18n="welcome.title">Welcome to Haq</h1>
+    <p class="welcome-tag w-in w2" data-i18n="welcome.tag">Your data, your rights</p>
+    <ul class="welcome-list w-in w3">
+      <li><span data-icon="shieldcheck"></span><span data-i18n="welcome.p1">See which laws protect you, and where to go for help.</span></li>
+      <li><span data-icon="landmark"></span><span data-i18n="welcome.p2">Find government schemes you may get.</span></li>
+      <li><span data-icon="lock"></span><span data-i18n="welcome.p3">Everything stays on your phone. Free, with no sign-up.</span></li>
+    </ul>
+    <button type="button" class="btn primary welcome-go w-in w4" id="welcome-go" data-i18n="welcome.go">Get started</button>
+    <p class="muted small w-in w5" data-i18n="welcome.sos">In danger? Tap SOS at the top at any time.</p>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <div class="topbar">
@@ -49,7 +64,7 @@
     </div>
     <div class="launch-act">
       <a class="btn small" href="report.html#sos" data-i18n="launch.sos">Try SOS</a>
-      <a class="btn ghost small" href="https://github.com/Abhisek-Goswami-personal/haq/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="launch.notes">Release notes</a>
+      <a class="btn ghost small" href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="launch.notes">Release notes</a>
     </div>
     <button type="button" class="launch-x" id="launch-x" aria-label="Close the What's new banner"><span data-icon="close"></span></button>
   </aside>
@@ -120,6 +135,19 @@
     </div>
   </section>
 
+  <section class="fact" id="fact" aria-labelledby="fact-h" aria-live="polite" hidden>
+    <p class="fact-kicker"><span data-icon="sparkle"></span> <span data-i18n="fact.kicker">Did you know?</span></p>
+    <h2 id="fact-h" class="fact-title"></h2>
+    <p class="fact-text"></p>
+    <p class="fact-example"><b data-i18n="fact.example">For example</b> <span></span></p>
+    <div class="fact-foot">
+      <span class="fact-law"></span>
+      <a class="fact-src" target="_blank" rel="noopener noreferrer" data-i18n="fact.source">Read the law</a>
+      <button type="button" class="btn small fact-next" id="fact-next" data-i18n="fact.next">Show another</button>
+    </div>
+    <p class="muted small" data-i18n="fact.note">A new fact twice a day. Legal information, not legal advice.</p>
+  </section>
+
   <h2 class="section-h" data-i18n="paths.title">What do you need?</h2>
   <div class="paths">
     <a class="path" href="report.html">
@@ -128,7 +156,7 @@
       <p class="path-short" data-i18n="paths.short.report">Laws that may apply, where to go, complaints ready</p>
       <p><b data-i18n="paths.when">Use this when</b> <span data-i18n="paths.report.when">someone harassed, threatened, hurt or abused you or someone you know: in person, or on an app like Instagram, Uber or Zomato.</span></p>
       <p class="path-get"><b data-i18n="paths.get">You get</b> <span data-i18n="paths.report.get">the laws that may apply, where to go first and next, and complaints ready to send.</span></p>
-      <span class="go" data-i18n="home.report.go">Start a report →</span>
+      <span class="go" data-i18n="home.report.go">Start a report</span>
     </a>
     <a class="path" href="benefits.html">
       <span class="path-top"><span class="path-ico" data-icon="landmark"></span><span class="path-time" data-i18n="paths.time2">About 2 min</span></span>
@@ -136,7 +164,7 @@
       <p class="path-short" data-i18n="paths.short.benefits">Pension, insurance, health care, scholarships</p>
       <p><b data-i18n="paths.when">Use this when</b> <span data-i18n="paths.benefits.when">you want to know which government schemes you may get: pension, insurance, free hospital care, maternity benefit or scholarships.</span></p>
       <p class="path-get"><b data-i18n="paths.get">You get</b> <span data-i18n="paths.benefits.get">schemes sorted by how likely you are to qualify, the documents to keep ready and the official link.</span></p>
-      <span class="go" data-i18n="home.benefits.go">See schemes →</span>
+      <span class="go" data-i18n="home.benefits.go">See schemes</span>
     </a>
     <a class="path" href="compliance.html">
       <span class="path-top"><span class="path-ico" data-icon="doc"></span><span class="path-time" data-i18n="paths.time1">About 1 min</span></span>
@@ -144,7 +172,7 @@
       <p class="path-short" data-i18n="paths.short.compliance">Against India's DPDP Act and the GDPR</p>
       <p><b data-i18n="paths.when">Use this when</b> <span data-i18n="paths.compliance.when">you run a website, app or business and want to know if your privacy notice meets India's DPDP Act and the GDPR.</span></p>
       <p class="path-get"><b data-i18n="paths.get">You get</b> <span data-i18n="paths.compliance.get">a rule-by-rule result, the sentence that matched, and a fix for every gap.</span></p>
-      <span class="go" data-i18n="home.compliance.go">Check a notice →</span>
+      <span class="go" data-i18n="home.compliance.go">Check a notice</span>
     </a>
   </div>
 
@@ -166,7 +194,18 @@
     <details class="faq-q"><summary data-i18n="faq.q5">What should I do if I am in danger right now?</summary><p data-i18n="faq.a5">Call 112 first. If Haq is open, tap SOS on the Report page: it calls 112 in one tap, shows your location so you can read it out, and prepares a message with your location for someone you trust. Women can also call 181, and children 1098.</p></details>
     <details class="faq-q"><summary data-i18n="faq.q6">Which government schemes does Haq check?</summary><p data-i18n="faq.a6">Haq checks 14 central government schemes, including e-Shram, PM Shram Yogi Maan-dhan, Atal Pension Yojana, PMJJBY, PMSBY, Ayushman Bharat PM-JAY, Ayushman Vay Vandana, PM-KISAN, PMMVY, the National Scholarship Portal and schemes for transgender persons. For each one, it lists the documents you need, how to apply and where to complain if something goes wrong. For state schemes, it points you to myScheme.</p></details>
     <details class="faq-q"><summary data-i18n="faq.q7">Is Haq legal advice?</summary><p data-i18n="faq.a7">No. Haq explains what the law says and where to go, but only the police and courts decide whether an offence was committed. For free legal advice in India, call the NALSA helpline on 15100.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.proof.q">Where do my screenshots and proofs go?</summary><p data-i18n="faq.proof.a">Nowhere. They stay on your phone. Haq only reads them on your phone to make a digital fingerprint, so you can show later that they weren't changed. When you send a complaint, you attach them yourself.</p></details>
     <details class="faq-q"><summary data-i18n="faq.q8">Which languages does Haq support?</summary><p data-i18n="faq.a8">English, Hindi and Bengali. Use the EN · हि · বা switch at the top of any page.</p></details>
+  </section>
+
+  <section class="faq" aria-labelledby="faqg-h">
+    <h2 class="section-h" id="faqg-h" data-i18n="faq.general.title">General questions</h2>
+    <details class="faq-q"><summary data-i18n="faq.g1.q">Do I need internet to use Haq?</summary><p data-i18n="faq.g1.a">Only the first time. After that, Haq works offline, including Hindi and Bengali. Calls, emails and official websites need your phone's network as usual.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.g2.q">Can I add Haq to my phone like an app?</summary><p data-i18n="faq.g2.a">Yes. In Chrome, tap ⋮ and then Add to Home screen. On iPhone, tap the Share button in Safari and then Add to Home Screen. There is nothing to download from an app store.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.g3.q">How up to date are the laws and contacts?</summary><p data-i18n="faq.g3.a">Every rule pack shows the date it was last checked and links to its official source. A weekly check watches those sources and flags any change so it can be reviewed.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.g4.q">Who made Haq, and who checks it?</summary><p data-i18n="faq.g4.a">Haq is made by Abhisek Goswami and its community, from official sources. Packs marked "community draft" have not yet been reviewed by a lawyer; a lawyer's review marks a pack as verified.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.g5.q">Can I use Haq for someone else, like a friend or a parent?</summary><p data-i18n="faq.g5.a">Yes. You can report what happened to someone else and check schemes for a family member. Ask them first if you can, and let them decide what to send.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.g6.q">How do I switch to dark mode or another language?</summary><p data-i18n="faq.g6.a">Use the buttons at the top of any page: EN, हि or বা for the language, ☀ for light or dark, and i to learn how to read Haq in any other language.</p></details>
   </section>
   <section class="how" id="how" aria-labelledby="how-h" hidden>
     <button type="button" class="theater-close" id="how-exit" aria-label="Close full screen"><span data-icon="close"></span></button>
@@ -191,12 +230,12 @@
         <div class="how-nav">
           <button type="button" class="btn small" id="how-back">← Back</button>
           <button type="button" class="btn small" id="how-play">▶ Play</button>
-          <button type="button" class="btn small" id="how-next">Next →</button>
+          <button type="button" class="btn small" id="how-next">Next</button>
         </div>
       </div>
       </div>
     </div>
-    <a class="btn primary" id="how-try" href="report.html">Try this case in Report →</a>
+    <a class="btn primary" id="how-try" href="report.html">Try this case in Report</a>
   </section>
 
   <div class="duo">
@@ -204,7 +243,7 @@
       <span class="pill" data-i18n="home.community.tag">For everyone</span>
       <h2 data-i18n="home.community.title">Join the community</h2>
       <p data-i18n="home.community.text">Ask questions, suggest a law, platform or scheme, report a mistake, or help review rule packs, on GitHub Discussions.</p>
-      <span class="go" data-i18n="home.community.go">Open discussions →</span>
+      <span class="go" data-i18n="home.community.go">Open discussions</span>
     </a>
     <aside class="card aid">
       <h2 data-i18n="home.aid.title">Free legal help</h2>
@@ -215,9 +254,17 @@
 </main>
 <footer class="wrap foot">
   <p id="rules-status"></p>
-  <p>Free to use. © 2026 Abhisek Goswami, all rights reserved. <a href="https://github.com/Abhisek-Goswami-personal/haq/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs and install</a> · <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="community.html">Community</a> · <a href="privacy.html">Privacy</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+  <nav class="foot-help" aria-label="Help and feedback">
+    <a class="fh" href="https://github.com/Abhisek-Goswami-personal/haq/issues/new/choose" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.issue">Report an issue</b><span data-i18n="foot.issue.t">Something not working? Tell us on GitHub.</span></a>
+    <a class="fh" href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.trouble">Having trouble?</b><span data-i18n="foot.trouble.t">Read the guide</span></a>
+    <a class="fh" href="https://abhisek-goswami.com/#contact" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.stuck">Still stuck?</b><span data-i18n="foot.stuck.t">Contact us</span></a>
+    <a class="fh" href="https://abhisek-goswami.com/#contact" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.feature">Request a feature</b><span data-i18n="foot.feature.t">Tell us what would help</span></a>
+    <a class="fh" href="community.html"><b data-i18n="foot.community">Join the community</b><span data-i18n="foot.community.t">Ask, discuss and share ideas</span></a>
+  </nav>
+  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami, all rights reserved.</span> <a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="common.js"></script>
 <script type="module" src="how.js"></script>
+<script type="module" src="home.js"></script>
 </body>
 </html>

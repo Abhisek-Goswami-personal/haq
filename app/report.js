@@ -134,7 +134,7 @@ function refresh() {
 }
 
 // What Haq found for the app name the person typed.
-const ADD_APP = "https://github.com/Abhisek-Goswami-personal/haq/discussions/new?category=ideas&title=";
+const ADD_APP = "https://abhisek-goswami.com/#contact";
 function renderAppMatch() {
   const name = $("app-name").value.trim();
   const show = platformId() === "other" && Boolean(name) && Boolean(dir);
@@ -143,7 +143,7 @@ function renderAppMatch() {
   $("paid-unsure").hidden = $("paid-wrap").hidden || checked("paid")[0] !== "unsure";
   // The step-by-step guide helps with any app that has no full Haq pack.
   $("any-app-guide").hidden = platformId() !== "other" || Boolean(entry && entry.pack);
-  const add = `<a href="${esc(ADD_APP + encodeURIComponent(`Add app: ${name}`))}" target="_blank" rel="noopener noreferrer">${t(entry ? "Ask for full steps for this app" : "Ask for this app to be added")}</a>`;
+  const add = `<a href="${esc(ADD_APP)}" target="_blank" rel="noopener noreferrer">${t(entry ? "Ask for full steps for this app" : "Ask for this app to be added")}</a>`;
   let html = "";
   if (entry && entry.pack) html = `✓ <span>${t("Haq has full steps for this app.")}</span>`;
   else if (entry) html = `✓ <span>${t("Found in Haq's list of apps.")}</span> ${add}`;
@@ -392,7 +392,7 @@ function sosLinks() {
   set("sos-call-c", `tel:${digits}`);
   set("sos-sms", `sms:${digits}?&body=${encodeURIComponent(msg)}`);
   set("sos-wa", `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`);
-  $("sos-call-c").lastChild.textContent = name ? ` Call ${name}` : " Call";
+  $("sos-call-c").lastChild.textContent = ` ${t("Call")}${name ? ` ${name}` : ""}`;
   if ($("sos-remember").checked && ok) sosStore(false, { name, phone: raw });
 }
 

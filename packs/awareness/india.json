@@ -1,0 +1,677 @@
+{
+  "id": "awareness-india",
+  "name": "Did you know? (India)",
+  "module": "awareness",
+  "jurisdiction": "IN",
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
+    "credential": "",
+    "date": "2026-12-05"
+  },
+  "note": "Short, plain facts about laws and privacy, each with a real-life example and its official source. Home shows one at a time and changes it twice a day by the clock, on the device.",
+  "facts": [
+    {
+      "id": "zero-fir",
+      "law": "BNSS 2023, Section 173(1)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "Any police station must take your complaint",
+        "text": "You can report a crime at any police station in India, even if it happened somewhere else. This is called a Zero FIR. The police then send it to the right station.",
+        "example": "You were harassed on a train in another city. You can file it at the police station near your home."
+      },
+      "hi": {
+        "title": "कोई भी थाना आपकी शिकायत लेगा",
+        "text": "भारत के किसी भी थाने में अपराध की शिकायत कर सकते हैं, भले घटना कहीं और हुई हो। इसे ज़ीरो FIR कहते हैं। पुलिस फिर इसे सही थाने को भेजती है।",
+        "example": "दूसरे शहर में ट्रेन में आपके साथ बदसलूकी हुई। आप घर के पास के थाने में शिकायत कर सकते हैं।"
+      },
+      "bn": {
+        "title": "যে কোনও থানা আপনার অভিযোগ নেবে",
+        "text": "ভারতের যে কোনও থানায় অপরাধের অভিযোগ করতে পারেন, ঘটনা অন্য কোথাও ঘটলেও। একে জিরো FIR বলে। পুলিশ তারপর সেটি সঠিক থানায় পাঠায়।",
+        "example": "অন্য শহরে ট্রেনে আপনার সঙ্গে খারাপ আচরণ হয়েছে। আপনি বাড়ির কাছের থানায় অভিযোগ করতে পারেন।"
+      }
+    },
+    {
+      "id": "free-fir",
+      "law": "BNSS 2023, Section 173(2)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "Your FIR copy is free",
+        "text": "When the police write down your complaint as an FIR, they must give you a copy free of cost.",
+        "example": "After filing, simply ask: \"Please give me my copy of the FIR.\" You don't have to pay anything."
+      },
+      "hi": {
+        "title": "FIR की कॉपी मुफ़्त है",
+        "text": "जब पुलिस आपकी शिकायत FIR में लिखती है, तो उसे आपको उसकी कॉपी मुफ़्त देनी होती है।",
+        "example": "शिकायत के बाद बस कहें: \"कृपया मुझे FIR की कॉपी दीजिए।\" आपको कुछ भी नहीं देना है।"
+      },
+      "bn": {
+        "title": "FIR-এর কপি বিনামূল্যে",
+        "text": "পুলিশ আপনার অভিযোগ FIR হিসেবে লিখলে, তার একটি কপি আপনাকে বিনামূল্যে দিতে হবে।",
+        "example": "অভিযোগের পর শুধু বলুন: \"আমার FIR-এর কপি দিন।\" কোনও টাকা দিতে হবে না।"
+      }
+    },
+    {
+      "id": "efir",
+      "law": "BNSS 2023, Section 173(1)(ii)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "Complained online? Sign within 3 days",
+        "text": "You can give information to the police electronically, but you must go and sign it within three days for it to be taken on record.",
+        "example": "You reported a theft on your state police website on Monday. Visit the police station and sign it by Thursday."
+      },
+      "hi": {
+        "title": "ऑनलाइन शिकायत की? 3 दिन में हस्ताक्षर करें",
+        "text": "आप पुलिस को इलेक्ट्रॉनिक तरीके से जानकारी दे सकते हैं, पर रिकॉर्ड में लेने के लिए तीन दिन के अंदर जाकर हस्ताक्षर करने होते हैं।",
+        "example": "सोमवार को आपने राज्य पुलिस की वेबसाइट पर चोरी की शिकायत की। गुरुवार तक थाने जाकर हस्ताक्षर कर दें।"
+      },
+      "bn": {
+        "title": "অনলাইনে অভিযোগ? ৩ দিনের মধ্যে সই করুন",
+        "text": "আপনি পুলিশকে ইলেকট্রনিক উপায়ে তথ্য দিতে পারেন, কিন্তু রেকর্ডে তোলার জন্য তিন দিনের মধ্যে গিয়ে সই করতে হয়।",
+        "example": "সোমবার আপনি রাজ্য পুলিশের ওয়েবসাইটে চুরির অভিযোগ করেছেন। বৃহস্পতিবারের মধ্যে থানায় গিয়ে সই করে আসুন।"
+      }
+    },
+    {
+      "id": "police-refuse",
+      "law": "BNSS 2023, Section 173(4)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "Police won't write your complaint? Go to the SP",
+        "text": "If a police station refuses to register your complaint, you can send it in writing by post to the Superintendent of Police. If that doesn't work, you can go to a magistrate.",
+        "example": "Keep a copy of the letter and the postal receipt. They show you tried."
+      },
+      "hi": {
+        "title": "पुलिस शिकायत नहीं लिख रही? SP के पास जाएँ",
+        "text": "अगर थाना आपकी शिकायत दर्ज करने से मना करे, तो आप उसे लिखकर डाक से पुलिस अधीक्षक (SP) को भेज सकते हैं। फिर भी न हो, तो मजिस्ट्रेट के पास जा सकते हैं।",
+        "example": "चिट्ठी की कॉपी और डाक की रसीद संभालकर रखें। ये दिखाती हैं कि आपने कोशिश की।"
+      },
+      "bn": {
+        "title": "পুলিশ অভিযোগ নিচ্ছে না? SP-র কাছে যান",
+        "text": "থানা অভিযোগ নিতে রাজি না হলে, আপনি সেটি লিখে ডাকে পুলিশ সুপারের (SP) কাছে পাঠাতে পারেন। তাতেও না হলে ম্যাজিস্ট্রেটের কাছে যেতে পারেন।",
+        "example": "চিঠির কপি আর ডাকের রসিদ রেখে দিন। এগুলো দেখায় যে আপনি চেষ্টা করেছেন।"
+      }
+    },
+    {
+      "id": "woman-officer",
+      "law": "BNSS 2023, Section 173(1), proviso",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "A woman officer should record it",
+        "text": "When a woman reports a sexual offence, the information should be recorded by a woman police officer.",
+        "example": "At the police station, you can ask: \"Please call a woman officer to write my statement.\""
+      },
+      "hi": {
+        "title": "महिला अधिकारी ही दर्ज करें",
+        "text": "जब कोई महिला यौन अपराध की शिकायत करती है, तो उसकी जानकारी किसी महिला पुलिस अधिकारी को दर्ज करनी चाहिए।",
+        "example": "थाने में आप कह सकती हैं: \"कृपया मेरा बयान लिखने के लिए महिला अधिकारी को बुलाइए।\""
+      },
+      "bn": {
+        "title": "মহিলা আধিকারিক নথিভুক্ত করবেন",
+        "text": "কোনও মহিলা যৌন অপরাধের অভিযোগ করলে, তথ্যটি একজন মহিলা পুলিশ আধিকারিকের নথিভুক্ত করা উচিত।",
+        "example": "থানায় আপনি বলতে পারেন: \"আমার বয়ান লেখার জন্য একজন মহিলা আধিকারিককে ডাকুন।\""
+      }
+    },
+    {
+      "id": "free-treatment",
+      "law": "BNSS 2023, Section 397",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "Free treatment for survivors, at any hospital",
+        "text": "Every hospital, government or private, must give free first aid and treatment to survivors of rape, acid attack and sexual offences against children.",
+        "example": "A private hospital can't ask a rape survivor to pay first. Treatment comes first, free."
+      },
+      "hi": {
+        "title": "पीड़ितों का मुफ़्त इलाज, किसी भी अस्पताल में",
+        "text": "हर अस्पताल, सरकारी हो या निजी, को बलात्कार, तेज़ाब हमले और बच्चों के ख़िलाफ़ यौन अपराध के पीड़ितों का मुफ़्त प्राथमिक उपचार और इलाज करना होता है।",
+        "example": "निजी अस्पताल बलात्कार पीड़िता से पहले पैसे नहीं माँग सकता। इलाज पहले, और मुफ़्त।"
+      },
+      "bn": {
+        "title": "ভুক্তভোগীদের বিনামূল্যে চিকিৎসা, যে কোনও হাসপাতালে",
+        "text": "প্রতিটি হাসপাতাল, সরকারি বা বেসরকারি, ধর্ষণ, অ্যাসিড হামলা আর শিশুদের বিরুদ্ধে যৌন অপরাধের শিকারদের বিনামূল্যে প্রাথমিক চিকিৎসা ও চিকিৎসা দিতে বাধ্য।",
+        "example": "বেসরকারি হাসপাতাল ধর্ষণের শিকারের কাছে আগে টাকা চাইতে পারে না। চিকিৎসা আগে, আর বিনামূল্যে।"
+      }
+    },
+    {
+      "id": "arrest-woman",
+      "law": "BNSS 2023, Section 43(5)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "No arrest of women at night, except rarely",
+        "text": "A woman should not be arrested after sunset and before sunrise. In exceptional cases, a woman police officer needs a magistrate's written permission first.",
+        "example": "Police arrive at 11 pm to arrest a woman with no magistrate's permission. That goes against the law."
+      },
+      "hi": {
+        "title": "रात में महिला की गिरफ़्तारी नहीं, बहुत ख़ास हालात छोड़कर",
+        "text": "सूरज डूबने के बाद और उगने से पहले किसी महिला को गिरफ़्तार नहीं किया जाना चाहिए। ख़ास हालात में महिला पुलिस अधिकारी को पहले मजिस्ट्रेट की लिखित इजाज़त लेनी होती है।",
+        "example": "पुलिस रात 11 बजे बिना मजिस्ट्रेट की इजाज़त के किसी महिला को गिरफ़्तार करने आती है। यह कानून के ख़िलाफ़ है।"
+      },
+      "bn": {
+        "title": "রাতে মহিলাকে গ্রেফতার নয়, বিশেষ ক্ষেত্র ছাড়া",
+        "text": "সূর্যাস্তের পরে আর সূর্যোদয়ের আগে কোনও মহিলাকে গ্রেফতার করা উচিত নয়। বিশেষ ক্ষেত্রে একজন মহিলা পুলিশ আধিকারিককে আগে ম্যাজিস্ট্রেটের লিখিত অনুমতি নিতে হয়।",
+        "example": "পুলিশ রাত ১১টায় ম্যাজিস্ট্রেটের অনুমতি ছাড়া একজন মহিলাকে গ্রেফতার করতে এসেছে। এটা আইনের বিরুদ্ধে।"
+      }
+    },
+    {
+      "id": "24-hours",
+      "law": "BNSS 2023, Section 58",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "Before a magistrate within 24 hours",
+        "text": "Anyone arrested must be taken before a magistrate within 24 hours, not counting travel time. Police can't simply keep them longer.",
+        "example": "If your brother was picked up on Friday evening, he should be before a magistrate by Saturday evening."
+      },
+      "hi": {
+        "title": "24 घंटे में मजिस्ट्रेट के सामने",
+        "text": "गिरफ़्तार व्यक्ति को 24 घंटे के अंदर (सफ़र का समय छोड़कर) मजिस्ट्रेट के सामने पेश करना ज़रूरी है। पुलिस उसे यूँ ही ज़्यादा देर नहीं रख सकती।",
+        "example": "अगर आपके भाई को शुक्रवार शाम पकड़ा गया, तो शनिवार शाम तक उसे मजिस्ट्रेट के सामने होना चाहिए।"
+      },
+      "bn": {
+        "title": "২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে",
+        "text": "গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে (যাতায়াতের সময় বাদে) ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে। পুলিশ এমনি এমনি বেশি সময় আটকে রাখতে পারে না।",
+        "example": "আপনার ভাইকে শুক্রবার সন্ধ্যায় ধরা হলে, শনিবার সন্ধ্যার মধ্যে তাঁকে ম্যাজিস্ট্রেটের সামনে নিয়ে যাওয়ার কথা।"
+      }
+    },
+    {
+      "id": "arrest-reasons",
+      "law": "BNSS 2023, Section 47",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "en": {
+        "title": "You must be told why you're arrested",
+        "text": "Police must tell an arrested person the reasons for the arrest. If the offence allows bail, they must also say that the person can get bail.",
+        "example": "Ask calmly: \"What is the offence, and can I get bail?\" You have a right to know."
+      },
+      "hi": {
+        "title": "गिरफ़्तारी की वजह बताना ज़रूरी है",
+        "text": "पुलिस को गिरफ़्तार व्यक्ति को गिरफ़्तारी की वजह बतानी होती है। अगर अपराध में ज़मानत मिल सकती है, तो यह भी बताना होता है।",
+        "example": "शांति से पूछें: \"अपराध क्या है, और क्या मुझे ज़मानत मिल सकती है?\" आपको जानने का हक़ है।"
+      },
+      "bn": {
+        "title": "গ্রেফতারের কারণ জানাতে হবে",
+        "text": "পুলিশকে গ্রেফতার হওয়া মানুষকে গ্রেফতারের কারণ জানাতে হয়। অপরাধে জামিন পাওয়া গেলে সেটাও জানাতে হয়।",
+        "example": "শান্তভাবে জিজ্ঞেস করুন: \"অপরাধটা কী, আর আমি কি জামিন পেতে পারি?\" জানার অধিকার আপনার আছে।"
+      }
+    },
+    {
+      "id": "pocso-report",
+      "law": "POCSO Act 2012, Section 19",
+      "source": "https://wcd.nic.in/sites/default/files/POCSO%20Act,%202012.pdf",
+      "en": {
+        "title": "Know about child sexual abuse? You must report it",
+        "text": "Anyone who knows that a child has been sexually abused must tell the police or the Special Juvenile Police Unit. The law protects every child under 18.",
+        "example": "A teacher learns a student is being abused at home. The teacher must report it, not just tell the parents."
+      },
+      "hi": {
+        "title": "बच्चे के यौन शोषण का पता है? रिपोर्ट करना ज़रूरी है",
+        "text": "जिसे भी पता हो कि किसी बच्चे का यौन शोषण हुआ है, उसे पुलिस या विशेष किशोर पुलिस इकाई को बताना होता है। यह कानून 18 साल से कम हर बच्चे की रक्षा करता है।",
+        "example": "एक शिक्षक को पता चलता है कि छात्र का घर पर शोषण हो रहा है। शिक्षक को रिपोर्ट करनी होगी, सिर्फ़ माता-पिता को बताना काफ़ी नहीं।"
+      },
+      "bn": {
+        "title": "শিশুর যৌন নির্যাতনের কথা জানেন? জানানো বাধ্যতামূলক",
+        "text": "কোনও শিশুর যৌন নির্যাতনের কথা যিনি জানেন, তাঁকে পুলিশ বা বিশেষ কিশোর পুলিশ ইউনিটকে জানাতে হবে। এই আইন ১৮ বছরের কম প্রতিটি শিশুকে রক্ষা করে।",
+        "example": "একজন শিক্ষক জানতে পারলেন ছাত্রের বাড়িতে নির্যাতন হচ্ছে। শিক্ষককে রিপোর্ট করতেই হবে, শুধু বাবা-মাকে বলা যথেষ্ট নয়।"
+      }
+    },
+    {
+      "id": "66a",
+      "law": "Shreya Singhal v. Union of India (2015)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "en": {
+        "title": "Section 66A of the IT Act no longer exists",
+        "text": "The Supreme Court struck down Section 66A in 2015. No one can be charged under it for posts or messages online.",
+        "example": "If a notice or FIR mentions 66A, ask for the correct sections. 66A can't be used."
+      },
+      "hi": {
+        "title": "IT Act की धारा 66A अब मौजूद नहीं",
+        "text": "सुप्रीम कोर्ट ने 2015 में धारा 66A रद्द कर दी। ऑनलाइन पोस्ट या मैसेज के लिए इसके तहत किसी पर आरोप नहीं लगाया जा सकता।",
+        "example": "अगर किसी नोटिस या FIR में 66A लिखी है, तो सही धाराएँ पूछें। 66A का इस्तेमाल नहीं हो सकता।"
+      },
+      "bn": {
+        "title": "IT Act-এর ধারা 66A আর নেই",
+        "text": "সুপ্রিম কোর্ট ২০১৫ সালে ধারা 66A বাতিল করেছে। অনলাইন পোস্ট বা মেসেজের জন্য এর অধীনে কাউকে অভিযুক্ত করা যায় না।",
+        "example": "কোনও নোটিস বা FIR-এ 66A লেখা থাকলে সঠিক ধারা জিজ্ঞেস করুন। 66A ব্যবহার করা যায় না।"
+      }
+    },
+    {
+      "id": "intimate-2h",
+      "law": "IT Rules 2021, Rule 3(2), as amended in 2026",
+      "source": "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026",
+      "en": {
+        "title": "Your private photos shared? Apps must act within 2 hours",
+        "text": "When you complain that someone's intimate or morphed photos are online, the social media app must act on it within 2 hours.",
+        "example": "Report the post in the app and write to its grievance officer. Note the time you complained."
+      },
+      "hi": {
+        "title": "आपकी निजी तस्वीरें शेयर हुईं? ऐप को 2 घंटे में कार्रवाई करनी है",
+        "text": "जब आप शिकायत करते हैं कि किसी की निजी या बदली हुई (मॉर्फ़्ड) तस्वीरें ऑनलाइन हैं, तो सोशल मीडिया ऐप को 2 घंटे के अंदर कार्रवाई करनी होती है।",
+        "example": "ऐप में पोस्ट की रिपोर्ट करें और उसके शिकायत अधिकारी को लिखें। शिकायत का समय नोट कर लें।"
+      },
+      "bn": {
+        "title": "আপনার ব্যক্তিগত ছবি ছড়িয়েছে? অ্যাপকে ২ ঘণ্টায় ব্যবস্থা নিতে হবে",
+        "text": "কারও অন্তরঙ্গ বা বিকৃত (মর্ফড) ছবি অনলাইনে থাকার অভিযোগ করলে, সোশ্যাল মিডিয়া অ্যাপকে ২ ঘণ্টার মধ্যে ব্যবস্থা নিতে হয়।",
+        "example": "অ্যাপে পোস্টটির রিপোর্ট করুন আর তার অভিযোগ অফিসারকে লিখুন। অভিযোগের সময়টা লিখে রাখুন।"
+      }
+    },
+    {
+      "id": "grievance-7",
+      "law": "IT Rules 2021, Rule 3(2), as amended in 2026",
+      "source": "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026",
+      "en": {
+        "title": "Social media apps have 7 days to fix your complaint",
+        "text": "Every social media app in India must have a grievance officer. They must reply within 24 hours and resolve your complaint within 7 days.",
+        "example": "Your fake-profile report was ignored for 10 days. That is past the deadline, so you can appeal."
+      },
+      "hi": {
+        "title": "सोशल मीडिया ऐप के पास आपकी शिकायत सुलझाने के 7 दिन हैं",
+        "text": "भारत में हर सोशल मीडिया ऐप का एक शिकायत अधिकारी होना चाहिए। उन्हें 24 घंटे में जवाब देना और 7 दिन में शिकायत का हल करना होता है।",
+        "example": "नकली प्रोफ़ाइल की आपकी शिकायत 10 दिन से अनसुनी है। समय-सीमा निकल चुकी है, आप अपील कर सकते हैं।"
+      },
+      "bn": {
+        "title": "সোশ্যাল মিডিয়া অ্যাপের হাতে আপনার অভিযোগ মেটানোর ৭ দিন",
+        "text": "ভারতে প্রতিটি সোশ্যাল মিডিয়া অ্যাপের একজন অভিযোগ অফিসার থাকতে হবে। তাঁকে ২৪ ঘণ্টায় উত্তর দিতে আর ৭ দিনে অভিযোগের নিষ্পত্তি করতে হয়।",
+        "example": "নকল প্রোফাইলের অভিযোগ ১০ দিন ধরে পড়ে আছে। সময়সীমা পেরিয়ে গেছে, আপনি আপিল করতে পারেন।"
+      }
+    },
+    {
+      "id": "gac-appeal",
+      "law": "IT Rules 2021, Grievance Appellate Committee",
+      "source": "https://gac.gov.in/",
+      "en": {
+        "title": "App ignored you? Appeal to the government committee",
+        "text": "If a social media app's grievance officer doesn't help, you can appeal online to the Grievance Appellate Committee within 30 days.",
+        "example": "Go to gac.gov.in, sign in with your phone number and attach the app's reply or your complaint."
+      },
+      "hi": {
+        "title": "ऐप ने अनसुना किया? सरकारी समिति में अपील करें",
+        "text": "अगर सोशल मीडिया ऐप का शिकायत अधिकारी मदद न करे, तो आप 30 दिन के अंदर शिकायत अपील समिति में ऑनलाइन अपील कर सकते हैं।",
+        "example": "gac.gov.in पर जाएँ, अपने फ़ोन नंबर से साइन इन करें और ऐप का जवाब या अपनी शिकायत लगाएँ।"
+      },
+      "bn": {
+        "title": "অ্যাপ সাড়া দেয়নি? সরকারি কমিটিতে আপিল করুন",
+        "text": "সোশ্যাল মিডিয়া অ্যাপের অভিযোগ অফিসার সাহায্য না করলে, ৩০ দিনের মধ্যে অভিযোগ আপিল কমিটিতে অনলাইনে আপিল করতে পারেন।",
+        "example": "gac.gov.in-এ যান, ফোন নম্বর দিয়ে সাইন ইন করুন আর অ্যাপের উত্তর বা আপনার অভিযোগ যোগ করুন।"
+      }
+    },
+    {
+      "id": "ecom-month",
+      "law": "Consumer Protection (E-Commerce) Rules 2020, Rule 4(5)",
+      "source": "https://consumerhelpline.gov.in/",
+      "en": {
+        "title": "Shopping and delivery apps: one month to resolve",
+        "text": "Shopping, ride and delivery apps must have a grievance officer who replies within 48 hours and resolves your complaint within one month.",
+        "example": "Your refund has been stuck for six weeks. That is past the deadline, so call the consumer helpline, 1915."
+      },
+      "hi": {
+        "title": "शॉपिंग और डिलीवरी ऐप: हल के लिए एक महीना",
+        "text": "शॉपिंग, राइड और डिलीवरी ऐप का एक शिकायत अधिकारी होना चाहिए, जो 48 घंटे में जवाब दे और एक महीने में शिकायत का हल करे।",
+        "example": "आपका रिफ़ंड छह हफ़्ते से अटका है। समय-सीमा निकल गई, उपभोक्ता हेल्पलाइन 1915 पर कॉल करें।"
+      },
+      "bn": {
+        "title": "কেনাকাটা আর ডেলিভারি অ্যাপ: নিষ্পত্তির জন্য এক মাস",
+        "text": "কেনাকাটা, রাইড আর ডেলিভারি অ্যাপের একজন অভিযোগ অফিসার থাকতে হবে, যিনি ৪৮ ঘণ্টায় উত্তর দেবেন আর এক মাসে অভিযোগের নিষ্পত্তি করবেন।",
+        "example": "ছয় সপ্তাহ ধরে আপনার রিফান্ড আটকে আছে। সময়সীমা পেরিয়েছে, উপভোক্তা হেল্পলাইন 1915-এ ফোন করুন।"
+      }
+    },
+    {
+      "id": "consumer-2y",
+      "law": "Consumer Protection Act 2019, Section 69",
+      "source": "https://www.indiacode.nic.in/handle/123456789/15256",
+      "en": {
+        "title": "You have 2 years to file a consumer case",
+        "text": "You can file a consumer complaint within two years of the problem, and you can file it online on e-Daakhil without a lawyer.",
+        "example": "A phone that stopped working last year and a shop that refuses repair: you can still file on edaakhil.nic.in."
+      },
+      "hi": {
+        "title": "उपभोक्ता केस के लिए 2 साल का समय",
+        "text": "समस्या के दो साल के अंदर उपभोक्ता शिकायत दर्ज कर सकते हैं, और बिना वकील के e-Daakhil पर ऑनलाइन कर सकते हैं।",
+        "example": "पिछले साल ख़राब हुआ फ़ोन और मरम्मत से मना करती दुकान: आप अब भी edaakhil.nic.in पर शिकायत कर सकते हैं।"
+      },
+      "bn": {
+        "title": "উপভোক্তা মামলার জন্য ২ বছর সময়",
+        "text": "সমস্যার দুই বছরের মধ্যে উপভোক্তা অভিযোগ করা যায়, আর উকিল ছাড়াই e-Daakhil-এ অনলাইনে করা যায়।",
+        "example": "গত বছর খারাপ হওয়া ফোন আর মেরামতে রাজি না হওয়া দোকান: এখনও edaakhil.nic.in-এ অভিযোগ করতে পারেন।"
+      }
+    },
+    {
+      "id": "bank-3days",
+      "law": "RBI circular on unauthorised electronic transactions (2017)",
+      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0",
+      "en": {
+        "title": "Report bank fraud within 3 days to lose nothing",
+        "text": "If money leaves your account through a fraud that wasn't your fault, and you tell your bank within three working days, you can get the full amount back.",
+        "example": "Got an SMS for a payment you never made? Call your bank at once, and call 1930 for cyber fraud."
+      },
+      "hi": {
+        "title": "बैंक धोखाधड़ी 3 दिन में बताएँ, नुकसान शून्य",
+        "text": "अगर ऐसी धोखाधड़ी से पैसा कटा जिसमें आपकी ग़लती नहीं थी, और आपने तीन कामकाजी दिन में बैंक को बताया, तो पूरी रक़म वापस मिल सकती है।",
+        "example": "ऐसे भुगतान का SMS आया जो आपने किया ही नहीं? तुरंत बैंक को कॉल करें, और साइबर ठगी के लिए 1930 पर कॉल करें।"
+      },
+      "bn": {
+        "title": "ব্যাংক প্রতারণা ৩ দিনে জানান, ক্ষতি শূন্য",
+        "text": "আপনার দোষ ছাড়াই প্রতারণায় টাকা কাটলে, আর তিন কাজের দিনের মধ্যে ব্যাংককে জানালে, পুরো টাকা ফেরত পেতে পারেন।",
+        "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর সাইবার প্রতারণার জন্য 1930-এ ফোন করুন।"
+      }
+    },
+    {
+      "id": "bank-10days",
+      "law": "RBI circular on unauthorised electronic transactions (2017)",
+      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0",
+      "en": {
+        "title": "Banks must credit disputed fraud money within 10 days",
+        "text": "Once you report an unauthorised electronic transaction, the bank must put the amount back in your account within 10 working days while it looks into it.",
+        "example": "Keep the complaint number your bank gives you, and check your account after 10 working days."
+      },
+      "hi": {
+        "title": "बैंक को 10 दिन में विवादित रक़म लौटानी है",
+        "text": "बिना इजाज़त हुए इलेक्ट्रॉनिक लेन-देन की शिकायत के बाद, जाँच के दौरान बैंक को 10 कामकाजी दिन में वह रक़म आपके खाते में डालनी होती है।",
+        "example": "बैंक से मिला शिकायत नंबर संभालकर रखें, और 10 कामकाजी दिन बाद अपना खाता देखें।"
+      },
+      "bn": {
+        "title": "ব্যাংককে ১০ দিনে বিতর্কিত টাকা ফেরাতে হবে",
+        "text": "অনুমতি ছাড়া হওয়া ইলেকট্রনিক লেনদেনের অভিযোগ করলে, তদন্ত চলার সময় ব্যাংককে ১০ কাজের দিনের মধ্যে টাকাটা আপনার অ্যাকাউন্টে জমা দিতে হয়।",
+        "example": "ব্যাংকের দেওয়া অভিযোগ নম্বর রেখে দিন, আর ১০ কাজের দিন পরে অ্যাকাউন্ট দেখুন।"
+      }
+    },
+    {
+      "id": "good-samaritan",
+      "law": "Motor Vehicles Act 1988, Section 134A",
+      "source": "https://indiacode.nic.in/bitstream/123456789/1798/1/A1988-59.pdf",
+      "en": {
+        "title": "Helping a road accident victim won't get you in trouble",
+        "text": "A person who helps a road accident victim in good faith, or takes them to hospital, can't be held liable and can't be forced to give their personal details.",
+        "example": "Saw a bike accident? Take the person to hospital. You don't have to stay or give your name."
+      },
+      "hi": {
+        "title": "सड़क हादसे में मदद करने पर आप मुसीबत में नहीं पड़ेंगे",
+        "text": "जो व्यक्ति नेक इरादे से सड़क हादसे के घायल की मदद करे या उसे अस्पताल ले जाए, उस पर ज़िम्मेदारी नहीं डाली जा सकती और उससे निजी जानकारी देने के लिए ज़बरदस्ती नहीं की जा सकती।",
+        "example": "बाइक हादसा देखा? घायल को अस्पताल ले जाएँ। आपको रुकने या नाम बताने की ज़रूरत नहीं।"
+      },
+      "bn": {
+        "title": "পথ দুর্ঘটনায় সাহায্য করলে আপনি বিপদে পড়বেন না",
+        "text": "যিনি সৎ উদ্দেশ্যে পথ দুর্ঘটনার আহতকে সাহায্য করেন বা হাসপাতালে নিয়ে যান, তাঁকে দায়ী করা যায় না আর ব্যক্তিগত তথ্য দিতে জোর করা যায় না।",
+        "example": "বাইক দুর্ঘটনা দেখলেন? আহতকে হাসপাতালে নিয়ে যান। আপনাকে থাকতে বা নাম বলতে হবে না।"
+      }
+    },
+    {
+      "id": "dv-family",
+      "law": "Protection of Women from Domestic Violence Act 2005",
+      "source": "https://www.indiacode.nic.in/handle/123456789/2021",
+      "en": {
+        "title": "Domestic violence law protects more than wives",
+        "text": "The law covers women living with the abuser in a family home, including mothers, sisters, widows and women in live-in relationships, not only wives.",
+        "example": "A widow harassed by her in-laws at home can ask the Protection Officer or a magistrate for help."
+      },
+      "hi": {
+        "title": "घरेलू हिंसा कानून सिर्फ़ पत्नियों के लिए नहीं",
+        "text": "यह कानून परिवार के घर में दुर्व्यवहार करने वाले के साथ रहने वाली महिलाओं की रक्षा करता है, जैसे माँ, बहन, विधवा और लिव-इन में रहने वाली महिलाएँ, सिर्फ़ पत्नियाँ नहीं।",
+        "example": "घर पर ससुराल वालों से परेशान विधवा संरक्षण अधिकारी या मजिस्ट्रेट से मदद माँग सकती है।"
+      },
+      "bn": {
+        "title": "গার্হস্থ্য হিংসা আইন শুধু স্ত্রীদের জন্য নয়",
+        "text": "এই আইন পরিবারের বাড়িতে নির্যাতনকারীর সঙ্গে থাকা মহিলাদের রক্ষা করে, যেমন মা, বোন, বিধবা আর লিভ-ইন সম্পর্কে থাকা মহিলারা, শুধু স্ত্রীরা নন।",
+        "example": "বাড়িতে শ্বশুরবাড়ির লোকেদের হাতে হয়রানির শিকার বিধবা সুরক্ষা আধিকারিক বা ম্যাজিস্ট্রেটের কাছে সাহায্য চাইতে পারেন।"
+      }
+    },
+    {
+      "id": "posh",
+      "law": "Sexual Harassment of Women at Workplace Act 2013, Section 9",
+      "source": "https://www.indiacode.nic.in/bitstream/123456789/15102/1/sexual_harassment_at_workplace_act_sw.pdf",
+      "en": {
+        "title": "Harassed at work? Complain within 3 months",
+        "text": "A woman can complain in writing to her workplace's Internal Committee within three months of the incident. If there is no committee, she can go to the Local Committee of the district.",
+        "example": "Domestic workers and women in small shops can also use the district's Local Committee."
+      },
+      "hi": {
+        "title": "काम पर उत्पीड़न? 3 महीने में शिकायत करें",
+        "text": "महिला घटना के तीन महीने के अंदर अपने दफ़्तर की आंतरिक समिति को लिखकर शिकायत कर सकती है। समिति न हो, तो ज़िले की स्थानीय समिति के पास जा सकती है।",
+        "example": "घरेलू कामगार और छोटी दुकानों में काम करने वाली महिलाएँ भी ज़िले की स्थानीय समिति में जा सकती हैं।"
+      },
+      "bn": {
+        "title": "কাজের জায়গায় হয়রানি? ৩ মাসের মধ্যে অভিযোগ করুন",
+        "text": "ঘটনার তিন মাসের মধ্যে মহিলা অফিসের অভ্যন্তরীণ কমিটিতে লিখিত অভিযোগ করতে পারেন। কমিটি না থাকলে জেলার স্থানীয় কমিটিতে যেতে পারেন।",
+        "example": "গৃহকর্মী আর ছোট দোকানে কাজ করা মহিলারাও জেলার স্থানীয় কমিটিতে যেতে পারেন।"
+      }
+    },
+    {
+      "id": "legal-aid",
+      "law": "Legal Services Authorities Act 1987, Section 12",
+      "source": "https://nalsa.gov.in/",
+      "en": {
+        "title": "Free lawyer for every woman and child",
+        "text": "All women and children can get free legal aid from the government, whatever their income. So can many others, such as SC/ST members and people with disabilities.",
+        "example": "Call 15100 or visit the District Legal Services Authority at your district court."
+      },
+      "hi": {
+        "title": "हर महिला और बच्चे के लिए मुफ़्त वकील",
+        "text": "सभी महिलाएँ और बच्चे सरकार से मुफ़्त कानूनी मदद पा सकते हैं, आमदनी चाहे जो हो। कई और लोग भी, जैसे SC/ST और दिव्यांगजन।",
+        "example": "15100 पर कॉल करें या ज़िला अदालत में ज़िला विधिक सेवा प्राधिकरण जाएँ।"
+      },
+      "bn": {
+        "title": "প্রতিটি মহিলা ও শিশুর জন্য বিনামূল্যে উকিল",
+        "text": "সব মহিলা আর শিশু সরকারের কাছ থেকে বিনামূল্যে আইনি সাহায্য পেতে পারেন, আয় যা-ই হোক। আরও অনেকে পান, যেমন SC/ST আর প্রতিবন্ধী মানুষ।",
+        "example": "15100-এ ফোন করুন বা জেলা আদালতে জেলা আইনি পরিষেবা কর্তৃপক্ষে যান।"
+      }
+    },
+    {
+      "id": "rti",
+      "law": "Right to Information Act 2005, Section 7(1)",
+      "source": "https://dopt.gov.in/rtigov/webactrti.htm",
+      "en": {
+        "title": "Government offices must answer your RTI in 30 days",
+        "text": "A government office must reply to your RTI request within 30 days, and within 48 hours if it concerns someone's life or liberty.",
+        "example": "Your pension file is stuck. Ask by RTI for the status of your file and the name of the officer handling it."
+      },
+      "hi": {
+        "title": "सरकारी दफ़्तर को 30 दिन में RTI का जवाब देना है",
+        "text": "सरकारी दफ़्तर को आपकी RTI अर्ज़ी का जवाब 30 दिन में देना होता है, और किसी की ज़िंदगी या आज़ादी से जुड़ा हो तो 48 घंटे में।",
+        "example": "आपकी पेंशन की फ़ाइल अटकी है। RTI से फ़ाइल की स्थिति और उसे देख रहे अधिकारी का नाम पूछें।"
+      },
+      "bn": {
+        "title": "সরকারি অফিসকে ৩০ দিনে RTI-এর উত্তর দিতে হবে",
+        "text": "সরকারি অফিসকে আপনার RTI আবেদনের উত্তর ৩০ দিনে দিতে হয়, আর কারও জীবন বা স্বাধীনতার বিষয় হলে ৪৮ ঘণ্টায়।",
+        "example": "আপনার পেনশনের ফাইল আটকে আছে। RTI-তে ফাইলের অবস্থা আর দায়িত্বে থাকা আধিকারিকের নাম জানতে চান।"
+      }
+    },
+    {
+      "id": "dpdp-consent",
+      "law": "DPDP Act 2023 Section 6 (coming into force in stages)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "en": {
+        "title": "You can take back your consent any time",
+        "text": "When an app uses your personal data because you agreed, you can withdraw that consent at any time, as easily as you gave it.",
+        "example": "Unhappy with a loan app? Withdraw your consent in its settings or write to its grievance officer."
+      },
+      "hi": {
+        "title": "अपनी सहमति कभी भी वापस ले सकते हैं",
+        "text": "जब कोई ऐप आपकी सहमति से आपका निजी डेटा इस्तेमाल करता है, तो आप वह सहमति कभी भी, उतनी ही आसानी से वापस ले सकते हैं।",
+        "example": "लोन ऐप से नाख़ुश? उसकी सेटिंग्स में सहमति वापस लें या उसके शिकायत अधिकारी को लिखें।"
+      },
+      "bn": {
+        "title": "সম্মতি যে কোনও সময় ফিরিয়ে নিতে পারেন",
+        "text": "কোনও অ্যাপ আপনার সম্মতিতে ব্যক্তিগত তথ্য ব্যবহার করলে, আপনি যে কোনও সময় সেই সম্মতি ঠিক ততটাই সহজে ফিরিয়ে নিতে পারেন।",
+        "example": "লোন অ্যাপে অখুশি? সেটিংসে সম্মতি ফিরিয়ে নিন বা তার অভিযোগ অফিসারকে লিখুন।"
+      }
+    },
+    {
+      "id": "dpdp-erase",
+      "law": "DPDP Act 2023 Section 12 (coming into force in stages)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "en": {
+        "title": "You can ask an app to delete your data",
+        "text": "You can ask a company to correct or erase your personal data, once it is no longer needed for the purpose you gave it.",
+        "example": "Closed your account on a shopping app? Ask it to erase your address and phone number."
+      },
+      "hi": {
+        "title": "आप ऐप से अपना डेटा मिटाने को कह सकते हैं",
+        "text": "आप किसी कंपनी से अपना निजी डेटा ठीक करने या मिटाने को कह सकते हैं, जब वह उस काम के लिए ज़रूरी न रहे जिसके लिए दिया था।",
+        "example": "शॉपिंग ऐप का अकाउंट बंद किया? अपना पता और फ़ोन नंबर मिटाने को कहें।"
+      },
+      "bn": {
+        "title": "আপনি অ্যাপকে তথ্য মুছতে বলতে পারেন",
+        "text": "যে কাজের জন্য তথ্য দিয়েছিলেন তা আর দরকার না হলে, কোনও সংস্থাকে আপনার ব্যক্তিগত তথ্য ঠিক করতে বা মুছতে বলতে পারেন।",
+        "example": "কেনাকাটার অ্যাপের অ্যাকাউন্ট বন্ধ করেছেন? ঠিকানা আর ফোন নম্বর মুছে দিতে বলুন।"
+      }
+    },
+    {
+      "id": "dpdp-children",
+      "law": "DPDP Act 2023 Section 9 (coming into force in stages)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "en": {
+        "title": "Apps need a parent's consent for children's data",
+        "text": "Apps must get a parent's verifiable consent before using the data of anyone under 18, and must not track children or show them targeted ads.",
+        "example": "A gaming app showing personalised ads to your 13-year-old is not allowed to do that."
+      },
+      "hi": {
+        "title": "बच्चों के डेटा के लिए माता-पिता की सहमति ज़रूरी",
+        "text": "18 साल से कम उम्र वालों का डेटा इस्तेमाल करने से पहले ऐप को माता-पिता की पक्की सहमति लेनी होती है, और बच्चों पर नज़र रखना या उन्हें निशाना बनाकर विज्ञापन दिखाना मना है।",
+        "example": "गेमिंग ऐप आपके 13 साल के बच्चे को उसकी पसंद के हिसाब से विज्ञापन दिखा रहा है, तो यह मना है।"
+      },
+      "bn": {
+        "title": "শিশুদের তথ্যের জন্য বাবা-মায়ের সম্মতি লাগবে",
+        "text": "১৮ বছরের কম বয়সীদের তথ্য ব্যবহার করার আগে অ্যাপকে বাবা-মায়ের যাচাই করা সম্মতি নিতে হয়, আর শিশুদের ওপর নজর রাখা বা তাদের লক্ষ্য করে বিজ্ঞাপন দেখানো নিষেধ।",
+        "example": "গেমিং অ্যাপ আপনার ১৩ বছরের সন্তানকে ব্যক্তিগত পছন্দমতো বিজ্ঞাপন দেখাচ্ছে? এটা নিষেধ।"
+      }
+    },
+    {
+      "id": "dpdp-breach",
+      "law": "DPDP Act 2023 Section 8(6) (coming into force in stages)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "en": {
+        "title": "If your data leaks, the company must tell you",
+        "text": "A company that suffers a personal data breach must inform the Data Protection Board and each person affected.",
+        "example": "Got a message that your data was in a leak? Change your passwords and watch your bank account."
+      },
+      "hi": {
+        "title": "आपका डेटा लीक हो, तो कंपनी को बताना होगा",
+        "text": "जिस कंपनी से निजी डेटा लीक हो, उसे डेटा संरक्षण बोर्ड और हर प्रभावित व्यक्ति को बताना होता है।",
+        "example": "मैसेज आया कि आपका डेटा लीक हुआ? पासवर्ड बदलें और बैंक खाते पर नज़र रखें।"
+      },
+      "bn": {
+        "title": "তথ্য ফাঁস হলে সংস্থাকে জানাতে হবে",
+        "text": "যে সংস্থার ব্যক্তিগত তথ্য ফাঁস হয়, তাকে ডেটা সুরক্ষা বোর্ড আর প্রত্যেক ক্ষতিগ্রস্ত মানুষকে জানাতে হয়।",
+        "example": "মেসেজ এসেছে আপনার তথ্য ফাঁস হয়েছে? পাসওয়ার্ড বদলান আর ব্যাংক অ্যাকাউন্টে নজর রাখুন।"
+      }
+    },
+    {
+      "id": "dpdp-penalty",
+      "law": "DPDP Act 2023 Schedule (coming into force in stages)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "en": {
+        "title": "Up to ₹250 crore fine for not protecting data",
+        "text": "A company that fails to take reasonable security safeguards to prevent a data breach can be fined up to ₹250 crore.",
+        "example": "This is why companies must protect your Aadhaar, phone and bank details carefully."
+      },
+      "hi": {
+        "title": "डेटा न बचाने पर ₹250 करोड़ तक जुर्माना",
+        "text": "जो कंपनी डेटा लीक रोकने के लिए उचित सुरक्षा इंतज़ाम नहीं करती, उस पर ₹250 करोड़ तक जुर्माना लग सकता है।",
+        "example": "इसीलिए कंपनियों को आपका आधार, फ़ोन और बैंक की जानकारी सावधानी से बचानी होती है।"
+      },
+      "bn": {
+        "title": "তথ্য সুরক্ষা না করলে ₹২৫০ কোটি পর্যন্ত জরিমানা",
+        "text": "যে সংস্থা তথ্য ফাঁস রোখার জন্য যুক্তিসঙ্গত নিরাপত্তা ব্যবস্থা নেয় না, তার ₹২৫০ কোটি পর্যন্ত জরিমানা হতে পারে।",
+        "example": "তাই সংস্থাগুলিকে আপনার আধার, ফোন আর ব্যাংকের তথ্য যত্ন করে রক্ষা করতে হয়।"
+      }
+    },
+    {
+      "id": "navtej",
+      "law": "Navtej Singh Johar v. Union of India (2018)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "en": {
+        "title": "Love between consenting adults is not a crime",
+        "text": "Since 2018, consensual relationships between adults of the same sex are not a crime in India. Abuse against LGBTQ+ people is punished like any other abuse.",
+        "example": "If someone threatens to \"report\" a gay couple to the police, the police have nothing to act on. The threat itself may be a crime."
+      },
+      "hi": {
+        "title": "सहमति से बालिगों का प्यार अपराध नहीं",
+        "text": "2018 से भारत में बालिगों के बीच सहमति से समलैंगिक संबंध अपराध नहीं हैं। LGBTQ+ लोगों के साथ दुर्व्यवहार की सज़ा भी किसी और दुर्व्यवहार जैसी है।",
+        "example": "अगर कोई समलैंगिक जोड़े को पुलिस में \"रिपोर्ट\" करने की धमकी दे, तो पुलिस के पास कार्रवाई की कोई वजह नहीं। धमकी ख़ुद अपराध हो सकती है।"
+      },
+      "bn": {
+        "title": "সম্মতিতে প্রাপ্তবয়স্কদের ভালোবাসা অপরাধ নয়",
+        "text": "২০১৮ থেকে ভারতে প্রাপ্তবয়স্কদের মধ্যে সম্মতিতে সমলিঙ্গ সম্পর্ক অপরাধ নয়। LGBTQ+ মানুষের ওপর নির্যাতনের শাস্তিও অন্য যে কোনও নির্যাতনের মতো।",
+        "example": "কেউ সমলিঙ্গ যুগলকে পুলিশে \"রিপোর্ট\" করার হুমকি দিলে, পুলিশের ব্যবস্থা নেওয়ার কিছু নেই। হুমকিটাই অপরাধ হতে পারে।"
+      }
+    },
+    {
+      "id": "cyber-1930",
+      "law": "National Cyber Crime Reporting Portal",
+      "source": "https://cybercrime.gov.in/",
+      "en": {
+        "title": "Lost money online? The first hour matters",
+        "text": "Call 1930 or report on cybercrime.gov.in as fast as you can. Quick reporting helps freeze the money before it moves further.",
+        "example": "Paid a fake courier link? Call 1930 right away, then tell your bank."
+      },
+      "hi": {
+        "title": "ऑनलाइन पैसे गँवाए? पहला घंटा सबसे ज़रूरी",
+        "text": "जितनी जल्दी हो सके 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत करें। जल्दी शिकायत से पैसा आगे जाने से पहले रोका जा सकता है।",
+        "example": "नकली कूरियर लिंक पर पैसे दिए? तुरंत 1930 पर कॉल करें, फिर बैंक को बताएँ।"
+      },
+      "bn": {
+        "title": "অনলাইনে টাকা হারিয়েছেন? প্রথম ঘণ্টাই আসল",
+        "text": "যত তাড়াতাড়ি পারেন 1930-এ ফোন করুন বা cybercrime.gov.in-এ অভিযোগ করুন। তাড়াতাড়ি জানালে টাকা আরও সরে যাওয়ার আগে আটকানো যায়।",
+        "example": "নকল কুরিয়ার লিঙ্কে টাকা দিয়েছেন? এখনই 1930-এ ফোন করুন, তারপর ব্যাংককে জানান।"
+      }
+    },
+    {
+      "id": "helplines",
+      "law": "Emergency Response Support System and helplines",
+      "source": "https://eparlib.sansad.in/bitstream/123456789/3019393/1/AU1053_iVvXp2.pdf",
+      "en": {
+        "title": "Three numbers worth saving",
+        "text": "112 for any emergency, 181 for women in distress, and 1098 for children in danger. They are free and work 24 hours a day.",
+        "example": "Save them in your phone now, and tell your family where they are."
+      },
+      "hi": {
+        "title": "तीन नंबर जो याद रखने लायक हैं",
+        "text": "किसी भी आपात स्थिति के लिए 112, मुसीबत में महिलाओं के लिए 181, और ख़तरे में बच्चों के लिए 1098। ये मुफ़्त हैं और 24 घंटे चलते हैं।",
+        "example": "इन्हें अभी अपने फ़ोन में सेव करें, और परिवार को भी बताएँ।"
+      },
+      "bn": {
+        "title": "তিনটে নম্বর যা রেখে দেওয়া দরকার",
+        "text": "যে কোনও জরুরি অবস্থায় 112, বিপদে পড়া মহিলাদের জন্য 181, আর বিপদে থাকা শিশুদের জন্য 1098। এগুলি বিনামূল্যে আর ২৪ ঘণ্টা চালু।",
+        "example": "এখনই ফোনে সেভ করুন, আর পরিবারকেও জানান।"
+      }
+    },
+    {
+      "id": "evidence",
+      "law": "Bharatiya Sakshya Adhiniyam 2023, Section 63",
+      "source": "https://www.indiacode.nic.in/handle/123456789/20063",
+      "en": {
+        "title": "Screenshots can be evidence in court",
+        "text": "Electronic records like screenshots, chats and recordings are accepted in court with a certificate about the device they came from. Keep the original files and the phone.",
+        "example": "Don't crop or edit the screenshot of an abusive message. Keep it exactly as it is."
+      },
+      "hi": {
+        "title": "स्क्रीनशॉट अदालत में सबूत बन सकते हैं",
+        "text": "स्क्रीनशॉट, चैट और रिकॉर्डिंग जैसे इलेक्ट्रॉनिक रिकॉर्ड, उस डिवाइस के प्रमाणपत्र के साथ अदालत में माने जाते हैं। असली फ़ाइलें और फ़ोन संभालकर रखें।",
+        "example": "गाली वाले मैसेज के स्क्रीनशॉट को काटें या बदलें नहीं। जैसा है वैसा रखें।"
+      },
+      "bn": {
+        "title": "স্ক্রিনশট আদালতে প্রমাণ হতে পারে",
+        "text": "স্ক্রিনশট, চ্যাট আর রেকর্ডিংয়ের মতো ইলেকট্রনিক রেকর্ড, যে ডিভাইস থেকে এসেছে তার শংসাপত্র সহ আদালতে গ্রাহ্য হয়। আসল ফাইল আর ফোন রেখে দিন।",
+        "example": "গালিগালাজের মেসেজের স্ক্রিনশট কাটবেন না বা বদলাবেন না। যেমন আছে তেমন রাখুন।"
+      }
+    }
+  ],
+  "watch": [
+    "https://consumerhelpline.gov.in/",
+    "https://cybercrime.gov.in/",
+    "https://dopt.gov.in/rtigov/webactrti.htm",
+    "https://eparlib.sansad.in/bitstream/123456789/3019393/1/AU1053_iVvXp2.pdf",
+    "https://gac.gov.in/",
+    "https://indiacode.nic.in/bitstream/123456789/1798/1/A1988-59.pdf",
+    "https://nalsa.gov.in/",
+    "https://wcd.nic.in/sites/default/files/POCSO%20Act,%202012.pdf",
+    "https://www.indiacode.nic.in/bitstream/123456789/15102/1/sexual_harassment_at_workplace_act_sw.pdf",
+    "https://www.indiacode.nic.in/handle/123456789/15256",
+    "https://www.indiacode.nic.in/handle/123456789/1999",
+    "https://www.indiacode.nic.in/handle/123456789/20062",
+    "https://www.indiacode.nic.in/handle/123456789/20063",
+    "https://www.indiacode.nic.in/handle/123456789/20099",
+    "https://www.indiacode.nic.in/handle/123456789/2021",
+    "https://www.indiacode.nic.in/handle/123456789/22037",
+    "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026",
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"
+  ]
+}

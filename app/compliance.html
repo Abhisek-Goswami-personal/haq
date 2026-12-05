@@ -6,6 +6,7 @@
 <title>Haq Compliance: privacy notice checker (GDPR and India DPDP)</title>
 <meta name="description" content="Free check of a privacy notice against GDPR Article 13 and India's DPDP Act. Runs in your browser; nothing is uploaded. Legal information, not legal advice.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -31,7 +32,9 @@
       <p class="brand notranslate"><a href="./" class="home"><span class="mark" aria-hidden="true">ह</span> Haq</a> <span class="tag" data-i18n="tag.compliance">Compliance</span></p>
       <div class="topright"><a class="btn ghost small community" href="community.html" data-i18n="nav.community">💬 Community</a><div class="langbar" id="langbar"></div></div>
     </div>
+    <h1 class="page-title" data-i18n="home.compliance.title">Check a privacy notice</h1>
     <p class="lede">Check a privacy notice against <strong>GDPR Article 13</strong> and <strong>India's DPDP Act 2023</strong>, rule by rule. Free. Runs in your browser; your text is never uploaded.</p>
+    <section class="tab-feats" aria-labelledby="tf-h"><h2 id="tf-h" class="tf-h" data-i18n="tabfeat.title">What you can do here</h2><ul><li data-i18n="feat.compliance.1">Paste or upload a privacy notice</li><li data-i18n="feat.compliance.2">Check it against India's DPDP Act and the GDPR</li><li data-i18n="feat.compliance.3">See what's missing and how to fix it</li></ul></section>
   </div>
 </header>
 
@@ -74,11 +77,25 @@
   <aside class="notice" aria-label="Disclaimer">
     <strong>Legal information, not legal advice.</strong> Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.
   </aside>
+
+  <section class="faq tab-faq" aria-labelledby="tfaq-h">
+    <h2 class="section-h" id="tfaq-h" data-i18n="tabfaq.title">Questions about this page</h2>
+    <details class="faq-q"><summary data-i18n="faq.compliance.q1">Who is this for?</summary><p data-i18n="faq.compliance.a1">Anyone who runs a website, app or business and wants to check their privacy notice.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.compliance.q2">Is my notice uploaded anywhere?</summary><p data-i18n="faq.compliance.a2">No. The check runs on your device, and nothing you paste is sent anywhere.</p></details>
+    <details class="faq-q"><summary data-i18n="faq.compliance.q3">Does passing mean my company follows the law?</summary><p data-i18n="faq.compliance.a3">No. It checks what your notice says, not what your company does. Use it as a first check, and ask a lawyer for advice.</p></details>
+  </section>
 </main>
 
 <footer class="wrap foot">
   <p id="rules-status"></p>
-  <p>Haq is free to use. © 2026 Abhisek Goswami, all rights reserved. <a href="https://github.com/Abhisek-Goswami-personal/haq" target="_blank" rel="noopener noreferrer">Source, docs and rule packs on GitHub</a> · <a href="community.html">Community</a> · <a href="privacy.html">Privacy</a> · Made by <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+  <nav class="foot-help" aria-label="Help and feedback">
+    <a class="fh" href="https://github.com/Abhisek-Goswami-personal/haq/issues/new/choose" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.issue">Report an issue</b><span data-i18n="foot.issue.t">Something not working? Tell us on GitHub.</span></a>
+    <a class="fh" href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.trouble">Having trouble?</b><span data-i18n="foot.trouble.t">Read the guide</span></a>
+    <a class="fh" href="https://abhisek-goswami.com/#contact" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.stuck">Still stuck?</b><span data-i18n="foot.stuck.t">Contact us</span></a>
+    <a class="fh" href="https://abhisek-goswami.com/#contact" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.feature">Request a feature</b><span data-i18n="foot.feature.t">Tell us what would help</span></a>
+    <a class="fh" href="community.html"><b data-i18n="foot.community">Join the community</b><span data-i18n="foot.community.t">Ask, discuss and share ideas</span></a>
+  </nav>
+  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami, all rights reserved.</span> <a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="compliance.js"></script>
 <script type="module" src="common.js"></script>

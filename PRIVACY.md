@@ -5,12 +5,12 @@ Haq: your right, your data. Last updated: 4 December 2026.
 ## Imprint
 
 - **Operator and person responsible for content:** Abhisek Goswami, an individual based in India.
-- **Contact:** open an issue on GitHub (https://github.com/Abhisek-Goswami-personal/haq/issues). An email address is listed in the imprint at https://abhisek-goswami.com/#legal.
+- **Contact:** use the contact section at https://abhisek-goswami.com/#contact. An email address is also listed in the imprint at https://abhisek-goswami.com/#legal.
 - **What Haq is:** a free, personal, non-commercial project. It is not a company, not a law firm and not a government service, and it is not affiliated with any employer, platform or authority it mentions. It shows legal information as per law, not legal advice.
 
 ## Who we are and how to contact us
 
-Haq is a free project maintained by Abhisek Goswami, an individual based in India. You can contact us about privacy by opening an issue on GitHub (https://github.com/Abhisek-Goswami-personal/haq/issues) or through the Haq community page. Haq is a small project and has not appointed a data protection officer; the maintainer answers all privacy questions.
+Haq is a free project maintained by Abhisek Goswami, an individual based in India. You can contact us about privacy through the contact section at https://abhisek-goswami.com/#contact. Haq is a small project and has not appointed a data protection officer; the maintainer answers all privacy questions.
 
 This notice follows India's Digital Personal Data Protection Act, 2023 (DPDP Act) and the Digital Personal Data Protection Rules, 2025, and also covers visitors from the EU under the GDPR.
 
@@ -20,7 +20,7 @@ Haq does not collect personal data. The app runs entirely in your browser. What 
 
 We process no personal data for our own purposes, so we do not rely on consent, contract or legitimate interests as a legal basis, and we do not process data in our legitimate interests.
 
-Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
+Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
 
 ## Children
 
@@ -60,13 +60,13 @@ Haq makes no automated decisions that have legal or similarly significant effect
 
 ## Grievances and complaints
 
-To raise a grievance with us, open an issue on GitHub or use the community page. We aim to reply within 7 days, and will always respond within 90 days, the limit set by the DPDP Rules, 2025.
+To raise a grievance with us, use the contact section at https://abhisek-goswami.com/#contact. We aim to reply within 7 days, and will always respond within 90 days, the limit set by the DPDP Rules, 2025.
 
 If you are in the EU or EEA, you can complain to the data protection supervisory authority in your country. In India, you can complain to the Data Protection Board of India under the Digital Personal Data Protection Act, 2023, after first raising it with us.
 
 ## Language
 
-This notice is in English. Haq's app pages are also available in Hindi and Bengali; ask us on GitHub if you need this notice in another language listed in the Eighth Schedule to the Constitution.
+This notice is in English. Haq's app pages are also available in Hindi and Bengali; contact us through https://abhisek-goswami.com/#contact if you need this notice in another language listed in the Eighth Schedule to the Constitution.
 
 ## Changes
 

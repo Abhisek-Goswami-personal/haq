@@ -3,7 +3,7 @@ import { matchSchemes } from "./benefits-engine.js";
 import { icon } from "./icons.js";
 import { loadPack } from "./common.js";
 import { reviewLabel } from "./engine.js";
-import { t } from "./i18n.js";
+import { t, addDictionary } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -16,6 +16,7 @@ const tr = (s) => (s ? t(s, pack?.i18n) : s);
 async function init() {
   try {
     pack = await loadPack("packs/benefits/india.json");
+    addDictionary(pack.i18n);
   } catch (e) {
     $("error").textContent = `${e.message} If you opened this file directly, run it from a local server (see the README).`;
     $("error").hidden = false;

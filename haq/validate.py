@@ -176,6 +176,23 @@ def validate_pack(pack: dict, name: str) -> list[str]:
                     errors.append(f"{name} {sid}: '{f['id']}' needs true or false")
                 elif f["type"] == "number" and not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals):
                     errors.append(f"{name} {sid}: '{f['id']}' needs a number")
+    elif module == "awareness":
+        _need(pack, ("facts", "watch"), name, errors)
+        ids = set()
+        for fact in pack.get("facts", []):
+            where = f"{name} fact {fact.get('id', '?')}"
+            _need(fact, ("id", "law", "source", "en", "hi", "bn"), where, errors)
+            if fact.get("id") in ids:
+                errors.append(f"{where}: duplicate id")
+            ids.add(fact.get("id"))
+            if fact.get("source") and not URL.match(fact["source"]):
+                errors.append(f"{where}: source must use https")
+            for lang in ("en", "hi", "bn"):
+                for key in ("title", "text", "example"):
+                    if not str((fact.get(lang) or {}).get(key, "")).strip():
+                        errors.append(f"{where}: missing {lang} {key}")
+        if len(pack.get("facts", [])) < 14:
+            errors.append(f"{name}: needs at least 14 facts (one week, twice a day)")
     elif module == "directory":
         _need(pack, ("apps", "steps", "grievance_text", "grievance_find", "paid_question", "sources"), name, errors)
         platform_ids = {p.stem for p in (ROOT / "packs" / "platforms").glob("*.json")}

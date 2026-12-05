@@ -5,6 +5,7 @@ import { buildReport, tokensFor, EXAMPLES } from "./report-engine.js";
 import { matchSchemes } from "./benefits-engine.js";
 import { checkText } from "./engine.js";
 import { loadPack } from "./common.js";
+import { addDictionary } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -29,7 +30,7 @@ const MODULES = {
     ],
     cases: () => ["uber-driver", "instagram-teen", "street-assault", "couple-attacked"].map((id) => ({ id, label: EXAMPLES.find((e) => e.id === id).label })),
     try: (id) => `report.html#example=${encodeURIComponent(id)}`,
-    tryLabel: "Try this case in Report →",
+    tryLabel: "Try this case in Report",
   },
   benefits: {
     steps: [
@@ -40,7 +41,7 @@ const MODULES = {
     ],
     cases: () => (data.benefits.examples || []).slice(0, 4).map((x) => ({ id: x.id, label: x.label })),
     try: (id) => `benefits.html#example=${encodeURIComponent(id)}`,
-    tryLabel: "Try this person in Schemes →",
+    tryLabel: "Try this person in Schemes",
   },
   compliance: {
     steps: [
@@ -51,7 +52,7 @@ const MODULES = {
     ],
     cases: () => NOTICES.map(({ id, label }) => ({ id, label })),
     try: () => "compliance.html",
-    tryLabel: "Check your own notice →",
+    tryLabel: "Check your own notice",
   },
 };
 
@@ -64,6 +65,7 @@ async function init() {
     data.report = await loadPack("packs/report/india.json");
     for (const id of ["uber", "instagram"]) data.platforms[id] = await loadPack(`packs/platforms/${id}.json`);
     data.benefits = await loadPack("packs/benefits/india.json");
+    addDictionary(data.benefits.i18n);
     data.dpdp = await loadPack("packs/compliance/dpdp.json");
   } catch {
     box.hidden = true;
@@ -190,7 +192,7 @@ function reportBody(i) {
   }
   if (i === 1) {
     const tokens = [...tokensFor({ place: x.place, types: x.types, victims: x.victims, answers: x.answers, platform })];
-    return `<p>Your answers as tags:</p>${chips(tokens, "code")}<p class="how-stat"><b>${report.laws.length}</b> of ${pack.laws.length} laws and <b>${report.routes.length}</b> routes match.</p>`;
+    return `<p>Your answers as tags:</p>${chips(tokens, "code")}<p class="how-stat">${report.laws.length} of ${pack.laws.length} laws and ${report.routes.length} routes match.</p>`;
   }
   if (i === 2) {
     const dl = report.routes.find((r) => r.deadline);
@@ -213,7 +215,7 @@ function benefitsBody(i) {
     return `<dl class="how-dl">${rows.join("")}</dl>`;
   }
   if (i === 1) {
-    return `<p>Haq checked <b>${pack.schemes.length}</b> central schemes against these answers.</p><div class="how-score"><span class="pill covered">${result.likely.length} may fit</span><span class="pill partly">${result.check.length} worth checking</span><span class="pill not-found">${result.no.length} don't fit</span></div>${result.no[0] ? `<p class="muted small">Example of a reason: ${esc(result.no[0].scheme.name)}: ${esc(result.no[0].why)}</p>` : ""}`;
+    return `<p>Haq checked ${pack.schemes.length} central schemes against these answers.</p><div class="how-score"><span class="pill covered">${result.likely.length} may fit</span><span class="pill partly">${result.check.length} worth checking</span><span class="pill not-found">${result.no.length} don't fit</span></div>${result.no[0] ? `<p class="muted small">Example of a reason: ${esc(result.no[0].scheme.name)}: ${esc(result.no[0].why)}</p>` : ""}`;
   }
   if (i === 2) {
     const likely = result.likely.slice(0, 4).map((r) => `<li><b>${esc(r.scheme.name)}</b> ${esc(r.scheme.benefit)}</li>`).join("");
@@ -221,7 +223,7 @@ function benefitsBody(i) {
     return `${likely ? `<h4>You may be eligible</h4><ul class="how-list">${likely}</ul>` : ""}${check ? `<h4>Worth checking</h4><ul class="how-list">${check}</ul>` : ""}`;
   }
   const first = result.likely[0] || result.check[0];
-  return `${first ? `<p>For <b>${esc(first.scheme.name)}</b>, keep ready:</p>${chips(first.scheme.documents || [])}` : ""}<ul class="how-list"><li>Apply on the official page that Haq links to.</li><li>Never pay an agent to register you for a free scheme.</li></ul>${meter}`;
+  return `${first ? `<p>For ${esc(first.scheme.name)}, keep ready:</p>${chips(first.scheme.documents || [])}` : ""}<ul class="how-list"><li>Apply on the official page that Haq links to.</li><li>Never pay an agent to register you for a free scheme.</li></ul>${meter}`;
 }
 
 function complianceBody(i) {

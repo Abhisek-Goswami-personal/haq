@@ -23,6 +23,15 @@ order: 1
 - **Honest about review.** Every rule pack shows who reviewed it and when. Packs stay *community draft* until a lawyer or legal-aid service reviews them.
 - **Free.** Haq never charges for anything.
 
+## Finding your way around
+
+- **Welcome.** The first visit opens with a short animated welcome, "Welcome to Haq: your data, your rights", and three lines on what Haq does. It shows once; the SOS strip stays visible above it.
+- **Did you know?** Home shows one fact about a law or your privacy at a time: what the law says in plain words, a real-life example, and a link to the official source. It changes twice a day (at midnight and noon, by your phone's clock), and **Show another** moves to the next. The facts are built in (`packs/awareness/india.json`), so they work offline and nothing is fetched; the weekly check watches every fact's source.
+- **One feature per tab.** Home, Report, Schemes, Check and Community each open with a large title, a short line, and **What you can do here**. Each tab ends with its own questions, and Home has general questions too, including **Where do my screenshots and proofs go?** (they stay on your phone).
+- **Help at the bottom of every page:** **Report an issue** (a GitHub issue), **Having trouble? Read the guide** (these docs), **Still stuck? Contact us** and **Request a feature** (the contact section of abhisek-goswami.com), and **Join the community**.
+- **Light or dark.** Light is the default. The ☀ button at the top switches to a soft dark look and remembers the choice on your device.
+- **The i button** explains how to read Haq in any language (see [Languages and translation](translation.md)).
+
 ## See it work
 
 The home page opens with **What do you need?**: one card per module, saying when to use it, what you get and how long it takes. Below it, the interactive **See how Haq works** demo covers all three modules (Report, Schemes and Privacy check). Pick a sample and step through it in an app-style preview. It runs Haq's real rules in your browser, and its button opens the same sample in the real module (`report.html#example=…`, `benefits.html#example=…`).
