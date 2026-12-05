@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 (not yet released)
+## 1.0.1
 
 - Phones: a floating, see-through bottom tab bar laid out as a 5-column grid (Home, Report, Schemes, Check, Community) with large touch targets, shadows and a clear active tab; compact header with the translation settings in a pop-up, Back and Next always in reach in the wizards, and shorter text boxes.
 - Home: a clearer opening. "What do you need?" says when to use each module, what you get and how long it takes, followed by "How Haq works, in 3 steps".
@@ -16,6 +16,7 @@
 - **Language switch:** a segmented EN · हि · বা pill with a sliding highlight, and a gear button for translation settings.
 - **Sample bars** on Report and Schemes are now cards with an icon, a short explanation, a styled menu and a Start over button.
 - **SOS: "Is it happening right now?"** A red card at the top of Report (and "Open SOS" in the emergency strip on Report and Home) opens a full-screen SOS screen: a big **Call 112** button, live location only after the person taps "Yes, use my location", and one-tap **Call**, **Text my location**, **WhatsApp** or **Share** for someone they trust, with the message ready. Nothing is called or sent without the person's tap; the contact is remembered only if they tick the box. "I'm safe now" carries the location into the report.
+- SOS also recommends installing the Government of India's **112 India** app in advance, for automatic alerts.
 - Privacy notice: covers the optional remembered SOS contact and messages sent from the SOS screen (still 12/12 GDPR, 7/7 DPDP).
 - No security settings changed.
 

@@ -72,6 +72,7 @@ A red **Is it happening right now?** card sits at the top of the Report page, an
 2. **Share where you are.** Only after the person taps **Yes, use my location** does Haq read the GPS. It shows the position in large numbers to read out to the 112 operator, updates while the screen is open, and keeps a location record for the report.
 3. **Tell someone you trust.** The person types a name and phone number. **Call**, **Text my location** (SMS), **WhatsApp** and **Share** open the phone's own apps with the message ready, including a Google Maps link to the live location if shared. The person presses send. The contact is remembered on the phone only if they tick **Remember this contact on this phone**.
 4. **More help:** women 181, children 1098, ambulance 108, and a short safety tip.
+5. **Be ready next time:** a recommendation to install the Government of India's free **112 India** app, which can send automatic alerts with location to the control room and saved contacts (for example after pressing the power button 3 times). Haq is not connected to it.
 
 **I'm safe now: record what happened** closes the screen and starts the report, with the location already recorded. Haq never calls or messages anyone by itself: websites can't, and Haq wouldn't without the person's tap.
 

@@ -64,7 +64,7 @@ jobs:
         run: python -m haq check ../docs/privacy.md --packs gdpr,dpdp --format md >> "$GITHUB_STEP_SUMMARY"
 ```
 
-The report appears on the job's summary page. Pin the second checkout to a release tag (`ref: v1.0.0`) if you don't want rule changes to arrive without review.
+The report appears on the job's summary page. Pin the second checkout to a release tag (`ref: v1.0.1`) if you don't want rule changes to arrive without review.
 
 ## 3. Use the JavaScript engines
 
