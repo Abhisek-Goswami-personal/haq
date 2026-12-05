@@ -18,6 +18,7 @@
 - **SOS: "Is it happening right now?"** A red card at the top of Report (and "Open SOS" in the emergency strip on Report and Home) opens a full-screen SOS screen: a big **Call 112** button, live location only after the person taps "Yes, use my location", and one-tap **Call**, **Text my location**, **WhatsApp** or **Share** for someone they trust, with the message ready. Nothing is called or sent without the person's tap; the contact is remembered only if they tick the box. "I'm safe now" carries the location into the report.
 - SOS also recommends installing the Government of India's **112 India** app in advance, for automatic alerts.
 - Privacy notice: covers the optional remembered SOS contact and messages sent from the SOS screen (still 12/12 GDPR, 7/7 DPDP).
+- **Share preview:** links to Haq now show a picture card (1200×630) with the title and description on WhatsApp, LinkedIn, X and others.
 - No security settings changed.
 
 ## 1.0.0: first stable release (2026-12-04)
