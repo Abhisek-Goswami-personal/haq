@@ -22,6 +22,8 @@
 - **Schemes:** every card now shows **Documents needed** with green ticks and specific wording (whose document, and exactly what is needed), **How to apply**, and **If something goes wrong** with the scheme's own grievance route and its source, plus CPGRAMS as the next step.
 - **Weekly source check** now also watches every scheme's official page and grievance page, so changes to documents or complaint routes are flagged.
 - **Plain language everywhere on Schemes:** every scheme's benefit, cost, how to apply and the reasons a scheme doesn't fit are rewritten in everyday words (for example, "Just ₹20 a year (less than ₹2 a month). Your bank takes it from your account once a year."). Facts and amounts are unchanged.
+- **Work status made clear:** the Schemes question is now **Your work status**, grouped as Employed, Self-employed, Unemployed and Not working, with a new **government or PSU job** answer that is mapped to the scheme rules (for example, PMMVY does not cover women with a regular government job).
+- **Ten sample people** (four new: a shop owner, someone looking for work, a pregnant government teacher and a 52-year-old domestic worker).
 - **Sample people explained:** on Schemes, each sample person now says why it was chosen (which scheme rules it shows), with a list of all six.
 - **Clearer home page FAQ:** every answer rewritten in plain, precise language (for example, it is the app's grievance officer who must resolve a complaint within 7 days, or one month for ride and delivery apps).
 - **What's new banner** on the home page for 1.0.1 (closing it is remembered on your device only).

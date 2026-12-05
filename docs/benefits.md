@@ -37,9 +37,24 @@ Since 25 May 2026, the transgender certificate is issued after a medical board's
 
 **Try a sample person** fills in a sample person (a delivery worker, a farmer, a new mother, a transgender student, a senior citizen, a salaried taxpayer), and a live counter shows how many schemes fit as you answer.
 
+### Work status
+
+The **Your work status** question groups every answer by status, so people can find themselves quickly, and each answer maps to the scheme rules:
+
+| Status | Answer | Used by |
+|---|---|---|
+| Employed | Salaried job in a private company | e-Shram (if not in PF or ESI) |
+| Employed | Government or PSU job | Rules out e-Shram, PM-SYM and PMMVY |
+| Employed | Daily wage, gig, domestic, construction | e-Shram, PM-SYM |
+| Self-employed | Own shop, small business, trade or street vending | e-Shram, PM-SYM |
+| Self-employed | Farming on family land | PM-KISAN, e-Shram, PM-SYM |
+| Unemployed | Looking for work | e-Shram |
+| Not working | Studying | National Scholarship Portal, SMILE scholarship |
+| Not working | Homemaker or retired | Schemes that don't depend on work, such as insurance and Ayushman Vay Vandana |
+
 ### Why these sample people
 
-Each sample person was chosen to show one group of scheme rules. Together they cover all 14 schemes and the most common reasons a scheme doesn't fit. They are made-up people, not real cases. Choosing one shows a "Why this person" line, and **How were these sample people chosen?** lists them all.
+Each sample person was chosen to show one group of scheme rules. There are ten, covering every work status (employed, self-employed, unemployed and not working), age limits, income tax and family situation. Together they cover all 14 schemes and the most common reasons a scheme doesn't fit. They are made-up people, not real cases. Choosing one shows a "Why this person" line, and **How were these sample people chosen?** lists them all.
 
 | Sample person | What it shows |
 |---|---|
@@ -49,6 +64,10 @@ Each sample person was chosen to show one group of scheme rules. Together they c
 | 19-year-old transgender student | The schemes for transgender persons (certificate and ID card, AB PM-JAY TG Plus, SMILE scholarship, Garima Greh) and national scholarships. |
 | 72-year-old retired person | Ayushman Vay Vandana for everyone aged 70 or older, and how age limits rule out most other schemes. |
 | 34-year-old salaried taxpayer | The exclusions: EPF or ESIC members and income tax payers cannot join e-Shram, PM-SYM or Atal Pension Yojana, but can join the two insurance schemes. |
+| 38-year-old shop owner | Self-employed people, such as small shop owners and street vendors, can also join e-Shram, the PM-SYM pension and Atal Pension Yojana. |
+| 29-year-old looking for work | What someone without a job can still join, such as Atal Pension Yojana and the two low-cost insurance schemes. |
+| 31-year-old government teacher, pregnant | The exclusions for government employees: PMMVY is not for women with a regular government job, and NPS and income tax rule out the pension schemes. |
+| 52-year-old domestic worker | Age limits for older workers: e-Shram and accident insurance still fit, but she is past the joining age for the pension schemes and PMJJBY. |
 
 Each sample's reason is in `why` in `packs/benefits/india.json`, and `examples_note` holds the summary.
 

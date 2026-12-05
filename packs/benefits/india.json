@@ -49,39 +49,43 @@
     {
       "id": "work",
       "type": "choice",
-      "label": "Your main work",
+      "label": "Your work status",
       "options": [
         {
-          "id": "unorganised",
-          "label": "Daily wage, gig, domestic, construction, street vending or other informal work"
-        },
-        {
-          "id": "farmer",
-          "label": "Farming on land my family owns"
-        },
-        {
           "id": "salaried",
-          "label": "A salaried job"
+          "label": "Employed: a salaried job in a private company (with a payslip)"
+        },
+        {
+          "id": "govt",
+          "label": "Employed: a government or PSU job"
+        },
+        {
+          "id": "unorganised",
+          "label": "Employed: daily wage, gig, domestic, construction or other work without a fixed contract"
         },
         {
           "id": "self_employed",
-          "label": "My own small business or trade"
+          "label": "Self-employed: my own shop, small business, trade or street vending"
         },
         {
-          "id": "student",
-          "label": "Studying"
-        },
-        {
-          "id": "home",
-          "label": "Homemaker"
-        },
-        {
-          "id": "retired",
-          "label": "Retired"
+          "id": "farmer",
+          "label": "Self-employed: farming on land my family owns"
         },
         {
           "id": "none",
-          "label": "Not working right now"
+          "label": "Unemployed: looking for work"
+        },
+        {
+          "id": "student",
+          "label": "Not working: studying"
+        },
+        {
+          "id": "home",
+          "label": "Not working: homemaker"
+        },
+        {
+          "id": "retired",
+          "label": "Not working: retired"
         }
       ]
     },
@@ -167,7 +171,7 @@
             "salaried",
             "none"
           ],
-          "why": "It is only for people who work."
+          "why": "It is for people in unorganised work, not for students, retired people or government employees."
         },
         {
           "field": "formal_cover",
@@ -224,7 +228,7 @@
             "self_employed",
             "farmer"
           ],
-          "why": "It is for people who work without a fixed job contract."
+          "why": "It is for people who work without a fixed job contract, including the self-employed."
         },
         {
           "field": "income",
@@ -486,7 +490,7 @@
       "how": "Register at your Anganwadi centre or government health centre, or on the PMMVY website, within 270 days (about 9 months) after the birth.",
       "url": "https://pmmvy.wcd.gov.in/",
       "source": "https://www.myscheme.gov.in/schemes/pmmvy",
-      "check": "Women with a regular government or PSU job can't get it. You also need to be in one of the groups the scheme covers, for example if you have an e-Shram card or a ration card. Check the official page.",
+      "check": "You need to be in one of the groups the scheme covers, for example if you have an e-Shram card or a ration card. Check the official page.",
       "rules": [
         {
           "field": "sex",
@@ -499,6 +503,12 @@
           "op": "eq",
           "value": true,
           "why": "It is for pregnant women and new mothers."
+        },
+        {
+          "field": "work",
+          "op": "ne",
+          "value": "govt",
+          "why": "It is not for women with a regular government or PSU job."
         }
       ],
       "grievance": {
@@ -797,6 +807,65 @@
         "mother": false
       },
       "why": "Shows the exclusions: members of EPF or ESIC and income tax payers cannot join e-Shram, PM-SYM or Atal Pension Yojana, but can still join the two insurance schemes."
+    },
+    {
+      "id": "shop-owner",
+      "label": "38-year-old shop owner",
+      "profile": {
+        "age": 38,
+        "sex": "man",
+        "work": "self_employed",
+        "income": 14000,
+        "taxpayer": "never",
+        "formal_cover": false,
+        "bank": true,
+        "mother": false
+      },
+      "why": "Shows that self-employed people, such as small shop owners and street vendors, can also join e-Shram, the PM-SYM pension and Atal Pension Yojana."
+    },
+    {
+      "id": "job-seeker",
+      "label": "29-year-old looking for work",
+      "profile": {
+        "age": 29,
+        "sex": "woman",
+        "work": "none",
+        "taxpayer": "never",
+        "formal_cover": false,
+        "bank": true,
+        "mother": false
+      },
+      "why": "Shows what someone without a job can still join, such as Atal Pension Yojana and the two low-cost insurance schemes."
+    },
+    {
+      "id": "govt-teacher",
+      "label": "31-year-old government teacher, pregnant",
+      "profile": {
+        "age": 31,
+        "sex": "woman",
+        "work": "govt",
+        "income": 45000,
+        "taxpayer": "recent",
+        "formal_cover": true,
+        "bank": true,
+        "mother": true
+      },
+      "why": "Shows the exclusions for government employees: she is pregnant, but PMMVY is not for women with a regular government job, and her NPS and income tax rule out the pension schemes."
+    },
+    {
+      "id": "older-worker",
+      "label": "52-year-old domestic worker",
+      "profile": {
+        "age": 52,
+        "sex": "woman",
+        "work": "unorganised",
+        "income": 8000,
+        "taxpayer": "never",
+        "formal_cover": false,
+        "bank": true,
+        "mother": false
+      },
+      "why": "Shows age limits for older workers: at 52 she can still register on e-Shram and get accident insurance, but is past the joining age for the pension schemes and PMJJBY."
     }
   ],
   "escalation": {
@@ -805,5 +874,5 @@
     "url": "https://pgportal.gov.in/",
     "source": "https://mib.gov.in/sites/default/files/Grievance%20Redressal%20Mechanism.pdf"
   },
-  "examples_note": "Each sample person was chosen to show one group of scheme rules. Together they cover all 14 schemes Haq checks and the most common reasons a scheme doesn't fit. They are made-up people, not real cases."
+  "examples_note": "Each sample person was chosen to show one group of scheme rules: work status (employed, self-employed, unemployed or not working), age limits, income tax and family situation. Together they cover all 14 schemes Haq checks and the most common reasons a scheme doesn't fit. They are made-up people, not real cases."
 }

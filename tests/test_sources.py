@@ -26,3 +26,13 @@ class SourcesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SampleTest(unittest.TestCase):
+    def test_every_sample_has_a_reason_and_valid_work(self):
+        pack = json.loads((ROOT / "packs/benefits/india.json").read_text(encoding="utf-8"))
+        work = {o["id"] for f in pack["profile"] if f["id"] == "work" for o in f["options"]}
+        self.assertGreaterEqual(len(pack["examples"]), 10)
+        for e in pack["examples"]:
+            self.assertTrue(e.get("why"), e["id"])
+            self.assertIn(e["profile"]["work"], work, e["id"])
