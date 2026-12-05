@@ -47,6 +47,7 @@
 - **Security testing before release:** script injection in every field, poisoned links, stored values and rule packs, clickjacking, data leaving the page, and a tampered pack. See `docs/security.md` and `security/run.sh`.
 - Fix: the optional whole-page translation no longer sends anything you typed (such as a place or an SOS contact's name shown on the page).
 - Fix: in Hindi and Bengali, typed words like "toString" are no longer mistranslated.
+- **Cleaner, lighter look on phones and laptops:** one light theme in soft grey and white, the device's own system font, calmer colour, an iOS-style language switch and tab bar (frosted glass, with the current tab in pink instead of a solid block), colour-coded icon tiles (Report pink, Schemes blue, Check green), a light "See how Haq works" panel, a calm but clear SOS card, form fields that light up when you type, and smoother motion that stays still for people who ask their device for less. Content and features are unchanged.
 - No security settings changed.
 
 ## 1.0.0: first stable release (2026-12-04)

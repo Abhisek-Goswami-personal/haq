@@ -836,3 +836,181 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
 .text-hints li p{margin:0 0 4px}
 .text-hints .said{font-weight:600;color:#c2185b}
 @media print{.text-hints{display:none!important}}
+
+/* =====================================================================
+   1.0.1 design refresh, in the spirit of Apple's interfaces:
+   one light theme, system type, white cards on soft grey, colour used
+   sparingly, tinted icon tiles, translucent bars and gentle motion.
+   Visual only: no content or behaviour changes.
+   ===================================================================== */
+:root{
+  color-scheme:light;
+  --bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--soft:#6e6e73;--line:#e3e3e8;
+  --pink:#e8175d;--pinkink:#c7144e;--accent-tint:rgba(232,23,93,.08);
+  --fill:rgba(118,118,128,.12);--fill-2:rgba(118,118,128,.08);
+  --good:#1f7a36;--goodbg:#e8f6ec;--warn:#8a4b00;--warnbg:#fff4e2;--bad:#c4161c;--badbg:#ffeef0;--na:#6e6e73;--nabg:#f2f2f7;
+  --brand:linear-gradient(180deg,#ff3d7f 0%,#e8175d 100%);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -8px rgba(0,0,0,.08);
+  --shadow-lift:0 2px 6px rgba(0,0,0,.05),0 18px 40px -16px rgba(0,0,0,.16);
+  --glass:rgba(255,255,255,.72);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --r-lg:20px;--r-md:14px;--r-sm:10px;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg)!important;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif;font-size:17px;line-height:1.55;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,.section-h{letter-spacing:-.022em;font-weight:700;color:var(--ink)}
+a{color:var(--pinkink);text-decoration-thickness:1px;text-underline-offset:2px}
+::selection{background:rgba(232,23,93,.18)}
+.wrap{max-width:1080px}
+@media (min-width:1024px){.wrap{padding:0 40px}}
+
+/* Emergency strip: clear, calm */
+.emergency{background:#fff2f3;color:var(--bad);font-size:14px;padding:8px 16px;border-bottom:1px solid #ffdfe3}
+.emergency a{color:var(--bad);text-decoration:none;font-weight:700}
+
+/* Header */
+.top{padding:18px 0 4px}
+.brand{font-size:24px;font-weight:700;letter-spacing:-.02em;gap:10px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--brand);box-shadow:0 4px 10px -4px rgba(232,23,93,.55);font-size:19px}
+.tag{border:0;background:var(--fill-2);color:var(--soft);font-weight:600;font-size:12.5px;padding:3px 10px}
+.lede,.hero-sub{color:var(--soft)}
+.mt-settings summary,.launch-x,.device-btn,.theater-close{background:var(--fill)!important;border:0!important;color:var(--ink)!important}
+
+/* Language: iOS segmented control */
+.lang-seg{background:var(--fill);border:0;box-shadow:none;padding:2px}
+.lang-seg button{color:var(--ink);font-weight:600;height:28px}
+.lang-seg button[aria-checked="true"]{color:var(--ink)}
+.lang-glider{top:2px;left:2px;height:28px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.06)}
+
+/* Navigation */
+.appnav{background:var(--fill-2);border:0;box-shadow:none;padding:3px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.appnav a{color:var(--soft);font-weight:600}
+.appnav a:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+.appnav a[aria-current="page"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1),0 3px 10px rgba(0,0,0,.05)}
+.appnav a[aria-current="page"] .i{color:var(--pink)}
+@media (max-width:720px){
+  :root{--tabbar:70px}
+  body{font-size:16px}
+  .appnav{left:12px;right:12px;padding:4px;border-radius:26px;background:rgba(255,255,255,.78)!important;border:1px solid rgba(0,0,0,.06)!important;box-shadow:0 10px 30px -12px rgba(0,0,0,.25)!important;backdrop-filter:saturate(180%) blur(22px)!important;-webkit-backdrop-filter:saturate(180%) blur(22px)!important}
+  .appnav a{min-height:52px;border-radius:20px;font-size:11px;font-weight:600;color:#8e8e93;gap:2px}
+  .appnav a:hover{background:none}
+  .appnav a[aria-current="page"]{background:var(--accent-tint)!important;color:var(--pink)!important;box-shadow:none!important}
+  .appnav a[aria-current="page"] .i{color:var(--pink)}
+  .appnav .i{width:24px;height:24px}
+  .brand .tag{display:none}
+  .top{padding:12px 0 2px}
+  .brand{font-size:22px}
+  .wizard-nav{background:rgba(255,255,255,.82)!important;backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:1px solid rgba(0,0,0,.06);box-shadow:0 10px 30px -14px rgba(0,0,0,.25)!important}
+}
+
+/* Buttons */
+.btn{border:0;background:var(--fill);color:var(--ink);font-weight:600;min-height:44px;padding:10px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .18s var(--ease),background-color .2s,box-shadow .2s,opacity .2s}
+.btn:hover{background:rgba(118,118,128,.18);border-color:transparent}
+.btn.small{min-height:34px;padding:6px 14px;font-size:14.5px}
+.btn.primary{background:var(--pink)!important;color:#fff;box-shadow:0 1px 2px rgba(232,23,93,.25),0 6px 16px -8px rgba(232,23,93,.6)}
+.btn.primary:hover{background:#d9104f!important;box-shadow:0 1px 2px rgba(232,23,93,.3),0 10px 22px -10px rgba(232,23,93,.7)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.35}
+:focus-visible{outline:3px solid rgba(232,23,93,.45);outline-offset:2px;border-radius:10px}
+
+/* Cards and surfaces */
+.card,.pack,.path,.c-card,.module,.live details,.launch,.device,.faq-q,.scheme,.loc-record,.example-bar{background:var(--card)!important;border:1px solid rgba(0,0,0,.05)!important;border-radius:var(--r-lg)!important;box-shadow:var(--shadow)!important}
+.path::after{display:none}
+@media (hover:hover){
+  .path:hover,.c-card:hover,.module:hover,.scheme:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)!important;border-color:rgba(0,0,0,.05)!important}
+}
+.num{background:var(--ink);color:#fff;width:26px;height:26px;font-size:13px}
+.route{border-top:1px solid var(--line)}
+.pill{font-weight:600}
+.trust li{background:var(--card);border:1px solid rgba(0,0,0,.05);box-shadow:0 1px 2px rgba(0,0,0,.04);font-weight:600;color:var(--ink)}
+.trust .i{color:#34c759}
+.eyebrow{background:var(--card);border:1px solid rgba(0,0,0,.05);box-shadow:0 1px 2px rgba(0,0,0,.04);color:var(--soft)}
+.hero h1 em{background:linear-gradient(120deg,#ff3d7f,#c7144e);-webkit-background-clip:text;background-clip:text}
+
+/* Form fields: soft grey wells that turn white on focus */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea,.field select,.field input,.field textarea,#profile input,.example-bar select{font-family:inherit!important;font-size:16px!important;color:var(--ink);background:#f2f2f7!important;border:1px solid transparent!important;border-radius:12px!important;padding:11px 14px!important;transition:background-color .2s,border-color .2s,box-shadow .2s}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{outline:none;background:#fff!important;border-color:var(--pink)!important;box-shadow:0 0 0 4px rgba(232,23,93,.14)}
+::placeholder{color:#a1a1a6}
+input[type=checkbox],input[type=radio]{accent-color:var(--pink)}
+
+/* Choices: tiles and chips */
+.tile,.choice{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important}
+.tile:has(input:checked),.choice:has(input:checked){border-color:var(--pink)!important;background:#fff7fa!important;box-shadow:0 0 0 1px var(--pink) inset}
+.chip{border:1px solid transparent;background:var(--fill-2);border-radius:999px;padding:8px 14px;transition:background-color .2s,border-color .2s,transform .15s var(--ease)}
+.chip:hover{background:var(--fill)}
+.chip:active{transform:scale(.97)}
+.chip:has(input:checked){background:var(--accent-tint);border-color:rgba(232,23,93,.45);color:var(--pinkink);font-weight:600}
+
+/* Icon tiles, iOS style: each kind has its own colour, glyph in white when chosen */
+.tile .ico{--c1:#ff6b9a;--c2:#e8175d;width:42px;height:42px;border-radius:12px;color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.tile:nth-child(2) .ico{--c1:#ffae4a;--c2:#f07a00}
+.tile:nth-child(3) .ico{--c1:#b38bff;--c2:#8a4fff}
+.tile:nth-child(4) .ico{--c1:#5ac8fa;--c2:#0a84ff}
+.tile:nth-child(5) .ico{--c1:#a1a1a6;--c2:#6e6e73}
+.tile:has(input:checked) .ico{background:linear-gradient(180deg,var(--c1),var(--c2));color:#fff;box-shadow:0 4px 10px -4px var(--c2)}
+.i .f{opacity:.18}
+.path-ico{width:48px;height:48px;border-radius:13px;color:#fff;background:linear-gradient(180deg,#ff6b9a,#e8175d);box-shadow:0 6px 14px -6px rgba(232,23,93,.6)}
+.path[href="benefits.html"] .path-ico{background:linear-gradient(180deg,#5ac8fa,#0a84ff);box-shadow:0 6px 14px -6px rgba(10,132,255,.6)}
+.path[href="compliance.html"] .path-ico{background:linear-gradient(180deg,#5fd97a,#28a745);box-shadow:0 6px 14px -6px rgba(40,167,69,.6)}
+.path-ico .i .f{opacity:.3;fill:#fff}
+.path-time{border:0;background:var(--fill-2);color:var(--soft)}
+.eb-ico{background:linear-gradient(180deg,#ff6b9a,#e8175d)!important;color:#fff!important;border-radius:12px!important}
+.alert-icon{color:var(--bad)}
+
+/* Report wizard */
+.stepper{background:rgba(245,245,247,.82)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.stepper .dot{width:28px;height:28px;border:0;background:var(--fill);color:var(--soft);font-size:13px}
+.stepper li.current .dot{background:var(--pink);color:#fff;transform:scale(1.08);box-shadow:0 4px 10px -4px rgba(232,23,93,.7)}
+.stepper li.done .dot{background:var(--accent-tint);color:var(--pinkink)}
+.stepper .lbl{font-size:12px}
+.live li{border-left:2px solid var(--pink);font-size:14.5px}
+.live-strip{background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px)}
+.progress{background:var(--fill);height:5px}
+#progress-bar,.progress span,.device-progress span{background:var(--pink)!important}
+.text-hints{border:0;background:#fff7fa;box-shadow:0 0 0 1px rgba(232,23,93,.18) inset}
+
+/* SOS card: calm and unmistakable */
+.sos-card{background:#fff!important;color:var(--ink)!important;border:1px solid rgba(255,59,48,.22)!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px -14px rgba(255,59,48,.45)!important}
+.sos-card:hover{box-shadow:0 2px 6px rgba(0,0,0,.05),0 16px 34px -14px rgba(255,59,48,.55)!important;transform:translateY(-1px)}
+.sos-card strong,.sos-card b{color:#d70015}
+.sos-card .muted,.sos-card small,.sos-card span{color:var(--soft)}
+.sos-card > :first-child{background:#ff3b30!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(255,59,48,.8)}
+.sos-card svg,.sos-card .i{color:#ff3b30}
+.sos{box-shadow:0 30px 80px -20px rgba(0,0,0,.3)}
+.sos::backdrop,.alert-dialog::backdrop{background:rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sos-call{background:#ff3b30!important;box-shadow:0 10px 24px -10px rgba(255,59,48,.8)}
+
+/* What's new banner */
+.launch{background:var(--card)!important}
+.launch-tag{background:var(--accent-tint)!important;color:var(--pinkink)!important}
+.launch ul{color:var(--soft)}
+
+/* "See how Haq works": light, like a product page */
+.how{background:linear-gradient(180deg,#ffffff,#fafafc)!important;color:var(--ink)!important;border:1px solid rgba(0,0,0,.05);box-shadow:var(--shadow-lift)!important}
+.how::before{display:none}
+.how .section-h{color:var(--ink)!important}
+.how-head .muted{color:var(--soft)!important}
+.btn.watch{background:var(--ink)!important;color:#fff!important;border:0}
+.how .how-tabs{background:var(--fill)!important;border:0!important}
+.how .how-tabs button{color:var(--soft)!important}
+.how .how-tabs button[aria-selected="true"]{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.how .how-case{background:var(--fill-2)!important;border:0!important;color:var(--ink)!important}
+.how .how-case[aria-pressed="true"]{background:var(--ink)!important;color:#fff!important}
+.how .how-steps button{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+.how .how-steps .dot{border:0!important;background:var(--fill)}
+.how .how-steps li.on button{background:#fff7fa!important;border-color:var(--pink)!important}
+.how .how-steps li.on .dot{background:var(--pink)!important;color:#fff}
+.device-bar{background:#f7f7f9!important}
+.how.theater{background:var(--bg)!important}
+
+/* FAQ */
+.faq-q summary{font-weight:600}
+.faq-q[open]{box-shadow:var(--shadow-lift)!important}
+
+/* Notices keep their meaning, with softer surfaces */
+.notice,.disclaimer{border-radius:var(--r-md)}
+
+/* Motion: content eases in; nothing moves for people who ask for less */
+main,.result,#out{animation:fadein .35s var(--ease) both}
+.step:not([hidden]){animation:rise .35s var(--ease) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
