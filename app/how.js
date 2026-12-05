@@ -1,62 +1,125 @@
-// "See how Haq works": an interactive walk-through on the home page.
-// It runs the real report engine on real sample cases, so what it shows is
-// exactly what the Report page would show. Nothing is sent anywhere.
+// "See how Haq works": an interactive walk-through on the home page, for all
+// three modules. It runs the real engines on real sample cases, so what it
+// shows is exactly what the module would show. Nothing is sent anywhere.
 import { buildReport, tokensFor, EXAMPLES } from "./report-engine.js";
+import { matchSchemes } from "./benefits-engine.js";
+import { checkText } from "./engine.js";
 import { loadPack } from "./common.js";
-
-const CASES = ["uber-driver", "instagram-teen", "street-assault", "couple-attacked"];
-const STEPS = [
-  { title: "You answer a few questions", lead: "Where it happened, what happened and who was affected. Every answer stays in your browser." },
-  { title: "Haq reads its rule pack", lead: "Your answers become simple tags. Haq compares them with plain, published rules, after checking the pack's fingerprint." },
-  { title: "You see the laws and the route", lead: "The laws that may apply, and where to go first, then next, with official deadlines." },
-  { title: "You check it and file it yourself", lead: "Haq prepares the complaints. You read them, change anything, and send them from your own email, app or portal." },
-];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const chips = (list) => list.map((t) => `<li>${esc(t)}</li>`).join("");
+const chips = (list, cls = "") => `<ul class="how-tags ${cls}">${list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+const meter = '<p class="how-meter"><span aria-hidden="true">🔒</span> Sent to Haq while you did all this: <b>0 bytes</b>.</p>';
 
-let pack, platforms = {}, current = null, step = 0, timer = null;
+// Two short sample notices for the privacy check demo.
+const NOTICES = [
+  { id: "shop", label: "A small online shop", text: "Privacy policy. We collect your name, phone number and address when you place an order. We use them to deliver your order. Contact us at help@example-shop.in." },
+  { id: "app", label: "A fuller app notice", text: "Privacy notice. We collect your name, email address and phone number to create your account and send order updates, with your consent. You can withdraw consent at any time in Settings, as easily as you gave it. We keep your data for 3 years after your last order, then delete it. You can access, correct and erase your data, and nominate another person to use these rights. To raise a grievance, write to our grievance officer at privacy@example.app; we respond within 30 days. You may also complain to the Data Protection Board of India." },
+];
+
+const data = { report: null, platforms: {}, benefits: null, dpdp: null };
+
+const MODULES = {
+  report: {
+    steps: [
+      ["You answer a few questions", "Where it happened, what happened and who was affected. Every answer stays in your browser."],
+      ["Haq reads its rule pack", "Your answers become simple tags. Haq compares them with published rules, after checking the pack's fingerprint."],
+      ["You see the laws and the route", "The laws that may apply, and where to go first, then next, with official deadlines."],
+      ["You check it and send it yourself", "Haq prepares the complaints. You read them, change anything, and send them from your own email, app or portal."],
+    ],
+    cases: () => ["uber-driver", "instagram-teen", "street-assault", "couple-attacked"].map((id) => ({ id, label: EXAMPLES.find((e) => e.id === id).label })),
+    try: (id) => `report.html#example=${encodeURIComponent(id)}`,
+    tryLabel: "Try this case in Report →",
+  },
+  benefits: {
+    steps: [
+      ["You answer a few questions", "Age, work, income and a few yes or no questions. Skip anything you'd rather not say."],
+      ["Haq checks every scheme's rules", "Each scheme has published rules. Haq checks each one: it fits, it doesn't, or Haq needs more information."],
+      ["You see your schemes", "Sorted by how likely you are to qualify, with the reason when one doesn't fit."],
+      ["You apply yourself", "Haq lists the documents to keep ready and the official page. Nobody may charge you for a free scheme."],
+    ],
+    cases: () => (data.benefits.examples || []).slice(0, 4).map((x) => ({ id: x.id, label: x.label })),
+    try: (id) => `benefits.html#example=${encodeURIComponent(id)}`,
+    tryLabel: "Try this person in Schemes →",
+  },
+  compliance: {
+    steps: [
+      ["You paste a privacy notice", "From your website or app. It's checked in your browser and never uploaded."],
+      ["Haq checks it rule by rule", "Against India's DPDP Act, one rule at a time, looking for the words that cover each one."],
+      ["You see what's covered and what's missing", "Each rule shows as covered, partly covered or missing, with the sentence that matched."],
+      ["You fix it", "Every gap comes with a fix tip. You can download the report, or run the same check automatically."],
+    ],
+    cases: () => NOTICES.map(({ id, label }) => ({ id, label })),
+    try: () => "compliance.html",
+    tryLabel: "Check your own notice →",
+  },
+};
+
+let mod = "report", step = 0, timer = null, current = null;
 
 async function init() {
   const box = $("how");
   if (!box) return;
   try {
-    pack = await loadPack("packs/report/india.json");
-    const ids = [...new Set(CASES.map((id) => EXAMPLES.find((e) => e.id === id).platform).filter(Boolean))];
-    for (const id of ids) platforms[id] = await loadPack(`packs/platforms/${id}.json`);
+    data.report = await loadPack("packs/report/india.json");
+    for (const id of ["uber", "instagram"]) data.platforms[id] = await loadPack(`packs/platforms/${id}.json`);
+    data.benefits = await loadPack("packs/benefits/india.json");
+    data.dpdp = await loadPack("packs/compliance/dpdp.json");
   } catch {
     box.hidden = true;
     return;
   }
-  $("how-cases").innerHTML = CASES.map((id, i) => {
-    const x = EXAMPLES.find((e) => e.id === id);
-    return `<button type="button" class="how-case" data-case="${id}" aria-pressed="${i === 0}">${esc(x.label)}</button>`;
-  }).join("");
-  $("how-steps").innerHTML = STEPS.map((s, i) => `<li><button type="button" data-step="${i}"><span class="dot">${i + 1}</span><span class="lbl">${esc(s.title)}</span></button></li>`).join("");
-
-  $("how-cases").addEventListener("click", (e) => { const b = e.target.closest("[data-case]"); if (b) { stop(); pick(b.dataset.case); } });
+  const tabs = [...box.querySelectorAll("[data-mod]")];
+  tabs.forEach((b) => b.addEventListener("click", () => { stop(); pickModule(b.dataset.mod); }));
+  $("how-tabs").addEventListener("keydown", (e) => {
+    const i = tabs.findIndex((t) => t.dataset.mod === mod);
+    const next = e.key === "ArrowRight" ? tabs[(i + 1) % tabs.length] : e.key === "ArrowLeft" ? tabs[(i - 1 + tabs.length) % tabs.length] : null;
+    if (next) { e.preventDefault(); next.focus(); stop(); pickModule(next.dataset.mod); }
+  });
+  $("how-cases").addEventListener("click", (e) => { const b = e.target.closest("[data-case]"); if (b) { stop(); pickCase(b.dataset.case); } });
   $("how-steps").addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) { stop(); show(Number(b.dataset.step)); } });
-  $("how-next").addEventListener("click", () => { stop(); show(Math.min(step + 1, STEPS.length - 1)); });
+  $("how-next").addEventListener("click", () => { stop(); show(Math.min(step + 1, 3)); });
   $("how-back").addEventListener("click", () => { stop(); show(Math.max(step - 1, 0)); });
   $("how-play").addEventListener("click", () => (timer ? stop() : play()));
-  pick(CASES[0]);
+  pickModule("report");
   box.hidden = false;
 }
 
-function pick(id) {
-  const x = EXAMPLES.find((e) => e.id === id);
-  const platform = x.platform ? platforms[x.platform] : null;
-  current = { x, platform, report: buildReport({ pack, platform, place: x.place, types: x.types, victims: x.victims, answers: x.answers, service: x.service }) };
+function pickModule(m) {
+  mod = m;
+  document.querySelectorAll("[data-mod]").forEach((b) => {
+    const on = b.dataset.mod === m;
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  $("how-steps").innerHTML = MODULES[m].steps.map((s, i) => `<li><button type="button" data-step="${i}"><span class="dot">${i + 1}</span><span class="lbl">${esc(s[0])}</span></button></li>`).join("");
+  const cases = MODULES[m].cases();
+  $("how-cases").innerHTML = cases.map((c) => `<button type="button" class="how-case" data-case="${esc(c.id)}">${esc(c.label)}</button>`).join("");
+  $("how-try").textContent = MODULES[m].tryLabel;
+  pickCase(cases[0].id);
+}
+
+function pickCase(id) {
   document.querySelectorAll(".how-case").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.case === id)));
-  $("how-try").href = `report.html#example=${encodeURIComponent(id)}`;
+  $("how-try").href = MODULES[mod].try(id);
+  if (mod === "report") {
+    const x = EXAMPLES.find((e) => e.id === id);
+    const platform = x.platform ? data.platforms[x.platform] : null;
+    current = { x, platform, report: buildReport({ pack: data.report, platform, place: x.place, types: x.types, victims: x.victims, answers: x.answers, service: x.service }) };
+  } else if (mod === "benefits") {
+    const x = data.benefits.examples.find((e) => e.id === id);
+    current = { x, result: matchSchemes(data.benefits, x.profile) };
+  } else {
+    const x = NOTICES.find((n) => n.id === id);
+    current = { x, result: checkText(x.text, data.dpdp) };
+  }
   show(0);
 }
 
 function play() {
   $("how-play").textContent = "⏸ Pause";
   show(0);
-  timer = setInterval(() => (step >= STEPS.length - 1 ? stop() : show(step + 1)), 3500);
+  timer = setInterval(() => (step >= 3 ? stop() : show(step + 1)), 3800);
 }
 function stop() {
   clearInterval(timer);
@@ -66,41 +129,77 @@ function stop() {
 
 function show(i) {
   step = i;
-  document.querySelectorAll("#how-steps li").forEach((li, n) => li.classList.toggle("on", n === i));
-  document.querySelectorAll("#how-steps li").forEach((li, n) => li.classList.toggle("done", n < i));
+  document.querySelectorAll("#how-steps li").forEach((li, n) => { li.classList.toggle("on", n === i); li.classList.toggle("done", n < i); });
   $("how-back").disabled = i === 0;
-  $("how-next").disabled = i === STEPS.length - 1;
-  const { x, platform, report } = current;
-  const label = (list, id) => (list.find((v) => v.id === id) || { label: id }).label;
-  let body = "";
+  $("how-next").disabled = i === 3;
+  $("how-bar").style.width = `${((i + 1) / 4) * 100}%`;
+  const [title, lead] = MODULES[mod].steps[i];
+  const body = mod === "report" ? reportBody(i) : mod === "benefits" ? benefitsBody(i) : complianceBody(i);
+  const panel = $("how-panel");
+  panel.innerHTML = `<p class="how-kicker">Step ${i + 1} of 4</p><h3>${esc(title)}</h3><p class="muted">${esc(lead)}</p>${body}`;
+  panel.classList.remove("swap");
+  void panel.offsetWidth; // restart the entry animation
+  panel.classList.add("swap");
+}
 
+function reportBody(i) {
+  const { x, platform, report } = current;
+  const pack = data.report;
+  const label = (list, id) => (list.find((v) => v.id === id) || { label: id }).label;
   if (i === 0) {
     const where = x.place === "app" ? `On an app: ${platform ? platform.short_name || platform.name : "an app"}` : "In person";
     const yes = pack.questions.filter((q) => x.answers[q.id]).map((q) => q.text.replace(/\?$/, ": yes"));
-    body = `<dl class="how-dl">
-      <dt>Where</dt><dd>${esc(where)}</dd>
-      <dt>What</dt><dd><ul class="how-tags">${chips(x.types.map((t) => label(pack.types, t)))}</ul></dd>
-      <dt>Who</dt><dd><ul class="how-tags">${chips(x.victims.map((v) => label(pack.victims, v)))}</ul></dd>
-      ${yes.length ? `<dt>Quick questions</dt><dd><ul class="how-tags">${chips(yes)}</ul></dd>` : ""}
-    </dl>`;
-  } else if (i === 1) {
-    const tokens = [...tokensFor({ place: x.place, types: x.types, victims: x.victims, answers: x.answers, platform })];
-    body = `<p>Your answers as tags:</p><ul class="how-tags code">${chips(tokens)}</ul>
-      <p>Rule pack <b>${esc(pack.name)}</b>, version ${esc(pack.version)}: <b>${report.laws.length}</b> of ${pack.laws.length} laws and <b>${report.routes.length}</b> routes match these tags.</p>`;
-  } else if (i === 2) {
-    const dl = report.routes.find((r) => r.deadline);
-    body = `<div class="how-cols"><div><h4>Laws that may apply</h4><ul class="how-list">${report.laws.slice(0, 6).map((l) => `<li><b>${esc(l.ref)}</b> ${esc(l.title)}</li>`).join("")}</ul>${report.laws.length > 6 ? `<p class="muted small">and ${report.laws.length - 6} more</p>` : ""}</div>
-      <div><h4>Your route, in order</h4><ol class="how-list">${report.routes.slice(0, 6).map((r) => `<li>${esc(r.title)}</li>`).join("")}</ol></div></div>
-      ${dl ? `<p class="muted small">Haq shows official deadlines too, for example: ${esc(dl.deadline)}</p>` : ""}`;
-  } else {
-    body = `<ul class="how-list">
-      <li>Ready complaints for ${esc(report.platformName ? `${report.platformName}, its grievance officer, ` : "")}the police and free legal aid.</li>
-      <li>You choose which laws to include, and whether you or a lawyer reviews it.</li>
-      <li>Email complaints open in your own email app; portals open for you to paste into. Or save everything as a PDF.</li>
-    </ul>
-    <p class="how-meter"><span aria-hidden="true">🔒</span> Sent to Haq while you did all this: <b>0 bytes</b>.</p>`;
+    return `<dl class="how-dl"><dt>Where</dt><dd>${esc(where)}</dd><dt>What</dt><dd>${chips(x.types.map((t) => label(pack.types, t)))}</dd><dt>Who</dt><dd>${chips(x.victims.map((v) => label(pack.victims, v)))}</dd>${yes.length ? `<dt>Quick questions</dt><dd>${chips(yes)}</dd>` : ""}</dl>`;
   }
-  $("how-panel").innerHTML = `<h3>${i + 1}. ${esc(STEPS[i].title)}</h3><p class="muted">${esc(STEPS[i].lead)}</p>${body}`;
+  if (i === 1) {
+    const tokens = [...tokensFor({ place: x.place, types: x.types, victims: x.victims, answers: x.answers, platform })];
+    return `<p>Your answers as tags:</p>${chips(tokens, "code")}<p class="how-stat"><b>${report.laws.length}</b> of ${pack.laws.length} laws and <b>${report.routes.length}</b> routes match.</p>`;
+  }
+  if (i === 2) {
+    const dl = report.routes.find((r) => r.deadline);
+    return `<div class="how-cols"><div><h4>Laws that may apply</h4><ul class="how-list">${report.laws.slice(0, 5).map((l) => `<li><b>${esc(l.ref)}</b> ${esc(l.title)}</li>`).join("")}</ul>${report.laws.length > 5 ? `<p class="muted small">and ${report.laws.length - 5} more</p>` : ""}</div><div><h4>Your route, in order</h4><ol class="how-list">${report.routes.slice(0, 5).map((r) => `<li>${esc(r.title)}</li>`).join("")}</ol></div></div>${dl ? `<p class="muted small">Haq shows official deadlines too, for example: ${esc(dl.deadline)}</p>` : ""}`;
+  }
+  return `<ul class="how-list"><li>Complaints ready for ${esc(report.platformName ? `${report.platformName}, its grievance officer, ` : "")}the police and free legal aid.</li><li>You choose which laws to include, and whether you or a lawyer reviews it.</li><li>Emails open in your own email app; portals open for you to paste into. Or save it all as a PDF.</li></ul>${meter}`;
+}
+
+function benefitsBody(i) {
+  const { x, result } = current;
+  const pack = data.benefits;
+  if (i === 0) {
+    const rows = pack.profile.filter((f) => x.profile[f.id] !== undefined).map((f) => {
+      let v = x.profile[f.id];
+      if (f.options) v = (f.options.find((o) => o.id === v || o.value === v) || { label: v }).label;
+      if (typeof v === "boolean") v = v ? "Yes" : "No";
+      if (f.id === "income") v = `₹${Number(v).toLocaleString("en-IN")} a month`;
+      return `<dt>${esc(f.label.replace(/\?$/, ""))}</dt><dd>${esc(v)}</dd>`;
+    });
+    return `<dl class="how-dl">${rows.join("")}</dl>`;
+  }
+  if (i === 1) {
+    return `<p>Haq checked <b>${pack.schemes.length}</b> central schemes against these answers.</p><div class="how-score"><span class="pill covered">${result.likely.length} may fit</span><span class="pill partly">${result.check.length} worth checking</span><span class="pill not-found">${result.no.length} don't fit</span></div>${result.no[0] ? `<p class="muted small">Example of a reason: ${esc(result.no[0].scheme.name)}: ${esc(result.no[0].why)}</p>` : ""}`;
+  }
+  if (i === 2) {
+    const likely = result.likely.slice(0, 4).map((r) => `<li><b>${esc(r.scheme.name)}</b> ${esc(r.scheme.benefit)}</li>`).join("");
+    const check = result.check.slice(0, 3).map((r) => `<li><b>${esc(r.scheme.name)}</b> ${esc(r.note || r.missing[0] || "")}</li>`).join("");
+    return `${likely ? `<h4>You may be eligible</h4><ul class="how-list">${likely}</ul>` : ""}${check ? `<h4>Worth checking</h4><ul class="how-list">${check}</ul>` : ""}`;
+  }
+  const first = result.likely[0] || result.check[0];
+  return `${first ? `<p>For <b>${esc(first.scheme.name)}</b>, keep ready:</p>${chips(first.scheme.documents || [])}` : ""}<ul class="how-list"><li>Apply on the official page that Haq links to.</li><li>Never pay an agent to register you for a free scheme.</li></ul>${meter}`;
+}
+
+function complianceBody(i) {
+  const { x, result } = current;
+  const s = result.summary;
+  if (i === 0) return `<blockquote class="how-quote">${esc(x.text)}</blockquote>`;
+  if (i === 1) {
+    return `<ul class="how-rules">${result.rules.map((r) => `<li><span class="pill ${esc(r.status)}">${esc(r.status === "not-found" ? "not found" : r.status)}</span> ${esc(r.title)}</li>`).join("")}</ul>`;
+  }
+  if (i === 2) {
+    const hit = result.rules.flatMap((r) => r.checks || []).find((c) => c.found && c.evidence);
+    return `<div class="how-score"><span class="pill covered">${s.covered} covered</span><span class="pill partly">${s.partly} partly</span><span class="pill missing">${s.missing} missing</span></div>${hit ? `<p class="muted small">Matched sentence, as evidence: “${esc(hit.evidence)}”</p>` : ""}`;
+  }
+  const gaps = result.rules.filter((r) => r.status === "missing" || r.status === "partly").slice(0, 3);
+  return `${gaps.length ? `<h4>Fix tips</h4><ul class="how-list">${gaps.map((r) => `<li><b>${esc(r.title)}:</b> ${esc(r.fix)}</li>`).join("")}</ul>` : "<p>Every DPDP rule is covered. Nice work.</p>"}${meter}`;
 }
 
 init();

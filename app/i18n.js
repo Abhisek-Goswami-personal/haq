@@ -33,6 +33,37 @@ const STRINGS = {
     "home.compliance.title": "प्राइवेसी नोटिस जाँचें",
     "home.compliance.go": "नोटिस जाँचें →",
     "home.aid.title": "मुफ़्त कानूनी मदद",
+    "nav.home": "होम",
+    "nav.report": "शिकायत",
+    "nav.schemes": "योजनाएँ",
+    "nav.check": "जाँच",
+    "nav.forum": "समुदाय",
+    "hero.eyebrow": "मुफ़्त · कोई साइन-अप नहीं · भारत में सबके लिए",
+    "hero.title1": "अपने अधिकार जानें।",
+    "hero.title2": "अपना डेटा अपने पास रखें।",
+    "hero.sub": "हक़ एक मुफ़्त मददगार है। बताइए क्या हुआ या आपको क्या चाहिए, और यह दिखाता है कि क़ानून क्या कहता है और कहाँ जाना है। फ़ैसला आपका: हक़ आपकी ओर से कुछ नहीं भेजता।",
+    "trust.device": "आप जो लिखते हैं, वह आपके डिवाइस से बाहर नहीं जाता",
+    "trust.sources": "हर नियम एक आधिकारिक स्रोत से जुड़ा है",
+    "paths.title": "आपको क्या चाहिए?",
+    "paths.when": "इसका इस्तेमाल करें जब",
+    "paths.get": "आपको मिलेगा",
+    "paths.time5": "लगभग 5 मिनट",
+    "paths.time2": "लगभग 2 मिनट",
+    "paths.time1": "लगभग 1 मिनट",
+    "paths.report.when": "किसी ने आपको या आपके किसी जानने वाले को परेशान किया, धमकाया, चोट पहुँचाई या दुर्व्यवहार किया: आमने-सामने, या Instagram, Uber, Zomato जैसे ऐप पर।",
+    "paths.report.get": "कौन से क़ानून लागू हो सकते हैं, पहले और फिर कहाँ जाना है, और भेजने के लिए तैयार शिकायतें।",
+    "paths.benefits.when": "आप जानना चाहते हैं कि आपको कौन सी सरकारी योजनाएँ मिल सकती हैं: पेंशन, बीमा, मुफ़्त इलाज, मातृत्व लाभ या छात्रवृत्ति।",
+    "paths.benefits.get": "योग्यता के हिसाब से क्रम में योजनाएँ, ज़रूरी दस्तावेज़ और आधिकारिक लिंक।",
+    "paths.compliance.when": "आप कोई वेबसाइट, ऐप या व्यवसाय चलाते हैं और जानना चाहते हैं कि आपका प्राइवेसी नोटिस DPDP क़ानून और GDPR के अनुसार है या नहीं।",
+    "paths.compliance.get": "हर नियम का नतीजा, मिला हुआ वाक्य, और हर कमी का सुधार।",
+    "flow.title": "हक़ कैसे काम करता है, 3 कदमों में",
+    "flow.1": "आप जवाब देते हैं",
+    "flow.1t": "कुछ आसान सवाल। जो न बताना चाहें, छोड़ दें।",
+    "flow.2": "हक़ नियम जाँचता है",
+    "flow.2t": "प्रकाशित नियम, हर एक आधिकारिक स्रोत से जुड़ा।",
+    "flow.3": "आप तय करते हैं",
+    "flow.3t": "आप रास्ता और कारण देखते हैं। भेजना या आवेदन करना आपके हाथ में।",
+    "home.community.tag": "सबके लिए",
     "how.title": "देखें Haq कैसे काम करता है",
     "how.lead": "एक उदाहरण चुनें और कदम-दर-कदम देखें। यह आपके ब्राउज़र में Haq के असली नियम चलाता है।",
     "tag.benefits": "लाभ · भारत",
@@ -77,6 +108,37 @@ const STRINGS = {
     "home.compliance.title": "প্রাইভেসি নোটিস যাচাই করুন",
     "home.compliance.go": "নোটিস যাচাই করুন →",
     "home.aid.title": "বিনামূল্যে আইনি সাহায্য",
+    "nav.home": "হোম",
+    "nav.report": "অভিযোগ",
+    "nav.schemes": "প্রকল্প",
+    "nav.check": "যাচাই",
+    "nav.forum": "কমিউনিটি",
+    "hero.eyebrow": "বিনামূল্যে · সাইন-আপ নেই · ভারতের সবার জন্য",
+    "hero.title1": "আপনার অধিকার জানুন।",
+    "hero.title2": "আপনার ডেটা নিজের কাছে রাখুন।",
+    "hero.sub": "হক একটি বিনামূল্যের সহায়ক। কী হয়েছে বা কী দরকার বলুন, আর এটি দেখায় আইন কী বলে এবং কোথায় যেতে হবে। সিদ্ধান্ত আপনার: হক আপনার হয়ে কিছু পাঠায় না।",
+    "trust.device": "আপনি যা লেখেন তা আপনার ডিভাইসের বাইরে যায় না",
+    "trust.sources": "প্রতিটি নিয়ম একটি সরকারি উৎসের সঙ্গে যুক্ত",
+    "paths.title": "আপনার কী দরকার?",
+    "paths.when": "এটি ব্যবহার করুন যখন",
+    "paths.get": "আপনি পাবেন",
+    "paths.time5": "প্রায় ৫ মিনিট",
+    "paths.time2": "প্রায় ২ মিনিট",
+    "paths.time1": "প্রায় ১ মিনিট",
+    "paths.report.when": "কেউ আপনাকে বা আপনার পরিচিত কাউকে হয়রানি করেছে, হুমকি দিয়েছে, আঘাত করেছে বা দুর্ব্যবহার করেছে: সামনাসামনি, বা Instagram, Uber, Zomato-র মতো অ্যাপে।",
+    "paths.report.get": "কোন আইন প্রযোজ্য হতে পারে, আগে ও পরে কোথায় যেতে হবে, আর পাঠানোর জন্য তৈরি অভিযোগ।",
+    "paths.benefits.when": "আপনি জানতে চান কোন সরকারি প্রকল্প পেতে পারেন: পেনশন, বিমা, বিনামূল্যে চিকিৎসা, মাতৃত্বকালীন সুবিধা বা বৃত্তি।",
+    "paths.benefits.get": "যোগ্যতার সম্ভাবনা অনুযায়ী সাজানো প্রকল্প, দরকারি কাগজপত্র আর সরকারি লিংক।",
+    "paths.compliance.when": "আপনি ওয়েবসাইট, অ্যাপ বা ব্যবসা চালান এবং জানতে চান আপনার প্রাইভেসি নোটিস DPDP আইন ও GDPR মানে কিনা।",
+    "paths.compliance.get": "প্রতিটি নিয়মের ফলাফল, মিলে যাওয়া বাক্য, আর প্রতিটি ঘাটতির সমাধান।",
+    "flow.title": "হক কীভাবে কাজ করে, ৩ ধাপে",
+    "flow.1": "আপনি উত্তর দেন",
+    "flow.1t": "কয়েকটি সহজ প্রশ্ন। যা বলতে চান না, বাদ দিন।",
+    "flow.2": "হক নিয়ম যাচাই করে",
+    "flow.2t": "প্রকাশিত নিয়ম, প্রতিটি সরকারি উৎসের সঙ্গে যুক্ত।",
+    "flow.3": "আপনি সিদ্ধান্ত নেন",
+    "flow.3t": "আপনি পথ আর কারণ দেখেন। পাঠানো বা আবেদন আপনিই করেন।",
+    "home.community.tag": "সবার জন্য",
     "how.title": "দেখুন Haq কীভাবে কাজ করে",
     "how.lead": "একটি উদাহরণ বেছে নিন এবং ধাপে ধাপে দেখুন। এটি আপনার ব্রাউজারে Haq-এর আসল নিয়ম চালায়।",
     "tag.benefits": "সুবিধা · ভারত",
@@ -180,13 +242,13 @@ function langBar() {
     <label class="lang"><span data-i18n="lang.label">Language</span>
       <select id="lang-select">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
     <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${lang === "en" ? " hidden" : ""}>Translate the whole page (machine translation)</button>
-    <details class="mt-settings"><summary data-i18n="lang.settings">Translation settings</summary>
+    <details class="mt-settings"><summary data-i18n="lang.settings">Translation settings</summary><div class="mt-pop">
       <p class="muted" data-i18n="lang.note">The page's text is sent to the LibreTranslate server you choose. Your typed details, drafts and files are not sent. The English text is the reference.</p>
       <label><span data-i18n="lang.server">Server</span><input id="mt-server" type="url"></label>
       <label><span data-i18n="lang.key">API key (if needed)</span><input id="mt-key" type="password" autocomplete="off" value=""></label>
       <button type="button" class="btn ghost small" id="mt-save" data-i18n="lang.save">Save</button>
       <p id="mt-msg" class="muted" aria-live="polite"></p>
-    </details>`;
+    </div></details>`;
   document.getElementById("mt-key").value = store.get("lt.key", "");
   document.getElementById("mt-server").value = store.get("lt.server", DEFAULT_SERVER);
   const select = document.getElementById("lang-select");

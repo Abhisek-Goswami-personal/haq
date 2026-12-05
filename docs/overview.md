@@ -25,7 +25,9 @@ order: 1
 
 ## See it work
 
-The home page has an interactive **See how Haq works** demo. Pick a sample case and step through it: your answers, the tags Haq makes from them, the rules that match, and the route. It runs Haq's real rules in your browser, and the **Try this case for real** button opens the same case in the Report module.
+The home page opens with **What do you need?**: one card per module, saying when to use it, what you get and how long it takes. Below it, the interactive **See how Haq works** demo covers all three modules (Report, Schemes and Privacy check). Pick a sample and step through it in an app-style preview. It runs Haq's real rules in your browser, and its button opens the same sample in the real module (`report.html#example=…`, `benefits.html#example=…`).
+
+On phones, Haq works like an app: a bottom tab bar for Home, Report, Schemes, Check and Community, a compact header, and the wizard's Back and Next buttons stay in reach at the bottom of the screen.
 
 ## Current coverage
 

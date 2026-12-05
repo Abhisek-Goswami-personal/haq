@@ -1,5 +1,6 @@
 // Shared by every Haq page: integrity-checked loading of rule packs,
 // the "rules updated" line, and offline support.
+import "./nav.js";
 import "./i18n.js";
 
 // Network requests go only to Haq's own files on this same site, plus an

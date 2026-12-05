@@ -58,7 +58,7 @@ async function init() {
   $("back").addEventListener("click", () => goTo(step - 1));
   $("locate").addEventListener("click", locate);
   $("example").addEventListener("change", () => $("example").value && loadExample($("example").value));
-  $("clear-all").addEventListener("click", () => location.reload());
+  $("clear-all").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
   $("edit").addEventListener("click", () => { $("result").hidden = true; $("form").hidden = false; goTo(6); });
   if (matchMedia("(max-width: 820px)").matches) $("live-box").open = false;
   goTo(1);
@@ -66,6 +66,10 @@ async function init() {
   // Links such as report.html#example=uber-driver open a sample case (used by the home page demo).
   const fromLink = new URLSearchParams(location.hash.slice(1)).get("example");
   if (fromLink && EXAMPLES.some((e) => e.id === fromLink)) { $("example").value = fromLink; loadExample(fromLink); }
+  addEventListener("hashchange", () => {
+    const id = new URLSearchParams(location.hash.slice(1)).get("example");
+    if (id && EXAMPLES.some((e) => e.id === id)) { $("example").value = id; loadExample(id); }
+  });
 }
 
 // ---------- Reading the form ----------

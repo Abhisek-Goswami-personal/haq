@@ -21,7 +21,14 @@ async function init() {
   $("total").textContent = pack.profile.length;
   $("example").innerHTML += (pack.examples || []).map((x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("");
   $("example").addEventListener("change", () => loadExample($("example").value));
-  $("clear-all").addEventListener("click", () => location.reload());
+  // Links such as benefits.html#example=farmer open a sample person (used by the home page demo).
+  const fromLink = () => {
+    const id = new URLSearchParams(location.hash.slice(1)).get("example");
+    if (id && (pack.examples || []).some((e) => e.id === id)) { $("example").value = id; loadExample(id); }
+  };
+  addEventListener("hashchange", fromLink);
+  setTimeout(fromLink);
+  $("clear-all").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
   $("profile").addEventListener("input", live);
   $("profile").addEventListener("change", live);
   live();
