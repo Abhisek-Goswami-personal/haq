@@ -129,7 +129,7 @@ function renderPlatformCard(plat) {
 
   const svc = services ? services[service()] : null;
   const g = (svc && svc.grievance) || plat.grievance;
-  const law = plat.intermediary ? "IT Rules 2021: grievance resolved within 7 days" : plat.ecommerce ? "E-Commerce Rules 2020: grievance resolved within one month" : "";
+  const law = plat.intermediary ? "By law (IT Rules 2021), the app's grievance officer must resolve your complaint within 7 days" : plat.ecommerce ? "By law (E-Commerce Rules 2020), the app's grievance officer must resolve your complaint within one month" : "";
   $("platform-card").innerHTML = `
     <div class="pc-head"><strong>${esc(plat.name)}</strong> <span class="pill">${esc(plat.category)}</span>${law ? ` <span class="pill soft">${esc(law)}</span>` : ""}</div>
     ${svc && svc.available === false ? `<p class="notice svc">${esc(svc.note)}</p>` : `

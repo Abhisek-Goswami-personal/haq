@@ -789,3 +789,10 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
   .how.theater .how-nav > *{min-height:30px!important;padding:3px 12px!important;font-size:13px!important}
 }
 @media (max-width:720px){.how.theater .device-bar{display:none}.how.theater .device .how-panel{padding:12px 14px}}
+
+/* Why each sample person was chosen */
+.eb-why{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,#1fae6b 9%,var(--card));border:1px solid color-mix(in srgb,#1fae6b 30%,var(--line));font-size:14px}
+.eb-about{margin-top:8px;font-size:14px}
+.eb-about summary{cursor:pointer;color:#c2185b;font-weight:600}
+.eb-about ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--soft)}
+.eb-about p{margin:8px 0 0;color:var(--soft)}

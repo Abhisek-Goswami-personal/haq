@@ -37,6 +37,25 @@ Since 25 May 2026, the transgender certificate is issued after a medical board's
 
 **Try a sample person** fills in a sample person (a delivery worker, a farmer, a new mother, a transgender student, a senior citizen, a salaried taxpayer), and a live counter shows how many schemes fit as you answer.
 
+### Why these sample people
+
+Each sample person was chosen to show one group of scheme rules. Together they cover all 14 schemes and the most common reasons a scheme doesn't fit. They are made-up people, not real cases. Choosing one shows a "Why this person" line, and **How were these sample people chosen?** lists them all.
+
+| Sample person | What it shows |
+|---|---|
+| 25-year-old delivery worker | The main route for informal workers: e-Shram, the PM-SYM pension (ages 18 to 40, income up to ₹15,000 a month), Atal Pension Yojana and the two insurance schemes. |
+| 45-year-old farmer | PM-KISAN for families that own farm land, and age limits: at 45 he is past the joining age (18 to 40) for PM-SYM and Atal Pension Yojana. |
+| 27-year-old pregnant homemaker | PMMVY, the maternity benefit, alongside the schemes any working-age adult can join. |
+| 19-year-old transgender student | The schemes for transgender persons (certificate and ID card, AB PM-JAY TG Plus, SMILE scholarship, Garima Greh) and national scholarships. |
+| 72-year-old retired person | Ayushman Vay Vandana for everyone aged 70 or older, and how age limits rule out most other schemes. |
+| 34-year-old salaried taxpayer | The exclusions: EPF or ESIC members and income tax payers cannot join e-Shram, PM-SYM or Atal Pension Yojana, but can join the two insurance schemes. |
+
+Each sample's reason is in `why` in `packs/benefits/india.json`, and `examples_note` holds the summary.
+
+### Plain language
+
+Scheme texts are written for someone with no legal or banking background: short sentences, everyday words ("hospitals on the scheme's list", not "empanelled hospitals"), and money explained in everyday terms ("Just ₹20 a year (less than ₹2 a month). Your bank takes it from your account once a year."). The facts and amounts stay exactly as in the official source.
+
 Every scheme card has three parts, each from an official source shown on the card:
 
 - **Documents needed**, with a green tick for each. Each one says whose document it is and what exactly is needed, for example "Mobile number linked to your Aadhaar (for the OTP)".
@@ -56,7 +75,7 @@ A scheme in `packs/benefits/india.json` has plain facts and a list of rules. Eac
   "benefit": "A fixed pension of ₹1,000 to ₹5,000 a month from age 60.",
   "url": "https://www.myscheme.gov.in/schemes/apy",
   "source": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
-  "documents": ["Your savings bank or post office savings account (the contribution is auto-debited)", "Your Aadhaar number (recommended)"],
+  "documents": ["Your savings bank or post office savings account (your monthly share is taken from it automatically)", "Your Aadhaar number (recommended)"],
   "how": "Ask your bank or post office, or use your bank's app.",
   "grievance": {
     "first": "Complain to your bank or post office first. If it isn't solved, lodge it on the Central Grievance Management System (CGMS).",

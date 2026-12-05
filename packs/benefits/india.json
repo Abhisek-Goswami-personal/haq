@@ -11,7 +11,7 @@
     "credential": "",
     "date": "2026-12-04"
   },
-  "intro": "Central government schemes you may be able to join, based on a few answers. States run many more schemes, including for women, children and LGBTQ+ people: search them all on myScheme.",
+  "intro": "These are central government schemes you may be able to join, based on a few answers. States run many more schemes too, including for women, children and LGBTQ+ people. You can search them all on myScheme.",
   "catalogue": {
     "title": "Search every central and state scheme on myScheme",
     "url": "https://www.myscheme.gov.in/"
@@ -114,7 +114,7 @@
     {
       "id": "formal_cover",
       "type": "yesno",
-      "label": "Are you a member of EPF, ESIC or government-funded NPS?"
+      "label": "Are you in PF (EPF), ESI (ESIC) or government NPS through your job?"
     },
     {
       "id": "bank",
@@ -132,14 +132,14 @@
       "id": "eshram",
       "name": "e-Shram card",
       "ministry": "Ministry of Labour and Employment",
-      "benefit": "A free national ID for unorganised workers. It links you to social security schemes, including the PM-SYM pension.",
-      "cost": "Free to register. Nobody may charge you for it.",
+      "benefit": "A free card for people who work without a fixed job contract, such as daily wage, gig, domestic and construction workers. It connects you to government help, like the PM-SYM pension.",
+      "cost": "Free. If anyone asks you for money to register, don't pay.",
       "documents": [
         "Your Aadhaar number",
         "Mobile number linked to your Aadhaar (for the OTP)",
         "Your savings bank account number and IFSC"
       ],
-      "how": "Register yourself on the portal, or at the nearest Common Service Centre (CSC).",
+      "how": "Register yourself on the e-Shram website, or ask at your nearest Common Service Centre (CSC), a local government help centre.",
       "url": "https://eshram.gov.in/",
       "phone": "14434",
       "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2303053",
@@ -148,13 +148,13 @@
           "field": "age",
           "op": "gte",
           "value": 16,
-          "why": "You must be at least 16."
+          "why": "You need to be at least 16."
         },
         {
           "field": "age",
           "op": "lte",
           "value": 59,
-          "why": "Registration is for ages 16 to 59."
+          "why": "You can register between the ages of 16 and 59."
         },
         {
           "field": "work",
@@ -167,19 +167,19 @@
             "salaried",
             "none"
           ],
-          "why": "It is for workers."
+          "why": "It is only for people who work."
         },
         {
           "field": "formal_cover",
           "op": "eq",
           "value": false,
-          "why": "Members of EPF or ESIC cannot register."
+          "why": "If your employer already pays your PF (EPF) or ESI, you can't register."
         },
         {
           "field": "taxpayer",
           "op": "ne",
           "value": "recent",
-          "why": "Income tax payers cannot register."
+          "why": "If you pay income tax, you can't register."
         }
       ],
       "grievance": {
@@ -193,14 +193,14 @@
       "id": "pm-sym",
       "name": "PM Shram Yogi Maandhan (PM-SYM)",
       "ministry": "Ministry of Labour and Employment",
-      "benefit": "A pension of at least ₹3,000 a month after age 60. The government matches what you pay in.",
-      "cost": "₹55 to ₹200 a month, depending on your age when you join.",
+      "benefit": "A pension of at least ₹3,000 every month once you turn 60. Whatever you put in, the government puts in the same amount.",
+      "cost": "Between ₹55 and ₹200 a month. The younger you are when you join, the less you pay.",
       "documents": [
         "Your Aadhaar card",
         "Your mobile number",
-        "Your savings bank or Jan Dhan account number with IFSC (the monthly contribution is auto-debited)"
+        "Your savings bank or Jan Dhan account number with IFSC (your monthly share is taken from it automatically)"
       ],
-      "how": "Enrol at a Common Service Centre (CSC) or on the Maandhan portal.",
+      "how": "Join at your nearest Common Service Centre (CSC), or by yourself on the Maandhan website.",
       "url": "https://maandhan.in/",
       "source": "https://maandhan.in/",
       "rules": [
@@ -208,13 +208,13 @@
           "field": "age",
           "op": "gte",
           "value": 18,
-          "why": "You must be 18 to 40 to join."
+          "why": "You can join only between the ages of 18 and 40."
         },
         {
           "field": "age",
           "op": "lte",
           "value": 40,
-          "why": "You must be 18 to 40 to join."
+          "why": "You can join only between the ages of 18 and 40."
         },
         {
           "field": "work",
@@ -224,25 +224,25 @@
             "self_employed",
             "farmer"
           ],
-          "why": "It is for unorganised workers."
+          "why": "It is for people who work without a fixed job contract."
         },
         {
           "field": "income",
           "op": "lte",
           "value": 15000,
-          "why": "Your monthly income must be ₹15,000 or less."
+          "why": "It is for people who earn ₹15,000 a month or less."
         },
         {
           "field": "formal_cover",
           "op": "eq",
           "value": false,
-          "why": "Members of EPF, ESIC or NPS cannot join."
+          "why": "If you are already in PF (EPF), ESI or NPS, you can't join."
         },
         {
           "field": "taxpayer",
           "op": "ne",
           "value": "recent",
-          "why": "Income tax payers cannot join."
+          "why": "If you pay income tax, you can't join."
         }
       ],
       "grievance": {
@@ -256,13 +256,13 @@
       "id": "apy",
       "name": "Atal Pension Yojana (APY)",
       "ministry": "Ministry of Finance (PFRDA)",
-      "benefit": "A fixed pension of ₹1,000 to ₹5,000 a month from age 60, depending on what you pay in.",
-      "cost": "From ₹42 a month if you join at 18; more if you join later.",
+      "benefit": "A fixed pension of ₹1,000 to ₹5,000 every month once you turn 60. You choose the amount, and pay a small sum each month until then.",
+      "cost": "From ₹42 a month if you join at 18. The later you join, the more you pay each month.",
       "documents": [
-        "Your savings bank or post office savings account (the contribution is auto-debited)",
+        "Your savings bank or post office savings account (your monthly share is taken from it automatically)",
         "Your Aadhaar number (recommended)"
       ],
-      "how": "Ask your bank or post office, or use your bank's app.",
+      "how": "Ask at your bank or post office, or join in your bank's app.",
       "url": "https://www.myscheme.gov.in/schemes/apy",
       "phone": "1800110069",
       "source": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
@@ -271,25 +271,25 @@
           "field": "age",
           "op": "gte",
           "value": 18,
-          "why": "You must be 18 to 40 to join."
+          "why": "You can join only between the ages of 18 and 40."
         },
         {
           "field": "age",
           "op": "lte",
           "value": 40,
-          "why": "You must be 18 to 40 to join."
+          "why": "You can join only between the ages of 18 and 40."
         },
         {
           "field": "bank",
           "op": "eq",
           "value": true,
-          "why": "You need a savings bank or post office account."
+          "why": "You need a savings account in a bank or post office."
         },
         {
           "field": "taxpayer",
           "op": "eq",
           "value": "never",
-          "why": "Since 1 October 2022, anyone who is or has been an income tax payer cannot join."
+          "why": "Since 1 October 2022, people who pay income tax, or have ever paid it, can't join."
         }
       ],
       "grievance": {
@@ -303,14 +303,14 @@
       "id": "pmjjby",
       "name": "PM Jeevan Jyoti Bima Yojana (PMJJBY)",
       "ministry": "Ministry of Finance",
-      "benefit": "Life insurance of ₹2 lakh for your family if you die, from any cause.",
-      "cost": "₹436 a year, taken from your bank account.",
+      "benefit": "Life insurance of ₹2 lakh. If you die, for any reason, your family gets ₹2 lakh.",
+      "cost": "₹436 a year (about ₹36 a month). Your bank takes it from your account once a year, so you don't have to remember.",
       "documents": [
-        "Your savings bank or post office account (the yearly premium is auto-debited)",
+        "Your savings bank or post office account (the yearly fee is taken from it automatically)",
         "Your Aadhaar number",
         "Your nominee's name and relationship to you"
       ],
-      "how": "Ask your bank or post office, or use your bank's app.",
+      "how": "Ask at your bank or post office, or join in your bank's app.",
       "url": "https://financialservices.gov.in/pmjjby",
       "source": "https://financialservices.gov.in/pmjjby",
       "rules": [
@@ -318,23 +318,23 @@
           "field": "age",
           "op": "gte",
           "value": 18,
-          "why": "You must be 18 to 50 to join."
+          "why": "You can join only between the ages of 18 and 50."
         },
         {
           "field": "age",
           "op": "lte",
           "value": 50,
-          "why": "You must be 18 to 50 to join."
+          "why": "You can join only between the ages of 18 and 50."
         },
         {
           "field": "bank",
           "op": "eq",
           "value": true,
-          "why": "You need a savings bank or post office account."
+          "why": "You need a savings account in a bank or post office."
         }
       ],
       "grievance": {
-        "first": "Ask the grievance or nodal officer at the bank branch where you enrolled. For a claim, get the claim reference number in writing.",
+        "first": "Go to the bank branch where you joined and ask for the officer who handles complaints. If you are making a claim, ask for the claim number in writing.",
         "source": "https://centralbank.bank.in/en/customer_care"
       }
     },
@@ -342,14 +342,14 @@
       "id": "pmsby",
       "name": "PM Suraksha Bima Yojana (PMSBY)",
       "ministry": "Ministry of Finance",
-      "benefit": "Accident insurance: ₹2 lakh for accidental death or total disability, ₹1 lakh for partial disability.",
-      "cost": "₹20 a year, taken from your bank account.",
+      "benefit": "Accident insurance. If you die or are fully disabled in an accident, you or your family get ₹2 lakh. If you are partly disabled, you get ₹1 lakh.",
+      "cost": "Just ₹20 a year (less than ₹2 a month). Your bank takes it from your account once a year.",
       "documents": [
-        "Your savings bank or post office account (the yearly premium is auto-debited)",
+        "Your savings bank or post office account (the yearly fee is taken from it automatically)",
         "Your Aadhaar number",
         "Your nominee's name and relationship to you"
       ],
-      "how": "Ask your bank or post office, or use your bank's app.",
+      "how": "Ask at your bank or post office, or join in your bank's app.",
       "url": "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
       "source": "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
       "rules": [
@@ -357,23 +357,23 @@
           "field": "age",
           "op": "gte",
           "value": 18,
-          "why": "You must be 18 to 70 to join."
+          "why": "You can join between the ages of 18 and 70."
         },
         {
           "field": "age",
           "op": "lte",
           "value": 70,
-          "why": "You must be 18 to 70 to join."
+          "why": "You can join between the ages of 18 and 70."
         },
         {
           "field": "bank",
           "op": "eq",
           "value": true,
-          "why": "You need a savings bank or post office account."
+          "why": "You need a savings account in a bank or post office."
         }
       ],
       "grievance": {
-        "first": "Ask the grievance or nodal officer at the bank branch where you enrolled. For a claim, get the claim reference number in writing.",
+        "first": "Go to the bank branch where you joined and ask for the officer who handles complaints. If you are making a claim, ask for the claim number in writing.",
         "source": "https://centralbank.bank.in/en/customer_care"
       }
     },
@@ -381,12 +381,12 @@
       "id": "vay-vandana",
       "name": "Ayushman Vay Vandana card (PM-JAY for 70+)",
       "ministry": "Ministry of Health and Family Welfare",
-      "benefit": "Free hospital treatment of up to ₹5 lakh a year at empanelled hospitals, whatever your income.",
+      "benefit": "Free hospital treatment worth up to ₹5 lakh a year, at hospitals on the scheme's list, for everyone aged 70 or older, whatever their income.",
       "cost": "Free.",
       "documents": [
         "Your Aadhaar card (it shows you are 70 or older)"
       ],
-      "how": "Apply in the Ayushman app or on the beneficiary portal, or at an empanelled hospital.",
+      "how": "Apply in the Ayushman app, on the Ayushman website, or at any hospital on the scheme's list.",
       "url": "https://beneficiary.nha.gov.in/",
       "phone": "14555",
       "source": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2099545",
@@ -395,7 +395,7 @@
           "field": "age",
           "op": "gte",
           "value": 70,
-          "why": "It is for people aged 70 and above."
+          "why": "It is for people aged 70 or older."
         }
       ],
       "grievance": {
@@ -409,23 +409,23 @@
       "id": "pm-jay",
       "name": "Ayushman Bharat PM-JAY (family card)",
       "ministry": "Ministry of Health and Family Welfare",
-      "benefit": "Free hospital treatment of up to ₹5 lakh a year per family at empanelled hospitals.",
+      "benefit": "Free hospital treatment worth up to ₹5 lakh a year for your whole family, at hospitals on the scheme's list.",
       "cost": "Free.",
       "documents": [
         "Aadhaar card of the family member checking",
         "Your family's ration card (helps find your family on the list)"
       ],
-      "how": "Check whether your family is listed on the beneficiary portal or in the Ayushman app.",
+      "how": "See if your family is on the list, on the Ayushman website or in the Ayushman app.",
       "url": "https://beneficiary.nha.gov.in/",
       "phone": "14555",
       "source": "https://beneficiary.nha.gov.in/",
-      "check": "Families are covered based on government lists, not an application form. Search with your Aadhaar or ration card to see if your family is listed.",
+      "check": "You can't apply for this one: families are chosen from government lists. Search with your Aadhaar or ration card to see if your family is already on the list.",
       "rules": [
         {
           "field": "age",
           "op": "lt",
           "value": 70,
-          "why": "At 70 and above, see the Vay Vandana card instead."
+          "why": "If you are 70 or older, see the Ayushman Vay Vandana card instead."
         }
       ],
       "grievance": {
@@ -439,29 +439,29 @@
       "id": "pm-kisan",
       "name": "PM-KISAN",
       "ministry": "Ministry of Agriculture and Farmers Welfare",
-      "benefit": "₹6,000 a year, paid in three instalments of ₹2,000 to the family's bank account.",
+      "benefit": "₹6,000 a year for farmer families, paid straight into your bank account in three parts of ₹2,000.",
       "cost": "Free.",
       "documents": [
         "Your Aadhaar card",
         "Land records for the farm land in your name",
-        "Your bank account, linked to your Aadhaar (money is paid by direct transfer)"
+        "Your bank account, linked to your Aadhaar (the money is paid straight into it)"
       ],
-      "how": "Register on the PM-KISAN portal (New Farmer Registration) or through a CSC.",
+      "how": "Register yourself on the PM-KISAN website (New Farmer Registration), or at a Common Service Centre (CSC).",
       "url": "https://pmkisan.gov.in/",
       "source": "https://exlink.pmkisan.gov.in/index.aspx",
-      "check": "Some families are excluded, such as professionals in practice (doctors, lawyers, engineers), pensioners getting ₹10,000 a month or more, and holders of constitutional posts.",
+      "check": "Some families can't get it, such as families of doctors, lawyers or engineers who practise, people getting a pension of ₹10,000 a month or more, and people holding constitutional posts.",
       "rules": [
         {
           "field": "work",
           "op": "eq",
           "value": "farmer",
-          "why": "It is for farmer families who own cultivable land."
+          "why": "It is for farmer families who own land they can farm."
         },
         {
           "field": "taxpayer",
           "op": "ne",
           "value": "recent",
-          "why": "Anyone who paid income tax in the last assessment year is excluded."
+          "why": "Families where someone paid income tax last year can't get it."
         }
       ],
       "grievance": {
@@ -476,17 +476,17 @@
       "id": "pmmvy",
       "name": "PM Matru Vandana Yojana (PMMVY)",
       "ministry": "Ministry of Women and Child Development",
-      "benefit": "₹5,000 for the first child, in two instalments, and ₹6,000 for a second child if she is a girl.",
+      "benefit": "₹5,000 for your first baby, paid in two parts, and ₹6,000 if your second baby is a girl.",
       "cost": "Free.",
       "documents": [
         "The mother's Aadhaar card",
         "The mother's bank or post office account, linked to her Aadhaar",
         "Mother and Child Protection (MCP) card from the Anganwadi or health centre"
       ],
-      "how": "Register at your Anganwadi centre or health facility, or on the PMMVY portal, within 270 days of the birth.",
+      "how": "Register at your Anganwadi centre or government health centre, or on the PMMVY website, within 270 days (about 9 months) after the birth.",
       "url": "https://pmmvy.wcd.gov.in/",
       "source": "https://www.myscheme.gov.in/schemes/pmmvy",
-      "check": "Women in regular government or PSU jobs are not covered. You must also fall in one of the groups the scheme lists, such as e-Shram or ration card holders; check the official page.",
+      "check": "Women with a regular government or PSU job can't get it. You also need to be in one of the groups the scheme covers, for example if you have an e-Shram card or a ration card. Check the official page.",
       "rules": [
         {
           "field": "sex",
@@ -511,7 +511,7 @@
       "id": "nsp",
       "name": "National Scholarship Portal (NSP)",
       "ministry": "Government of India (many ministries)",
-      "benefit": "One place to apply for central and state scholarships, from school to postgraduate study.",
+      "benefit": "One website where students can apply for many government scholarships, from school to college and beyond.",
       "cost": "Free.",
       "documents": [
         "The student's Aadhaar number",
@@ -519,10 +519,10 @@
         "Income and caste or category certificates, if the scholarship asks for them",
         "A bank account in the student's name"
       ],
-      "how": "Register on the portal during the application window and pick the scholarships you qualify for.",
+      "how": "Register on the website when applications are open, then pick the scholarships that fit you.",
       "url": "https://scholarships.gov.in/",
       "source": "https://scholarships.gov.in/",
-      "check": "Each scholarship has its own rules, such as family income and course.",
+      "check": "Each scholarship has its own rules, for example about family income and the course you study.",
       "rules": [
         {
           "field": "work",
@@ -543,17 +543,17 @@
       "id": "tg-certificate",
       "name": "Transgender certificate and identity card",
       "ministry": "Ministry of Social Justice and Empowerment",
-      "benefit": "Legal recognition as a transgender person. The certificate is needed for transgender welfare schemes such as Ayushman Bharat TG Plus and SMILE scholarships.",
+      "benefit": "An official certificate and ID card that recognise you as a transgender person. You need it for transgender welfare schemes, such as Ayushman Bharat TG Plus and the SMILE scholarship.",
       "cost": "Free.",
       "documents": [
         "Your Aadhaar card",
         "A recent passport-size photo of you",
         "Proof of your current address"
       ],
-      "how": "Apply on the National Portal for Transgender Persons, or at the District Magistrate's office if the portal is not working.",
+      "how": "Apply on the National Portal for Transgender Persons, or at the District Magistrate's office if the website isn't working.",
       "url": "https://transgender.dosje.gov.in/",
       "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026420851801.pdf",
-      "check": "Since 25 May 2026, the District Magistrate issues the certificate after a medical board's recommendation, and the law's definition of a transgender person is narrower. The change is being challenged in the Supreme Court. Free legal aid (15100) can help with the application.",
+      "check": "Since 25 May 2026, the District Magistrate gives the certificate only after a medical board recommends it, and the law covers a narrower group of people. This change is being challenged in the Supreme Court. Free legal aid (call 15100) can help you apply.",
       "rules": [
         {
           "field": "sex",
@@ -572,16 +572,16 @@
       "id": "ab-tg-plus",
       "name": "Ayushman Bharat TG Plus card",
       "ministry": "Ministry of Social Justice and Empowerment, with the National Health Authority",
-      "benefit": "Health cover of up to ₹5 lakh a year at empanelled hospitals, including transgender-specific care.",
+      "benefit": "Health cover worth up to ₹5 lakh a year at hospitals on the scheme's list, including care that transgender persons specifically need.",
       "cost": "Free.",
       "documents": [
         "Your transgender certificate or identity card from the National Portal",
         "Your Aadhaar card"
       ],
-      "how": "Register through the National Portal for Transgender Persons; you then receive an Ayushman transgender health card.",
+      "how": "Register on the National Portal for Transgender Persons. You then get an Ayushman health card for transgender persons.",
       "url": "https://transgender.dosje.gov.in/",
       "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026420851801.pdf",
-      "check": "You need a transgender certificate first.",
+      "check": "You need your transgender certificate first.",
       "rules": [
         {
           "field": "sex",
@@ -608,10 +608,10 @@
         "Marksheet of your last exam",
         "A bank account in your own name"
       ],
-      "how": "Apply through the National Portal for Transgender Persons during the application window.",
+      "how": "Apply on the National Portal for Transgender Persons when applications are open.",
       "url": "https://www.myscheme.gov.in/schemes/smile-scholarship",
       "source": "https://www.myscheme.gov.in/schemes/smile-scholarship",
-      "check": "You need a transgender certificate, and cannot hold another government-funded scholarship at the same time.",
+      "check": "You need your transgender certificate, and you can't take another government scholarship at the same time.",
       "rules": [
         {
           "field": "sex",
@@ -636,15 +636,15 @@
       "id": "garima-greh",
       "name": "Garima Greh shelter homes",
       "ministry": "Ministry of Social Justice and Empowerment",
-      "benefit": "Safe shelter, food, medical care, counselling and skill training for transgender persons in need.",
+      "benefit": "A safe place to stay, with food, medical care, counselling and skill training, for transgender persons who need it.",
       "cost": "Free.",
       "documents": [
         "Your transgender certificate or identity card, if you have one"
       ],
-      "how": "Contact the nearest Garima Greh through the National Portal for Transgender Persons or the state social welfare department.",
+      "how": "Find your nearest Garima Greh through the National Portal for Transgender Persons, or ask your state's social welfare department.",
       "url": "https://www.myscheme.gov.in/schemes/smile",
       "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026420851801.pdf",
-      "check": "Garima Grehs run in a limited number of states, so check for one near you.",
+      "check": "Garima Grehs are open only in some states, so check if there is one near you.",
       "rules": [
         {
           "field": "sex",
@@ -723,7 +723,8 @@
         "formal_cover": false,
         "bank": true,
         "mother": false
-      }
+      },
+      "why": "Shows the main route for informal workers: e-Shram, the PM-SYM pension (ages 18 to 40, income up to ₹15,000 a month), Atal Pension Yojana and the two insurance schemes."
     },
     {
       "id": "farmer",
@@ -737,7 +738,8 @@
         "formal_cover": false,
         "bank": true,
         "mother": false
-      }
+      },
+      "why": "Shows PM-KISAN for families that own farm land, and how age limits work: at 45 he is past the joining age (18 to 40) for PM-SYM and Atal Pension Yojana."
     },
     {
       "id": "new-mother",
@@ -750,7 +752,8 @@
         "formal_cover": false,
         "bank": true,
         "mother": true
-      }
+      },
+      "why": "Shows PMMVY, the maternity benefit for pregnant women and new mothers, alongside the schemes any working-age adult can join."
     },
     {
       "id": "trans-student",
@@ -763,7 +766,8 @@
         "formal_cover": false,
         "bank": true,
         "mother": false
-      }
+      },
+      "why": "Shows the schemes for transgender persons (the transgender certificate and ID card, AB PM-JAY TG Plus, the SMILE scholarship and Garima Greh) and national scholarships."
     },
     {
       "id": "senior",
@@ -776,7 +780,8 @@
         "formal_cover": false,
         "bank": true,
         "mother": false
-      }
+      },
+      "why": "Shows Ayushman Vay Vandana, free hospital care for everyone aged 70 or older, and how age limits rule out most other schemes at 72."
     },
     {
       "id": "salaried",
@@ -790,7 +795,8 @@
         "formal_cover": true,
         "bank": true,
         "mother": false
-      }
+      },
+      "why": "Shows the exclusions: members of EPF or ESIC and income tax payers cannot join e-Shram, PM-SYM or Atal Pension Yojana, but can still join the two insurance schemes."
     }
   ],
   "escalation": {
@@ -798,5 +804,6 @@
     "text": "Lodge a complaint on CPGRAMS, the Government of India's public grievance portal. It reaches every central ministry and state, is free, and gives you a number to track it. Grievances should be resolved within 30 days.",
     "url": "https://pgportal.gov.in/",
     "source": "https://mib.gov.in/sites/default/files/Grievance%20Redressal%20Mechanism.pdf"
-  }
+  },
+  "examples_note": "Each sample person was chosen to show one group of scheme rules. Together they cover all 14 schemes Haq checks and the most common reasons a scheme doesn't fit. They are made-up people, not real cases."
 }

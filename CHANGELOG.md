@@ -21,6 +21,9 @@
 - **You choose the laws.** On the route page every law shows a **Source** link to its official text. Nothing is ticked at first: read each one and tick what fits, or use **Select all** and **Clear**.
 - **Schemes:** every card now shows **Documents needed** with green ticks and specific wording (whose document, and exactly what is needed), **How to apply**, and **If something goes wrong** with the scheme's own grievance route and its source, plus CPGRAMS as the next step.
 - **Weekly source check** now also watches every scheme's official page and grievance page, so changes to documents or complaint routes are flagged.
+- **Plain language everywhere on Schemes:** every scheme's benefit, cost, how to apply and the reasons a scheme doesn't fit are rewritten in everyday words (for example, "Just ₹20 a year (less than ₹2 a month). Your bank takes it from your account once a year."). Facts and amounts are unchanged.
+- **Sample people explained:** on Schemes, each sample person now says why it was chosen (which scheme rules it shows), with a list of all six.
+- **Clearer home page FAQ:** every answer rewritten in plain, precise language (for example, it is the app's grievance officer who must resolve a complaint within 7 days, or one month for ride and delivery apps).
 - **What's new banner** on the home page for 1.0.1 (closing it is remembered on your device only).
 - **Clearer phone layout, in the spirit of iOS:** the home page's three modules are now a compact list with icons and chevrons, the 1.0.1 banner is one line, the three steps sit side by side, trust chips and sample cases swipe in one row, and taps give a press effect. The home page is about 30% shorter on phones.
 - **The demo plays like a video:** each step is scaled to fit its frame, so the whole step is visible at a glance with no scrolling, on phones (upright or sideways) and laptops.

@@ -21,6 +21,7 @@ async function init() {
   $("profile").innerHTML = pack.profile.map(field).join("");
   $("total").textContent = pack.profile.length;
   $("example").innerHTML += (pack.examples || []).map((x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("");
+  $("eb-about").innerHTML = `${pack.examples_note ? `<p>${esc(pack.examples_note)}</p>` : ""}<ul>${(pack.examples || []).map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.why || "")}</li>`).join("")}</ul>`;
   $("example").addEventListener("change", () => loadExample($("example").value));
   // Links such as benefits.html#example=farmer open a sample person (used by the home page demo).
   const fromLink = () => {
@@ -107,6 +108,8 @@ function live() {
 function loadExample(id) {
   const x = (pack.examples || []).find((e) => e.id === id);
   if (!x) return;
+  $("eb-why").textContent = x.why ? `Why this person: ${x.why}` : "";
+  $("eb-why").hidden = !x.why;
   document.querySelectorAll("#profile input[type=radio]").forEach((i) => (i.checked = false));
   for (const f of pack.profile) {
     const v = x.profile[f.id];
