@@ -56,6 +56,7 @@ def main() -> int:
             fp = fingerprint(fetch(url))
         except Exception as e:  # noqa: BLE001 - report every failure, keep going
             failed.append((url, packs, str(e)[:120]))
+            print(f"could not check: {url} -> {str(e)[:120]}")
             continue
         if url in old and old[url] != fp:
             changed.append((url, packs))
