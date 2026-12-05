@@ -1,3 +1,5 @@
+import { TEXT } from "./i18n-text.js";
+
 // Haq languages.
 //
 // 1. Built in, offline: the app's own labels in English, Hindi and Bengali
@@ -9,6 +11,96 @@
 
 const STRINGS = {
   hi: {
+    "ben.worth": "देखने लायक",
+    "ben.mayfit": "मेल खा सकती हैं",
+    "ben.answered": "जवाब दिए",
+    "tag.privacy": "प्राइवेसी",
+    "tag.compliance": "अनुपालन",
+    "tag.home": "आपका हक़, आपका डेटा",
+    "em.sos": "SOS खोलें",
+    "em.children": "बच्चे:",
+    "em.women": "महिलाएँ:",
+    "em.call": "कॉल करें",
+    "sos.efir.3": "तीन दिन के अंदर थाने जाकर उस पर हस्ताक्षर करें। ऑनलाइन दी गई जानकारी पर कानून आपके हस्ताक्षर माँगता है (धारा 173(1)(ii), BNSS)।",
+    "sos.efir.2": "बाकी सब: अपना राज्य चुनें और राज्य पुलिस पोर्टल पर शिकायत दर्ज करें:",
+    "sos.efir.1": "ऑनलाइन दुर्व्यवहार, धमकी, बदली गई फ़ोटो या पैसों की धोखाधड़ी:",
+    "sos.efir.title": "इसके बजाय ऑनलाइन रिपोर्ट करें (डिजिटल FIR)",
+    "eb.cases.text": "हर नमूना मामला नियमों का एक अलग हिस्सा दिखाने के लिए चुना गया है: आमने-सामने या किसी ऐप पर (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato), दुर्व्यवहार का प्रकार (यौन, शारीरिक, ज़ुबानी, ऑनलाइन), और किसके साथ हुआ (महिला, पुरुष, बच्चा, ट्रांसजेंडर व्यक्ति, LGBTQ+ जोड़ा, बुज़ुर्ग)। साथ में ये हक़ के लगभग हर कानून और शिकायत की लगभग हर जगह को कवर करते हैं। ये काल्पनिक मामले हैं, असली नहीं।",
+    "eb.cases.about": "इन नमूना मामलों को कैसे चुना गया?",
+    "launch.tag": "1.0.1 में नया",
+    "launch.h": "हक़ 1.0.1 आ गया है",
+    "launch.short": "SOS, लाइव लोकेशन, स्रोतों के साथ आपके चुने हुए कानून, और योजनाओं में मदद।",
+    "launch.b1": "SOS:",
+    "launch.t1": "एक टैप में 112 कॉल करें और अपनी लाइव लोकेशन किसी भरोसेमंद व्यक्ति को भेजें",
+    "launch.b2": "लाइव लोकेशन रिकॉर्ड",
+    "launch.t2": "सही समय और फ़िंगरप्रिंट के साथ, सबूत के लिए",
+    "launch.b3": "कानून आप चुनें:",
+    "launch.t3": "हर कानून उसके आधिकारिक स्रोत के साथ पढ़ें, फिर जो लागू हो उस पर टिक करें",
+    "launch.b4": "योजनाएँ:",
+    "launch.t4": "ज़रूरी कागज़ात, आवेदन कैसे करें और शिकायत कहाँ करें",
+    "launch.sos": "SOS आज़माएँ",
+    "launch.notes": "रिलीज़ नोट्स",
+    "paths.short.report": "लागू हो सकने वाले कानून, कहाँ जाएँ, तैयार शिकायतें",
+    "paths.short.benefits": "पेंशन, बीमा, इलाज, छात्रवृत्ति",
+    "paths.short.compliance": "भारत के DPDP कानून और GDPR के हिसाब से",
+    "faq.title": "लोग जो पूछते हैं",
+    "faq.q1": "हक़ क्या है?",
+    "faq.a1": "हक़ भारत के लोगों के लिए एक मुफ़्त वेब ऐप है। आप बताते हैं कि क्या हुआ या आपको क्या चाहिए, और हक़ दिखाता है कि कौन से कानून लागू हो सकते हैं और शिकायत कहाँ करें, जैसे ऐप का शिकायत अधिकारी, साइबर क्राइम पोर्टल, पुलिस या हेल्पलाइन। यह वे सरकारी योजनाएँ भी ढूँढता है जिनसे आप जुड़ सकते हैं, और जाँचता है कि कोई प्राइवेसी नोटिस भारत के DPDP कानून और GDPR के हिसाब से है या नहीं। हक़ कानूनी जानकारी देता है, कानूनी सलाह नहीं।",
+    "faq.q2": "क्या हक़ मुफ़्त है, और क्या साइन अप करना होगा?",
+    "faq.a2": "हाँ, हक़ सबके लिए मुफ़्त है। किसी खाते की ज़रूरत नहीं, और न कोई ट्रैकिंग, न विज्ञापन।",
+    "faq.q3": "क्या हक़ मेरी शिकायत या मेरा डेटा कहीं भेजता है?",
+    "faq.a3": "नहीं। हक़ आपके अपने फ़ोन या कंप्यूटर पर चलता है, और आप जो लिखते हैं वह हक़ को नहीं भेजा जाता। हक़ कभी आपकी ओर से शिकायत या संदेश नहीं भेजता: यह टेक्स्ट तैयार करता है, और आप उसे जाँचकर खुद भेजते हैं।",
+    "faq.q4": "अगर कोई मुझे Instagram, Uber, Rapido या Zomato पर परेशान करे, तो मैं क्या करूँ?",
+    "faq.a4": "शिकायत (Report) खोलें और ऐप चुनें। हक़ दिखाता है कि ऐप में रिपोर्ट कैसे करें और ऐप के शिकायत अधिकारी तक कैसे पहुँचें। कानून के अनुसार, Instagram जैसे सोशल मीडिया ऐप के शिकायत अधिकारी को 7 दिनों में, और Uber, Rapido या Zomato जैसे राइड या डिलीवरी ऐप के शिकायत अधिकारी को एक महीने में आपकी शिकायत का हल करना होता है। हक़ लागू हो सकने वाले कानून और शिकायत की दूसरी जगहें भी दिखाता है, जैसे साइबर क्राइम पोर्टल और पुलिस, भेजने के लिए तैयार शिकायतों के साथ।",
+    "faq.q5": "अगर मैं अभी खतरे में हूँ तो क्या करूँ?",
+    "faq.a5": "पहले 112 पर कॉल करें। अगर हक़ खुला है, तो शिकायत पेज पर SOS दबाएँ: यह एक टैप में 112 कॉल करता है, आपकी लोकेशन दिखाता है ताकि आप पढ़कर बता सकें, और किसी भरोसेमंद व्यक्ति के लिए आपकी लोकेशन के साथ संदेश तैयार करता है। महिलाएँ 181 और बच्चे 1098 पर भी कॉल कर सकते हैं।",
+    "faq.q6": "हक़ किन सरकारी योजनाओं की जाँच करता है?",
+    "faq.a6": "हक़ केंद्र सरकार की 14 योजनाएँ जाँचता है, जैसे ई-श्रम, प्रधानमंत्री श्रम योगी मानधन, अटल पेंशन योजना, PMJJBY, PMSBY, आयुष्मान भारत PM-JAY, आयुष्मान वय वंदना, पीएम-किसान, PMMVY, नेशनल स्कॉलरशिप पोर्टल और ट्रांसजेंडर व्यक्तियों की योजनाएँ। हर योजना के लिए यह ज़रूरी कागज़ात, आवेदन का तरीका और कुछ गड़बड़ होने पर शिकायत की जगह बताता है। राज्य की योजनाओं के लिए यह आपको myScheme पर भेजता है।",
+    "faq.q7": "क्या हक़ कानूनी सलाह है?",
+    "faq.a7": "नहीं। हक़ बताता है कि कानून क्या कहता है और कहाँ जाएँ, पर अपराध हुआ या नहीं, यह सिर्फ़ पुलिस और अदालत तय करते हैं। भारत में मुफ़्त कानूनी सलाह के लिए NALSA हेल्पलाइन 15100 पर कॉल करें।",
+    "faq.q8": "हक़ किन भाषाओं में है?",
+    "faq.a8": "अंग्रेज़ी, हिंदी और बांग्ला। किसी भी पेज के ऊपर EN · हि · বা स्विच का इस्तेमाल करें।",
+    "sos.title": "आप अकेले नहीं हैं। चलिए, आपको मदद दिलाते हैं।",
+    "sos.call": "अभी 112 पर कॉल करें",
+    "sos.callnote": "आपके फ़ोन का डायलर 112 के साथ खुलता है। आपके टैप के बिना हक़ किसी को कॉल या संदेश नहीं कर सकता। सुझाव: कई स्मार्टफ़ोन में पावर बटन जल्दी-जल्दी 3 बार दबाने से 112 पैनिक कॉल शुरू हो जाती है।",
+    "sos.loc.title": "बताएँ कि आप कहाँ हैं",
+    "sos.opt": "आपकी मर्ज़ी",
+    "sos.loc.text": "हक़ आपके फ़ोन का GPS पढ़ता है, ताकि आप 112 ऑपरेटर या किसी भरोसेमंद व्यक्ति को ठीक-ठीक बता सकें कि आप कहाँ हैं। यह इसी फ़ोन पर रहता है।",
+    "sos.loc.go": "हाँ, मेरी लोकेशन इस्तेमाल करें",
+    "sos.tell.title": "किसी भरोसेमंद को बताएँ",
+    "sos.tell.name": "उनका नाम",
+    "sos.tell.phone": "उनका फ़ोन",
+    "sos.tell.remember": "यह संपर्क इस फ़ोन पर याद रखें",
+    "sos.tell.call": "कॉल करें",
+    "sos.tell.sms": "मेरी लोकेशन SMS करें",
+    "sos.tell.share": "शेयर करें…",
+    "sos.tell.note": "हर बटन आपके फ़ोन का अपना ऐप संदेश के साथ खोलता है। भेजना है या नहीं, यह आप तय करते हैं।",
+    "sos.tell.see": "संदेश देखें",
+    "sos.fir.title": "किसी भी थाने में रिपोर्ट करें",
+    "sos.fir.text": "आप पास के थाने में रिपोर्ट कर सकते हैं, चाहे घटना कहीं और हुई हो। कानून के अनुसार पुलिस को इसे दर्ज करना होगा (\"ज़ीरो FIR\") और आपको मुफ़्त कॉपी देनी होगी। हक़ आपकी लिखित जानकारी FIR फ़ॉर्म के क्रम में बनाता है, आपकी लाइव लोकेशन के साथ अगर आपने शेयर की हो, साथ ले जाने के लिए।",
+    "sos.fir.name": "आपका नाम",
+    "sos.fir.phone": "आपका फ़ोन",
+    "sos.fir.what": "क्या हुआ, कुछ शब्दों में (वैकल्पिक)",
+    "sos.fir.woman": "मैं महिला हूँ और यह यौन अपराध था (इसे महिला अधिकारी को दर्ज करना चाहिए)",
+    "sos.fir.go": "FIR की जानकारी डाउनलोड करें (PDF)",
+    "sos.fir.note": "कुछ भी कहीं नहीं भेजा जाता। अगर पुलिस मना करे, तो इसे डाक से पुलिस अधीक्षक (SP) को भेजें (धारा 173(4), BNSS)।",
+    "sos.more": "और मदद",
+    "sos.181": "महिला हेल्पलाइन 181",
+    "sos.1098": "चाइल्ड हेल्पलाइन 1098",
+    "sos.108": "एम्बुलेंस 108",
+    "sos.safety": "अगर कोई आपका पीछा कर रहा है और आप सुरक्षित रूप से ऐसा कर सकें, तो किसी भीड़-भाड़ वाली, रोशनी वाली जगह जैसे दुकान की ओर जाएँ, और फ़ोन पर बने रहें।",
+    "sos.app.title": "अगली बार के लिए तैयार रहें: 112 India इंस्टॉल करें",
+    "sos.app.text": "भारत सरकार का मुफ़्त 112 India ऐप आपकी लोकेशन के साथ अलर्ट आपातकालीन कंट्रोल रूम और आपके सेव किए संपर्कों को अपने-आप भेज सकता है, जैसे पावर बटन 3 बार दबाने पर। इसे अभी सेट करें, जब आप सुरक्षित हैं। हक़ इससे जुड़ा नहीं है।",
+    "sos.app.about": "112 India के बारे में",
+    "sos.done": "मैं अब सुरक्षित हूँ: जो हुआ उसे दर्ज करें",
+    "eb.about": "ये नमूना लोग कैसे चुने गए?",
+    "eb.person": "नमूना व्यक्ति आज़माएँ",
+    "eb.person.sub": "एक टैप में नमूना प्रोफ़ाइल के नतीजे देखें",
+    "eb.person.choose": "नमूना व्यक्ति चुनें…",
+    "eb.case": "नमूना मामला आज़माएँ",
+    "eb.case.sub": "एक टैप में असली जैसा मामला भरें",
+    "eb.case.choose": "नमूना मामला चुनें…",
+    "eb.reset": "फिर से शुरू करें",
     "nav.community": "💬 समुदाय",
     "tag.community": "समुदाय",
     "community.title": "आपके साथ, खुले में बना",
@@ -84,6 +176,96 @@ const STRINGS = {
     "report.route": "आपका रास्ता"
   },
   bn: {
+    "ben.worth": "দেখার মতো",
+    "ben.mayfit": "মিলতে পারে",
+    "ben.answered": "উত্তর দেওয়া",
+    "tag.privacy": "গোপনীয়তা",
+    "tag.compliance": "কমপ্লায়েন্স",
+    "tag.home": "আপনার অধিকার, আপনার ডেটা",
+    "em.sos": "SOS খুলুন",
+    "em.children": "শিশু:",
+    "em.women": "মহিলা:",
+    "em.call": "ফোন করুন",
+    "sos.efir.3": "তিন দিনের মধ্যে থানায় গিয়ে তাতে সই করুন। অনলাইনে দেওয়া তথ্যে আইন আপনার সই চায় (ধারা 173(1)(ii), BNSS)।",
+    "sos.efir.2": "বাকি সব: আপনার রাজ্য বেছে রাজ্য পুলিশ পোর্টালে অভিযোগ জানান:",
+    "sos.efir.1": "অনলাইন হয়রানি, হুমকি, বিকৃত ছবি বা টাকার প্রতারণা:",
+    "sos.efir.title": "বদলে অনলাইনে জানান (ডিজিটাল FIR)",
+    "eb.cases.text": "প্রতিটি নমুনা ঘটনা নিয়মের আলাদা একটি দিক দেখানোর জন্য বাছা হয়েছে: সামনাসামনি বা কোনও অ্যাপে (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato), হয়রানির ধরন (যৌন, শারীরিক, মৌখিক, অনলাইন), আর কার সঙ্গে ঘটেছে (মহিলা, পুরুষ, শিশু, ট্রান্সজেন্ডার ব্যক্তি, LGBTQ+ যুগল, বয়স্ক মানুষ)। সব মিলিয়ে এগুলি হক-এর প্রায় প্রতিটি আইন আর অভিযোগের প্রায় প্রতিটি জায়গা দেখায়। এগুলি কাল্পনিক ঘটনা, আসল নয়।",
+    "eb.cases.about": "এই নমুনা ঘটনাগুলি কীভাবে বাছা হয়েছে?",
+    "launch.tag": "1.0.1-এ নতুন",
+    "launch.h": "হক 1.0.1 চালু হয়েছে",
+    "launch.short": "SOS, লাইভ লোকেশন, উৎস সহ আপনার বাছাই করা আইন, আর প্রকল্পে সাহায্য।",
+    "launch.b1": "SOS:",
+    "launch.t1": "এক ট্যাপে 112-এ ফোন করুন আর আপনার লাইভ লোকেশন বিশ্বস্ত কাউকে পাঠান",
+    "launch.b2": "লাইভ লোকেশন রেকর্ড",
+    "launch.t2": "সঠিক সময় ও ফিঙ্গারপ্রিন্ট সহ, প্রমাণের জন্য",
+    "launch.b3": "আইন আপনি বাছুন:",
+    "launch.t3": "প্রতিটি আইন তার সরকারি উৎস সহ পড়ুন, তারপর যা মেলে তাতে টিক দিন",
+    "launch.b4": "প্রকল্প:",
+    "launch.t4": "প্রয়োজনীয় কাগজপত্র, কীভাবে আবেদন করবেন আর কোথায় অভিযোগ করবেন",
+    "launch.sos": "SOS চেষ্টা করুন",
+    "launch.notes": "রিলিজ নোট",
+    "paths.short.report": "প্রযোজ্য হতে পারে এমন আইন, কোথায় যাবেন, তৈরি অভিযোগ",
+    "paths.short.benefits": "পেনশন, বিমা, চিকিৎসা, স্কলারশিপ",
+    "paths.short.compliance": "ভারতের DPDP আইন ও GDPR অনুযায়ী",
+    "faq.title": "মানুষ যা জানতে চান",
+    "faq.q1": "হক কী?",
+    "faq.a1": "হক ভারতের মানুষের জন্য একটি বিনামূল্যের ওয়েব অ্যাপ। কী ঘটেছে বা আপনার কী দরকার তা বলুন, আর হক দেখায় কোন আইন প্রযোজ্য হতে পারে এবং কোথায় অভিযোগ করবেন, যেমন অ্যাপের অভিযোগ অফিসার, সাইবার ক্রাইম পোর্টাল, পুলিশ বা হেল্পলাইন। এটি সেই সরকারি প্রকল্পও খুঁজে দেয় যাতে আপনি যোগ দিতে পারেন, আর দেখে কোনও প্রাইভেসি নোটিস ভারতের DPDP আইন ও GDPR মেনে চলে কি না। হক আইনি তথ্য দেয়, আইনি পরামর্শ নয়।",
+    "faq.q2": "হক কি বিনামূল্যে, আর সাইন আপ করতে হবে কি?",
+    "faq.a2": "হ্যাঁ, হক সবার জন্য বিনামূল্যে। কোনও অ্যাকাউন্ট লাগে না, আর কোনও ট্র্যাকিং বা বিজ্ঞাপন নেই।",
+    "faq.q3": "হক কি আমার অভিযোগ বা তথ্য কোথাও পাঠায়?",
+    "faq.a3": "না। হক আপনার নিজের ফোন বা কম্পিউটারে চলে, আর আপনি যা লেখেন তা হক-এর কাছে যায় না। হক কখনও আপনার হয়ে অভিযোগ বা বার্তা পাঠায় না: এটি লেখাটি তৈরি করে, আর আপনি দেখে নিয়ে নিজে পাঠান।",
+    "faq.q4": "কেউ Instagram, Uber, Rapido বা Zomato-তে হয়রানি করলে কী করব?",
+    "faq.a4": "রিপোর্ট খুলুন আর অ্যাপটি বাছুন। হক দেখায় অ্যাপে কীভাবে রিপোর্ট করবেন আর অ্যাপের অভিযোগ অফিসারের কাছে কীভাবে পৌঁছাবেন। আইন অনুযায়ী, Instagram-এর মতো সোশ্যাল মিডিয়া অ্যাপের অভিযোগ অফিসারকে 7 দিনের মধ্যে, আর Uber, Rapido বা Zomato-র মতো রাইড বা ডেলিভারি অ্যাপের অভিযোগ অফিসারকে এক মাসের মধ্যে আপনার অভিযোগের নিষ্পত্তি করতে হয়। হক প্রযোজ্য হতে পারে এমন আইন আর অভিযোগের অন্য জায়গাও দেখায়, যেমন সাইবার ক্রাইম পোর্টাল ও পুলিশ, পাঠানোর জন্য তৈরি অভিযোগ সহ।",
+    "faq.q5": "আমি যদি এখনই বিপদে থাকি তাহলে কী করব?",
+    "faq.a5": "আগে 112-এ ফোন করুন। হক খোলা থাকলে রিপোর্ট পাতায় SOS চাপুন: এটি এক ট্যাপে 112-এ ফোন করে, আপনার লোকেশন দেখায় যাতে পড়ে বলতে পারেন, আর বিশ্বস্ত কারও জন্য আপনার লোকেশন সহ বার্তা তৈরি করে। মহিলারা 181 আর শিশুরা 1098-এও ফোন করতে পারে।",
+    "faq.q6": "হক কোন সরকারি প্রকল্পগুলি দেখে?",
+    "faq.a6": "হক কেন্দ্র সরকারের 14টি প্রকল্প দেখে, যেমন ই-শ্রম, প্রধানমন্ত্রী শ্রম যোগী মানধন, অটল পেনশন যোজনা, PMJJBY, PMSBY, আয়ুষ্মান ভারত PM-JAY, আয়ুষ্মান বয় বন্দনা, পিএম-কিষাণ, PMMVY, ন্যাশনাল স্কলারশিপ পোর্টাল ও ট্রান্সজেন্ডার ব্যক্তিদের প্রকল্প। প্রতিটির জন্য এটি প্রয়োজনীয় কাগজপত্র, আবেদনের উপায় আর কিছু ভুল হলে কোথায় অভিযোগ করবেন তা জানায়। রাজ্যের প্রকল্পের জন্য এটি আপনাকে myScheme-এ পাঠায়।",
+    "faq.q7": "হক কি আইনি পরামর্শ?",
+    "faq.a7": "না। হক জানায় আইন কী বলে আর কোথায় যাবেন, কিন্তু অপরাধ হয়েছে কি না তা শুধু পুলিশ ও আদালত ঠিক করে। ভারতে বিনামূল্যে আইনি পরামর্শের জন্য NALSA হেল্পলাইন 15100-এ ফোন করুন।",
+    "faq.q8": "হক কোন কোন ভাষায় আছে?",
+    "faq.a8": "ইংরেজি, হিন্দি ও বাংলা। যে কোনও পাতার ওপরে EN · हि · বা সুইচ ব্যবহার করুন।",
+    "sos.title": "আপনি একা নন। চলুন, আপনাকে সাহায্য পাইয়ে দিই।",
+    "sos.call": "এখনই 112-এ ফোন করুন",
+    "sos.callnote": "আপনার ফোনের ডায়ালার 112 সহ খোলে। আপনার ট্যাপ ছাড়া হক কাউকে ফোন বা বার্তা পাঠাতে পারে না। পরামর্শ: অনেক স্মার্টফোনে পাওয়ার বোতাম তাড়াতাড়ি 3 বার চাপলে 112 প্যানিক কল শুরু হয়।",
+    "sos.loc.title": "আপনি কোথায় আছেন জানান",
+    "sos.opt": "আপনার ইচ্ছা",
+    "sos.loc.text": "হক আপনার ফোনের GPS পড়ে, যাতে আপনি 112 অপারেটর বা বিশ্বস্ত কাউকে ঠিক কোথায় আছেন বলতে পারেন। এটি এই ফোনেই থাকে।",
+    "sos.loc.go": "হ্যাঁ, আমার লোকেশন ব্যবহার করুন",
+    "sos.tell.title": "বিশ্বস্ত কাউকে জানান",
+    "sos.tell.name": "তাঁর নাম",
+    "sos.tell.phone": "তাঁর ফোন",
+    "sos.tell.remember": "এই নম্বরটি এই ফোনে মনে রাখুন",
+    "sos.tell.call": "ফোন করুন",
+    "sos.tell.sms": "আমার লোকেশন SMS করুন",
+    "sos.tell.share": "শেয়ার করুন…",
+    "sos.tell.note": "প্রতিটি বোতাম আপনার ফোনের নিজের অ্যাপ বার্তা সহ খোলে। পাঠাবেন কি না, আপনি ঠিক করবেন।",
+    "sos.tell.see": "বার্তাটি দেখুন",
+    "sos.fir.title": "যে কোনও থানায় জানান",
+    "sos.fir.text": "ঘটনা অন্য কোথাও ঘটলেও আপনি কাছের থানায় জানাতে পারেন। আইন অনুযায়ী পুলিশকে এটি নথিভুক্ত করতে হবে (\"জিরো FIR\") আর আপনাকে বিনামূল্যে একটি কপি দিতে হবে। হক আপনার লিখিত তথ্য FIR ফর্মের ক্রমে তৈরি করে, আপনি শেয়ার করলে আপনার লাইভ লোকেশন সহ, সঙ্গে নিয়ে যাওয়ার জন্য।",
+    "sos.fir.name": "আপনার নাম",
+    "sos.fir.phone": "আপনার ফোন",
+    "sos.fir.what": "কী ঘটেছে, কয়েকটি কথায় (ঐচ্ছিক)",
+    "sos.fir.woman": "আমি মহিলা এবং এটি যৌন অপরাধ ছিল (এটি একজন মহিলা অফিসারের লেখা উচিত)",
+    "sos.fir.go": "FIR-এর তথ্য ডাউনলোড করুন (PDF)",
+    "sos.fir.note": "কিছুই কোথাও পাঠানো হয় না। পুলিশ রাজি না হলে এটি ডাকে পুলিশ সুপারকে (SP) পাঠান (ধারা 173(4), BNSS)।",
+    "sos.more": "আরও সাহায্য",
+    "sos.181": "মহিলা হেল্পলাইন 181",
+    "sos.1098": "শিশু হেল্পলাইন 1098",
+    "sos.108": "অ্যাম্বুলেন্স 108",
+    "sos.safety": "কেউ আপনাকে অনুসরণ করলে এবং নিরাপদে পারলে, দোকানের মতো ভিড়ের, আলোকিত জায়গার দিকে যান, আর ফোনে থাকুন।",
+    "sos.app.title": "পরের বারের জন্য তৈরি থাকুন: 112 India ইনস্টল করুন",
+    "sos.app.text": "ভারত সরকারের বিনামূল্যের 112 India অ্যাপ আপনার লোকেশন সহ সতর্কবার্তা জরুরি কন্ট্রোল রুম আর আপনার সেভ করা নম্বরগুলিতে নিজে থেকে পাঠাতে পারে, যেমন পাওয়ার বোতাম 3 বার চাপলে। এখনই সেট করুন, যখন আপনি নিরাপদ। হক এর সঙ্গে যুক্ত নয়।",
+    "sos.app.about": "112 India সম্পর্কে",
+    "sos.done": "আমি এখন নিরাপদ: যা ঘটেছে তা লিখে রাখুন",
+    "eb.about": "এই নমুনা মানুষদের কীভাবে বাছা হয়েছে?",
+    "eb.person": "একজন নমুনা মানুষ দেখুন",
+    "eb.person.sub": "এক ট্যাপে নমুনা প্রোফাইলের ফল দেখুন",
+    "eb.person.choose": "নমুনা মানুষ বাছুন…",
+    "eb.case": "একটি নমুনা ঘটনা দেখুন",
+    "eb.case.sub": "এক ট্যাপে আসলের মতো একটি ঘটনা ভরুন",
+    "eb.case.choose": "নমুনা ঘটনা বাছুন…",
+    "eb.reset": "আবার শুরু করুন",
     "nav.community": "💬 কমিউনিটি",
     "tag.community": "কমিউনিটি",
     "community.title": "আপনার সঙ্গে, খোলাখুলি তৈরি",
@@ -173,6 +355,80 @@ const safeServer = () => { const s = store.get("lt.server", DEFAULT_SERVER); ret
 
 const english = new WeakMap(); // original English of each translated node
 
+// The current language, and a lookup for text that scripts draw (keyed by the
+// English). Pages listen for "haq:lang" to redraw that text.
+export const currentLang = () => store.get("lang", "en");
+export const t = (en, extra) => (currentLang() !== "en" && ((extra && extra[currentLang()]?.[en]) || TEXT[currentLang()]?.[en])) || en;
+
+// Offline translation of text that scripts and rule packs draw: any text on the
+// page that matches the dictionary (keyed by the English) is swapped, also when
+// it appears later, and English comes back when English is chosen. Text people
+// type is never touched.
+const pageOriginal = new Map(); // text node or element -> English
+const NO = "script,style,textarea,pre,code,input,#pack-print,.notranslate,[data-i18n]";
+const PACKLINE = /^Rule pack: (.*), (v[\d.]+), (community draft|verified)\. Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)\.$/;
+const PACKLINE_T = { hi: "नियम पैक: $1, $2, $3। आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $4)।", bn: "নিয়ম প্যাক: $1, $2, $3। সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $4)।" };
+const GRIEV = /^Grievance officer: (.*) · rule pack (v[\d.]+), Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/;
+const GRIEV_T = { hi: "शिकायत अधिकारी: $1 · नियम पैक $2, आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $3)", bn: "অভিযোগ অফিসার: $1 · নিয়ম প্যাক $2, সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $3)" };
+function lookup(en, lang) {
+  const d = TEXT[lang] || {};
+  if (d[en]) return d[en];
+  const pre = en.match(/^([:·,.]\s*)(.+)$/);
+  if (pre && d[pre[2]]) return pre[1] + d[pre[2]];
+  const pl = en.match(PACKLINE);
+  if (pl && PACKLINE_T[lang]) return PACKLINE_T[lang].replace("$1", d[pl[1]] || pl[1]).replace("$2", pl[2]).replace("$3", d[pl[3]] || pl[3]).replace("$4", pl[4]);
+  const g = en.match(GRIEV);
+  if (g && GRIEV_T[lang]) return en.replace(GRIEV, GRIEV_T[lang].replace("$1", d[g[1]] || g[1]));
+  for (const sep of [" · ", ", "]) {
+    if (!en.includes(sep)) continue;
+    const parts = en.split(sep).map((p) => d[p.trim()] || d[p.trim().replace(/:$/, "")] && d[p.trim().replace(/:$/, "")] + ":");
+    if (parts.every(Boolean)) return parts.join(sep);
+  }
+  return null;
+}
+function translateNode(n, lang) {
+  const en = pageOriginal.has(n) ? pageOriginal.get(n) : n.nodeValue;
+  const key = en.trim();
+  if (!key || !/[A-Za-z]/.test(key)) return;
+  const out = lang === "en" ? null : lookup(key, lang);
+  if (out) { pageOriginal.set(n, en); n.nodeValue = en.replace(key, out); }
+  else if (pageOriginal.has(n)) { n.nodeValue = en; if (lang === "en") pageOriginal.delete(n); }
+}
+let translating = false;
+function translatePage(root, lang) {
+  if (!root || typeof document === "undefined") return;
+  translating = true;
+  const els = root.nodeType === 1 ? [root, ...root.querySelectorAll("*")] : [];
+  for (const el of els) {
+    if (el.closest(NO) && !el.matches("input,textarea")) continue;
+    if (el.matches("input[placeholder],textarea[placeholder]")) {
+      // A placeholder the page changed since we translated it is new English.
+      const en = el.placeholder !== el.dataset.trPlaceholder ? el.placeholder : el.dataset.enPlaceholder || el.placeholder;
+      const t = lang === "en" ? null : lookup(en.trim(), lang);
+      const want = t || en;
+      el.dataset.enPlaceholder = en;
+      el.dataset.trPlaceholder = want;
+      if (el.placeholder !== want) el.placeholder = want;
+    }
+    for (const n of el.childNodes) if (n.nodeType === 3) translateNode(n, lang);
+  }
+  if (root.nodeType === 3 && !root.parentElement?.closest(NO)) translateNode(root, lang);
+  translating = false;
+}
+let watching = false;
+function watchPage() {
+  if (watching || typeof MutationObserver === "undefined") return;
+  watching = true;
+  new MutationObserver((list) => {
+    const lang = store.get("lang", "en");
+    if (translating || lang === "en") return;
+    for (const m of list) {
+      if (m.type === "attributes") { if (m.target.placeholder !== m.target.dataset.trPlaceholder) translatePage(m.target, lang); continue; }
+      for (const n of m.addedNodes) translatePage(n, lang);
+    }
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder"] });
+}
+
 function applyBuiltIn(lang) {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -180,6 +436,8 @@ function applyBuiltIn(lang) {
     const t = lang !== "en" && STRINGS[lang]?.[el.dataset.i18n];
     el.textContent = t || english.get(el);
   });
+  translatePage(document.body, lang);
+  watchPage();
 }
 
 // ----- Machine translation -----
@@ -242,8 +500,8 @@ function langBar() {
     <label class="lang sr"><span data-i18n="lang.label">Language</span>
       <select id="lang-select" tabindex="-1">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
     <div class="lang-seg notranslate" role="radiogroup" aria-label="Language">${LANGS.map(([id, name]) => `<button type="button" role="radio" data-lang="${id}" aria-checked="${id === lang}" lang="${id}" title="${name}">${{ en: "EN", hi: "हि", bn: "বা" }[id] || name}</button>`).join("")}<span class="lang-glider" aria-hidden="true"></span></div>
-    <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${lang === "en" ? " hidden" : ""}>Translate the whole page (machine translation)</button>
     <details class="mt-settings"><summary data-i18n="lang.settings">Translation settings</summary><div class="mt-pop">
+      <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${lang === "en" ? " hidden" : ""}>Translate the whole page (machine translation)</button>
       <p class="muted" data-i18n="lang.note">The page's text is sent to the LibreTranslate server you choose. Your typed details, drafts and files are not sent. The English text is the reference.</p>
       <label><span data-i18n="lang.server">Server</span><input id="mt-server" type="url"></label>
       <label><span data-i18n="lang.key">API key (if needed)</span><input id="mt-key" type="password" autocomplete="off" value=""></label>
@@ -282,6 +540,7 @@ function langBar() {
     applyBuiltIn(select.value);
     document.getElementById("mt-go").hidden = select.value === "en";
     markSeg();
+    document.dispatchEvent(new CustomEvent("haq:lang", { detail: select.value }));
   });
   document.getElementById("mt-save").addEventListener("click", () => {
     const server = document.getElementById("mt-server").value.trim() || DEFAULT_SERVER;

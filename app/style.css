@@ -797,3 +797,35 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
 .eb-about ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--soft)}
 .eb-about p{margin:8px 0 0;color:var(--soft)}
 @media (max-width:720px){html{scroll-padding-bottom:110px;scroll-padding-top:16px}}
+
+/* Written information for an FIR, printed */
+.sos-fir textarea{width:100%}
+@media print{
+  #pack-print .fir h1{font-size:17pt;margin:0 0 4pt}
+  #pack-print .fir h2{font-size:13pt;margin:12pt 0 4pt}
+  #pack-print .fir th{width:34%;font-weight:600}
+  #pack-print .fir .police{font-size:9pt;color:#555;font-style:italic}
+  #pack-print .fir .line{display:inline-block;border-bottom:1px solid #000;min-width:4em}
+  #pack-print .fir .lines span{display:block;border-bottom:1px solid #999;height:20pt}
+  #pack-print .fir table.sign td{width:50%;border:0;padding-top:14pt}
+  #pack-print .fir .rights{margin-top:14pt;border:1px dashed #666;padding:6pt 10pt;break-inside:avoid}
+  .sos{display:none!important}
+}
+
+/* Answer chips: the round button sits beside its text, never above it */
+#profile .chip,.chip{display:flex!important;flex-direction:row;align-items:center;gap:10px;text-align:left}
+#profile .chip input[type=radio],.chip input[type=radio]{flex:none;width:20px;height:20px;padding:0;border:0;margin:0;background:none}
+.chip > span{flex:1;min-width:0;line-height:1.35}
+@media (max-width:720px){#profile .chips{display:grid;gap:8px}#profile .chip{border-radius:14px;padding:12px 14px;min-height:48px}}
+
+@media print{
+  #pack-print .fir .draft{border:1px solid #000;padding:4pt 8pt;font-size:10pt;font-weight:600;margin:0 0 6pt}
+  #pack-print .fir h1{text-align:center;font-size:16pt;margin:4pt 0 0;letter-spacing:.5pt}
+  #pack-print .fir .under{text-align:center;margin:0 0 8pt;font-size:11pt}
+  #pack-print .fir td.n{width:7%;font-weight:700;text-align:center}
+  #pack-print .fir th{width:38%}
+  #pack-print .fir .loc{font-weight:400;color:#333}
+  #pack-print .fir .page2{break-before:page}
+}
+@media print{#pack-print .fir tr{break-inside:avoid}#pack-print .fir td,#pack-print .fir th{padding:3pt 6pt;font-size:10pt;line-height:1.3}#pack-print .fir .loc{font-size:8.5pt}#pack-print .fir table.sign td{padding-top:6pt}#pack-print .fir .lines span{height:16pt}}
+.sos-efir{margin:10px 0;font-size:14px}.sos-efir summary{cursor:pointer;font-weight:600;color:#c2185b}.sos-efir ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}

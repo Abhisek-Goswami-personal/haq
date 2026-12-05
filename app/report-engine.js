@@ -239,6 +239,164 @@ export function mailtoLink(to, { subject, body }, max = 1800) {
 }
 
 /** Ready-made examples for testing and for showing how a report looks. */
+// The FIR form, filled in by the informant, under Section 173 of the
+// Bharatiya Nagarik Suraksha Sanhita, 2023. It follows the numbered items of the
+// standard FIR form (NCRB Integrated Investigation Form-I) so the police can copy
+// it straight across. The police register the FIR: items only they fill in are
+// left blank and marked. Page 2 has the request, the person's rights and the
+// steps to report online. Labels show English plus Hindi or Bengali when chosen.
+const escH = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const FL = {
+  title: ["FIRST INFORMATION REPORT", "प्रथम सूचना रिपोर्ट", "প্রাথমিক তথ্য রিপোর্ট"],
+  under: ["(Under Section 173 B.N.S.S.)", "(भा.ना.सु.सं. की धारा 173 के तहत)", "(ভা.না.সু.স.-এর ধারা 173 অনুযায়ী)"],
+  draft: ["Informant's draft: filled in by the informant for the police to register. It becomes an FIR only when the police register it.", "सूचनाकर्ता का मसौदा: पुलिस के दर्ज करने के लिए सूचनाकर्ता ने भरा। पुलिस के दर्ज करने पर ही यह FIR बनता है।", "তথ্যদাতার খসড়া: পুলিশের নথিভুক্ত করার জন্য তথ্যদাতা পূরণ করেছেন। পুলিশ নথিভুক্ত করলেই এটি FIR হয়।"],
+  police: ["For police", "पुलिस भरेगी", "পুলিশ পূরণ করবে"],
+  i1: ["District / P.S. / Year / FIR No. / Date", "ज़िला / थाना / वर्ष / FIR सं. / तारीख", "জেলা / থানা / বছর / FIR নং / তারিখ"],
+  i2: ["Acts and Sections", "अधिनियम और धाराएँ", "আইন ও ধারা"],
+  i3a: ["(a) Occurrence of offence: day, date and time", "(क) अपराध की घटना: दिन, तारीख और समय", "(ক) অপরাধের ঘটনা: দিন, তারিখ ও সময়"],
+  i3b: ["(b) Information received at P.S.: date and time", "(ख) थाने में सूचना मिली: तारीख और समय", "(খ) থানায় তথ্য পাওয়া: তারিখ ও সময়"],
+  i3c: ["(c) General Diary reference: entry no. and time", "(ग) जनरल डायरी संदर्भ: प्रविष्टि सं. और समय", "(গ) জেনারেল ডায়েরি: এন্ট্রি নং ও সময়"],
+  i4: ["Type of information", "सूचना का प्रकार", "তথ্যের ধরন"],
+  written: ["Written", "लिखित", "লিখিত"],
+  i5a: ["(a) Direction and distance from P.S., beat no.", "(क) थाने से दिशा और दूरी, बीट सं.", "(ক) থানা থেকে দিক ও দূরত্ব, বিট নং"],
+  i5b: ["(b) Address of the place of occurrence", "(ख) घटनास्थल का पता", "(খ) ঘটনাস্থলের ঠিকানা"],
+  i5c: ["(c) If outside the limits of this P.S.: name of that P.S. and district (Zero FIR)", "(ग) अगर इस थाने की सीमा से बाहर: उस थाने और ज़िले का नाम (ज़ीरो FIR)", "(গ) এই থানার এলাকার বাইরে হলে: সেই থানা ও জেলার নাম (জিরো FIR)"],
+  i6: ["Complainant / Informant", "शिकायतकर्ता / सूचनाकर्ता", "অভিযোগকারী / তথ্যদাতা"],
+  name: ["(a) Name", "(क) नाम", "(ক) নাম"],
+  rel: ["(b) Father's / husband's name", "(ख) पिता / पति का नाम", "(খ) বাবা / স্বামীর নাম"],
+  dob: ["(c) Date / year of birth", "(ग) जन्म तिथि / वर्ष", "(গ) জন্ম তারিখ / বছর"],
+  nat: ["(d) Nationality", "(घ) राष्ट्रीयता", "(ঘ) জাতীয়তা"],
+  id: ["(e) Identity document (optional)", "(ङ) पहचान पत्र (वैकल्पिक)", "(ঙ) পরিচয়পত্র (ঐচ্ছিক)"],
+  occ: ["(f) Occupation", "(च) व्यवसाय", "(চ) পেশা"],
+  addr: ["(g) Address", "(छ) पता", "(ছ) ঠিকানা"],
+  phone: ["(h) Phone / mobile", "(ज) फ़ोन / मोबाइल", "(জ) ফোন / মোবাইল"],
+  i7: ["Details of known / suspected / unknown accused, with full particulars", "ज्ञात / संदिग्ध / अज्ञात आरोपी का पूरा विवरण", "পরিচিত / সন্দেহভাজন / অজানা অভিযুক্তের পূর্ণ বিবরণ"],
+  i8: ["Reasons for delay in reporting by the complainant / informant", "शिकायतकर्ता / सूचनाकर्ता द्वारा देर से रिपोर्ट करने के कारण", "অভিযোগকারী / তথ্যদাতার দেরিতে জানানোর কারণ"],
+  i9: ["Particulars of properties stolen / involved", "चोरी हुई / शामिल संपत्ति का विवरण", "চুরি যাওয়া / জড়িত সম্পত্তির বিবরণ"],
+  i10: ["Total value of property (in ₹)", "संपत्ति का कुल मूल्य (₹ में)", "সম্পত্তির মোট মূল্য (₹)"],
+  i11: ["Inquest report / U.D. case no., if any", "मृत्यु समीक्षा रिपोर्ट / यू.डी. केस सं., यदि कोई हो", "সুরতহাল রিপোর্ট / ইউ.ডি. কেস নং, যদি থাকে"],
+  i12: ["First Information contents", "प्रथम सूचना की विषय-वस्तु", "প্রাথমিক তথ্যের বিষয়বস্তু"],
+  i13: ["Action taken", "की गई कार्रवाई", "গৃহীত ব্যবস্থা"],
+  i14: ["Signature / thumb impression of the complainant / informant", "शिकायतकर्ता / सूचनाकर्ता के हस्ताक्षर / अँगूठे का निशान", "অভিযোগকারী / তথ্যদাতার স্বাক্ষর / টিপছাপ"],
+  officer: ["Signature, name and rank of the officer in charge", "थाना प्रभारी के हस्ताक्षर, नाम और पद", "থানার ভারপ্রাপ্ত আধিকারিকের স্বাক্ষর, নাম ও পদ"],
+  i15: ["Date and time of dispatch to the court", "अदालत को भेजने की तारीख और समय", "আদালতে পাঠানোর তারিখ ও সময়"],
+  laws_note: ["Suggested by the informant; the police decide the sections.", "सूचनाकर्ता का सुझाव; धाराएँ पुलिस तय करेगी।", "তথ্যদাতার পরামর্শ; ধারা পুলিশ ঠিক করবে।"],
+};
+// Page 2 of the FIR information: the request stays in English (for the police)
+// with the chosen language under it; the rights and steps are in the chosen language.
+const P2 = {
+  req_h: ["Request to the officer in charge", "थाना प्रभारी से अनुरोध", "থানার ভারপ্রাপ্ত আধিকারিকের কাছে অনুরোধ"],
+  req: [
+    "I give this information under Section 173(1) of the Bharatiya Nagarik Suraksha Sanhita, 2023, and request that it be registered as an FIR. If the place of occurrence is outside this police station's limits, please register it as a Zero FIR and transfer it to the police station concerned. Please give me a copy of the information as recorded, free of cost, as Section 173(2) requires.",
+    "मैं यह सूचना भारतीय नागरिक सुरक्षा संहिता, 2023 की धारा 173(1) के तहत दे रहा/रही हूँ और अनुरोध करता/करती हूँ कि इसे FIR के रूप में दर्ज किया जाए। अगर घटना की जगह इस थाने की सीमा से बाहर है, तो कृपया इसे ज़ीरो FIR के रूप में दर्ज करके संबंधित थाने को भेज दें। धारा 173(2) के अनुसार, कृपया दर्ज की गई सूचना की एक कॉपी मुझे मुफ़्त दें।",
+    "আমি এই তথ্য ভারতীয় নাগরিক সুরক্ষা সংহিতা, 2023-এর ধারা 173(1) অনুযায়ী দিচ্ছি এবং অনুরোধ করছি যে এটি FIR হিসেবে নথিভুক্ত করা হোক। ঘটনার জায়গা এই থানার এলাকার বাইরে হলে, দয়া করে এটি জিরো FIR হিসেবে নথিভুক্ত করে সংশ্লিষ্ট থানায় পাঠিয়ে দিন। ধারা 173(2) অনুযায়ী, নথিভুক্ত তথ্যের একটি কপি আমাকে বিনামূল্যে দিন।",
+  ],
+  woman: [
+    "The information concerns a sexual offence against a woman. I request that it be recorded by a woman police officer, as the proviso to Section 173(1) requires.",
+    "यह सूचना एक महिला के ख़िलाफ़ यौन अपराध के बारे में है। धारा 173(1) के परंतुक के अनुसार, कृपया इसे महिला पुलिस अधिकारी दर्ज करें।",
+    "এই তথ্য একজন মহিলার বিরুদ্ধে যৌন অপরাধ সম্পর্কে। ধারা 173(1)-এর শর্ত অনুযায়ী, দয়া করে একজন মহিলা পুলিশ আধিকারিক এটি নথিভুক্ত করুন।",
+  ],
+  rights_h: ["Your rights (keep this page)", "आपके अधिकार (यह पन्ना अपने पास रखें)", "আপনার অধিকার (এই পাতাটি নিজের কাছে রাখুন)"],
+  rights: [
+    [
+      'You can give this at <b>any police station</b>, even if it happened somewhere else (Section 173(1), BNSS: a "Zero FIR").',
+      "The police must give you a <b>copy free of cost</b> (Section 173(2)).",
+      "For a sexual offence against a woman, a <b>woman police officer</b> should record it.",
+      "If the police refuse, send the substance of this information <b>in writing, by post, to the Superintendent of Police</b> (Section 173(4)). If that fails, you can apply to the Magistrate.",
+      "In danger right now: call <b>112</b>. Free legal aid: <b>15100</b>.",
+    ],
+    [
+      "आप यह <b>किसी भी थाने</b> में दे सकते हैं, भले घटना कहीं और हुई हो (BNSS धारा 173(1): \"ज़ीरो FIR\")।",
+      "पुलिस को आपको इसकी <b>मुफ़्त कॉपी</b> देनी होगी (धारा 173(2))।",
+      "महिला के ख़िलाफ़ यौन अपराध की सूचना <b>महिला पुलिस अधिकारी</b> दर्ज करें।",
+      "अगर पुलिस मना करे, तो यह सूचना <b>लिखकर, डाक से, पुलिस अधीक्षक (SP)</b> को भेजें (धारा 173(4))। फिर भी कुछ न हो, तो आप मजिस्ट्रेट के पास अर्ज़ी दे सकते हैं।",
+      "अभी ख़तरे में हैं: <b>112</b> पर कॉल करें। मुफ़्त कानूनी मदद: <b>15100</b>।",
+    ],
+    [
+      "আপনি এটি <b>যে কোনও থানায়</b> দিতে পারেন, ঘটনা অন্য কোথাও ঘটলেও (BNSS ধারা 173(1): \"জিরো FIR\")।",
+      "পুলিশকে আপনাকে এর <b>বিনামূল্যে কপি</b> দিতে হবে (ধারা 173(2))।",
+      "মহিলার বিরুদ্ধে যৌন অপরাধের তথ্য একজন <b>মহিলা পুলিশ আধিকারিক</b> নথিভুক্ত করবেন।",
+      "পুলিশ রাজি না হলে, এই তথ্য <b>লিখে, ডাকে, পুলিশ সুপার (SP)-এর</b> কাছে পাঠান (ধারা 173(4))। তাতেও কাজ না হলে ম্যাজিস্ট্রেটের কাছে আবেদন করতে পারেন।",
+      "এখনই বিপদে থাকলে: <b>112</b>-এ ফোন করুন। বিনামূল্যে আইনি সাহায্য: <b>15100</b>।",
+    ],
+  ],
+  online_h: ["Report it online (digital FIR)", "ऑनलाइन शिकायत (डिजिटल FIR)", "অনলাইনে অভিযোগ (ডিজিটাল FIR)"],
+  online: [
+    [
+      "Online abuse, threats, morphed photos or money fraud: report on <b>cybercrime.gov.in</b>. For money fraud, call <b>1930</b> at once.",
+      "Anything else: open <b>digitalpolice.gov.in</b>, choose your state, and use the state police citizen portal to file a complaint. Attach this form or copy its details.",
+      "Note the complaint number they give you.",
+      "Within <b>three days</b>, go to the police station and <b>sign</b> the information. The law needs your signature for information given electronically (Section 173(1)(ii), BNSS).",
+      "Ask for your free copy of the FIR. Many state portals also let you check the status and download the FIR.",
+    ],
+    [
+      "ऑनलाइन गाली-गलौज, धमकी, बदली हुई (मॉर्फ़्ड) फ़ोटो या पैसों की ठगी: <b>cybercrime.gov.in</b> पर शिकायत करें। पैसों की ठगी में तुरंत <b>1930</b> पर कॉल करें।",
+      "बाकी सब के लिए: <b>digitalpolice.gov.in</b> खोलें, अपना राज्य चुनें, और राज्य पुलिस के नागरिक पोर्टल पर शिकायत करें। यह फ़ॉर्म लगाएँ या इसकी जानकारी कॉपी करें।",
+      "जो शिकायत नंबर मिले, उसे लिख लें।",
+      "<b>तीन दिन</b> के अंदर थाने जाकर सूचना पर <b>हस्ताक्षर</b> करें। ऑनलाइन दी गई सूचना पर कानून आपका हस्ताक्षर माँगता है (BNSS धारा 173(1)(ii))।",
+      "FIR की मुफ़्त कॉपी माँगें। कई राज्य पोर्टल पर आप स्थिति देख सकते हैं और FIR डाउनलोड कर सकते हैं।",
+    ],
+    [
+      "অনলাইনে গালিগালাজ, হুমকি, বিকৃত (মর্ফড) ছবি বা টাকার প্রতারণা: <b>cybercrime.gov.in</b>-এ অভিযোগ করুন। টাকার প্রতারণায় সঙ্গে সঙ্গে <b>1930</b>-এ ফোন করুন।",
+      "বাকি সবকিছুর জন্য: <b>digitalpolice.gov.in</b> খুলুন, আপনার রাজ্য বাছুন, আর রাজ্য পুলিশের নাগরিক পোর্টালে অভিযোগ করুন। এই ফর্মটি যোগ করুন বা এর তথ্য কপি করুন।",
+      "যে অভিযোগ নম্বর পান, তা লিখে রাখুন।",
+      "<b>তিন দিনের</b> মধ্যে থানায় গিয়ে তথ্যে <b>সই</b> করুন। অনলাইনে দেওয়া তথ্যে আইন আপনার সই চায় (BNSS ধারা 173(1)(ii))।",
+      "FIR-এর বিনামূল্যে কপি চান। অনেক রাজ্যের পোর্টালে অবস্থা দেখা আর FIR ডাউনলোড করা যায়।",
+    ],
+  ],
+  foot: [
+    "Prepared by the informant with Haq. Legal information as per law, not legal advice.",
+    "सूचनाकर्ता ने हक़ की मदद से तैयार किया। कानून के अनुसार जानकारी, कानूनी सलाह नहीं।",
+    "তথ্যদাতা হক-এর সাহায্যে তৈরি করেছেন। আইন অনুযায়ী তথ্য, আইনি পরামর্শ নয়।",
+  ],
+};
+const LI = { en: 0, hi: 1, bn: 2 };
+export function firInformation(f = {}, now = new Date(), lang = "en") {
+  const k = LI[lang] ?? 0;
+  const L = (key) => (k ? `${FL[key][0]} <span class="loc">/ ${FL[key][k]}</span>` : FL[key][0]);
+  const blank = (v, n = 26) => (v ? escH(v) : `<span class="line">${"&nbsp;".repeat(n)}</span>`);
+  const P = `<span class="police">${L("police")}</span>`;
+  const i = f.informant || {};
+  const o = f.occurrence || {};
+  const laws = (f.laws || []).filter(Boolean);
+  const day = o.date ? new Date(`${o.date}T00:00`).toLocaleDateString("en-IN", { weekday: "long" }) : "";
+  const place = [o.place, o.coords && `GPS ${locationText(o.coords)}`, o.coords && mapsLink(o.coords)].filter(Boolean).map(escH).join("<br>");
+  const r = (n, label, v) => `<tr><td class="n">${n}</td><th>${label}</th><td>${v}</td></tr>`;
+  return `<div class="fir">
+  <p class="draft">${L("draft")}</p>
+  <h1>${L("title")}</h1><p class="under">${L("under")}</p>
+  <table>
+    ${r("1.", L("i1"), P)}
+    ${r("2.", L("i2"), laws.length ? `${laws.map(escH).join("<br>")}<br><span class="small">${L("laws_note")}</span>` : P)}
+    ${r("3.", L("i3a"), `${day ? escH(day) + ", " : ""}${blank(o.date, 14)} &nbsp; ${blank(o.time, 10)}`)}
+    ${r("", L("i3b"), P)}
+    ${r("", L("i3c"), P)}
+    ${r("4.", L("i4"), L("written"))}
+    ${r("5.", L("i5a"), P)}
+    ${r("", L("i5b"), place || `${blank("", 40)}<br>${blank("", 40)}`)}
+    ${r("", L("i5c"), blank(f.outsidePs, 30))}
+    ${r("6.", L("i6"), `${L("name")}: ${blank(i.name)}<br>${L("rel")}: ${blank(i.relation)}<br>${L("dob")}: ${blank(i.dob, 12)}<br>${L("nat")}: ${blank(i.nationality || "Indian", 10)}<br>${L("id")}: ${blank("", 18)}<br>${L("occ")}: ${blank(i.occupation)}<br>${L("addr")}: ${blank(i.address, 36)}<br>${L("phone")}: ${blank(i.phone, 14)}`)}
+    ${r("7.", L("i7"), f.accused ? escH(f.accused) : `${blank("", 40)}<br>${blank("", 40)}`)}
+    ${r("8.", L("i8"), f.delay ? escH(f.delay) : blank("", 40))}
+    ${r("9.", L("i9"), f.property ? escH(f.property) : blank("", 40))}
+    ${r("10.", L("i10"), blank(f.value, 14))}
+    ${r("11.", L("i11"), P)}
+  </table>
+  <h2>12. ${L("i12")}</h2>
+  ${f.what ? `<p class="pre">${escH(f.what)}</p>` : `<p class="lines">${"<span></span>".repeat(10)}</p>`}
+  <table>${r("13.", L("i13"), P)}</table>
+  <table class="sign"><tr><td>14. ${L("i14")}<br><br>${blank("", 30)}<br>${blank(now.toLocaleDateString("en-IN"), 12)}</td><td>${L("officer")}<br><br>${blank("", 30)}</td></tr></table>
+  <table>${r("15.", L("i15"), P)}</table>
+  <div class="page2">
+  <h2>${P2.req_h[0]}${k ? ` <span class="loc">/ ${P2.req_h[k]}</span>` : ""}</h2>
+  <p>${P2.req[0]}</p>${k ? `<p>${P2.req[k]}</p>` : ""}
+  ${f.womanSexual ? `<p>${P2.woman[0]}</p>${k ? `<p>${P2.woman[k]}</p>` : ""}` : ""}
+  <div class="rights"><h2>${P2.rights_h[k]}</h2><ul>${P2.rights[k].map((x) => `<li>${x}</li>`).join("")}</ul>
+  <h2>${P2.online_h[k]}</h2><ol>${P2.online[k].map((x) => `<li>${x}</li>`).join("")}</ol>
+  <p class="small">${P2.foot[k]}</p></div></div>
+</div>`;
+}
+
 export const EXAMPLES = [
   {
     id: "uber-driver", label: "Uber driver abused my mother",

@@ -32,6 +32,13 @@
 - **Demo player keeps its shape:** a 16:10 frame on laptops and tablets, a frame that fits the screen on phones, and content that scrolls inside instead of stretching it.
 - **Search and AI assistants:** clearer titles, canonical links, `robots.txt`, `sitemap.xml`, `llms.txt`, structured data (WebApplication, FAQ, breadcrumbs) and a **Questions people ask** section on the home page.
 - **Share preview:** links to Haq now show a picture card (1200×630) with the title and description on WhatsApp, LinkedIn, X and others.
+- **FIR information (PDF), as per law:** the download now follows the police First Information Report form (NCRB IIF-I, under Section 173 BNSS), items 1 to 15, with the informant's details filled and police-only items marked. A last page asks for registration (as a **Zero FIR** if needed), a free copy (173(2)) and a woman officer where the law requires, and lists the person's rights, including the Superintendent of Police route (173(4)).
+- **Digital FIR steps:** in SOS and in the PDF, how to report online (cybercrime.gov.in and 1930, or the state police portal through digitalpolice.gov.in) and the rule to sign within three days (173(1)(ii)).
+- **SOS step 4, "Report it at any police station":** name, phone and what happened, then download the FIR information.
+- **Hindi and Bengali everywhere, offline:** the Report routes, platform rules, laws and notes, scheme details, documents, grievance routes, the FAQ, the banner, SOS and the FIR PDF now come in Hindi and Bengali without any server. Only names, numbers and web addresses stay in English.
+- **How the sample cases were chosen:** a short note on Report.
+- Fix: the radio circle in Schemes answers now sits beside its text, not above it.
+- Fix: on phones, the machine-translation button moved into the ⚙ settings so it no longer covers the banner.
 - No security settings changed.
 
 ## 1.0.0: first stable release (2026-12-04)

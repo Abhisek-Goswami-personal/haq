@@ -1,9 +1,10 @@
 // Haq Report page (v0.4): a step-by-step flow with a live law panel.
 // Nothing typed or added here is stored or sent anywhere.
-import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES } from "./report-engine.js";
+import { buildReport, drafts, lawsFor, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
 import { PLACES } from "./places-in.js";
 import { icon } from "./icons.js";
 import { loadPack, sha256 } from "./common.js";
+import { t, currentLang } from "./i18n.js";
 import { reviewLabel } from "./engine.js";
 
 const PLATFORM_IDS = ["instagram", "facebook", "linkedin", "uber", "rapido", "zomato"];
@@ -353,6 +354,17 @@ function openSos() {
 }
 
 function initSos() {
+  $("sos-fir")?.addEventListener("click", () => {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    $("pack-print").innerHTML = firInformation({
+      informant: { name: $("sos-me-name").value.trim(), phone: $("sos-me-phone").value.trim() },
+      occurrence: { date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`, time: `${pad(now.getHours())}:${pad(now.getMinutes())} (when this was prepared)`, coords: sosBest ? fromPos(sosBest) : null },
+      what: $("sos-what").value.trim(),
+      womanSexual: $("sos-ws").checked,
+    }, now, currentLang());
+    window.print();
+  });
   $("sos-open").addEventListener("click", openSos);
   document.querySelectorAll('a[href="#sos"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openSos(); }));
   $("sos-close").addEventListener("click", () => $("sos").close());
@@ -375,6 +387,7 @@ function initSos() {
     $("form").scrollIntoView({ behavior: "smooth" });
   });
   if (location.hash === "#sos") openSos();
+  addEventListener("hashchange", () => { if (location.hash === "#sos" && !$("sos").open) openSos(); });
 }
 
 // ---------- Urgent help: shown the moment someone turns on danger or injury ----------
@@ -508,7 +521,7 @@ function actionsFor(r, dr) {
   const btns = [];
   if (r.phone) btns.push(tel(r.phone));
   if (r.action === "email" && r.email && draft) btns.push(`<a class="btn primary small" href="${esc(mailtoLink(r.email, draft))}">✉️ Open email, complaint filled in</a>`, copyBtn);
-  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>⬇️ Download complaint (PDF)</button>`, copyBtn);
+  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>⬇️ Download FIR information (PDF)</button>`, copyBtn);
   else if ((r.action === "portal" || r.action === "email") && r.url) btns.push(draft ? `<button type="button" class="btn primary small" data-copy-open="${key}" data-url="${esc(r.url)}">📋 Copy complaint and open the portal</button>` : `<a class="btn primary small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the official page</a>`);
   else if (r.action === "steps") { if (r.url) btns.push(`<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the platform</a>`); btns.push(copyBtn); }
   return btns.filter(Boolean).join(" ");
@@ -533,7 +546,7 @@ function lawSourceName(u) {
 function lawRow(l, on) {
   return `<li><label class="lawpick"><input type="checkbox" data-law="${esc(l.ref)}"${on ? " checked" : ""}>
     <span><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(earlier ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</span></label>
-    ${l.source ? `<p class="src">Source: ${link(l.source, lawSourceName(l.source))}</p>` : ""}</li>`;
+    ${l.source ? `<p class="src">${t("Source:")} ${link(l.source, lawSourceName(l.source))}</p>` : ""}</li>`;
 }
 
 function render({ report, drafts: dr }) {
@@ -542,8 +555,8 @@ function render({ report, drafts: dr }) {
   const more = pack.laws.filter((l) => !matched.has(l.ref));
   const picked = report.laws.filter((l) => last.chosen.has(l.ref)).length;
   const lawPicker = `
-    <div class="lawbar"><p class="small"><strong>Read each law, then tick the ones that fit what happened.</strong> ${picked} of ${report.laws.length} ticked.</p>
-      ${report.laws.length ? `<span class="lawbar-btns"><button type="button" class="btn ghost small" id="laws-all">Select all</button><button type="button" class="btn ghost small" id="laws-none">Clear</button></span>` : ""}</div>
+    <div class="lawbar"><p class="small"><strong>${t("Read each law, then tick the ones that fit what happened.")}</strong> ${picked} / ${report.laws.length} ${t("ticked")}</p>
+      ${report.laws.length ? `<span class="lawbar-btns"><button type="button" class="btn ghost small" id="laws-all">${t("Select all")}</button><button type="button" class="btn ghost small" id="laws-none">${t("Clear")}</button></span>` : ""}</div>
     ${lawItems ? `<ul class="lawlist">${lawItems}</ul>` : "<p>No specific section matched your answers. You can add one below.</p>"}
     ${last.custom.length ? `<ul class="lawlist">${last.custom.map((t, i) => `<li><label class="lawpick"><input type="checkbox" checked data-custom="${i}"><span>${esc(t)} <span class="muted">(added by you)</span></span></label></li>`).join("")}</ul>` : ""}
     <details class="morelaws"><summary>Add other laws (optional)</summary>
@@ -625,10 +638,14 @@ async function copy(text) {
 // ---------- Printing: complaint letter, or evidence pack ----------
 function printComplaint() {
   if (!last) return;
-  const p = last.drafts.police;
-  $("pack-print").innerHTML = `<div class="letter"><p class="pre">${esc(p.body)}</p>
-    ${files.length ? `<h2>Enclosures</h2><ol>${files.map((f) => `<li>${esc(f.name)} <span class="small">(SHA-256 ${f.sha256})</span></li>`).join("")}</ol>` : ""}
-    <p class="small">Prepared with Haq (legal information as per law, not legal advice).</p></div>`;
+  const d = last.details, r = last.report;
+  const laws = chosenLaws().map((l) => (l.custom ? l.title : `${l.ref}${l.old ? ` (earlier ${l.old})` : ""}: ${l.title}`));
+  $("pack-print").innerHTML = firInformation({
+    informant: { name: d.yourName, phone: d.contact },
+    occurrence: { date: d.date, time: d.time, place: d.place, coords: d.coords },
+    accused: d.otherPerson, witnesses: d.witnesses, what: d.whatHappened, laws,
+    womanSexual: r.types.includes("sexual") && r.victims.includes("woman"),
+  }, new Date(), currentLang()) + (files.length ? `<h2>Enclosures</h2><ol>${files.map((f) => `<li>${esc(f.name)} <span class="small">(SHA-256 ${f.sha256})</span></li>`).join("")}</ol>` : "");
   window.print();
 }
 $("print-complaint").addEventListener("click", printComplaint);
@@ -677,3 +694,6 @@ $("dl-html").addEventListener("click", async () => {
 function showError(msg) { $("error").textContent = msg; $("error").hidden = false; }
 
 init();
+
+// Language changed: draw the route again so its labels follow.
+document.addEventListener("haq:lang", () => { if (last) regen(); });

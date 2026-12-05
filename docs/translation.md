@@ -6,9 +6,9 @@ order: 5
 
 Haq works in two layers.
 
-**Built in, offline.** The app's own labels, headings and buttons come in English, Hindi (हिन्दी) and Bengali (বাংলা). Pick a language with the **EN · हि · বা** switch at the top of any page. Nothing is sent anywhere, and the choice is remembered on that device.
+**Built in, offline.** Every page comes in English, Hindi (हिन्दी) and Bengali (বাংলা): the labels and buttons, and also the text the rule packs draw, such as the Report routes, platform rules, law titles and notes, scheme details, documents, how to apply and grievance routes. Names, phone numbers and web addresses stay as they are, and what you type is never changed. Pick a language with the **EN · हि · বা** switch at the top of any page. Nothing is sent anywhere, and the choice is remembered on that device.
 
-**Machine translation, optional.** Rule packs, routes and scheme details are written in English. To read a whole page in another language, press **Translate the whole page** (it appears once you pick Hindi or Bengali; the server is set under the ⚙ settings button). Haq sends the page's text to a [LibreTranslate](https://libretranslate.com/) server and shows the result.
+**Machine translation, optional.** For another language, or to check a page with a second translation, press **Translate the whole page** (it appears once you pick Hindi or Bengali; the server is set under the ⚙ settings button). Haq sends the page's text to a [LibreTranslate](https://libretranslate.com/) server and shows the result.
 
 ## What is and isn't sent
 
@@ -25,6 +25,12 @@ LibreTranslate is free and open source. You can:
 - **Use libretranslate.com**, which needs an API key.
 
 The hosted Haq only allows `https://libretranslate.com`, so that every connection is encrypted. To use another server, such as a LibreTranslate on your own computer (`http://localhost:5000`) or your own `https://` server, add it to `connect-src` in `app/_headers` and in the `<meta>` tag of each page, then run or deploy your own copy of Haq.
+
+## How the built-in translation works
+
+- Fixed page text uses `data-i18n` keys with Hindi and Bengali in `app/i18n.js`.
+- Text that scripts draw is looked up by its English wording in `app/i18n-text.js` (and in each scheme pack's `i18n` block). A small observer swaps any text that matches, including text that appears later, and puts the English back when English is chosen. Typed text, `textarea`, `pre` and the printable FIR are never touched.
+- The FIR information PDF is bilingual: every item label is in English with the chosen language beside it, the request to the officer is in English with a translation, and the rights and digital FIR steps are in the chosen language.
 
 ## Coming next
 

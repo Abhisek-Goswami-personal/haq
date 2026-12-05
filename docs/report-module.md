@@ -71,10 +71,23 @@ A red **Is it happening right now?** card sits at the top of the Report page, an
 1. **Call 112 now** opens the phone's dialler with 112 ready. The screen also mentions that on many smartphones, pressing the power button 3 times quickly starts a 112 panic call.
 2. **Share where you are.** Only after the person taps **Yes, use my location** does Haq read the GPS. It shows the position in large numbers to read out to the 112 operator, updates while the screen is open, and keeps a location record for the report.
 3. **Tell someone you trust.** The person types a name and phone number. **Call**, **Text my location** (SMS), **WhatsApp** and **Share** open the phone's own apps with the message ready, including a Google Maps link to the live location if shared. The person presses send. The contact is remembered on the phone only if they tick **Remember this contact on this phone**.
-4. **More help:** women 181, children 1098, ambulance 108, and a short safety tip.
-5. **Be ready next time:** a recommendation to install the Government of India's free **112 India** app, which can send automatic alerts with location to the control room and saved contacts (for example after pressing the power button 3 times). Haq is not connected to it.
+4. **Report it at any police station.** The person can add their name, phone and what happened, and **Download FIR information (PDF)**. See *FIR information (PDF)* below.
+5. **More help:** women 181, children 1098, ambulance 108, and a short safety tip.
+6. **Be ready next time:** a recommendation to install the Government of India's free **112 India** app, which can send automatic alerts with location to the control room and saved contacts (for example after pressing the power button 3 times). Haq is not connected to it.
 
 **I'm safe now: record what happened** closes the screen and starts the report, with the location already recorded. Haq never calls or messages anyone by itself: websites can't, and Haq wouldn't without the person's tap.
+
+## FIR information (PDF)
+
+**Download FIR information (PDF)** (on the route page and in SOS step 4) prints the informant's draft on the layout of the police **First Information Report** form (NCRB Integrated Investigation Form-I, "Under Section 173 B.N.S.S."), items 1 to 15. Haq fills what the informant knows: date, day and time, place with GPS and a Maps link, the informant's name and phone, the suggested laws (marked as suggestions; the police decide the sections) and the information itself (item 12). Items only the police fill, such as the FIR number, General Diary reference and action taken, are marked **For police**. It becomes an FIR only when the police register it.
+
+Every label is in English, with Hindi or Bengali beside it when that language is chosen. A last page, in the chosen language, holds:
+
+- a request to register it under Section 173(1) BNSS, as a **Zero FIR** if the place is outside the station's limits, with a free copy under Section 173(2), and a woman officer for a sexual offence against a woman (proviso to 173(1));
+- the person's rights, including writing to the **Superintendent of Police** by post if the police refuse (Section 173(4)), then the Magistrate;
+- **Report it online (digital FIR)**: cybercrime.gov.in (and 1930 for money fraud) for online offences; otherwise digitalpolice.gov.in → the state police citizen portal; note the complaint number; **sign within three days** (Section 173(1)(ii)); ask for the free copy.
+
+Sources: [BNSS 2023, Section 173](https://www.indiacode.nic.in/handle/123456789/20099), [Digital Police Portal](https://digitalpolice.gov.in/), [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/).
 
 ## Urgent help
 

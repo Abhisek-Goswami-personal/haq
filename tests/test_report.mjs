@@ -162,6 +162,20 @@ test("drafts use only the laws the person chose, plus their own", () => {
   if (!/The person affected: A 74-year-old man/.test(d.police.body)) throw new Error("affected missing");
 });
 
+// Written information for an FIR follows Section 173 BNSS and the FIR form's order.
+{
+  const { firInformation } = await import("../app/report-engine.js");
+  const h = firInformation({ informant: { name: "Asha <b>" }, occurrence: { date: "2026-12-05" }, laws: ["BNS 351: Criminal intimidation"], what: "He threatened me.", womanSexual: true });
+  for (const must of ["Section 173(1)", "Zero FIR", "173(2)", "173(4)", "<b>three days</b>", "For police", "FIRST INFORMATION REPORT", "Section 173 B.N.S.S.", "12.", "First Information contents", "Reasons for delay", "Inquest", "digitalpolice.gov.in", "cybercrime.gov.in", "Informant's draft", "woman police officer", "BNS 351"]) {
+    if (!h.includes(must)) throw new Error("FIR information is missing: " + must);
+  }
+  if (h.includes("Asha <b>") || !h.includes("Asha &lt;b&gt;")) throw new Error("FIR information must escape what people type");
+  const plain = firInformation({});
+  if (!firInformation({}, new Date(), "hi").includes("प्रथम सूचना रिपोर्ट")) throw new Error("FIR labels should add Hindi when Hindi is chosen");
+  if (plain.includes("woman police officer</p>")) throw new Error("Woman-officer request should appear only when chosen");
+  console.log("ok - FIR information (Section 173 BNSS)");
+}
+
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll report tests passed.");
 process.exit(failed ? 1 : 0);
 
@@ -184,3 +198,4 @@ process.exit(failed ? 1 : 0);
   if (!n.includes("call 112") || n.includes("maps.google")) throw new Error("SOS message without location: " + n);
   console.log("ok - SOS message");
 }
+
