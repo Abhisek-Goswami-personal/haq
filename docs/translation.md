@@ -6,9 +6,9 @@ order: 5
 
 Haq works in two layers.
 
-**Built in, offline.** The app's own labels, headings and buttons come in English, Hindi (हिन्दी) and Bengali (বাংলা). Pick a language from the **Language** menu at the top of any page. Nothing is sent anywhere, and the choice is remembered on that device.
+**Built in, offline.** The app's own labels, headings and buttons come in English, Hindi (हिन्दी) and Bengali (বাংলা). Pick a language with the **EN · हि · বা** switch at the top of any page. Nothing is sent anywhere, and the choice is remembered on that device.
 
-**Machine translation, optional.** Rule packs, routes and scheme details are written in English. To read a whole page in another language, press **Translate the whole page**. Haq sends the page's text to a [LibreTranslate](https://libretranslate.com/) server and shows the result.
+**Machine translation, optional.** Rule packs, routes and scheme details are written in English. To read a whole page in another language, press **Translate the whole page** (it appears once you pick Hindi or Bengali; the server is set under the ⚙ settings button). Haq sends the page's text to a [LibreTranslate](https://libretranslate.com/) server and shows the result.
 
 ## What is and isn't sent
 

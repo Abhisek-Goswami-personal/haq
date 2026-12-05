@@ -35,7 +35,7 @@ Every answer can be skipped. Answers stay on the device.
 
 Since 25 May 2026, the transgender certificate is issued after a medical board's recommendation, and the law covers a narrower group of people; Haq notes this on each card. There are no central schemes only for lesbian, gay or bisexual people, so Haq points to myScheme for state schemes.
 
-**Try an example** fills in a sample person (a delivery worker, a farmer, a new mother, a transgender student, a senior citizen, a salaried taxpayer), and a live counter shows how many schemes fit as you answer.
+**Try a sample person** fills in a sample person (a delivery worker, a farmer, a new mother, a transgender student, a senior citizen, a salaried taxpayer), and a live counter shows how many schemes fit as you answer.
 
 Every scheme links to its official page and lists the documents to keep ready. For state schemes, Haq links to [myScheme](https://www.myscheme.gov.in/), the government's catalogue of central and state schemes.
 
