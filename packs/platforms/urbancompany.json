@@ -8,7 +8,7 @@
   "intermediary": false,
   "ecommerce": true,
   "in_person": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -23,7 +23,7 @@
     },
     {
       "title": "Consumer Protection (E-Commerce) Rules, 2020: grievance officer duties (Lok Sabha answer)",
-      "url": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+      "url": "https://eparlib.sansad.in/bitstream/123456789/1468044/1/AU2383.pdf"
     }
   ],
   "watch": [
@@ -40,7 +40,7 @@
       "id": "URC-02",
       "title": "Urban Company must have a grievance officer",
       "text": "As an e-commerce platform, Urban Company must publish a grievance officer for India who acknowledges complaints within 48 hours and resolves them within one month.",
-      "source": "https://eparlib.nic.in/bitstream/123456789/1468044/1/AU2383.pdf"
+      "source": "https://eparlib.sansad.in/bitstream/123456789/1468044/1/AU2383.pdf"
     }
   ],
   "report": {
