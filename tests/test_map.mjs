@@ -1,6 +1,6 @@
 // Compliance map: the right laws and standards for an industry and region.
 import { readFileSync } from "node:fs";
-import { mapFor, mapMarkdown } from "../app/map-engine.js";
+import { guessHome, mapFor, mapMarkdown, notesFor, regionsFor, whyFor } from "../app/map-engine.js";
 
 const pack = JSON.parse(readFileSync(new URL("../packs/map/world.json", import.meta.url), "utf8"));
 let failed = 0;
@@ -54,14 +54,52 @@ test("checklist download: ticks, sources and the disclaimer", () => {
   if (!/not legal advice/.test(md)) throw new Error("disclaimer missing");
   if (!md.includes("CERT-In 6 hours")) throw new Error("reporting clocks missing");
 });
-test("every entry and checklist line has Hindi and Bengali", () => {
+test("every entry and checklist line is in all six languages", () => {
   const need = new Set([...pack.items.flatMap((x) => [x.name, x.what, x.applies, x.dates].filter(Boolean)),
     ...pack.industries.map((x) => x.label), ...pack.regions.map((x) => x.label), pack.other_note,
+    ...pack.regions.map((x) => x.client_note), ...(pack.rules || []).map((x) => x.text),
     ...pack.checklist.flatMap((g) => [g.title, ...g.items])]);
-  for (const lang of ["hi", "bn"]) {
+  for (const lang of ["hi", "bn", "es", "fr", "de"]) {
     const miss = [...need].filter((s) => !pack.i18n?.[lang]?.[s]);
     if (miss.length) throw new Error(`${lang}: ${miss.length} missing, e.g. ${miss[0]}`);
   }
+});
+
+test("company in India with clients in the EU and UK: both sets of laws, and the outsourcing carve-out", () => {
+  const reg = regionsFor("in", ["eu", "uk"]);
+  const r = mapFor(pack, ["tech"], reg), l = r.laws.map((x) => x.id);
+  for (const id of ["in-dpdp", "in-certin", "eu-gdpr", "uk-gdpr"]) has(l, id, "IN+EU+UK");
+  if (whyFor(r.laws.find((x) => x.id === "eu-gdpr"), "in") !== "clients") throw new Error("GDPR should be listed for the clients");
+  if (whyFor(r.laws.find((x) => x.id === "in-dpdp"), "in") !== "home") throw new Error("DPDP should be listed for the company");
+  const n = notesFor(pack, "in", ["eu", "uk"]);
+  if (!n.some((x) => x.rule === "in-outsourcing" && x.item === "in-dpdp" && /17\(1\)\(d\)/.test(x.text))) throw new Error("outsourcing rule missing");
+  if (!n.some((x) => /Article 3\(2\)/.test(x.text))) throw new Error("GDPR reach note missing");
+});
+test("same region twice changes nothing: an EU company with EU clients is the same as EU alone", () => {
+  if (JSON.stringify(regionsFor("eu", ["eu"])) !== JSON.stringify(["eu"])) throw new Error("not deduplicated");
+  if (notesFor(pack, "eu", ["eu"]).length) throw new Error("no notes expected");
+  if (notesFor(pack, "in", []).length) throw new Error("India only: no notes expected");
+  const a = ids(mapFor(pack, ["finance"], regionsFor("eu", ["eu"]))), b = ids(mapFor(pack, ["finance"], ["eu"]));
+  if (a.join() !== b.join()) throw new Error("different results");
+});
+test("company outside India with clients in India: DPDP listed for the clients, no carve-out", () => {
+  const r = mapFor(pack, ["tech"], regionsFor("us", ["in"]));
+  if (whyFor(r.laws.find((x) => x.id === "in-dpdp"), "us") !== "clients") throw new Error("DPDP should be listed for the clients");
+  const n = notesFor(pack, "us", ["in"]);
+  if (n.some((x) => x.rule) || !n.some((x) => /Section 3/.test(x.text))) throw new Error(JSON.stringify(n));
+});
+test("all regions: every region's laws, every reach note", () => {
+  const all = pack.regions.map((r) => r.id);
+  const n = notesFor(pack, "in", all);
+  if (n.length !== 5) throw new Error(`${n.length} notes`); // other, eu, uk, us, outsourcing
+});
+test("time zone gives a first guess at the company's region", () => {
+  const cases = { "Asia/Kolkata": "in", "Asia/Calcutta": "in", "Europe/Berlin": "eu", "Europe/Dublin": "eu", "Europe/London": "uk", "America/New_York": "us", "America/Indiana/Indianapolis": "us", "Pacific/Honolulu": "us", "Europe/Zurich": "other", "Asia/Tokyo": "other", "": "in" };
+  for (const [tz, want] of Object.entries(cases)) if (guessHome(tz) !== want) throw new Error(`${tz}: ${guessHome(tz)}`);
+});
+test("download names the company's region, the clients and why", () => {
+  const md = mapMarkdown(pack, { industries: ["tech"], home: "in", clients: ["eu"] });
+  for (const s of ["Your company is based in: India", "Your clients or users are in: European Union", "Section 17(1)(d)", "Where your clients are"]) if (!md.includes(s)) throw new Error(`missing: ${s}`);
 });
 
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll map tests passed.");

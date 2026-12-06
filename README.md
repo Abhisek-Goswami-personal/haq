@@ -40,7 +40,7 @@ python3 -m haq check examples/sample-privacy-notice.md
 | [Install and use](docs/install.md) | Browser, offline, home screen, command line |
 | [Report module](docs/report-module.md) | The incident flow, escalation ladder, laws covered, evidence |
 | [Benefits module](docs/benefits.md) | Government schemes, eligibility rules, adding a scheme |
-| [Languages and translation](docs/translation.md) | Hindi and Bengali labels, optional LibreTranslate |
+| [Languages and translation](docs/translation.md) | Hindi, Bengali, Spanish, French and German built in, optional LibreTranslate |
 | [Privacy notice](PRIVACY.md) | Haq collects no personal data; checked 19 of 19 with its own checker |
 | [Integration guide](docs/integration.md) | Links, CI checks, the JavaScript engines, your own packs, self-hosting |
 | [Rule packs and reviews](docs/rule-packs.md) | Pack format, the review field, how packs stay up to date |

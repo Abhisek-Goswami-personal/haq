@@ -1,9 +1,13 @@
 import { TEXT } from "./i18n-text.js";
+import ES from "./i18n-es.js";
+import FR from "./i18n-fr.js";
+import DE from "./i18n-de.js";
 
 // Haq languages.
 //
-// 1. Built in, offline: the app's own labels in English, Hindi and Bengali
-//    (elements marked data-i18n). Nothing is sent anywhere.
+// 1. Built in, offline: the app's own labels in English, Hindi, Bengali, Spanish,
+//    French and German (elements marked data-i18n, and text looked up by its
+//    English in i18n-text.js and i18n-es/fr/de.js). Nothing is sent anywhere.
 // 2. Optional machine translation of everything else on the page, through a
 //    LibreTranslate server you choose (free and open source; you can run your
 //    own). Only the page's text is sent, never your typed details, drafts or
@@ -59,7 +63,7 @@ const STRINGS = {
     "faq.q7": "क्या हक़ कानूनी सलाह है?",
     "faq.a7": "नहीं। हक़ बताता है कि कानून क्या कहता है और कहाँ जाएँ, पर अपराध हुआ या नहीं, यह सिर्फ़ पुलिस और अदालत तय करते हैं। भारत में मुफ़्त कानूनी सलाह के लिए NALSA हेल्पलाइन 15100 पर कॉल करें।",
     "faq.q8": "हक़ किन भाषाओं में है?",
-    "faq.a8": "अंग्रेज़ी, हिंदी और बांग्ला। किसी भी पेज के ऊपर EN · हि · বা स्विच का इस्तेमाल करें।",
+    "faq.a8": "अंग्रेज़ी, हिंदी, बांग्ला, स्पेनिश, फ़्रेंच और जर्मन। किसी भी पेज के ऊपर भाषा स्विच का इस्तेमाल करें।",
     "sos.title": "आप अकेले नहीं हैं। चलिए, आपको मदद दिलाते हैं।",
     "sos.call": "अभी 112 पर कॉल करें",
     "sos.callnote": "आपके फ़ोन का डायलर 112 के साथ खुलता है। आपके टैप के बिना हक़ किसी को कॉल या संदेश नहीं कर सकता। सुझाव: कई स्मार्टफ़ोन में पावर बटन जल्दी-जल्दी 3 बार दबाने से 112 पैनिक कॉल शुरू हो जाती है।",
@@ -125,7 +129,7 @@ const STRINGS = {
     "lang.save": "सहेजें",
     "lang.help.btn": "अनुवाद कैसे होता है",
     "lang.help.title": "हक़ को अपनी भाषा में पढ़ें",
-    "lang.help.builtin": "हिंदी और बांग्ला पहले से मौजूद हैं। ऊपर हि या বা दबाएँ। यह बिना इंटरनेट के भी चलता है, और कुछ भी कहीं नहीं भेजा जाता।",
+    "lang.help.builtin": "हिंदी, बांग्ला, स्पेनिश, फ़्रेंच और जर्मन पहले से मौजूद हैं। ऊपर भाषा स्विच से चुनें। यह बिना इंटरनेट के भी चलता है, और कुछ भी कहीं नहीं भेजा जाता।",
     "lang.help.other": "कोई और भाषा? सबसे आसान तरीका है आपके फ़ोन या ब्राउज़र का अपना Translate:",
     "lang.help.chromephone": "फ़ोन पर Chrome: ऊपर दाईं ओर ⋮ दबाएँ, फिर Translate, और अपनी भाषा चुनें।",
     "lang.help.chromepc": "कंप्यूटर पर Chrome या Edge: पेज पर राइट-क्लिक करें और Translate चुनें।",
@@ -163,7 +167,7 @@ const STRINGS = {
     "home.community.text": "GitHub Discussions पर सवाल पूछें, कोई कानून, प्लेटफ़ॉर्म या योजना सुझाएँ, ग़लती बताएँ, या नियम पैक जाँचने में मदद करें।",
     "community.lede": "हक़ मुफ़्त है, इसे अभिषेक गोस्वामी ने बनाया है, और यह आपके सुझावों से बढ़ता है। सवाल पूछें, कोई कानून, प्लेटफ़ॉर्म या योजना सुझाएँ, ग़लती बताएँ, अनुवाद करें, या नियम पैक जाँचें। हर बातचीत GitHub Discussions पर सबके लिए खुली है, ताकि अगले व्यक्ति को भी जवाब मिले।",
     "faq.g1.q": "क्या हक़ के लिए इंटरनेट चाहिए?",
-    "faq.g1.a": "सिर्फ़ पहली बार। उसके बाद हक़ बिना इंटरनेट के चलता है, हिंदी और बांग्ला भी। कॉल, ईमेल और सरकारी वेबसाइटों के लिए हमेशा की तरह फ़ोन का नेटवर्क चाहिए।",
+    "faq.g1.a": "सिर्फ़ पहली बार। उसके बाद हक़ बिना इंटरनेट के चलता है, अपनी सभी भाषाओं में। कॉल, ईमेल और सरकारी वेबसाइटों के लिए हमेशा की तरह फ़ोन का नेटवर्क चाहिए।",
     "faq.g2.q": "क्या हक़ को फ़ोन पर ऐप की तरह जोड़ सकते हैं?",
     "faq.g2.a": "हाँ। Chrome में ⋮ दबाएँ, फिर Add to Home screen। iPhone पर Safari में Share बटन दबाएँ, फिर Add to Home Screen। ऐप स्टोर से कुछ डाउनलोड नहीं करना।",
     "faq.g3.q": "कानून और संपर्क कितने ताज़ा हैं?",
@@ -173,7 +177,7 @@ const STRINGS = {
     "faq.g5.q": "क्या मैं हक़ किसी और के लिए, जैसे दोस्त या माता-पिता के लिए, इस्तेमाल कर सकता/सकती हूँ?",
     "faq.g5.a": "हाँ। आप किसी और के साथ हुई घटना की शिकायत कर सकते हैं और परिवार के सदस्य के लिए योजनाएँ देख सकते हैं। हो सके तो पहले उनसे पूछें, और भेजने का फ़ैसला उन्हें करने दें।",
     "faq.g6.q": "डार्क मोड या दूसरी भाषा कैसे चुनें?",
-    "faq.g6.a": "किसी भी पेज के ऊपर के बटन इस्तेमाल करें: भाषा के लिए EN, हि या বা, लाइट या डार्क के लिए ☀, और किसी और भाषा में पढ़ने का तरीका जानने के लिए i।",
+    "faq.g6.a": "किसी भी पेज के ऊपर के बटन इस्तेमाल करें: भाषा स्विच (EN, हि, বা, ES, FR या DE), लाइट या डार्क के लिए ☀, और किसी और भाषा में पढ़ने का तरीका जानने के लिए i।",
     "faq.general.title": "सामान्य सवाल",
     "welcome.title": "हक़ में आपका स्वागत है",
     "welcome.tag": "आपका डेटा, आपके अधिकार",
@@ -232,7 +236,7 @@ const STRINGS = {
     "faq.community.q2": "किसी कानून या संपर्क में ग़लती कैसे बताऊँ?",
     "faq.community.a2": "किसी भी पेज के नीचे \"समस्या बताएँ\" इस्तेमाल करें, या कम्युनिटी में पोस्ट करें।",
     "faq.community.q3": "क्या मैं हक़ के अनुवाद में मदद कर सकता/सकती हूँ?",
-    "faq.community.a3": "हाँ। और भारतीय भाषाओं में अनुवाद का स्वागत है। कम्युनिटी में नमस्ते कहें।",
+    "faq.community.a3": "हाँ। और भाषाओं में अनुवाद का स्वागत है। कम्युनिटी में नमस्ते कहें।",
     "foot.issue": "समस्या बताएँ",
     "foot.issue.t": "कुछ काम नहीं कर रहा? GitHub पर बताएँ।",
     "foot.trouble": "दिक़्क़त हो रही है?",
@@ -359,7 +363,7 @@ const STRINGS = {
     "faq.q7": "হক কি আইনি পরামর্শ?",
     "faq.a7": "না। হক জানায় আইন কী বলে আর কোথায় যাবেন, কিন্তু অপরাধ হয়েছে কি না তা শুধু পুলিশ ও আদালত ঠিক করে। ভারতে বিনামূল্যে আইনি পরামর্শের জন্য NALSA হেল্পলাইন 15100-এ ফোন করুন।",
     "faq.q8": "হক কোন কোন ভাষায় আছে?",
-    "faq.a8": "ইংরেজি, হিন্দি ও বাংলা। যে কোনও পাতার ওপরে EN · हि · বা সুইচ ব্যবহার করুন।",
+    "faq.a8": "ইংরেজি, হিন্দি, বাংলা, স্প্যানিশ, ফরাসি ও জার্মান। যে কোনও পাতার ওপরে ভাষা সুইচ ব্যবহার করুন।",
     "sos.title": "আপনি একা নন। চলুন, আপনাকে সাহায্য পাইয়ে দিই।",
     "sos.call": "এখনই 112-এ ফোন করুন",
     "sos.callnote": "আপনার ফোনের ডায়ালার 112 সহ খোলে। আপনার ট্যাপ ছাড়া হক কাউকে ফোন বা বার্তা পাঠাতে পারে না। পরামর্শ: অনেক স্মার্টফোনে পাওয়ার বোতাম তাড়াতাড়ি 3 বার চাপলে 112 প্যানিক কল শুরু হয়।",
@@ -425,7 +429,7 @@ const STRINGS = {
     "lang.save": "সেভ করুন",
     "lang.help.btn": "অনুবাদ কীভাবে হয়",
     "lang.help.title": "হক নিজের ভাষায় পড়ুন",
-    "lang.help.builtin": "হিন্দি আর বাংলা আগে থেকেই আছে। ওপরে हि বা বা চাপুন। ইন্টারনেট ছাড়াও চলে, আর কিছুই কোথাও পাঠানো হয় না।",
+    "lang.help.builtin": "হিন্দি, বাংলা, স্প্যানিশ, ফরাসি আর জার্মান আগে থেকেই আছে। ওপরের ভাষা সুইচ থেকে বেছে নিন। ইন্টারনেট ছাড়াও চলে, আর কিছুই কোথাও পাঠানো হয় না।",
     "lang.help.other": "অন্য ভাষা? সবচেয়ে সহজ উপায় হল আপনার ফোন বা ব্রাউজারের নিজের Translate:",
     "lang.help.chromephone": "ফোনে Chrome: ওপরে ডান দিকে ⋮ চাপুন, তারপর Translate, আর আপনার ভাষা বাছুন।",
     "lang.help.chromepc": "কম্পিউটারে Chrome বা Edge: পাতায় রাইট-ক্লিক করে Translate বাছুন।",
@@ -463,7 +467,7 @@ const STRINGS = {
     "home.community.text": "GitHub Discussions-এ প্রশ্ন করুন, কোনও আইন, প্ল্যাটফর্ম বা প্রকল্প সুপারিশ করুন, ভুল জানান, বা নিয়ম প্যাক যাচাইয়ে সাহায্য করুন।",
     "community.lede": "হক বিনামূল্যে, বানিয়েছেন অভিষেক গোস্বামী, আর এটি আপনার ভাবনায় বেড়ে ওঠে। প্রশ্ন করুন, কোনও আইন, প্ল্যাটফর্ম বা প্রকল্প সুপারিশ করুন, ভুল ধরিয়ে দিন, অনুবাদ করুন, বা নিয়ম প্যাক যাচাই করুন। প্রতিটি আলোচনা GitHub Discussions-এ সবার জন্য খোলা, যাতে পরের মানুষও উত্তর পান।",
     "faq.g1.q": "হক ব্যবহার করতে কি ইন্টারনেট লাগে?",
-    "faq.g1.a": "শুধু প্রথমবার। তারপর হক ইন্টারনেট ছাড়াই চলে, হিন্দি আর বাংলাও। কল, ইমেল আর সরকারি ওয়েবসাইটের জন্য বরাবরের মতো ফোনের নেটওয়ার্ক লাগে।",
+    "faq.g1.a": "শুধু প্রথমবার। তারপর হক ইন্টারনেট ছাড়াই চলে, তার সব ভাষায়। কল, ইমেল আর সরকারি ওয়েবসাইটের জন্য বরাবরের মতো ফোনের নেটওয়ার্ক লাগে।",
     "faq.g2.q": "হক কি ফোনে অ্যাপের মতো রাখা যায়?",
     "faq.g2.a": "হ্যাঁ। Chrome-এ ⋮ চাপুন, তারপর Add to Home screen। iPhone-এ Safari-তে Share বোতাম চাপুন, তারপর Add to Home Screen। অ্যাপ স্টোর থেকে কিছু ডাউনলোড করতে হয় না।",
     "faq.g3.q": "আইন আর যোগাযোগ কতটা হালনাগাদ?",
@@ -473,7 +477,7 @@ const STRINGS = {
     "faq.g5.q": "আমি কি অন্য কারও জন্য, যেমন বন্ধু বা বাবা-মায়ের জন্য, হক ব্যবহার করতে পারি?",
     "faq.g5.a": "হ্যাঁ। অন্য কারও সঙ্গে যা ঘটেছে তার রিপোর্ট করতে পারেন, আর পরিবারের কারও জন্য প্রকল্প দেখতে পারেন। পারলে আগে তাঁদের জিজ্ঞেস করুন, আর কী পাঠাবেন তা তাঁদেরই ঠিক করতে দিন।",
     "faq.g6.q": "ডার্ক মোড বা অন্য ভাষা কীভাবে বাছব?",
-    "faq.g6.a": "যে কোনও পাতার ওপরের বোতাম ব্যবহার করুন: ভাষার জন্য EN, हि বা বা, লাইট বা ডার্কের জন্য ☀, আর অন্য ভাষায় পড়ার উপায় জানতে i।",
+    "faq.g6.a": "যে কোনও পাতার ওপরের বোতাম ব্যবহার করুন: ভাষা সুইচ (EN, हि, বা, ES, FR বা DE), লাইট বা ডার্কের জন্য ☀, আর অন্য ভাষায় পড়ার উপায় জানতে i।",
     "faq.general.title": "সাধারণ প্রশ্ন",
     "welcome.title": "হক-এ আপনাকে স্বাগত",
     "welcome.tag": "আপনার তথ্য, আপনার অধিকার",
@@ -532,7 +536,7 @@ const STRINGS = {
     "faq.community.q2": "কোনও আইন বা যোগাযোগে ভুল কীভাবে জানাব?",
     "faq.community.a2": "যে কোনও পাতার নিচে \"সমস্যা জানান\" ব্যবহার করুন, বা কমিউনিটিতে পোস্ট করুন।",
     "faq.community.q3": "আমি কি হক-এর অনুবাদে সাহায্য করতে পারি?",
-    "faq.community.a3": "হ্যাঁ। আরও ভারতীয় ভাষায় অনুবাদ স্বাগত। কমিউনিটিতে এসে নমস্কার জানান।",
+    "faq.community.a3": "হ্যাঁ। আরও ভাষায় অনুবাদ স্বাগত। কমিউনিটিতে এসে নমস্কার জানান।",
     "foot.issue": "সমস্যা জানান",
     "foot.issue.t": "কিছু কাজ করছে না? GitHub-এ জানান।",
     "foot.trouble": "অসুবিধা হচ্ছে?",
@@ -612,7 +616,13 @@ const STRINGS = {
   }
 };
 
-const LANGS = [["en", "English"], ["hi", "हिन्दी"], ["bn", "বাংলা"]];
+STRINGS.es = ES.strings;
+STRINGS.fr = FR.strings;
+STRINGS.de = DE.strings;
+
+const LANGS = [["en", "English"], ["hi", "हिन्दी"], ["bn", "বাংলা"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"]];
+export const LANG_CODES = LANGS.map(([id]) => id);
+const SHORT = { en: "EN", hi: "हि", bn: "বা", es: "ES", fr: "FR", de: "DE" };
 const DEFAULT_SERVER = "https://libretranslate.com";
 
 // Light, optional per-browser memory; the app works the same without it.
@@ -640,41 +650,41 @@ export const t = (en, extra) => (currentLang() !== "en" && (own(extra?.[currentL
 const pageOriginal = new Map(); // text node or element -> English
 const NO = "script,style,textarea,pre,code,input,#pack-print,.notranslate,[data-i18n]";
 const PACKLINE = /^Rule pack: (.*), (v[\d.]+), (community draft|verified)\. Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)\.$/;
-const PACKLINE_T = { hi: "नियम पैक: $1, $2, $3। आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $4)।", bn: "নিয়ম প্যাক: $1, $2, $3। সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $4)।" };
+const PACKLINE_T = { es: "Paquete de reglas: $1, $2, $3. Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $4).", fr: "Paquet de règles : $1, $2, $3. Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $4).", de: "Regelpaket: $1, $2, $3. Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $4).", hi: "नियम पैक: $1, $2, $3। आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $4)।", bn: "নিয়ম প্যাক: $1, $2, $3। সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $4)।" };
 // Route titles that carry any app's name, so apps outside the full list read well too.
 // $1, $2… are filled with the matching part, itself translated when the dictionary knows it.
 const NAMED = [
-  [/^Report it on (.+)$/, { hi: "$1 पर रिपोर्ट करें", bn: "$1-এ রিপোর্ট করুন" }],
-  [/^Escalate to (.+)'s grievance officer$/, { hi: "$1 के शिकायत अधिकारी तक ले जाएँ", bn: "$1-এর অভিযোগ অফিসারের কাছে নিয়ে যান" }],
-  [/^Step (\d+) of (\d+)$/, { hi: "चरण $1 / $2", bn: "ধাপ $1 / $2" }],
-  [/^On an app: (.+)$/, { hi: "ऐप पर: $1", bn: "অ্যাপে: $1" }],
-  [/^(.+): (yes|no)$/, { hi: "$1: $2", bn: "$1: $2" }],
-  [/^and (\d+) more$/, { hi: "और $1", bn: "আরও $1টি" }],
-  [/^(\d+) may fit$/, { hi: "$1 मिल सकती हैं", bn: "$1টি পেতে পারেন" }],
-  [/^(\d+) worth checking$/, { hi: "$1 जाँचने लायक", bn: "$1টি যাচাই করার মতো" }],
-  [/^(\d+) don't fit$/, { hi: "$1 नहीं मिलतीं", bn: "$1টি মেলে না" }],
-  [/^(\d+) of (\d+) done$/, { hi: "$2 में से $1 पूरे", bn: "$2টির মধ্যে $1টি হয়েছে" }],
-  [/^(\d+) of (\d+) covered$/, { hi: "$2 में से $1 पूरे", bn: "$2টির মধ্যে $1টি আছে" }],
-  [/^(\d+) covered$/, { hi: "$1 पूरे", bn: "$1টি আছে" }],
-  [/^(\d+) partly$/, { hi: "$1 आंशिक", bn: "$1টি আংশিক" }],
-  [/^(\d+) missing$/, { hi: "$1 छूटे हुए", bn: "$1টি নেই" }],
-  [/^(\d+) may not apply$/, { hi: "$1 शायद लागू नहीं", bn: "$1টি হয়তো প্রযোজ্য নয়" }],
-  [/^(\d+) of (\d+) laws and (\d+) routes match\.$/, { hi: "$2 में से $1 कानून और $3 रास्ते मेल खाते हैं।", bn: "$2টির মধ্যে $1টি আইন আর $3টি পথ মেলে।" }],
-  [/^Haq checked (\d+) central schemes against these answers\.$/, { hi: "हक़ ने इन जवाबों पर $1 केंद्रीय योजनाएँ जाँचीं।", bn: "হক এই উত্তরগুলো দিয়ে $1টি কেন্দ্রীয় প্রকল্প যাচাই করেছে।" }],
-  [/^For (.+), keep ready:$/, { hi: "$1 के लिए तैयार रखें:", bn: "$1-এর জন্য তৈরি রাখুন:" }],
-  [/^Example of a reason: (.+?): (.+)$/, { hi: "वजह का एक उदाहरण: $1: $2", bn: "কারণের একটি উদাহরণ: $1: $2" }],
-  [/^Haq shows official deadlines too, for example: (.+)$/, { hi: "हक़ आधिकारिक समय-सीमा भी दिखाता है, जैसे: $1", bn: "হক সরকারি সময়সীমাও দেখায়, যেমন: $1" }],
-  [/^Matched sentence, as evidence: (.+)$/, { hi: "मिला हुआ वाक्य, सबूत के तौर पर: $1", bn: "মিলে যাওয়া বাক্য, প্রমাণ হিসেবে: $1" }],
-  [/^Complaints ready for (.+), its grievance officer, the police and free legal aid\.$/, { hi: "$1, उसके शिकायत अधिकारी, पुलिस और मुफ़्त कानूनी मदद के लिए शिकायतें तैयार हैं।", bn: "$1, তার অভিযোগ অফিসার, পুলিশ আর বিনামূল্যে আইনি সাহায্যের জন্য অভিযোগ তৈরি।" }],
-  [/^₹([\d,]+) a month$/, { hi: "₹$1 महीना", bn: "মাসে ₹$1" }],
-  [/^Haq (\S+) · (\d+) rule packs · rules last reviewed ([\d-]+) · each pack checked against its SHA-256 fingerprint\.$/, { hi: "हक़ $1 · $2 नियम पैक · नियम आख़िरी बार जाँचे गए $3 · हर पैक उसके SHA-256 फ़िंगरप्रिंट से जाँचा गया।", bn: "হক $1 · $2টি নিয়ম প্যাক · নিয়ম শেষ যাচাই $3 · প্রতিটি প্যাক তার SHA-256 ফিঙ্গারপ্রিন্টের সঙ্গে মেলানো।" }],
-  [/^Rule pack (v[\d.]+) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\) ·$/, { hi: "नियम पैक $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2) ·", bn: "নিয়ম প্যাক $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2) ·" }],
+  [/^Report it on (.+)$/, { hi: "$1 पर रिपोर्ट करें", bn: "$1-এ রিপোর্ট করুন" , es: "Denúncialo en $1", fr: "Signalez-le sur $1", de: "Melde es bei $1" }],
+  [/^Escalate to (.+)'s grievance officer$/, { hi: "$1 के शिकायत अधिकारी तक ले जाएँ", bn: "$1-এর অভিযোগ অফিসারের কাছে নিয়ে যান" , es: "Escala al responsable de quejas de $1", fr: "Faire remonter au responsable des réclamations de $1", de: "An den Beschwerdebeauftragten von $1 weitergeben" }],
+  [/^Step (\d+) of (\d+)$/, { hi: "चरण $1 / $2", bn: "ধাপ $1 / $2" , es: "Paso $1 de $2", fr: "Étape $1 sur $2", de: "Schritt $1 von $2" }],
+  [/^On an app: (.+)$/, { hi: "ऐप पर: $1", bn: "অ্যাপে: $1" , es: "En una app: $1", fr: "Sur une appli : $1", de: "In einer App: $1" }],
+  [/^(.+): (yes|no)$/, { hi: "$1: $2", bn: "$1: $2" , es: "$1: $2", fr: "$1 : $2", de: "$1: $2" }],
+  [/^and (\d+) more$/, { hi: "और $1", bn: "আরও $1টি" , es: "y $1 más", fr: "et $1 de plus", de: "und $1 weitere" }],
+  [/^(\d+) may fit$/, { hi: "$1 मिल सकती हैं", bn: "$1টি পেতে পারেন" , es: "$1 pueden encajar", fr: "$1 peuvent convenir", de: "$1 könnten passen" }],
+  [/^(\d+) worth checking$/, { hi: "$1 जाँचने लायक", bn: "$1টি যাচাই করার মতো" , es: "$1 vale la pena revisar", fr: "$1 à vérifier", de: "$1 prüfenswert" }],
+  [/^(\d+) don't fit$/, { hi: "$1 नहीं मिलतीं", bn: "$1টি মেলে না" , es: "$1 no encajan", fr: "$1 ne conviennent pas", de: "$1 passen nicht" }],
+  [/^(\d+) of (\d+) done$/, { hi: "$2 में से $1 पूरे", bn: "$2টির মধ্যে $1টি হয়েছে" , es: "$1 de $2 hechas", fr: "$1 sur $2 faites", de: "$1 von $2 erledigt" }],
+  [/^(\d+) of (\d+) covered$/, { hi: "$2 में से $1 पूरे", bn: "$2টির মধ্যে $1টি আছে" , es: "$1 de $2 cubiertas", fr: "$1 sur $2 couvertes", de: "$1 von $2 abgedeckt" }],
+  [/^(\d+) covered$/, { hi: "$1 पूरे", bn: "$1টি আছে" , es: "$1 cubiertas", fr: "$1 couvertes", de: "$1 abgedeckt" }],
+  [/^(\d+) partly$/, { hi: "$1 आंशिक", bn: "$1টি আংশিক" , es: "$1 en parte", fr: "$1 en partie", de: "$1 teilweise" }],
+  [/^(\d+) missing$/, { hi: "$1 छूटे हुए", bn: "$1টি নেই" , es: "$1 ausentes", fr: "$1 manquantes", de: "$1 fehlend" }],
+  [/^(\d+) may not apply$/, { hi: "$1 शायद लागू नहीं", bn: "$1টি হয়তো প্রযোজ্য নয়" , es: "$1 quizá no se aplican", fr: "$1 peut-être sans objet", de: "$1 gelten vielleicht nicht" }],
+  [/^(\d+) of (\d+) laws and (\d+) routes match\.$/, { hi: "$2 में से $1 कानून और $3 रास्ते मेल खाते हैं।", bn: "$2টির মধ্যে $1টি আইন আর $3টি পথ মেলে।" , es: "Coinciden $1 de $2 leyes y $3 rutas.", fr: "$1 lois sur $2 et $3 parcours correspondent.", de: "$1 von $2 Gesetzen und $3 Wege passen." }],
+  [/^Haq checked (\d+) central schemes against these answers\.$/, { hi: "हक़ ने इन जवाबों पर $1 केंद्रीय योजनाएँ जाँचीं।", bn: "হক এই উত্তরগুলো দিয়ে $1টি কেন্দ্রীয় প্রকল্প যাচাই করেছে।" , es: "Haq revisó $1 programas centrales con estas respuestas.", fr: "Haq a vérifié $1 programmes centraux avec ces réponses.", de: "Haq hat $1 zentrale Programme mit diesen Antworten geprüft." }],
+  [/^For (.+), keep ready:$/, { hi: "$1 के लिए तैयार रखें:", bn: "$1-এর জন্য তৈরি রাখুন:" , es: "Para $1, ten listo:", fr: "Pour $1, préparez :", de: "Für $1 bereithalten:" }],
+  [/^Example of a reason: (.+?): (.+)$/, { hi: "वजह का एक उदाहरण: $1: $2", bn: "কারণের একটি উদাহরণ: $1: $2" , es: "Ejemplo de motivo: $1: $2", fr: "Exemple de raison : $1 : $2", de: "Beispiel für einen Grund: $1: $2" }],
+  [/^Haq shows official deadlines too, for example: (.+)$/, { hi: "हक़ आधिकारिक समय-सीमा भी दिखाता है, जैसे: $1", bn: "হক সরকারি সময়সীমাও দেখায়, যেমন: $1" , es: "Haq también muestra plazos oficiales, por ejemplo: $1", fr: "Haq montre aussi les délais officiels, par exemple : $1", de: "Haq zeigt auch amtliche Fristen, zum Beispiel: $1" }],
+  [/^Matched sentence, as evidence: (.+)$/, { hi: "मिला हुआ वाक्य, सबूत के तौर पर: $1", bn: "মিলে যাওয়া বাক্য, প্রমাণ হিসেবে: $1" , es: "Frase que coincidió, como prueba: $1", fr: "Phrase trouvée, comme preuve : $1", de: "Passender Satz, als Beleg: $1" }],
+  [/^Complaints ready for (.+), its grievance officer, the police and free legal aid\.$/, { hi: "$1, उसके शिकायत अधिकारी, पुलिस और मुफ़्त कानूनी मदद के लिए शिकायतें तैयार हैं।", bn: "$1, তার অভিযোগ অফিসার, পুলিশ আর বিনামূল্যে আইনি সাহায্যের জন্য অভিযোগ তৈরি।" , es: "Denuncias listas para $1, su responsable de quejas, la policía y la asistencia jurídica gratuita.", fr: "Plaintes prêtes pour $1, son responsable des réclamations, la police et l'aide juridique gratuite.", de: "Beschwerden fertig für $1, den Beschwerdebeauftragten, die Polizei und die kostenlose Rechtshilfe." }],
+  [/^₹([\d,]+) a month$/, { hi: "₹$1 महीना", bn: "মাসে ₹$1" , es: "₹$1 al mes", fr: "₹$1 par mois", de: "₹$1 im Monat" }],
+  [/^Haq (\S+) · (\d+) rule packs · rules last reviewed ([\d-]+) · each pack checked against its SHA-256 fingerprint\.$/, { hi: "हक़ $1 · $2 नियम पैक · नियम आख़िरी बार जाँचे गए $3 · हर पैक उसके SHA-256 फ़िंगरप्रिंट से जाँचा गया।", bn: "হক $1 · $2টি নিয়ম প্যাক · নিয়ম শেষ যাচাই $3 · প্রতিটি প্যাক তার SHA-256 ফিঙ্গারপ্রিন্টের সঙ্গে মেলানো।" , es: "Haq $1 · $2 paquetes de reglas · reglas revisadas por última vez el $3 · cada paquete comprobado con su huella SHA-256.", fr: "Haq $1 · $2 paquets de règles · règles relues le $3 · chaque paquet vérifié avec son empreinte SHA-256.", de: "Haq $1 · $2 Regelpakete · Regeln zuletzt geprüft am $3 · jedes Paket gegen seinen SHA-256-Fingerabdruck geprüft." }],
+  [/^Rule pack (v[\d.]+) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\) ·$/, { hi: "नियम पैक $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2) ·", bn: "নিয়ম প্যাক $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2) ·" , es: "Paquete de reglas $1 · Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $2) ·", fr: "Paquet de règles $1 · Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $2) ·", de: "Regelpaket $1 · Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $2) ·" }],
 ];
 // Other dictionaries (for example a rule pack's own Hindi and Bengali) can join the lookup.
 const EXTRA = [];
 export function addDictionary(dict) { if (dict && !EXTRA.includes(dict)) EXTRA.push(dict); }
 const GRIEV = /^Grievance officer: (.*) · rule pack (v[\d.]+), Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/;
-const GRIEV_T = { hi: "शिकायत अधिकारी: $1 · नियम पैक $2, आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $3)", bn: "অভিযোগ অফিসার: $1 · নিয়ম প্যাক $2, সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $3)" };
+const GRIEV_T = { es: "Responsable de quejas: $1 · paquete de reglas $2, escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $3)", fr: "Responsable des réclamations : $1 · paquet de règles $2, rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $3)", de: "Beschwerdebeauftragter: $1 · Regelpaket $2, aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $3)", hi: "शिकायत अधिकारी: $1 · नियम पैक $2, आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $3)", bn: "অভিযোগ অফিসার: $1 · নিয়ম প্যাক $2, সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $3)" };
 function lookup(en, lang) {
   const dict = TEXT[lang] || {};
   const d = new Proxy(dict, { get: (o, k) => own(o, k) });
@@ -827,13 +837,13 @@ function langBar() {
   if (!bar) return;
   const lang = store.get("lang", "en");
   bar.innerHTML = `
-    <label class="lang sr"><span data-i18n="lang.label">Language</span>
-      <select id="lang-select" tabindex="-1">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
-    <div class="lang-seg notranslate" role="radiogroup" aria-label="Language">${LANGS.map(([id, name]) => `<button type="button" role="radio" data-lang="${id}" aria-checked="${id === lang}" lang="${id}" title="${name}">${{ en: "EN", hi: "हि", bn: "বা" }[id] || name}</button>`).join("")}<span class="lang-glider" aria-hidden="true"></span></div>
+    <label class="lang lang-pick notranslate"><span class="sr" data-i18n="lang.label">Language</span>
+      <select id="lang-select">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
+    <div class="lang-seg notranslate" role="radiogroup" aria-label="Language">${LANGS.map(([id, name]) => `<button type="button" role="radio" data-lang="${id}" aria-checked="${id === lang}" lang="${id}" title="${name}">${SHORT[id] || name}</button>`).join("")}<span class="lang-glider" aria-hidden="true"></span></div>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" title="Dark mode" aria-label="Dark mode"><span class="tt-sun" aria-hidden="true">☀</span><span class="tt-moon" aria-hidden="true">☾</span></button>
     <details class="mt-help"><summary aria-label="How translation works" title="How translation works"><span aria-hidden="true">i</span></summary><div class="mt-pop">
       <h3 data-i18n="lang.help.title">Read Haq in your language</h3>
-      <p data-i18n="lang.help.builtin">Hindi and Bengali are built in. Tap हि or বা at the top. It works even without internet, and nothing is sent anywhere.</p>
+      <p data-i18n="lang.help.builtin">Hindi, Bengali, Spanish, French and German are built in. Pick one with the language switch at the top. It works even without internet, and nothing is sent anywhere.</p>
       <p data-i18n="lang.help.other">Another language? The easiest way is your phone's or browser's own Translate:</p>
       <ul><li data-i18n="lang.help.chromephone">Chrome on a phone: tap ⋮ at the top right, then Translate, and pick your language.</li><li data-i18n="lang.help.chromepc">Chrome or Edge on a computer: right-click the page and choose Translate.</li><li data-i18n="lang.help.safari">Safari on iPhone: tap the aA button in the address bar, then Translate (if your iPhone offers it).</li></ul>
       <p class="mt-tip" data-i18n="lang.help.warn">Tip: your browser's Translate may send the page's text to the company behind the browser. Use it to read, and turn it off before you type personal details.</p>
@@ -920,4 +930,52 @@ function langBar() {
   applyBuiltIn(lang);
 }
 
-if (typeof document !== "undefined") langBar();
+// An offer to switch language, shown inside the page (browsers' own translate
+// prompts are often turned off or blocked). It appears once, until the person
+// picks a language or says no, and only when the browser's language is not English.
+// Hindi, Bengali, Spanish, French and German switch at once; for any other
+// language it points to the "i" help on reading Haq in your language.
+const OFFER = {
+  hi: ["हक़ को हिन्दी में पढ़ें?", "हाँ, हिन्दी में", "नहीं, धन्यवाद"],
+  bn: ["হক বাংলায় পড়বেন?", "হ্যাঁ, বাংলায়", "না, ধন্যবাদ"],
+  es: ["¿Leer Haq en español?", "Sí, en español", "No, gracias"],
+  fr: ["Lire Haq en français ?", "Oui, en français", "Non, merci"],
+  de: ["Haq auf Deutsch lesen?", "Ja, auf Deutsch", "Nein, danke"],
+  other: ["Want Haq in another language?", "Show me how", "No, thanks"],
+};
+export function offerFor(langs = [], chosen = null, said = null) {
+  if (chosen || said === "no") return null;
+  const first = String(langs[0] || "").toLowerCase().split("-")[0];
+  if (!first || first === "en") return null;
+  const built = langs.map((l) => String(l).toLowerCase().split("-")[0]).find((l) => OFFER[l] && l !== "other");
+  return built && built === first ? built : "other";
+}
+function langOffer() {
+  let chosen = null;
+  try { chosen = localStorage.getItem("haq.lang"); } catch { return; }
+  const which = offerFor(navigator.languages || [navigator.language], chosen, store.get("langOffer", null));
+  if (!which) return;
+  const [ask, yes, no] = OFFER[which];
+  const box = document.createElement("div");
+  box.className = "lang-offer notranslate";
+  box.setAttribute("role", "region");
+  box.setAttribute("aria-label", ask);
+  if (which !== "other") box.lang = which;
+  box.innerHTML = `<p>${ask}</p><div class="row"><button type="button" class="btn primary small" data-yes>${yes}</button><button type="button" class="btn ghost small" data-no>${no}</button></div>`;
+  const shut = () => box.remove();
+  box.querySelector("[data-no]").addEventListener("click", () => { store.set("langOffer", "no"); shut(); });
+  box.querySelector("[data-yes]").addEventListener("click", () => {
+    shut();
+    if (which === "other") {
+      const help = document.querySelector(".mt-help");
+      if (help) { help.open = true; help.scrollIntoView({ block: "nearest" }); }
+      return;
+    }
+    const select = document.getElementById("lang-select");
+    if (select) { select.value = which; select.dispatchEvent(new Event("change")); }
+  });
+  document.addEventListener("haq:lang", shut, { once: true });
+  (document.querySelector("main") || document.body).prepend(box);
+}
+
+if (typeof document !== "undefined") { langBar(); langOffer(); }

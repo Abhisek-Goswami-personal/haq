@@ -271,6 +271,19 @@ def validate_pack(pack: dict, name: str) -> list[str]:
         for i in industries - {"all"}:
             if not any(i in it.get("industries", []) or "all" in it.get("industries", []) for it in pack.get("items", [])):
                 errors.append(f"{name}: no entry for industry {i}")
+        for r in pack.get("regions", []):
+            if not r.get("client_note"):
+                errors.append(f"{name}: region {r.get('id')} needs a client_note (why its laws can reach a company based elsewhere)")
+        item_ids = {it.get("id") for it in pack.get("items", [])}
+        for rule in pack.get("rules", []):
+            rid = rule.get("id", "?")
+            _need(rule, ("id", "home", "clients_outside", "text", "source"), f"{name} rule {rid}", errors)
+            if rule.get("home") not in regions or rule.get("clients_outside") not in regions:
+                errors.append(f"{name} rule {rid}: unknown region")
+            if rule.get("item") and rule["item"] not in item_ids:
+                errors.append(f"{name} rule {rid}: unknown entry {rule['item']}")
+            if not URL.match(rule.get("source", "")):
+                errors.append(f"{name} rule {rid}: source must use https")
         for u in pack.get("checklist_sources", []):
             if not URL.match(u):
                 errors.append(f"{name}: checklist source must use https: {u}")

@@ -66,7 +66,7 @@ If you are in the EU or EEA, you can complain to the data protection supervisory
 
 ## Language
 
-This notice is in English. Haq's app pages are also available in Hindi and Bengali; contact us through https://abhisek-goswami.com/haq/kb/#help if you need this notice in another language listed in the Eighth Schedule to the Constitution.
+This notice is in English. Haq's app pages are also available in Hindi, Bengali, Spanish, French and German; contact us through https://abhisek-goswami.com/haq/kb/#help if you need this notice in another language listed in the Eighth Schedule to the Constitution.
 
 ## Changes
 

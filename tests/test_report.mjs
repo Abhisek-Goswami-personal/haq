@@ -172,6 +172,17 @@ test("typed words suggest answers and laws, never on their own", () => {
   eq(textSuggestions(pack, base, "").length, 0, "empty text");
   has(textSuggestions(pack, base, "उसने थप्पड़ मारा").flatMap((h) => h.facts), "type:physical", "Hindi");
   has(textSuggestions(pack, base, "সে আমাকে চড় মেরেছে").flatMap((h) => h.facts), "type:physical", "Bengali");
+  // Spanish, French and German, with or without accents.
+  const laws = (t) => textSuggestions(pack, base, t).flatMap((h) => h.laws.map((l) => l.ref));
+  for (const [lang, t] of [["Spanish", "Me dio una bofetada, sacó un cuchillo y dijo que me iba a matar"], ["Spanish without accents", "me dio un punetazo con un cuchillo y me amenazo"], ["French", "Il m'a giflée, a sorti un couteau et m'a menacée de me tuer"], ["German", "Er hat mich geschlagen, ein Messer gezeigt und gedroht, mich umzubringen"]]) {
+    const got = laws(t);
+    for (const r of ["BNS 115(2)", "BNS 118", "BNS 351"]) has(got, r, lang);
+  }
+  has(laws("Alguien hackeó mi cuenta de Instagram"), "IT Act 66C", "Spanish account");
+  has(laws("Quelqu'un a piraté mon compte"), "IT Act 66C", "French account");
+  has(laws("Jemand hat mein Konto gehackt"), "IT Act 66C", "German account");
+  eq(textSuggestions(pack, base, "Je suis allé au parcours de golf avec ma tante").length, 0, "no false match in French");
+  eq(textSuggestions(pack, base, "Ich habe einen Stockwerk-Plan gelesen").length, 0, "no false match in German");
   has(textSuggestions(pack, base, "someone hacked my account").flatMap((h) => h.laws.map((l) => l.ref)), "IT Act 66C", "IT Act");
   const done = textSuggestions(pack, { ...base, types: ["verbal", "physical"] }, "he slapped me");
   eq(done.some((h) => h.facts.includes("type:physical")), false, "already answered");

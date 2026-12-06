@@ -1,6 +1,6 @@
 ---
 title: Languages and translation
-description: Haq's built-in Hindi and Bengali labels, and optional machine translation through a LibreTranslate server you choose.
+description: Haq's built-in Hindi, Bengali, Spanish, French and German, and optional machine translation through a LibreTranslate server you choose.
 order: 5
 ---
 
@@ -28,9 +28,9 @@ The hosted Haq only allows `https://libretranslate.com`, so that every connectio
 
 ## Reading Haq in any other language
 
-Every page has a small **i** button next to the ⚙ settings button. It explains, in plain words and in English, Hindi and Bengali, the three ways to read Haq in your language:
+Every page has a small **i** button next to the ⚙ settings button. It explains, in plain words and in each built-in language, the three ways to read Haq in your language:
 
-1. **Hindi and Bengali are built in.** Tap हि or বা at the top. They work without internet, and nothing is sent anywhere.
+1. **Hindi, Bengali, Spanish, French and German are built in.** Tap हि, বা, ES, FR or DE at the top (on a phone, pick from the language menu). They work without internet, and nothing is sent anywhere.
 2. **For any other language, use your phone's or browser's own Translate.** It is the easiest way and needs no setup:
    - Chrome on a phone: tap ⋮ at the top right, then **Translate**, and pick your language.
    - Chrome or Edge on a computer: right-click the page and choose **Translate**.
@@ -43,11 +43,27 @@ Whichever way is used, the English text is the reference: if something matters, 
 
 ## How the built-in translation works
 
-- Fixed page text uses `data-i18n` keys with Hindi and Bengali in `app/i18n.js`.
-- Text that scripts draw is looked up by its English wording in `app/i18n-text.js` (and in each scheme pack's `i18n` block). A small observer swaps any text that matches, including text that appears later, and puts the English back when English is chosen. Typed text, `textarea`, `pre` and the printable FIR are never touched.
-- The FIR information PDF is bilingual: every item label is in English with the chosen language beside it, the request to the officer is in English with a translation, and the rights and digital FIR steps are in the chosen language.
+- Fixed page text uses `data-i18n` keys: Hindi and Bengali in `app/i18n.js`; Spanish, French and German in `app/i18n-es.js`, `app/i18n-fr.js` and `app/i18n-de.js` (`strings`).
+- Text that scripts draw is looked up by its English wording in `app/i18n-text.js` for Hindi and Bengali, the `text` block of `app/i18n-es.js`, `-fr.js` and `-de.js`, and each pack's `i18n` block (schemes, compliance map). Daily facts carry each language in the pack itself. A small observer swaps any text that matches, including text that appears later, and puts the English back when English is chosen. Typed text, `textarea`, `pre` and the printable FIR are never touched.
+- The FIR information PDF is for Indian police, so it stays in English for Spanish, French and German. For Hindi and Bengali it is bilingual: every item label is in English with the chosen language beside it, the request to the officer is in English with a translation, and the rights and digital FIR steps are in the chosen language.
+
+## Offering the browser's language
+
+Browsers' own "Translate this page?" prompts are often turned off or blocked. So the first time someone opens Haq, it reads the browser's preferred languages on the device (`navigator.languages`) and, if the first one is Hindi, Bengali, Spanish, French or German, shows a small box at the top of the page in that language: "¿Leer Haq en español?" with Yes and No. For any other non-English language it offers the **i** help instead. The box goes away for good once the person picks a language or says no (`haq.langOffer` in local storage). Nothing is sent.
+
+## Typing in any language
+
+On Report, words people type are matched in all six languages: English and Hinglish, Hindi, Bengali, Spanish, French and German. Accents are optional ("agresion" matches "agresión"). See [the Report module](report-module.md#suggestions-from-what-the-person-writes).
+
+## Adding a language
+
+1. Copy `app/i18n-de.js` to `app/i18n-xx.js` and translate `strings` (keyed by `data-i18n` key) and `text` (keyed by the English).
+2. Import it in `app/i18n.js` and `app/i18n-text.js`, and add it to `LANGS` and `SHORT` in `app/i18n.js`, and to the service worker's file list in `app/sw.js`.
+3. Add the language to each pack's translations: daily facts (`packs/awareness/india.json`), schemes (`packs/benefits/india.json` `i18n`) and the compliance map (`scripts/map_i18n_eu.py` or a new file, then run `scripts/make_map_pack.py`).
+4. Add typed words to `text_hints` in `packs/report/india.json`.
+5. Run the tests; `tests/test_map.mjs` fails until every map line is translated.
 
 ## Coming next
 
-- More Indian languages for the built-in labels. Each language is one block in `app/i18n.js`; translations from native speakers are welcome.
+- More Indian languages for the built-in labels. Translations from native speakers are welcome, and corrections to the Spanish, French and German too.
 - [Bhashini](https://bhashini.gov.in/), the Government of India's language platform, as a second translation option. It needs a registered API key, so it will be opt-in like LibreTranslate.

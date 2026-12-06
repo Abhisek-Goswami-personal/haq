@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased (planned for 1.1.0)
+
+- **Spanish, French and German.** Every page, result, draft, scheme, daily fact and compliance map entry is now also in Spanish, French and German, built in and offline, next to English, Hindi and Bengali. On phones the language switch becomes a compact menu so six languages fit. FIR forms for Indian police stay in English.
+- **Type in any of the six languages.** Report picks up words like slap, knife, threat or "hacked my account" in Spanish, French and German too (accents optional), and suggests answers and laws, as it already did for English, Hinglish, Hindi and Bengali.
+- **Haq offers your browser's language,** inside the page, the first time you open it, even when the browser's own translate prompt is turned off. Other languages get a pointer to the i help. Nothing is sent; the choice is remembered on the device.
+- **Compliance map: your company and your clients.** Pick where your company is (a first guess comes from the phone's time zone) and where your clients or users are: only your region, any mix of India, the EU, the UK, the US and other countries, or all of them. Each law says whether it is listed because of your company or your clients, and a short box explains how the GDPR, the UK GDPR, US rules and India's DPDP Act can reach a company based elsewhere. For an Indian company with clients abroad, the DPDP card shows the outsourcing carve-out in Section 17(1)(d). Results update as you change a choice. The same region twice changes nothing. Links: `compliance.html#map&industry=tech&home=in&clients=eu,uk`; older `region=` links still work.
+- **Opening screen:** the welcome with Get started now shows each time Haq is opened (once per visit) and opens the app by itself after 15 seconds, with a bar showing the time left, on phones and computers. Tap Get started to go in at once.
+- New questions: "Which countries does it cover?" on Home and "My company is in India but my clients are abroad. Which laws apply?" on Check, in all six languages.
+
 ## 1.0.1
 
 - **Watcher runs once a week**, on Mondays at 11:00 IST, so it can run from a workstation in India. A self-hosted runner also keeps the page fingerprints on its own disk, in case GitHub's cache expires between runs.

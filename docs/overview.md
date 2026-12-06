@@ -19,7 +19,7 @@ order: 1
 - **Facts, not opinions.** Every answer comes from a rule pack that cites its law, section or policy, with a link to the official text.
 - **Information, not advice.** Haq shows what the law says and where to go. Only the police and courts decide what an offence is. You check every result and act at your own discretion.
 - **Private by design.** No accounts, no tracking, no server that sees your text or files.
-- **In your language.** Built-in Hindi and Bengali labels, and optional machine translation through a LibreTranslate server you choose. See [Languages and translation](translation.md).
+- **In your language.** Built-in Hindi, Bengali, Spanish, French and German, an in-page offer of the browser's language, and optional machine translation through a LibreTranslate server you choose. See [Languages and translation](translation.md).
 - **Honest about review.** Every rule pack shows who reviewed it and when. Packs stay *community draft* until a lawyer or legal-aid service reviews them.
 - **Free.** Haq never charges for anything.
 
@@ -47,7 +47,7 @@ India first, worldwide by design. Version 1.0 covers:
 - **Report:** abuse anywhere, in person or on an app: sexual harassment, physical fights, verbal abuse or threats, online bullying, or something else. 26 laws (BNS, IT Act 2000, POCSO, JJ Act, Transgender Persons Act), 12 routes and platform packs for Instagram, Facebook, LinkedIn, Uber, Ola, Rapido, Zomato, Swiggy, Blinkit, Zepto and Urban Company, for customers and for the people who work on those apps, with 16 sample cases. Any other app can be searched in a built-in list of about 50 apps, with a step-by-step guide and the right route even for apps Haq doesn't know. Suggests laws from the words the person types.
 - **Benefits:** 14 central government schemes, including schemes for transgender persons.
 - **Compliance:** GDPR Article 13 (12 rules) and the DPDP Act 2023 (7 rules).
-- **Languages:** English, Hindi and Bengali, plus optional machine translation.
+- **Languages:** English, Hindi, Bengali, Spanish, French and German, plus optional machine translation.
 
 ## Licence and use
 

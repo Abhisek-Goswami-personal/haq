@@ -348,23 +348,45 @@ SOURCES = [
     "https://www.first.org/epss/",
 ]
 
-OTHER_NOTE = "Laws differ by country, so Haq lists standards that apply anywhere. If you serve people in India, the EU, the UK or the US, choose those regions too; their laws can apply even if you are based elsewhere."
+OTHER_NOTE = "Laws differ by country, so Haq lists standards that apply anywhere. If you serve people in India, the EU, the UK or the US, add them under where your clients or users are; their laws can apply even if you are based elsewhere."
+
+# Why a region's laws can reach a company based somewhere else (its clients or users are there).
+CLIENT_NOTES = {
+    "in": "Your clients or users are in India. The DPDP Act can apply to you even from abroad if you offer goods or services to people in India (Section 3).",
+    "eu": "Your clients or users are in the EU. The GDPR can apply to you directly if you offer goods or services to people in the EU or monitor what they do there (Article 3(2)). If you only handle data for an EU client, you act as their processor, and the duties reach you through your contract, such as a data processing agreement.",
+    "uk": "Your clients or users are in the UK. The UK GDPR can apply to you directly if you offer goods or services to people in the UK or monitor what they do there (Article 3(2)). If you only handle data for a UK client, the duties reach you through your contract, such as a data processing agreement.",
+    "us": "Your clients or users are in the US. US rules mostly go by sector and state. Some, like state privacy laws, can apply to you directly; others, like HIPAA, usually reach you through your client's contract, such as a business associate agreement.",
+    "other": OTHER_NOTE,
+}
+
+# Rules that change what applies when a company works for clients abroad.
+RULES = [
+    {
+        "id": "in-outsourcing",
+        "home": "in",
+        "clients_outside": "in",
+        "item": "in-dpdp",
+        "text": "Based in India and working for clients abroad? Most of the DPDP Act does not apply when you handle data of people outside India under a contract with someone outside India (Section 17(1)(d)). You must still keep that data safe and stay responsible for it (Sections 8(1) and 8(5)), and the Act fully covers your own users and staff in India.",
+        "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+    },
+]
 
 pack = {
     "id": "compliance-map",
     "name": "Compliance map: laws and standards by industry and region",
     "module": "map",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "community-draft",
     "review": {"reviewed_by": "Haq maintainers", "reviewer_type": "community", "credential": "", "date": "2026-12-06"},
     "note": "A starting point, not a full list. Laws change; every entry links to its official source, which Haq checks every week.",
     "other_note": OTHER_NOTE,
     "industries": [{"id": i, "label": l} for i, l in INDUSTRIES],
-    "regions": [{"id": i, "label": l} for i, l in REGIONS],
+    "regions": [{"id": i, "label": l, "client_note": CLIENT_NOTES[i]} for i, l in REGIONS],
+    "rules": RULES,
     "items": I,
     "checklist": [{"title": t, "items": x} for t, x in CHECKLIST],
     "checklist_sources": SOURCES,
-    "i18n": build_i18n(I, INDUSTRIES, REGIONS, OTHER_NOTE, CHECKLIST),
+    "i18n": build_i18n(I, INDUSTRIES, REGIONS, OTHER_NOTE, CHECKLIST, CLIENT_NOTES, RULES),
 }
 
 out = Path(__file__).resolve().parent.parent / "packs/map/world.json"

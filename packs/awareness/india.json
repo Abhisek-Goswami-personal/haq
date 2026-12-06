@@ -3,7 +3,7 @@
   "name": "Did you know? (India)",
   "module": "awareness",
   "jurisdiction": "IN",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -31,6 +31,21 @@
         "title": "যে কোনও থানা আপনার অভিযোগ নেবে",
         "text": "ভারতের যে কোনও থানায় অপরাধের অভিযোগ করতে পারেন, ঘটনা অন্য কোথাও ঘটলেও। একে জিরো FIR বলে। পুলিশ তারপর সেটি সঠিক থানায় পাঠায়।",
         "example": "অন্য শহরে ট্রেনে আপনার সঙ্গে খারাপ আচরণ হয়েছে। আপনি বাড়ির কাছের থানায় অভিযোগ করতে পারেন।"
+      },
+      "es": {
+        "title": "Cualquier comisaría debe aceptar tu denuncia",
+        "text": "Puedes denunciar un delito en cualquier comisaría de la India, aunque haya ocurrido en otro lugar. Se llama Zero FIR. Luego la policía la envía a la comisaría correcta.",
+        "example": "Te acosaron en un tren en otra ciudad. Puedes denunciarlo en la comisaría cerca de tu casa."
+      },
+      "fr": {
+        "title": "Tout commissariat doit prendre votre plainte",
+        "text": "Vous pouvez signaler un crime dans n'importe quel commissariat en Inde, même s'il a eu lieu ailleurs. C'est ce qu'on appelle un Zero FIR. La police l'envoie ensuite au bon commissariat.",
+        "example": "Vous avez été harcelée dans un train dans une autre ville. Vous pouvez porter plainte au commissariat près de chez vous."
+      },
+      "de": {
+        "title": "Jede Polizeiwache muss Ihre Anzeige aufnehmen",
+        "text": "Sie können eine Straftat bei jeder Polizeiwache in Indien anzeigen, auch wenn sie woanders geschah. Das heißt Zero FIR. Die Polizei leitet sie dann an die zuständige Wache weiter.",
+        "example": "Sie wurden in einem Zug in einer anderen Stadt belästigt. Sie können bei der Wache in der Nähe Ihres Zuhauses Anzeige erstatten."
       }
     },
     {
@@ -51,6 +66,21 @@
         "title": "FIR-এর কপি বিনামূল্যে",
         "text": "পুলিশ আপনার অভিযোগ FIR হিসেবে লিখলে, তার একটি কপি আপনাকে বিনামূল্যে দিতে হবে।",
         "example": "অভিযোগের পর শুধু বলুন: \"আমার FIR-এর কপি দিন।\" কোনও টাকা দিতে হবে না।"
+      },
+      "es": {
+        "title": "La copia de tu FIR es gratis",
+        "text": "Cuando la policía registra tu denuncia como FIR, debe darte una copia sin coste.",
+        "example": "Después de denunciar, pide: \"Deme mi copia del FIR, por favor.\" No tienes que pagar nada."
+      },
+      "fr": {
+        "title": "La copie de votre FIR est gratuite",
+        "text": "Quand la police enregistre votre plainte en FIR, elle doit vous en donner une copie gratuitement.",
+        "example": "Après la plainte, demandez simplement : « Donnez-moi ma copie du FIR, s'il vous plaît. » Vous n'avez rien à payer."
+      },
+      "de": {
+        "title": "Ihre FIR-Kopie ist kostenlos",
+        "text": "Wenn die Polizei Ihre Anzeige als FIR aufnimmt, muss sie Ihnen kostenlos eine Kopie geben.",
+        "example": "Fragen Sie danach einfach: „Bitte geben Sie mir meine Kopie der FIR.“ Sie müssen nichts bezahlen."
       }
     },
     {
@@ -71,6 +101,21 @@
         "title": "অনলাইনে অভিযোগ? ৩ দিনের মধ্যে সই করুন",
         "text": "আপনি পুলিশকে ইলেকট্রনিক উপায়ে তথ্য দিতে পারেন, কিন্তু রেকর্ডে তোলার জন্য তিন দিনের মধ্যে গিয়ে সই করতে হয়।",
         "example": "সোমবার আপনি রাজ্য পুলিশের ওয়েবসাইটে চুরির অভিযোগ করেছেন। বৃহস্পতিবারের মধ্যে থানায় গিয়ে সই করে আসুন।"
+      },
+      "es": {
+        "title": "¿Denunciaste en línea? Firma en 3 días",
+        "text": "Puedes dar información a la policía por vía electrónica, pero debes ir a firmarla en un plazo de tres días para que quede registrada.",
+        "example": "Denunciaste un robo en la web de la policía de tu estado el lunes. Ve a la comisaría y fírmala antes del jueves."
+      },
+      "fr": {
+        "title": "Plainte en ligne ? Signez sous 3 jours",
+        "text": "Vous pouvez transmettre une information à la police par voie électronique, mais vous devez aller la signer sous trois jours pour qu'elle soit enregistrée.",
+        "example": "Vous avez signalé un vol sur le site de la police de votre État lundi. Allez la signer au commissariat avant jeudi."
+      },
+      "de": {
+        "title": "Online angezeigt? Innerhalb von 3 Tagen unterschreiben",
+        "text": "Sie können der Polizei Informationen elektronisch geben, müssen sie aber innerhalb von drei Tagen persönlich unterschreiben, damit sie aufgenommen werden.",
+        "example": "Sie haben am Montag einen Diebstahl auf der Website Ihrer Landespolizei gemeldet. Gehen Sie bis Donnerstag zur Wache und unterschreiben Sie."
       }
     },
     {
@@ -91,6 +136,21 @@
         "title": "পুলিশ অভিযোগ নিচ্ছে না? SP-র কাছে যান",
         "text": "থানা অভিযোগ নিতে রাজি না হলে, আপনি সেটি লিখে ডাকে পুলিশ সুপারের (SP) কাছে পাঠাতে পারেন। তাতেও না হলে ম্যাজিস্ট্রেটের কাছে যেতে পারেন।",
         "example": "চিঠির কপি আর ডাকের রসিদ রেখে দিন। এগুলো দেখায় যে আপনি চেষ্টা করেছেন।"
+      },
+      "es": {
+        "title": "¿La policía no registra tu denuncia? Acude al SP",
+        "text": "Si una comisaría se niega a registrar tu denuncia, puedes enviarla por escrito por correo al Superintendente de Policía. Si eso no funciona, puedes acudir a un magistrado.",
+        "example": "Guarda una copia de la carta y el recibo de correos. Demuestran que lo intentaste."
+      },
+      "fr": {
+        "title": "La police refuse votre plainte ? Adressez-vous au SP",
+        "text": "Si un commissariat refuse d'enregistrer votre plainte, vous pouvez l'envoyer par écrit par la poste au Superintendent of Police. Si cela ne marche pas, vous pouvez saisir un magistrat.",
+        "example": "Gardez une copie de la lettre et le reçu postal. Ils prouvent que vous avez essayé."
+      },
+      "de": {
+        "title": "Die Polizei nimmt Ihre Anzeige nicht auf? Wenden Sie sich an den SP",
+        "text": "Wenn eine Wache Ihre Anzeige verweigert, können Sie sie schriftlich per Post an den Superintendent of Police schicken. Hilft das nicht, können Sie sich an einen Magistrat wenden.",
+        "example": "Bewahren Sie eine Kopie des Briefs und den Posteinlieferungsschein auf. Sie zeigen, dass Sie es versucht haben."
       }
     },
     {
@@ -111,6 +171,21 @@
         "title": "মহিলা আধিকারিক নথিভুক্ত করবেন",
         "text": "কোনও মহিলা যৌন অপরাধের অভিযোগ করলে, তথ্যটি একজন মহিলা পুলিশ আধিকারিকের নথিভুক্ত করা উচিত।",
         "example": "থানায় আপনি বলতে পারেন: \"আমার বয়ান লেখার জন্য একজন মহিলা আধিকারিককে ডাকুন।\""
+      },
+      "es": {
+        "title": "Debe registrarla una agente",
+        "text": "Cuando una mujer denuncia un delito sexual, la información debe registrarla una agente de policía.",
+        "example": "En la comisaría puedes pedir: \"Por favor, llamen a una agente para que tome mi declaración.\""
+      },
+      "fr": {
+        "title": "Une policière doit l'enregistrer",
+        "text": "Quand une femme signale une infraction sexuelle, l'information doit être enregistrée par une policière.",
+        "example": "Au commissariat, vous pouvez demander : « Faites venir une policière pour prendre ma déposition, s'il vous plaît. »"
+      },
+      "de": {
+        "title": "Eine Polizistin sollte die Aussage aufnehmen",
+        "text": "Wenn eine Frau ein Sexualdelikt anzeigt, sollte eine Polizeibeamtin die Angaben aufnehmen.",
+        "example": "Auf der Wache können Sie sagen: „Bitte holen Sie eine Beamtin, die meine Aussage aufnimmt.“"
       }
     },
     {
@@ -131,6 +206,21 @@
         "title": "ভুক্তভোগীদের বিনামূল্যে চিকিৎসা, যে কোনও হাসপাতালে",
         "text": "প্রতিটি হাসপাতাল, সরকারি বা বেসরকারি, ধর্ষণ, অ্যাসিড হামলা আর শিশুদের বিরুদ্ধে যৌন অপরাধের শিকারদের বিনামূল্যে প্রাথমিক চিকিৎসা ও চিকিৎসা দিতে বাধ্য।",
         "example": "বেসরকারি হাসপাতাল ধর্ষণের শিকারের কাছে আগে টাকা চাইতে পারে না। চিকিৎসা আগে, আর বিনামূল্যে।"
+      },
+      "es": {
+        "title": "Tratamiento gratuito para supervivientes, en cualquier hospital",
+        "text": "Todo hospital, público o privado, debe dar primeros auxilios y tratamiento gratuitos a supervivientes de violación, ataques con ácido y delitos sexuales contra menores.",
+        "example": "Un hospital privado no puede pedir a una superviviente de violación que pague primero. El tratamiento va primero, gratis."
+      },
+      "fr": {
+        "title": "Soins gratuits pour les victimes, dans tout hôpital",
+        "text": "Tout hôpital, public ou privé, doit donner gratuitement les premiers soins et le traitement aux victimes de viol, d'attaque à l'acide et d'infractions sexuelles contre des enfants.",
+        "example": "Un hôpital privé ne peut pas demander à une victime de viol de payer d'abord. Les soins passent en premier, gratuitement."
+      },
+      "de": {
+        "title": "Kostenlose Behandlung für Betroffene, in jedem Krankenhaus",
+        "text": "Jedes Krankenhaus, staatlich oder privat, muss Betroffenen von Vergewaltigung, Säureangriffen und sexuellen Straftaten gegen Kinder kostenlos Erste Hilfe und Behandlung geben.",
+        "example": "Ein Privatkrankenhaus darf eine vergewaltigte Frau nicht zuerst zahlen lassen. Die Behandlung kommt zuerst, kostenlos."
       }
     },
     {
@@ -151,6 +241,21 @@
         "title": "রাতে মহিলাকে গ্রেফতার নয়, বিশেষ ক্ষেত্র ছাড়া",
         "text": "সূর্যাস্তের পরে আর সূর্যোদয়ের আগে কোনও মহিলাকে গ্রেফতার করা উচিত নয়। বিশেষ ক্ষেত্রে একজন মহিলা পুলিশ আধিকারিককে আগে ম্যাজিস্ট্রেটের লিখিত অনুমতি নিতে হয়।",
         "example": "পুলিশ রাত ১১টায় ম্যাজিস্ট্রেটের অনুমতি ছাড়া একজন মহিলাকে গ্রেফতার করতে এসেছে। এটা আইনের বিরুদ্ধে।"
+      },
+      "es": {
+        "title": "No se detiene a mujeres de noche, salvo en casos raros",
+        "text": "No se debe detener a una mujer después de la puesta del sol y antes del amanecer. En casos excepcionales, una agente necesita antes el permiso escrito de un magistrado.",
+        "example": "La policía llega a las 23:00 para detener a una mujer sin permiso de un magistrado. Eso va contra la ley."
+      },
+      "fr": {
+        "title": "Pas d'arrestation de femmes la nuit, sauf rarement",
+        "text": "Une femme ne doit pas être arrêtée après le coucher du soleil et avant le lever du soleil. Dans les cas exceptionnels, une policière a d'abord besoin de l'autorisation écrite d'un magistrat.",
+        "example": "La police arrive à 23 h pour arrêter une femme sans autorisation d'un magistrat. C'est contraire à la loi."
+      },
+      "de": {
+        "title": "Keine Festnahme von Frauen nachts, außer in seltenen Fällen",
+        "text": "Eine Frau soll nicht nach Sonnenuntergang und vor Sonnenaufgang festgenommen werden. In Ausnahmefällen braucht eine Polizistin vorher die schriftliche Erlaubnis eines Magistrats.",
+        "example": "Die Polizei kommt um 23 Uhr, um eine Frau ohne Erlaubnis eines Magistrats festzunehmen. Das ist gesetzwidrig."
       }
     },
     {
@@ -171,6 +276,21 @@
         "title": "২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে",
         "text": "গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে (যাতায়াতের সময় বাদে) ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে। পুলিশ এমনি এমনি বেশি সময় আটকে রাখতে পারে না।",
         "example": "আপনার ভাইকে শুক্রবার সন্ধ্যায় ধরা হলে, শনিবার সন্ধ্যার মধ্যে তাঁকে ম্যাজিস্ট্রেটের সামনে নিয়ে যাওয়ার কথা।"
+      },
+      "es": {
+        "title": "Ante un magistrado en 24 horas",
+        "text": "Toda persona detenida debe ser llevada ante un magistrado en 24 horas, sin contar el tiempo de viaje. La policía no puede retenerla más tiempo sin más.",
+        "example": "Si detuvieron a tu hermano el viernes por la tarde, debería estar ante un magistrado el sábado por la tarde."
+      },
+      "fr": {
+        "title": "Devant un magistrat sous 24 heures",
+        "text": "Toute personne arrêtée doit être présentée à un magistrat sous 24 heures, temps de trajet non compris. La police ne peut pas simplement la garder plus longtemps.",
+        "example": "Si votre frère a été emmené vendredi soir, il doit être devant un magistrat samedi soir."
+      },
+      "de": {
+        "title": "Innerhalb von 24 Stunden vor einen Magistrat",
+        "text": "Wer festgenommen wird, muss innerhalb von 24 Stunden einem Magistrat vorgeführt werden, ohne die Fahrzeit. Die Polizei darf die Person nicht einfach länger festhalten.",
+        "example": "Wurde Ihr Bruder am Freitagabend mitgenommen, sollte er bis Samstagabend vor einem Magistrat stehen."
       }
     },
     {
@@ -191,6 +311,21 @@
         "title": "গ্রেফতারের কারণ জানাতে হবে",
         "text": "পুলিশকে গ্রেফতার হওয়া মানুষকে গ্রেফতারের কারণ জানাতে হয়। অপরাধে জামিন পাওয়া গেলে সেটাও জানাতে হয়।",
         "example": "শান্তভাবে জিজ্ঞেস করুন: \"অপরাধটা কী, আর আমি কি জামিন পেতে পারি?\" জানার অধিকার আপনার আছে।"
+      },
+      "es": {
+        "title": "Deben decirte por qué te detienen",
+        "text": "La policía debe decir a la persona detenida los motivos de la detención. Si el delito permite fianza, también debe decirle que puede obtenerla.",
+        "example": "Pregunta con calma: \"¿Cuál es el delito y puedo obtener fianza?\" Tienes derecho a saberlo."
+      },
+      "fr": {
+        "title": "On doit vous dire pourquoi vous êtes arrêté",
+        "text": "La police doit dire à la personne arrêtée les raisons de l'arrestation. Si l'infraction permet une libération sous caution, elle doit aussi lui dire qu'elle peut l'obtenir.",
+        "example": "Demandez calmement : « Quelle est l'infraction, et puis-je être libéré sous caution ? » Vous avez le droit de savoir."
+      },
+      "de": {
+        "title": "Man muss Ihnen sagen, warum Sie festgenommen werden",
+        "text": "Die Polizei muss der festgenommenen Person die Gründe nennen. Ist bei der Straftat eine Freilassung gegen Kaution möglich, muss sie auch das sagen.",
+        "example": "Fragen Sie ruhig: „Welche Straftat ist es, und kann ich gegen Kaution frei?“ Sie haben ein Recht, es zu wissen."
       }
     },
     {
@@ -211,6 +346,21 @@
         "title": "শিশুর যৌন নির্যাতনের কথা জানেন? জানানো বাধ্যতামূলক",
         "text": "কোনও শিশুর যৌন নির্যাতনের কথা যিনি জানেন, তাঁকে পুলিশ বা বিশেষ কিশোর পুলিশ ইউনিটকে জানাতে হবে। এই আইন ১৮ বছরের কম প্রতিটি শিশুকে রক্ষা করে।",
         "example": "একজন শিক্ষক জানতে পারলেন ছাত্রের বাড়িতে নির্যাতন হচ্ছে। শিক্ষককে রিপোর্ট করতেই হবে, শুধু বাবা-মাকে বলা যথেষ্ট নয়।"
+      },
+      "es": {
+        "title": "¿Sabes de abuso sexual infantil? Debes denunciarlo",
+        "text": "Quien sepa que un niño ha sufrido abuso sexual debe informar a la policía o a la Unidad Especial de Policía Juvenil. La ley protege a todo menor de 18 años.",
+        "example": "Una profesora se entera de que un alumno sufre abusos en casa. Debe denunciarlo, no solo avisar a los padres."
+      },
+      "fr": {
+        "title": "Vous savez qu'un enfant est abusé ? Vous devez le signaler",
+        "text": "Toute personne qui sait qu'un enfant a subi des abus sexuels doit le dire à la police ou à l'Unité spéciale de police des mineurs. La loi protège tout enfant de moins de 18 ans.",
+        "example": "Une enseignante apprend qu'un élève est abusé chez lui. Elle doit le signaler, pas seulement prévenir les parents."
+      },
+      "de": {
+        "title": "Sie wissen von sexuellem Missbrauch eines Kindes? Sie müssen es melden",
+        "text": "Wer weiß, dass ein Kind sexuell missbraucht wurde, muss es der Polizei oder der Special Juvenile Police Unit melden. Das Gesetz schützt jedes Kind unter 18.",
+        "example": "Eine Lehrerin erfährt, dass ein Schüler zu Hause missbraucht wird. Sie muss es melden, nicht nur den Eltern sagen."
       }
     },
     {
@@ -231,6 +381,21 @@
         "title": "IT Act-এর ধারা 66A আর নেই",
         "text": "সুপ্রিম কোর্ট ২০১৫ সালে ধারা 66A বাতিল করেছে। অনলাইন পোস্ট বা মেসেজের জন্য এর অধীনে কাউকে অভিযুক্ত করা যায় না।",
         "example": "কোনও নোটিস বা FIR-এ 66A লেখা থাকলে সঠিক ধারা জিজ্ঞেস করুন। 66A ব্যবহার করা যায় না।"
+      },
+      "es": {
+        "title": "La Sección 66A de la Ley de TI ya no existe",
+        "text": "El Tribunal Supremo anuló la Sección 66A en 2015. Nadie puede ser acusado por ella por publicaciones o mensajes en línea.",
+        "example": "Si una notificación o FIR menciona la 66A, pide las secciones correctas. La 66A no se puede usar."
+      },
+      "fr": {
+        "title": "L'article 66A de la loi sur les TI n'existe plus",
+        "text": "La Cour suprême a annulé l'article 66A en 2015. Personne ne peut être poursuivi sur cette base pour des publications ou messages en ligne.",
+        "example": "Si un avis ou un FIR cite le 66A, demandez les bons articles. Le 66A ne peut pas être utilisé."
+      },
+      "de": {
+        "title": "Abschnitt 66A des IT-Gesetzes gibt es nicht mehr",
+        "text": "Der Oberste Gerichtshof hat Abschnitt 66A 2015 aufgehoben. Niemand kann danach für Posts oder Nachrichten im Netz angeklagt werden.",
+        "example": "Nennt ein Bescheid oder eine FIR 66A, fragen Sie nach den richtigen Abschnitten. 66A darf nicht angewendet werden."
       }
     },
     {
@@ -251,6 +416,21 @@
         "title": "আপনার ব্যক্তিগত ছবি ছড়িয়েছে? অ্যাপকে ২ ঘণ্টায় ব্যবস্থা নিতে হবে",
         "text": "কারও অন্তরঙ্গ বা বিকৃত (মর্ফড) ছবি অনলাইনে থাকার অভিযোগ করলে, সোশ্যাল মিডিয়া অ্যাপকে ২ ঘণ্টার মধ্যে ব্যবস্থা নিতে হয়।",
         "example": "অ্যাপে পোস্টটির রিপোর্ট করুন আর তার অভিযোগ অফিসারকে লিখুন। অভিযোগের সময়টা লিখে রাখুন।"
+      },
+      "es": {
+        "title": "¿Compartieron tus fotos privadas? Las apps deben actuar en 2 horas",
+        "text": "Cuando denuncias que hay fotos íntimas o manipuladas de alguien en línea, la red social debe actuar en un plazo de 2 horas.",
+        "example": "Denuncia la publicación en la app y escribe a su responsable de quejas. Anota la hora en que denunciaste."
+      },
+      "fr": {
+        "title": "Vos photos privées partagées ? Les applis doivent agir en 2 heures",
+        "text": "Quand vous signalez que des photos intimes ou truquées de quelqu'un sont en ligne, le réseau social doit agir sous 2 heures.",
+        "example": "Signalez la publication dans l'appli et écrivez à son responsable des réclamations. Notez l'heure de votre plainte."
+      },
+      "de": {
+        "title": "Private Fotos geteilt? Apps müssen in 2 Stunden handeln",
+        "text": "Wenn Sie melden, dass intime oder manipulierte Fotos von jemandem online sind, muss das soziale Netzwerk innerhalb von 2 Stunden handeln.",
+        "example": "Melden Sie den Beitrag in der App und schreiben Sie an den Beschwerdebeauftragten. Notieren Sie die Uhrzeit Ihrer Meldung."
       }
     },
     {
@@ -271,6 +451,21 @@
         "title": "সোশ্যাল মিডিয়া অ্যাপের হাতে আপনার অভিযোগ মেটানোর ৭ দিন",
         "text": "ভারতে প্রতিটি সোশ্যাল মিডিয়া অ্যাপের একজন অভিযোগ অফিসার থাকতে হবে। তাঁকে ২৪ ঘণ্টায় উত্তর দিতে আর ৭ দিনে অভিযোগের নিষ্পত্তি করতে হয়।",
         "example": "নকল প্রোফাইলের অভিযোগ ১০ দিন ধরে পড়ে আছে। সময়সীমা পেরিয়ে গেছে, আপনি আপিল করতে পারেন।"
+      },
+      "es": {
+        "title": "Las redes sociales tienen 7 días para resolver tu queja",
+        "text": "Toda red social en la India debe tener un responsable de quejas. Debe responder en 24 horas y resolver tu queja en 7 días.",
+        "example": "Tu denuncia de perfil falso se ignoró durante 10 días. Eso supera el plazo, así que puedes recurrir."
+      },
+      "fr": {
+        "title": "Les réseaux sociaux ont 7 jours pour régler votre plainte",
+        "text": "Chaque réseau social en Inde doit avoir un responsable des réclamations. Il doit répondre sous 24 heures et régler votre plainte sous 7 jours.",
+        "example": "Votre signalement de faux profil est ignoré depuis 10 jours. Le délai est dépassé, vous pouvez faire appel."
+      },
+      "de": {
+        "title": "Soziale Netzwerke haben 7 Tage für Ihre Beschwerde",
+        "text": "Jedes soziale Netzwerk in Indien braucht einen Beschwerdebeauftragten. Er muss innerhalb von 24 Stunden antworten und Ihre Beschwerde in 7 Tagen erledigen.",
+        "example": "Ihre Meldung eines Fake-Profils wurde 10 Tage ignoriert. Die Frist ist abgelaufen, Sie können Widerspruch einlegen."
       }
     },
     {
@@ -291,6 +486,21 @@
         "title": "অ্যাপ সাড়া দেয়নি? সরকারি কমিটিতে আপিল করুন",
         "text": "সোশ্যাল মিডিয়া অ্যাপের অভিযোগ অফিসার সাহায্য না করলে, ৩০ দিনের মধ্যে অভিযোগ আপিল কমিটিতে অনলাইনে আপিল করতে পারেন।",
         "example": "gac.gov.in-এ যান, ফোন নম্বর দিয়ে সাইন ইন করুন আর অ্যাপের উত্তর বা আপনার অভিযোগ যোগ করুন।"
+      },
+      "es": {
+        "title": "¿La app te ignoró? Recurre al comité del gobierno",
+        "text": "Si el responsable de quejas de una red social no te ayuda, puedes recurrir en línea al Comité de Apelación de Quejas en un plazo de 30 días.",
+        "example": "Entra en gac.gov.in, inicia sesión con tu número de teléfono y adjunta la respuesta de la app o tu queja."
+      },
+      "fr": {
+        "title": "L'appli vous ignore ? Faites appel au comité du gouvernement",
+        "text": "Si le responsable des réclamations d'un réseau social ne vous aide pas, vous pouvez faire appel en ligne au Grievance Appellate Committee sous 30 jours.",
+        "example": "Allez sur gac.gov.in, connectez-vous avec votre numéro de téléphone et joignez la réponse de l'appli ou votre plainte."
+      },
+      "de": {
+        "title": "Die App ignoriert Sie? Wenden Sie sich an den Ausschuss der Regierung",
+        "text": "Hilft der Beschwerdebeauftragte eines sozialen Netzwerks nicht, können Sie innerhalb von 30 Tagen online Widerspruch beim Grievance Appellate Committee einlegen.",
+        "example": "Gehen Sie auf gac.gov.in, melden Sie sich mit Ihrer Telefonnummer an und fügen Sie die Antwort der App oder Ihre Beschwerde bei."
       }
     },
     {
@@ -311,6 +521,21 @@
         "title": "কেনাকাটা আর ডেলিভারি অ্যাপ: নিষ্পত্তির জন্য এক মাস",
         "text": "কেনাকাটা, রাইড আর ডেলিভারি অ্যাপের একজন অভিযোগ অফিসার থাকতে হবে, যিনি ৪৮ ঘণ্টায় উত্তর দেবেন আর এক মাসে অভিযোগের নিষ্পত্তি করবেন।",
         "example": "ছয় সপ্তাহ ধরে আপনার রিফান্ড আটকে আছে। সময়সীমা পেরিয়েছে, উপভোক্তা হেল্পলাইন 1915-এ ফোন করুন।"
+      },
+      "es": {
+        "title": "Apps de compras y reparto: un mes para resolver",
+        "text": "Las apps de compras, transporte y reparto deben tener un responsable de quejas que responda en 48 horas y resuelva tu queja en un mes.",
+        "example": "Tu reembolso lleva seis semanas atascado. Eso supera el plazo, así que llama a la línea del consumidor, 1915."
+      },
+      "fr": {
+        "title": "Applis d'achat et de livraison : un mois pour régler",
+        "text": "Les applis d'achat, de VTC et de livraison doivent avoir un responsable des réclamations qui répond sous 48 heures et règle votre plainte sous un mois.",
+        "example": "Votre remboursement est bloqué depuis six semaines. Le délai est dépassé : appelez la ligne consommateurs, 1915."
+      },
+      "de": {
+        "title": "Shopping- und Liefer-Apps: ein Monat zur Erledigung",
+        "text": "Shopping-, Fahrdienst- und Liefer-Apps brauchen einen Beschwerdebeauftragten, der in 48 Stunden antwortet und Ihre Beschwerde in einem Monat erledigt.",
+        "example": "Ihre Erstattung hängt seit sechs Wochen fest. Die Frist ist abgelaufen, rufen Sie die Verbraucher-Hotline 1915 an."
       }
     },
     {
@@ -331,6 +556,21 @@
         "title": "উপভোক্তা মামলার জন্য ২ বছর সময়",
         "text": "সমস্যার দুই বছরের মধ্যে উপভোক্তা অভিযোগ করা যায়, আর উকিল ছাড়াই e-Daakhil-এ অনলাইনে করা যায়।",
         "example": "গত বছর খারাপ হওয়া ফোন আর মেরামতে রাজি না হওয়া দোকান: এখনও edaakhil.nic.in-এ অভিযোগ করতে পারেন।"
+      },
+      "es": {
+        "title": "Tienes 2 años para presentar una reclamación de consumo",
+        "text": "Puedes presentar una reclamación de consumo en los dos años siguientes al problema, y puedes hacerlo en línea en e-Daakhil sin abogado.",
+        "example": "Un teléfono que dejó de funcionar el año pasado y una tienda que se niega a repararlo: aún puedes presentarla en edaakhil.nic.in."
+      },
+      "fr": {
+        "title": "Vous avez 2 ans pour une plainte de consommateur",
+        "text": "Vous pouvez déposer une plainte de consommateur dans les deux ans suivant le problème, et la déposer en ligne sur e-Daakhil sans avocat.",
+        "example": "Un téléphone en panne depuis l'an dernier et un magasin qui refuse de le réparer : vous pouvez encore déposer sur edaakhil.nic.in."
+      },
+      "de": {
+        "title": "Sie haben 2 Jahre für eine Verbraucherbeschwerde",
+        "text": "Sie können eine Verbraucherbeschwerde innerhalb von zwei Jahren nach dem Problem einreichen, auch online bei e-Daakhil ohne Anwalt.",
+        "example": "Ein Handy, das letztes Jahr kaputtging, und ein Laden, der die Reparatur verweigert: Sie können noch auf edaakhil.nic.in einreichen."
       }
     },
     {
@@ -352,7 +592,22 @@
         "text": "আপনার দোষ ছাড়াই প্রতারণায় টাকা কাটলে, আর তিন কাজের দিনের মধ্যে ব্যাংককে জানালে, পুরো টাকা ফেরত পেতে পারেন।",
         "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর সাইবার প্রতারণার জন্য 1930-এ ফোন করুন।"
       },
-      "until": "2026-12-31"
+      "until": "2026-12-31",
+      "es": {
+        "title": "Denuncia el fraude bancario en 3 días para no perder nada",
+        "text": "Si sale dinero de tu cuenta por un fraude que no fue culpa tuya y avisas a tu banco en tres días hábiles, puedes recuperar todo el importe.",
+        "example": "¿Te llegó un SMS de un pago que nunca hiciste? Llama a tu banco enseguida, y al 1930 por fraude cibernético."
+      },
+      "fr": {
+        "title": "Signalez une fraude bancaire sous 3 jours pour ne rien perdre",
+        "text": "Si de l'argent quitte votre compte à cause d'une fraude dont vous n'êtes pas responsable, et que vous prévenez votre banque sous trois jours ouvrés, vous pouvez récupérer la totalité.",
+        "example": "Un SMS pour un paiement que vous n'avez jamais fait ? Appelez votre banque tout de suite, et le 1930 pour la cyberfraude."
+      },
+      "de": {
+        "title": "Bankbetrug in 3 Tagen melden, um nichts zu verlieren",
+        "text": "Verlässt Geld Ihr Konto durch einen Betrug, an dem Sie keine Schuld haben, und melden Sie es der Bank innerhalb von drei Werktagen, bekommen Sie den vollen Betrag zurück.",
+        "example": "SMS über eine Zahlung, die Sie nie gemacht haben? Rufen Sie sofort Ihre Bank an, und bei Cyberbetrug die 1930."
+      }
     },
     {
       "id": "bank-10days",
@@ -373,7 +628,22 @@
         "text": "অনুমতি ছাড়া হওয়া ইলেকট্রনিক লেনদেনের অভিযোগ করলে, তদন্ত চলার সময় ব্যাংককে ১০ কাজের দিনের মধ্যে টাকাটা আপনার অ্যাকাউন্টে জমা দিতে হয়।",
         "example": "ব্যাংকের দেওয়া অভিযোগ নম্বর রেখে দিন, আর ১০ কাজের দিন পরে অ্যাকাউন্ট দেখুন।"
       },
-      "until": "2026-12-31"
+      "until": "2026-12-31",
+      "es": {
+        "title": "Los bancos deben abonar el dinero en disputa en 10 días",
+        "text": "Cuando denuncias una transacción electrónica no autorizada, el banco debe devolver el importe a tu cuenta en 10 días hábiles mientras lo investiga.",
+        "example": "Guarda el número de queja que te da tu banco y revisa tu cuenta pasados 10 días hábiles."
+      },
+      "fr": {
+        "title": "La banque doit recréditer l'argent contesté sous 10 jours",
+        "text": "Dès que vous signalez une opération électronique non autorisée, la banque doit remettre le montant sur votre compte sous 10 jours ouvrés pendant qu'elle enquête.",
+        "example": "Gardez le numéro de plainte donné par votre banque et vérifiez votre compte après 10 jours ouvrés."
+      },
+      "de": {
+        "title": "Banken müssen strittiges Betrugsgeld in 10 Tagen gutschreiben",
+        "text": "Sobald Sie eine nicht autorisierte elektronische Zahlung melden, muss die Bank den Betrag innerhalb von 10 Werktagen auf Ihr Konto zurückbuchen, während sie prüft.",
+        "example": "Bewahren Sie die Beschwerdenummer der Bank auf und prüfen Sie Ihr Konto nach 10 Werktagen."
+      }
     },
     {
       "id": "bank-5days",
@@ -394,6 +664,21 @@
         "title": "ব্যাংক প্রতারণা ৫ দিনে জানান, ক্ষতি শূন্য",
         "text": "যদি এমন কোনও ফাঁক দিয়ে টাকা কাটে যাতে আপনার দোষ নেই, ব্যাংকেরও নেই, আর পাঁচ দিনের মধ্যে অভিযোগ করেন, তাহলে পুরো টাকা ফেরত পাবেন। দোষ ব্যাংকের হলে, যখনই জানান, টাকা ফেরত পাবেন।",
         "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর cybercrime.gov.in-এ বা 1930-এ ফোন করেও অভিযোগ জানান।"
+      },
+      "es": {
+        "title": "Denuncia el fraude bancario en 5 días para no perder nada",
+        "text": "Si sale dinero de tu cuenta por una brecha que no fue culpa tuya ni de tu banco y lo denuncias en cinco días naturales, lo recuperas todo. Si la culpa fue de tu banco, lo recuperas sea cuando sea que lo denuncies.",
+        "example": "¿Te llegó un SMS de un pago que nunca hiciste? Llama a tu banco enseguida y denúncialo también en cybercrime.gov.in o llamando al 1930."
+      },
+      "fr": {
+        "title": "Signalez une fraude bancaire sous 5 jours pour ne rien perdre",
+        "text": "Si de l'argent quitte votre compte à cause d'une faille dont ni vous ni votre banque n'êtes responsables, et que vous le signalez sous cinq jours calendaires, vous récupérez tout. Si votre banque est en faute, vous récupérez tout quel que soit le moment du signalement.",
+        "example": "Un SMS pour un paiement que vous n'avez jamais fait ? Appelez votre banque tout de suite, et signalez-le aussi sur cybercrime.gov.in ou au 1930."
+      },
+      "de": {
+        "title": "Bankbetrug in 5 Tagen melden, um nichts zu verlieren",
+        "text": "Verlässt Geld Ihr Konto durch eine Sicherheitslücke, an der weder Sie noch Ihre Bank schuld sind, und melden Sie es innerhalb von fünf Kalendertagen, bekommen Sie alles zurück. War Ihre Bank schuld, bekommen Sie es zurück, egal wann Sie melden.",
+        "example": "SMS über eine Zahlung, die Sie nie gemacht haben? Rufen Sie sofort Ihre Bank an und melden Sie es auch auf cybercrime.gov.in oder unter 1930."
       }
     },
     {
@@ -415,6 +700,21 @@
         "title": "প্রতারণার অভিযোগের উত্তর ব্যাংক দেবে ৪৫ দিনে",
         "text": "ব্যাংককে প্রতারণার অভিযোগ খতিয়ে দেখে ৪৫ দিনের মধ্যে উত্তর দিতে হবে, বিদেশে হওয়া লেনদেনের জন্য ৬০ দিন। প্রতারণা আপনার দোষে হয়েছে, তা প্রমাণ করার দায় ব্যাংকের, আপনার নয়।",
         "example": "ব্যাংকের দেওয়া অভিযোগ নম্বর রেখে দিন। ক্রেডিট কার্ডে বিতর্কিত টাকা পাঁচ দিনের মধ্যে অস্থায়ী ক্রেডিট হিসেবে দেখানোর কথা।"
+      },
+      "es": {
+        "title": "Tu banco debe responder a una queja por fraude en 45 días",
+        "text": "Tu banco debe investigar una queja por fraude y darte su respuesta en 45 días, o 60 días para una transacción en el extranjero. Es el banco quien debe probar que el fraude fue culpa tuya, no tú quien debe probar que no lo fue.",
+        "example": "Guarda el número de queja que te envía tu banco. En una tarjeta de crédito, el importe en disputa debería aparecer como crédito temporal en cinco días."
+      },
+      "fr": {
+        "title": "Votre banque doit répondre à une plainte pour fraude sous 45 jours",
+        "text": "Votre banque doit examiner une plainte pour fraude et vous répondre sous 45 jours, ou 60 jours pour une opération à l'étranger. C'est à la banque de prouver que la fraude est de votre faute, pas à vous de prouver le contraire.",
+        "example": "Gardez le numéro de plainte envoyé par votre banque. Sur une carte de crédit, le montant contesté doit apparaître comme crédit temporaire sous cinq jours."
+      },
+      "de": {
+        "title": "Ihre Bank muss eine Betrugsbeschwerde in 45 Tagen beantworten",
+        "text": "Ihre Bank muss eine Betrugsbeschwerde prüfen und Ihnen innerhalb von 45 Tagen antworten, bei Auslandszahlungen in 60 Tagen. Die Bank muss beweisen, dass der Betrug Ihre Schuld war, nicht Sie das Gegenteil.",
+        "example": "Bewahren Sie die Beschwerdenummer der Bank auf. Bei einer Kreditkarte sollte der strittige Betrag innerhalb von fünf Tagen als vorläufige Gutschrift erscheinen."
       }
     },
     {
@@ -437,6 +737,21 @@
         "title": "ছোট প্রতারণার শিকার? ₹২৫,০০০ পর্যন্ত ফেরত",
         "text": "কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে আর ₹৫০,০০০ পর্যন্ত খোয়া গেলে, ব্যাংক আপনাকে ক্ষতির ৮৫% দিতে পারে, সর্বোচ্চ ₹২৫,০০০, জীবনে একবার, যদি আপনার দাবি সত্যি বলে মনে করে।",
         "example": "প্রতারণার পাঁচ দিনের মধ্যে cybercrime.gov.in-এ বা 1930-এ ফোন করে, আর নিজের ব্যাংকে, অভিযোগ জানান। এটা ২০২৭ সালে হওয়া প্রতারণার জন্য।"
+      },
+      "es": {
+        "title": "¿Te engañaron en un fraude pequeño? Hasta ₹25.000 de vuelta",
+        "text": "Si alguien te engañó para compartir un OTP o PIN y perdiste hasta ₹50.000, tu banco puede pagarte el 85 % de lo perdido, hasta ₹25.000, una vez en la vida, si considera que tu reclamación es auténtica.",
+        "example": "Denúncialo en cybercrime.gov.in o llamando al 1930, y a tu banco, en los cinco días siguientes al fraude. Esto cubre fraudes en 2027."
+      },
+      "fr": {
+        "title": "Piégé dans une petite fraude ? Jusqu'à ₹25 000 remboursés",
+        "text": "Si quelqu'un vous a piégé pour obtenir un OTP ou un PIN et que vous avez perdu jusqu'à ₹50 000, votre banque peut vous rembourser 85 % de la perte, jusqu'à ₹25 000, une fois dans votre vie, si elle juge votre demande sincère.",
+        "example": "Signalez-le sur cybercrime.gov.in ou au 1930, et à votre banque, dans les cinq jours suivant la fraude. Cela couvre les fraudes de 2027."
+      },
+      "de": {
+        "title": "Bei kleinem Betrug reingelegt? Bis zu ₹25.000 zurück",
+        "text": "Hat Sie jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, und Sie haben bis zu ₹50.000 verloren, kann Ihre Bank Ihnen 85 % des Verlusts erstatten, bis zu ₹25.000, einmal im Leben, wenn sie Ihren Antrag für echt hält.",
+        "example": "Melden Sie es innerhalb von fünf Tagen nach dem Betrug auf cybercrime.gov.in oder unter 1930 und bei Ihrer Bank. Das gilt für Betrugsfälle im Jahr 2027."
       }
     },
     {
@@ -457,6 +772,21 @@
         "title": "পথ দুর্ঘটনায় সাহায্য করলে আপনি বিপদে পড়বেন না",
         "text": "যিনি সৎ উদ্দেশ্যে পথ দুর্ঘটনার আহতকে সাহায্য করেন বা হাসপাতালে নিয়ে যান, তাঁকে দায়ী করা যায় না আর ব্যক্তিগত তথ্য দিতে জোর করা যায় না।",
         "example": "বাইক দুর্ঘটনা দেখলেন? আহতকে হাসপাতালে নিয়ে যান। আপনাকে থাকতে বা নাম বলতে হবে না।"
+      },
+      "es": {
+        "title": "Ayudar a una víctima de un accidente de tráfico no te traerá problemas",
+        "text": "Quien ayuda de buena fe a una víctima de un accidente de tráfico, o la lleva al hospital, no puede ser considerado responsable ni obligado a dar sus datos personales.",
+        "example": "¿Viste un accidente de moto? Lleva a la persona al hospital. No tienes que quedarte ni dar tu nombre."
+      },
+      "fr": {
+        "title": "Aider une victime de la route ne vous causera pas d'ennuis",
+        "text": "Une personne qui aide de bonne foi une victime d'accident de la route, ou l'emmène à l'hôpital, ne peut pas être tenue responsable ni obligée de donner ses coordonnées.",
+        "example": "Vous voyez un accident de moto ? Emmenez la personne à l'hôpital. Vous n'êtes pas obligé de rester ni de donner votre nom."
+      },
+      "de": {
+        "title": "Wer Unfallopfern hilft, bekommt keinen Ärger",
+        "text": "Wer einem Verkehrsunfallopfer in gutem Glauben hilft oder es ins Krankenhaus bringt, haftet nicht und muss keine persönlichen Daten angeben.",
+        "example": "Einen Motorradunfall gesehen? Bringen Sie die Person ins Krankenhaus. Sie müssen weder bleiben noch Ihren Namen nennen."
       }
     },
     {
@@ -477,6 +807,21 @@
         "title": "গার্হস্থ্য হিংসা আইন শুধু স্ত্রীদের জন্য নয়",
         "text": "এই আইন পরিবারের বাড়িতে নির্যাতনকারীর সঙ্গে থাকা মহিলাদের রক্ষা করে, যেমন মা, বোন, বিধবা আর লিভ-ইন সম্পর্কে থাকা মহিলারা, শুধু স্ত্রীরা নন।",
         "example": "বাড়িতে শ্বশুরবাড়ির লোকেদের হাতে হয়রানির শিকার বিধবা সুরক্ষা আধিকারিক বা ম্যাজিস্ট্রেটের কাছে সাহায্য চাইতে পারেন।"
+      },
+      "es": {
+        "title": "La ley de violencia doméstica protege a más que las esposas",
+        "text": "La ley cubre a las mujeres que viven con el agresor en un hogar familiar, incluidas madres, hermanas, viudas y mujeres en pareja de hecho, no solo esposas.",
+        "example": "Una viuda acosada por sus suegros en casa puede pedir ayuda al Oficial de Protección o a un magistrado."
+      },
+      "fr": {
+        "title": "La loi sur les violences domestiques protège plus que les épouses",
+        "text": "La loi couvre les femmes vivant avec l'agresseur dans un foyer familial, y compris mères, sœurs, veuves et femmes en union libre, pas seulement les épouses.",
+        "example": "Une veuve harcelée par sa belle-famille à la maison peut demander l'aide du Protection Officer ou d'un magistrat."
+      },
+      "de": {
+        "title": "Das Gesetz gegen häusliche Gewalt schützt nicht nur Ehefrauen",
+        "text": "Das Gesetz gilt für Frauen, die mit dem Täter in einem Familienhaushalt leben, auch Mütter, Schwestern, Witwen und Frauen in nichtehelichen Lebensgemeinschaften, nicht nur Ehefrauen.",
+        "example": "Eine Witwe, die zu Hause von den Schwiegereltern schikaniert wird, kann den Protection Officer oder einen Magistrat um Hilfe bitten."
       }
     },
     {
@@ -497,6 +842,21 @@
         "title": "কাজের জায়গায় হয়রানি? ৩ মাসের মধ্যে অভিযোগ করুন",
         "text": "ঘটনার তিন মাসের মধ্যে মহিলা অফিসের অভ্যন্তরীণ কমিটিতে লিখিত অভিযোগ করতে পারেন। কমিটি না থাকলে জেলার স্থানীয় কমিটিতে যেতে পারেন।",
         "example": "গৃহকর্মী আর ছোট দোকানে কাজ করা মহিলারাও জেলার স্থানীয় কমিটিতে যেতে পারেন।"
+      },
+      "es": {
+        "title": "¿Acoso en el trabajo? Denuncia en 3 meses",
+        "text": "Una mujer puede presentar una queja por escrito al Comité Interno de su lugar de trabajo en los tres meses siguientes al incidente. Si no hay comité, puede acudir al Comité Local del distrito.",
+        "example": "Las trabajadoras domésticas y las mujeres en tiendas pequeñas también pueden acudir al Comité Local del distrito."
+      },
+      "fr": {
+        "title": "Harcelée au travail ? Portez plainte sous 3 mois",
+        "text": "Une femme peut porter plainte par écrit auprès du Comité interne de son lieu de travail dans les trois mois suivant l'incident. S'il n'y a pas de comité, elle peut s'adresser au Comité local du district.",
+        "example": "Les employées de maison et les femmes travaillant dans de petits commerces peuvent aussi s'adresser au Comité local du district."
+      },
+      "de": {
+        "title": "Am Arbeitsplatz belästigt? Beschweren Sie sich innerhalb von 3 Monaten",
+        "text": "Eine Frau kann sich innerhalb von drei Monaten nach dem Vorfall schriftlich beim Internen Ausschuss ihres Arbeitsplatzes beschweren. Gibt es keinen, kann sie sich an den Lokalen Ausschuss des Bezirks wenden.",
+        "example": "Hausangestellte und Frauen in kleinen Läden können sich ebenfalls an den Lokalen Ausschuss des Bezirks wenden."
       }
     },
     {
@@ -517,6 +877,21 @@
         "title": "প্রতিটি মহিলা ও শিশুর জন্য বিনামূল্যে উকিল",
         "text": "সব মহিলা আর শিশু সরকারের কাছ থেকে বিনামূল্যে আইনি সাহায্য পেতে পারেন, আয় যা-ই হোক। আরও অনেকে পান, যেমন SC/ST আর প্রতিবন্ধী মানুষ।",
         "example": "15100-এ ফোন করুন বা জেলা আদালতে জেলা আইনি পরিষেবা কর্তৃপক্ষে যান।"
+      },
+      "es": {
+        "title": "Abogado gratis para toda mujer y todo niño",
+        "text": "Todas las mujeres y niños pueden obtener asistencia jurídica gratuita del gobierno, sean cuales sean sus ingresos. También muchas otras personas, como miembros de SC/ST y personas con discapacidad.",
+        "example": "Llama al 15100 o visita la Autoridad de Servicios Jurídicos del Distrito en el tribunal de tu distrito."
+      },
+      "fr": {
+        "title": "Un avocat gratuit pour chaque femme et chaque enfant",
+        "text": "Toutes les femmes et tous les enfants peuvent obtenir une aide juridique gratuite de l'État, quels que soient leurs revenus. Beaucoup d'autres aussi, comme les membres SC/ST et les personnes handicapées.",
+        "example": "Appelez le 15100 ou rendez-vous à l'Autorité des services juridiques du district, au tribunal de votre district."
+      },
+      "de": {
+        "title": "Kostenloser Anwalt für jede Frau und jedes Kind",
+        "text": "Alle Frauen und Kinder bekommen kostenlose Rechtshilfe vom Staat, unabhängig vom Einkommen. Ebenso viele andere, etwa Angehörige von SC/ST und Menschen mit Behinderung.",
+        "example": "Rufen Sie 15100 an oder gehen Sie zur District Legal Services Authority am Bezirksgericht."
       }
     },
     {
@@ -537,6 +912,21 @@
         "title": "সরকারি অফিসকে ৩০ দিনে RTI-এর উত্তর দিতে হবে",
         "text": "সরকারি অফিসকে আপনার RTI আবেদনের উত্তর ৩০ দিনে দিতে হয়, আর কারও জীবন বা স্বাধীনতার বিষয় হলে ৪৮ ঘণ্টায়।",
         "example": "আপনার পেনশনের ফাইল আটকে আছে। RTI-তে ফাইলের অবস্থা আর দায়িত্বে থাকা আধিকারিকের নাম জানতে চান।"
+      },
+      "es": {
+        "title": "Las oficinas públicas deben responder a tu RTI en 30 días",
+        "text": "Una oficina pública debe responder a tu solicitud RTI en 30 días, y en 48 horas si afecta a la vida o la libertad de alguien.",
+        "example": "Tu expediente de pensión está atascado. Pide por RTI el estado de tu expediente y el nombre del funcionario que lo lleva."
+      },
+      "fr": {
+        "title": "Les administrations doivent répondre à votre RTI sous 30 jours",
+        "text": "Une administration doit répondre à votre demande RTI sous 30 jours, et sous 48 heures si elle concerne la vie ou la liberté de quelqu'un.",
+        "example": "Votre dossier de pension est bloqué. Demandez par RTI l'état de votre dossier et le nom de l'agent qui le suit."
+      },
+      "de": {
+        "title": "Behörden müssen Ihre RTI-Anfrage in 30 Tagen beantworten",
+        "text": "Eine Behörde muss Ihre RTI-Anfrage innerhalb von 30 Tagen beantworten, und innerhalb von 48 Stunden, wenn es um Leben oder Freiheit eines Menschen geht.",
+        "example": "Ihre Rentenakte hängt fest. Fragen Sie per RTI nach dem Stand Ihrer Akte und dem Namen des zuständigen Beamten."
       }
     },
     {
@@ -557,6 +947,21 @@
         "title": "সম্মতি যে কোনও সময় ফিরিয়ে নিতে পারেন",
         "text": "কোনও অ্যাপ আপনার সম্মতিতে ব্যক্তিগত তথ্য ব্যবহার করলে, আপনি যে কোনও সময় সেই সম্মতি ঠিক ততটাই সহজে ফিরিয়ে নিতে পারেন।",
         "example": "লোন অ্যাপে অখুশি? সেটিংসে সম্মতি ফিরিয়ে নিন বা তার অভিযোগ অফিসারকে লিখুন।"
+      },
+      "es": {
+        "title": "Puedes retirar tu consentimiento en cualquier momento",
+        "text": "Cuando una app usa tus datos personales porque aceptaste, puedes retirar ese consentimiento en cualquier momento, tan fácilmente como lo diste.",
+        "example": "¿Descontento con una app de préstamos? Retira tu consentimiento en sus ajustes o escribe a su responsable de quejas."
+      },
+      "fr": {
+        "title": "Vous pouvez retirer votre consentement à tout moment",
+        "text": "Quand une appli utilise vos données personnelles parce que vous avez accepté, vous pouvez retirer ce consentement à tout moment, aussi facilement que vous l'avez donné.",
+        "example": "Mécontent d'une appli de prêt ? Retirez votre consentement dans ses réglages ou écrivez à son responsable des réclamations."
+      },
+      "de": {
+        "title": "Sie können Ihre Einwilligung jederzeit zurückziehen",
+        "text": "Nutzt eine App Ihre personenbezogenen Daten, weil Sie zugestimmt haben, können Sie diese Einwilligung jederzeit widerrufen, so einfach, wie Sie sie gegeben haben.",
+        "example": "Unzufrieden mit einer Kredit-App? Widerrufen Sie die Einwilligung in den Einstellungen oder schreiben Sie dem Beschwerdebeauftragten."
       }
     },
     {
@@ -577,6 +982,21 @@
         "title": "আপনি অ্যাপকে তথ্য মুছতে বলতে পারেন",
         "text": "যে কাজের জন্য তথ্য দিয়েছিলেন তা আর দরকার না হলে, কোনও সংস্থাকে আপনার ব্যক্তিগত তথ্য ঠিক করতে বা মুছতে বলতে পারেন।",
         "example": "কেনাকাটার অ্যাপের অ্যাকাউন্ট বন্ধ করেছেন? ঠিকানা আর ফোন নম্বর মুছে দিতে বলুন।"
+      },
+      "es": {
+        "title": "Puedes pedir a una app que borre tus datos",
+        "text": "Puedes pedir a una empresa que corrija o borre tus datos personales cuando ya no los necesite para el fin para el que los diste.",
+        "example": "¿Cerraste tu cuenta en una app de compras? Pídele que borre tu dirección y tu número de teléfono."
+      },
+      "fr": {
+        "title": "Vous pouvez demander à une appli d'effacer vos données",
+        "text": "Vous pouvez demander à une entreprise de corriger ou d'effacer vos données personnelles une fois qu'elles ne sont plus nécessaires à la finalité pour laquelle vous les avez données.",
+        "example": "Vous avez fermé votre compte sur une appli d'achat ? Demandez-lui d'effacer votre adresse et votre numéro."
+      },
+      "de": {
+        "title": "Sie können eine App bitten, Ihre Daten zu löschen",
+        "text": "Sie können ein Unternehmen bitten, Ihre personenbezogenen Daten zu berichtigen oder zu löschen, sobald sie für den Zweck, für den Sie sie gegeben haben, nicht mehr nötig sind.",
+        "example": "Ihr Konto in einer Shopping-App geschlossen? Bitten Sie sie, Ihre Adresse und Telefonnummer zu löschen."
       }
     },
     {
@@ -597,6 +1017,21 @@
         "title": "শিশুদের তথ্যের জন্য বাবা-মায়ের সম্মতি লাগবে",
         "text": "১৮ বছরের কম বয়সীদের তথ্য ব্যবহার করার আগে অ্যাপকে বাবা-মায়ের যাচাই করা সম্মতি নিতে হয়, আর শিশুদের ওপর নজর রাখা বা তাদের লক্ষ্য করে বিজ্ঞাপন দেখানো নিষেধ।",
         "example": "গেমিং অ্যাপ আপনার ১৩ বছরের সন্তানকে ব্যক্তিগত পছন্দমতো বিজ্ঞাপন দেখাচ্ছে? এটা নিষেধ।"
+      },
+      "es": {
+        "title": "Las apps necesitan el consentimiento de un padre para datos de menores",
+        "text": "Las apps deben obtener el consentimiento verificable de un padre o madre antes de usar los datos de menores de 18 años, y no deben rastrear a los niños ni mostrarles anuncios dirigidos.",
+        "example": "Una app de juegos que muestra anuncios personalizados a tu hijo de 13 años no puede hacerlo."
+      },
+      "fr": {
+        "title": "Les applis ont besoin de l'accord d'un parent pour les données des enfants",
+        "text": "Les applis doivent obtenir le consentement vérifiable d'un parent avant d'utiliser les données d'un mineur de moins de 18 ans, et ne doivent ni pister les enfants ni leur montrer de publicité ciblée.",
+        "example": "Une appli de jeux qui montre des pubs personnalisées à votre enfant de 13 ans n'en a pas le droit."
+      },
+      "de": {
+        "title": "Apps brauchen für Kinderdaten die Zustimmung der Eltern",
+        "text": "Apps brauchen eine überprüfbare Einwilligung der Eltern, bevor sie Daten von unter 18-Jährigen nutzen, und dürfen Kinder nicht tracken oder ihnen gezielte Werbung zeigen.",
+        "example": "Eine Spiele-App, die Ihrem 13-jährigen Kind personalisierte Werbung zeigt, darf das nicht."
       }
     },
     {
@@ -617,6 +1052,21 @@
         "title": "তথ্য ফাঁস হলে সংস্থাকে জানাতে হবে",
         "text": "যে সংস্থার ব্যক্তিগত তথ্য ফাঁস হয়, তাকে ডেটা সুরক্ষা বোর্ড আর প্রত্যেক ক্ষতিগ্রস্ত মানুষকে জানাতে হয়।",
         "example": "মেসেজ এসেছে আপনার তথ্য ফাঁস হয়েছে? পাসওয়ার্ড বদলান আর ব্যাংক অ্যাকাউন্টে নজর রাখুন।"
+      },
+      "es": {
+        "title": "Si tus datos se filtran, la empresa debe decírtelo",
+        "text": "Una empresa que sufre una brecha de datos personales debe informar a la Junta de Protección de Datos y a cada persona afectada.",
+        "example": "¿Recibiste un mensaje de que tus datos estaban en una filtración? Cambia tus contraseñas y vigila tu cuenta bancaria."
+      },
+      "fr": {
+        "title": "Si vos données fuient, l'entreprise doit vous le dire",
+        "text": "Une entreprise victime d'une violation de données personnelles doit en informer le Data Protection Board et chaque personne concernée.",
+        "example": "Un message dit que vos données ont fuité ? Changez vos mots de passe et surveillez votre compte bancaire."
+      },
+      "de": {
+        "title": "Wenn Ihre Daten durchsickern, muss das Unternehmen es Ihnen sagen",
+        "text": "Ein Unternehmen mit einer Verletzung personenbezogener Daten muss das Data Protection Board und jede betroffene Person informieren.",
+        "example": "Nachricht bekommen, dass Ihre Daten in einem Leak waren? Ändern Sie Ihre Passwörter und beobachten Sie Ihr Bankkonto."
       }
     },
     {
@@ -637,6 +1087,21 @@
         "title": "তথ্য সুরক্ষা না করলে ₹২৫০ কোটি পর্যন্ত জরিমানা",
         "text": "যে সংস্থা তথ্য ফাঁস রোখার জন্য যুক্তিসঙ্গত নিরাপত্তা ব্যবস্থা নেয় না, তার ₹২৫০ কোটি পর্যন্ত জরিমানা হতে পারে।",
         "example": "তাই সংস্থাগুলিকে আপনার আধার, ফোন আর ব্যাংকের তথ্য যত্ন করে রক্ষা করতে হয়।"
+      },
+      "es": {
+        "title": "Multa de hasta ₹250 crore por no proteger los datos",
+        "text": "Una empresa que no adopta medidas de seguridad razonables para evitar una brecha de datos puede ser multada con hasta ₹250 crore.",
+        "example": "Por eso las empresas deben proteger con cuidado tu Aadhaar, tu teléfono y tus datos bancarios."
+      },
+      "fr": {
+        "title": "Jusqu'à ₹250 crore d'amende pour ne pas protéger les données",
+        "text": "Une entreprise qui ne prend pas de mesures de sécurité raisonnables pour éviter une violation de données peut être condamnée à une amende allant jusqu'à ₹250 crore.",
+        "example": "C'est pourquoi les entreprises doivent protéger avec soin votre Aadhaar, votre téléphone et vos coordonnées bancaires."
+      },
+      "de": {
+        "title": "Bis zu ₹250 Crore Strafe, wenn Daten nicht geschützt werden",
+        "text": "Ein Unternehmen, das keine angemessenen Sicherheitsmaßnahmen gegen Datenpannen trifft, kann mit bis zu ₹250 Crore bestraft werden.",
+        "example": "Deshalb müssen Unternehmen Ihre Aadhaar-, Telefon- und Bankdaten sorgfältig schützen."
       }
     },
     {
@@ -657,6 +1122,21 @@
         "title": "সম্মতিতে প্রাপ্তবয়স্কদের ভালোবাসা অপরাধ নয়",
         "text": "২০১৮ থেকে ভারতে প্রাপ্তবয়স্কদের মধ্যে সম্মতিতে সমলিঙ্গ সম্পর্ক অপরাধ নয়। LGBTQ+ মানুষের ওপর নির্যাতনের শাস্তিও অন্য যে কোনও নির্যাতনের মতো।",
         "example": "কেউ সমলিঙ্গ যুগলকে পুলিশে \"রিপোর্ট\" করার হুমকি দিলে, পুলিশের ব্যবস্থা নেওয়ার কিছু নেই। হুমকিটাই অপরাধ হতে পারে।"
+      },
+      "es": {
+        "title": "El amor entre adultos que consienten no es delito",
+        "text": "Desde 2018, las relaciones consentidas entre adultos del mismo sexo no son delito en la India. El abuso contra personas LGBTQ+ se castiga como cualquier otro abuso.",
+        "example": "Si alguien amenaza con \"denunciar\" a una pareja gay a la policía, la policía no tiene nada por lo que actuar. La propia amenaza puede ser un delito."
+      },
+      "fr": {
+        "title": "L'amour entre adultes consentants n'est pas un crime",
+        "text": "Depuis 2018, les relations consenties entre adultes de même sexe ne sont pas un crime en Inde. Les violences envers les personnes LGBTQ+ sont punies comme toute autre violence.",
+        "example": "Si quelqu'un menace de « dénoncer » un couple gay à la police, la police n'a rien à poursuivre. La menace elle-même peut être un délit."
+      },
+      "de": {
+        "title": "Liebe zwischen einwilligenden Erwachsenen ist kein Verbrechen",
+        "text": "Seit 2018 sind einvernehmliche Beziehungen zwischen Erwachsenen gleichen Geschlechts in Indien kein Verbrechen. Übergriffe auf LGBTQ+-Menschen werden wie jeder andere Übergriff bestraft.",
+        "example": "Droht jemand, ein schwules Paar bei der Polizei „anzuzeigen“, hat die Polizei nichts zu verfolgen. Die Drohung selbst kann eine Straftat sein."
       }
     },
     {
@@ -677,6 +1157,21 @@
         "title": "অনলাইনে টাকা হারিয়েছেন? প্রথম ঘণ্টাই আসল",
         "text": "যত তাড়াতাড়ি পারেন 1930-এ ফোন করুন বা cybercrime.gov.in-এ অভিযোগ করুন। তাড়াতাড়ি জানালে টাকা আরও সরে যাওয়ার আগে আটকানো যায়।",
         "example": "নকল কুরিয়ার লিঙ্কে টাকা দিয়েছেন? এখনই 1930-এ ফোন করুন, তারপর ব্যাংককে জানান।"
+      },
+      "es": {
+        "title": "¿Perdiste dinero en línea? La primera hora importa",
+        "text": "Llama al 1930 o denuncia en cybercrime.gov.in lo antes posible. Denunciar rápido ayuda a congelar el dinero antes de que siga moviéndose.",
+        "example": "¿Pagaste en un enlace falso de mensajería? Llama al 1930 enseguida y luego avisa a tu banco."
+      },
+      "fr": {
+        "title": "Argent perdu en ligne ? La première heure compte",
+        "text": "Appelez le 1930 ou signalez-le sur cybercrime.gov.in au plus vite. Un signalement rapide aide à geler l'argent avant qu'il ne parte plus loin.",
+        "example": "Vous avez payé via un faux lien de livraison ? Appelez le 1930 tout de suite, puis prévenez votre banque."
+      },
+      "de": {
+        "title": "Online Geld verloren? Die erste Stunde zählt",
+        "text": "Rufen Sie so schnell wie möglich 1930 an oder melden Sie es auf cybercrime.gov.in. Schnelles Melden hilft, das Geld einzufrieren, bevor es weiterwandert.",
+        "example": "Über einen gefälschten Paketlink bezahlt? Rufen Sie sofort 1930 an und informieren Sie dann Ihre Bank."
       }
     },
     {
@@ -697,6 +1192,21 @@
         "title": "তিনটে নম্বর যা রেখে দেওয়া দরকার",
         "text": "যে কোনও জরুরি অবস্থায় 112, বিপদে পড়া মহিলাদের জন্য 181, আর বিপদে থাকা শিশুদের জন্য 1098। এগুলি বিনামূল্যে আর ২৪ ঘণ্টা চালু।",
         "example": "এখনই ফোনে সেভ করুন, আর পরিবারকেও জানান।"
+      },
+      "es": {
+        "title": "Tres números que conviene guardar",
+        "text": "112 para cualquier emergencia, 181 para mujeres en apuros y 1098 para niños en peligro. Son gratuitos y funcionan las 24 horas.",
+        "example": "Guárdalos ahora en tu teléfono y di a tu familia dónde están."
+      },
+      "fr": {
+        "title": "Trois numéros à enregistrer",
+        "text": "112 pour toute urgence, 181 pour les femmes en détresse et 1098 pour les enfants en danger. Ils sont gratuits et fonctionnent 24 h/24.",
+        "example": "Enregistrez-les maintenant dans votre téléphone, et dites à votre famille où ils sont."
+      },
+      "de": {
+        "title": "Drei Nummern, die Sie speichern sollten",
+        "text": "112 für jeden Notfall, 181 für Frauen in Not und 1098 für Kinder in Gefahr. Sie sind kostenlos und rund um die Uhr erreichbar.",
+        "example": "Speichern Sie sie jetzt im Handy und sagen Sie Ihrer Familie, wo sie sind."
       }
     },
     {
@@ -717,6 +1227,21 @@
         "title": "স্ক্রিনশট আদালতে প্রমাণ হতে পারে",
         "text": "স্ক্রিনশট, চ্যাট আর রেকর্ডিংয়ের মতো ইলেকট্রনিক রেকর্ড, যে ডিভাইস থেকে এসেছে তার শংসাপত্র সহ আদালতে গ্রাহ্য হয়। আসল ফাইল আর ফোন রেখে দিন।",
         "example": "গালিগালাজের মেসেজের স্ক্রিনশট কাটবেন না বা বদলাবেন না। যেমন আছে তেমন রাখুন।"
+      },
+      "es": {
+        "title": "Las capturas de pantalla pueden ser prueba ante un tribunal",
+        "text": "Los registros electrónicos como capturas, chats y grabaciones se aceptan en el tribunal con un certificado sobre el dispositivo del que provienen. Guarda los archivos originales y el teléfono.",
+        "example": "No recortes ni edites la captura de un mensaje abusivo. Guárdala tal cual."
+      },
+      "fr": {
+        "title": "Les captures d'écran peuvent servir de preuve au tribunal",
+        "text": "Les preuves électroniques comme les captures, conversations et enregistrements sont acceptées au tribunal avec un certificat sur l'appareil d'origine. Gardez les fichiers originaux et le téléphone.",
+        "example": "Ne recadrez pas et ne modifiez pas la capture d'un message abusif. Gardez-la telle quelle."
+      },
+      "de": {
+        "title": "Screenshots können vor Gericht als Beweis dienen",
+        "text": "Elektronische Aufzeichnungen wie Screenshots, Chats und Aufnahmen werden vor Gericht mit einer Bescheinigung über das Ursprungsgerät anerkannt. Bewahren Sie Originaldateien und Handy auf.",
+        "example": "Schneiden oder bearbeiten Sie den Screenshot einer beleidigenden Nachricht nicht. Bewahren Sie ihn genau so auf."
       }
     }
   ],

@@ -523,10 +523,10 @@ body{background:radial-gradient(1100px 600px at 105% -15%,rgba(255,46,126,.16),t
 @media (max-width:860px){.hero{grid-template-columns:1fr}.hero-art{max-width:380px;margin:-6px auto 0;order:2}}
 
 /* Language switch: segmented pill with a sliding highlight */
-.lang-seg{--i:0;position:relative;display:inline-grid;grid-template-columns:repeat(3,40px);padding:3px;border-radius:999px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:var(--shadow)}
+.lang-seg{--i:0;position:relative;display:inline-grid;grid-template-columns:repeat(6,38px);padding:3px;border-radius:999px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:var(--shadow)}
 .lang-seg button{position:relative;z-index:1;font:inherit;font-size:13.5px;font-weight:800;height:30px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;transition:color .25s}
 .lang-seg button[aria-checked="true"]{color:#fff}
-.lang-glider{position:absolute;top:3px;left:3px;width:40px;height:30px;border-radius:999px;background:var(--brand);box-shadow:0 6px 14px -6px rgba(255,46,126,.9);transform:translateX(calc(var(--i) * 40px));transition:transform .3s var(--ease)}
+.lang-glider{position:absolute;top:3px;left:3px;width:38px;height:30px;border-radius:999px;background:var(--brand);box-shadow:0 6px 14px -6px rgba(255,46,126,.9);transform:translateX(calc(var(--i) * 38px));transition:transform .3s var(--ease)}
 .langbar{gap:8px;align-items:center}
 .langbar .lang.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mt-settings{flex-basis:auto;position:relative}
@@ -536,7 +536,7 @@ body{background:radial-gradient(1100px 600px at 105% -15%,rgba(255,46,126,.16),t
 .mt-settings[open] summary{transform:rotate(60deg)}
 .mt-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(86vw,340px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-lift);animation:rise .2s var(--ease)}
 .langbar #mt-go{white-space:nowrap}
-@media (max-width:720px){.lang-seg{grid-template-columns:repeat(3,36px)}.lang-glider{width:36px;transform:translateX(calc(var(--i) * 36px))}.mt-settings summary{width:36px;height:36px}}
+@media (max-width:720px){.mt-settings summary{width:36px;height:36px}}
 
 /* Example bar: a premium "try a sample" card */
 .example-bar{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr) auto;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--pink) 22%,var(--line));border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--pink) 9%,var(--card)),var(--card) 60%);box-shadow:var(--shadow)}
@@ -1304,8 +1304,7 @@ html.app-opening body>header.top:not(#welcome){animation-name:app-fade}
 /* Opening: shown before anything else. The app underneath stays hidden until it ends. */
 html.welcoming #welcome{display:grid!important;animation:none}
 html.welcoming body>:not(#welcome):not(.emergency){visibility:hidden}
-html.welcome-splash .welcome-rest{display:none}
-html.welcome-splash .welcome{cursor:pointer}
+
 
 /* How Haq works: numbers on one line, same padding in every card, words underneath */
 .flow{align-items:stretch}
@@ -1330,3 +1329,29 @@ html.welcome-splash .welcome{cursor:pointer}
   body.print-map header,body.print-map footer,body.print-map nav,body.print-map main>:not(#m-results),body.print-map #m-results .row,body.print-map .sos{display:none!important}
   body.print-map .map-item{break-inside:avoid}
 }
+
+/* Six languages: segmented switch on wide screens, a compact picker on phones */
+.langbar .lang-pick{display:none}
+.langbar .lang-pick select{appearance:none;line-height:34px;min-height:0;box-shadow:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);height:34px;padding:0 28px 0 12px;border-radius:999px;border:0;background:var(--fill,var(--card)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 10px center/10px 7px;width:auto;max-width:132px;cursor:pointer}
+@media (max-width:900px){.langbar .lang-seg{display:none}.langbar .lang-pick{display:flex;position:static;width:auto;height:auto;overflow:visible;clip:auto}}
+
+/* Compliance map: company and client regions */
+#m-cli .chip.own{opacity:.75}
+.map-scope{margin:.2rem 0 .8rem;font-weight:600;color:var(--brand)}
+.why-badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:middle;background:var(--fill,rgba(127,127,127,.15))}
+.why-badge.clients{background:rgba(255,46,126,.14);color:var(--brand)}
+.map-notes{margin:0 0 1rem}.map-notes h3{font-size:1rem;margin:0 0 .5rem}
+.rule-note{margin:.4rem 0}
+
+/* Opening: Haq opens by itself after 15 seconds; the bar shows the time left */
+.welcome-timer{height:4px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden;margin:14px 0 6px}
+.welcome-timer span{display:block;height:100%;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform linear}
+[dir="rtl"] .welcome-timer span{transform-origin:right}
+.welcome-auto{margin:0}
+@media (prefers-reduced-motion:reduce){.welcome-timer span{transition:none!important;transform:scaleX(0)!important}}
+
+/* In-page offer to read Haq in the browser's language */
+.lang-offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px rgba(255,46,126,.35),0 8px 24px -14px rgba(255,46,126,.6)}
+.lang-offer p{margin:0;font-weight:600}
+.lang-offer .row{display:flex;gap:8px;flex-wrap:wrap}
+.langbar .lang-pick select{height:36px;line-height:normal;padding:0 30px 0 12px!important;border-radius:999px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:10px 7px!important;font-weight:700}

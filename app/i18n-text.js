@@ -1,6 +1,10 @@
 // Hindi and Bengali for text that Haq's scripts and rule packs put on the page,
 // keyed by the English. Fixed page text uses data-i18n keys in i18n.js instead.
 // English is the reference text.
+import ES from "./i18n-es.js";
+import FR from "./i18n-fr.js";
+import DE from "./i18n-de.js";
+
 export const TEXT = {
  "hi": {
   "Documents needed": "ज़रूरी कागज़ात",
@@ -652,8 +656,17 @@ export const TEXT = {
   ", rule by rule, or see which laws and standards may apply to your business. Free. Runs in your browser; nothing is uploaded.": " के हिसाब से, नियम-दर-नियम, या देखें कि आपके व्यवसाय पर कौन से कानून और मानक लागू हो सकते हैं। मुफ़्त। आपके ब्राउज़र में चलता है; कुछ भी अपलोड नहीं होता।",
   "Compliance map for your business": "आपके व्यवसाय के लिए अनुपालन नक्शा",
   "See which laws and standards may apply to your business, with a security checklist": "देखें कि आपके व्यवसाय पर कौन से कानून और मानक लागू हो सकते हैं, सुरक्षा चेकलिस्ट के साथ",
-  "Pick your industry and where you work. Haq lists laws and standards that may apply, each with its official source, and a security checklist you can tick and download.": "अपना उद्योग और काम करने की जगह चुनें। हक़ उन कानूनों और मानकों की सूची देता है जो लागू हो सकते हैं, हर एक के आधिकारिक स्रोत के साथ, और एक सुरक्षा चेकलिस्ट जिसे आप टिक करके डाउनलोड कर सकते हैं।",
   "Your industry": "आपका उद्योग",
+  "Pick your industry, where your company is and where your clients are. Haq lists laws and standards that may apply, each with its official source, and a security checklist you can tick and download.": "अपना उद्योग चुनें, आपकी कंपनी कहाँ है और आपके ग्राहक कहाँ हैं। हक़ वे कानून और मानक दिखाता है जो लागू हो सकते हैं, हर एक के आधिकारिक स्रोत के साथ, और एक सुरक्षा चेकलिस्ट जिसे आप टिक करके डाउनलोड कर सकते हैं।",
+  "Your company is in": "आपकी कंपनी कहाँ है",
+  "Your clients or users are in": "आपके ग्राहक या उपयोगकर्ता कहाँ हैं",
+  "Only my region": "सिर्फ़ मेरा क्षेत्र",
+  "All of these": "ये सभी",
+  "My company is in India but my clients are abroad. Which laws apply?": "मेरी कंपनी भारत में है पर मेरे ग्राहक विदेश में हैं। कौन से कानून लागू होते हैं?",
+  "Usually both. Indian laws apply because your company is in India. Your clients' laws may apply too: directly if you offer services to people there, or through your client contract if you only handle data for them. Most of the DPDP Act is switched off for data of people outside India that you handle under a contract with someone outside India, but you must still keep it safe. Pick your region and your clients' regions, and Haq shows why each law may apply.": "आम तौर पर दोनों। आपकी कंपनी भारत में है, इसलिए भारतीय कानून लागू होते हैं। आपके ग्राहकों के कानून भी लागू हो सकते हैं: सीधे, अगर आप वहाँ के लोगों को सेवाएँ देते हैं, या ग्राहक के अनुबंध से, अगर आप सिर्फ़ उनके लिए डेटा संभालते हैं। भारत से बाहर के किसी के साथ अनुबंध के तहत संभाले गए, भारत से बाहर के लोगों के डेटा पर DPDP अधिनियम का ज़्यादातर हिस्सा लागू नहीं होता, पर उसे सुरक्षित रखना फिर भी ज़रूरी है। अपना क्षेत्र और अपने ग्राहकों के क्षेत्र चुनें, और हक़ दिखाएगा कि हर कानून क्यों लागू हो सकता है।",
+  "Which countries does it cover?": "यह किन देशों के लिए है?",
+  "India first: Report, Schemes and the daily facts use Indian laws, such as BNS, BNSS, POCSO and the IT Act, and central government schemes. The Check tab goes wider: the privacy notice checker covers India's DPDP Act and the EU's GDPR, and the compliance map lists laws and standards for India, the EU, the UK and the US, plus standards that apply in any country. Rule packs for other countries are welcome on GitHub.": "सबसे पहले भारत: रिपोर्ट, योजनाएँ और रोज़ की जानकारी भारतीय कानूनों, जैसे BNS, BNSS, POCSO और IT अधिनियम, और केंद्र सरकार की योजनाओं पर चलते हैं। जाँच टैब इससे आगे जाता है: निजता सूचना जाँच भारत के DPDP अधिनियम और EU के GDPR को देखती है, और अनुपालन नक्शा भारत, EU, UK और अमेरिका के कानून और मानक दिखाता है, साथ में वे मानक जो किसी भी देश में लागू होते हैं। दूसरे देशों के रूल पैक GitHub पर स्वागत योग्य हैं।",
+  "Haq opens by itself in 15 seconds.": "हक़ 15 सेकंड में अपने आप खुल जाएगा।",
   "Where you operate": "आप कहाँ काम करते हैं",
   "Show what may apply": "दिखाएँ क्या लागू हो सकता है",
   "What may apply": "क्या लागू हो सकता है",
@@ -763,7 +776,7 @@ export const TEXT = {
   "Lawyers, law students and legal aid volunteers: check a pack against the official text. A lawyer's review marks it as verified.": "वकील, क़ानून के छात्र और कानूनी सहायता स्वयंसेवक: किसी पैक को आधिकारिक पाठ से मिलाएँ। वकील की जाँच के बाद पैक \"जाँचा हुआ\" माना जाता है।",
   "How to review": "कैसे जाँचें",
   "Translate": "अनुवाद करें",
-  "Haq's labels are in English, Hindi and Bengali. Add your language so more people can use it.": "हक़ अंग्रेज़ी, हिंदी और बांग्ला में है। अपनी भाषा जोड़ें ताकि और लोग इसे इस्तेमाल कर सकें।",
+  "Haq's labels are in English, Hindi, Bengali, Spanish, French and German. Add your language so more people can use it.": "हक़ के लेबल अंग्रेज़ी, हिंदी, बांग्ला, स्पेनिश, फ़्रेंच और जर्मन में हैं। अपनी भाषा जोड़ें ताकि और लोग इसका इस्तेमाल कर सकें।",
   "Add a language": "भाषा जोड़ें",
   "Say hello": "नमस्ते कहें",
   "Tell us how you use Haq, share it with an organisation that helps people, or just say hi.": "बताएँ आप हक़ कैसे इस्तेमाल करते हैं, लोगों की मदद करने वाली किसी संस्था के साथ शेयर करें, या बस नमस्ते कहें।",
@@ -1453,8 +1466,17 @@ export const TEXT = {
   ", rule by rule, or see which laws and standards may apply to your business. Free. Runs in your browser; nothing is uploaded.": " অনুযায়ী, নিয়ম ধরে ধরে, বা দেখুন আপনার ব্যবসায় কোন আইন আর মান প্রযোজ্য হতে পারে। বিনামূল্যে। আপনার ব্রাউজারে চলে; কিছুই আপলোড হয় না।",
   "Compliance map for your business": "আপনার ব্যবসার জন্য কমপ্লায়েন্স মানচিত্র",
   "See which laws and standards may apply to your business, with a security checklist": "দেখুন আপনার ব্যবসায় কোন আইন আর মান প্রযোজ্য হতে পারে, নিরাপত্তা চেকলিস্ট সহ",
-  "Pick your industry and where you work. Haq lists laws and standards that may apply, each with its official source, and a security checklist you can tick and download.": "আপনার শিল্প আর কোথায় কাজ করেন তা বাছুন। হক প্রযোজ্য হতে পারে এমন আইন আর মানের তালিকা দেয়, প্রতিটির সরকারি উৎস সহ, আর একটি নিরাপত্তা চেকলিস্ট যা টিক দিয়ে ডাউনলোড করতে পারেন।",
   "Your industry": "আপনার শিল্প",
+  "Pick your industry, where your company is and where your clients are. Haq lists laws and standards that may apply, each with its official source, and a security checklist you can tick and download.": "আপনার শিল্প, আপনার কোম্পানি কোথায় আর আপনার ক্লায়েন্ট কোথায় তা বাছুন। হক দেখায় কোন আইন আর মান প্রযোজ্য হতে পারে, প্রতিটির সরকারি উৎস সহ, আর একটি নিরাপত্তা চেকলিস্ট যা টিক দিয়ে ডাউনলোড করতে পারেন।",
+  "Your company is in": "আপনার কোম্পানি কোথায়",
+  "Your clients or users are in": "আপনার ক্লায়েন্ট বা ব্যবহারকারী কোথায়",
+  "Only my region": "শুধু আমার অঞ্চল",
+  "All of these": "এগুলির সবকটি",
+  "My company is in India but my clients are abroad. Which laws apply?": "আমার কোম্পানি ভারতে কিন্তু ক্লায়েন্ট বিদেশে। কোন আইন প্রযোজ্য?",
+  "Usually both. Indian laws apply because your company is in India. Your clients' laws may apply too: directly if you offer services to people there, or through your client contract if you only handle data for them. Most of the DPDP Act is switched off for data of people outside India that you handle under a contract with someone outside India, but you must still keep it safe. Pick your region and your clients' regions, and Haq shows why each law may apply.": "সাধারণত দুটোই। আপনার কোম্পানি ভারতে, তাই ভারতের আইন প্রযোজ্য। আপনার ক্লায়েন্টদের দেশের আইনও প্রযোজ্য হতে পারে: সরাসরি, যদি সেখানকার মানুষকে পরিষেবা দেন, বা ক্লায়েন্টের চুক্তির মাধ্যমে, যদি শুধু তাদের হয়ে তথ্য নিয়ে কাজ করেন। ভারতের বাইরের কারও সঙ্গে চুক্তি অনুযায়ী ভারতের বাইরের মানুষের তথ্যে DPDP আইনের বেশিরভাগ অংশ প্রযোজ্য নয়, তবে তা নিরাপদ রাখতেই হবে। আপনার অঞ্চল আর ক্লায়েন্টদের অঞ্চল বাছুন, হক দেখাবে প্রতিটি আইন কেন প্রযোজ্য হতে পারে।",
+  "Which countries does it cover?": "এটি কোন কোন দেশের জন্য?",
+  "India first: Report, Schemes and the daily facts use Indian laws, such as BNS, BNSS, POCSO and the IT Act, and central government schemes. The Check tab goes wider: the privacy notice checker covers India's DPDP Act and the EU's GDPR, and the compliance map lists laws and standards for India, the EU, the UK and the US, plus standards that apply in any country. Rule packs for other countries are welcome on GitHub.": "প্রথমে ভারত: রিপোর্ট, প্রকল্প আর রোজকার তথ্য ভারতের আইন, যেমন BNS, BNSS, POCSO আর IT আইন, আর কেন্দ্রীয় সরকারের প্রকল্পের ওপর চলে। যাচাই ট্যাব আরও বিস্তৃত: গোপনীয়তা নোটিস যাচাই ভারতের DPDP আইন আর EU-র GDPR দেখে, আর কমপ্লায়েন্স মানচিত্র ভারত, EU, UK আর আমেরিকার আইন ও মান দেখায়, সঙ্গে যে কোনও দেশে প্রযোজ্য মানগুলি। অন্য দেশের রুল প্যাক GitHub-এ স্বাগত।",
+  "Haq opens by itself in 15 seconds.": "হক ১৫ সেকেন্ডে নিজে থেকেই খুলবে।",
   "Where you operate": "আপনি কোথায় কাজ করেন",
   "Show what may apply": "কী প্রযোজ্য হতে পারে দেখান",
   "What may apply": "কী প্রযোজ্য হতে পারে",
@@ -1564,7 +1586,7 @@ export const TEXT = {
   "Lawyers, law students and legal aid volunteers: check a pack against the official text. A lawyer's review marks it as verified.": "উকিল, আইনের ছাত্র আর আইনি সহায়তার স্বেচ্ছাসেবকরা: কোনও প্যাক সরকারি পাঠের সঙ্গে মিলিয়ে দেখুন। উকিলের যাচাইয়ের পর প্যাক \"যাচাই করা\" হয়।",
   "How to review": "কীভাবে যাচাই করবেন",
   "Translate": "অনুবাদ করুন",
-  "Haq's labels are in English, Hindi and Bengali. Add your language so more people can use it.": "হক ইংরেজি, হিন্দি আর বাংলায় আছে। আপনার ভাষা যোগ করুন, যাতে আরও মানুষ ব্যবহার করতে পারেন।",
+  "Haq's labels are in English, Hindi, Bengali, Spanish, French and German. Add your language so more people can use it.": "হক-এর লেবেল ইংরেজি, হিন্দি, বাংলা, স্প্যানিশ, ফরাসি আর জার্মানে আছে। আপনার ভাষা যোগ করুন, যাতে আরও মানুষ এটি ব্যবহার করতে পারেন।",
   "Add a language": "ভাষা যোগ করুন",
   "Say hello": "নমস্কার জানান",
   "Tell us how you use Haq, share it with an organisation that helps people, or just say hi.": "জানান আপনি হক কীভাবে ব্যবহার করেন, মানুষকে সাহায্য করে এমন কোনও সংস্থার সঙ্গে ভাগ করুন, বা শুধু হাই বলুন।",
@@ -1605,3 +1627,6 @@ export const TEXT = {
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "নিশ্চিত না হলেও চলবে। হক সাধারণ পথ দেখাবে, আর আপনি যেকোনো সময় উত্তর বদলাতে পারেন।"
  }
 };
+TEXT.es = ES.text;
+TEXT.fr = FR.text;
+TEXT.de = DE.text;

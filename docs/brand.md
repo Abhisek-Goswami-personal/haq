@@ -50,7 +50,7 @@ The phone's own system font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", 
 
 - Big titles: bold, slightly tight letter spacing (−0.02em).
 - Body: 16–17 px, line height about 1.5.
-- Hindi and Bengali use the same sizes.
+- Every language uses the same sizes.
 
 ## Shapes and depth
 

@@ -8,24 +8,28 @@ const store = {
 };
 
 // ----- Opening -----
-// theme.js has already picked the mode before the page drew:
-//   welcome-full   the first time: logo, "Haq", the tagline, then the welcome and Get started
-//   welcome-splash every later opening: logo, "Haq", the tagline, then the app opens by itself
-// The app stays hidden underneath until the opening ends, then the welcome turns away like a
-// book cover. "Opened" is kept only for this visit (sessionStorage), so changing tabs doesn't replay it.
+// theme.js has already decided, before the page drew, whether to show the welcome:
+// once per visit (sessionStorage), so changing tabs doesn't replay it. The welcome shows
+// the logo, "Haq", the tagline and Get started. Tapping Get started opens the app; if
+// nobody taps, the app opens by itself after 15 seconds, on phones and computers alike.
+// The countdown pauses while the page is in the background. The app stays hidden
+// underneath until then, and the welcome turns away like a book cover.
 const welcome = document.getElementById("welcome");
 const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const WAIT = 15000;
 const session = { set() { try { sessionStorage.setItem("haq.opened", "1"); } catch { /* private mode */ } } };
 if (welcome && root.classList.contains("welcoming")) {
   root.setAttribute("data-welcome-ready", "");
-  const full = root.classList.contains("welcome-full");
   welcome.hidden = false;
-  let closed = false;
+  let closed = false, timer = 0, left = WAIT, started = 0;
+  const bar = welcome.querySelector(".welcome-timer span");
   const close = () => {
     if (closed) return;
     closed = true;
-    if (full) store.set("welcome", "seen");
+    clearTimeout(timer);
+    document.removeEventListener("visibilitychange", onVisible);
+    store.set("welcome", "seen");
     session.set();
     welcome.classList.add("leaving");
     root.classList.remove("welcoming", "welcome-full", "welcome-splash");
@@ -34,14 +38,22 @@ if (welcome && root.classList.contains("welcoming")) {
     if (calm) done();
     else setTimeout(done, 780);
   };
+  const run = () => {
+    started = Date.now();
+    timer = setTimeout(close, left);
+    if (bar) { bar.style.transitionDuration = `${left}ms`; bar.style.transform = "scaleX(1)"; }
+  };
+  const pause = () => {
+    clearTimeout(timer);
+    left = Math.max(0, left - (Date.now() - started));
+    if (bar) { const now = getComputedStyle(bar).transform; bar.style.transitionDuration = "0ms"; bar.style.transform = now; }
+  };
+  function onVisible() { if (document.hidden) pause(); else run(); }
+  document.addEventListener("visibilitychange", onVisible);
   welcome.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-  if (full) {
-    document.getElementById("welcome-go").addEventListener("click", close);
-    setTimeout(() => document.getElementById("welcome-go").focus({ preventScroll: true }), calm ? 60 : 1900);
-  } else {
-    welcome.addEventListener("click", close);
-    setTimeout(close, 2300);
-  }
+  document.getElementById("welcome-go").addEventListener("click", close);
+  setTimeout(() => document.getElementById("welcome-go").focus({ preventScroll: true }), calm ? 60 : 1900);
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (!document.hidden) run(); else pause(); }));
 } else {
   session.set();
 }

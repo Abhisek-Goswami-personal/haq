@@ -11,7 +11,7 @@ Everything Haq says comes from **rule packs**: plain JSON files in the [`packs/`
 | `packs/compliance/` | Compliance | `gdpr.json`, `dpdp.json` |
 | `packs/report/` | Report | `india.json`: incidents, laws, routes, legal aid |
 | `packs/platforms/` | Report | `uber.json`, `linkedin.json`: a platform's rules, report steps, grievance contact |
-| `packs/map/` | Compliance map | `world.json`: laws and standards by industry and region, each with its official source and dates, plus the security checklist. Written by `scripts/make_map_pack.py`, with Hindi and Bengali in `scripts/map_i18n.py` |
+| `packs/map/` | Compliance map | `world.json`: laws and standards by industry and region, each with its official source and dates, plus the security checklist. Written by `scripts/make_map_pack.py`, with Hindi and Bengali in `scripts/map_i18n.py` and Spanish, French and German in `scripts/map_i18n_eu.py` |
 
 ### Compliance map entries
 
@@ -33,6 +33,21 @@ Each entry in `packs/map/world.json` looks like this:
 ```
 
 `kind` is `law` or `standard`. `status` is `in-force`, `phased` or `proposed`; phased and proposed entries must give their `dates`. `industries` can be `["all"]`. The validator checks every field, every region and industry, and that each source uses https; the tests check that every line has Hindi and Bengali. The watcher checks each `source` and `watch` page every week. To change an entry, edit `scripts/make_map_pack.py` and run it.
+
+Each region also has a `client_note`: why its laws can reach a company based somewhere else, shown when a person picks that region under **Your clients or users are in**. `rules` holds cases that change what applies for a company and its clients, such as India's outsourcing carve-out:
+
+```json
+{
+  "id": "in-outsourcing",
+  "home": "in",
+  "clients_outside": "in",
+  "item": "in-dpdp",
+  "text": "Based in India and working for clients abroad? Most of the DPDP Act does not apply ...",
+  "source": "https://www.indiacode.nic.in/handle/123456789/22037"
+}
+```
+
+A rule shows when the company is in `home` and at least one client region is not `clients_outside`; `item` puts the note on that entry's card. The validator checks that every region has a `client_note` and that each rule names real regions, a real entry and an `https` source. Translations: Hindi and Bengali in `scripts/map_i18n.py`, Spanish, French and German in `scripts/map_i18n_eu.py`.
 
 ## The review field
 

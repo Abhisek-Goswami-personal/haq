@@ -115,18 +115,23 @@ export function directoryPlatform(dir, name, paid = null) {
  * Words in what the person typed can point to answers they haven't given yet,
  * and so to more laws. Runs on the device; nothing is decided for the person.
  * A word ending in "=" must stand alone; other words match the start of a word
- * (English) or anywhere (Hindi, Bengali). Returns [{facts, words, laws}].
+ * (English, Spanish, French, German; accents optional) or anywhere (Hindi,
+ * Bengali). Returns [{facts, words, laws}].
  */
+// Lowercase, without accents, so "agresión" and "agresion" match the same word.
+// Hindi and Bengali are unchanged: only Latin accent marks are removed.
+const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").toLowerCase();
+
 export function textSuggestions(pack, input, text = "") {
-  const low = ` ${String(text).toLowerCase().replace(/\s+/g, " ")} `;
+  const low = ` ${fold(text).replace(/\s+/g, " ")} `;
   if (!low.trim() || !pack.text_hints) return [];
   const tokens = tokensFor(input);
   const have = new Set(pack.laws.filter((l) => matches(l.when, tokens)).map((l) => l.ref));
   const found = (w) => {
     const exact = w.endsWith("=");
-    const word = exact ? w.slice(0, -1) : w;
-    if (!/^[a-z0-9 '()-]+$/.test(word)) return low.includes(word);
-    const re = new RegExp(`(^|[^a-z0-9])${word.replace(/[()]/g, "\\$&")}${exact ? "(?![a-z0-9])" : ""}`);
+    const word = fold(exact ? w.slice(0, -1) : w);
+    if (!/^[a-z0-9ß '()-]+$/.test(word)) return low.includes(word);
+    const re = new RegExp(`(^|[^a-z0-9ß])${word.replace(/[()]/g, "\\$&")}${exact ? "(?![a-z0-9ß])" : ""}`);
     return re.test(low);
   };
   // Look at every matched word together (a knife and a slap together point to
