@@ -127,7 +127,7 @@ async function init() {
   $("clear-all").addEventListener("click", () => { draft?.clear(); history.replaceState(null, "", location.pathname); location.reload(); });
   $("edit").addEventListener("click", () => { $("result").hidden = true; $("form").hidden = false; goTo(6); });
   if (matchMedia("(max-width: 820px)").matches) $("live-box").open = false;
-  goTo(1);
+  goTo(1, false); // opening the page keeps the title in view
   refresh();
   // Links such as report.html#example=uber-driver open a sample case (used by the home page demo).
   const fromLink = new URLSearchParams(location.hash.slice(1)).get("example");
@@ -288,7 +288,7 @@ function addFacts(facts) {
 }
 
 // ---------- Steps ----------
-function goTo(n) {
+function goTo(n, scroll = true) {
   step = Math.min(Math.max(n, 1), STEPS.length);
   document.querySelectorAll(".step").forEach((s) => { s.hidden = Number(s.dataset.step) !== step; });
   document.querySelectorAll("#step-nav li").forEach((li, i) => { li.className = i + 1 === step ? "current" : i + 1 < step ? "done" : ""; });
@@ -296,11 +296,13 @@ function goTo(n) {
   $("back").disabled = step === 1;
   $("next").hidden = step === STEPS.length;
   $("go").hidden = step !== STEPS.length;
+  // Shortcut once the essentials are in: where it happened and what happened.
+  $("quick").hidden = step < 2 || step === STEPS.length;
   if (step === 5) renderProof();
   draft?.save({ step, proof: [...proofTicks] });
   if (step === STEPS.length) renderSummary();
   $("error").hidden = true;
-  $("form").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) $("form").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // Only where it happened, the app, what happened and the review are required;
@@ -758,16 +760,21 @@ function details() {
   };
 }
 
-$("go").addEventListener("click", () => {
-  for (const n of [1, 2, 6]) if (!validate(n)) { if (n !== 6) goTo(n); return showError($("error").textContent); }
+// "Just tell me where to go": only where and what are needed; the route comes
+// at once and a note says the complaints still have gaps.
+$("go").addEventListener("click", () => showRoute(false));
+$("quick").addEventListener("click", () => showRoute(true));
+function showRoute(quick) {
+  for (const n of quick ? [1, 2] : [1, 2, 6]) if (!validate(n)) { if (n !== 6) goTo(n); return showError($("error").textContent); }
+  $("quick-note").hidden = !quick;
   const report = buildReport({ pack, platform: platform(), place: place(), types: checked("type"), victims: victims(), answers: answers(), service: service() });
   const d = details();
-  last = { report, details: d, chosen: new Set(), custom: [] };
+  last = { report, details: d, chosen: new Set(), custom: [], quick };
   regen();
   $("form").hidden = true;
   $("result").hidden = false;
   $("r-title").scrollIntoView({ behavior: "smooth", block: "start" });
-});
+}
 
 // Which draft goes with which route, and how it is sent.
 const DRAFT_FOR = { platform_report: "platform", platform_grievance: "grievance", gac: "grievance", cybercrime: "authority", ncw: "authority", consumer: "authority", police: "police" };
@@ -842,7 +849,7 @@ function render({ report, drafts: dr }) {
   $("out").innerHTML = `
     ${report.service && !report.service.available ? `<p class="notice svc"><strong>${esc(report.service.label)}:</strong> ${esc(report.service.note)}</p>` : ""}
     ${report.emergency ? '<p class="emergency inline"><strong>Someone is in danger: call 112 first.</strong> Everything below can wait.</p>' : ""}
-    <p class="pill soft">${reviewed}</p>
+    ${last.quick ? "" : `<p class="pill soft">${reviewed}</p>`}
     ${caseHtml(true)}
     ${/<your |<name in the app>|<vehicle number>/.test(JSON.stringify(last.details || {})) ? `<p class="check-note placeholder-note">${esc(t("Replace <your name> and <your phone number> with your own details before you send anything."))}</p>` : ""}
     <article class="pack"><h3>What the law may say</h3>
@@ -953,7 +960,7 @@ function packHtml(data, imgSrc) {
   <h1>Evidence pack</h1>
   <p class="small">Made with Haq on ${esc(new Date().toLocaleString())}. Haq shows legal information as per law; it is not legal advice.</p>
   <h2>Incident</h2>
-  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", d.affected || who)}${row("App or website", d.appName)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Location record", d.coords && `${locationText(d.coords)} (${mapsLink(d.coords)})${d.coords.fingerprint ? `, record fingerprint SHA-256 ${d.coords.fingerprint}` : ""}`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : "Self")}</table>
+  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", d.affected || who)}${row("App or website", d.appName)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Location record", d.coords && `${locationText(d.coords)} (${mapsLink(d.coords)})${d.coords.fingerprint ? `, record fingerprint SHA-256 ${d.coords.fingerprint}` : ""}`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : last?.quick ? "Not reviewed yet" : "Self")}</table>
   ${d.whatHappened ? `<h2>What happened</h2><p class="pre">${esc(d.whatHappened)}</p>` : ""}
   ${yes ? `<h2>Facts confirmed</h2><ul>${yes}</ul>` : ""}
   <h2>Laws that may apply</h2>

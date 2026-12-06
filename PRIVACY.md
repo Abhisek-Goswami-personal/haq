@@ -1,6 +1,6 @@
 # Privacy notice and imprint
 
-Haq: your right, your data. Last updated: 6 December 2026.
+Haq: your right, your data. Last updated: 7 December 2026.
 
 ## Imprint
 
@@ -16,9 +16,11 @@ This notice follows India's Digital Personal Data Protection Act, 2023 (DPDP Act
 
 ## What personal data we collect, and why
 
-Haq does not collect personal data. The app runs entirely in your browser. What you type, the files you add, your answers and your location are processed only on your device, to build your report, your scheme list or your compliance check, and are never sent to us. There are no accounts, no cookies, no analytics and no advertising. Closing the page clears your report.
+The Haq app does not collect personal data. It runs entirely in your browser. What you type, the files you add, your answers and your location are processed only on your device, to build your report, your scheme list or your compliance check, and are never sent to us. There are no accounts, no cookies, no analytics and no advertising. Closing the page clears your report.
 
-We process no personal data for our own purposes, so we do not rely on consent, contract or legitimate interests as a legal basis, and we do not process data in our legitimate interests.
+Apart from the optional feedback form below, we process no personal data for our own purposes, so we do not rely on contract or legitimate interests as a legal basis, and we do not process data in our legitimate interests.
+
+**Optional feedback form.** If you choose to give feedback at https://feedback.abhisek-goswami.com (linked at the bottom of every Haq page), we store your answers: your role, which part of Haq you used, your rating, what worked and what should change, any legal error you report with its source, the kind of device, your browser language, and, only if you agree to be quoted, the name and role you choose to show. We do not ask for your email address or phone number, and we never store your IP address: to stop spam, a one-way hash of it, mixed with a secret and the date, is kept for at most one day. The legal basis is your consent, which you give by ticking the box on the form. We use the answers only to improve Haq and its documentation, and quote them only if you said yes.
 
 Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you said no to the offer to switch language, the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
 
@@ -31,6 +33,7 @@ Haq can help an adult report abuse of a child, and a young person can use it too
 - **Our hosting provider.** Haq is served by Cloudflare. Like any website host, Cloudflare receives your IP address and basic request details to deliver the pages and protect the site from attacks, under its own privacy policy (https://www.cloudflare.com/privacypolicy/). We do not receive these logs or use them to identify anyone.
 - **A translation server, only if you choose.** If you press "Translate the whole page", the text shown on the page is sent to the LibreTranslate server you pick. Anything you typed or a file you picked is left out, even where the page shows it back to you (for example in the summary or the SOS message), and so are drafts and files.
 - **People you choose to contact.** Complaints you send by email or paste into a portal go only to the recipient you choose, from your own email app or browser. In the SOS screen, calls and messages (with your location, if you shared it) open in your own phone, messaging or WhatsApp app, and go only to the person you choose when you press call or send. Haq never calls or messages anyone by itself.
+- **Feedback answers, only if you send them.** They are stored with Cloudflare, our hosting provider, and only the maintainer can read them. Quotes you allowed may be shown on Haq's pages and the maintainer's website.
 
 We do not sell or share personal data with anyone else.
 
@@ -40,21 +43,21 @@ Cloudflare serves pages from its global network, so request details may be proce
 
 ## How long we keep data
 
-We keep no personal data. Your report exists only in your browser until you close the page. Settings in local storage stay until you clear them.
+The app keeps no personal data. Your report exists only in your browser until you close the page. Feedback answers are kept for up to 24 months and then deleted; to have yours deleted sooner, send us the receipt shown after you submit, through the help contact or Haq's Discussions. Settings in local storage stay until you clear them.
 
 ## Security and data breaches
 
-Haq runs with strict browser security settings, checks every rule pack against its SHA-256 fingerprint, and has no database, so there is no store of your reports that could leak. If we learn of a security incident affecting Haq's visitors, we will post a notice on the community page and inform the Data Protection Board of India where the law requires it.
+Haq runs with strict browser security settings, checks every rule pack against its SHA-256 fingerprint, and keeps no copy of your reports, so there is nothing of them that could leak. Feedback answers are kept in a store that only the maintainer can open. If we learn of a security incident affecting Haq's visitors, we will post a notice on the community page and inform the Data Protection Board of India where the law requires it.
 
 ## Your rights
 
-You have the right to access, correct and erase your personal data, to restrict or object to processing, and to data portability. Because Haq keeps no personal data, there is nothing for us to access, correct or erase: all of it is on your own device, where you control it. If you think we hold data about you, write to us and we will reply.
+You have the right to access, correct and erase your personal data, to restrict or object to processing, and to data portability. The app keeps no personal data, so for everything you do in Haq there is nothing for us to access, correct or erase: it is on your own device, where you control it. For feedback you sent, we will show, correct or delete your answers if you send us your receipt. If you think we hold data about you, write to us and we will reply.
 
 Providing data is not required. Every field in Haq is optional except the few choices needed to show a result.
 
-You can withdraw consent at any time. The only optional feature that sends anything is translation: switch it off by not pressing the translate button, or clear its settings in your browser.
+You can withdraw consent at any time. Two optional features send anything: translation, which you switch off by not pressing the translate button or by clearing its settings in your browser, and the feedback form, where you withdraw consent by asking us to delete your answers with your receipt.
 
-Under India's DPDP Act you also have the right to nominate another person to exercise your rights if you die or become unable to. As we hold no data about you, there is nothing for a nominee to act on, but you may tell us your nominee by opening an issue.
+Under India's DPDP Act you also have the right to nominate another person to exercise your rights if you die or become unable to. Unless you sent feedback, we hold no data about you, so there is nothing for a nominee to act on, but you may tell us your nominee through the help contact.
 
 Haq makes no automated decisions that have legal or similarly significant effects on you, and does no profiling. The laws, routes and schemes it shows are information for you to check, not decisions.
 

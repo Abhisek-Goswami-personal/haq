@@ -1,6 +1,6 @@
 ---
 title: Haq
-description: Free legal and compliance information as per law. Report abuse with an evidence pack and a clear legal route, find government schemes, or check a privacy notice against GDPR and India's DPDP Act.
+description: Free legal and compliance information as per law. Report abuse with an evidence pack and a clear legal route, find government schemes, and for businesses, check a privacy notice, map the laws that apply and report a cyber breach on time.
 order: 1
 ---
 
@@ -12,7 +12,7 @@ order: 1
 | --- | --- | --- |
 | **Report** | Anyone facing abuse or harassment, such as a cab driver's abuse or harassing messages on LinkedIn | The laws that may apply (new BNS sections, with the old IPC numbers), an evidence pack with SHA-256 file fingerprints, drafts to copy, and a step-by-step route to the platform, its grievance officer, the authorities and free legal aid |
 | **Benefits** | Anyone in India | The central government schemes you may be able to join (pensions, insurance, free hospital care, farmer support, maternity benefit, scholarships), with documents to keep ready and official links |
-| **Compliance** | Builders and writers of privacy notices | A rule-by-rule check against GDPR Article 13 and India's DPDP Act 2023, with evidence and fix tips |
+| **Compliance** | Builders, writers of privacy notices and businesses | A rule-by-rule privacy notice check against GDPR Article 13 and India's DPDP Act 2023, with evidence and fix tips; a compliance map of the laws and standards for your industry and regions; and, after a breach, who to tell and by when |
 
 ## Principles
 
@@ -42,11 +42,11 @@ On phones, Haq works like an app: a bottom tab bar for Home, Report, Schemes, Ch
 
 ## Current coverage
 
-India first, worldwide by design. Version 1.0 covers:
+India first, worldwide by design. Version 1.1.3 covers:
 
 - **Report:** abuse anywhere, in person or on an app: sexual harassment, physical fights, verbal abuse or threats, online bullying, or something else. 26 laws (BNS, IT Act 2000, POCSO, JJ Act, Transgender Persons Act), 12 routes and platform packs for Instagram, Facebook, LinkedIn, Uber, Ola, Rapido, Zomato, Swiggy, Blinkit, Zepto and Urban Company, for customers and for the people who work on those apps, with 16 sample cases. Any other app can be searched in a built-in list of about 50 apps, with a step-by-step guide and the right route even for apps Haq doesn't know. Suggests laws from the words the person types.
 - **Benefits:** 14 central government schemes, including schemes for transgender persons.
-- **Compliance:** GDPR Article 13 (12 rules) and the DPDP Act 2023 (7 rules).
+- **Compliance:** the notice check with GDPR Article 13 (12 rules) and the DPDP Act 2023 (7 rules); a map of 53 laws and standards across 13 industries and 5 regions; and a cyber breach report with reporting deadlines, a tick for each report filed and a next-24-hours summary.
 - **Languages:** English, Hindi, Bengali, Spanish, French and German, plus optional machine translation.
 
 ## Licence and use

@@ -17,6 +17,8 @@ The Report module helps someone who faced abuse turn it into proof and a clear r
 | 5. Proof | Files get a SHA-256 fingerprint on the device. |
 | 6. Review | "I reviewed it myself" or "A lawyer reviewed it" (with the lawyer's name and, optionally, Bar enrolment number), and a confirmation that the details are true. |
 
+Once steps 1 and 2 are answered, **Just tell me where to go** shows the route at once: the remaining steps are skipped, a note says the complaints have gaps, and **Edit answers** goes back to fill them. The evidence pack then says *Not reviewed yet*.
+
 A panel beside the steps (at the top on phones) shows **the laws that may apply**, updating with every answer. On the route page, every law that may apply is listed with a short explanation and a **Source** link to its official text (India Code for the BNS, IT Act and JJ Act, the Ministry of Women and Child Development for POCSO). Nothing is ticked at first: the person reads each law and ticks the ones that fit what happened, or presses **Select all** (and **Clear** to start again). They can also add others from the full list or type a section themselves. Only the ticked laws go into the complaints. **Try a sample case** fills in a sample case, which is useful for testing and for seeing what a finished report looks like. A link can open a sample case directly: `report.html#example=uber-driver` (the IDs are listed in `EXAMPLES` in `app/report-engine.js`). The home page's **See how Haq works** demo uses these links.
 
 ## How the route is sent
@@ -47,7 +49,7 @@ Haq can't have full steps for every app, so "Another app or website" still leads
 
 Police, the FIR information PDF, helplines, NCW and free legal aid are offered for every app, as always. Haq never guesses an app's own rules, so none are shown for apps without a full pack.
 
-**3. Step-by-step guide in the app.** Under the name box, **How to report on any app, step by step** explains, in English, Hindi and Bengali:
+**3. Step-by-step guide in the app.** Under the name box, **How to report on any app, step by step** explains, in all six languages:
 
 1. Save the proof first: screenshots of the profile, messages or posts, and the order or booking, with date and time; copy the profile link.
 2. Report it inside the app: Report, Help or the ⋯ menu; otherwise Settings → Help or Support. Save the ticket number.

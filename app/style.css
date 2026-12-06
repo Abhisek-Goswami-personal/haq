@@ -187,6 +187,9 @@ a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center
 .wizard-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 8px}
 .wizard-nav .btn.primary{margin-top:0}
 .wizard-nav .btn:disabled{opacity:.4;cursor:default}
+.wizard-nav .quick{margin-left:auto}
+@media (max-width:560px){.wizard-nav{flex-wrap:wrap}.wizard-nav .quick{order:3;flex:1 1 100%;margin:0}}
+.quick-note{margin:0 0 14px}
 .summary dl{display:grid;gap:8px;margin:0 0 10px}
 .summary dl div{display:grid;grid-template-columns:140px 1fr;gap:10px}
 .summary dt{font-weight:700;color:var(--soft)}
@@ -1480,6 +1483,13 @@ html.welcoming body>:not(#welcome):not(.emergency){visibility:hidden}
 .soon .ck-left{background:color-mix(in srgb,#ff9f0a 18%,var(--card));color:#a05a00}
 .late .ck-left,.now .ck-left{background:color-mix(in srgb,#ff3b30 14%,var(--card));color:#c4170c}
 .notyet .ck-left{background:var(--fill-2,rgba(118,118,128,.12));color:var(--muted)}
+.ck-row.filed::before{border-color:var(--muted);background:var(--muted)}
+.filed .ck-left{background:var(--fill-2,rgba(118,118,128,.12));color:var(--muted)}
+.ck-item.is-filed .ck-to b{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
+.ck-filed{display:inline-flex;align-items:center;gap:8px;margin-top:6px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+.ck-filed input{width:20px;height:20px;accent-color:#30c25a;margin:0}
+.ck-sum{margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#ff9f0a 12%,var(--card));font-size:14.5px}
+.ck-sum.all-done{background:color-mix(in srgb,#30c25a 14%,var(--card))}
 .notyet{opacity:.75}
 .ck-law{font-weight:600}
 .ck-then{margin:16px 0 6px;font-size:15px}
@@ -1579,3 +1589,18 @@ html,body{overflow-x:clip}
 @media (max-width:380px){.brand{gap:6px;font-size:21px}.brand .mark{width:28px;height:28px}}
 @media (max-width:400px){.topright{gap:6px}.langbar .lang-pick select{max-width:116px;padding:0 22px 0 30px!important;background-position:right 8px center!important}.brand .home{flex:none}}
 @media (max-width:340px){.langbar .lang-pick::before{display:none}.langbar .lang-pick select{padding-left:12px!important}.brand .home{font-size:0;gap:0}.brand .home .mark{margin:0}}
+
+/* Check page: one row of jump buttons that scrolls sideways on phones, instead of three stacked rows */
+.jump-h{margin:16px 0 0}
+@media (max-width:560px){
+  .jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;scroll-snap-type:x proximity}
+  .jump::-webkit-scrollbar{display:none}
+  .jump .btn{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+}
+/* Narrow phones: module tabs keep their words whole; icons drop out to make room */
+@media (max-width:400px){.how-tabs button{padding:8px 4px;font-size:13px;gap:4px}.how-tabs button .i{display:none}}
+/* iPad mini and iPad portrait: the three steps sit side by side, not stacked */
+@media (min-width:721px) and (max-width:860px){
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .flow li:not(:last-child)::after{content:"→";left:auto;right:-12px;top:50%;bottom:auto;transform:translateY(-50%)}
+}

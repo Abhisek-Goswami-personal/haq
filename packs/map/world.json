@@ -428,7 +428,7 @@
         "ecommerce"
       ],
       "what": "Cyber risk management and incident reporting (early warning within 24 hours, notification within 72 hours) for important sectors.",
-      "applies": "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing.",
+      "applies": "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.",
       "status": "in-force",
       "source": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
       "evidence": "Cyber risk policies, records of incidents and how they were reported, supply-chain security checks, and sign-off by management.",
@@ -1379,7 +1379,6 @@
       "You sell ICT products, services or processes in the EU and want, or are asked for, an EU cybersecurity certificate. A revised 'Cybersecurity Act 2' was proposed in January 2026 and is still being negotiated.": "आप EU में ICT उत्पाद, सेवाएँ या प्रक्रियाएँ बेचते हैं और EU साइबर सुरक्षा प्रमाणपत्र चाहते हैं या आपसे माँगा जाता है। संशोधित 'साइबर सुरक्षा अधिनियम 2' जनवरी 2026 में प्रस्तावित हुआ और अभी उस पर बातचीत चल रही है।",
       "NIS2 Directive (Directive (EU) 2022/2555)": "NIS2 निर्देश (निर्देश (EU) 2022/2555)",
       "Cyber risk management and incident reporting (early warning within 24 hours, notification within 72 hours) for important sectors.": "ज़रूरी क्षेत्रों के लिए साइबर जोखिम प्रबंधन और घटना की रिपोर्ट (24 घंटे में शुरुआती चेतावनी, 72 घंटे में सूचना)।",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing.": "आप EU में किसी सूचीबद्ध क्षेत्र के मध्यम या बड़े संगठन हैं, जैसे ऊर्जा, स्वास्थ्य, बैंकिंग, डिजिटल इंफ्रास्ट्रक्चर, क्लाउड, ऑनलाइन मार्केटप्लेस या कुछ उत्पादन।",
       "Cyber Resilience Act (Regulation (EU) 2024/2847)": "साइबर रेज़िलिएंस अधिनियम (विनियम (EU) 2024/2847)",
       "Security by design, vulnerability handling and security updates for hardware and software products sold in the EU.": "EU में बिकने वाले हार्डवेयर और सॉफ़्टवेयर उत्पादों के लिए शुरू से सुरक्षा, कमज़ोरियों का प्रबंधन और सुरक्षा अपडेट।",
       "You make, import or sell products with digital elements, such as apps, software, smart devices or network gear, on the EU market.": "आप EU बाज़ार में डिजिटल हिस्सों वाले उत्पाद बनाते, आयात करते या बेचते हैं, जैसे ऐप, सॉफ़्टवेयर, स्मार्ट उपकरण या नेटवर्क उपकरण।",
@@ -1679,7 +1678,17 @@
       "Your privacy notice, a working opt-out link, and records of consumer requests and how you answered them.": "आपकी निजता सूचना, काम करने वाला ऑप्ट-आउट लिंक, और उपभोक्ताओं के अनुरोधों व आपके जवाबों के रिकॉर्ड।",
       "A statement of applicability, a risk assessment and treatment plan, internal audit reports and management review minutes.": "स्टेटमेंट ऑफ़ एप्लिकेबिलिटी, जोखिम आकलन और उपचार योजना, आंतरिक ऑडिट रिपोर्ट और प्रबंधन समीक्षा के मिनट्स।",
       "Proof each control worked over the audit period: access reviews, change tickets, logs and incident records.": "सबूत कि ऑडिट अवधि में हर नियंत्रण काम करता रहा: एक्सेस समीक्षा, चेंज टिकट, लॉग और घटनाओं के रिकॉर्ड।",
-      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "नेटवर्क डायग्राम, स्कैन और पेनिट्रेशन टेस्ट रिपोर्ट, एक्सेस नियंत्रण, और सही सेल्फ़-असेसमेंट प्रश्नावली या रिपोर्ट।"
+      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "नेटवर्क डायग्राम, स्कैन और पेनिट्रेशन टेस्ट रिपोर्ट, एक्सेस नियंत्रण, और सही सेल्फ़-असेसमेंट प्रश्नावली या रिपोर्ट।",
+      "I've filed this": "मैंने यह दर्ज कर दिया",
+      "Filed": "दर्ज",
+      "Next 24 hours": "अगले 24 घंटे",
+      "{n} overdue": "{n} की समय-सीमा निकल गई",
+      "{n} of {m} filed": "{m} में से {n} दर्ज",
+      "All {m} reports filed. Keep the receipts and reference numbers.": "सभी {m} रिपोर्ट दर्ज हो गईं। रसीदें और रेफ़रेंस नंबर सँभालकर रखें।",
+      "Ticks are kept for this visit only.": "टिक सिर्फ़ इस बार के लिए रहते हैं।",
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "आप EU में किसी सूचीबद्ध क्षेत्र के मध्यम या बड़े संगठन हैं, जैसे ऊर्जा, स्वास्थ्य, बैंकिंग, डिजिटल इंफ्रास्ट्रक्चर, क्लाउड, ऑनलाइन मार्केटप्लेस या कुछ उत्पादन। NIS2 में लक्षित संशोधन जनवरी 2026 में प्रस्तावित हुए और अभी उन पर बातचीत चल रही है।",
+      "{n} due": "{n} देनी हैं",
+      "nothing else due": "और कुछ बाकी नहीं"
     },
     "bn": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ডিজিটাল ব্যক্তিগত তথ্য সুরক্ষা আইন, 2023 আর DPDP নিয়ম, 2025",
@@ -1730,7 +1739,6 @@
       "You sell ICT products, services or processes in the EU and want, or are asked for, an EU cybersecurity certificate. A revised 'Cybersecurity Act 2' was proposed in January 2026 and is still being negotiated.": "আপনি EU-তে ICT পণ্য, পরিষেবা বা প্রক্রিয়া বিক্রি করেন আর EU সাইবার নিরাপত্তা সার্টিফিকেট চান বা আপনার কাছে চাওয়া হয়। সংশোধিত 'সাইবার নিরাপত্তা আইন 2' জানুয়ারি 2026-এ প্রস্তাবিত হয়েছে, এখনও আলোচনা চলছে।",
       "NIS2 Directive (Directive (EU) 2022/2555)": "NIS2 নির্দেশিকা (ডিরেক্টিভ (EU) 2022/2555)",
       "Cyber risk management and incident reporting (early warning within 24 hours, notification within 72 hours) for important sectors.": "গুরুত্বপূর্ণ ক্ষেত্রগুলির জন্য সাইবার ঝুঁকি ব্যবস্থাপনা আর ঘটনার রিপোর্ট (24 ঘণ্টার মধ্যে প্রাথমিক সতর্কতা, 72 ঘণ্টার মধ্যে বিজ্ঞপ্তি)।",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing.": "আপনি EU-তে কোনও তালিকাভুক্ত ক্ষেত্রের মাঝারি বা বড় প্রতিষ্ঠান, যেমন শক্তি, স্বাস্থ্য, ব্যাঙ্কিং, ডিজিটাল পরিকাঠামো, ক্লাউড, অনলাইন মার্কেটপ্লেস বা কিছু উৎপাদন।",
       "Cyber Resilience Act (Regulation (EU) 2024/2847)": "সাইবার রেজিলিয়েন্স আইন (রেগুলেশন (EU) 2024/2847)",
       "Security by design, vulnerability handling and security updates for hardware and software products sold in the EU.": "EU-তে বিক্রি হওয়া হার্ডওয়্যার আর সফটওয়্যার পণ্যের জন্য শুরু থেকেই নিরাপত্তা, দুর্বলতা সামলানো আর নিরাপত্তা আপডেট।",
       "You make, import or sell products with digital elements, such as apps, software, smart devices or network gear, on the EU market.": "আপনি EU বাজারে ডিজিটাল অংশযুক্ত পণ্য তৈরি, আমদানি বা বিক্রি করেন, যেমন অ্যাপ, সফটওয়্যার, স্মার্ট যন্ত্র বা নেটওয়ার্ক যন্ত্র।",
@@ -2030,7 +2038,17 @@
       "Your privacy notice, a working opt-out link, and records of consumer requests and how you answered them.": "আপনার গোপনীয়তা নোটিস, কাজ করা অপ্ট-আউট লিঙ্ক, আর গ্রাহকদের অনুরোধ ও আপনার উত্তরের রেকর্ড।",
       "A statement of applicability, a risk assessment and treatment plan, internal audit reports and management review minutes.": "স্টেটমেন্ট অব অ্যাপ্লিকেবিলিটি, ঝুঁকি মূল্যায়ন ও প্রতিকার পরিকল্পনা, অভ্যন্তরীণ অডিট রিপোর্ট আর ব্যবস্থাপনা পর্যালোচনার কার্যবিবরণী।",
       "Proof each control worked over the audit period: access reviews, change tickets, logs and incident records.": "প্রমাণ যে অডিটের সময় প্রতিটি নিয়ন্ত্রণ কাজ করেছে: অ্যাক্সেস পর্যালোচনা, চেঞ্জ টিকিট, লগ আর ঘটনার রেকর্ড।",
-      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "নেটওয়ার্ক ডায়াগ্রাম, স্ক্যান ও পেনিট্রেশন টেস্ট রিপোর্ট, অ্যাক্সেস নিয়ন্ত্রণ, আর সঠিক সেলফ-অ্যাসেসমেন্ট প্রশ্নাবলি বা রিপোর্ট।"
+      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "নেটওয়ার্ক ডায়াগ্রাম, স্ক্যান ও পেনিট্রেশন টেস্ট রিপোর্ট, অ্যাক্সেস নিয়ন্ত্রণ, আর সঠিক সেলফ-অ্যাসেসমেন্ট প্রশ্নাবলি বা রিপোর্ট।",
+      "I've filed this": "আমি এটি জমা দিয়েছি",
+      "Filed": "জমা দেওয়া হয়েছে",
+      "Next 24 hours": "পরের 24 ঘণ্টা",
+      "{n} overdue": "{n}টির সময়সীমা পেরিয়ে গেছে",
+      "{n} of {m} filed": "{m}টির মধ্যে {n}টি জমা",
+      "All {m} reports filed. Keep the receipts and reference numbers.": "সব {m}টি রিপোর্ট জমা হয়েছে। রসিদ আর রেফারেন্স নম্বর রেখে দিন।",
+      "Ticks are kept for this visit only.": "টিক শুধু এই ভিজিটের জন্য থাকে।",
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "আপনি EU-তে কোনও তালিকাভুক্ত ক্ষেত্রের মাঝারি বা বড় প্রতিষ্ঠান, যেমন শক্তি, স্বাস্থ্য, ব্যাঙ্কিং, ডিজিটাল পরিকাঠামো, ক্লাউড, অনলাইন মার্কেটপ্লেস বা কিছু উৎপাদন। NIS2-এ নির্দিষ্ট সংশোধন জানুয়ারি 2026-এ প্রস্তাবিত হয়েছে, এখনও আলোচনা চলছে।",
+      "{n} due": "{n}টি জমা দিতে হবে",
+      "nothing else due": "আর কিছু বাকি নেই"
     },
     "es": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Ley de Protección de Datos Personales Digitales de 2023 y Reglas DPDP de 2025",
@@ -2081,7 +2099,6 @@
       "You sell ICT products, services or processes in the EU and want, or are asked for, an EU cybersecurity certificate. A revised 'Cybersecurity Act 2' was proposed in January 2026 and is still being negotiated.": "Vendes productos, servicios o procesos TIC en la UE y quieres, o te piden, un certificado de ciberseguridad de la UE. En enero de 2026 se propuso una 'Ley de Ciberseguridad 2' revisada, que aún se negocia.",
       "NIS2 Directive (Directive (EU) 2022/2555)": "Directiva NIS2 (Directiva (UE) 2022/2555)",
       "Cyber risk management and incident reporting (early warning within 24 hours, notification within 72 hours) for important sectors.": "Gestión del riesgo cibernético y notificación de incidentes (alerta temprana en 24 horas, notificación en 72 horas) para sectores importantes.",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing.": "Eres una organización mediana o grande de un sector enumerado en la UE, como energía, salud, banca, infraestructura digital, nube, mercados en línea o cierta fabricación.",
       "Cyber Resilience Act (Regulation (EU) 2024/2847)": "Ley de Ciberresiliencia (Reglamento (UE) 2024/2847)",
       "Security by design, vulnerability handling and security updates for hardware and software products sold in the EU.": "Seguridad desde el diseño, gestión de vulnerabilidades y actualizaciones de seguridad para productos de hardware y software vendidos en la UE.",
       "You make, import or sell products with digital elements, such as apps, software, smart devices or network gear, on the EU market.": "Fabricas, importas o vendes productos con elementos digitales, como apps, software, dispositivos inteligentes o equipos de red, en el mercado de la UE.",
@@ -2381,7 +2398,17 @@
       "Your privacy notice, a working opt-out link, and records of consumer requests and how you answered them.": "Tu aviso de privacidad, un enlace de exclusión que funcione y registros de las solicitudes de los consumidores y de cómo respondiste.",
       "A statement of applicability, a risk assessment and treatment plan, internal audit reports and management review minutes.": "Una declaración de aplicabilidad, una evaluación y un plan de tratamiento de riesgos, informes de auditoría interna y actas de revisión por la dirección.",
       "Proof each control worked over the audit period: access reviews, change tickets, logs and incident records.": "Prueba de que cada control funcionó durante el periodo auditado: revisiones de accesos, tickets de cambios, registros e incidentes.",
-      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "Un diagrama de red, informes de escaneo y pruebas de penetración, controles de acceso y el cuestionario de autoevaluación o informe que corresponda."
+      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "Un diagrama de red, informes de escaneo y pruebas de penetración, controles de acceso y el cuestionario de autoevaluación o informe que corresponda.",
+      "I've filed this": "Ya lo he presentado",
+      "Filed": "Presentado",
+      "Next 24 hours": "Próximas 24 horas",
+      "{n} overdue": "{n} con plazo vencido",
+      "{n} of {m} filed": "{n} de {m} presentados",
+      "All {m} reports filed. Keep the receipts and reference numbers.": "Los {m} informes están presentados. Guarda los justificantes y números de referencia.",
+      "Ticks are kept for this visit only.": "Las marcas solo se guardan durante esta visita.",
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Eres una organización mediana o grande de un sector enumerado en la UE, como energía, salud, banca, infraestructura digital, nube, mercados en línea o cierta fabricación. En enero de 2026 se propusieron modificaciones puntuales de la NIS2, que aún se negocian.",
+      "{n} due": "{n} vencen",
+      "nothing else due": "nada más vence"
     },
     "fr": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Loi de 2023 sur la protection des données personnelles numériques et Règles DPDP de 2025",
@@ -2432,7 +2459,6 @@
       "You sell ICT products, services or processes in the EU and want, or are asked for, an EU cybersecurity certificate. A revised 'Cybersecurity Act 2' was proposed in January 2026 and is still being negotiated.": "Vous vendez des produits, services ou processus TIC dans l'UE et voulez, ou devez fournir, un certificat de cybersécurité européen. Un « Cybersecurity Act 2 » révisé a été proposé en janvier 2026 et est encore en négociation.",
       "NIS2 Directive (Directive (EU) 2022/2555)": "Directive NIS2 (Directive (UE) 2022/2555)",
       "Cyber risk management and incident reporting (early warning within 24 hours, notification within 72 hours) for important sectors.": "Gestion des risques cyber et notification des incidents (alerte précoce sous 24 heures, notification sous 72 heures) pour les secteurs importants.",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing.": "Vous êtes une organisation moyenne ou grande d'un secteur listé dans l'UE, comme l'énergie, la santé, la banque, l'infrastructure numérique, le cloud, les places de marché en ligne ou certaines industries.",
       "Cyber Resilience Act (Regulation (EU) 2024/2847)": "Règlement sur la cyberrésilience (Règlement (UE) 2024/2847)",
       "Security by design, vulnerability handling and security updates for hardware and software products sold in the EU.": "Sécurité dès la conception, gestion des vulnérabilités et mises à jour de sécurité pour les produits matériels et logiciels vendus dans l'UE.",
       "You make, import or sell products with digital elements, such as apps, software, smart devices or network gear, on the EU market.": "Vous fabriquez, importez ou vendez des produits comportant des éléments numériques, comme des applis, logiciels, objets connectés ou équipements réseau, sur le marché de l'UE.",
@@ -2732,7 +2758,17 @@
       "Your privacy notice, a working opt-out link, and records of consumer requests and how you answered them.": "Votre avis de confidentialité, un lien de refus qui fonctionne, et les traces des demandes des consommateurs et de vos réponses.",
       "A statement of applicability, a risk assessment and treatment plan, internal audit reports and management review minutes.": "Une déclaration d'applicabilité, une appréciation et un plan de traitement des risques, des rapports d'audit interne et les comptes rendus de revue de direction.",
       "Proof each control worked over the audit period: access reviews, change tickets, logs and incident records.": "La preuve que chaque contrôle a fonctionné sur la période auditée : revues d'accès, tickets de changement, journaux et incidents.",
-      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "Un schéma réseau, les rapports de scan et de test d'intrusion, les contrôles d'accès, et le bon questionnaire d'auto-évaluation ou rapport."
+      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "Un schéma réseau, les rapports de scan et de test d'intrusion, les contrôles d'accès, et le bon questionnaire d'auto-évaluation ou rapport.",
+      "I've filed this": "Je l'ai déposé",
+      "Filed": "Déposé",
+      "Next 24 hours": "Prochaines 24 heures",
+      "{n} overdue": "{n} en retard",
+      "{n} of {m} filed": "{n} sur {m} déposés",
+      "All {m} reports filed. Keep the receipts and reference numbers.": "Les {m} déclarations sont déposées. Gardez les accusés de réception et les numéros de référence.",
+      "Ticks are kept for this visit only.": "Les coches ne sont gardées que pour cette visite.",
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Vous êtes une organisation moyenne ou grande d'un secteur listé dans l'UE, comme l'énergie, la santé, la banque, l'infrastructure numérique, le cloud, les places de marché en ligne ou certaines industries. Des modifications ciblées de NIS2 ont été proposées en janvier 2026 et sont encore en négociation.",
+      "{n} due": "{n} à faire",
+      "nothing else due": "rien d'autre à faire"
     },
     "de": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Gesetz zum Schutz digitaler personenbezogener Daten 2023 und DPDP-Regeln 2025",
@@ -2783,7 +2819,6 @@
       "You sell ICT products, services or processes in the EU and want, or are asked for, an EU cybersecurity certificate. A revised 'Cybersecurity Act 2' was proposed in January 2026 and is still being negotiated.": "Du verkaufst IKT-Produkte, -Dienste oder -Prozesse in der EU und willst ein EU-Cybersicherheitszertifikat oder wirst danach gefragt. Ein überarbeiteter „Cybersecurity Act 2“ wurde im Januar 2026 vorgeschlagen und wird noch verhandelt.",
       "NIS2 Directive (Directive (EU) 2022/2555)": "NIS2-Richtlinie (Richtlinie (EU) 2022/2555)",
       "Cyber risk management and incident reporting (early warning within 24 hours, notification within 72 hours) for important sectors.": "Cyberrisikomanagement und Meldung von Vorfällen (Frühwarnung innerhalb von 24 Stunden, Meldung innerhalb von 72 Stunden) für wichtige Sektoren.",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing.": "Du bist eine mittlere oder große Organisation in einem gelisteten Sektor in der EU, etwa Energie, Gesundheit, Banken, digitale Infrastruktur, Cloud, Online-Marktplätze oder bestimmte Industrie.",
       "Cyber Resilience Act (Regulation (EU) 2024/2847)": "Cyber Resilience Act (Verordnung (EU) 2024/2847)",
       "Security by design, vulnerability handling and security updates for hardware and software products sold in the EU.": "Sicherheit durch Design, Umgang mit Schwachstellen und Sicherheitsupdates für in der EU verkaufte Hard- und Softwareprodukte.",
       "You make, import or sell products with digital elements, such as apps, software, smart devices or network gear, on the EU market.": "Du stellst Produkte mit digitalen Elementen her, importierst oder verkaufst sie auf dem EU-Markt, etwa Apps, Software, smarte Geräte oder Netzwerktechnik.",
@@ -3083,7 +3118,17 @@
       "Your privacy notice, a working opt-out link, and records of consumer requests and how you answered them.": "Deine Datenschutzerklärung, ein funktionierender Opt-out-Link und Aufzeichnungen über Verbraucheranfragen und deine Antworten.",
       "A statement of applicability, a risk assessment and treatment plan, internal audit reports and management review minutes.": "Eine Erklärung zur Anwendbarkeit, Risikobewertung und Behandlungsplan, interne Auditberichte und Protokolle der Managementbewertung.",
       "Proof each control worked over the audit period: access reviews, change tickets, logs and incident records.": "Nachweis, dass jede Kontrolle im Prüfzeitraum funktioniert hat: Zugriffsprüfungen, Change-Tickets, Protokolle und Vorfallaufzeichnungen.",
-      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "Ein Netzwerkdiagramm, Scan- und Penetrationstestberichte, Zugriffskontrollen und der passende Selbstbewertungsfragebogen oder Bericht."
+      "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.": "Ein Netzwerkdiagramm, Scan- und Penetrationstestberichte, Zugriffskontrollen und der passende Selbstbewertungsfragebogen oder Bericht.",
+      "I've filed this": "Habe ich gemeldet",
+      "Filed": "Gemeldet",
+      "Next 24 hours": "Nächste 24 Stunden",
+      "{n} overdue": "{n} überfällig",
+      "{n} of {m} filed": "{n} von {m} gemeldet",
+      "All {m} reports filed. Keep the receipts and reference numbers.": "Alle {m} Meldungen sind erledigt. Bewahre Belege und Aktenzeichen auf.",
+      "Ticks are kept for this visit only.": "Häkchen bleiben nur für diesen Besuch.",
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Du bist eine mittlere oder große Organisation in einem gelisteten Sektor in der EU, etwa Energie, Gesundheit, Banken, digitale Infrastruktur, Cloud, Online-Marktplätze oder bestimmte Industrie. Gezielte Änderungen an NIS2 wurden im Januar 2026 vorgeschlagen und werden noch verhandelt.",
+      "{n} due": "{n} fällig",
+      "nothing else due": "sonst nichts fällig"
     }
   }
 }

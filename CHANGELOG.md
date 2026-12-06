@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.3 (2026-12-07)
+
+- **Breach report: tick as you go.** Every deadline in the cyber breach report has an **I've filed this** box. Filed reports turn grey and drop out of the calendar file, and a line at the top sums up the **next 24 hours**: how many are overdue, how many are due, and how many of the total are filed. Ticks are kept for this visit only, and only for the same *found out* time.
+- **Just tell me where to go.** In Report, once you've said where and what happened, a **Just tell me where to go** button shows your route straight away. A note says the complaints still have gaps, and **Edit answers** takes you back to add the date, place and proof. The evidence pack says *Not reviewed yet* until you finish the review step.
+- **A calmer Compliance header.** The three jump buttons now stand under *What you can do here*, in one row that scrolls sideways on phones, instead of a second list repeating them.
+- **Phones and iPads.** Report opens at the top of the page instead of scrolling past the title; on iPad mini and iPad portrait the *How Haq works* steps sit side by side; the walk-through's module tabs keep their words whole on narrow phones.
+- **Compliance map:** NIS2 now notes that targeted amendments, proposed in January 2026, are still being negotiated.
+- **Privacy notice:** now covers the optional feedback form (what it stores, for how long, and how to have your answers deleted). The app itself still collects nothing.
+- **Tests:** a new check fails the build if any language dictionary is emptied or cut short, and the compliance map tests now run on every change.
+
 ## 1.1.2 (2026-12-06)
 
 - **Compliance, in three parts.** The Check tab is now *Compliance for your business*: **Check a privacy notice**, **Compliance mapping** and **Cyber breach report**, each a jump button at the top. The header and *What you can do here* describe all three.
