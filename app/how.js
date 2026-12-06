@@ -260,7 +260,7 @@ init();
 
 // "What's new" banner: closing it is remembered on this device only.
 {
-  const KEY = "haq.launch.1.1.0";
+  const KEY = "haq.launch.1.1.1";
   const box = document.getElementById("launch");
   let closed = false;
   try { closed = localStorage.getItem(KEY) === "closed"; } catch { /* storage blocked */ }

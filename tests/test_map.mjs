@@ -1,6 +1,6 @@
 // Compliance map: the right laws and standards for an industry and region.
 import { readFileSync } from "node:fs";
-import { guessHome, mapFor, mapMarkdown, notesFor, regionsFor, whyFor } from "../app/map-engine.js";
+import { clockFor, clockIcs, clockItems, guessHome, mapFor, mapMarkdown, notesFor, regionsFor, whyFor } from "../app/map-engine.js";
 
 const pack = JSON.parse(readFileSync(new URL("../packs/map/world.json", import.meta.url), "utf8"));
 let failed = 0;
@@ -58,7 +58,8 @@ test("every entry and checklist line is in all six languages", () => {
   const need = new Set([...pack.items.flatMap((x) => [x.name, x.what, x.applies, x.dates, x.evidence].filter(Boolean)),
     ...pack.industries.map((x) => x.label), ...pack.regions.map((x) => x.label), pack.other_note,
     ...pack.regions.map((x) => x.client_note), ...(pack.rules || []).map((x) => x.text),
-    ...pack.checklist.flatMap((g) => [g.title, ...g.items])]);
+    ...pack.checklist.flatMap((g) => [g.title, ...g.items]),
+    ...pack.items.flatMap((x) => (x.deadlines || []).flatMap((d) => [d.to, d.do, d.after].filter(Boolean)))]);
   for (const lang of ["hi", "bn", "es", "fr", "de"]) {
     const miss = [...need].filter((s) => !pack.i18n?.[lang]?.[s]);
     if (miss.length) throw new Error(`${lang}: ${miss.length} missing, e.g. ${miss[0]}`);
@@ -107,6 +108,26 @@ test("the company's own region comes first", () => {
   if (!l[0].regions.includes("eu")) throw new Error(`first law is ${l[0].id}`);
   const lastEu = l.map((x) => x.regions.includes("eu")).lastIndexOf(true), firstIn = l.findIndex((x) => x.regions.includes("in"));
   if (firstIn < lastEu) throw new Error("India law listed before an EU law");
+});
+
+
+test("reporting clock: soonest first, later clocks apart, future duties marked, calendar file", () => {
+  const items = clockItems(pack, [], regionsFor("in", ["eu", "uk"]));
+  const ids = items.map((x) => x.id);
+  for (const id of ["in-certin", "eu-gdpr", "uk-gdpr", "eu-nis2"]) if (!ids.includes(id)) throw new Error(`${id} missing`);
+  if (!items.find((x) => x.id === "in-rbi-it")?.onlyIf) throw new Error("sector law without its industry tag");
+  const aware = new Date("2026-12-06T10:00:00Z");
+  const { timed, later } = clockFor(items, aware);
+  const live = timed.filter((r) => !r.notYet);
+  for (let i = 1; i < live.length; i++) if (live[i].due < live[i - 1].due) throw new Error("not soonest first");
+  const certin = live.find((r) => r.id === "in-certin");
+  if (certin.due.toISOString() !== "2026-12-06T16:00:00.000Z") throw new Error("CERT-In is not 6 hours");
+  if (!timed.filter((r) => r.id === "in-dpdp").every((r) => r.notYet === "2027-05-13")) throw new Error("DPDP should start in May 2027");
+  if (!later.some((r) => r.id === "eu-nis2")) throw new Error("NIS2 final report missing");
+  const ics = clockIcs(timed);
+  if (!ics.startsWith("BEGIN:VCALENDAR") || !ics.includes("DTSTART:20261206T160000Z") || ics.includes("in-dpdp")) throw new Error("calendar file wrong");
+  const md = mapMarkdown(pack, { industries: ["tech"], home: "in", clients: ["eu"], ticks: [] });
+  if (!md.includes("Reporting deadline")) throw new Error("deadlines missing from download");
 });
 
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll map tests passed.");

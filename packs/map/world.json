@@ -119,7 +119,21 @@
       "dates": "Consent Manager rules from 13 November 2026; most duties, including breach reporting, from 13 May 2027.",
       "status": "phased",
       "source": "https://www.indiacode.nic.in/handle/123456789/22037",
-      "evidence": "Your privacy notice, consent records, the security measures you use, a breach response plan, and how people can use their rights."
+      "evidence": "Your privacy notice, consent records, the security measures you use, a breach response plan, and how people can use their rights.",
+      "deadlines": [
+        {
+          "now": true,
+          "to": "Affected people and the Data Protection Board",
+          "do": "Tell them about the personal data breach, without delay.",
+          "from": "2027-05-13"
+        },
+        {
+          "hours": 72,
+          "to": "Data Protection Board",
+          "do": "Send the detailed report, unless the Board gives more time.",
+          "from": "2027-05-13"
+        }
+      ]
     },
     {
       "id": "in-certin",
@@ -135,7 +149,14 @@
       "applies": "You run computer systems, networks or online services in India, including service providers, data centres and companies.",
       "status": "in-force",
       "source": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-      "evidence": "Incident reports you filed, 180 days of system logs kept in India, and clocks synced to an official time source."
+      "evidence": "Incident reports you filed, 180 days of system logs kept in India, and clocks synced to an official time source.",
+      "deadlines": [
+        {
+          "hours": 6,
+          "to": "CERT-In",
+          "do": "Report the cyber incident, if it is a listed type."
+        }
+      ]
     },
     {
       "id": "in-rbi-it",
@@ -150,7 +171,14 @@
       "what": "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.",
       "applies": "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.",
       "status": "in-force",
-      "source": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12562"
+      "source": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12562",
+      "deadlines": [
+        {
+          "hours": 6,
+          "to": "RBI",
+          "do": "Report the cyber incident."
+        }
+      ]
     },
     {
       "id": "in-sebi-cscrf",
@@ -165,7 +193,14 @@
       "what": "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.",
       "applies": "You are regulated by SEBI.",
       "status": "in-force",
-      "source": "https://www.sebi.gov.in/legal/circulars/aug-2024/cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_85964.html"
+      "source": "https://www.sebi.gov.in/legal/circulars/aug-2024/cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_85964.html",
+      "deadlines": [
+        {
+          "hours": 6,
+          "to": "SEBI and CERT-In",
+          "do": "Report the cyber incident."
+        }
+      ]
     },
     {
       "id": "in-irdai",
@@ -195,7 +230,14 @@
       "what": "Security duties for telecom entities, including reporting security incidents to the Department of Telecommunications within 6 hours.",
       "applies": "You provide telecom services or run a telecom network in India.",
       "status": "in-force",
-      "source": "https://eservices.dot.gov.in/cyber-security/"
+      "source": "https://eservices.dot.gov.in/cyber-security/",
+      "deadlines": [
+        {
+          "hours": 6,
+          "to": "Department of Telecommunications",
+          "do": "Report the security incident."
+        }
+      ]
     },
     {
       "id": "in-ais189",
@@ -300,7 +342,19 @@
       "applies": "You are in the EU, or you offer goods or services to people in the EU, or monitor their behaviour, even from outside the EU.",
       "status": "in-force",
       "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
-      "evidence": "A record of processing activities, privacy notices, the lawful basis for each use, data processing agreements and a breach log."
+      "evidence": "A record of processing activities, privacy notices, the lawful basis for each use, data processing agreements and a breach log.",
+      "deadlines": [
+        {
+          "hours": 72,
+          "to": "Your data protection authority",
+          "do": "Report the personal data breach, unless it is unlikely to put people at risk."
+        },
+        {
+          "now": true,
+          "to": "Affected people",
+          "do": "Tell them without undue delay if the risk to them is high."
+        }
+      ]
     },
     {
       "id": "eu-ai-act",
@@ -377,7 +431,24 @@
       "applies": "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing.",
       "status": "in-force",
       "source": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
-      "evidence": "Cyber risk policies, records of incidents and how they were reported, supply-chain security checks, and sign-off by management."
+      "evidence": "Cyber risk policies, records of incidents and how they were reported, supply-chain security checks, and sign-off by management.",
+      "deadlines": [
+        {
+          "hours": 24,
+          "to": "Your CSIRT or authority",
+          "do": "Send an early warning of a significant incident."
+        },
+        {
+          "hours": 72,
+          "to": "Your CSIRT or authority",
+          "do": "Send the incident notification."
+        },
+        {
+          "after": "One month after the notification",
+          "to": "Your CSIRT or authority",
+          "do": "Send the final report."
+        }
+      ]
     },
     {
       "id": "eu-cra",
@@ -398,7 +469,24 @@
       "dates": "Reporting of actively exploited vulnerabilities and severe incidents since 11 September 2026; most other duties from 11 December 2027.",
       "status": "phased",
       "source": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
-      "evidence": "A vulnerability handling process, a software bill of materials, records of security updates, and technical documentation for each product."
+      "evidence": "A vulnerability handling process, a software bill of materials, records of security updates, and technical documentation for each product.",
+      "deadlines": [
+        {
+          "hours": 24,
+          "to": "ENISA's single reporting platform",
+          "do": "Send an early warning of an actively exploited vulnerability or severe incident."
+        },
+        {
+          "hours": 72,
+          "to": "ENISA's single reporting platform",
+          "do": "Send the notification."
+        },
+        {
+          "after": "14 days after a fix is available, or one month for a severe incident",
+          "to": "ENISA's single reporting platform",
+          "do": "Send the final report."
+        }
+      ]
     },
     {
       "id": "eu-dora",
@@ -416,7 +504,24 @@
       "dates": "Applies since 17 January 2025.",
       "status": "in-force",
       "source": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
-      "evidence": "An ICT risk framework, an incident register, resilience test results, and a register of ICT providers and their contracts."
+      "evidence": "An ICT risk framework, an incident register, resilience test results, and a register of ICT providers and their contracts.",
+      "deadlines": [
+        {
+          "hours": 24,
+          "to": "Your financial supervisor",
+          "do": "Send the initial notification of a major incident: within 4 hours of classifying it as major, and no later than 24 hours after you found out."
+        },
+        {
+          "after": "72 hours after the initial notification",
+          "to": "Your financial supervisor",
+          "do": "Send the intermediate report."
+        },
+        {
+          "after": "One month after the intermediate report",
+          "to": "Your financial supervisor",
+          "do": "Send the final report."
+        }
+      ]
     },
     {
       "id": "eu-csrd",
@@ -487,7 +592,14 @@
       "watch": [
         "https://ico.org.uk/for-organisations/"
       ],
-      "evidence": "A record of processing, privacy notices, the lawful basis for each use, processor contracts, a breach log and proof the ICO fee is paid."
+      "evidence": "A record of processing, privacy notices, the lawful basis for each use, processor contracts, a breach log and proof the ICO fee is paid.",
+      "deadlines": [
+        {
+          "hours": 72,
+          "to": "The ICO",
+          "do": "Report the personal data breach, unless it is unlikely to put people at risk."
+        }
+      ]
     },
     {
       "id": "uk-nis",
@@ -509,6 +621,13 @@
       "source": "https://www.legislation.gov.uk/uksi/2018/506/contents",
       "watch": [
         "https://bills.parliament.uk/bills/4035"
+      ],
+      "deadlines": [
+        {
+          "hours": 72,
+          "to": "Your regulator",
+          "do": "Report an incident with a significant impact on your service."
+        }
       ]
     },
     {
@@ -557,7 +676,19 @@
       "applies": "You are a US health plan, healthcare provider or clearinghouse, or a business associate handling their health data.",
       "status": "in-force",
       "source": "https://www.hhs.gov/hipaa/index.html",
-      "evidence": "A risk analysis, written policies, business associate agreements, staff training records and breach notifications."
+      "evidence": "A risk analysis, written policies, business associate agreements, staff training records and breach notifications.",
+      "deadlines": [
+        {
+          "days": 60,
+          "to": "Affected people",
+          "do": "Notify them without unreasonable delay, and no later than 60 days after discovery."
+        },
+        {
+          "after": "Within 60 days if 500 or more people are affected; smaller breaches once a year",
+          "to": "HHS",
+          "do": "Report the breach."
+        }
+      ]
     },
     {
       "id": "us-glba",
@@ -604,7 +735,14 @@
       "what": "Listed companies disclose material cyber incidents, usually within four business days, and describe their cyber risk management yearly.",
       "applies": "Your company is listed in the US.",
       "status": "in-force",
-      "source": "https://www.sec.gov/newsroom/press-releases/2023-139"
+      "source": "https://www.sec.gov/newsroom/press-releases/2023-139",
+      "deadlines": [
+        {
+          "after": "Four business days after you decide the incident is material",
+          "to": "The SEC (Form 8-K, Item 1.05)",
+          "do": "Disclose the material cyber incident."
+        }
+      ]
     },
     {
       "id": "us-colorado-ai",
@@ -1422,6 +1560,68 @@
       "Train staff on phishing and safe data handling.": "कर्मचारियों को फ़िशिंग और डेटा को सुरक्षित संभालने की ट्रेनिंग दें।",
       "Get a penetration test at least once a year and after big changes.": "साल में कम से कम एक बार और बड़े बदलावों के बाद पेनिट्रेशन टेस्ट करवाएँ।",
       "Keep policies, a risk register and evidence ready for audits.": "ऑडिट के लिए नीतियाँ, जोखिम रजिस्टर और सबूत तैयार रखें।",
+      "Reporting deadline": "रिपोर्ट करने की समय-सीमा",
+      "from": "से",
+      "Had a breach or cyber incident?": "डेटा लीक या साइबर घटना हुई है?",
+      "Had a breach?": "डेटा लीक हुआ?",
+      "Enter when you found out. Haq counts who you must tell, and by when, soonest first.": "बताएँ कि आपको कब पता चला। हक़ गिनता है कि किसे बताना है और कब तक, सबसे पहले वाला ऊपर।",
+      "When did you find out?": "आपको कब पता चला?",
+      "Just now": "अभी-अभी",
+      "For a company in {home}": "{home} में कंपनी के लिए",
+      ", with clients in {list}": ", जिसके ग्राहक {list} में हैं",
+      ", any industry": ", कोई भी उद्योग",
+      "Change": "बदलें",
+      "Only if you are in: {list}": "सिर्फ़ अगर आप इसमें हैं: {list}",
+      "{t} left": "{t} बाकी",
+      "Overdue by {t}": "{t} की देर",
+      "Without delay": "बिना देरी",
+      "Now": "अभी",
+      "Starts {d}": "{d} से लागू",
+      "Some deadlines have passed.": "कुछ समय-सीमाएँ निकल चुकी हैं।",
+      "Report as soon as you can and say why it is late. Late is better than never.": "जितनी जल्दी हो सके रिपोर्ट करें और देरी का कारण बताएँ। देर से सही, पर करें।",
+      "Then, when the next clock starts": "फिर, जब अगली घड़ी शुरू हो",
+      "Add to my calendar": "मेरे कैलेंडर में जोड़ें",
+      "Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.": "समय इस फ़ोन के टाइम ज़ोन में है। कुछ घड़ियाँ बाद के कदम से शुरू होती हैं, जैसे घटना को बड़ा मानना; हर कानून देखें।",
+      "Official source": "आधिकारिक स्रोत",
+      "CERT-In": "CERT-In",
+      "RBI": "RBI",
+      "SEBI and CERT-In": "SEBI और CERT-In",
+      "Department of Telecommunications": "दूरसंचार विभाग",
+      "Affected people and the Data Protection Board": "प्रभावित लोग और डेटा संरक्षण बोर्ड",
+      "Data Protection Board": "डेटा संरक्षण बोर्ड",
+      "Your data protection authority": "आपका डेटा संरक्षण प्राधिकरण",
+      "Affected people": "प्रभावित लोग",
+      "Your CSIRT or authority": "आपकी CSIRT या प्राधिकरण",
+      "ENISA's single reporting platform": "ENISA का एकल रिपोर्टिंग प्लेटफ़ॉर्म",
+      "Your financial supervisor": "आपका वित्तीय नियामक",
+      "The ICO": "ICO",
+      "Your regulator": "आपका नियामक",
+      "HHS": "HHS",
+      "The SEC (Form 8-K, Item 1.05)": "SEC (फ़ॉर्म 8-K, आइटम 1.05)",
+      "Report the cyber incident, if it is a listed type.": "साइबर घटना की रिपोर्ट करें, अगर वह सूची में दी गई किस्म की है।",
+      "Report the cyber incident.": "साइबर घटना की रिपोर्ट करें।",
+      "Report the security incident.": "सुरक्षा घटना की रिपोर्ट करें।",
+      "Tell them about the personal data breach, without delay.": "उन्हें व्यक्तिगत डेटा लीक के बारे में बिना देरी बताएँ।",
+      "Send the detailed report, unless the Board gives more time.": "विस्तृत रिपोर्ट भेजें, जब तक बोर्ड ज़्यादा समय न दे।",
+      "Report the personal data breach, unless it is unlikely to put people at risk.": "व्यक्तिगत डेटा लीक की रिपोर्ट करें, जब तक उससे लोगों को जोखिम होने की संभावना न हो।",
+      "Tell them without undue delay if the risk to them is high.": "अगर उनके लिए जोखिम ज़्यादा है, तो उन्हें बिना अनावश्यक देरी बताएँ।",
+      "Send an early warning of a significant incident.": "किसी बड़ी घटना की शुरुआती चेतावनी भेजें।",
+      "Send the incident notification.": "घटना की सूचना भेजें।",
+      "One month after the notification": "सूचना के एक महीने बाद",
+      "Send the final report.": "अंतिम रिपोर्ट भेजें।",
+      "Send an early warning of an actively exploited vulnerability or severe incident.": "सक्रिय रूप से इस्तेमाल हो रही कमज़ोरी या गंभीर घटना की शुरुआती चेतावनी भेजें।",
+      "Send the notification.": "सूचना भेजें।",
+      "14 days after a fix is available, or one month for a severe incident": "सुधार उपलब्ध होने के 14 दिन बाद, या गंभीर घटना के लिए एक महीना",
+      "Send the initial notification of a major incident: within 4 hours of classifying it as major, and no later than 24 hours after you found out.": "बड़ी घटना की पहली सूचना भेजें: उसे बड़ा मानने के 4 घंटे के अंदर, और पता चलने के 24 घंटे के बाद नहीं।",
+      "72 hours after the initial notification": "पहली सूचना के 72 घंटे बाद",
+      "Send the intermediate report.": "बीच की रिपोर्ट भेजें।",
+      "One month after the intermediate report": "बीच की रिपोर्ट के एक महीने बाद",
+      "Report an incident with a significant impact on your service.": "आपकी सेवा पर बड़ा असर डालने वाली घटना की रिपोर्ट करें।",
+      "Notify them without unreasonable delay, and no later than 60 days after discovery.": "उन्हें बिना अनुचित देरी सूचित करें, और पता चलने के 60 दिन के बाद नहीं।",
+      "Within 60 days if 500 or more people are affected; smaller breaches once a year": "500 या ज़्यादा लोग प्रभावित हों तो 60 दिन में; छोटे मामले साल में एक बार",
+      "Report the breach.": "लीक की रिपोर्ट करें।",
+      "Four business days after you decide the incident is material": "घटना को अहम मानने के चार कार्यदिवस बाद",
+      "Disclose the material cyber incident.": "अहम साइबर घटना का खुलासा करें।",
       "Compliance map and security checklist": "अनुपालन नक्शा और सुरक्षा चेकलिस्ट",
       "Industry": "उद्योग",
       "Regions": "क्षेत्र",
@@ -1433,7 +1633,6 @@
       "May apply if:": "लागू हो सकता है अगर:",
       "Dates": "तारीखें",
       "Dates:": "तारीखें:",
-      "Official source": "आधिकारिक स्रोत",
       "Security checklist for every business": "हर व्यवसाय के लिए सुरक्षा चेकलिस्ट",
       "Where to watch for vulnerabilities": "कमज़ोरियों पर नज़र कहाँ रखें",
       "Where to watch for vulnerabilities:": "कमज़ोरियों पर नज़र कहाँ रखें:",
@@ -1704,6 +1903,68 @@
       "Train staff on phishing and safe data handling.": "কর্মীদের ফিশিং আর নিরাপদে তথ্য সামলানোর প্রশিক্ষণ দিন।",
       "Get a penetration test at least once a year and after big changes.": "বছরে অন্তত একবার আর বড় পরিবর্তনের পরে পেনিট্রেশন টেস্ট করান।",
       "Keep policies, a risk register and evidence ready for audits.": "অডিটের জন্য নীতি, ঝুঁকির রেজিস্টার আর প্রমাণ তৈরি রাখুন।",
+      "Reporting deadline": "রিপোর্ট করার সময়সীমা",
+      "from": "থেকে",
+      "Had a breach or cyber incident?": "ডেটা ফাঁস বা সাইবার ঘটনা ঘটেছে?",
+      "Had a breach?": "ডেটা ফাঁস হয়েছে?",
+      "Enter when you found out. Haq counts who you must tell, and by when, soonest first.": "কখন জানতে পারলেন লিখুন। হক হিসাব করে কাকে জানাতে হবে আর কবের মধ্যে, সবচেয়ে আগেরটা ওপরে।",
+      "When did you find out?": "কখন জানতে পারলেন?",
+      "Just now": "এইমাত্র",
+      "For a company in {home}": "{home}-এর কোম্পানির জন্য",
+      ", with clients in {list}": ", যার ক্লায়েন্ট {list}-এ",
+      ", any industry": ", যে কোনও শিল্প",
+      "Change": "বদলান",
+      "Only if you are in: {list}": "শুধু যদি আপনি এতে থাকেন: {list}",
+      "{t} left": "{t} বাকি",
+      "Overdue by {t}": "{t} দেরি",
+      "Without delay": "দেরি না করে",
+      "Now": "এখন",
+      "Starts {d}": "{d} থেকে চালু",
+      "Some deadlines have passed.": "কিছু সময়সীমা পেরিয়ে গেছে।",
+      "Report as soon as you can and say why it is late. Late is better than never.": "যত তাড়াতাড়ি পারেন জানান আর দেরির কারণ বলুন। দেরিতে হলেও জানান।",
+      "Then, when the next clock starts": "তারপর, পরের ঘড়ি শুরু হলে",
+      "Add to my calendar": "আমার ক্যালেন্ডারে যোগ করুন",
+      "Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.": "সময় এই ফোনের টাইম জোনে। কিছু ঘড়ি পরের ধাপ থেকে শুরু হয়, যেমন ঘটনাকে বড় বলে ঠিক করা; প্রতিটি আইন দেখুন।",
+      "Official source": "সরকারি উৎস",
+      "CERT-In": "CERT-In",
+      "RBI": "RBI",
+      "SEBI and CERT-In": "SEBI আর CERT-In",
+      "Department of Telecommunications": "টেলিযোগাযোগ বিভাগ",
+      "Affected people and the Data Protection Board": "ক্ষতিগ্রস্ত মানুষ আর ডেটা সুরক্ষা বোর্ড",
+      "Data Protection Board": "ডেটা সুরক্ষা বোর্ড",
+      "Your data protection authority": "আপনার ডেটা সুরক্ষা কর্তৃপক্ষ",
+      "Affected people": "ক্ষতিগ্রস্ত মানুষ",
+      "Your CSIRT or authority": "আপনার CSIRT বা কর্তৃপক্ষ",
+      "ENISA's single reporting platform": "ENISA-র একক রিপোর্টিং প্ল্যাটফর্ম",
+      "Your financial supervisor": "আপনার আর্থিক নিয়ন্ত্রক",
+      "The ICO": "ICO",
+      "Your regulator": "আপনার নিয়ন্ত্রক",
+      "HHS": "HHS",
+      "The SEC (Form 8-K, Item 1.05)": "SEC (ফর্ম 8-K, আইটেম 1.05)",
+      "Report the cyber incident, if it is a listed type.": "সাইবার ঘটনার রিপোর্ট করুন, যদি তা তালিকাভুক্ত ধরনের হয়।",
+      "Report the cyber incident.": "সাইবার ঘটনার রিপোর্ট করুন।",
+      "Report the security incident.": "নিরাপত্তা ঘটনার রিপোর্ট করুন।",
+      "Tell them about the personal data breach, without delay.": "তাদের ব্যক্তিগত ডেটা ফাঁসের কথা দেরি না করে জানান।",
+      "Send the detailed report, unless the Board gives more time.": "বিস্তারিত রিপোর্ট পাঠান, যদি না বোর্ড বেশি সময় দেয়।",
+      "Report the personal data breach, unless it is unlikely to put people at risk.": "ব্যক্তিগত ডেটা ফাঁসের রিপোর্ট করুন, যদি না তাতে মানুষের ঝুঁকির সম্ভাবনা কম হয়।",
+      "Tell them without undue delay if the risk to them is high.": "তাদের ঝুঁকি বেশি হলে অকারণ দেরি না করে জানান।",
+      "Send an early warning of a significant incident.": "বড় ঘটনার প্রাথমিক সতর্কবার্তা পাঠান।",
+      "Send the incident notification.": "ঘটনার বিজ্ঞপ্তি পাঠান।",
+      "One month after the notification": "বিজ্ঞপ্তির এক মাস পরে",
+      "Send the final report.": "চূড়ান্ত রিপোর্ট পাঠান।",
+      "Send an early warning of an actively exploited vulnerability or severe incident.": "সক্রিয়ভাবে কাজে লাগানো দুর্বলতা বা গুরুতর ঘটনার প্রাথমিক সতর্কবার্তা পাঠান।",
+      "Send the notification.": "বিজ্ঞপ্তি পাঠান।",
+      "14 days after a fix is available, or one month for a severe incident": "সমাধান পাওয়ার ১৪ দিন পরে, বা গুরুতর ঘটনার জন্য এক মাস",
+      "Send the initial notification of a major incident: within 4 hours of classifying it as major, and no later than 24 hours after you found out.": "বড় ঘটনার প্রথম বিজ্ঞপ্তি পাঠান: বড় বলে ঠিক করার ৪ ঘণ্টার মধ্যে, আর জানার ২৪ ঘণ্টার পরে নয়।",
+      "72 hours after the initial notification": "প্রথম বিজ্ঞপ্তির ৭২ ঘণ্টা পরে",
+      "Send the intermediate report.": "মধ্যবর্তী রিপোর্ট পাঠান।",
+      "One month after the intermediate report": "মধ্যবর্তী রিপোর্টের এক মাস পরে",
+      "Report an incident with a significant impact on your service.": "আপনার পরিষেবায় বড় প্রভাব ফেলা ঘটনার রিপোর্ট করুন।",
+      "Notify them without unreasonable delay, and no later than 60 days after discovery.": "তাদের অযৌক্তিক দেরি না করে জানান, আর জানার ৬০ দিনের পরে নয়।",
+      "Within 60 days if 500 or more people are affected; smaller breaches once a year": "৫০০ বা বেশি মানুষ ক্ষতিগ্রস্ত হলে ৬০ দিনের মধ্যে; ছোট ঘটনা বছরে একবার",
+      "Report the breach.": "ফাঁসের রিপোর্ট করুন।",
+      "Four business days after you decide the incident is material": "ঘটনাকে গুরুত্বপূর্ণ বলে ঠিক করার চার কার্যদিবস পরে",
+      "Disclose the material cyber incident.": "গুরুত্বপূর্ণ সাইবার ঘটনা প্রকাশ করুন।",
       "Compliance map and security checklist": "কমপ্লায়েন্স মানচিত্র আর নিরাপত্তা চেকলিস্ট",
       "Industry": "শিল্প",
       "Regions": "অঞ্চল",
@@ -1715,7 +1976,6 @@
       "May apply if:": "প্রযোজ্য হতে পারে যদি:",
       "Dates": "তারিখ",
       "Dates:": "তারিখ:",
-      "Official source": "সরকারি উৎস",
       "Security checklist for every business": "প্রতিটি ব্যবসার জন্য নিরাপত্তা চেকলিস্ট",
       "Where to watch for vulnerabilities": "দুর্বলতা কোথায় নজরে রাখবেন",
       "Where to watch for vulnerabilities:": "দুর্বলতা কোথায় নজরে রাখবেন:",
@@ -1986,6 +2246,68 @@
       "Train staff on phishing and safe data handling.": "Forma al personal sobre phishing y manejo seguro de datos.",
       "Get a penetration test at least once a year and after big changes.": "Haz una prueba de penetración al menos una vez al año y tras cambios importantes.",
       "Keep policies, a risk register and evidence ready for audits.": "Ten listas las políticas, un registro de riesgos y las evidencias para las auditorías.",
+      "Reporting deadline": "Plazo de notificación",
+      "from": "desde el",
+      "Had a breach or cyber incident?": "¿Has tenido una brecha o un incidente cibernético?",
+      "Had a breach?": "¿Has tenido una brecha?",
+      "Enter when you found out. Haq counts who you must tell, and by when, soonest first.": "Indica cuándo te enteraste. Haq calcula a quién debes avisar y hasta cuándo, empezando por lo más urgente.",
+      "When did you find out?": "¿Cuándo te enteraste?",
+      "Just now": "Ahora mismo",
+      "For a company in {home}": "Para una empresa en {home}",
+      ", with clients in {list}": ", con clientes en {list}",
+      ", any industry": ", cualquier sector",
+      "Change": "Cambiar",
+      "Only if you are in: {list}": "Solo si estás en: {list}",
+      "{t} left": "Quedan {t}",
+      "Overdue by {t}": "Con {t} de retraso",
+      "Without delay": "Sin demora",
+      "Now": "Ahora",
+      "Starts {d}": "Desde el {d}",
+      "Some deadlines have passed.": "Algunos plazos ya han pasado.",
+      "Report as soon as you can and say why it is late. Late is better than never.": "Informa cuanto antes y explica el retraso. Más vale tarde que nunca.",
+      "Then, when the next clock starts": "Después, cuando empiece el siguiente plazo",
+      "Add to my calendar": "Añadir a mi calendario",
+      "Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.": "Las horas están en la zona horaria de este teléfono. Algunos plazos empiezan en un paso posterior, como decidir que el incidente es grave; revisa cada ley.",
+      "Official source": "Fuente oficial",
+      "CERT-In": "CERT-In",
+      "RBI": "RBI",
+      "SEBI and CERT-In": "SEBI y CERT-In",
+      "Department of Telecommunications": "Departamento de Telecomunicaciones",
+      "Affected people and the Data Protection Board": "Las personas afectadas y la Junta de Protección de Datos",
+      "Data Protection Board": "Junta de Protección de Datos",
+      "Your data protection authority": "Tu autoridad de protección de datos",
+      "Affected people": "Las personas afectadas",
+      "Your CSIRT or authority": "Tu CSIRT o autoridad",
+      "ENISA's single reporting platform": "La plataforma única de notificación de ENISA",
+      "Your financial supervisor": "Tu supervisor financiero",
+      "The ICO": "La ICO",
+      "Your regulator": "Tu regulador",
+      "HHS": "El HHS",
+      "The SEC (Form 8-K, Item 1.05)": "La SEC (formulario 8-K, punto 1.05)",
+      "Report the cyber incident, if it is a listed type.": "Notifica el incidente si es de un tipo de la lista.",
+      "Report the cyber incident.": "Notifica el incidente.",
+      "Report the security incident.": "Notifica el incidente de seguridad.",
+      "Tell them about the personal data breach, without delay.": "Infórmales de la brecha de datos personales sin demora.",
+      "Send the detailed report, unless the Board gives more time.": "Envía el informe detallado, salvo que la Junta conceda más tiempo.",
+      "Report the personal data breach, unless it is unlikely to put people at risk.": "Notifica la brecha de datos personales, salvo que sea improbable que ponga en riesgo a las personas.",
+      "Tell them without undue delay if the risk to them is high.": "Infórmales sin dilación indebida si el riesgo para ellas es alto.",
+      "Send an early warning of a significant incident.": "Envía una alerta temprana de un incidente significativo.",
+      "Send the incident notification.": "Envía la notificación del incidente.",
+      "One month after the notification": "Un mes después de la notificación",
+      "Send the final report.": "Envía el informe final.",
+      "Send an early warning of an actively exploited vulnerability or severe incident.": "Envía una alerta temprana de una vulnerabilidad explotada activamente o de un incidente grave.",
+      "Send the notification.": "Envía la notificación.",
+      "14 days after a fix is available, or one month for a severe incident": "14 días después de que haya una corrección, o un mes para un incidente grave",
+      "Send the initial notification of a major incident: within 4 hours of classifying it as major, and no later than 24 hours after you found out.": "Envía la notificación inicial de un incidente grave: en las 4 horas siguientes a clasificarlo como grave y no más tarde de 24 horas después de enterarte.",
+      "72 hours after the initial notification": "72 horas después de la notificación inicial",
+      "Send the intermediate report.": "Envía el informe intermedio.",
+      "One month after the intermediate report": "Un mes después del informe intermedio",
+      "Report an incident with a significant impact on your service.": "Notifica un incidente con un impacto significativo en tu servicio.",
+      "Notify them without unreasonable delay, and no later than 60 days after discovery.": "Avísales sin demora injustificada y no más tarde de 60 días después de descubrirlo.",
+      "Within 60 days if 500 or more people are affected; smaller breaches once a year": "En 60 días si hay 500 o más personas afectadas; las brechas menores, una vez al año",
+      "Report the breach.": "Notifica la brecha.",
+      "Four business days after you decide the incident is material": "Cuatro días hábiles después de decidir que el incidente es relevante",
+      "Disclose the material cyber incident.": "Publica el incidente cibernético relevante.",
       "Compliance map and security checklist": "Mapa de cumplimiento y lista de seguridad",
       "Industry": "Sector",
       "Regions": "Regiones",
@@ -1997,7 +2319,6 @@
       "May apply if:": "Puede aplicarse si:",
       "Dates": "Fechas",
       "Dates:": "Fechas:",
-      "Official source": "Fuente oficial",
       "Security checklist for every business": "Lista de seguridad para todo negocio",
       "Where to watch for vulnerabilities": "Dónde vigilar las vulnerabilidades",
       "Where to watch for vulnerabilities:": "Dónde vigilar las vulnerabilidades:",
@@ -2268,6 +2589,68 @@
       "Train staff on phishing and safe data handling.": "Formez le personnel au phishing et au traitement sûr des données.",
       "Get a penetration test at least once a year and after big changes.": "Faites un test d'intrusion au moins une fois par an et après les gros changements.",
       "Keep policies, a risk register and evidence ready for audits.": "Tenez prêts politiques, registre des risques et preuves pour les audits.",
+      "Reporting deadline": "Délai de notification",
+      "from": "à partir du",
+      "Had a breach or cyber incident?": "Vous avez subi une fuite ou un incident cyber ?",
+      "Had a breach?": "Une fuite de données ?",
+      "Enter when you found out. Haq counts who you must tell, and by when, soonest first.": "Indiquez quand vous l'avez appris. Haq calcule qui prévenir et avant quand, le plus urgent en premier.",
+      "When did you find out?": "Quand l'avez-vous appris ?",
+      "Just now": "À l'instant",
+      "For a company in {home}": "Pour une entreprise en {home}",
+      ", with clients in {list}": ", avec des clients en {list}",
+      ", any industry": ", tous secteurs",
+      "Change": "Modifier",
+      "Only if you are in: {list}": "Seulement si vous êtes dans : {list}",
+      "{t} left": "Encore {t}",
+      "Overdue by {t}": "En retard de {t}",
+      "Without delay": "Sans délai",
+      "Now": "Maintenant",
+      "Starts {d}": "À partir du {d}",
+      "Some deadlines have passed.": "Certains délais sont dépassés.",
+      "Report as soon as you can and say why it is late. Late is better than never.": "Signalez-le dès que possible et expliquez le retard. Mieux vaut tard que jamais.",
+      "Then, when the next clock starts": "Ensuite, quand le délai suivant commence",
+      "Add to my calendar": "Ajouter à mon agenda",
+      "Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.": "Les heures sont dans le fuseau horaire de ce téléphone. Certains délais commencent plus tard, par exemple quand l'incident est classé comme majeur ; vérifiez chaque loi.",
+      "Official source": "Source officielle",
+      "CERT-In": "CERT-In",
+      "RBI": "RBI",
+      "SEBI and CERT-In": "SEBI et CERT-In",
+      "Department of Telecommunications": "Département des télécommunications",
+      "Affected people and the Data Protection Board": "Les personnes concernées et le Data Protection Board",
+      "Data Protection Board": "Data Protection Board",
+      "Your data protection authority": "Votre autorité de protection des données",
+      "Affected people": "Les personnes concernées",
+      "Your CSIRT or authority": "Votre CSIRT ou autorité",
+      "ENISA's single reporting platform": "La plateforme unique de notification de l'ENISA",
+      "Your financial supervisor": "Votre autorité de supervision financière",
+      "The ICO": "L'ICO",
+      "Your regulator": "Votre régulateur",
+      "HHS": "Le HHS",
+      "The SEC (Form 8-K, Item 1.05)": "La SEC (formulaire 8-K, point 1.05)",
+      "Report the cyber incident, if it is a listed type.": "Signalez l'incident s'il fait partie des types listés.",
+      "Report the cyber incident.": "Signalez l'incident.",
+      "Report the security incident.": "Signalez l'incident de sécurité.",
+      "Tell them about the personal data breach, without delay.": "Informez-les de la violation de données personnelles sans délai.",
+      "Send the detailed report, unless the Board gives more time.": "Envoyez le rapport détaillé, sauf si le Board accorde plus de temps.",
+      "Report the personal data breach, unless it is unlikely to put people at risk.": "Notifiez la violation de données personnelles, sauf si elle ne risque pas de nuire aux personnes.",
+      "Tell them without undue delay if the risk to them is high.": "Informez-les dans les meilleurs délais si le risque pour elles est élevé.",
+      "Send an early warning of a significant incident.": "Envoyez une alerte précoce pour un incident important.",
+      "Send the incident notification.": "Envoyez la notification de l'incident.",
+      "One month after the notification": "Un mois après la notification",
+      "Send the final report.": "Envoyez le rapport final.",
+      "Send an early warning of an actively exploited vulnerability or severe incident.": "Envoyez une alerte précoce pour une vulnérabilité activement exploitée ou un incident grave.",
+      "Send the notification.": "Envoyez la notification.",
+      "14 days after a fix is available, or one month for a severe incident": "14 jours après la disponibilité d'un correctif, ou un mois pour un incident grave",
+      "Send the initial notification of a major incident: within 4 hours of classifying it as major, and no later than 24 hours after you found out.": "Envoyez la notification initiale d'un incident majeur : dans les 4 heures suivant sa classification comme majeur, et au plus tard 24 heures après l'avoir appris.",
+      "72 hours after the initial notification": "72 heures après la notification initiale",
+      "Send the intermediate report.": "Envoyez le rapport intermédiaire.",
+      "One month after the intermediate report": "Un mois après le rapport intermédiaire",
+      "Report an incident with a significant impact on your service.": "Signalez un incident ayant un impact important sur votre service.",
+      "Notify them without unreasonable delay, and no later than 60 days after discovery.": "Prévenez-les sans retard injustifié, et au plus tard 60 jours après la découverte.",
+      "Within 60 days if 500 or more people are affected; smaller breaches once a year": "Sous 60 jours si 500 personnes ou plus sont concernées ; les petites violations une fois par an",
+      "Report the breach.": "Signalez la violation.",
+      "Four business days after you decide the incident is material": "Quatre jours ouvrés après avoir jugé l'incident important",
+      "Disclose the material cyber incident.": "Publiez l'incident cyber important.",
       "Compliance map and security checklist": "Carte de conformité et liste de sécurité",
       "Industry": "Secteur",
       "Regions": "Régions",
@@ -2279,7 +2662,6 @@
       "May apply if:": "Peut s'appliquer si :",
       "Dates": "Dates",
       "Dates:": "Dates :",
-      "Official source": "Source officielle",
       "Security checklist for every business": "Liste de sécurité pour toute entreprise",
       "Where to watch for vulnerabilities": "Où surveiller les vulnérabilités",
       "Where to watch for vulnerabilities:": "Où surveiller les vulnérabilités :",
@@ -2550,6 +2932,68 @@
       "Train staff on phishing and safe data handling.": "Schule Mitarbeitende zu Phishing und sicherem Umgang mit Daten.",
       "Get a penetration test at least once a year and after big changes.": "Lass mindestens einmal im Jahr und nach großen Änderungen einen Penetrationstest machen.",
       "Keep policies, a risk register and evidence ready for audits.": "Halte Richtlinien, ein Risikoregister und Nachweise für Audits bereit.",
+      "Reporting deadline": "Meldefrist",
+      "from": "ab",
+      "Had a breach or cyber incident?": "Datenpanne oder Cybervorfall?",
+      "Had a breach?": "Datenpanne?",
+      "Enter when you found out. Haq counts who you must tell, and by when, soonest first.": "Gib an, wann du davon erfahren hast. Haq rechnet aus, wen du bis wann informieren musst, das Dringendste zuerst.",
+      "When did you find out?": "Wann hast du davon erfahren?",
+      "Just now": "Gerade eben",
+      "For a company in {home}": "Für ein Unternehmen in {home}",
+      ", with clients in {list}": ", mit Kunden in {list}",
+      ", any industry": ", jede Branche",
+      "Change": "Ändern",
+      "Only if you are in: {list}": "Nur wenn du hier tätig bist: {list}",
+      "{t} left": "Noch {t}",
+      "Overdue by {t}": "{t} überfällig",
+      "Without delay": "Unverzüglich",
+      "Now": "Jetzt",
+      "Starts {d}": "Ab {d}",
+      "Some deadlines have passed.": "Einige Fristen sind abgelaufen.",
+      "Report as soon as you can and say why it is late. Late is better than never.": "Melde es so schnell wie möglich und erkläre die Verspätung. Besser spät als nie.",
+      "Then, when the next clock starts": "Danach, wenn die nächste Frist beginnt",
+      "Add to my calendar": "Zu meinem Kalender hinzufügen",
+      "Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.": "Die Zeiten gelten in der Zeitzone dieses Handys. Manche Fristen beginnen erst später, etwa wenn der Vorfall als schwer eingestuft wird; prüfe jedes Gesetz.",
+      "Official source": "Amtliche Quelle",
+      "CERT-In": "CERT-In",
+      "RBI": "RBI",
+      "SEBI and CERT-In": "SEBI und CERT-In",
+      "Department of Telecommunications": "Telekommunikationsministerium (DoT)",
+      "Affected people and the Data Protection Board": "Betroffene und das Data Protection Board",
+      "Data Protection Board": "Data Protection Board",
+      "Your data protection authority": "Deine Datenschutzbehörde",
+      "Affected people": "Betroffene",
+      "Your CSIRT or authority": "Dein CSIRT oder deine Behörde",
+      "ENISA's single reporting platform": "Die zentrale Meldeplattform der ENISA",
+      "Your financial supervisor": "Deine Finanzaufsicht",
+      "The ICO": "Das ICO",
+      "Your regulator": "Deine Aufsichtsbehörde",
+      "HHS": "Das HHS",
+      "The SEC (Form 8-K, Item 1.05)": "Die SEC (Formular 8-K, Punkt 1.05)",
+      "Report the cyber incident, if it is a listed type.": "Melde den Vorfall, wenn er zu den gelisteten Arten gehört.",
+      "Report the cyber incident.": "Melde den Cybervorfall.",
+      "Report the security incident.": "Melde den Sicherheitsvorfall.",
+      "Tell them about the personal data breach, without delay.": "Informiere sie unverzüglich über die Datenpanne.",
+      "Send the detailed report, unless the Board gives more time.": "Schicke den ausführlichen Bericht, außer das Board gibt mehr Zeit.",
+      "Report the personal data breach, unless it is unlikely to put people at risk.": "Melde die Datenpanne, außer sie bringt Menschen voraussichtlich nicht in Gefahr.",
+      "Tell them without undue delay if the risk to them is high.": "Informiere sie unverzüglich, wenn das Risiko für sie hoch ist.",
+      "Send an early warning of a significant incident.": "Schicke eine Frühwarnung zu einem erheblichen Vorfall.",
+      "Send the incident notification.": "Schicke die Meldung zum Vorfall.",
+      "One month after the notification": "Einen Monat nach der Meldung",
+      "Send the final report.": "Schicke den Abschlussbericht.",
+      "Send an early warning of an actively exploited vulnerability or severe incident.": "Schicke eine Frühwarnung zu einer aktiv ausgenutzten Schwachstelle oder einem schweren Vorfall.",
+      "Send the notification.": "Schicke die Meldung.",
+      "14 days after a fix is available, or one month for a severe incident": "14 Tage nachdem ein Fix verfügbar ist, oder einen Monat bei einem schweren Vorfall",
+      "Send the initial notification of a major incident: within 4 hours of classifying it as major, and no later than 24 hours after you found out.": "Schicke die Erstmeldung eines schweren Vorfalls: innerhalb von 4 Stunden nach der Einstufung als schwer und spätestens 24 Stunden, nachdem du davon erfahren hast.",
+      "72 hours after the initial notification": "72 Stunden nach der Erstmeldung",
+      "Send the intermediate report.": "Schicke den Zwischenbericht.",
+      "One month after the intermediate report": "Einen Monat nach dem Zwischenbericht",
+      "Report an incident with a significant impact on your service.": "Melde einen Vorfall mit erheblichen Folgen für deinen Dienst.",
+      "Notify them without unreasonable delay, and no later than 60 days after discovery.": "Benachrichtige sie ohne unangemessene Verzögerung und spätestens 60 Tage nach der Entdeckung.",
+      "Within 60 days if 500 or more people are affected; smaller breaches once a year": "Innerhalb von 60 Tagen bei 500 oder mehr Betroffenen; kleinere Pannen einmal im Jahr",
+      "Report the breach.": "Melde die Datenpanne.",
+      "Four business days after you decide the incident is material": "Vier Geschäftstage nachdem du den Vorfall als wesentlich eingestuft hast",
+      "Disclose the material cyber incident.": "Lege den wesentlichen Cybervorfall offen.",
       "Compliance map and security checklist": "Compliance-Landkarte und Sicherheits-Checkliste",
       "Industry": "Branche",
       "Regions": "Regionen",
@@ -2561,7 +3005,6 @@
       "May apply if:": "Könnte gelten, wenn:",
       "Dates": "Termine",
       "Dates:": "Termine:",
-      "Official source": "Amtliche Quelle",
       "Security checklist for every business": "Sicherheits-Checkliste für jedes Unternehmen",
       "Where to watch for vulnerabilities": "Wo du Schwachstellen beobachtest",
       "Where to watch for vulnerabilities:": "Wo du Schwachstellen beobachtest:",

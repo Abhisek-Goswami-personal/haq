@@ -336,7 +336,7 @@ function renderSummary() {
   const yes = pack.questions.filter((q) => answers()[q.id]).map((q) => q.text);
   const row = (k, v, n) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd><button type="button" class="edit" data-edit="${n}" aria-label="${esc(t("Edit"))}: ${esc(k)}">${esc(t("Edit"))}</button></div>` : "");
   $("summary").innerHTML = `<dl>
-    ${row("Where", place() === "app" ? (plat ? plat.short_name : $("app-name").value || "Another app or website") + (plat?.services ? ` (${plat.services[service()]?.label})` : "") : "In person", 1)}
+    ${row("Where", place() === "app" ? (plat ? plat.short_name : $("app-name").value || "Another app or website") + (plat?.services ? ` · ${t(plat.services[service()]?.label || "")}` : "") : "In person", 1)}
     ${row("Location", [[$("d-place").value, $("d-city").value].filter(Boolean).join(", "), coords && locationText(coords)].filter(Boolean).join(" · "), 1)}
     ${row("What happened", typeLabels.join(", "), 2)}
     ${row("The person is", affectedText(t), 3)}

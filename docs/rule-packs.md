@@ -39,6 +39,29 @@ The **`proof`** list drives the checklist and the shield on Report. Each item:
 
 The shield fills with the share of shown items that are ticked, by the person or by `auto`: under a third is **Needs more proof**, under two thirds **Getting stronger**, then **Strong**. Missing screenshots for online harm keep it at **Getting stronger** at most, because the red note says the case needs them. It never blocks sending.
 
+### Reporting deadlines (Compliance map)
+
+Map entries may carry **`deadlines`**: who must be told after an incident, and by when. They drive the reporting clock at the top of Compliance and appear in the downloaded checklist.
+
+```json
+"deadlines": [
+  {"hours": 6, "to": "CERT-In", "do": "Report the cyber incident, if it is a listed type."},
+  {"now": true, "to": "Affected people", "do": "Tell them without undue delay if the risk to them is high."},
+  {"after": "One month after the notification", "to": "Your CSIRT or authority", "do": "Send the final report."},
+  {"hours": 72, "to": "Data Protection Board", "do": "Send the detailed report.", "from": "2027-05-13"}
+]
+```
+
+| Field | Meaning |
+| --- | --- |
+| `hours` or `days` | Counted from when the business found out. |
+| `now` | Without delay; shown first. |
+| `after` | The clock starts at a later step; shown apart, without a time. |
+| `to`, `do` | Who to tell, and what to send. Both need all six languages. |
+| `from` | The duty starts on this date; before it, the row is greyed. |
+
+Write them in `DEADLINES` in `scripts/make_map_pack.py`, translations in `scripts/map_i18n.py` (`UI`) and `scripts/map_i18n_eu.py`. `tests/test_map.mjs` checks the order, the 6-hour CERT-In clock, the DPDP start date and the calendar file.
+
 ### Documents and auditor evidence
 
 Schemes in `packs/benefits/india.json` list `docs`; Schemes shows them as **The office will ask for:** with a tick per document (kept on the device, `haq.draft.docs`). Compliance map entries may carry **`evidence`**: what an auditor or regulator will ask to see. It is shown on the card and in the downloaded checklist, and needs all six languages (`EVIDENCE` in `scripts/map_i18n.py`, `TEXT` in `scripts/map_i18n_eu.py`).

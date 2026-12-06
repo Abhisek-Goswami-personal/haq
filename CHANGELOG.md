@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 (2026-12-06)
+
+- **Reporting clock.** Compliance opens with *Had a breach or cyber incident?* Enter when you found out, or tap **Just now**, and Haq lists who to tell and by when, soonest first, with a live countdown: CERT-In, RBI, SEBI and DoT (6 hours), NIS2 and the Cyber Resilience Act (24 and 72 hours), DORA (24 hours), the GDPR, the UK GDPR and UK NIS (72 hours), HIPAA (60 days). Deadlines that share a time are grouped; overdue ones turn red with a note to report anyway. Clocks that start later (a DORA classification, an SEC materiality decision, final reports) are listed apart, and duties not yet in force, like the DPDP Act's breach reporting from 13 May 2027, are shown greyed with their start date. It uses the map's region and industry choices; with no industry picked, sector rules carry an *Only if you are in* tag. **Add to my calendar** saves every deadline with a one-hour reminder as a calendar file made on the device. The deadlines live in the map pack (`deadlines`), each with its official source, and are in the downloaded checklist.
+- **Haq for the world.** Report and Schemes carry an *India now · worldwide soon* label, with a link to the new roadmap. Haq 2.0, planned for January 2027 (tentative), brings Report, Schemes and Compliance to people worldwide.
+- **Roadmap and What's new** on the website, both editable in the CMS, with a Request a feature card.
+- **How Haq works, in 3 steps:** the arrows now sit centred in the gap, level with the step numbers.
+- **Faster translation:** page changes are translated in one batched pass.
+- **Review:** the app's service reads "Uber · Rides: I was the rider (…)" instead of brackets inside brackets.
+
 ## 1.1.0 (2026-12-06)
 
 - **Proof that makes your case stronger.** Report now shows a proof checklist that follows what happened: screenshots with the date and profile, the link, the order or ride ID, your in-app ticket, the exact words of a threat, injury photos, a medical report, the child's age, witnesses, CCTV. Items tick themselves when you add the file or detail, or you tick "I have this". If you haven't reported in the app yet, Haq asks and shows that app's own steps.

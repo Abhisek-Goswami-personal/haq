@@ -88,6 +88,7 @@ export function mapMarkdown(pack, { industries = [], regions = [], home = "", cl
       if (home) out.push(`- **${tr(whyFor(it, home) === "home" ? "Where your company is" : "Where your clients are")}**`);
       if (it.dates) out.push(`- **${tr("Dates")}:** ${tr(it.dates)}`);
       if (it.evidence) out.push(`- **${tr("An auditor will ask for")}:** ${tr(it.evidence)}`);
+      for (const d of it.deadlines || []) out.push(`- **${tr("Reporting deadline")}:** ${d.now ? tr("Without delay") : d.hours ? `${d.hours} h` : d.days ? `${d.days} d` : tr(d.after)}: ${tr(d.to)}. ${tr(d.do)}${d.from ? ` (${tr("from")} ${d.from})` : ""}`);
       out.push(`- **${tr("Official source")}:** ${it.source}`, "");
     }
   };
@@ -101,4 +102,45 @@ export function mapMarkdown(pack, { industries = [], regions = [], home = "", cl
   });
   out.push(`${tr("Where to watch for vulnerabilities")}:`, "", ...pack.checklist_sources.map((u) => `- ${u}`), "");
   return out.join("\n");
+}
+
+// Reporting clock: the deadlines of the listed laws, counted from when the
+// business found out ("aware", a Date). Timed steps come first, soonest
+// first; steps whose clock starts later follow, in law order. A duty that
+// starts in the future ("from") is kept but marked, never counted as due.
+export function clockFor(items, aware) {
+  const timed = [], later = [];
+  for (const it of items) {
+    (it.deadlines || []).forEach((d, i) => {
+      const row = { law: it.name, id: it.id, source: it.source, to: d.to, do: d.do, order: i, onlyIf: it.onlyIf,
+        notYet: d.from && aware < new Date(`${d.from}T00:00:00`) ? d.from : null };
+      if (d.now) timed.push({ ...row, due: aware, now: true });
+      else if (d.hours || d.days) timed.push({ ...row, due: new Date(aware.getTime() + (d.hours || d.days * 24) * 3600e3), span: d.hours ? `${d.hours} h` : `${d.days} d` });
+      else later.push({ ...row, after: d.after });
+    });
+  }
+  timed.sort((a, b) => (a.notYet ? 1 : 0) - (b.notYet ? 1 : 0) || a.due - b.due || (a.now ? -1 : 0));
+  return { timed, later };
+}
+
+// Calendar file (.ics) with one event per timed deadline, so the clock can
+// live in the person's own calendar. Built on the device, nothing is sent.
+export function clockIcs(rows, stamp = new Date()) {
+  const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const fold = (s) => String(s).replace(/[\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+  const ev = rows.filter((r) => !r.notYet).map((r, i) => [
+    "BEGIN:VEVENT", `UID:haq-${r.id}-${r.order}-${z(r.due)}@haq`, `DTSTAMP:${z(stamp)}`, `DTSTART:${z(r.due)}`, `DTEND:${z(new Date(r.due.getTime() + 15 * 60e3))}`,
+    `SUMMARY:${fold(`Deadline: ${r.to}`)}`, `DESCRIPTION:${fold(`${r.do} (${r.law}) Source: ${r.source}. Legal information, not legal advice.`)}`,
+    "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", `DESCRIPTION:${fold(`1 hour left: ${r.to}`)}`, "END:VALARM", "END:VEVENT"].join("\r\n"));
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Haq//Reporting clock//EN", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR", ""].join("\r\n");
+}
+
+// Laws with reporting deadlines for the chosen regions. With industries
+// chosen, only those that fit; with none, every one, and sector-only laws
+// carry the industries they are for, so the person can tell at a glance.
+export function clockItems(pack, industries = [], regions = []) {
+  const label = (id) => (pack.industries.find((i) => i.id === id) || { label: id }).label;
+  return mapFor(pack, industries.length ? industries : pack.industries.map((i) => i.id), regions).laws
+    .filter((it) => it.deadlines)
+    .map((it) => (industries.length || it.industries.includes("all") ? it : { ...it, onlyIf: it.industries.map(label) }));
 }

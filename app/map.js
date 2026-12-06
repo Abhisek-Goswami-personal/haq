@@ -1,7 +1,7 @@
 // Check tab: compliance map. Pick industries and regions; Haq lists laws and
 // standards that may apply, each with its official source, and a security
 // checklist to tick and download. Runs on the device; ticks stay on this phone.
-import { guessHome, mapFor, mapMarkdown, notesFor, regionsFor, whyFor } from "./map-engine.js";
+import { clockFor, clockIcs, clockItems, guessHome, mapFor, mapMarkdown, notesFor, regionsFor, whyFor } from "./map-engine.js";
 import { loadPack } from "./common.js";
 import { addDictionary, t } from "./i18n.js";
 
@@ -15,6 +15,14 @@ const store = {
   set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode: ticks last for this visit */ } },
 };
 const chosen = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+const AWARE = "haq.map.aware";
+const localInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
+const when = (d) => d.toLocaleString(document.documentElement.lang || undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function left(ms) {
+  const m = Math.round(Math.abs(ms) / 60e3), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  const span = d ? `${d} d ${h} h` : h ? `${h} h ${mm} min` : `${mm} min`;
+  return ms >= 0 ? t("{t} left", pack.i18n).replace("{t}", span) : t("Overdue by {t}", pack.i18n).replace("{t}", span);
+}
 const STATUS = { "in-force": "In force", phased: "Coming in stages", proposed: "Proposed, not final" };
 
 async function init() {
@@ -49,6 +57,16 @@ async function init() {
     count();
   });
   addEventListener("haq:lang", () => { scope(); if (!$("m-results").hidden) run(false); });
+  // Reporting clock: the time is kept for this visit only.
+  try { const a = sessionStorage.getItem(AWARE); if (a) $("m-aware").value = a; } catch { /* private mode */ }
+  $("m-aware").addEventListener("input", () => { try { sessionStorage.setItem(AWARE, $("m-aware").value); } catch { /* fine */ } clock(); });
+  $("m-now").addEventListener("click", () => { $("m-aware").value = localInput(new Date()); $("m-aware").dispatchEvent(new Event("input")); });
+  $("m-clock-list").addEventListener("click", (e) => { if (e.target.closest("#m-ics")) ics(); });
+  setInterval(() => $("m-aware").value && clock(), 30e3);
+  $("m-home").addEventListener("change", clock);
+  $("m-cli").addEventListener("change", clock);
+  $("m-ind").addEventListener("change", clock);
+  clock();
   fromLink();
   addEventListener("hashchange", fromLink);
 }
@@ -131,8 +149,53 @@ function run(scroll) {
   $("m-check").innerHTML = pack.checklist.map((g, gi) => `<fieldset class="map-check"><legend>${esc(g.title)}</legend>${g.items.map((x, xi) => `<label class="check"><input type="checkbox" data-tick="${gi}.${xi}"${ticks.has(`${gi}.${xi}`) ? " checked" : ""}> <span>${esc(x)}</span></label>`).join("")}</fieldset>`).join("") +
     `<p class="small">Where to watch for vulnerabilities: ${pack.checklist_sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="notranslate">${esc(new URL(u).hostname.replace(/^www\./, ""))}</a>`).join(" · ")}</p>`;
   count();
+  clock();
   $("m-results").hidden = false;
   if (scroll) $("m-res-h").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function clock() {
+  const box = $("m-clock-list"), v = $("m-aware").value, ind = chosen("m-ind"), hm = home(), away = clients();
+  const shown = clockItems(pack, ind, regionsFor(hm, away));
+  const name = (id) => t((pack.regions.find((r) => r.id === id) || { label: id }).label, pack.i18n);
+  $("m-clock-for").innerHTML = `${esc(t("For a company in {home}", pack.i18n).replace("{home}", name(hm)))}${away.length ? esc(t(", with clients in {list}", pack.i18n).replace("{list}", away.map(name).join(", "))) : ""}${ind.length ? "" : esc(t(", any industry", pack.i18n))}. <a href="#map">${esc(t("Change", pack.i18n))}</a>`;
+  if (!v) { box.innerHTML = ""; return; }
+  const aware = new Date(v), now = Date.now();
+  if (isNaN(aware)) { box.innerHTML = ""; return; }
+  const { timed, later } = clockFor(shown, aware);
+  const only = (x) => (x.onlyIf ? ` <span class="ck-only">${esc(t("Only if you are in: {list}", pack.i18n).replace("{list}", x.onlyIf.map((l) => t(l, pack.i18n)).join(", ")))}</span>` : "");
+  const src = (r) => `<span class="ck-law">${esc(r.law)}</span> · <a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(t("Official source", pack.i18n))}</a>`;
+  // One stop on the timeline per deadline; every body due then sits under it.
+  const tone = (r) => (r.notYet ? "notyet" : r.now ? "now" : r.due - now < 0 ? "late" : r.due - now < 6 * 3600e3 ? "soon" : "ok");
+  const stops = [];
+  for (const r of timed.filter((x) => !x.notYet)) {
+    const key = r.now ? "now" : String(+r.due), last = stops[stops.length - 1];
+    if (last && last.key === key) last.rows.push(r); else stops.push({ key, rows: [r], first: r });
+  }
+  const notYet = timed.filter((x) => x.notYet);
+  const stop = (st) => {
+    const r = st.first, ms = r.due - now;
+    const chip = r.now ? t("Without delay", pack.i18n) : left(ms);
+    return `<li class="ck-row ${tone(r)}">
+      <div class="ck-time"><b>${esc(r.now ? t("Now", pack.i18n) : r.span)}</b><span>${esc(when(r.due))}</span><span class="ck-left">${esc(chip)}</span></div>
+      <div class="ck-body">${st.rows.map((x) => `<div class="ck-item"><p class="ck-to"><b>${esc(t(x.to, pack.i18n))}</b>${only(x)}</p><p>${esc(t(x.do, pack.i18n))}</p><p class="small muted">${src(x)}</p></div>`).join("")}</div></li>`;
+  };
+  const late = timed.filter((r) => !r.notYet && !r.now && r.due < now).length;
+  box.innerHTML = `${late ? `<p class="callout red"><b>${esc(t("Some deadlines have passed.", pack.i18n))}</b> ${esc(t("Report as soon as you can and say why it is late. Late is better than never.", pack.i18n))}</p>` : ""}
+    <ol class="ck-list">${stops.map(stop).join("")}</ol>
+    ${notYet.length ? `<p class="ck-notyet small"><b>${esc(t("Starts {d}", pack.i18n).replace("{d}", new Date(notYet[0].notYet).toLocaleDateString(document.documentElement.lang || undefined, { day: "numeric", month: "long", year: "numeric" })))}:</b> ${notYet.map((x) => `${esc(t(x.to, pack.i18n))}: ${esc(t(x.do, pack.i18n))}`).join(" ")} <span class="muted">${src(notYet[0])}</span></p>` : ""}
+    ${later.length ? `<h4 class="ck-then">${esc(t("Then, when the next clock starts", pack.i18n))}</h4><ul class="ck-later">${later.map((r) => `<li><b>${esc(t(r.after, pack.i18n))}:</b> ${esc(t(r.to, pack.i18n))}.${only(r)} ${esc(t(r.do, pack.i18n))} <span class="small muted">${src(r)}</span></li>`).join("")}</ul>` : ""}
+    <div class="row ck-act"><button type="button" class="btn ghost small" id="m-ics">${esc(t("Add to my calendar", pack.i18n))}</button>
+    <span class="small muted">${esc(t("Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.", pack.i18n))}</span></div>`;
+}
+
+function ics() {
+  const v = $("m-aware").value; if (!v) return;
+  const { timed } = clockFor(clockItems(pack, chosen("m-ind"), regionsFor(home(), clients())), new Date(v));
+  const url = URL.createObjectURL(new Blob([clockIcs(timed)], { type: "text/calendar" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: "haq-reporting-deadlines.ics" });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function count() {

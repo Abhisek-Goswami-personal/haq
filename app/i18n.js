@@ -32,18 +32,18 @@ const STRINGS = {
     "eb.cases.text": "हर नमूना मामला नियमों का एक अलग हिस्सा दिखाने के लिए चुना गया है: आमने-सामने या किसी ऐप पर (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), दुर्व्यवहार का प्रकार (यौन, शारीरिक, ज़ुबानी, ऑनलाइन), और किसके साथ हुआ (महिला, पुरुष, बच्चा, ट्रांसजेंडर व्यक्ति, LGBTQ+ जोड़ा, बुज़ुर्ग, डिलीवरी पार्टनर, घर पर सेवा देने वाली पेशेवर)। साथ में ये हक़ के लगभग हर कानून और शिकायत की लगभग हर जगह को कवर करते हैं। ये काल्पनिक मामले हैं, असली नहीं।",
     "eb.cases.about": "इन नमूना मामलों को कैसे चुना गया?",
     "hero.langs": "6 भाषाएँ, ऑफ़लाइन",
-    "launch.tag": "1.1.0 में नया",
-    "launch.h": "हक़ 1.1.0 आ गया है",
-    "launch.short": "छह भाषाएँ, आपका मामला मज़बूत करने वाले सबूत, और दुनिया भर के कारोबार के लिए अनुपालन।",
-    "launch.b1": "छह भाषाएँ:",
-    "launch.t1": "अंग्रेज़ी, हिन्दी, बांग्ला, स्पेनिश, फ़्रेंच और जर्मन, सब ऑफ़लाइन",
-    "launch.b2": "मज़बूत मामला:",
-    "launch.t2": "जो हुआ उसके लिए सबूतों की सूची, और हर कानून को क्या चाहिए",
-    "launch.b3": "हर जगह के कारोबार:",
-    "launch.t3": "आपकी कंपनी और आपके ग्राहकों के देशों के कानून, नमूना कारोबारों के साथ",
-    "launch.b4": "कुछ नहीं खोता:",
-    "launch.t4": "विज़िट के दौरान जवाब सुरक्षित रहते हैं, और भेजने से पहले आप कोई भी पंक्ति बदल सकते हैं",
-    "launch.sos": "SOS आज़माएँ",
+    "launch.tag": "1.1.1 में नया",
+    "launch.h": "हक़ 1.1.1 आ गया है",
+    "launch.short": "रिपोर्टिंग घड़ी, डिजिटल FIR, आपका मामला मज़बूत करने वाले सबूत, और छह भाषाएँ।",
+    "launch.b1": "रिपोर्टिंग घड़ी:",
+    "launch.t1": "डेटा लीक हुआ? देखें किसे बताना है और कब तक, और अपने कैलेंडर में जोड़ें",
+    "launch.b2": "डिजिटल FIR:",
+    "launch.t2": "ज़ीरो FIR या FIR फ़ॉर्म प्रिंट के लिए तैयार, या ऑनलाइन रिपोर्ट करें (e-FIR) और 3 दिन में हस्ताक्षर करें",
+    "launch.b3": "मज़बूत मामला:",
+    "launch.t3": "सबूतों की सूची, सबूत जोड़ने पर भरती ढाल, और हर कानून को क्या चाहिए",
+    "launch.b4": "छह भाषाएँ:",
+    "launch.t4": "सब ऑफ़लाइन। रिपोर्ट और योजनाएँ हक़ 2.0 में दुनिया भर में आएँगी, जनवरी 2027 के लिए योजना",
+    "launch.sos": "घड़ी आज़माएँ",
     "launch.notes": "रिलीज़ नोट्स",
     "paths.short.report": "लागू हो सकने वाले कानून, कहाँ जाएँ, तैयार शिकायतें",
     "paths.short.benefits": "पेंशन, बीमा, इलाज, छात्रवृत्ति",
@@ -333,18 +333,18 @@ const STRINGS = {
     "eb.cases.text": "প্রতিটি নমুনা ঘটনা নিয়মের আলাদা একটি দিক দেখানোর জন্য বাছা হয়েছে: সামনাসামনি বা কোনও অ্যাপে (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), হয়রানির ধরন (যৌন, শারীরিক, মৌখিক, অনলাইন), আর কার সঙ্গে ঘটেছে (মহিলা, পুরুষ, শিশু, ট্রান্সজেন্ডার ব্যক্তি, LGBTQ+ যুগল, বয়স্ক মানুষ, ডেলিভারি পার্টনার, বাড়িতে পরিষেবা দেওয়া পেশাদার)। সব মিলিয়ে এগুলি হক-এর প্রায় প্রতিটি আইন আর অভিযোগের প্রায় প্রতিটি জায়গা দেখায়। এগুলি কাল্পনিক ঘটনা, আসল নয়।",
     "eb.cases.about": "এই নমুনা ঘটনাগুলি কীভাবে বাছা হয়েছে?",
     "hero.langs": "৬টি ভাষা, অফলাইনে",
-    "launch.tag": "1.1.0-এ নতুন",
-    "launch.h": "হক 1.1.0 এসে গেছে",
-    "launch.short": "ছয়টি ভাষা, মামলা জোরালো করার প্রমাণ, আর সব জায়গার ব্যবসার জন্য কমপ্লায়েন্স।",
-    "launch.b1": "ছয়টি ভাষা:",
-    "launch.t1": "ইংরেজি, হিন্দি, বাংলা, স্প্যানিশ, ফরাসি আর জার্মান, সবই অফলাইনে",
-    "launch.b2": "জোরালো মামলা:",
-    "launch.t2": "যা হয়েছে তার জন্য প্রমাণের তালিকা, আর প্রতিটি আইনের কী দরকার",
-    "launch.b3": "সব জায়গার ব্যবসা:",
-    "launch.t3": "আপনার কোম্পানি আর ক্লায়েন্টদের দেশের আইন, নমুনা ব্যবসাসহ",
-    "launch.b4": "কিছুই হারায় না:",
-    "launch.t4": "ভিজিটের সময় উত্তর রাখা থাকে, আর পাঠানোর আগে যে কোনও লাইন বদলাতে পারেন",
-    "launch.sos": "SOS চেষ্টা করুন",
+    "launch.tag": "1.1.1-এ নতুন",
+    "launch.h": "হক 1.1.1 এসে গেছে",
+    "launch.short": "রিপোর্টিং ঘড়ি, ডিজিটাল FIR, মামলা জোরালো করার প্রমাণ, আর ছয়টি ভাষা।",
+    "launch.b1": "রিপোর্টিং ঘড়ি:",
+    "launch.t1": "ডেটা ফাঁস হয়েছে? দেখুন কাকে জানাতে হবে আর কবের মধ্যে, আর ক্যালেন্ডারে যোগ করুন",
+    "launch.b2": "ডিজিটাল FIR:",
+    "launch.t2": "জিরো FIR বা FIR ফর্ম প্রিন্টের জন্য তৈরি, বা অনলাইনে জানান (e-FIR) আর ৩ দিনের মধ্যে সই করুন",
+    "launch.b3": "জোরালো মামলা:",
+    "launch.t3": "প্রমাণের তালিকা, প্রমাণ যোগ করলে ভরে ওঠা ঢাল, আর প্রতিটি আইনের কী দরকার",
+    "launch.b4": "ছয়টি ভাষা:",
+    "launch.t4": "সবই অফলাইনে। রিপোর্ট আর প্রকল্প হক 2.0-তে সারা বিশ্বে আসবে, জানুয়ারি ২০২৭-এর পরিকল্পনা",
+    "launch.sos": "ঘড়ি চালিয়ে দেখুন",
     "launch.notes": "রিলিজ নোট",
     "paths.short.report": "প্রযোজ্য হতে পারে এমন আইন, কোথায় যাবেন, তৈরি অভিযোগ",
     "paths.short.benefits": "পেনশন, বিমা, চিকিৎসা, স্কলারশিপ",
@@ -747,12 +747,23 @@ let watching = false;
 function watchPage() {
   if (watching || typeof MutationObserver === "undefined") return;
   watching = true;
-  new MutationObserver((list) => {
-    const lang = store.get("lang", "en");
+  // Changes are batched: a results page that adds hundreds of nodes is
+  // translated in one pass, and a node inside another queued node is skipped.
+  let queue = null;
+  const flush = () => {
+    const lang = store.get("lang", "en"), nodes = [...queue];
+    queue = null;
     if (translating || lang === "en") return;
+    for (const n of nodes) if (n.isConnected && !nodes.some((o) => o !== n && o.contains?.(n))) translatePage(n, lang);
+  };
+  new MutationObserver((list) => {
+    if (translating) return;
     for (const m of list) {
-      if (m.type === "attributes") { const a = m.attributeName; const k = `tr${a.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`; if (m.target.getAttribute(a) !== m.target.dataset[k]) translatePage(m.target, lang); continue; }
-      for (const n of m.addedNodes) translatePage(n, lang);
+      if (m.type === "attributes") { const a = m.attributeName; const k = `tr${a.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`; if (m.target.getAttribute(a) === m.target.dataset[k]) continue; }
+      const add = m.type === "attributes" ? [m.target] : m.addedNodes;
+      if (!add.length) continue;
+      if (!queue) { queue = new Set(); queueMicrotask(flush); }
+      for (const n of add) queue.add(n);
     }
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title"] });
 }

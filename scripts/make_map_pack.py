@@ -391,6 +391,44 @@ for _it in I:
     if _it["id"] in EVIDENCE:
         _it["evidence"] = EVIDENCE[_it["id"]]
 
+# Reporting deadlines after an incident, for the reporting clock. "hours" or
+# "days" count from when the business found out; "after" is a step whose
+# clock starts later (a classification, a decision, an earlier report), shown
+# without a time. "now" means without delay. "from" is when the duty starts.
+DEADLINES = {
+    "in-certin": [{"hours": 6, "to": "CERT-In", "do": "Report the cyber incident, if it is a listed type."}],
+    "in-rbi-it": [{"hours": 6, "to": "RBI", "do": "Report the cyber incident."}],
+    "in-sebi-cscrf": [{"hours": 6, "to": "SEBI and CERT-In", "do": "Report the cyber incident."}],
+    "in-telecom": [{"hours": 6, "to": "Department of Telecommunications", "do": "Report the security incident."}],
+    "in-dpdp": [
+        {"now": True, "to": "Affected people and the Data Protection Board", "do": "Tell them about the personal data breach, without delay.", "from": "2027-05-13"},
+        {"hours": 72, "to": "Data Protection Board", "do": "Send the detailed report, unless the Board gives more time.", "from": "2027-05-13"}],
+    "eu-gdpr": [
+        {"hours": 72, "to": "Your data protection authority", "do": "Report the personal data breach, unless it is unlikely to put people at risk."},
+        {"now": True, "to": "Affected people", "do": "Tell them without undue delay if the risk to them is high."}],
+    "eu-nis2": [
+        {"hours": 24, "to": "Your CSIRT or authority", "do": "Send an early warning of a significant incident."},
+        {"hours": 72, "to": "Your CSIRT or authority", "do": "Send the incident notification."},
+        {"after": "One month after the notification", "to": "Your CSIRT or authority", "do": "Send the final report."}],
+    "eu-cra": [
+        {"hours": 24, "to": "ENISA's single reporting platform", "do": "Send an early warning of an actively exploited vulnerability or severe incident."},
+        {"hours": 72, "to": "ENISA's single reporting platform", "do": "Send the notification."},
+        {"after": "14 days after a fix is available, or one month for a severe incident", "to": "ENISA's single reporting platform", "do": "Send the final report."}],
+    "eu-dora": [
+        {"hours": 24, "to": "Your financial supervisor", "do": "Send the initial notification of a major incident: within 4 hours of classifying it as major, and no later than 24 hours after you found out."},
+        {"after": "72 hours after the initial notification", "to": "Your financial supervisor", "do": "Send the intermediate report."},
+        {"after": "One month after the intermediate report", "to": "Your financial supervisor", "do": "Send the final report."}],
+    "uk-gdpr": [{"hours": 72, "to": "The ICO", "do": "Report the personal data breach, unless it is unlikely to put people at risk."}],
+    "uk-nis": [{"hours": 72, "to": "Your regulator", "do": "Report an incident with a significant impact on your service."}],
+    "us-hipaa": [
+        {"days": 60, "to": "Affected people", "do": "Notify them without unreasonable delay, and no later than 60 days after discovery."},
+        {"after": "Within 60 days if 500 or more people are affected; smaller breaches once a year", "to": "HHS", "do": "Report the breach."}],
+    "us-sec-cyber": [{"after": "Four business days after you decide the incident is material", "to": "The SEC (Form 8-K, Item 1.05)", "do": "Disclose the material cyber incident."}],
+}
+for _it in I:
+    if _it["id"] in DEADLINES:
+        _it["deadlines"] = DEADLINES[_it["id"]]
+
 pack = {
     "id": "compliance-map",
     "name": "Compliance map: laws and standards by industry and region",
