@@ -1,7 +1,8 @@
 // "See how Haq works": an interactive walk-through on the home page, for all
 // three modules. It runs the real engines on real sample cases, so what it
 // shows is exactly what the module would show. Nothing is sent anywhere.
-import { buildReport, tokensFor, whoText, EXAMPLES } from "./report-engine.js";
+import { buildReport, tokensFor, whoText, matches, EXAMPLES } from "./report-engine.js";
+import { mapFor, regionsFor, clockItems, clockFor } from "./map-engine.js";
 import { matchSchemes } from "./benefits-engine.js";
 import { checkText } from "./engine.js";
 import { loadPack } from "./common.js";
@@ -18,15 +19,15 @@ const NOTICES = [
   { id: "app", label: "A fuller app notice", text: "Privacy notice. We collect your name, email address and phone number to create your account and send order updates, with your consent. You can withdraw consent at any time in Settings, as easily as you gave it. We keep your data for 3 years after your last order, then delete it. You can access, correct and erase your data, and nominate another person to use these rights. To raise a grievance, write to our grievance officer at privacy@example.app; we respond within 30 days. You may also complain to the Data Protection Board of India." },
 ];
 
-const data = { report: null, platforms: {}, benefits: null, dpdp: null };
+const data = { report: null, platforms: {}, benefits: null, dpdp: null, map: null };
 
 const MODULES = {
   report: {
     steps: [
       ["You answer a few questions", "Where it happened, what happened and who was affected. Every answer stays in your browser."],
       ["Haq reads its rule pack", "Your answers become simple tags. Haq compares them with published rules, after checking the pack's fingerprint."],
-      ["You see the laws and the route", "The laws that may apply, and where to go first, then next, with official deadlines."],
-      ["You check it and send it yourself", "Haq prepares the complaints. You read them, change anything, and send them from your own email, app or portal."],
+      ["You see the laws and the route", "The laws that may apply, what the police will want for each, and where to go first, then next."],
+      ["You build proof and send it yourself", "A checklist and a shield show what makes your case stronger. Complaints, the FIR form and e-FIR steps are ready, and you send them."],
     ],
     cases: () => ["uber-driver", "instagram-teen", "street-assault", "couple-attacked"].map((id) => ({ id, label: EXAMPLES.find((e) => e.id === id).label })),
     try: (id) => `report.html#example=${encodeURIComponent(id)}`,
@@ -46,13 +47,13 @@ const MODULES = {
   compliance: {
     steps: [
       ["You paste a privacy notice", "From your website or app. It's checked in your browser and never uploaded."],
-      ["Haq checks it rule by rule", "Against India's DPDP Act, one rule at a time, looking for the words that cover each one."],
-      ["You see what's covered and what's missing", "Each rule shows as covered, partly covered or missing, with the sentence that matched."],
-      ["You fix it", "Every gap comes with a fix tip. You can download the report, or run the same check automatically."],
+      ["Haq checks it rule by rule", "Each rule shows as covered, partly covered or missing, with the sentence that matched and a fix tip."],
+      ["You map the laws for your business", "Pick where your company and clients are. Haq lists the laws and standards that may apply, and what an auditor will ask for."],
+      ["Had a breach? The clock starts", "Enter when you found out. Haq shows who to tell and by when, soonest first, and adds every deadline to your calendar."],
     ],
     cases: () => NOTICES.map(({ id, label }) => ({ id, label })),
     try: () => "compliance.html",
-    tryLabel: "Check your own notice",
+    tryLabel: "Open Compliance",
   },
 };
 
@@ -67,6 +68,8 @@ async function init() {
     data.benefits = await loadPack("packs/benefits/india.json");
     addDictionary(data.benefits.i18n);
     data.dpdp = await loadPack("packs/compliance/dpdp.json");
+    data.map = await loadPack("packs/map/world.json");
+    addDictionary(data.map.i18n);
   } catch {
     box.hidden = true;
     return;
@@ -211,9 +214,12 @@ function reportBody(i) {
   }
   if (i === 2) {
     const dl = report.routes.find((r) => r.deadline);
-    return `<div class="how-cols"><div><h4>Laws that may apply</h4><ul class="how-list">${report.laws.slice(0, 5).map((l) => `<li><b>${esc(l.ref)}</b> ${esc(l.title)}</li>`).join("")}</ul>${report.laws.length > 5 ? `<p class="muted small">and ${report.laws.length - 5} more</p>` : ""}</div><div><h4>Your route, in order</h4><ol class="how-list">${report.routes.slice(0, 5).map((r) => `<li>${esc(r.title)}</li>`).join("")}</ol></div></div>${dl ? `<p class="muted small">Haq shows official deadlines too, for example: ${esc(dl.deadline)}</p>` : ""}`;
+    return `<div class="how-cols"><div><h4>Laws that may apply</h4><ul class="how-list">${report.laws.slice(0, 4).map((l) => `<li><b>${esc(l.ref)}</b> ${esc(l.title)}</li>`).join("")}</ul>${report.laws.length > 4 ? `<p class="muted small">and ${report.laws.length - 4} more</p>` : ""}${report.laws[0]?.needs ? `<p class="how-needs"><b>${esc(t("The police will want:"))}</b> ${esc(t(report.laws[0].needs))}</p>` : ""}</div><div><h4>Your route, in order</h4><ol class="how-list">${report.routes.slice(0, 5).map((r) => `<li>${esc(r.title)}</li>`).join("")}</ol></div></div>${dl ? `<p class="muted small">Haq shows official deadlines too, for example: ${esc(dl.deadline)}</p>` : ""}`;
   }
-  return `<ul class="how-list"><li>Complaints ready for ${esc(report.platformName ? `${report.platformName}, its grievance officer, ` : "")}the police and free legal aid.</li><li>You choose which laws to include, and whether you or a lawyer reviews it.</li><li>Emails open in your own email app; portals open for you to paste into. Or save it all as a PDF.</li></ul>${meter}`;
+  const tokens = tokensFor({ place: x.place, types: x.types, victims: x.victims, answers: x.answers, platform });
+  const proof = (pack.proof || []).filter((p) => !p.when || matches(p.when, tokens)).slice(0, 3);
+  return `<div class="how-cols"><div><h4 class="how-shield-h"><svg class="how-shield" viewBox="0 0 48 60" width="26" height="32" aria-hidden="true"><defs><clipPath id="hs-c"><path d="M24 2 44 9v18c0 14-9 25-20 31C13 52 4 41 4 27V9z"/></clipPath></defs><path d="M24 2 44 9v18c0 14-9 25-20 31C13 52 4 41 4 27V9z" class="s-bg"/><rect x="0" y="32" width="48" height="60" class="s-fill" clip-path="url(#hs-c)"/><path d="M24 2 44 9v18c0 14-9 25-20 31C13 52 4 41 4 27V9z" class="s-edge"/></svg> ${esc(t("Add this to make it stronger:"))}</h4><ul class="how-checks">${proof.map((p) => `<li>${esc(t(p.text))}</li>`).join("")}</ul></div>
+  <div><h4>${esc(t("Ready for you to send"))}</h4><ul class="how-list"><li>${esc(t("Complaints for the app, the police and free legal aid"))}</li><li><b>${esc(t("Digital FIR:"))}</b> ${esc(t("a Zero FIR or FIR form to print, or report online and sign within 3 days"))}</li></ul></div></div>`;
 }
 
 function benefitsBody(i) {
@@ -238,7 +244,8 @@ function benefitsBody(i) {
     return `${likely ? `<h4>You may be eligible</h4><ul class="how-list">${likely}</ul>` : ""}${check ? `<h4>Worth checking</h4><ul class="how-list">${check}</ul>` : ""}`;
   }
   const first = result.likely[0] || result.check[0];
-  return `${first ? `<p>For ${esc(first.scheme.name)}, keep ready:</p>${chips(first.scheme.documents || [])}` : ""}<ul class="how-list"><li>Apply on the official page that Haq links to.</li><li>Never pay an agent to register you for a free scheme.</li></ul>${meter}`;
+  const docs = first ? (first.scheme.documents || []).slice(0, 4) : [];
+  return `${first ? `<p><b>${esc(t("The office will ask for:"))}</b> ${esc(first.scheme.name)} <span class="ready">${docs.length ? `1 / ${docs.length} ${esc(t("ready"))}` : ""}</span></p><ul class="how-checks">${docs.map((d, k) => `<li class="${k === 0 ? "done" : ""}">${esc(t(typeof d === "string" ? d : d.text || d.name || ""))}</li>`).join("")}</ul>` : ""}<ul class="how-list"><li>Apply on the official page that Haq links to.</li><li>Never pay an agent to register you for a free scheme.</li></ul>${meter}`;
 }
 
 function complianceBody(i) {
@@ -246,21 +253,28 @@ function complianceBody(i) {
   const s = result.summary;
   if (i === 0) return `<blockquote class="how-quote">${esc(x.text)}</blockquote>`;
   if (i === 1) {
-    return `<ul class="how-rules">${result.rules.map((r) => `<li><span class="pill ${esc(r.status)}">${esc(r.status === "not-found" ? "not found" : r.status)}</span> ${esc(r.title)}</li>`).join("")}</ul>`;
-  }
-  if (i === 2) {
     const hit = result.rules.flatMap((r) => r.checks || []).find((c) => c.found && c.evidence);
-    return `<div class="how-score"><span class="pill covered">${s.covered} covered</span><span class="pill partly">${s.partly} partly</span><span class="pill missing">${s.missing} missing</span></div>${hit ? `<p class="muted small">Matched sentence, as evidence: “${esc(hit.evidence)}”</p>` : ""}`;
+    return `<div class="how-score"><span class="pill covered">${s.covered} covered</span><span class="pill partly">${s.partly} partly</span><span class="pill missing">${s.missing} missing</span></div><ul class="how-rules">${result.rules.slice(0, 5).map((r) => `<li><span class="pill ${esc(r.status)}">${esc(r.status === "not-found" ? "not found" : r.status)}</span> ${esc(r.title)}</li>`).join("")}</ul>${hit ? `<p class="muted small">Matched sentence, as evidence: “${esc(hit.evidence)}”</p>` : ""}`;
   }
-  const gaps = result.rules.filter((r) => r.status === "missing" || r.status === "partly").slice(0, 3);
-  return `${gaps.length ? `<h4>Fix tips</h4><ul class="how-list">${gaps.map((r) => `<li><b>${esc(r.title)}:</b> ${esc(r.fix)}</li>`).join("")}</ul>` : "<p>Every DPDP rule is covered. Nice work.</p>"}${meter}`;
+  const mp = data.map, reg = regionsFor("in", ["eu", "uk", "us"]);
+  if (i === 2) {
+    const laws = mapFor(mp, ["tech"], reg).laws;
+    const ev = laws.find((l) => l.evidence);
+    return `<p class="muted small">${esc(t("An Indian SaaS company with clients in the EU, UK and US"))}</p><ul class="how-list">${laws.slice(0, 5).map((l) => `<li>${esc(t(l.name, mp.i18n))}</li>`).join("")}</ul><p class="muted small">${esc(t("and {n} more").replace("{n}", laws.length - 5))}</p>${ev ? `<p class="how-needs"><b>${esc(t("An auditor will ask for:", mp.i18n))}</b> ${esc(t(ev.evidence, mp.i18n))}</p>` : ""}`;
+  }
+  const aware = new Date(Date.now() - 2 * 3600e3);
+  const { timed } = clockFor(clockItems(mp, ["tech"], reg), aware);
+  const stops = [];
+  for (const r of timed.filter((x) => !x.notYet)) { const k = r.now ? "now" : String(+r.due); const l = stops[stops.length - 1]; if (l && l.k === k) l.to.push(r.to); else stops.push({ k, r, to: [r.to] }); }
+  const left = (ms) => { const m = Math.round(ms / 60e3), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60); return d ? `${d} d ${h} h` : `${h} h ${m % 60} min`; };
+  return `<ol class="how-clock">${stops.slice(0, 4).map(({ r, to }) => `<li class="${r.now ? "now" : r.due - Date.now() < 6 * 3600e3 ? "soon" : "ok"}"><b>${esc(r.now ? t("Now", mp.i18n) : r.span)}</b><span>${esc([...new Set(to)].slice(0, 3).map((x) => t(x, mp.i18n)).join(", "))}${new Set(to).size > 3 ? ` +${new Set(to).size - 3}` : ""}</span><em>${esc(r.now ? t("Without delay", mp.i18n) : t("{t} left", mp.i18n).replace("{t}", left(r.due - Date.now())))}</em></li>`).join("")}</ol><p class="muted small">${esc(t("Found out 2 hours ago. Add every deadline to your calendar in one tap."))}</p>${meter}`;
 }
 
 init();
 
 // "What's new" banner: closing it is remembered on this device only.
 {
-  const KEY = "haq.launch.1.1.1";
+  const KEY = "haq.launch.1.1.2";
   const box = document.getElementById("launch");
   let closed = false;
   try { closed = localStorage.getItem(KEY) === "closed"; } catch { /* storage blocked */ }

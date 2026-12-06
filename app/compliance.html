@@ -32,10 +32,10 @@
       <p class="brand notranslate"><a href="./" class="home"><img class="mark" src="logo.svg" alt="" width="34" height="34"> Haq</a> <span class="tag" data-i18n="tag.compliance">Compliance</span></p>
       <div class="topright"><a class="btn ghost small community" href="community.html" data-i18n="nav.community">💬 Community</a><div class="langbar" id="langbar"></div></div>
     </div>
-    <h1 class="page-title" data-i18n="home.compliance.title">Check a privacy notice</h1>
-    <p class="lede">Check a privacy notice against <strong>GDPR Article 13</strong> and <strong>India's DPDP Act 2023</strong>, rule by rule, or see which laws and standards may apply to your business. Free. Runs in your browser; nothing is uploaded.</p>
-    <nav class="jump" aria-label="On this page"><a class="btn ghost small" href="#step1" data-i18n="home.compliance.title">Check a privacy notice</a> <a class="btn ghost small" href="#map">Compliance map for your business</a> <a class="btn ghost small urgent" href="#clock">Had a breach?</a></nav>
-    <section class="tab-feats" aria-labelledby="tf-h"><h2 id="tf-h" class="tf-h" data-i18n="tabfeat.title">What you can do here</h2><ul><li data-i18n="feat.compliance.1">Paste or upload a privacy notice</li><li data-i18n="feat.compliance.2">Check it against India's DPDP Act and the GDPR</li><li data-i18n="feat.compliance.3">See what's missing and how to fix it</li><li>See which laws and standards may apply to your business, with a security checklist</li></ul></section>
+    <h1 class="page-title" data-i18n="comp.title">Compliance for your business</h1>
+    <p class="lede" data-i18n="comp.lede">Check a privacy notice against the GDPR and India's DPDP Act, map the laws and standards that may apply where you and your clients are, and if you've had a breach, see who to tell and by when. Free. Runs in your browser; nothing is uploaded.</p>
+    <nav class="jump" aria-label="On this page"><a class="btn ghost small" href="#step1" data-i18n="home.compliance.title">Check a privacy notice</a> <a class="btn ghost small" href="#map" data-i18n="jump.map">Compliance mapping</a> <a class="btn ghost small urgent" href="#clock" data-i18n="jump.breach">Cyber breach report</a></nav>
+    <section class="tab-feats" aria-labelledby="tf-h"><h2 id="tf-h" class="tf-h" data-i18n="tabfeat.title">What you can do here</h2><ul><li data-i18n="feat.compliance.1">Check a privacy notice against the GDPR and the DPDP Act</li><li data-i18n="feat.compliance.2">See what's missing and how to fix it</li><li data-i18n="feat.compliance.3">Map the laws and standards for you and your clients</li><li data-i18n="feat.compliance.4">See what an auditor will ask for, with a security checklist</li><li data-i18n="feat.compliance.5">Had a breach? See who to tell and by when</li></ul></section>
   </div>
 </header>
 
@@ -43,8 +43,8 @@
   <section class="card clock" id="clock" aria-labelledby="m-clock-h">
     <div class="clock-head">
       <span class="clock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg></span>
-      <div><h2 id="m-clock-h">Had a breach or cyber incident?</h2>
-      <p class="muted small">Enter when you found out. Haq counts who you must tell, and by when, soonest first.</p></div>
+      <div><h2 id="m-clock-h" data-i18n="jump.breach">Cyber breach report</h2>
+      <p class="muted small" data-i18n="clock.sub">Had a breach or cyber incident? Enter when you found out, and Haq shows who you must tell, and by when, soonest first.</p></div>
     </div>
     <div class="clock-in">
       <label for="m-aware" class="sub">When did you find out?</label>
@@ -72,6 +72,10 @@
       <label class="check"><input type="checkbox" name="pack" value="gdpr" checked> GDPR (EU and EEA): Article 13</label>
       <label class="check"><input type="checkbox" name="pack" value="dpdp" checked> India: DPDP Act 2023</label>
     </fieldset>
+    <details class="law-all" id="law-all"><summary><span class="la-h"><b>All laws and standards in Haq</b> <span class="pill" id="law-n"></span></span><span class="la-s">The two above can check a privacy notice. The rest show what they need in the compliance map.</span></summary>
+      <input type="search" id="law-q" class="la-q" placeholder="Search laws" aria-label="Search laws" data-nodraft>
+      <div id="law-list"></div>
+    </details>
     <button type="button" class="btn primary" id="run">Check my notice</button>
     <p id="error" class="error" role="alert" hidden></p>
   </section>
@@ -89,7 +93,7 @@
   </section>
 
   <section class="card" id="map" aria-labelledby="map-h">
-    <h2 id="map-h"><span class="num">4</span> Compliance map for your business</h2>
+    <h2 id="map-h"><span class="num">4</span> <span data-i18n="jump.map">Compliance mapping</span></h2>
     <p class="muted">Pick your industry, where your company is and where your clients are. Haq lists laws and standards that may apply, each with its official source, and a security checklist you can tick and download.</p>
     <div class="example-bar map-example">
       <span class="eb-ico" data-icon="sparkle"></span>

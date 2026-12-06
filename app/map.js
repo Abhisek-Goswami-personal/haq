@@ -63,6 +63,9 @@ async function init() {
   $("m-now").addEventListener("click", () => { $("m-aware").value = localInput(new Date()); $("m-aware").dispatchEvent(new Event("input")); });
   $("m-clock-list").addEventListener("click", (e) => { if (e.target.closest("#m-ics")) ics(); });
   setInterval(() => $("m-aware").value && clock(), 30e3);
+  laws();
+  $("law-q")?.addEventListener("input", laws);
+  addEventListener("haq:lang", laws);
   $("m-home").addEventListener("change", clock);
   $("m-cli").addEventListener("change", clock);
   $("m-ind").addEventListener("change", clock);
@@ -196,6 +199,28 @@ function ics() {
   const a = Object.assign(document.createElement("a"), { href: url, download: "haq-reporting-deadlines.ics" });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Step 2 of the notice check: every law and standard in the map, so people
+// see the whole set. Only the GDPR and the DPDP Act have notice rules; the
+// others open in the map. Privacy laws planned for a notice check say so.
+const CHECKED = { "eu-gdpr": "gdpr", "in-dpdp": "dpdp" };
+const PLANNED = new Set(["uk-gdpr", "us-state-privacy"]);
+function laws() {
+  const box = $("law-list"); if (!box) return;
+  const q = ($("law-q").value || "").trim().toLowerCase();
+  const tr = (x) => t(x, pack.i18n);
+  const hit = (it) => !q || [it.name, tr(it.name), it.what, tr(it.what)].join(" ").toLowerCase().includes(q);
+  const link = (it) => `#map&industry=${encodeURIComponent(it.industries.includes("all") ? "tech" : it.industries[0])}&home=${encodeURIComponent(it.regions[0])}&clients=`;
+  const tag = (it) => CHECKED[it.id] ? `<span class="la-tag ok">${esc(tr("Checked here"))}</span>`
+    : PLANNED.has(it.id) ? `<span class="la-tag soon">${esc(tr("Notice check planned for Haq 2.0"))}</span>`
+    : `<a class="la-tag map" href="${link(it)}">${esc(tr("See what it needs in the map"))}</a>`;
+  const shown = pack.items.filter(hit);
+  $("law-n").textContent = String(pack.items.length);
+  box.innerHTML = shown.length ? pack.regions.map((r) => {
+    const list = shown.filter((it) => it.regions[0] === r.id);
+    return list.length ? `<div class="la-g"><h4>${esc(tr(r.label))} <span class="muted">${list.length}</span></h4><ul>${list.map((it) => `<li><span class="la-name">${esc(tr(it.name))}${it.kind === "standard" ? ` <span class="la-kind">${esc(tr("Standard"))}</span>` : ""}</span>${tag(it)}</li>`).join("")}</ul></div>` : "";
+  }).join("") : `<p class="muted">${esc(tr("No law matches. Try another word."))}</p>`;
 }
 
 function count() {

@@ -611,6 +611,14 @@ CHECKLIST = {
 
 # Text the page and the download draw around the entries.
 UI = {
+    "Checked here": ("यहाँ जाँचा जाता है", "এখানে যাচাই হয়"),
+    "Notice check planned for Haq 2.0": ("नोटिस जाँच Haq 2.0 में आएगी", "নোটিস যাচাই Haq 2.0-তে আসবে"),
+    "See what it needs in the map": ("नक्शे में देखें इसे क्या चाहिए", "মানচিত্রে দেখুন এর কী দরকার"),
+    "Standard": ("मानक", "মানদণ্ড"),
+    "No law matches. Try another word.": ("कोई कानून मेल नहीं खाता। दूसरा शब्द आज़माएँ।", "কোনও আইন মেলেনি। অন্য শব্দ লিখে দেখুন।"),
+    "All laws and standards in Haq": ("हक़ के सभी कानून और मानक", "হকের সব আইন আর মানদণ্ড"),
+    "The two above can check a privacy notice. The rest show what they need in the compliance map.": ("ऊपर के दो से निजता नोटिस जाँचा जा सकता है। बाकी अनुपालन नक्शे में बताते हैं कि उन्हें क्या चाहिए।", "ওপরের দুটি দিয়ে প্রাইভেসি নোটিস যাচাই করা যায়। বাকিগুলো কমপ্লায়েন্স মানচিত্রে দেখায় তাদের কী দরকার।"),
+    "Search laws, for example GDPR or HIPAA": ("कानून खोजें, जैसे GDPR या HIPAA", "আইন খুঁজুন, যেমন GDPR বা HIPAA"),
     "Reporting deadline": ("रिपोर्ट करने की समय-सीमा", "রিপোর্ট করার সময়সীমা"),
     "from": ("से", "থেকে"),
     "Had a breach or cyber incident?": ("डेटा लीक या साइबर घटना हुई है?", "ডেটা ফাঁস বা সাইবার ঘটনা ঘটেছে?"),

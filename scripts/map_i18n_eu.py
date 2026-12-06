@@ -345,7 +345,15 @@ TEXT = {
         "Four business days after you decide the incident is material": "Cuatro días hábiles después de decidir que el incidente es relevante",
         "Disclose the material cyber incident.": "Publica el incidente cibernético relevante.",
         "Reporting deadline": "Plazo de notificación",
-        "from": "desde el"
+        "from": "desde el",
+        "Checked here": "Se revisa aquí",
+        "Notice check planned for Haq 2.0": "Revisión del aviso prevista en Haq 2.0",
+        "See what it needs in the map": "Ver lo que exige en el mapa",
+        "Standard": "Estándar",
+        "No law matches. Try another word.": "Ninguna ley coincide. Prueba con otra palabra.",
+        "All laws and standards in Haq": "Todas las leyes y normas de Haq",
+        "The two above can check a privacy notice. The rest show what they need in the compliance map.": "Las dos de arriba pueden revisar un aviso de privacidad. Las demás muestran lo que exigen en el mapa de cumplimiento.",
+        "Search laws, for example GDPR or HIPAA": "Busca leyes, por ejemplo GDPR o HIPAA"
     },
     "fr": {
         "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Loi de 2023 sur la protection des données personnelles numériques et Règles DPDP de 2025",
@@ -688,7 +696,15 @@ TEXT = {
         "Four business days after you decide the incident is material": "Quatre jours ouvrés après avoir jugé l'incident important",
         "Disclose the material cyber incident.": "Publiez l'incident cyber important.",
         "Reporting deadline": "Délai de notification",
-        "from": "à partir du"
+        "from": "à partir du",
+        "Checked here": "Vérifié ici",
+        "Notice check planned for Haq 2.0": "Vérification de l'avis prévue dans Haq 2.0",
+        "See what it needs in the map": "Voir ce qu'elle exige sur la carte",
+        "Standard": "Norme",
+        "No law matches. Try another word.": "Aucune loi ne correspond. Essayez un autre mot.",
+        "All laws and standards in Haq": "Toutes les lois et normes de Haq",
+        "The two above can check a privacy notice. The rest show what they need in the compliance map.": "Les deux ci-dessus peuvent vérifier un avis de confidentialité. Les autres montrent ce qu'elles exigent sur la carte de conformité.",
+        "Search laws, for example GDPR or HIPAA": "Cherchez une loi, par exemple RGPD ou HIPAA"
     },
     "de": {
         "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Gesetz zum Schutz digitaler personenbezogener Daten 2023 und DPDP-Regeln 2025",
@@ -1031,6 +1047,14 @@ TEXT = {
         "Four business days after you decide the incident is material": "Vier Geschäftstage nachdem du den Vorfall als wesentlich eingestuft hast",
         "Disclose the material cyber incident.": "Lege den wesentlichen Cybervorfall offen.",
         "Reporting deadline": "Meldefrist",
-        "from": "ab"
+        "from": "ab",
+        "Checked here": "Wird hier geprüft",
+        "Notice check planned for Haq 2.0": "Prüfung der Erklärung für Haq 2.0 geplant",
+        "See what it needs in the map": "Auf der Karte ansehen, was es verlangt",
+        "Standard": "Standard",
+        "No law matches. Try another word.": "Kein Gesetz passt. Versuch ein anderes Wort.",
+        "All laws and standards in Haq": "Alle Gesetze und Standards in Haq",
+        "The two above can check a privacy notice. The rest show what they need in the compliance map.": "Mit den beiden oben lässt sich eine Datenschutzerklärung prüfen. Die anderen zeigen auf der Compliance-Karte, was sie verlangen.",
+        "Search laws, for example GDPR or HIPAA": "Gesetze suchen, zum Beispiel DSGVO oder HIPAA"
     }
 }

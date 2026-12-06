@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2 (2026-12-06)
+
+- **Compliance, in three parts.** The Check tab is now *Compliance for your business*: **Check a privacy notice**, **Compliance mapping** and **Cyber breach report**, each a jump button at the top. The header and *What you can do here* describe all three.
+- **Every law in one list.** Under *Choose the laws*, a searchable list shows all 53 laws and standards in Haq by region. The GDPR and the DPDP Act are *Checked here* (they set what a privacy notice must say); the UK GDPR and US state privacy laws say *Notice check planned for Haq 2.0*; every other one opens in the compliance map with what it needs.
+- **How Haq works, refreshed.** The walk-through on Home shows what each law needs, the proof checklist and shield, the digital FIR, the documents checklist, and for Compliance the notice check, the compliance map with auditor evidence, and the breach clock, all from live pack data. The third tab is now *Compliance*.
+- **Clearer tabs.** *What you can do here* on Report, Schemes and Community lists today's features: proof, digital FIR (Zero FIR, FIR form, e-FIR), document ticks, and requesting a feature on the roadmap.
+- **Alignment pass.** Jump buttons share one height and centre their text; the breach clock keeps the date and countdown on one line and *Just now* inside its card; Home no longer scrolls sideways at 360 px; tabs fit long German labels on phones.
+
 ## 1.1.1 (2026-12-06)
 
 - **Reporting clock.** Compliance opens with *Had a breach or cyber incident?* Enter when you found out, or tap **Just now**, and Haq lists who to tell and by when, soonest first, with a live countdown: CERT-In, RBI, SEBI and DoT (6 hours), NIS2 and the Cyber Resilience Act (24 and 72 hours), DORA (24 hours), the GDPR, the UK GDPR and UK NIS (72 hours), HIPAA (60 days). Deadlines that share a time are grouped; overdue ones turn red with a note to report anyway. Clocks that start later (a DORA classification, an SEC materiality decision, final reports) are listed apart, and duties not yet in force, like the DPDP Act's breach reporting from 13 May 2027, are shown greyed with their start date. It uses the map's region and industry choices; with no industry picked, sector rules carry an *Only if you are in* tag. **Add to my calendar** saves every deadline with a one-hour reminder as a calendar file made on the device. The deadlines live in the map pack (`deadlines`), each with its official source, and are in the downloaded checklist.
