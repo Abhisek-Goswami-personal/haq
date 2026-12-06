@@ -6,7 +6,8 @@
 // An entry matches when one of its regions is chosen and it covers one of the
 // chosen industries (or every industry). Proposed rules come after those in force.
 export function mapFor(pack, industries = [], regions = []) {
-  const order = pack.regions.map((r) => r.id);
+  // The regions as given (the company's own region first, from regionsFor), then pack order.
+  const order = [...new Set([...regions, ...pack.regions.map((r) => r.id)])];
   const hit = (it) => it.regions.some((r) => regions.includes(r))
     && (it.industries.includes("all") || it.industries.some((i) => industries.includes(i)));
   const rank = (it) => Math.min(...it.regions.filter((r) => regions.includes(r)).map((r) => order.indexOf(r)));

@@ -5,7 +5,7 @@ Haq: your right, your data. Last updated: 6 December 2026.
 ## Imprint
 
 - **Operator and person responsible for content:** Abhisek Goswami, an individual based in India.
-- **Contact:** use the help contact at https://abhisek-goswami.com/haq/kb/#help. An email address is also listed in the imprint at https://abhisek-goswami.com/#legal.
+- **Contact:** use the help contact at https://abhisek-goswami.com/haq/kb/#help. An email address is also listed in the imprint at https://abhisek-goswami.com/legal/.
 - **What Haq is:** a free, personal, non-commercial project. It is not a company, not a law firm and not a government service, and it is not affiliated with any employer, platform or authority it mentions. It shows legal information as per law, not legal advice.
 
 ## Who we are and how to contact us
@@ -20,7 +20,7 @@ Haq does not collect personal data. The app runs entirely in your browser. What 
 
 We process no personal data for our own purposes, so we do not rely on consent, contract or legitimate interests as a legal basis, and we do not process data in our legitimate interests.
 
-Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab; it is cleared when you close the browser. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
+Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you said no to the offer to switch language, the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab; it is cleared when you close the browser. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
 
 ## Children
 

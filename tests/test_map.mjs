@@ -102,5 +102,12 @@ test("download names the company's region, the clients and why", () => {
   for (const s of ["Your company is based in: India", "Your clients or users are in: European Union", "Section 17(1)(d)", "Where your clients are"]) if (!md.includes(s)) throw new Error(`missing: ${s}`);
 });
 
+test("the company's own region comes first", () => {
+  const l = mapFor(pack, ["ai"], regionsFor("eu", ["in", "us"])).laws;
+  if (!l[0].regions.includes("eu")) throw new Error(`first law is ${l[0].id}`);
+  const lastEu = l.map((x) => x.regions.includes("eu")).lastIndexOf(true), firstIn = l.findIndex((x) => x.regions.includes("in"));
+  if (firstIn < lastEu) throw new Error("India law listed before an EU law");
+});
+
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll map tests passed.");
 process.exit(failed ? 1 : 0);

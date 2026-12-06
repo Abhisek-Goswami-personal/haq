@@ -46,7 +46,7 @@
     <textarea id="notice" rows="12" placeholder="Paste your privacy notice here…" spellcheck="false"></textarea>
     <div class="row">
       <label class="btn ghost" for="file">Open a file (.txt, .md, .html)</label>
-      <input id="file" type="file" accept=".txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" class="sr">
+      <input id="file" type="file" aria-label="Open a file (.txt, .md, .html)" accept=".txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" class="sr">
       <button type="button" class="btn ghost" id="sample">Try a sample notice</button>
       <span id="filename" class="muted" aria-live="polite"></span>
     </div>
@@ -78,6 +78,16 @@
   <section class="card" id="map" aria-labelledby="map-h">
     <h2 id="map-h"><span class="num">4</span> Compliance map for your business</h2>
     <p class="muted">Pick your industry, where your company is and where your clients are. Haq lists laws and standards that may apply, each with its official source, and a security checklist you can tick and download.</p>
+    <div class="example-bar map-example">
+      <span class="eb-ico" data-icon="sparkle"></span>
+      <label for="m-example" class="eb-label"><b>Try a sample business</b><small>See the map for a sample company in one tap</small></label>
+      <div class="eb-select"><select id="m-example">
+        <option value="">Choose a sample business…</option>
+        <option value="map&amp;industry=finance&amp;home=in&amp;clients=">Same country: an Indian fintech with customers in India</option>
+        <option value="map&amp;industry=tech&amp;home=in&amp;clients=eu,uk,us">Clients abroad: an Indian SaaS company with clients in the EU, UK and US</option>
+        <option value="map&amp;industry=ai&amp;home=eu&amp;clients=all">Global: an EU AI start-up with clients worldwide</option>
+      </select></div>
+    </div>
     <h3 class="sub" id="m-ind-h">Your industry <span class="opt">choose any</span></h3>
     <div id="m-ind" class="chips" role="group" aria-labelledby="m-ind-h"></div>
     <h3 class="sub" id="m-home-h">Your company is in <span class="opt">choose one</span></h3>
@@ -130,7 +140,7 @@
     <a class="fh" href="https://github.com/Abhisek-Goswami-personal/haq/discussions/categories/ideas" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.feature">Request a feature</b><span data-i18n="foot.feature.t">Share it on the Ideas board</span></a>
     <a class="fh" href="https://github.com/Abhisek-Goswami-personal/haq/discussions" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.community">Join the community</b><span data-i18n="foot.community.t">Ask, discuss and share ideas</span></a>
   </nav>
-  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name and logo are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/#legal" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/kb/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name and logo are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/legal/" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/kb/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="compliance.js"></script>
 <script type="module" src="map.js"></script>

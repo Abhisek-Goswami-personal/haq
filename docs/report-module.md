@@ -138,3 +138,7 @@ Two quick questions trigger an immediate prompt, before anything else:
 - **Was anyone injured?** opens a prompt to call **108** for a free ambulance, or 112, and reminds the person to ask the doctor for a medical report.
 
 While either is on, a red banner with call links stays at the top of the page. Haq never calls or messages anyone itself: the buttons open the phone's dialler.
+
+## Sample cases
+
+The sample cases (the **Try a sample case** menu, and links such as `report.html#example=uber-driver`) never use real-looking names or phone numbers. They fill in placeholders: `<your name>`, `<your phone number>`, `<your address>` and, for someone named in an app, `<name in the app>`. A note under the menu says so, and while any placeholder is left, the result shows a reminder to replace it before sending. Places, dates and order IDs in the samples are made up.

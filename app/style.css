@@ -1355,3 +1355,26 @@ html.welcoming body>:not(#welcome):not(.emergency){visibility:hidden}
 .lang-offer p{margin:0;font-weight:600}
 .lang-offer .row{display:flex;gap:8px;flex-wrap:wrap}
 .langbar .lang-pick select{height:36px;line-height:normal;padding:0 30px 0 12px!important;border-radius:999px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:10px 7px!important;font-weight:700}
+
+/* Home: everything listed, in two groups: for people and for businesses */
+.paths-lede{margin:-4px 0 18px;color:var(--soft);max-width:60ch}
+.aud-h{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.aud-dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.aud-dot.biz{background:#5e5ce6}
+.aud-h+.paths{margin-bottom:22px}
+@media (min-width:721px){.aud-h+.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.path[href="compliance.html#map"] .path-ico{color:#fff;background:linear-gradient(180deg,#8e8cf6,#5e5ce6);box-shadow:0 6px 14px -6px rgba(94,92,230,.6)}
+/* Phone language menu: a globe makes it read as the language switch */
+.langbar .lang-pick{position:relative}
+.langbar .lang-pick::before{content:"";position:absolute;left:10px;top:50%;width:15px;height:15px;margin-top:-7.5px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E") no-repeat center/contain}
+.langbar .lang-pick select{padding-left:31px!important;max-width:142px}
+
+.eb-note{margin:8px 2px 0;font-size:13px;color:var(--soft)}
+.placeholder-note{font-weight:600}
+
+/* Touch screens: every control gets at least a 44 pt tap area (Apple's guideline),
+   without changing how it looks, by extending an invisible hit area around it. */
+@media (pointer:coarse){
+  .btn.small,.theme-toggle,.mt-help summary,.mt-settings summary,.sos-link,.how-case,.how-back,.how-next,.how-play,.eb-reset{position:relative}
+  .btn.small::after,.theme-toggle::after,.mt-help summary::after,.mt-settings summary::after,.sos-link::after,.how-case::after,.how-back::after,.how-next::after,.how-play::after,.eb-reset::after{content:"";position:absolute;inset:-6px;min-width:44px;min-height:44px;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% + 12px);height:calc(100% + 12px)}
+}

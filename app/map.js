@@ -31,6 +31,13 @@ async function init() {
   syncClients();
   $("m-ind").addEventListener("change", () => !$("m-results").hidden && run(false));
   $("m-run").addEventListener("click", () => run(true));
+  // Sample businesses: one company serving its own country, one with clients
+  // abroad, one global. Each sets the link, so it can be shared as well.
+  $("m-example")?.addEventListener("change", (e) => {
+    const v = e.target.value;
+    if (!v) return;
+    if (location.hash.slice(1) === v) fromLink(); else location.hash = v;
+  });
   $("m-dl").addEventListener("click", download);
   $("m-print").addEventListener("click", () => { document.body.classList.add("print-map"); print(); });
   addEventListener("afterprint", () => document.body.classList.remove("print-map"));

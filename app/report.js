@@ -676,6 +676,7 @@ function render({ report, drafts: dr }) {
     ${report.service && !report.service.available ? `<p class="notice svc"><strong>${esc(report.service.label)}:</strong> ${esc(report.service.note)}</p>` : ""}
     ${report.emergency ? '<p class="emergency inline"><strong>Someone is in danger: call 112 first.</strong> Everything below can wait.</p>' : ""}
     <p class="pill soft">${reviewed}</p>
+    ${/<your |<name in the app>/.test(JSON.stringify(last.details || {})) ? `<p class="check-note placeholder-note">${esc(t("Replace <your name> and <your phone number> with your own details before you send anything."))}</p>` : ""}
     <article class="pack"><h3>What the law may say</h3>
       ${lawPicker}
       ${report.notes.map((n) => `<p class="check-note">${esc(n)}</p>`).join("")}
