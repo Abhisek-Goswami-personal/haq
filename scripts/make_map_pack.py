@@ -2,7 +2,7 @@
 
 Kept as a script so each entry is easy to read and review. Run:
     python3 scripts/make_map_pack.py
-Every entry names its official source; the watcher checks each one twice a week.
+Every entry names its official source; the watcher checks each one every week.
 """
 
 import json
@@ -357,7 +357,7 @@ pack = {
     "version": "0.1.0",
     "status": "community-draft",
     "review": {"reviewed_by": "Haq maintainers", "reviewer_type": "community", "credential": "", "date": "2026-12-06"},
-    "note": "A starting point, not a full list. Laws change; every entry links to its official source, which Haq watches twice a week.",
+    "note": "A starting point, not a full list. Laws change; every entry links to its official source, which Haq checks every week.",
     "other_note": OTHER_NOTE,
     "industries": [{"id": i, "label": l} for i, l in INDUSTRIES],
     "regions": [{"id": i, "label": l} for i, l in REGIONS],

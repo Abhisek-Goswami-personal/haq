@@ -11,7 +11,7 @@ order: 8
 | When | What | Where |
 | --- | --- | --- |
 | Every push and pull request | Pack validation, Python and JavaScript tests, a test build | GitHub Actions (`tests.yml`) |
-| Every Monday and Thursday | Check official sources for changes; open an issue if any changed. The last fingerprints are kept in the Actions cache | GitHub Actions (`watch-sources.yml`) |
+| Every Monday, 11:00 IST | Check official sources for changes; open an issue if any changed. The last fingerprints are kept in the Actions cache | GitHub Actions (`watch-sources.yml`) |
 | Merge to `main` | Build `dist/` and deploy to haq.abhisek-goswami.com | Cloudflare Workers Builds |
 | Docs change on `main` | Rebuild abhisek-goswami.com so its Haq docs pages update | GitHub Actions (`docs-hook.yml`) |
 

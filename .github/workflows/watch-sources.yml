@@ -1,13 +1,15 @@
-# Twice a week (Monday and Thursday), checks the official pages listed under "watch" in each rule pack.
+# Once a week (Monday, 11:00 IST), checks the official pages listed under "watch" in each rule pack.
 # If a page changed, it opens an issue so a person can review the law or policy
 # change and update the pack in a pull request. Nothing is changed automatically.
 name: watch official sources
 
 on:
   schedule:
-    # Mondays and Thursdays 03:17 UTC (08:47 IST). Twice a week also keeps the saved
-    # fingerprints alive: GitHub drops a cache that nobody has used for 7 days.
-    - cron: "17 3 * * 1,4"
+    # Mondays 05:30 UTC (11:00 IST). If the runner is offline then (for example the
+    # workstation is asleep), GitHub keeps the job waiting and it runs when the runner
+    # comes back. GitHub drops a cache nobody has used for 7 days, so a self-hosted
+    # runner also keeps a copy of the fingerprints on its own disk (see below).
+    - cron: "30 5 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -39,9 +41,18 @@ jobs:
           path: .github/watch-state.json
           key: watch-state-${{ github.run_id }}
           restore-keys: watch-state-
+      - name: Use the runner's own copy if the cache expired
+        if: runner.environment == 'self-hosted'
+        run: |
+          if [ ! -f .github/watch-state.json ] && [ -f "$HOME/.haq-watch/watch-state.json" ]; then
+            cp "$HOME/.haq-watch/watch-state.json" .github/watch-state.json
+          fi
       - name: Check sources
         id: check
         run: python scripts/watch_sources.py
+      - name: Keep a copy on the runner
+        if: runner.environment == 'self-hosted'
+        run: mkdir -p "$HOME/.haq-watch" && cp .github/watch-state.json "$HOME/.haq-watch/watch-state.json"
       - name: Save this week's fingerprints
         uses: actions/cache/save@v4
         with:

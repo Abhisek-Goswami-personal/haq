@@ -32,7 +32,7 @@ Each entry in `packs/map/world.json` looks like this:
 }
 ```
 
-`kind` is `law` or `standard`. `status` is `in-force`, `phased` or `proposed`; phased and proposed entries must give their `dates`. `industries` can be `["all"]`. The validator checks every field, every region and industry, and that each source uses https; the tests check that every line has Hindi and Bengali. The watcher checks each `source` and `watch` page twice a week. To change an entry, edit `scripts/make_map_pack.py` and run it.
+`kind` is `law` or `standard`. `status` is `in-force`, `phased` or `proposed`; phased and proposed entries must give their `dates`. `industries` can be `["all"]`. The validator checks every field, every region and industry, and that each source uses https; the tests check that every line has Hindi and Bengali. The watcher checks each `source` and `watch` page every week. To change an entry, edit `scripts/make_map_pack.py` and run it.
 
 ## The review field
 
@@ -58,7 +58,7 @@ The app shows this on every page. Until a lawyer or legal aid service reviews a 
 
 ## How packs stay up to date
 
-1. **Every Monday and Thursday**, a GitHub Action checks the official pages each pack lists under `watch`.
+1. **Every Monday at 11:00 IST**, a GitHub Action checks the official pages each pack lists under `watch`.
 2. If a page changed, it **opens an issue** listing the affected packs.
 3. A person reads the change and updates the pack in a **pull request**.
 4. Tests and pack validation run automatically. The owner must **approve** every pack change.
