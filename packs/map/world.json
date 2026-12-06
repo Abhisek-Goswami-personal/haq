@@ -1683,12 +1683,12 @@
       "Filed": "दर्ज",
       "Next 24 hours": "अगले 24 घंटे",
       "{n} overdue": "{n} की समय-सीमा निकल गई",
-      "{n} due in the next 24 hours": "{n} अगले 24 घंटे में देनी है",
-      "Nothing else due in the next 24 hours": "अगले 24 घंटे में और कुछ नहीं",
       "{n} of {m} filed": "{m} में से {n} दर्ज",
       "All {m} reports filed. Keep the receipts and reference numbers.": "सभी {m} रिपोर्ट दर्ज हो गईं। रसीदें और रेफ़रेंस नंबर सँभालकर रखें।",
       "Ticks are kept for this visit only.": "टिक सिर्फ़ इस बार के लिए रहते हैं।",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "आप EU में किसी सूचीबद्ध क्षेत्र के मध्यम या बड़े संगठन हैं, जैसे ऊर्जा, स्वास्थ्य, बैंकिंग, डिजिटल इंफ्रास्ट्रक्चर, क्लाउड, ऑनलाइन मार्केटप्लेस या कुछ उत्पादन। NIS2 में लक्षित संशोधन जनवरी 2026 में प्रस्तावित हुए और अभी उन पर बातचीत चल रही है।"
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "आप EU में किसी सूचीबद्ध क्षेत्र के मध्यम या बड़े संगठन हैं, जैसे ऊर्जा, स्वास्थ्य, बैंकिंग, डिजिटल इंफ्रास्ट्रक्चर, क्लाउड, ऑनलाइन मार्केटप्लेस या कुछ उत्पादन। NIS2 में लक्षित संशोधन जनवरी 2026 में प्रस्तावित हुए और अभी उन पर बातचीत चल रही है।",
+      "{n} due": "{n} देनी हैं",
+      "nothing else due": "और कुछ बाकी नहीं"
     },
     "bn": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ডিজিটাল ব্যক্তিগত তথ্য সুরক্ষা আইন, 2023 আর DPDP নিয়ম, 2025",
@@ -2043,12 +2043,12 @@
       "Filed": "জমা দেওয়া হয়েছে",
       "Next 24 hours": "পরের 24 ঘণ্টা",
       "{n} overdue": "{n}টির সময়সীমা পেরিয়ে গেছে",
-      "{n} due in the next 24 hours": "{n}টি পরের 24 ঘণ্টায় জমা দিতে হবে",
-      "Nothing else due in the next 24 hours": "পরের 24 ঘণ্টায় আর কিছু নেই",
       "{n} of {m} filed": "{m}টির মধ্যে {n}টি জমা",
       "All {m} reports filed. Keep the receipts and reference numbers.": "সব {m}টি রিপোর্ট জমা হয়েছে। রসিদ আর রেফারেন্স নম্বর রেখে দিন।",
       "Ticks are kept for this visit only.": "টিক শুধু এই ভিজিটের জন্য থাকে।",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "আপনি EU-তে কোনও তালিকাভুক্ত ক্ষেত্রের মাঝারি বা বড় প্রতিষ্ঠান, যেমন শক্তি, স্বাস্থ্য, ব্যাঙ্কিং, ডিজিটাল পরিকাঠামো, ক্লাউড, অনলাইন মার্কেটপ্লেস বা কিছু উৎপাদন। NIS2-এ নির্দিষ্ট সংশোধন জানুয়ারি 2026-এ প্রস্তাবিত হয়েছে, এখনও আলোচনা চলছে।"
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "আপনি EU-তে কোনও তালিকাভুক্ত ক্ষেত্রের মাঝারি বা বড় প্রতিষ্ঠান, যেমন শক্তি, স্বাস্থ্য, ব্যাঙ্কিং, ডিজিটাল পরিকাঠামো, ক্লাউড, অনলাইন মার্কেটপ্লেস বা কিছু উৎপাদন। NIS2-এ নির্দিষ্ট সংশোধন জানুয়ারি 2026-এ প্রস্তাবিত হয়েছে, এখনও আলোচনা চলছে।",
+      "{n} due": "{n}টি জমা দিতে হবে",
+      "nothing else due": "আর কিছু বাকি নেই"
     },
     "es": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Ley de Protección de Datos Personales Digitales de 2023 y Reglas DPDP de 2025",
@@ -2403,12 +2403,12 @@
       "Filed": "Presentado",
       "Next 24 hours": "Próximas 24 horas",
       "{n} overdue": "{n} con plazo vencido",
-      "{n} due in the next 24 hours": "{n} vencen en las próximas 24 horas",
-      "Nothing else due in the next 24 hours": "Nada más vence en las próximas 24 horas",
       "{n} of {m} filed": "{n} de {m} presentados",
       "All {m} reports filed. Keep the receipts and reference numbers.": "Los {m} informes están presentados. Guarda los justificantes y números de referencia.",
       "Ticks are kept for this visit only.": "Las marcas solo se guardan durante esta visita.",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Eres una organización mediana o grande de un sector enumerado en la UE, como energía, salud, banca, infraestructura digital, nube, mercados en línea o cierta fabricación. En enero de 2026 se propusieron modificaciones puntuales de la NIS2, que aún se negocian."
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Eres una organización mediana o grande de un sector enumerado en la UE, como energía, salud, banca, infraestructura digital, nube, mercados en línea o cierta fabricación. En enero de 2026 se propusieron modificaciones puntuales de la NIS2, que aún se negocian.",
+      "{n} due": "{n} vencen",
+      "nothing else due": "nada más vence"
     },
     "fr": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Loi de 2023 sur la protection des données personnelles numériques et Règles DPDP de 2025",
@@ -2763,12 +2763,12 @@
       "Filed": "Déposé",
       "Next 24 hours": "Prochaines 24 heures",
       "{n} overdue": "{n} en retard",
-      "{n} due in the next 24 hours": "{n} à faire dans les prochaines 24 heures",
-      "Nothing else due in the next 24 hours": "Rien d'autre dans les prochaines 24 heures",
       "{n} of {m} filed": "{n} sur {m} déposés",
       "All {m} reports filed. Keep the receipts and reference numbers.": "Les {m} déclarations sont déposées. Gardez les accusés de réception et les numéros de référence.",
       "Ticks are kept for this visit only.": "Les coches ne sont gardées que pour cette visite.",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Vous êtes une organisation moyenne ou grande d'un secteur listé dans l'UE, comme l'énergie, la santé, la banque, l'infrastructure numérique, le cloud, les places de marché en ligne ou certaines industries. Des modifications ciblées de NIS2 ont été proposées en janvier 2026 et sont encore en négociation."
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Vous êtes une organisation moyenne ou grande d'un secteur listé dans l'UE, comme l'énergie, la santé, la banque, l'infrastructure numérique, le cloud, les places de marché en ligne ou certaines industries. Des modifications ciblées de NIS2 ont été proposées en janvier 2026 et sont encore en négociation.",
+      "{n} due": "{n} à faire",
+      "nothing else due": "rien d'autre à faire"
     },
     "de": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Gesetz zum Schutz digitaler personenbezogener Daten 2023 und DPDP-Regeln 2025",
@@ -3123,12 +3123,12 @@
       "Filed": "Gemeldet",
       "Next 24 hours": "Nächste 24 Stunden",
       "{n} overdue": "{n} überfällig",
-      "{n} due in the next 24 hours": "{n} in den nächsten 24 Stunden fällig",
-      "Nothing else due in the next 24 hours": "In den nächsten 24 Stunden ist sonst nichts fällig",
       "{n} of {m} filed": "{n} von {m} gemeldet",
       "All {m} reports filed. Keep the receipts and reference numbers.": "Alle {m} Meldungen sind erledigt. Bewahre Belege und Aktenzeichen auf.",
       "Ticks are kept for this visit only.": "Häkchen bleiben nur für diesen Besuch.",
-      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Du bist eine mittlere oder große Organisation in einem gelisteten Sektor in der EU, etwa Energie, Gesundheit, Banken, digitale Infrastruktur, Cloud, Online-Marktplätze oder bestimmte Industrie. Gezielte Änderungen an NIS2 wurden im Januar 2026 vorgeschlagen und werden noch verhandelt."
+      "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Du bist eine mittlere oder große Organisation in einem gelisteten Sektor in der EU, etwa Energie, Gesundheit, Banken, digitale Infrastruktur, Cloud, Online-Marktplätze oder bestimmte Industrie. Gezielte Änderungen an NIS2 wurden im Januar 2026 vorgeschlagen und werden noch verhandelt.",
+      "{n} due": "{n} fällig",
+      "nothing else due": "sonst nichts fällig"
     }
   }
 }

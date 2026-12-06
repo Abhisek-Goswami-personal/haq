@@ -204,7 +204,7 @@ function clock() {
   const day = open.filter((r) => r.now || (r.due >= now && r.due - now <= 24 * 3600e3)).length;
   const total = timed.filter((r) => !r.notYet).length, nDone = total - open.length;
   const sum = open.length
-    ? [late ? t("{n} overdue", pack.i18n).replace("{n}", late) : "", day ? t("{n} due in the next 24 hours", pack.i18n).replace("{n}", day) : t("Nothing else due in the next 24 hours", pack.i18n), t("{n} of {m} filed", pack.i18n).replace("{n}", nDone).replace("{m}", total)].filter(Boolean).join(" · ")
+    ? [late ? t("{n} overdue", pack.i18n).replace("{n}", late) : "", day ? t("{n} due", pack.i18n).replace("{n}", day) : t("nothing else due", pack.i18n), t("{n} of {m} filed", pack.i18n).replace("{n}", nDone).replace("{m}", total)].filter(Boolean).join(" · ")
     : t("All {m} reports filed. Keep the receipts and reference numbers.", pack.i18n).replace("{m}", total);
   box.innerHTML = `<p class="ck-sum${open.length ? "" : " all-done"}" role="status">${open.length ? `<b>${esc(t("Next 24 hours", pack.i18n))}:</b> ` : ""}${esc(sum)}</p>
     ${late ? `<p class="callout red"><b>${esc(t("Some deadlines have passed.", pack.i18n))}</b> ${esc(t("Report as soon as you can and say why it is late. Late is better than never.", pack.i18n))}</p>` : ""}
