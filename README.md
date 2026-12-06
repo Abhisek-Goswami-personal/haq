@@ -10,7 +10,7 @@ Haq: your right, your data. Haq ("haq" means "right") bridges people to the righ
 | --- | --- |
 | **Report** | For abuse or harassment, such as a cab driver's abuse or harassing messages on LinkedIn: the laws that may apply (BNS, with old IPC numbers), an evidence pack with SHA-256 file fingerprints, drafts to copy, and a step-by-step route to the platform, its grievance officer, the authorities and free legal aid |
 | **Benefits** | Shows the central government schemes in India you may be able to join, with reasons, documents to keep ready and official links |
-| **Compliance** | Checks a privacy notice against GDPR Article 13 and India's DPDP Act 2023, rule by rule, with evidence and fix tips. Also runs on the command line |
+| **Compliance** | Checks a privacy notice against GDPR Article 13 and India's DPDP Act 2023, rule by rule, with evidence and fix tips (also on the command line); maps the laws and standards for your industry and regions; and after a breach shows who to tell and by when |
 
 > Haq shows legal information as per law. It is not legal advice. Only the police and courts decide what an offence is. Check every result and act at your own discretion.
 
@@ -73,6 +73,9 @@ python3 -m haq.validate
 python3 -m unittest discover -s tests -v
 node tests/test_engine.mjs
 node tests/test_report.mjs
+node tests/test_benefits.mjs
+node tests/test_map.mjs
+node tests/test_i18n.mjs
 node scripts/build.mjs
 ```
 

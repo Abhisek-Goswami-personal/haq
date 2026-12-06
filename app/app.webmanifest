@@ -1,7 +1,7 @@
 {
   "name": "Haq: your right, your data",
   "short_name": "Haq",
-  "description": "Report abuse with an evidence pack and a clear legal route, or check a privacy notice. Runs on your device.",
+  "description": "Report abuse with an evidence pack and a clear legal route, find government schemes, or check your compliance. Runs on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
