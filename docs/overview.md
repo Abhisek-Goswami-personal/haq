@@ -20,7 +20,7 @@ order: 1
 - **Information, not advice.** Haq shows what the law says and where to go. Only the police and courts decide what an offence is. You check every result and act at your own discretion.
 - **Private by design.** No accounts, no tracking, no server that sees your text or files.
 - **In your language.** Built-in Hindi, Bengali, Spanish, French and German, an in-page offer of the browser's language, and optional machine translation through a LibreTranslate server you choose. See [Languages and translation](translation.md).
-- **Honest about review.** Every rule pack shows who reviewed it and when. Packs stay *community draft* until a lawyer or legal-aid service reviews them.
+- **Honest about review.** Every rule pack shows who reviewed it and when. Packs show as *Source-checked* (written from official sources and checked against them every week) until a lawyer or legal-aid service reviews them; then they show as *verified*. The status in the pack file stays `community-draft` until then.
 - **Free.** Haq never charges for anything.
 
 ## Finding your way around

@@ -71,13 +71,17 @@ Each sample person was chosen to show one group of scheme rules. There are ten, 
 
 Each sample's reason is in `why` in `packs/benefits/india.json`, and `examples_note` holds the summary.
 
+### Gentle checks
+
+Nothing is required. Haq only stops an age outside 0 to 120 or a negative income. If age or work is left out, the results say so in a tip, with **Edit answers**, because most schemes depend on them. Answers are kept for the visit, like Report.
+
 ### Plain language
 
 Scheme texts are written for someone with no legal or banking background: short sentences, everyday words ("hospitals on the scheme's list", not "empanelled hospitals"), and money explained in everyday terms ("Just ₹20 a year (less than ₹2 a month). Your bank takes it from your account once a year."). The facts and amounts stay exactly as in the official source.
 
 Every scheme card has three parts, each from an official source shown on the card:
 
-- **Documents needed**, with a green tick for each. Each one says whose document it is and what exactly is needed, for example "Mobile number linked to your Aadhaar (for the OTP)".
+- **The office will ask for:** the documents, each with a box to tick when you have it. A counter ("1 / 3 ready") turns green when all are ready. Ticks stay on the device. Each document says whose it is and what exactly is needed, for example "Mobile number linked to your Aadhaar (for the OTP)".
 - **How to apply**, with the official page and helpline.
 - **If something goes wrong**: where to complain first (the scheme's helpline, grievance portal or email, or the bank or office that enrolled you), with a **Source** link. Every card also explains **CPGRAMS** ([pgportal.gov.in](https://pgportal.gov.in/)), the Government of India's free public grievance portal, as the next step if a complaint isn't solved.
 

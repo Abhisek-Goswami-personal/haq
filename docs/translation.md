@@ -47,6 +47,10 @@ Whichever way is used, the English text is the reference: if something matters, 
 - Text that scripts draw is looked up by its English wording in `app/i18n-text.js` for Hindi and Bengali, the `text` block of `app/i18n-es.js`, `-fr.js` and `-de.js`, and each pack's `i18n` block (schemes, compliance map). Daily facts carry each language in the pack itself. A small observer swaps any text that matches, including text that appears later, and puts the English back when English is chosen. Typed text, `textarea`, `pre` and the printable FIR are never touched.
 - The FIR information PDF is for Indian police, so it stays in English for Spanish, French and German. For Hindi and Bengali it is bilingual: every item label is in English with the chosen language beside it, the request to the officer is in English with a translation, and the rights and digital FIR steps are in the chosen language.
 
+## Tone
+
+Haq speaks to one person, plainly. Spanish uses **tú**, German **du** (as Apple's German pages do), French **vous**, Hindi **आप** and Bengali **আপনি**. Quotes the person says to an officer stay polite ("Bitte geben Sie mir…"). `tests` do not check tone, so reviewers should.
+
 ## Offering the browser's language
 
 Browsers' own "Translate this page?" prompts are often turned off or blocked. So the first time someone opens Haq, it reads the browser's preferred languages on the device (`navigator.languages`) and, if the first one is Hindi, Bengali, Spanish, French or German, shows a small box at the top of the page in that language: "¿Leer Haq en español?" with Yes and No. For any other non-English language it offers the **i** help instead. The box goes away for good once the person picks a language or says no (`haq.langOffer` in local storage). Nothing is sent.

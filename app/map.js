@@ -119,6 +119,7 @@ function run(scroll) {
     ${notes.filter((n) => n.item === it.id).map((n) => `<p class="check-note rule-note small">${esc(n.text)} <a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${esc("Read the law")}</a></p>`).join("")}
     <p class="muted"><strong>May apply if:</strong> <span>${esc(it.applies)}</span></p>
     ${it.dates ? `<p class="small"><strong>Dates:</strong> <span>${esc(it.dates)}</span></p>` : ""}
+    ${it.evidence ? `<p class="needs"><b>${esc("An auditor will ask for:")}</b> <span>${esc(it.evidence)}</span></p>` : ""}
     <p class="meta"><a href="${esc(it.source)}" target="_blank" rel="noopener noreferrer">Official source</a></p>
   </article>`;
   const group = (title, hint, list) => `<div class="map-group"><h3>${esc(title)} <span class="pill">${list.length}</span></h3><p class="muted">${esc(hint)}</p>${list.length ? list.map(card).join("") : `<p class="muted">${esc("Nothing listed for this choice yet.")}</p>`}</div>`;

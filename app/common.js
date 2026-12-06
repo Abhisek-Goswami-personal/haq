@@ -72,6 +72,36 @@ async function showStatus() {
 
 showStatus();
 
+// A new version never reloads the page under someone. Haq checks now and then
+// (and when the page comes back to the front) whether a new build is out, and
+// shows a small banner; answers are kept for the visit, so updating loses nothing.
+async function watchForUpdate() {
+  const first = await getManifest();
+  if (!first?.build_id) return;
+  let shown = false;
+  const check = async () => {
+    if (shown || document.hidden) return;
+    try {
+      const m = await (await fetch(MANIFEST_URL, { cache: "no-store" })).json();
+      if (m.build_id && m.build_id !== first.build_id) show();
+    } catch { /* offline: try again later */ }
+  };
+  const show = () => {
+    shown = true;
+    const bar = document.createElement("div");
+    bar.className = "update-bar";
+    bar.setAttribute("role", "status");
+    bar.innerHTML = `<span>Haq was updated. Your answers are kept.</span><button type="button" class="btn small primary">Update now</button><button type="button" class="btn small ghost">Later</button>`;
+    const [now, later] = bar.querySelectorAll("button");
+    now.addEventListener("click", () => location.reload());
+    later.addEventListener("click", () => bar.remove());
+    document.body.append(bar);
+  };
+  setInterval(check, 10 * 60 * 1000);
+  document.addEventListener("visibilitychange", check);
+}
+watchForUpdate();
+
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }

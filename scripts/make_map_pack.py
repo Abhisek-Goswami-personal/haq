@@ -134,7 +134,7 @@ add("eu-csrd", "Corporate Sustainability Reporting Directive (CSRD)", "law", ["e
     "https://eur-lex.europa.eu/eli/dir/2022/2464/oj")
 add("eu-mdr", "EU Medical Device Regulation (MDR)", "law", ["eu"], ["healthcare"],
     "Safety and performance rules for medical devices, including software that is a medical device.",
-    "You make or sell medical devices or medical software in the EU.",
+    "You make or sell medical devices or medical software in the EU. A simplification of the MDR, proposed in December 2025, is still being negotiated.",
     "https://eur-lex.europa.eu/eli/reg/2017/745/oj")
 add("un-r155", "UN Regulations No. 155 and 156: vehicle cyber security and software updates", "law", ["eu", "uk", "other"], ["automotive"],
     "A certified Cyber Security Management System and Software Update Management System are needed for vehicle type approval.",
@@ -371,11 +371,31 @@ RULES = [
     },
 ]
 
+# What an auditor or regulator will ask to see, for the most used laws and standards.
+EVIDENCE = {
+    "in-dpdp": "Your privacy notice, consent records, the security measures you use, a breach response plan, and how people can use their rights.",
+    "in-certin": "Incident reports you filed, 180 days of system logs kept in India, and clocks synced to an official time source.",
+    "eu-gdpr": "A record of processing activities, privacy notices, the lawful basis for each use, data processing agreements and a breach log.",
+    "eu-ai-act": "A list of your AI systems with their risk level, staff AI-literacy training and, for high-risk AI, technical documentation and risk management.",
+    "eu-nis2": "Cyber risk policies, records of incidents and how they were reported, supply-chain security checks, and sign-off by management.",
+    "eu-cra": "A vulnerability handling process, a software bill of materials, records of security updates, and technical documentation for each product.",
+    "eu-dora": "An ICT risk framework, an incident register, resilience test results, and a register of ICT providers and their contracts.",
+    "uk-gdpr": "A record of processing, privacy notices, the lawful basis for each use, processor contracts, a breach log and proof the ICO fee is paid.",
+    "us-hipaa": "A risk analysis, written policies, business associate agreements, staff training records and breach notifications.",
+    "us-state-privacy": "Your privacy notice, a working opt-out link, and records of consumer requests and how you answered them.",
+    "iso-27001": "A statement of applicability, a risk assessment and treatment plan, internal audit reports and management review minutes.",
+    "soc-2": "Proof each control worked over the audit period: access reviews, change tickets, logs and incident records.",
+    "pci-dss": "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report."
+}
+for _it in I:
+    if _it["id"] in EVIDENCE:
+        _it["evidence"] = EVIDENCE[_it["id"]]
+
 pack = {
     "id": "compliance-map",
     "name": "Compliance map: laws and standards by industry and region",
     "module": "map",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "status": "community-draft",
     "review": {"reviewed_by": "Haq maintainers", "reviewer_type": "community", "credential": "", "date": "2026-12-06"},
     "note": "A starting point, not a full list. Laws change; every entry links to its official source, which Haq checks every week.",
@@ -386,7 +406,7 @@ pack = {
     "items": I,
     "checklist": [{"title": t, "items": x} for t, x in CHECKLIST],
     "checklist_sources": SOURCES,
-    "i18n": build_i18n(I, INDUSTRIES, REGIONS, OTHER_NOTE, CHECKLIST, CLIENT_NOTES, RULES),
+    "i18n": build_i18n(I, INDUSTRIES, REGIONS, OTHER_NOTE, CHECKLIST, CLIENT_NOTES, RULES, EVIDENCE),
 }
 
 out = Path(__file__).resolve().parent.parent / "packs/map/world.json"

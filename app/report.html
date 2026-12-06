@@ -102,6 +102,7 @@
           <div id="platform-card" class="platform-card" aria-live="polite"></div>
           <div id="services-wrap" hidden>
             <h3 class="sub" id="services-q">Which service?</h3>
+            <p class="hint">Choose the one that describes you. It decides where Haq sends your complaint.</p>
             <div id="services" class="chips" role="radiogroup" aria-label="Service"></div>
           </div>
         </div>
@@ -147,6 +148,7 @@
       <section class="card step" data-step="3" aria-labelledby="t3" hidden>
         <h2 id="t3"><span class="num">3</span> <span data-i18n="report.s2">A few quick questions</span></h2>
         <h3 class="sub" id="who-h">The person it happened to is… <span class="opt">choose one</span></h3>
+        <p class="hint">Not sure, or don't want to say? Choose Prefer not to say. You can change any answer on the Review step.</p>
         <div id="victims" class="chips" role="radiogroup" aria-labelledby="who-h"></div>
         <div id="group-wrap" hidden>
           <h3 class="sub" id="group-h">The group includes… <span class="opt">tick all that apply</span></h3>
@@ -166,15 +168,15 @@
       <!-- 4. Details -->
       <section class="card step" data-step="4" aria-labelledby="t4" hidden>
         <h2 id="t4"><span class="num">4</span> <span data-i18n="report.s3">Details for your complaints</span> <span class="opt">optional</span></h2>
-        <p class="muted">Each box shows an example. Fill in what you know; leave the rest.</p>
+        <p class="muted">Each box shows an example. Fill in what you know; leave the rest. Missing details don't stop you from complaining.</p>
         <div class="grid">
           <label>Date<input type="date" id="d-date"></label>
           <label>Time<input type="time" id="d-time"></label>
           <label class="wide">Trip, order, profile or message reference<input id="d-reference" placeholder="e.g. Uber trip ID 7f3a-21c9, or instagram.com/username"></label>
-          <label class="wide">Person involved<input id="d-other" placeholder="e.g. Driver Ramesh, white Dzire HR 26 XX 1234, or the profile name"></label>
+          <label class="wide">Person involved<input id="d-other" placeholder="e.g. the name shown in the app, the vehicle number, or the profile name"></label>
           <label class="wide">What happened, in your own words<textarea id="d-what" rows="6"></textarea></label>
           <div id="text-hints" class="wide text-hints" aria-live="polite" hidden></div>
-          <label class="wide">Witnesses<input id="d-witnesses" placeholder="e.g. Security guard at the gate, 98xxxxxx00"></label>
+          <label class="wide">Witnesses<input id="d-witnesses" placeholder="e.g. Security guard at the gate, and their phone number"></label>
           <label>Platform ticket number<input id="d-ticket" placeholder="e.g. Ticket 449128"></label>
           <label>Your name<input id="d-name" autocomplete="name" placeholder="Your full name"></label>
           <label class="wide">Your phone and address, for complaints<input id="d-contact" placeholder="Your phone number and address"></label>
@@ -185,6 +187,7 @@
       <section class="card step" data-step="5" aria-labelledby="t5" hidden>
         <h2 id="t5"><span class="num">5</span> <span data-i18n="report.s4">Add your proof</span> <span class="opt">optional</span></h2>
         <p class="muted">Screenshots, chat exports, receipts, medical records, audio or video. Haq makes a SHA-256 fingerprint of each file, so you can show later that it was not changed. Files never leave this device.</p>
+        <div id="proof-list" aria-live="polite"></div>
         <div class="row">
           <label class="btn ghost" for="files">Add files</label>
           <input id="files" type="file" multiple accept="image/*,.pdf,.txt,.zip,audio/*,video/*" class="sr">
@@ -196,6 +199,7 @@
       <!-- 6. Review -->
       <section class="card step" data-step="6" aria-labelledby="t6" hidden>
         <h2 id="t6"><span class="num">6</span> Review</h2>
+        <p class="hint">Tap Edit next to any line to change it.</p>
         <div id="summary" class="summary"></div>
         <h3 class="sub">Who checked this?</h3>
         <div class="chips" role="radiogroup" aria-label="Reviewed by">
@@ -348,6 +352,22 @@
   </section>
 
   <button type="button" class="btn ghost sos-done" id="sos-done" data-i18n="sos.done">I'm safe now: record what happened</button>
+</dialog>
+<dialog id="fir-sheet" class="alert-dialog fir-sheet" aria-labelledby="fir-sheet-h">
+  <h2 id="fir-sheet-h">Before you print the FIR form</h2>
+  <p class="muted">The police use these details. Add what you know; anything left empty prints as a blank line to fill in by hand.</p>
+  <div class="fir-fields">
+    <label data-f="yourName">Your name<input id="fs-name" autocomplete="name" placeholder="Your full name"></label>
+    <label data-f="contact">Your phone and address<input id="fs-contact" placeholder="Your phone number and address"></label>
+    <label data-f="date">Date it happened<input id="fs-date" type="date"></label>
+    <label data-f="time">Time it happened<input id="fs-time" type="time"></label>
+    <label data-f="place">Where it happened<input id="fs-place" placeholder="e.g. Outside Gate 2, Salt Lake Stadium"></label>
+    <label data-f="whatHappened">What happened, in your own words<textarea id="fs-what" rows="3"></textarea></label>
+  </div>
+  <div class="row fir-actions">
+    <button type="button" class="btn primary" id="fs-print">Add and print</button>
+    <button type="button" class="btn ghost" id="fs-blank">Print with blanks to fill by hand</button>
+  </div>
 </dialog>
 <dialog id="alert-dialog" class="alert-dialog" aria-labelledby="alert-title">
   <div id="alert-body"></div>

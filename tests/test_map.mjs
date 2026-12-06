@@ -55,7 +55,7 @@ test("checklist download: ticks, sources and the disclaimer", () => {
   if (!md.includes("CERT-In 6 hours")) throw new Error("reporting clocks missing");
 });
 test("every entry and checklist line is in all six languages", () => {
-  const need = new Set([...pack.items.flatMap((x) => [x.name, x.what, x.applies, x.dates].filter(Boolean)),
+  const need = new Set([...pack.items.flatMap((x) => [x.name, x.what, x.applies, x.dates, x.evidence].filter(Boolean)),
     ...pack.industries.map((x) => x.label), ...pack.regions.map((x) => x.label), pack.other_note,
     ...pack.regions.map((x) => x.client_note), ...(pack.rules || []).map((x) => x.text),
     ...pack.checklist.flatMap((g) => [g.title, ...g.items])]);

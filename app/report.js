@@ -1,8 +1,9 @@
 // Haq Report page (v0.4): a step-by-step flow with a live law panel.
 // Nothing typed or added here is stored or sent anywhere.
-import { buildReport, victimsFrom, whoText, drafts, lawsFor, textSuggestions, findApp, directoryPlatform, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
+import { buildReport, matches, tokensFor, victimsFrom, whoText, drafts, lawsFor, textSuggestions, findApp, directoryPlatform, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
 import { PLACES } from "./places-in.js";
 import { icon } from "./icons.js";
+import { keepDraft } from "./draft.js";
 import { loadPack, sha256 } from "./common.js";
 import { t, currentLang } from "./i18n.js";
 import { reviewLabel } from "./engine.js";
@@ -14,7 +15,15 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const tel = (n) => `<a class="btn ghost small" href="tel:${esc(n)}">📞 Call ${esc(n)}</a>`;
 const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label || url)}</a>`;
 
-let pack, dir = null, platforms = {}, files = [], last = null, step = 1, coords = null;
+let pack, dir = null, platforms = {}, files = [], last = null, step = 1, coords = null, draft = null;
+// A quiet note when answers from earlier in this visit come back.
+function keptNote() {
+  const n = document.createElement("p");
+  n.className = "callout amber kept";
+  n.textContent = t("Your answers from this visit are back. Files need adding again. Tap Start over to clear them.");
+  $("form").prepend(n);
+  setTimeout(() => n.remove(), 9000);
+}
 
 // ---------- Setup ----------
 async function init() {
@@ -62,7 +71,7 @@ async function init() {
 
   $("example").innerHTML += EXAMPLES.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
   $("step-nav").innerHTML = STEPS.map((s, i) => `<li><button type="button" data-go="${i + 1}"><span class="dot">${i + 1}</span><span class="lbl">${s}</span></button></li>`).join("");
-  $("pack-review").textContent = `Rule pack: ${pack.name}, v${pack.version}, ${pack.status === "verified" ? "verified" : "community draft"}. ${reviewLabel(pack)}.`;
+  $("pack-review").textContent = `Rule pack: ${pack.name}, v${pack.version}, ${pack.status === "verified" ? "verified" : "source-checked"}. ${reviewLabel(pack)}.`;
 
   // Any change anywhere refreshes the dependent parts and the live law panel.
   $("form").addEventListener("change", refresh);
@@ -76,10 +85,36 @@ async function init() {
     const b = e.target.closest("[data-facts]");
     if (b) addFacts(b.dataset.facts.split(" "));
   });
-  $("step-nav").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) goTo(Number(b.dataset.go)); });
+  // The step bar can go back freely, but going forward checks each step on the way,
+  // so the required answers can't be skipped by tapping a later step.
+  $("step-nav").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]");
+    if (!b) return;
+    const to = Number(b.dataset.go);
+    for (let k = step; k < to; k++) if (!validate(k)) { if (k !== step) goTo(k), validate(k); return; }
+    goTo(to);
+  });
   $("next").addEventListener("click", () => validate(step) && goTo(step + 1));
   $("back").addEventListener("click", () => goTo(step - 1));
   $("locate").addEventListener("click", locate);
+  $("proof-list").addEventListener("change", (e) => {
+    const c = e.target.closest("[data-proof]");
+    if (!c) return;
+    c.checked ? proofTicks.add(c.dataset.proof) : proofTicks.delete(c.dataset.proof);
+    renderProof();
+  });
+  $("proof-list").addEventListener("click", (e) => {
+    const y = e.target.closest("[data-ask-yes]");
+    if (!y) return;
+    goTo(4);
+    setTimeout(() => { const f = $("d-ticket"); f.scrollIntoView({ behavior: "smooth", block: "center" }); f.focus({ preventScroll: true }); }, 350);
+  });
+  $("out").addEventListener("click", (e) => {
+    if (!e.target.closest("[data-goto-proof]")) return;
+    $("result").hidden = true;
+    $("form").hidden = false;
+    goTo(5);
+  });
   $("places-list").innerHTML = PLACES.map(([n, st]) => `<option value="${esc(n)}, ${esc(st)}"></option>`).join("");
   $("d-city").addEventListener("change", cityPicked);
   $("questions").addEventListener("change", (e) => {
@@ -89,7 +124,7 @@ async function init() {
   $("alert-close").addEventListener("click", () => $("alert-dialog").close());
   initSos();
   $("example").addEventListener("change", () => $("example").value && loadExample($("example").value));
-  $("clear-all").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
+  $("clear-all").addEventListener("click", () => { draft?.clear(); history.replaceState(null, "", location.pathname); location.reload(); });
   $("edit").addEventListener("click", () => { $("result").hidden = true; $("form").hidden = false; goTo(6); });
   if (matchMedia("(max-width: 820px)").matches) $("live-box").open = false;
   goTo(1);
@@ -97,6 +132,20 @@ async function init() {
   // Links such as report.html#example=uber-driver open a sample case (used by the home page demo).
   const fromLink = new URLSearchParams(location.hash.slice(1)).get("example");
   if (fromLink && EXAMPLES.some((e) => e.id === fromLink)) { $("example").value = fromLink; loadExample(fromLink); }
+  // Answers are kept for this visit, so a reload or an app update loses nothing.
+  draft = keepDraft($("form"), "haq.draft.report");
+  if (!fromLink) {
+    const d = draft.restore();
+    if (d) {
+      (d.proof || []).forEach((x) => proofTicks.add(x));
+      refresh();
+      goTo(Math.min(Math.max(d.step || 1, 1), STEPS.length));
+      keptNote();
+    }
+  }
+  const saveNow = () => draft.save({ step, proof: [...proofTicks] });
+  $("form").addEventListener("input", saveNow);
+  $("form").addEventListener("change", saveNow);
   addEventListener("hashchange", () => {
     const id = new URLSearchParams(location.hash.slice(1)).get("example");
     if (id && EXAMPLES.some((e) => e.id === id)) { $("example").value = id; loadExample(id); }
@@ -247,20 +296,37 @@ function goTo(n) {
   $("back").disabled = step === 1;
   $("next").hidden = step === STEPS.length;
   $("go").hidden = step !== STEPS.length;
+  if (step === 5) renderProof();
+  draft?.save({ step, proof: [...proofTicks] });
   if (step === STEPS.length) renderSummary();
   $("error").hidden = true;
   $("form").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// Only where it happened, the app, what happened and the review are required;
+// everything else stays optional and can be changed from the Review step.
+// A missing answer is pointed out next to it: the page scrolls to it,
+// outlines it and moves focus there.
 function validate(n) {
-  const fail = (m) => (showError(m), false);
-  if (n === 1 && !place()) return fail("Choose where it happened.");
-  if (n === 1 && place() === "app" && !$("platform").value) return fail("Choose the app or website.");
-  if (n === 1 && platformId() === "other" && !$("app-name").value.trim()) return fail("Type the name of the app or website.");
-  if (n === 2 && !checked("type").length) return fail("Choose at least one thing that happened.");
-  if (n === 2 && checked("type").includes("other") && !$("other-text").value.trim()) return fail("Describe what happened in a few words.");
-  if (n === 6 && !checked("reviewer").length) return fail("Choose who reviewed it.");
-  if (n === 6 && !$("confirm").checked) return fail("Confirm that the details are true to the best of your knowledge.");
+  const fail = (m, el) => {
+    showError(m);
+    if (el) {
+      el.classList.add("ask-here");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.querySelector("input,select,textarea")?.focus({ preventScroll: true });
+      const clear = () => { el.classList.remove("ask-here"); $("error").hidden = true; };
+      el.addEventListener("change", clear, { once: true });
+      el.addEventListener("input", clear, { once: true });
+    }
+    return false;
+  };
+  if (n === 1 && !place()) return fail("Choose where it happened.", $("places"));
+  if (n === 1 && place() === "app" && !$("platform").value) return fail("Choose the app or website.", $("platform").closest("label") || $("platform"));
+  if (n === 1 && platformId() === "other" && !$("app-name").value.trim()) return fail("Type the name of the app or website.", $("app-name").closest("label") || $("app-name"));
+  if (n === 2 && !checked("type").length) return fail("Choose at least one thing that happened.", $("types"));
+  if (n === 2 && checked("type").includes("other") && !$("other-text").value.trim()) return fail("Describe what happened in a few words.", $("other-text").closest("label") || $("other-text"));
+  if (n === 6 && !checked("reviewer").length) return fail("Choose who reviewed it.", document.querySelector('input[name="reviewer"]')?.closest(".chips,fieldset,div"));
+  if (n === 6 && !$("confirm").checked) return fail("Confirm that the details are true to the best of your knowledge.", $("confirm").closest("label"));
   return true;
 }
 
@@ -268,16 +334,41 @@ function renderSummary() {
   const plat = platform();
   const typeLabels = pack.types.filter((t) => checked("type").includes(t.id)).map((t) => t.label);
   const yes = pack.questions.filter((q) => answers()[q.id]).map((q) => q.text);
-  const row = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : "");
+  const row = (k, v, n) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd><button type="button" class="edit" data-edit="${n}" aria-label="${esc(t("Edit"))}: ${esc(k)}">${esc(t("Edit"))}</button></div>` : "");
   $("summary").innerHTML = `<dl>
-    ${row("Where", place() === "app" ? (plat ? plat.short_name : $("app-name").value || "Another app or website") + (plat?.services ? ` (${plat.services[service()]?.label})` : "") : "In person")}
-    ${row("Location", [[$("d-place").value, $("d-city").value].filter(Boolean).join(", "), coords && locationText(coords)].filter(Boolean).join(" · "))}
-    ${row("What happened", typeLabels.join(", "))}
-    ${row("The person is", affectedText(t))}
-    ${row("Confirmed", yes.join(" · "))}
-    ${row("Files", files.length ? `${files.length} added` : "")}
-  </dl><button type="button" class="btn ghost small" data-go-step="1">Change answers</button>`;
+    ${row("Where", place() === "app" ? (plat ? plat.short_name : $("app-name").value || "Another app or website") + (plat?.services ? ` (${plat.services[service()]?.label})` : "") : "In person", 1)}
+    ${row("Location", [[$("d-place").value, $("d-city").value].filter(Boolean).join(", "), coords && locationText(coords)].filter(Boolean).join(" · "), 1)}
+    ${row("What happened", typeLabels.join(", "), 2)}
+    ${row("The person is", affectedText(t), 3)}
+    ${row("Confirmed", yes.join(" · "), 3)}
+    ${row("Files", files.length ? `${files.length} added` : "", 5)}
+  </dl><button type="button" class="btn ghost small" data-go-step="1">Change answers</button>
+  ${strongerHtml()}`;
   $("summary").querySelector("[data-go-step]").addEventListener("click", () => goTo(1));
+  $("summary").querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => goTo(Number(b.dataset.edit))));
+  $("summary").querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
+    const [n, id] = b.dataset.add.split(":");
+    goTo(Number(n));
+    setTimeout(() => { const f = $(id); f?.scrollIntoView({ behavior: "smooth", block: "center" }); (f?.matches("input,select,textarea") ? f : f?.querySelector("input,select,textarea"))?.focus({ preventScroll: true }); }, 350);
+  }));
+}
+
+// Optional details that make a complaint stronger. Never required: people often
+// don't know them, and the police can't refuse a complaint without them.
+function strongerHtml() {
+  const v = (id) => ($(id)?.value || "").trim();
+  const real = (x) => x && !/<your |<name in the app>|<vehicle number>/.test(x);
+  const miss = [
+    !checked("who").length && ["Who it happened to", "3:victims"],
+    !v("d-date") && ["When it happened", "4:d-date"],
+    !(v("d-place") || v("d-city") || coords) && place() !== "app" && ["Where exactly", "1:d-city"],
+    !v("d-other") && ["Who did it, as far as you know", "4:d-other"],
+    !real(v("d-name")) && ["Your name", "4:d-name"],
+    !real(v("d-contact")) && ["How to reach you", "4:d-contact"],
+  ].filter(Boolean);
+  if (!miss.length) return "";
+  return `<div class="stronger"><p><strong>${esc(t("Your complaint will be stronger with:"))}</strong> <span class="muted">${esc(t("All optional. Add what you know, or skip."))}</span></p>
+    <div class="chips">${miss.map(([label, go]) => `<button type="button" class="chip add" data-add="${go}">+ ${esc(t(label))}</button>`).join("")}</div></div>`;
 }
 
 // "A group of people: women, children (a mother and two daughters)" for the summary and the complaints.
@@ -525,6 +616,79 @@ function readMapsLink() {
     : "No coordinates found in that link.";
 }
 
+// ---------- Proof: what this situation needs, and how strong the case is ----------
+// The checklist follows what happened (online, on an app, an injury, a child...).
+// Items tick themselves when the person adds the matching file or detail, or
+// they can tick "I have this". Nothing is required: it shows, it doesn't block.
+const proofTicks = new Set();
+const filled = (id, url) => {
+  const v = ($(id)?.value || "").trim();
+  if (!v || /<your |<name in the app>|<vehicle number>/.test(v)) return false;
+  return url ? /(https?:\/\/|www\.|\.(com|in|me|net|org)\/)/i.test(v) : true;
+};
+function proofItems() {
+  const tokens = tokensFor(input());
+  return (pack.proof || []).filter((p) => !p.when || matches(p.when, tokens)).map((p) => {
+    let auto = false;
+    if (p.auto === "files") auto = files.length > 0;
+    else if (p.auto?.startsWith("field:")) { const [, id, url] = p.auto.split(":"); auto = filled(id, url === "url"); }
+    return { ...p, auto, done: auto || proofTicks.has(p.id) };
+  });
+}
+// A shield, Haq's own shape, filling from the bottom as proof is added.
+// 0 = needs more proof, 1 = getting stronger, 2 = strong. Missing key proof
+// (screenshots for online harm) keeps it below strong, whatever the count.
+function level(done, total, keyMissing) {
+  const f = total ? done / total : 0;
+  const l = f >= 0.67 ? 2 : f >= 0.34 ? 1 : 0;
+  return keyMissing ? Math.min(l, 1) : l;
+}
+function shield(done, total, keyMissing) {
+  const f = total ? done / total : 0;
+  const tone = ["low", "mid", "good"][level(done, total, keyMissing)];
+  const y = (60 - 52 * f).toFixed(1);
+  return `<svg class="shield-meter ${tone}" viewBox="0 0 48 60" width="44" height="55" aria-hidden="true">
+    <defs><clipPath id="shield-clip"><path d="M24 2 44 9v18c0 14-9 25-20 31C13 52 4 41 4 27V9z"/></clipPath></defs>
+    <path d="M24 2 44 9v18c0 14-9 25-20 31C13 52 4 41 4 27V9z" class="s-bg"/>
+    <rect x="0" y="${y}" width="48" height="60" class="s-fill" clip-path="url(#shield-clip)"/>
+    <path d="M24 2 44 9v18c0 14-9 25-20 31C13 52 4 41 4 27V9z" class="s-edge"/></svg>`;
+}
+function strengthWord(done, total, keyMissing) {
+  return [t("Needs more proof"), t("Getting stronger"), t("Strong")][level(done, total, keyMissing)];
+}
+// The checklist (step 5) and the summary with coloured callouts (results).
+function caseHtml(results) {
+  const items = proofItems();
+  const done = items.filter((i) => i.done).length;
+  const noScreens = items.some((i) => i.id === "screens" && !i.done) && (place() === "app" || checked("type").includes("online"));
+  const head = `<div class="case-head">${shield(done, items.length, noScreens)}<div><b>${esc(t("Your case:"))} ${esc(strengthWord(done, items.length, noScreens))}</b>
+    <span class="muted">${done} / ${items.length} ${esc(t("pieces of proof"))}</span></div></div>`;
+  if (results) {
+    const d = last?.details || {};
+    const red = [];
+    if (!String(d.date || "").trim()) red.push(t("No date yet. Some routes have time limits, so the date matters."));
+    if (noScreens) red.push(t("No screenshots yet. Online abuse is hard to prove without them."));
+    const green = items.filter((i) => !i.done).slice(0, 3).map((i) => t(i.text));
+    return `<div class="case">${head}
+      ${red.map((m) => `<p class="callout red"><b>${esc(t("This may not help your case:"))}</b> ${esc(m)}</p>`).join("")}
+      ${green.length ? `<div class="callout green"><b>${esc(t("Add this to make it stronger:"))}</b><ul>${green.map((g) => `<li>${esc(g)}</li>`).join("")}</ul><button type="button" class="btn ghost small" data-goto-proof>${esc(t("Add proof"))}</button></div>` : ""}
+      <p class="callout amber">${esc(t("Keep the original files and the phone. Don't edit or crop them."))}</p></div>`;
+  }
+  const plat = platform();
+  const howSteps = plat?.report?.steps || [...document.querySelectorAll("#any-app-guide li")].map((li) => li.textContent);
+  return `<div class="case">${head}<ul class="proof">${items.map((i) => `<li class="${i.done ? "done" : ""}">
+      <label><input type="checkbox" data-proof="${esc(i.id)}"${i.done ? " checked" : ""}${i.auto ? " disabled" : ""}> <span>${esc(t(i.text))}</span>${i.auto ? ` <small class="muted">${esc(t("added"))}</small>` : ""}</label>
+      ${i.howto && !i.done ? `<div class="ask"><span>${esc(t("Did you already report it in the app?"))}</span>
+        <button type="button" class="chip" data-ask-yes="${esc(i.id)}">${esc(t("Yes"))}</button>
+        <details><summary class="chip">${esc(t("No, show me how"))}</summary><ol>${howSteps.map((x) => `<li>${esc(t(x))}</li>`).join("")}</ol>
+        <p class="small muted">${esc(t("Then add the ticket number in step 4. It shows you gave the app a chance to act."))}</p></details></div>` : ""}</li>`).join("")}</ul></div>`;
+}
+function renderProof() {
+  const box = $("proof-list");
+  if (!box) return;
+  box.innerHTML = caseHtml(false);
+}
+
 // ---------- Evidence files: fingerprint locally ----------
 $("files").addEventListener("change", async (e) => {
   for (const f of e.target.files) {
@@ -533,6 +697,7 @@ $("files").addEventListener("change", async (e) => {
   }
   e.target.value = "";
   renderFiles();
+  renderProof();
 });
 
 function renderFiles() {
@@ -546,6 +711,7 @@ function renderFiles() {
     const f = files.splice(Number(b.dataset.remove), 1)[0];
     if (f.url) URL.revokeObjectURL(f.url);
     renderFiles();
+    renderProof();
   }));
 }
 
@@ -639,6 +805,7 @@ function lawSourceName(u) {
 function lawRow(l, on) {
   return `<li><label class="lawpick"><input type="checkbox" data-law="${esc(l.ref)}"${on ? " checked" : ""}>
     <span><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(earlier ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</span></label>
+    ${l.needs ? `<p class="needs"><b>${t("The police will want:")}</b> ${esc(t(l.needs))}</p>` : ""}
     ${l.source ? `<p class="src">${t("Source:")} ${link(l.source, lawSourceName(l.source))}</p>` : ""}</li>`;
 }
 
@@ -676,7 +843,8 @@ function render({ report, drafts: dr }) {
     ${report.service && !report.service.available ? `<p class="notice svc"><strong>${esc(report.service.label)}:</strong> ${esc(report.service.note)}</p>` : ""}
     ${report.emergency ? '<p class="emergency inline"><strong>Someone is in danger: call 112 first.</strong> Everything below can wait.</p>' : ""}
     <p class="pill soft">${reviewed}</p>
-    ${/<your |<name in the app>/.test(JSON.stringify(last.details || {})) ? `<p class="check-note placeholder-note">${esc(t("Replace <your name> and <your phone number> with your own details before you send anything."))}</p>` : ""}
+    ${caseHtml(true)}
+    ${/<your |<name in the app>|<vehicle number>/.test(JSON.stringify(last.details || {})) ? `<p class="check-note placeholder-note">${esc(t("Replace <your name> and <your phone number> with your own details before you send anything."))}</p>` : ""}
     <article class="pack"><h3>What the law may say</h3>
       ${lawPicker}
       ${report.notes.map((n) => `<p class="check-note">${esc(n)}</p>`).join("")}
@@ -730,9 +898,39 @@ async function copy(text) {
 }
 
 // ---------- Printing: complaint letter, or evidence pack ----------
+// The FIR form is where details matter most. Before printing, Haq asks only for
+// the FIR details that are missing (or still a sample placeholder), in one short
+// sheet. Nothing is forced: "Print with blanks" prints lines to fill in by hand.
+const FIR_FIELDS = [["yourName", "fs-name", "d-name"], ["contact", "fs-contact", "d-contact"], ["date", "fs-date", "d-date"], ["time", "fs-time", "d-time"], ["place", "fs-place", "d-place"], ["whatHappened", "fs-what", "d-what"]];
+const blankish = (v) => !String(v || "").trim() || /<your |<name in the app>|<vehicle number>/.test(v);
 function printComplaint() {
   if (!last) return;
-  const d = last.details, r = last.report;
+  const d = last.details;
+  const missing = FIR_FIELDS.filter(([k]) => blankish(d[k]) && !(k === "place" && d.coords));
+  if (!missing.length) return printFir();
+  const sheet = $("fir-sheet");
+  sheet.querySelectorAll("[data-f]").forEach((l) => { l.hidden = !missing.some(([k]) => k === l.dataset.f); });
+  missing.forEach(([k, fid]) => { $(fid).value = blankish(d[k]) ? "" : d[k]; });
+  sheet.showModal();
+  sheet.querySelector("[data-f]:not([hidden]) input, [data-f]:not([hidden]) textarea")?.focus();
+}
+function firSheetDone(fill) {
+  const sheet = $("fir-sheet");
+  if (fill) {
+    for (const [k, fid, did] of FIR_FIELDS) {
+      const v = $(fid).value.trim();
+      if (!sheet.querySelector(`[data-f="${k}"]`).hidden && v) { last.details[k] = v; if ($(did)) $(did).value = v; }
+    }
+    regen();
+  }
+  sheet.close();
+  printFir();
+}
+function printFir() {
+  if (!last) return;
+  const r = last.report;
+  // Sample placeholders never reach the FIR form: they print as blank lines.
+  const d = Object.fromEntries(Object.entries(last.details).map(([k, v]) => [k, typeof v === "string" && blankish(v) ? "" : v]));
   const laws = chosenLaws().map((l) => (l.custom ? l.title : `${l.ref}${l.old ? ` (earlier ${l.old})` : ""}: ${l.title}`));
   $("pack-print").innerHTML = firInformation({
     informant: { name: d.yourName, phone: d.contact },
@@ -743,6 +941,8 @@ function printComplaint() {
   window.print();
 }
 $("print-complaint").addEventListener("click", printComplaint);
+$("fs-print").addEventListener("click", () => firSheetDone(true));
+$("fs-blank").addEventListener("click", () => firSheetDone(false));
 
 function packHtml(data, imgSrc) {
   const { report, details: d } = data;

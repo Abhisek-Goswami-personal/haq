@@ -14,6 +14,35 @@ Everything Haq says comes from **rule packs**: plain JSON files in the [`packs/`
 | `packs/map/` | Compliance map | `world.json`: laws and standards by industry and region, each with its official source and dates, plus the security checklist. Written by `scripts/make_map_pack.py`, with Hindi and Bengali in `scripts/map_i18n.py` and Spanish, French and German in `scripts/map_i18n_eu.py` |
 | `packs/awareness/` | Did you know? | `india.json`: facts about Indian laws; `global.json`: facts about laws that reach businesses across borders (EU, UK, US, and India's outsourcing carve-out). Each fact has a title, text and example in all six languages, its law and its official source, and may carry `from`/`until` dates. Each pack needs at least 14 facts on any day. |
 
+### Proof and what each law needs (Report)
+
+Every law in `packs/report/india.json` has a **`needs`** line: what the police will want to use it, in plain words, written from the official text. Report shows it under the law as **The police will want:**. The validator refuses a law without it.
+
+The **`proof`** list drives the checklist and the shield on Report. Each item:
+
+```json
+{
+  "id": "screens",
+  "text": "Screenshots showing the date, time and the other person's profile or number",
+  "when": {"where": ["online"]},
+  "auto": "files"
+}
+```
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `id` | yes | Unique, short. Saved in the visit's answers when ticked. |
+| `text` | yes | The line shown in the checklist, in English. Translations go in the `text` blocks of the i18n files. |
+| `how` | no | Steps shown under the item. The `ticket` item uses the platform's own report steps instead. |
+| `when` | no | Same matcher as incidents (`where`, `what`, `who`, `kinds`). Leave it out to show the item for every case. |
+| `auto` | no | Ticks the item by itself: `files` when a file is added, `field:d-ticket` when that field has text, `field:d-link:url` when it holds a web address. |
+
+The shield fills with the share of shown items that are ticked, by the person or by `auto`: under a third is **Needs more proof**, under two thirds **Getting stronger**, then **Strong**. Missing screenshots for online harm keep it at **Getting stronger** at most, because the red note says the case needs them. It never blocks sending.
+
+### Documents and auditor evidence
+
+Schemes in `packs/benefits/india.json` list `docs`; Schemes shows them as **The office will ask for:** with a tick per document (kept on the device, `haq.draft.docs`). Compliance map entries may carry **`evidence`**: what an auditor or regulator will ask to see. It is shown on the card and in the downloaded checklist, and needs all six languages (`EVIDENCE` in `scripts/map_i18n.py`, `TEXT` in `scripts/map_i18n_eu.py`).
+
 ### Compliance map entries
 
 Each entry in `packs/map/world.json` looks like this:

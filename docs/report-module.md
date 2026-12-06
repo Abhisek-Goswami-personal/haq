@@ -142,3 +142,29 @@ While either is on, a red banner with call links stays at the top of the page. H
 ## Sample cases
 
 The sample cases (the **Try a sample case** menu, and links such as `report.html#example=uber-driver`) never use real-looking names or phone numbers. They fill in placeholders: `<your name>`, `<your phone number>`, `<your address>` and, for someone named in an app, `<name in the app>`. A note under the menu says so, and while any placeholder is left, the result shows a reminder to replace it before sending. Places, dates and order IDs in the samples are made up.
+
+## Required answers, Review and the FIR form
+
+Only three answers are required: where it happened (and which app, for apps), what happened, and the confirmation on the Review step. A missing one is outlined next to the question; the page scrolls there and focus moves to it. The step bar can go back freely but can't skip forward past a required answer.
+
+Everything else is optional. The Review step lists every answer with an **Edit** button, and a row of **+** chips for details that would make the complaint stronger (who it happened to, the date, who did it, your name, how to reach you). Tapping one opens that field.
+
+The FIR information form is where details matter most. When the person downloads it, Haq opens a short sheet with only the FIR details still missing or still a sample placeholder: name, phone and address, date, time, place and what happened. **Add and print** fills them in (and into the complaints too); **Print with blanks to fill by hand** prints blank lines. SOS keeps its own one-tap FIR, unchanged.
+
+## Proof checklist and case strength
+
+Step 5 (Evidence) shows a **proof checklist** that follows the answers: screenshots and the link for online harm, the order or ride ID for an app, a medical report for an injury, the child's age when a child is involved, CCTV and witnesses for something in person, and so on (the `proof` list in the pack, see [Rule packs](rule-packs.md#proof-and-what-each-law-needs-report)). Items tick themselves when a file or detail is added; the person can tick **I have this** for anything kept elsewhere.
+
+For the in-app report, Haq asks **Did you already report it in the app?** **Yes** jumps to the ticket field. **No, show me how** opens that app's own report steps, or general steps when Haq has no pack for the app.
+
+A **shield** fills from the bottom as proof is added: **Needs more proof**, **Getting stronger**, **Strong**. The result repeats it with three kinds of note:
+
+- **Red**, *This may not help your case*: proof the laws chosen rely on that is still missing.
+- **Green**, *Add this to make it stronger*: the next items to add, with an **Add proof** button back to step 5.
+- **Amber**: keep original files and the phone; don't crop or edit.
+
+Every law also shows **The police will want:** (its `needs` line). Nothing here blocks sending.
+
+## Answers kept for the visit
+
+Report and Schemes keep their answers in the browser's session storage (`haq.draft.report`, `haq.draft.schemes`) as the person types, so a reload, a closed tab restored, or an update doesn't lose them. Files are never saved and need adding again; a note says so when answers come back. **Start over** or closing the browser clears them. When a new version of Haq is published, the app does not reload by itself: a bar says *Haq was updated. Your answers are kept.* with **Update now** and **Later**.

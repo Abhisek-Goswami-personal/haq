@@ -61,7 +61,7 @@ function render() {
     const p = rep.pack, s = rep.summary;
     const rules = rep.rules.filter((r) => !onlyFix || r.status === "missing" || r.status === "partly");
     return `<article class="pack">
-      <h3>${esc(p.name)}${p.status === "community-draft" ? '<span class="status-badge">Community draft</span>' : ""}</h3>
+      <h3>${esc(p.name)}${p.status === "community-draft" ? '<span class="status-badge" title="Written from official sources and checked against them every week; not yet reviewed by a lawyer.">Source-checked</span>' : ""}</h3>
       <p class="meta">Rule pack v${esc(p.version)} · ${esc(p.review_label)} · <a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">official text</a>${p.note ? `<br>${esc(p.note)}` : ""}</p>
       <div class="score">
         <span class="pill covered">${s.covered} of ${s.total} covered</span>

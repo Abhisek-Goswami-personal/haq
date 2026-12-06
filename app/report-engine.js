@@ -527,7 +527,7 @@ export const EXAMPLES = [
     id: "uber-driver", label: "Uber driver abused my mother",
     place: "app", platform: "uber", service: "rides", types: ["verbal"], victims: ["woman"],
     answers: { threat: true, public_place: true },
-    details: { yourName: "<your name>", contact: "<your phone number>, <your address>", date: "2026-12-01", time: "21:40", place: "Outside Galleria Market, DLF Phase 4, Gurugram", reference: "Uber trip ID 7f3a-21c9", otherPerson: "Driver Ramesh (as shown in the app), white Dzire HR 26 XX 1234", witnesses: "Security guard at Galleria gate", ticket: "Uber support ticket 449128", whatHappened: "When we asked the driver to follow the app route, he shouted obscene words at my mother, then stopped the car and said he would come to our house and 'teach us a lesson'. We got out and he drove off." },
+    details: { yourName: "<your name>", contact: "<your phone number>, <your address>", date: "2026-12-01", time: "21:40", place: "Outside Galleria Market, DLF Phase 4, Gurugram", reference: "Uber trip ID 7f3a-21c9", otherPerson: "Driver <name in the app>, white car <vehicle number>", witnesses: "Security guard at Galleria gate", ticket: "Uber support ticket 449128", whatHappened: "When we asked the driver to follow the app route, he shouted obscene words at my mother, then stopped the car and said he would come to our house and 'teach us a lesson'. We got out and he drove off." },
   },
   {
     id: "instagram-teen", label: "Instagram harassment of a 15-year-old",

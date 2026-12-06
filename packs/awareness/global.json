@@ -3,7 +3,7 @@
   "name": "Did you know? (for businesses, worldwide)",
   "module": "awareness",
   "jurisdiction": "GLOBAL",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -57,7 +57,7 @@
       "de": {
         "title": "In der EU muss eine Datenpanne in 72 Stunden gemeldet werden",
         "text": "Verliert oder veröffentlicht ein Unternehmen personenbezogene Daten von Menschen in der EU, muss es seine Datenschutzbehörde innerhalb von 72 Stunden nach Bekanntwerden informieren, außer es ist unwahrscheinlich, dass jemand gefährdet ist.",
-        "example": "Ein Hacker kopiert am Montagmorgen Ihre Kundenliste. Melden Sie es bis Donnerstagmorgen der Behörde, auch wenn Sie noch prüfen."
+        "example": "Ein Hacker kopiert am Montagmorgen deine Kundenliste. Melde es bis Donnerstagmorgen der Behörde, auch wenn du noch prüfst."
       }
     },
     {
@@ -92,7 +92,7 @@
       "de": {
         "title": "Jeder kann von einem Unternehmen eine Kopie seiner Daten verlangen",
         "text": "Menschen in der EU können ein Unternehmen fragen, welche personenbezogenen Daten es über sie hat, und eine Kopie bekommen. Das Unternehmen muss innerhalb eines Monats antworten, meist kostenlos.",
-        "example": "Eine Kundin in Deutschland fragt per E-Mail, was Sie über sie wissen. Schicken Sie ihr innerhalb eines Monats eine Kopie ihrer Daten."
+        "example": "Eine Kundin in Deutschland fragt per E-Mail, was du über sie weißt. Schick ihr innerhalb eines Monats eine Kopie ihrer Daten."
       }
     },
     {
@@ -302,7 +302,7 @@
       "de": {
         "title": "Hersteller müssen ausgenutzte Lücken in 24 Stunden melden",
         "text": "Seit 11. September 2026 müssen Hersteller von Apps, Software und smarten Geräten, die in der EU verkauft werden, innerhalb von 24 Stunden eine Frühwarnung abgeben, wenn sie erfahren, dass Angreifer eine Lücke in ihrem Produkt nutzen.",
-        "example": "Sie verkaufen in Europa eine smarte Kamera und erfahren, dass Hacker eine Lücke ausnutzen. Melden Sie es binnen eines Tages über die zentrale Meldeplattform der EU."
+        "example": "Du verkaufst in Europa eine smarte Kamera und erfährst, dass Hacker eine Lücke ausnutzen. Melde es binnen eines Tages über die zentrale Meldeplattform der EU."
       }
     },
     {
@@ -337,7 +337,7 @@
       "de": {
         "title": "Im Vereinigten Königreich: Datenpanne in 72 Stunden an das ICO melden",
         "text": "Kann eine Verletzung personenbezogener Daten Menschen gefährden, muss das Unternehmen sie innerhalb von 72 Stunden nach Bekanntwerden dem Information Commissioner's Office melden.",
-        "example": "Eine Datei mit Daten britischer Kunden geht per E-Mail an die falsche Person. Kann das schaden, melden Sie es in 72 Stunden dem ICO."
+        "example": "Eine Datei mit Daten britischer Kunden geht per E-Mail an die falsche Person. Kann das schaden, melde es in 72 Stunden dem ICO."
       }
     },
     {

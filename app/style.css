@@ -1337,9 +1337,9 @@ html.welcoming body>:not(#welcome):not(.emergency){visibility:hidden}
 
 /* Compliance map: company and client regions */
 #m-cli .chip.own{opacity:.75}
-.map-scope{margin:.2rem 0 .8rem;font-weight:600;color:var(--brand)}
+.map-scope{margin:.2rem 0 .8rem;font-weight:600;color:var(--pinkink)}
 .why-badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:middle;background:var(--fill,rgba(127,127,127,.15))}
-.why-badge.clients{background:rgba(255,46,126,.14);color:var(--brand)}
+.why-badge.clients{background:rgba(255,46,126,.14);color:var(--pinkink)}
 .map-notes{margin:0 0 1rem}.map-notes h3{font-size:1rem;margin:0 0 .5rem}
 .rule-note{margin:.4rem 0}
 
@@ -1378,3 +1378,79 @@ html.welcoming body>:not(#welcome):not(.emergency){visibility:hidden}
   .btn.small,.theme-toggle,.mt-help summary,.mt-settings summary,.sos-link,.how-case,.how-back,.how-next,.how-play,.eb-reset{position:relative}
   .btn.small::after,.theme-toggle::after,.mt-help summary::after,.mt-settings summary::after,.sos-link::after,.how-case::after,.how-back::after,.how-next::after,.how-play::after,.eb-reset::after{content:"";position:absolute;inset:-6px;min-width:44px;min-height:44px;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% + 12px);height:calc(100% + 12px)}
 }
+
+/* A required answer that is missing: outlined in place, never a pop-up */
+.ask-here{border-radius:14px;outline:2px solid #ff3b30;outline-offset:4px;animation:needs .32s ease}
+@keyframes needs{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.ask-here{animation:none}}
+/* Review: optional details that make a complaint stronger */
+.stronger{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--pink) 6%,var(--card))}
+.stronger p{margin:0 0 8px}
+.stronger .chips{display:flex;flex-wrap:wrap;gap:8px}
+.stronger .chip.add{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;font-weight:600;font:inherit;border:1px dashed color-mix(in srgb,var(--pink) 45%,transparent);background:var(--card);color:var(--ink)}
+
+/* One-line help where people hesitate, and Edit on each Review line */
+.hint{margin:-4px 0 10px;font-size:13.5px;color:var(--soft)}
+.tip{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#ffcc00 12%,var(--card));font-size:14px}
+.summary dl>div{position:relative;padding-right:64px}
+.summary .edit{position:absolute;right:0;top:50%;transform:translateY(-50%);font:inherit;font-size:14px;font-weight:600;color:var(--pinkink);background:none;border:0;padding:8px 10px;min-height:40px;cursor:pointer}
+
+/* FIR sheet: only the missing FIR details, in one short step */
+.fir-sheet,.fir-sheet h2,.fir-sheet p{text-align:left}
+.fir-sheet{max-width:min(94vw,480px)}
+.fir-sheet h2{margin:0 0 6px;font-size:20px}
+.fir-fields{display:grid;gap:10px;margin:14px 0}
+.fir-fields label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.fir-fields label[hidden]{display:none}
+.fir-actions{display:grid;gap:8px}
+
+/* Case strength: Haq's shield fills from the bottom as proof is added */
+.case{display:grid;gap:10px;margin:0 0 16px}
+.case-head{display:flex;align-items:center;gap:12px}
+.case-head b{display:block;font-size:16px}
+.case-head .muted{font-size:13px}
+.shield-meter .s-bg{fill:color-mix(in srgb,var(--pink) 8%,var(--card))}
+.shield-meter .s-edge{fill:none;stroke:color-mix(in srgb,var(--pink) 55%,transparent);stroke-width:2}
+.shield-meter .s-fill{transition:y .5s cubic-bezier(.3,.7,.2,1)}
+.shield-meter.low .s-fill{fill:#ff6b5e}
+.shield-meter.mid .s-fill{fill:#ffb020}
+.shield-meter.good .s-fill{fill:#30c25a}
+@media (prefers-reduced-motion:reduce){.shield-meter .s-fill{transition:none}}
+/* Callouts: red may not help, green makes it stronger, amber keep in mind */
+.callout{margin:0;padding:11px 14px;border-radius:14px;font-size:14.5px;line-height:1.45;border-left:4px solid}
+.callout ul{margin:6px 0 8px 18px;padding:0}
+.callout.red{background:color-mix(in srgb,#ff3b30 9%,var(--card));border-color:#ff3b30}
+.callout.green{background:color-mix(in srgb,#30c25a 10%,var(--card));border-color:#30c25a}
+.callout.amber{background:color-mix(in srgb,#ffb020 12%,var(--card));border-color:#ffb020}
+.callout.red b{color:#d70015}.callout.green b{color:#1f8a3e}
+[data-theme="dark"] .callout.red b{color:#ff6b6b}[data-theme="dark"] .callout.green b{color:#5fe08a}
+/* Proof checklist */
+.proof{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.proof li{padding:10px 12px;border-radius:12px;background:var(--fill-2,rgba(118,118,128,.08))}
+.proof li.done{background:color-mix(in srgb,#30c25a 10%,var(--card))}
+.proof label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.proof input{margin-top:3px;accent-color:#30c25a}
+.proof .ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0 28px;font-size:14px}
+.proof .ask details{flex-basis:100%}
+.proof .ask summary{display:inline-flex;list-style:none;cursor:pointer}
+.proof .ask summary::-webkit-details-marker{display:none}
+.proof .ask ol{margin:8px 0 4px 18px;font-size:14px}
+/* What the police will want, under each law */
+.needs{margin:6px 0 0;font-size:13.5px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,#30c25a 8%,var(--card))}
+.proof .ask .chip{display:inline-flex!important;width:auto}
+/* "Haq was updated" banner: never reloads on its own */
+.update-bar{position:fixed;left:12px;right:12px;bottom:96px;z-index:70;max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px -12px rgba(0,0,0,.35),0 0 0 1px rgba(127,127,127,.18);font-size:14.5px}
+.update-bar span{flex:1 1 200px}
+.kept{margin-bottom:12px}
+.sc-docs.proof{list-style:none;padding:0;margin:6px 0 0}
+.ready{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(118,118,128,.14);color:var(--soft)}
+.ready.all{background:color-mix(in srgb,#30c25a 18%,var(--card));color:#1f8a3e}
+
+.sc-docs.proof li{padding:10px 12px;border-radius:12px;background:var(--fill-2,rgba(118,118,128,.08))}
+.sc-docs.proof li::before,.sc-docs.proof li::after{display:none!important;content:none!important}
+.sc-docs.proof li.done{background:color-mix(in srgb,#30c25a 10%,var(--card))}
+.sc-docs.proof label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.sc-docs.proof input{margin-top:3px;accent-color:#30c25a}
+.proof label,.proof label:has(input:checked),.sc-docs.proof label,.sc-docs.proof label:has(input:checked){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0;transform:none!important}
+.proof label small{margin-left:auto;white-space:nowrap;color:#1f8a3e}
+.proof input:checked+span,.sc-docs.proof input:checked+span{box-shadow:none!important;background:none!important;border:0!important}

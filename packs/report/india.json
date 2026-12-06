@@ -3,7 +3,7 @@
   "name": "Report abuse (India)",
   "module": "report",
   "jurisdiction": "IN",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -153,7 +153,8 @@
         ]
       },
       "note": "Rude or abusive words alone may not be enough: the insult must be likely to provoke a breach of peace.",
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "What was said or done to insult you, and that it was meant to provoke you: the words, who said them, where and when."
     },
     {
       "ref": "BNS 351",
@@ -164,7 +165,8 @@
           "q:threat"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "The exact words or messages of the threat, who made it and when. The threat must be to harm you, your reputation or property, or someone you care about."
     },
     {
       "ref": "BNS 296",
@@ -179,7 +181,8 @@
           "type:sexual"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "That it happened in or near a public place, and what was said or done there."
     },
     {
       "ref": "BNS 115(2)",
@@ -191,7 +194,8 @@
           "q:injury"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "Proof of the hurt: a medical report, photos of the injuries with the date, and who caused them."
     },
     {
       "ref": "BNS 117(2)",
@@ -202,7 +206,8 @@
           "q:serious_injury"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "A medical report showing a serious injury, such as a fracture, a lost tooth or pain that kept you from normal life for 15 days."
     },
     {
       "ref": "BNS 118",
@@ -217,7 +222,8 @@
           "q:injury"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "What the weapon or means was, such as a knife, rod, acid or fire, with a medical report and photos of the injuries."
     },
     {
       "ref": "BNS 131",
@@ -229,7 +235,8 @@
           "type:sexual"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "What force was used, such as touching, pushing or grabbing; who did it, when and where; and any witnesses."
     },
     {
       "ref": "BNS 126(2)",
@@ -240,7 +247,8 @@
           "q:restrained"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "How you were stopped from going where you had a right to go: by whom, when and for how long."
     },
     {
       "ref": "BNS 356",
@@ -251,7 +259,8 @@
           "q:false_claims"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "The false statement itself (a screenshot, recording or post), where it was published, and how it harmed your reputation."
     },
     {
       "ref": "IT Act 66E",
@@ -261,7 +270,8 @@
           "q:images"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "needs": "The images or the link where they were shared, and that they were taken or shared without your consent, with the date."
     },
     {
       "ref": "IT Act 67",
@@ -275,7 +285,8 @@
           "place:app"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "needs": "Screenshots or links of the obscene material, who sent or posted it, and when."
     },
     {
       "ref": "BNS 74",
@@ -291,7 +302,8 @@
         ]
       },
       "note": "Applies when force was used with that intent.",
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "What force or assault was used against you, and that it was meant to outrage your modesty: who, when and where."
     },
     {
       "ref": "BNS 75",
@@ -303,7 +315,8 @@
           "type:sexual"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "What was said or done: unwelcome contact, a demand for sexual favours, showing pornography or sexual remarks; who, when and where."
     },
     {
       "ref": "BNS 77",
@@ -315,7 +328,8 @@
           "q:images"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "That you were watched or captured in a private act without consent, and the images or where they were shared."
     },
     {
       "ref": "BNS 78",
@@ -327,7 +341,8 @@
           "q:repeated"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "The repeated following or contact: dates, messages, calls or sightings, and that you clearly showed you didn't want it."
     },
     {
       "ref": "BNS 79",
@@ -343,7 +358,8 @@
           "type:online"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "The words, gestures or objects used and that they were meant to insult your modesty: who, when and where."
     },
     {
       "ref": "POCSO 7, 8",
@@ -355,7 +371,8 @@
         ]
       },
       "note": "POCSO protects every child under 18, of any gender. Anyone who knows of a sexual offence against a child must report it to the police or the Special Juvenile Police Unit (POCSO Section 19).",
-      "source": "https://www.indiacode.nic.in/handle/123456789/2079"
+      "source": "https://www.indiacode.nic.in/handle/123456789/2079",
+      "needs": "The child's age (a birth certificate or school record), what happened, who did it and when. A medical examination follows the report."
     },
     {
       "ref": "POCSO 11, 12",
@@ -369,7 +386,8 @@
           "type:online"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/2079"
+      "source": "https://www.indiacode.nic.in/handle/123456789/2079",
+      "needs": "The child's age, the messages, images or acts, who did it and when."
     },
     {
       "ref": "IT Act 66",
@@ -380,7 +398,8 @@
         ]
       },
       "note": "Covers the acts listed in section 43 of the IT Act, such as accessing an account or device without the owner's permission or damaging its data.",
-      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "needs": "Which account or device was accessed, when you noticed, login alerts or emails from the app, and what was changed."
     },
     {
       "ref": "IT Act 66C",
@@ -390,7 +409,8 @@
           "q:account"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "needs": "Proof that your password, OTP or identity was used: login alerts, messages sent from your account, and notices from your bank or the app."
     },
     {
       "ref": "IT Act 66D",
@@ -400,7 +420,8 @@
           "q:impersonation"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "needs": "The fake profile or number (links and screenshots), what they said to deceive, and any money or data you lost."
     },
     {
       "ref": "BNS 319(2)",
@@ -411,7 +432,8 @@
           "q:impersonation"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+      "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "needs": "Who was impersonated, what was gained by it (money or data), and screenshots or records of the deception."
     },
     {
       "ref": "IT Act 67A",
@@ -426,7 +448,8 @@
           "place:app"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "needs": "The sexually explicit material or links, who sent or posted it, and when."
     },
     {
       "ref": "IT Act 67B",
@@ -437,7 +460,8 @@
           "q:images"
         ]
       },
-      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "needs": "Report the links to the police or cybercrime.gov.in. Don't download, save or forward the material yourself."
     },
     {
       "ref": "JJ Act 75",
@@ -452,7 +476,8 @@
         ]
       },
       "note": "Applies when the person has charge of the child, such as a parent, guardian, employer or staff of an institution.",
-      "source": "https://www.indiacode.nic.in/handle/123456789/2148"
+      "source": "https://www.indiacode.nic.in/handle/123456789/2148",
+      "needs": "The child's age, who had charge of the child (a parent, guardian, school or employer), what they did, and any medical or school records."
     },
     {
       "ref": "Transgender Persons Act 18(d)",
@@ -463,7 +488,8 @@
         ]
       },
       "note": "Punishable with 6 months to 2 years and a fine. Since 25 May 2026 the Act covers a narrower group of people (amended Section 2(k)), and the amendment is being challenged in the Supreme Court. The general laws listed here also apply.",
-      "source": "https://www.indiacode.nic.in/bitstream/123456789/13091/1/A2019-40.pdf"
+      "source": "https://www.indiacode.nic.in/bitstream/123456789/13091/1/A2019-40.pdf",
+      "needs": "That you are a transgender person, what abuse happened (physical, sexual, verbal, emotional or economic), who did it and when."
     }
   ],
   "notes": [
@@ -1407,6 +1433,120 @@
         "u-bahn",
         "bushaltestelle"
       ]
+    }
+  ],
+  "proof": [
+    {
+      "id": "screens",
+      "text": "Screenshots showing the date, time and the profile, chat, ride or order",
+      "when": {
+        "any": [
+          "type:online",
+          "place:app"
+        ]
+      },
+      "auto": "files"
+    },
+    {
+      "id": "link",
+      "text": "The link to the profile, post or chat",
+      "when": {
+        "any": [
+          "type:online"
+        ]
+      },
+      "auto": "field:d-reference:url"
+    },
+    {
+      "id": "appid",
+      "text": "The order, ride or booking ID",
+      "when": {
+        "all": [
+          "place:app"
+        ]
+      },
+      "auto": "field:d-reference"
+    },
+    {
+      "id": "ticket",
+      "text": "Your in-app complaint or ticket number",
+      "when": {
+        "all": [
+          "place:app"
+        ]
+      },
+      "auto": "field:d-ticket",
+      "howto": true
+    },
+    {
+      "id": "words",
+      "text": "The exact words of the threat, written down or recorded",
+      "when": {
+        "all": [
+          "q:threat"
+        ]
+      },
+      "auto": "field:d-what"
+    },
+    {
+      "id": "photos",
+      "text": "Photos of the injuries or damage, with the date",
+      "when": {
+        "any": [
+          "type:physical",
+          "q:injury"
+        ]
+      },
+      "auto": "files"
+    },
+    {
+      "id": "medical",
+      "text": "A medical report: ask the doctor for one",
+      "when": {
+        "any": [
+          "q:injury",
+          "q:serious_injury"
+        ]
+      }
+    },
+    {
+      "id": "age",
+      "text": "Proof of the child's age, such as a birth certificate or school record",
+      "when": {
+        "all": [
+          "victim:child"
+        ]
+      }
+    },
+    {
+      "id": "witness",
+      "text": "Names and phone numbers of witnesses",
+      "when": {
+        "any": [
+          "place:in_person",
+          "q:public_place"
+        ]
+      },
+      "auto": "field:d-witnesses"
+    },
+    {
+      "id": "cctv",
+      "text": "Ask nearby shops or the station for CCTV quickly: it is often kept for only a few days",
+      "when": {
+        "all": [
+          "q:public_place"
+        ]
+      }
+    },
+    {
+      "id": "timeline",
+      "text": "What happened, in your own words, with times",
+      "auto": "field:d-what"
+    },
+    {
+      "id": "date",
+      "text": "The date it happened",
+      "auto": "field:d-date"
     }
   ]
 }

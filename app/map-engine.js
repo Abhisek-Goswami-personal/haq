@@ -87,6 +87,7 @@ export function mapMarkdown(pack, { industries = [], regions = [], home = "", cl
       out.push(`### ${tr(it.name)}`, "", tr(it.what), "", `- **${tr("May apply if")}:** ${tr(it.applies)}`);
       if (home) out.push(`- **${tr(whyFor(it, home) === "home" ? "Where your company is" : "Where your clients are")}**`);
       if (it.dates) out.push(`- **${tr("Dates")}:** ${tr(it.dates)}`);
+      if (it.evidence) out.push(`- **${tr("An auditor will ask for")}:** ${tr(it.evidence)}`);
       out.push(`- **${tr("Official source")}:** ${it.source}`, "");
     }
   };

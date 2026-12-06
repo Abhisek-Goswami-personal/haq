@@ -3,7 +3,7 @@
   "name": "Did you know? (India)",
   "module": "awareness",
   "jurisdiction": "IN",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -43,9 +43,9 @@
         "example": "Vous avez été harcelée dans un train dans une autre ville. Vous pouvez porter plainte au commissariat près de chez vous."
       },
       "de": {
-        "title": "Jede Polizeiwache muss Ihre Anzeige aufnehmen",
-        "text": "Sie können eine Straftat bei jeder Polizeiwache in Indien anzeigen, auch wenn sie woanders geschah. Das heißt Zero FIR. Die Polizei leitet sie dann an die zuständige Wache weiter.",
-        "example": "Sie wurden in einem Zug in einer anderen Stadt belästigt. Sie können bei der Wache in der Nähe Ihres Zuhauses Anzeige erstatten."
+        "title": "Jede Polizeiwache muss deine Anzeige aufnehmen",
+        "text": "Du kannst eine Straftat bei jeder Polizeiwache in Indien anzeigen, auch wenn sie woanders geschah. Das heißt Zero FIR. Die Polizei leitet sie dann an die zuständige Wache weiter.",
+        "example": "Du wurdest in einem Zug in einer anderen Stadt belästigt. Du kannst bei der Wache in der Nähe deines Zuhauses Anzeige erstatten."
       }
     },
     {
@@ -78,9 +78,9 @@
         "example": "Après la plainte, demandez simplement : « Donnez-moi ma copie du FIR, s'il vous plaît. » Vous n'avez rien à payer."
       },
       "de": {
-        "title": "Ihre FIR-Kopie ist kostenlos",
-        "text": "Wenn die Polizei Ihre Anzeige als FIR aufnimmt, muss sie Ihnen kostenlos eine Kopie geben.",
-        "example": "Fragen Sie danach einfach: „Bitte geben Sie mir meine Kopie der FIR.“ Sie müssen nichts bezahlen."
+        "title": "Deine FIR-Kopie ist kostenlos",
+        "text": "Wenn die Polizei deine Anzeige als FIR aufnimmt, muss sie dir kostenlos eine Kopie geben.",
+        "example": "Frag einfach danach: „Bitte geben Sie mir meine Kopie der FIR.“ Du musst nichts bezahlen."
       }
     },
     {
@@ -114,8 +114,8 @@
       },
       "de": {
         "title": "Online angezeigt? Innerhalb von 3 Tagen unterschreiben",
-        "text": "Sie können der Polizei Informationen elektronisch geben, müssen sie aber innerhalb von drei Tagen persönlich unterschreiben, damit sie aufgenommen werden.",
-        "example": "Sie haben am Montag einen Diebstahl auf der Website Ihrer Landespolizei gemeldet. Gehen Sie bis Donnerstag zur Wache und unterschreiben Sie."
+        "text": "Du kannst der Polizei Informationen elektronisch geben, musst sie aber innerhalb von drei Tagen persönlich unterschreiben, damit sie aufgenommen werden.",
+        "example": "Du hast am Montag einen Diebstahl auf der Website deiner Landespolizei gemeldet. Geh bis Donnerstag zur Wache und unterschreib."
       }
     },
     {
@@ -148,9 +148,9 @@
         "example": "Gardez une copie de la lettre et le reçu postal. Ils prouvent que vous avez essayé."
       },
       "de": {
-        "title": "Die Polizei nimmt Ihre Anzeige nicht auf? Wenden Sie sich an den SP",
-        "text": "Wenn eine Wache Ihre Anzeige verweigert, können Sie sie schriftlich per Post an den Superintendent of Police schicken. Hilft das nicht, können Sie sich an einen Magistrat wenden.",
-        "example": "Bewahren Sie eine Kopie des Briefs und den Posteinlieferungsschein auf. Sie zeigen, dass Sie es versucht haben."
+        "title": "Die Polizei nimmt deine Anzeige nicht auf? Wende dich an den SP",
+        "text": "Wenn eine Wache deine Anzeige verweigert, kannst du sie schriftlich per Post an den Superintendent of Police schicken. Hilft das nicht, kannst du dich an einen Magistrat wenden.",
+        "example": "Bewahre eine Kopie des Briefs und den Posteinlieferungsschein auf. Sie zeigen, dass du es versucht hast."
       }
     },
     {
@@ -185,7 +185,7 @@
       "de": {
         "title": "Eine Polizistin sollte die Aussage aufnehmen",
         "text": "Wenn eine Frau ein Sexualdelikt anzeigt, sollte eine Polizeibeamtin die Angaben aufnehmen.",
-        "example": "Auf der Wache können Sie sagen: „Bitte holen Sie eine Beamtin, die meine Aussage aufnimmt.“"
+        "example": "Auf der Wache kannst du sagen: „Bitte holen Sie eine Beamtin, die meine Aussage aufnimmt.“"
       }
     },
     {
@@ -290,7 +290,7 @@
       "de": {
         "title": "Innerhalb von 24 Stunden vor einen Magistrat",
         "text": "Wer festgenommen wird, muss innerhalb von 24 Stunden einem Magistrat vorgeführt werden, ohne die Fahrzeit. Die Polizei darf die Person nicht einfach länger festhalten.",
-        "example": "Wurde Ihr Bruder am Freitagabend mitgenommen, sollte er bis Samstagabend vor einem Magistrat stehen."
+        "example": "Wurde dein Bruder am Freitagabend mitgenommen, sollte er bis Samstagabend vor einem Magistrat stehen."
       }
     },
     {
@@ -323,9 +323,9 @@
         "example": "Demandez calmement : « Quelle est l'infraction, et puis-je être libéré sous caution ? » Vous avez le droit de savoir."
       },
       "de": {
-        "title": "Man muss Ihnen sagen, warum Sie festgenommen werden",
+        "title": "Man muss dir sagen, warum du festgenommen wirst",
         "text": "Die Polizei muss der festgenommenen Person die Gründe nennen. Ist bei der Straftat eine Freilassung gegen Kaution möglich, muss sie auch das sagen.",
-        "example": "Fragen Sie ruhig: „Welche Straftat ist es, und kann ich gegen Kaution frei?“ Sie haben ein Recht, es zu wissen."
+        "example": "Frag ruhig: „Welche Straftat ist es, und kann ich gegen Kaution frei?“ Du hast ein Recht, es zu wissen."
       }
     },
     {
@@ -358,7 +358,7 @@
         "example": "Une enseignante apprend qu'un élève est abusé chez lui. Elle doit le signaler, pas seulement prévenir les parents."
       },
       "de": {
-        "title": "Sie wissen von sexuellem Missbrauch eines Kindes? Sie müssen es melden",
+        "title": "Du weißt von sexuellem Missbrauch eines Kindes? Du musst es melden",
         "text": "Wer weiß, dass ein Kind sexuell missbraucht wurde, muss es der Polizei oder der Special Juvenile Police Unit melden. Das Gesetz schützt jedes Kind unter 18.",
         "example": "Eine Lehrerin erfährt, dass ein Schüler zu Hause missbraucht wird. Sie muss es melden, nicht nur den Eltern sagen."
       }
@@ -395,7 +395,7 @@
       "de": {
         "title": "Abschnitt 66A des IT-Gesetzes gibt es nicht mehr",
         "text": "Der Oberste Gerichtshof hat Abschnitt 66A 2015 aufgehoben. Niemand kann danach für Posts oder Nachrichten im Netz angeklagt werden.",
-        "example": "Nennt ein Bescheid oder eine FIR 66A, fragen Sie nach den richtigen Abschnitten. 66A darf nicht angewendet werden."
+        "example": "Nennt ein Bescheid oder eine FIR 66A, frag nach den richtigen Abschnitten. 66A darf nicht angewendet werden."
       }
     },
     {
@@ -429,8 +429,8 @@
       },
       "de": {
         "title": "Private Fotos geteilt? Apps müssen in 2 Stunden handeln",
-        "text": "Wenn Sie melden, dass intime oder manipulierte Fotos von jemandem online sind, muss das soziale Netzwerk innerhalb von 2 Stunden handeln.",
-        "example": "Melden Sie den Beitrag in der App und schreiben Sie an den Beschwerdebeauftragten. Notieren Sie die Uhrzeit Ihrer Meldung."
+        "text": "Wenn du meldest, dass intime oder manipulierte Fotos von jemandem online sind, muss das soziale Netzwerk innerhalb von 2 Stunden handeln.",
+        "example": "Melde den Beitrag in der App und schreib an den Beschwerdebeauftragten. Notier die Uhrzeit deiner Meldung."
       }
     },
     {
@@ -463,9 +463,9 @@
         "example": "Votre signalement de faux profil est ignoré depuis 10 jours. Le délai est dépassé, vous pouvez faire appel."
       },
       "de": {
-        "title": "Soziale Netzwerke haben 7 Tage für Ihre Beschwerde",
-        "text": "Jedes soziale Netzwerk in Indien braucht einen Beschwerdebeauftragten. Er muss innerhalb von 24 Stunden antworten und Ihre Beschwerde in 7 Tagen erledigen.",
-        "example": "Ihre Meldung eines Fake-Profils wurde 10 Tage ignoriert. Die Frist ist abgelaufen, Sie können Widerspruch einlegen."
+        "title": "Soziale Netzwerke haben 7 Tage für deine Beschwerde",
+        "text": "Jedes soziale Netzwerk in Indien braucht einen Beschwerdebeauftragten. Er muss innerhalb von 24 Stunden antworten und deine Beschwerde in 7 Tagen erledigen.",
+        "example": "Deine Meldung eines Fake-Profils wurde 10 Tage ignoriert. Die Frist ist abgelaufen, du kannst Widerspruch einlegen."
       }
     },
     {
@@ -498,9 +498,9 @@
         "example": "Allez sur gac.gov.in, connectez-vous avec votre numéro de téléphone et joignez la réponse de l'appli ou votre plainte."
       },
       "de": {
-        "title": "Die App ignoriert Sie? Wenden Sie sich an den Ausschuss der Regierung",
-        "text": "Hilft der Beschwerdebeauftragte eines sozialen Netzwerks nicht, können Sie innerhalb von 30 Tagen online Widerspruch beim Grievance Appellate Committee einlegen.",
-        "example": "Gehen Sie auf gac.gov.in, melden Sie sich mit Ihrer Telefonnummer an und fügen Sie die Antwort der App oder Ihre Beschwerde bei."
+        "title": "Die App ignoriert dich? Wende dich an den Ausschuss der Regierung",
+        "text": "Hilft der Beschwerdebeauftragte eines sozialen Netzwerks nicht, kannst du innerhalb von 30 Tagen online Widerspruch beim Grievance Appellate Committee einlegen.",
+        "example": "Geh auf gac.gov.in, melde dich mit deiner Telefonnummer an und füge die Antwort der App oder deine Beschwerde bei."
       }
     },
     {
@@ -534,8 +534,8 @@
       },
       "de": {
         "title": "Shopping- und Liefer-Apps: ein Monat zur Erledigung",
-        "text": "Shopping-, Fahrdienst- und Liefer-Apps brauchen einen Beschwerdebeauftragten, der in 48 Stunden antwortet und Ihre Beschwerde in einem Monat erledigt.",
-        "example": "Ihre Erstattung hängt seit sechs Wochen fest. Die Frist ist abgelaufen, rufen Sie die Verbraucher-Hotline 1915 an."
+        "text": "Shopping-, Fahrdienst- und Liefer-Apps brauchen einen Beschwerdebeauftragten, der in 48 Stunden antwortet und deine Beschwerde in einem Monat erledigt.",
+        "example": "Deine Erstattung hängt seit sechs Wochen fest. Die Frist ist abgelaufen, ruf die Verbraucher-Hotline 1915 an."
       }
     },
     {
@@ -568,9 +568,9 @@
         "example": "Un téléphone en panne depuis l'an dernier et un magasin qui refuse de le réparer : vous pouvez encore déposer sur edaakhil.nic.in."
       },
       "de": {
-        "title": "Sie haben 2 Jahre für eine Verbraucherbeschwerde",
-        "text": "Sie können eine Verbraucherbeschwerde innerhalb von zwei Jahren nach dem Problem einreichen, auch online bei e-Daakhil ohne Anwalt.",
-        "example": "Ein Handy, das letztes Jahr kaputtging, und ein Laden, der die Reparatur verweigert: Sie können noch auf edaakhil.nic.in einreichen."
+        "title": "Du hast 2 Jahre für eine Verbraucherbeschwerde",
+        "text": "Du kannst eine Verbraucherbeschwerde innerhalb von zwei Jahren nach dem Problem einreichen, auch online bei e-Daakhil ohne Anwalt.",
+        "example": "Ein Handy, das letztes Jahr kaputtging, und ein Laden, der die Reparatur verweigert: Du kannst noch auf edaakhil.nic.in einreichen."
       }
     },
     {
@@ -605,8 +605,8 @@
       },
       "de": {
         "title": "Bankbetrug in 3 Tagen melden, um nichts zu verlieren",
-        "text": "Verlässt Geld Ihr Konto durch einen Betrug, an dem Sie keine Schuld haben, und melden Sie es der Bank innerhalb von drei Werktagen, bekommen Sie den vollen Betrag zurück.",
-        "example": "SMS über eine Zahlung, die Sie nie gemacht haben? Rufen Sie sofort Ihre Bank an, und bei Cyberbetrug die 1930."
+        "text": "Verlässt Geld dein Konto durch einen Betrug, an dem du keine Schuld hast, und meldest du es der Bank innerhalb von drei Werktagen, bekommst du den vollen Betrag zurück.",
+        "example": "SMS über eine Zahlung, die du nie gemacht hast? Ruf sofort deine Bank an, und bei Cyberbetrug die 1930."
       }
     },
     {
@@ -641,8 +641,8 @@
       },
       "de": {
         "title": "Banken müssen strittiges Betrugsgeld in 10 Tagen gutschreiben",
-        "text": "Sobald Sie eine nicht autorisierte elektronische Zahlung melden, muss die Bank den Betrag innerhalb von 10 Werktagen auf Ihr Konto zurückbuchen, während sie prüft.",
-        "example": "Bewahren Sie die Beschwerdenummer der Bank auf und prüfen Sie Ihr Konto nach 10 Werktagen."
+        "text": "Sobald du eine nicht autorisierte elektronische Zahlung meldest, muss die Bank den Betrag innerhalb von 10 Werktagen auf dein Konto zurückbuchen, während sie prüft.",
+        "example": "Bewahre die Beschwerdenummer der Bank auf und prüfe dein Konto nach 10 Werktagen."
       }
     },
     {
@@ -677,8 +677,8 @@
       },
       "de": {
         "title": "Bankbetrug in 5 Tagen melden, um nichts zu verlieren",
-        "text": "Verlässt Geld Ihr Konto durch eine Sicherheitslücke, an der weder Sie noch Ihre Bank schuld sind, und melden Sie es innerhalb von fünf Kalendertagen, bekommen Sie alles zurück. War Ihre Bank schuld, bekommen Sie es zurück, egal wann Sie melden.",
-        "example": "SMS über eine Zahlung, die Sie nie gemacht haben? Rufen Sie sofort Ihre Bank an und melden Sie es auch auf cybercrime.gov.in oder unter 1930."
+        "text": "Verlässt Geld dein Konto durch eine Sicherheitslücke, an der weder du noch deine Bank schuld seid, und meldest du es innerhalb von fünf Kalendertagen, bekommst du alles zurück. War deine Bank schuld, bekommst du es zurück, egal wann du meldest.",
+        "example": "SMS über eine Zahlung, die du nie gemacht hast? Ruf sofort deine Bank an und melde es auch auf cybercrime.gov.in oder unter 1930."
       }
     },
     {
@@ -712,9 +712,9 @@
         "example": "Gardez le numéro de plainte envoyé par votre banque. Sur une carte de crédit, le montant contesté doit apparaître comme crédit temporaire sous cinq jours."
       },
       "de": {
-        "title": "Ihre Bank muss eine Betrugsbeschwerde in 45 Tagen beantworten",
-        "text": "Ihre Bank muss eine Betrugsbeschwerde prüfen und Ihnen innerhalb von 45 Tagen antworten, bei Auslandszahlungen in 60 Tagen. Die Bank muss beweisen, dass der Betrug Ihre Schuld war, nicht Sie das Gegenteil.",
-        "example": "Bewahren Sie die Beschwerdenummer der Bank auf. Bei einer Kreditkarte sollte der strittige Betrag innerhalb von fünf Tagen als vorläufige Gutschrift erscheinen."
+        "title": "Deine Bank muss eine Betrugsbeschwerde in 45 Tagen beantworten",
+        "text": "Deine Bank muss eine Betrugsbeschwerde prüfen und dir innerhalb von 45 Tagen antworten, bei Auslandszahlungen in 60 Tagen. Die Bank muss beweisen, dass der Betrug deine Schuld war, nicht du das Gegenteil.",
+        "example": "Bewahre die Beschwerdenummer der Bank auf. Bei einer Kreditkarte sollte der strittige Betrag innerhalb von fünf Tagen als vorläufige Gutschrift erscheinen."
       }
     },
     {
@@ -750,8 +750,8 @@
       },
       "de": {
         "title": "Bei kleinem Betrug reingelegt? Bis zu ₹25.000 zurück",
-        "text": "Hat Sie jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, und Sie haben bis zu ₹50.000 verloren, kann Ihre Bank Ihnen 85 % des Verlusts erstatten, bis zu ₹25.000, einmal im Leben, wenn sie Ihren Antrag für echt hält.",
-        "example": "Melden Sie es innerhalb von fünf Tagen nach dem Betrug auf cybercrime.gov.in oder unter 1930 und bei Ihrer Bank. Das gilt für Betrugsfälle im Jahr 2027."
+        "text": "Hat dich jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, und du hast bis zu ₹50.000 verloren, kann deine Bank dir 85 % des Verlusts erstatten, bis zu ₹25.000, einmal im Leben, wenn sie deinen Antrag für echt hält.",
+        "example": "Melde es innerhalb von fünf Tagen nach dem Betrug auf cybercrime.gov.in oder unter 1930 und bei deiner Bank. Das gilt für Betrugsfälle im Jahr 2027."
       }
     },
     {
@@ -786,7 +786,7 @@
       "de": {
         "title": "Wer Unfallopfern hilft, bekommt keinen Ärger",
         "text": "Wer einem Verkehrsunfallopfer in gutem Glauben hilft oder es ins Krankenhaus bringt, haftet nicht und muss keine persönlichen Daten angeben.",
-        "example": "Einen Motorradunfall gesehen? Bringen Sie die Person ins Krankenhaus. Sie müssen weder bleiben noch Ihren Namen nennen."
+        "example": "Einen Motorradunfall gesehen? Bring die Person ins Krankenhaus. Du musst weder bleiben noch deinen Namen nennen."
       }
     },
     {
@@ -854,7 +854,7 @@
         "example": "Les employées de maison et les femmes travaillant dans de petits commerces peuvent aussi s'adresser au Comité local du district."
       },
       "de": {
-        "title": "Am Arbeitsplatz belästigt? Beschweren Sie sich innerhalb von 3 Monaten",
+        "title": "Am Arbeitsplatz belästigt? Beschwer dich innerhalb von 3 Monaten",
         "text": "Eine Frau kann sich innerhalb von drei Monaten nach dem Vorfall schriftlich beim Internen Ausschuss ihres Arbeitsplatzes beschweren. Gibt es keinen, kann sie sich an den Lokalen Ausschuss des Bezirks wenden.",
         "example": "Hausangestellte und Frauen in kleinen Läden können sich ebenfalls an den Lokalen Ausschuss des Bezirks wenden."
       }
@@ -891,7 +891,7 @@
       "de": {
         "title": "Kostenloser Anwalt für jede Frau und jedes Kind",
         "text": "Alle Frauen und Kinder bekommen kostenlose Rechtshilfe vom Staat, unabhängig vom Einkommen. Ebenso viele andere, etwa Angehörige von SC/ST und Menschen mit Behinderung.",
-        "example": "Rufen Sie 15100 an oder gehen Sie zur District Legal Services Authority am Bezirksgericht."
+        "example": "Ruf 15100 an oder geh zur District Legal Services Authority am Bezirksgericht."
       }
     },
     {
@@ -924,9 +924,9 @@
         "example": "Votre dossier de pension est bloqué. Demandez par RTI l'état de votre dossier et le nom de l'agent qui le suit."
       },
       "de": {
-        "title": "Behörden müssen Ihre RTI-Anfrage in 30 Tagen beantworten",
-        "text": "Eine Behörde muss Ihre RTI-Anfrage innerhalb von 30 Tagen beantworten, und innerhalb von 48 Stunden, wenn es um Leben oder Freiheit eines Menschen geht.",
-        "example": "Ihre Rentenakte hängt fest. Fragen Sie per RTI nach dem Stand Ihrer Akte und dem Namen des zuständigen Beamten."
+        "title": "Behörden müssen deine RTI-Anfrage in 30 Tagen beantworten",
+        "text": "Eine Behörde muss deine RTI-Anfrage innerhalb von 30 Tagen beantworten, und innerhalb von 48 Stunden, wenn es um Leben oder Freiheit eines Menschen geht.",
+        "example": "Deine Rentenakte hängt fest. Frag per RTI nach dem Stand deiner Akte und dem Namen des zuständigen Beamten."
       }
     },
     {
@@ -959,9 +959,9 @@
         "example": "Mécontent d'une appli de prêt ? Retirez votre consentement dans ses réglages ou écrivez à son responsable des réclamations."
       },
       "de": {
-        "title": "Sie können Ihre Einwilligung jederzeit zurückziehen",
-        "text": "Nutzt eine App Ihre personenbezogenen Daten, weil Sie zugestimmt haben, können Sie diese Einwilligung jederzeit widerrufen, so einfach, wie Sie sie gegeben haben.",
-        "example": "Unzufrieden mit einer Kredit-App? Widerrufen Sie die Einwilligung in den Einstellungen oder schreiben Sie dem Beschwerdebeauftragten."
+        "title": "Du kannst deine Einwilligung jederzeit zurückziehen",
+        "text": "Nutzt eine App deine personenbezogenen Daten, weil du zugestimmt hast, kannst du diese Einwilligung jederzeit widerrufen, so einfach, wie du sie gegeben hast.",
+        "example": "Unzufrieden mit einer Kredit-App? Widerruf die Einwilligung in den Einstellungen oder schreib dem Beschwerdebeauftragten."
       }
     },
     {
@@ -994,9 +994,9 @@
         "example": "Vous avez fermé votre compte sur une appli d'achat ? Demandez-lui d'effacer votre adresse et votre numéro."
       },
       "de": {
-        "title": "Sie können eine App bitten, Ihre Daten zu löschen",
-        "text": "Sie können ein Unternehmen bitten, Ihre personenbezogenen Daten zu berichtigen oder zu löschen, sobald sie für den Zweck, für den Sie sie gegeben haben, nicht mehr nötig sind.",
-        "example": "Ihr Konto in einer Shopping-App geschlossen? Bitten Sie sie, Ihre Adresse und Telefonnummer zu löschen."
+        "title": "Du kannst eine App bitten, deine Daten zu löschen",
+        "text": "Du kannst ein Unternehmen bitten, deine personenbezogenen Daten zu berichtigen oder zu löschen, sobald sie für den Zweck, für den du sie gegeben hast, nicht mehr nötig sind.",
+        "example": "Dein Konto in einer Shopping-App geschlossen? Bitte sie, deine Adresse und Telefonnummer zu löschen."
       }
     },
     {
@@ -1031,7 +1031,7 @@
       "de": {
         "title": "Apps brauchen für Kinderdaten die Zustimmung der Eltern",
         "text": "Apps brauchen eine überprüfbare Einwilligung der Eltern, bevor sie Daten von unter 18-Jährigen nutzen, und dürfen Kinder nicht tracken oder ihnen gezielte Werbung zeigen.",
-        "example": "Eine Spiele-App, die Ihrem 13-jährigen Kind personalisierte Werbung zeigt, darf das nicht."
+        "example": "Eine Spiele-App, die deinem 13-jährigen Kind personalisierte Werbung zeigt, darf das nicht."
       }
     },
     {
@@ -1064,9 +1064,9 @@
         "example": "Un message dit que vos données ont fuité ? Changez vos mots de passe et surveillez votre compte bancaire."
       },
       "de": {
-        "title": "Wenn Ihre Daten durchsickern, muss das Unternehmen es Ihnen sagen",
+        "title": "Wenn deine Daten durchsickern, muss das Unternehmen es dir sagen",
         "text": "Ein Unternehmen mit einer Verletzung personenbezogener Daten muss das Data Protection Board und jede betroffene Person informieren.",
-        "example": "Nachricht bekommen, dass Ihre Daten in einem Leak waren? Ändern Sie Ihre Passwörter und beobachten Sie Ihr Bankkonto."
+        "example": "Nachricht bekommen, dass deine Daten in einem Leak waren? Ändere deine Passwörter und beobachte dein Bankkonto."
       }
     },
     {
@@ -1101,7 +1101,7 @@
       "de": {
         "title": "Bis zu ₹250 Crore Strafe, wenn Daten nicht geschützt werden",
         "text": "Ein Unternehmen, das keine angemessenen Sicherheitsmaßnahmen gegen Datenpannen trifft, kann mit bis zu ₹250 Crore bestraft werden.",
-        "example": "Deshalb müssen Unternehmen Ihre Aadhaar-, Telefon- und Bankdaten sorgfältig schützen."
+        "example": "Deshalb müssen Unternehmen deine Aadhaar-, Telefon- und Bankdaten sorgfältig schützen."
       }
     },
     {
@@ -1170,8 +1170,8 @@
       },
       "de": {
         "title": "Online Geld verloren? Die erste Stunde zählt",
-        "text": "Rufen Sie so schnell wie möglich 1930 an oder melden Sie es auf cybercrime.gov.in. Schnelles Melden hilft, das Geld einzufrieren, bevor es weiterwandert.",
-        "example": "Über einen gefälschten Paketlink bezahlt? Rufen Sie sofort 1930 an und informieren Sie dann Ihre Bank."
+        "text": "Ruf so schnell wie möglich 1930 an oder melde es auf cybercrime.gov.in. Schnelles Melden hilft, das Geld einzufrieren, bevor es weiterwandert.",
+        "example": "Über einen gefälschten Paketlink bezahlt? Ruf sofort 1930 an und informier dann deine Bank."
       }
     },
     {
@@ -1204,9 +1204,9 @@
         "example": "Enregistrez-les maintenant dans votre téléphone, et dites à votre famille où ils sont."
       },
       "de": {
-        "title": "Drei Nummern, die Sie speichern sollten",
+        "title": "Drei Nummern, die du speichern solltest",
         "text": "112 für jeden Notfall, 181 für Frauen in Not und 1098 für Kinder in Gefahr. Sie sind kostenlos und rund um die Uhr erreichbar.",
-        "example": "Speichern Sie sie jetzt im Handy und sagen Sie Ihrer Familie, wo sie sind."
+        "example": "Speichere sie jetzt im Handy und sag deiner Familie, wo sie sind."
       }
     },
     {
@@ -1240,8 +1240,8 @@
       },
       "de": {
         "title": "Screenshots können vor Gericht als Beweis dienen",
-        "text": "Elektronische Aufzeichnungen wie Screenshots, Chats und Aufnahmen werden vor Gericht mit einer Bescheinigung über das Ursprungsgerät anerkannt. Bewahren Sie Originaldateien und Handy auf.",
-        "example": "Schneiden oder bearbeiten Sie den Screenshot einer beleidigenden Nachricht nicht. Bewahren Sie ihn genau so auf."
+        "text": "Elektronische Aufzeichnungen wie Screenshots, Chats und Aufnahmen werden vor Gericht mit einer Bescheinigung über das Ursprungsgerät anerkannt. Bewahre Originaldateien und Handy auf.",
+        "example": "Schneide oder bearbeite den Screenshot einer beleidigenden Nachricht nicht. Bewahre ihn genau so auf."
       }
     }
   ],

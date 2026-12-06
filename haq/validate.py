@@ -97,6 +97,23 @@ def validate_pack(pack: dict, name: str) -> list[str]:
             if law.get("source") and not URL.match(law["source"]):
                 errors.append(f"{name} law {law.get('ref')}: source must use https")
             check_when(law.get("when"), f"{name} law {law.get('ref')}")
+        # Each law says, in one plain line, what the police will want to use it.
+        for law in pack.get("laws", []):
+            if not str(law.get("needs", "")).strip():
+                errors.append(f"{name} law {law.get('ref')}: needs a 'needs' line (what the police will want)")
+        # Proof checklist: items shown for the situation, some ticked by what the person added.
+        seen_proof = set()
+        for item in pack.get("proof", []):
+            pid = item.get("id", "?")
+            _need(item, ("id", "text"), f"{name} proof {pid}", errors)
+            if pid in seen_proof:
+                errors.append(f"{name}: duplicate proof item {pid}")
+            seen_proof.add(pid)
+            if item.get("when"):
+                check_when(item["when"], f"{name} proof {pid}")
+            auto = item.get("auto", "")
+            if auto and not (auto == "files" or re.fullmatch(r"field:d-[a-z]+(:url)?", auto)):
+                errors.append(f"{name} proof {pid}: auto must be 'files' or 'field:d-<name>[:url]'")
         # Words in what the person types can suggest an answer (never a verdict).
         for i, hint in enumerate(pack.get("text_hints", [])):
             facts = hint.get("facts") or []

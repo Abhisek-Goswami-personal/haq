@@ -1,6 +1,7 @@
 // Haq Benefits page. Answers are not stored or sent anywhere.
 import { matchSchemes } from "./benefits-engine.js";
 import { icon } from "./icons.js";
+import { keepDraft } from "./draft.js";
 import { loadPack } from "./common.js";
 import { reviewLabel } from "./engine.js";
 import { t, addDictionary } from "./i18n.js";
@@ -35,11 +36,27 @@ async function init() {
   };
   addEventListener("hashchange", fromLink);
   setTimeout(fromLink);
-  $("clear-all").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
+  const draft = keepDraft($("profile"), "haq.draft.schemes");
+  $("clear-all").addEventListener("click", () => { draft.clear(); try { sessionStorage.removeItem(DOCS_KEY); } catch { /* ignore */ } history.replaceState(null, "", location.pathname); location.reload(); });
+  if (!new URLSearchParams(location.hash.slice(1)).get("example")) {
+    const d = draft.restore();
+    if (d) { live(); if (d.shown) showResults(false); }
+  }
+  const saveNow = () => draft.save({ shown: !$("result").hidden });
+  $("profile").addEventListener("input", saveNow);
+  $("profile").addEventListener("change", saveNow);
+  $("go").addEventListener("click", () => setTimeout(saveNow));
+  $("out").addEventListener("change", (e) => {
+    const c = e.target.closest("[data-doc]");
+    if (!c) return;
+    c.checked ? docTicks.add(c.dataset.doc) : docTicks.delete(c.dataset.doc);
+    try { sessionStorage.setItem(DOCS_KEY, JSON.stringify([...docTicks])); } catch { /* private mode */ }
+    markDocs();
+  });
   $("profile").addEventListener("input", live);
   $("profile").addEventListener("change", live);
   live();
-  $("pack-review").textContent = `Rule pack: ${pack.name}, v${pack.version}, ${pack.status === "verified" ? "verified" : "community draft"}. ${reviewLabel(pack)}.`;
+  $("pack-review").textContent = `Rule pack: ${pack.name}, v${pack.version}, ${pack.status === "verified" ? "verified" : "source-checked"}. ${reviewLabel(pack)}.`;
 }
 
 function drawAbout() {
@@ -110,6 +127,19 @@ function grievance(g) {
 }
 function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "official page"; } }
 
+// Documents to keep ready: tick what you have; the count turns green when all are ready.
+// Kept for this visit only, on this device.
+const DOCS_KEY = "haq.draft.docs";
+const docTicks = new Set((() => { try { return JSON.parse(sessionStorage.getItem(DOCS_KEY) || "[]"); } catch { return []; } })());
+function markDocs() {
+  document.querySelectorAll("[data-doc]").forEach((c) => { c.checked = docTicks.has(c.dataset.doc); c.closest("li").classList.toggle("done", c.checked); });
+  document.querySelectorAll("[data-ready]").forEach((el) => {
+    const boxes = [...document.querySelectorAll(`[data-doc^="${CSS.escape(el.dataset.ready)}:"]`)];
+    const n = boxes.filter((b) => b.checked).length;
+    el.textContent = `${n} / ${boxes.length} ${tr("ready")}`;
+    el.classList.toggle("all", n === boxes.length && n > 0);
+  });
+}
 function card(s, extra = "") {
   return `<article class="pack scheme">
     <h3>${esc(tr(s.name))}</h3>
@@ -117,8 +147,8 @@ function card(s, extra = "") {
     <p>${esc(tr(s.benefit))}</p>
     <p><strong>${tr("Cost:")}</strong> ${esc(tr(s.cost))}</p>
     ${extra}
-    <div class="sc-block"><h4>${icon("doc")} ${tr("Documents needed")}</h4>
-      <ul class="sc-docs">${s.documents.map((d) => `<li>${esc(tr(d))}</li>`).join("")}</ul></div>
+    <div class="sc-block"><h4>${icon("doc")} ${tr("The office will ask for:")} <span class="ready" data-ready="${esc(s.id)}"></span></h4>
+      <ul class="sc-docs proof">${s.documents.map((d, i) => `<li><label><input type="checkbox" data-doc="${esc(s.id)}:${i}"> <span>${esc(tr(d))}</span></label></li>`).join("")}</ul></div>
     <div class="sc-block"><h4>${icon("pin")} ${tr("How to apply")}</h4>
       <p>${esc(tr(s.how))}</p>
       <p class="links">${link(s.url, tr("Official page"))}${s.phone ? ` · ${tr("Helpline")} <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>` : ""}</p></div>
@@ -158,19 +188,46 @@ function loadExample(id) {
   $("go").click();
 }
 
-$("go").addEventListener("click", () => showResults(true));
+// Every answer is optional. Only impossible values are pointed out; with no age
+// or work status, results still show, with a tip that those two sharpen the list.
+function validateProfile() {
+  const pr = readProfile();
+  const box = (id) => $(id)?.closest(".field,fieldset,label,div") || $(id);
+  const fail = (m, el) => {
+    $("error").textContent = m; $("error").hidden = false;
+    if (el) {
+      el.classList.add("ask-here");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.querySelector("input,select")?.focus({ preventScroll: true });
+      const clear = () => { el.classList.remove("ask-here"); $("error").hidden = true; };
+      el.addEventListener("change", clear, { once: true });
+      el.addEventListener("input", clear, { once: true });
+    }
+    return false;
+  };
+  if (pr.age !== undefined && (pr.age < 0 || pr.age > 120)) return fail("Enter an age between 0 and 120.", box("p-age"));
+  if (pr.income !== undefined && pr.income < 0) return fail("Income can't be negative.", box("p-income"));
+  $("error").hidden = true;
+  return true;
+}
+$("go").addEventListener("click", () => validateProfile() && showResults(true));
+$("edit-answers")?.addEventListener("click", () => { const f = $("p-age"); f?.scrollIntoView({ behavior: "smooth", block: "center" }); f?.focus({ preventScroll: true }); });
 
 function showResults(scroll = true) {
   if (!pack) return;
   const r = matchSchemes(pack, readProfile());
   const checkExtra = (c) => `${c.missing.length ? `<p class="check-note"><strong>${tr("Check:")}</strong> ${c.missing.map((m) => esc(tr(m))).join(" ")}</p>` : ""}${c.note ? `<p class="check-note">${esc(tr(c.note))}</p>` : ""}`;
+  const pr = readProfile();
+  const sharpen = pr.age === undefined || !pr.work;
   $("out").innerHTML = `
+    ${sharpen ? `<p class="tip">💡 ${esc(tr("Tip: add your age and work status for a sharper list. Most schemes depend on them."))}</p>` : ""}
     ${r.likely.length ? `<h3 class="group"><span class="pill covered">${tr("You may be eligible")}</span></h3>${r.likely.map((x) => card(x.scheme)).join("")}` : ""}
     ${r.check.length ? `<h3 class="group"><span class="pill partly">${tr("Worth checking")}</span></h3>${r.check.map((x) => card(x.scheme, checkExtra(x))).join("")}` : ""}
     ${!r.likely.length && !r.check.length ? `<p>${tr("No central scheme in Haq's list matched your answers. State schemes may still fit.")}</p>` : ""}
     <p class="pack"><strong>${link(pack.catalogue.url, tr(pack.catalogue.title))}</strong>. ${esc(tr(pack.intro))}</p>
     ${r.no.length ? `<details class="pack"><summary>${tr("Not a match")} (${r.no.length})</summary><ul>${r.no.map((x) => `<li><strong>${esc(tr(x.scheme.name))}:</strong> ${esc(tr(x.why))}</li>`).join("")}</ul></details>` : ""}`;
   $("result").hidden = false;
+  markDocs();
   if (scroll) $("r-title").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
