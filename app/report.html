@@ -145,9 +145,14 @@
       <!-- 3. Who and quick questions -->
       <section class="card step" data-step="3" aria-labelledby="t3" hidden>
         <h2 id="t3"><span class="num">3</span> <span data-i18n="report.s2">A few quick questions</span></h2>
-        <h3 class="sub">The person it happened to is… <span class="opt">choose any</span></h3>
-        <div id="victims" class="chips" role="group" aria-label="Who it happened to"></div>
-        <label class="field" id="affected-wrap" hidden>Describe the person
+        <h3 class="sub" id="who-h">The person it happened to is… <span class="opt">choose one</span></h3>
+        <div id="victims" class="chips" role="radiogroup" aria-labelledby="who-h"></div>
+        <div id="group-wrap" hidden>
+          <h3 class="sub" id="group-h">The group includes… <span class="opt">tick all that apply</span></h3>
+          <div id="group" class="chips" role="group" aria-labelledby="group-h"></div>
+        </div>
+        <div id="victim-extra" class="chips" role="group" aria-label="Also"></div>
+        <label class="field" id="affected-wrap">Describe the person (optional)
           <input id="affected" placeholder="e.g. A 74-year-old man living alone, or a person with a disability">
         </label>
         <label class="field narrow" id="age-wrap" hidden>Child's age (optional)
@@ -231,7 +236,7 @@
     <details class="faq-q"><summary data-i18n="faq.report.q3">What if I don't know which law applies?</summary><p data-i18n="faq.report.a3">Just answer the questions, or write what happened in your own words. Haq suggests the laws that may fit. Only the police and courts decide what offence was committed.</p></details>
     <details class="faq-q"><summary data-i18n="faq.report.q4">Is the FIR form an FIR?</summary><p data-i18n="faq.report.a4">No. It is your written information in the police format. It becomes an FIR only when the police register it, and they must give you a free copy.</p></details>
     <details class="faq-q"><summary data-i18n="faq.report.q5">Can I report for someone else?</summary><p data-i18n="faq.report.a5">Yes. You can report for a friend, a family member or a child. Choose who it happened to in step 3.</p></details>
-    <p class="faq-more"><a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.docs">Read the full documentation</a><span class="sep" aria-hidden="true"> · </span><a href="https://abhisek-goswami.com/haq/troubleshooting/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.tips">More troubleshooting tips</a></p>
+    <p class="faq-more"><a href="https://abhisek-goswami.com/haq/guide/report/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.docs">Read the full documentation</a><span class="sep" aria-hidden="true"> · </span><a href="https://abhisek-goswami.com/haq/troubleshooting/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.tips">More troubleshooting tips</a></p>
   </section>
 </div>
 
@@ -266,7 +271,7 @@
     <a class="fh" href="https://github.com/Abhisek-Goswami-personal/haq/discussions/categories/ideas" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.feature">Request a feature</b><span data-i18n="foot.feature.t">Share it on the Ideas board</span></a>
     <a class="fh" href="https://github.com/Abhisek-Goswami-personal/haq/discussions" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.community">Join the community</b><span data-i18n="foot.community.t">Ask, discuss and share ideas</span></a>
   </nav>
-  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name and logo are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/#legal" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name and logo are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/#legal" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/kb/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="report.js"></script>
 <dialog id="sos" class="sos" aria-labelledby="sos-title">

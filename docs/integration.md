@@ -97,7 +97,7 @@ const schemes = await load("packs/benefits/india.json");
 const { likely, check, no } = matchSchemes(schemes, { age: 32, sex: "woman", work: "unorganised", bank: true });
 ```
 
-The answer values come from the pack: `places`, `types`, `victims` and `questions` in `packs/report/india.json`, and `profile` in `packs/benefits/india.json`.
+The answer values come from the pack: `places`, `types`, `victims` and `questions` in `packs/report/india.json`, and `profile` in `packs/benefits/india.json`. For who it happened to, use one of `man`, `woman`, `child`, `transgender` or `unsaid`, or `group` followed by who the group includes (for example `["group", "woman", "child"]`), and add `lgbtq` when someone was targeted for being LGBTQ+. `victimsFrom(who, group, lgbtq)` in `app/report-engine.js` builds this list.
 
 The Python engine (`haq/engine.py`) gives the same compliance results as `engine.js`. Both are tested against the same cases in `tests/cases.json`.
 

@@ -10,9 +10,37 @@
 // Tokens come from the person's answers:
 //   place:in_person | place:app       where it happened
 //   type:sexual | type:physical | type:verbal | type:online | type:other
-//   victim:woman | victim:child | victim:transgender | victim:lgbtq
+//   victim:man | victim:woman | victim:child | victim:transgender
+//   victim:group (with the people the group includes) | victim:unsaid | victim:lgbtq
 //   q:<question id>                    each "yes" answer
 //   platform:<id>, platform:intermediary, platform:ecommerce, platform:in_person
+
+// "Who it happened to" is one choice (a man, a woman, a child, a transgender
+// person, a group, or prefer not to say). A group also lists who it includes,
+// any mix of men, women, children and transgender persons. "Targeted for being
+// LGBTQ+" can be added to any choice. The result is the list of victim tokens.
+export function victimsFrom(who, group = [], lgbtq = false) {
+  const v = !who ? [] : who === "group" ? ["group", ...group] : [who];
+  if (lgbtq) v.push("lgbtq");
+  return [...new Set(v)];
+}
+
+// "A group of people: women, children; targeted for being LGBTQ+"
+export function whoText(pack, victims = [], affected = "", tr = (x) => x) {
+  const by = Object.fromEntries((pack.victims || []).map((v) => [v.id, v]));
+  const lc = (x) => (/^[A-Z][a-z]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
+  const parts = [];
+  if (victims.includes("group")) {
+    const members = (pack.victims || []).filter((v) => v.group_label && victims.includes(v.id)).map((v) => lc(tr(v.group_label)));
+    parts.push(tr(by.group.label) + (members.length ? `: ${members.join(", ")}` : ""));
+  } else {
+    const one = victims.find((x) => by[x] && !by[x].extra && x !== "group" && x !== "unsaid");
+    if (one) parts.push(tr(by[one].label));
+  }
+  if (victims.includes("lgbtq") && by.lgbtq) parts.push(parts.length ? lc(tr(by.lgbtq.label)) : tr(by.lgbtq.label));
+  const text = parts.join("; ");
+  return affected ? (text ? `${text} (${affected})` : affected) : text;
+}
 
 export function tokensFor({ place = null, types = [], victims = [], answers = {}, platform = null } = {}) {
   const t = new Set();
@@ -480,7 +508,7 @@ export function firInformation(f = {}, now = new Date(), lang = "en") {
 export const EXAMPLES = [
   {
     id: "zepto-partner", label: "Customer slapped a Zepto delivery partner",
-    place: "app", platform: "zepto", service: "partner", types: ["physical", "verbal"], victims: ["anyone"],
+    place: "app", platform: "zepto", service: "partner", types: ["physical", "verbal"], victims: ["man"],
     answers: { injury: true, threat: true },
     details: { yourName: "Sunil Yadav", contact: "98xxxxxx64", date: "2026-12-03", time: "20:50", place: "Gate 2, Tower B, Sector 62, Noida", reference: "Zepto order ID 7731045", otherPerson: "Customer at flat 1204 (name shown in the app: 'Vikram')", witnesses: "Building guard at gate 2", ticket: "Zepto partner ticket 30219", whatHappened: "The order was four minutes late. The customer shouted abuses at me, slapped me and pushed me against the gate. My lip was bleeding. He said he would have me beaten if I came to the building again." },
   },
@@ -504,7 +532,7 @@ export const EXAMPLES = [
   },
   {
     id: "street-assault", label: "Street fight, man injured",
-    place: "in_person", types: ["physical", "verbal"], victims: [],
+    place: "in_person", types: ["physical", "verbal"], victims: ["man"],
     answers: { injury: true, serious_injury: true, public_place: true, threat: true },
     details: { yourName: "Imran Sheikh", contact: "98xxxxxx31", date: "2026-11-30", time: "19:15", place: "Near platform 3, Andheri station (west), Mumbai", reference: "", otherPerson: "Two men, around 25, one in a red jacket", witnesses: "Tea stall owner near platform 3", ticket: "", whatHappened: "Two men pushed me after I asked them not to smoke near my child. One punched me; I fell and fractured my wrist (X-ray at Cooper Hospital). They said they would find me again." },
   },
@@ -516,7 +544,7 @@ export const EXAMPLES = [
   },
   {
     id: "zomato-delivery", label: "Zomato delivery partner threatened me",
-    place: "app", platform: "zomato", types: ["verbal"], victims: ["lgbtq"],
+    place: "app", platform: "zomato", types: ["verbal"], victims: ["man", "lgbtq"],
     answers: { threat: true },
     details: { yourName: "Rahul", contact: "98xxxxxx58", date: "2026-12-02", time: "22:05", place: "My building gate, Koramangala 5th Block, Bengaluru", reference: "Zomato order ID 51230987", otherPerson: "Delivery partner shown in the app as 'Suresh'", witnesses: "Building security", ticket: "Zomato chat reference 88213", whatHappened: "When my partner and I collected the order together, the delivery partner used slurs about us being gay and said he knew where we lived and would come back." },
   },
@@ -528,7 +556,7 @@ export const EXAMPLES = [
   },
   {
     id: "facebook-fake-profile", label: "Fake Facebook profile spreading lies",
-    place: "app", platform: "facebook", types: ["online"], victims: ["anyone"],
+    place: "app", platform: "facebook", types: ["online"], victims: ["man"],
     answers: { false_claims: true, repeated: true },
     details: { yourName: "Suresh Iyer", contact: "98xxxxxx83", date: "2026-11-18", time: "", place: "Facebook", reference: "facebook.com/profile-impersonating-me", otherPerson: "Unknown; profile uses my name and photos", witnesses: "Friends who received the messages", ticket: "", whatHappened: "Someone made a profile with my name and photos and is messaging my friends and customers that I cheat people. Several have stopped dealing with me." },
   },
@@ -546,25 +574,31 @@ export const EXAMPLES = [
   },
   {
     id: "man-workplace", label: "Man sexually harassed by a colleague",
-    place: "in_person", types: ["sexual", "verbal"], victims: ["anyone"],
+    place: "in_person", types: ["sexual", "verbal"], victims: ["man"],
     answers: { repeated: true },
     details: { yourName: "Arjun", contact: "98xxxxxx16", date: "2026-11-21", time: "18:45", place: "Office, Hinjewadi Phase 1, Pune", reference: "", otherPerson: "A senior colleague", witnesses: "A teammate saw one incident", ticket: "", whatHappened: "A senior colleague keeps touching me without consent and makes sexual comments in meetings. When I objected, he said he would ruin my appraisal." },
   },
   {
     id: "couple-attacked", label: "Gay couple attacked in a park",
-    place: "in_person", types: ["physical", "verbal"], victims: ["lgbtq"],
+    place: "in_person", types: ["physical", "verbal"], victims: ["group", "man", "lgbtq"],
     answers: { injury: true, public_place: true, threat: true },
     details: { yourName: "Vikram", contact: "98xxxxxx27", date: "2026-11-30", time: "20:00", place: "Lodhi Garden, gate 1, New Delhi", reference: "", otherPerson: "Group of four men", witnesses: "A jogger who called for help", ticket: "", whatHappened: "Four men shouted slurs at my partner and me for holding hands, then slapped and pushed us. They said they would beat us if they saw us again." },
   },
   {
+    id: "family-harassed", label: "Men harassed a mother and her daughters",
+    place: "in_person", types: ["sexual", "verbal"], victims: ["group", "woman", "child"],
+    answers: { public_place: true, threat: true },
+    details: { yourName: "Rekha Sharma", contact: "98xxxxxx52", date: "2026-12-04", time: "19:40", place: "Bus stop near Lajpat Nagar Central Market, New Delhi", reference: "", otherPerson: "Three men on two motorbikes, one with a blue helmet", witnesses: "Shopkeeper at the corner chemist", ticket: "", whatHappened: "Three men on motorbikes circled us at the bus stop, made sexual comments at me and my daughters, aged 13 and 16, and tried to grab my elder daughter's dupatta. When I shouted, they said they would follow us home." },
+  },
+  {
     id: "elderly-neighbour", label: "Elderly man threatened by a neighbour",
-    place: "in_person", types: ["verbal"], victims: ["other"], affected: "A 74-year-old man living alone",
+    place: "in_person", types: ["verbal"], victims: ["man"], affected: "A 74-year-old man living alone",
     answers: { threat: true, restrained: true },
     details: { yourName: "Mohan Das", contact: "98xxxxxx38", date: "2026-11-26", time: "07:30", place: "Outside my house, Agartala", reference: "", otherPerson: "Neighbour in the next house", witnesses: "Milk vendor", ticket: "", whatHappened: "My neighbour blocked my gate with his car, abused me and said he would break my legs if I complain about the drain again." },
   },
   {
     id: "uber-eats", label: "Uber Eats order (shows India note)",
-    place: "app", platform: "uber", service: "eats", types: ["verbal"], victims: ["anyone"],
+    place: "app", platform: "uber", service: "eats", types: ["verbal"], victims: ["unsaid"],
     answers: {},
     details: { yourName: "Test", contact: "", date: "", time: "", place: "", reference: "", otherPerson: "", witnesses: "", ticket: "", whatHappened: "Testing what Haq shows for Uber Eats in India." },
   },

@@ -1,6 +1,6 @@
 // Haq Report page (v0.4): a step-by-step flow with a live law panel.
 // Nothing typed or added here is stored or sent anywhere.
-import { buildReport, drafts, lawsFor, textSuggestions, findApp, directoryPlatform, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
+import { buildReport, victimsFrom, whoText, drafts, lawsFor, textSuggestions, findApp, directoryPlatform, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
 import { PLACES } from "./places-in.js";
 import { icon } from "./icons.js";
 import { loadPack, sha256 } from "./common.js";
@@ -48,8 +48,13 @@ async function init() {
       <span class="ico" aria-hidden="true">${icon(ICONS[t.id] || "dots")}</span>
       <strong>${esc(t.label)}</strong><span class="muted">${esc(t.hint)}</span></label>`).join("");
 
-  $("victims").innerHTML = pack.victims.map((v) => `
-    <label class="chip"><input type="checkbox" name="victim" value="${esc(v.id)}"> ${esc(v.label)}</label>`).join("");
+  // Who it happened to: one choice; a group lists who it includes; LGBTQ+ can be added to any.
+  $("victims").innerHTML = pack.victims.filter((v) => !v.extra).map((v) => `
+    <label class="chip"><input type="radio" name="who" value="${esc(v.id)}"> ${esc(v.label)}</label>`).join("");
+  $("group").innerHTML = pack.victims.filter((v) => v.group_label).map((v) => `
+    <label class="chip"><input type="checkbox" name="grp" value="${esc(v.id)}"> ${esc(v.group_label)}</label>`).join("");
+  $("victim-extra").innerHTML = pack.victims.filter((v) => v.extra).map((v) => `
+    <label class="chip"><input type="checkbox" name="vextra" value="${esc(v.id)}"> ${esc(v.label)}</label>`).join("");
 
   $("questions").innerHTML = pack.questions.map((q) => `
     <label class="toggle"${q.only_if ? ` data-only-if="${esc(q.only_if)}" hidden` : ""}>
@@ -111,15 +116,16 @@ const platform = () => {
 };
 const service = () => checked("service")[0] || null;
 const answers = () => Object.fromEntries([...document.querySelectorAll('input[name="q"]')].map((c) => [c.value, c.checked && !c.closest("[data-only-if][hidden]")]));
-const input = () => ({ place: place(), types: checked("type"), victims: checked("victim"), answers: answers(), platform: platform() });
+const victims = () => victimsFrom(checked("who")[0], checked("who")[0] === "group" ? checked("grp") : [], checked("vextra").includes("lgbtq"));
+const input = () => ({ place: place(), types: checked("type"), victims: victims(), answers: answers(), platform: platform() });
 
 function refresh() {
   const p = place(), plat = platform();
   $("platform-wrap").hidden = p !== "app";
   $("location-wrap").hidden = !(p === "in_person" || (plat && plat.in_person));
   $("other-wrap").hidden = !checked("type").includes("other");
-  $("age-wrap").hidden = !checked("victim").includes("child");
-  $("affected-wrap").hidden = !checked("victim").includes("other");
+  $("group-wrap").hidden = checked("who")[0] !== "group";
+  $("age-wrap").hidden = !victims().includes("child");
   $("app-name-wrap").hidden = platformId() !== "other";
   renderAppMatch();
   document.querySelectorAll("[data-only-if]").forEach((el) => { el.hidden = !document.querySelector(`input[name="q"][value="${el.dataset.onlyIf}"]`).checked; });
@@ -261,24 +267,22 @@ function validate(n) {
 function renderSummary() {
   const plat = platform();
   const typeLabels = pack.types.filter((t) => checked("type").includes(t.id)).map((t) => t.label);
-  const victimLabels = pack.victims.filter((v) => checked("victim").includes(v.id)).map((v) => v.label);
   const yes = pack.questions.filter((q) => answers()[q.id]).map((q) => q.text);
   const row = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : "");
   $("summary").innerHTML = `<dl>
     ${row("Where", place() === "app" ? (plat ? plat.short_name : $("app-name").value || "Another app or website") + (plat?.services ? ` (${plat.services[service()]?.label})` : "") : "In person")}
     ${row("Location", [[$("d-place").value, $("d-city").value].filter(Boolean).join(", "), coords && locationText(coords)].filter(Boolean).join(" · "))}
     ${row("What happened", typeLabels.join(", "))}
-    ${row("The person is", affectedText())}
+    ${row("The person is", affectedText(t))}
     ${row("Confirmed", yes.join(" · "))}
     ${row("Files", files.length ? `${files.length} added` : "")}
   </dl><button type="button" class="btn ghost small" data-go-step="1">Change answers</button>`;
   $("summary").querySelector("[data-go-step]").addEventListener("click", () => goTo(1));
 }
 
-// "A woman, Someone else: a 74-year-old man" for the summary and the complaints.
-function affectedText() {
-  return pack.victims.filter((v) => checked("victim").includes(v.id))
-    .map((v) => (v.id === "other" ? ($("affected").value.trim() || "Someone else") : v.label)).join(", ");
+// "A group of people: women, children (a mother and two daughters)" for the summary and the complaints.
+function affectedText(tr) {
+  return whoText(pack, victims(), $("affected").value.trim(), tr);
 }
 
 // ---------- Location ----------
@@ -555,7 +559,10 @@ function loadExample(id) {
   refresh();
   if (x.service) document.querySelector(`input[name="service"][value="${x.service}"]`).checked = true;
   x.types.forEach((t) => (document.querySelector(`input[name="type"][value="${t}"]`).checked = true));
-  x.victims.forEach((v) => (document.querySelector(`input[name="victim"][value="${v}"]`).checked = true));
+  const who = x.victims.find((v) => ["man", "woman", "child", "transgender", "group", "unsaid"].includes(v));
+  if (who) document.querySelector(`input[name="who"][value="${who}"]`).checked = true;
+  if (who === "group") x.victims.forEach((v) => { const el = document.querySelector(`input[name="grp"][value="${v}"]`); if (el) el.checked = true; });
+  document.querySelector('input[name="vextra"][value="lgbtq"]').checked = x.victims.includes("lgbtq");
   Object.entries(x.answers).forEach(([q, v]) => { const el = document.querySelector(`input[name="q"][value="${q}"]`); if (el) el.checked = v; });
   const d = x.details;
   $("affected").value = x.affected || "";
@@ -587,7 +594,7 @@ function details() {
 
 $("go").addEventListener("click", () => {
   for (const n of [1, 2, 6]) if (!validate(n)) { if (n !== 6) goTo(n); return showError($("error").textContent); }
-  const report = buildReport({ pack, platform: platform(), place: place(), types: checked("type"), victims: checked("victim"), answers: answers(), service: service() });
+  const report = buildReport({ pack, platform: platform(), place: place(), types: checked("type"), victims: victims(), answers: answers(), service: service() });
   const d = details();
   last = { report, details: d, chosen: new Set(), custom: [] };
   regen();
@@ -740,12 +747,12 @@ function packHtml(data, imgSrc) {
   const { report, details: d } = data;
   const yes = pack.questions.filter((q) => report && answers()[q.id]).map((q) => `<li>${esc(q.text)} <strong>Yes</strong></li>`).join("");
   const row = (k, v) => (v ? `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>` : "");
-  const victims = pack.victims.filter((v) => report.victims.includes(v.id)).map((v) => v.label).join(", ");
+  const who = whoText(pack, report.victims);
   return `
   <h1>Evidence pack</h1>
   <p class="small">Made with Haq on ${esc(new Date().toLocaleString())}. Haq shows legal information as per law; it is not legal advice.</p>
   <h2>Incident</h2>
-  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", d.affected || victims)}${row("App or website", d.appName)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Location record", d.coords && `${locationText(d.coords)} (${mapsLink(d.coords)})${d.coords.fingerprint ? `, record fingerprint SHA-256 ${d.coords.fingerprint}` : ""}`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : "Self")}</table>
+  <table>${row("What happened", report.title)}${row("Where", report.place === "app" ? report.platformName || "An app or website" : "In person")}${row("Service", report.service?.label)}${row("The person is", d.affected || who)}${row("App or website", d.appName)}${row("Date and time", [d.date, d.time].filter(Boolean).join(" "))}${row("Place", d.place)}${row("Location record", d.coords && `${locationText(d.coords)} (${mapsLink(d.coords)})${d.coords.fingerprint ? `, record fingerprint SHA-256 ${d.coords.fingerprint}` : ""}`)}${row("Reference", d.reference)}${row("Person involved", d.otherPerson)}${row("Witnesses", d.witnesses)}${row("Platform ticket", d.ticket)}${row("Reported by", d.yourName)}${row("Reviewed by", d.reviewer === "lawyer" ? `${d.lawyerName || "Lawyer"}${d.lawyerEnrolment ? `, enrolment ${d.lawyerEnrolment}` : ""}` : "Self")}</table>
   ${d.whatHappened ? `<h2>What happened</h2><p class="pre">${esc(d.whatHappened)}</p>` : ""}
   ${yes ? `<h2>Facts confirmed</h2><ul>${yes}</ul>` : ""}
   <h2>Laws that may apply</h2>

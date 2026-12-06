@@ -1,6 +1,6 @@
 // Tests for the Report engine. Run: node tests/test_report.mjs
 import { readFileSync } from "node:fs";
-import { buildReport, drafts, lawsFor, matches, parseCoords, mailtoLink, EXAMPLES, textSuggestions, findApp, directoryPlatform } from "../app/report-engine.js";
+import { buildReport, drafts, lawsFor, matches, parseCoords, mailtoLink, EXAMPLES, textSuggestions, findApp, directoryPlatform, victimsFrom, whoText } from "../app/report-engine.js";
 
 const load = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 const pack = load("packs/report/india.json");
@@ -149,8 +149,8 @@ test("every example builds a report with laws and routes", () => {
   }
 });
 
-test("unwanted touching of anyone: BNS 131 criminal force", () => {
-  const r = buildReport({ pack, place: "in_person", types: ["sexual"], victims: ["anyone"] });
+test("unwanted touching of a man: BNS 131 criminal force", () => {
+  const r = buildReport({ pack, place: "in_person", types: ["sexual"], victims: ["man"] });
   has(refs(r), "BNS 131", "laws");
 });
 
@@ -231,6 +231,28 @@ test("another app: search by name, official contacts, and one question when unkn
   console.log("ok - FIR information (Section 173 BNSS)");
 }
 
+test("who it happened to: one choice, groups in any mix, LGBTQ+ on top", () => {
+  eq(victimsFrom("man").join(), "man", "man");
+  eq(victimsFrom("woman", ["child"]).join(), "woman", "group ticks ignored unless a group");
+  eq(victimsFrom("group", ["woman", "child"], true).join(), "group,woman,child,lgbtq", "group mix");
+  eq(victimsFrom(null).length, 0, "nothing chosen");
+  eq(whoText(pack, ["group", "woman", "child"]), "A group of people: women, children", "group text");
+  eq(whoText(pack, ["man", "lgbtq"]), "A man; targeted for being LGBTQ+", "lgbtq text");
+  eq(whoText(pack, ["unsaid"]), "", "prefer not to say adds nothing to complaints");
+  eq(whoText(pack, ["man"], "A 74-year-old man"), "A man (A 74-year-old man)", "description");
+});
+
+test("a man gets no women-only laws; a group with women or children gets theirs", () => {
+  const woman = (r) => r.laws.some((l) => /BNS 7[4-9]\b/.test(l.ref));
+  const man = buildReport({ pack, place: "in_person", types: ["sexual", "verbal"], victims: ["man"] });
+  if (woman(man)) throw new Error("women-only law for a man");
+  const grp = buildReport({ pack, place: "in_person", types: ["sexual", "verbal"], victims: victimsFrom("group", ["woman", "child"]) });
+  if (!woman(grp)) throw new Error("group with women: no women's laws");
+  if (!refs(grp).some((x) => /POCSO/.test(x))) throw new Error("group with children: no POCSO");
+  const men = buildReport({ pack, place: "in_person", types: ["sexual"], victims: victimsFrom("group", ["man"]) });
+  if (woman(men) || refs(men).some((x) => /POCSO/.test(x))) throw new Error("group of men got women/child laws");
+});
+
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll report tests passed.");
 process.exit(failed ? 1 : 0);
 
@@ -253,4 +275,3 @@ process.exit(failed ? 1 : 0);
   if (!n.includes("call 112") || n.includes("maps.google")) throw new Error("SOS message without location: " + n);
   console.log("ok - SOS message");
 }
-

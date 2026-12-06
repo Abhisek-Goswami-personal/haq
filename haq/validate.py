@@ -237,6 +237,43 @@ def validate_pack(pack: dict, name: str) -> list[str]:
                 if k in seen and seen[k] != app.get("name"):
                     errors.append(f"{where}: '{n}' is also used by {seen[k]}")
                 seen[k] = app.get("name")
+    elif module == "map":
+        # Compliance map: every entry names an official https source, real
+        # regions and industries, and says whether it is a law or a standard.
+        _need(pack, ("industries", "regions", "items", "checklist"), name, errors)
+        regions = {r["id"] for r in pack.get("regions", [])}
+        industries = {i["id"] for i in pack.get("industries", [])} | {"all"}
+        ids = set()
+        for it in pack.get("items", []):
+            iid = it.get("id", "?")
+            _need(it, ("id", "name", "kind", "regions", "industries", "what", "applies", "source", "status"), f"{name} {iid}", errors)
+            if iid in ids:
+                errors.append(f"{name}: duplicate entry {iid}")
+            ids.add(iid)
+            if it.get("kind") not in {"law", "standard"}:
+                errors.append(f"{name} {iid}: kind must be law or standard")
+            if it.get("status") not in {"in-force", "phased", "proposed"}:
+                errors.append(f"{name} {iid}: status must be in-force, phased or proposed")
+            if it.get("status") in {"phased", "proposed"} and not it.get("dates"):
+                errors.append(f"{name} {iid}: a phased or proposed entry needs its dates")
+            for u in [it.get("source", "")] + it.get("watch", []):
+                if not URL.match(u or ""):
+                    errors.append(f"{name} {iid}: source must use https: {u}")
+            for r in it.get("regions", []):
+                if r not in regions:
+                    errors.append(f"{name} {iid}: unknown region {r}")
+            for i in it.get("industries", []):
+                if i not in industries:
+                    errors.append(f"{name} {iid}: unknown industry {i}")
+        for r in regions:
+            if not any(r in it.get("regions", []) for it in pack.get("items", [])):
+                errors.append(f"{name}: no entry for region {r}")
+        for i in industries - {"all"}:
+            if not any(i in it.get("industries", []) or "all" in it.get("industries", []) for it in pack.get("items", [])):
+                errors.append(f"{name}: no entry for industry {i}")
+        for u in pack.get("checklist_sources", []):
+            if not URL.match(u):
+                errors.append(f"{name}: checklist source must use https: {u}")
     else:
         errors.append(f"{name}: unknown module '{module}'")
     return errors

@@ -1312,3 +1312,21 @@ html.welcome-splash .welcome{cursor:pointer}
 .flow li{justify-content:flex-start!important;padding:18px 12px!important;gap:10px}
 .flow .n{flex:none}
 .lang-note{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px -12px rgba(0,0,0,.2);font-size:14px;color:var(--muted,#6e6e73)}
+
+/* Compliance map */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#map .chips{margin-bottom:14px}
+.map-group{margin-top:18px}
+.map-group h3{display:flex;align-items:center;gap:8px}
+.map-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:var(--card)}
+.map-item h4{margin:0 0 6px;font-size:16px}
+.map-item p{margin:6px 0}
+.map-checklist{margin-top:18px}
+.map-check{border:0;padding:0;margin:12px 0}
+.map-check legend{font-weight:700;margin-bottom:6px}
+.map-check .check{align-items:flex-start;margin:6px 0}
+.map-check .check input{flex:none;margin-top:3px}
+@media print{
+  body.print-map header,body.print-map footer,body.print-map nav,body.print-map main>:not(#m-results),body.print-map #m-results .row,body.print-map .sos{display:none!important}
+  body.print-map .map-item{break-inside:avoid}
+}

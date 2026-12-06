@@ -1,11 +1,11 @@
 // "See how Haq works": an interactive walk-through on the home page, for all
 // three modules. It runs the real engines on real sample cases, so what it
 // shows is exactly what the module would show. Nothing is sent anywhere.
-import { buildReport, tokensFor, EXAMPLES } from "./report-engine.js";
+import { buildReport, tokensFor, whoText, EXAMPLES } from "./report-engine.js";
 import { matchSchemes } from "./benefits-engine.js";
 import { checkText } from "./engine.js";
 import { loadPack } from "./common.js";
-import { addDictionary } from "./i18n.js";
+import { addDictionary, t } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -203,7 +203,7 @@ function reportBody(i) {
   if (i === 0) {
     const where = x.place === "app" ? `On an app: ${platform ? platform.short_name || platform.name : "an app"}` : "In person";
     const yes = pack.questions.filter((q) => x.answers[q.id]).map((q) => q.text.replace(/\?$/, ": yes"));
-    return `<dl class="how-dl"><dt>Where</dt><dd>${esc(where)}</dd><dt>What</dt><dd>${chips(x.types.map((t) => label(pack.types, t)))}</dd><dt>Who</dt><dd>${chips(x.victims.map((v) => label(pack.victims, v)))}</dd>${yes.length ? `<dt>Quick questions</dt><dd>${chips(yes)}</dd>` : ""}</dl>`;
+    return `<dl class="how-dl"><dt>Where</dt><dd>${esc(where)}</dd><dt>What</dt><dd>${chips(x.types.map((t) => label(pack.types, t)))}</dd>${x.victims.length ? `<dt>Who</dt><dd>${chips([whoText(pack, x.victims, "", t) || label(pack.victims, x.victims[0])])}</dd>` : ""}${yes.length ? `<dt>Quick questions</dt><dd>${chips(yes)}</dd>` : ""}</dl>`;
   }
   if (i === 1) {
     const tokens = [...tokensFor({ place: x.place, types: x.types, victims: x.victims, answers: x.answers, platform })];

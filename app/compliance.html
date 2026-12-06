@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haq Compliance: privacy notice checker (GDPR and India DPDP)</title>
-<meta name="description" content="Free check of a privacy notice against GDPR Article 13 and India's DPDP Act. Runs in your browser; nothing is uploaded. Legal information, not legal advice.">
+<title>Haq Compliance: privacy notice checker and compliance map</title>
+<meta name="description" content="Free check of a privacy notice against GDPR and India's DPDP Act, and a compliance map of laws and standards by industry and region, with a security checklist. Runs in your browser. Legal information, not legal advice.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haq">
 <meta property="og:title" content="Haq Compliance: privacy notice checker (GDPR and India DPDP)">
-<meta property="og:description" content="Free check of a privacy notice against GDPR Article 13 and India's DPDP Act. Runs in your browser; nothing is uploaded. Legal information, not legal advice.">
+<meta property="og:description" content="Free check of a privacy notice against GDPR and India's DPDP Act, and a compliance map of laws and standards by industry and region, with a security checklist. Runs in your browser. Legal information, not legal advice.">
 <meta property="og:url" content="https://haq.abhisek-goswami.com/compliance">
 <meta property="og:image" content="https://haq.abhisek-goswami.com/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://haq.abhisek-goswami.com/compliance">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Haq", "item": "https://haq.abhisek-goswami.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy check", "item": "https://haq.abhisek-goswami.com/compliance"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Haq", "item": "https://haq.abhisek-goswami.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy check and compliance map", "item": "https://haq.abhisek-goswami.com/compliance"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -33,8 +33,9 @@
       <div class="topright"><a class="btn ghost small community" href="community.html" data-i18n="nav.community">💬 Community</a><div class="langbar" id="langbar"></div></div>
     </div>
     <h1 class="page-title" data-i18n="home.compliance.title">Check a privacy notice</h1>
-    <p class="lede">Check a privacy notice against <strong>GDPR Article 13</strong> and <strong>India's DPDP Act 2023</strong>, rule by rule. Free. Runs in your browser; your text is never uploaded.</p>
-    <section class="tab-feats" aria-labelledby="tf-h"><h2 id="tf-h" class="tf-h" data-i18n="tabfeat.title">What you can do here</h2><ul><li data-i18n="feat.compliance.1">Paste or upload a privacy notice</li><li data-i18n="feat.compliance.2">Check it against India's DPDP Act and the GDPR</li><li data-i18n="feat.compliance.3">See what's missing and how to fix it</li></ul></section>
+    <p class="lede">Check a privacy notice against <strong>GDPR Article 13</strong> and <strong>India's DPDP Act 2023</strong>, rule by rule, or see which laws and standards may apply to your business. Free. Runs in your browser; nothing is uploaded.</p>
+    <nav class="jump" aria-label="On this page"><a class="btn ghost small" href="#step1" data-i18n="home.compliance.title">Check a privacy notice</a> <a class="btn ghost small" href="#map">Compliance map for your business</a></nav>
+    <section class="tab-feats" aria-labelledby="tf-h"><h2 id="tf-h" class="tf-h" data-i18n="tabfeat.title">What you can do here</h2><ul><li data-i18n="feat.compliance.1">Paste or upload a privacy notice</li><li data-i18n="feat.compliance.2">Check it against India's DPDP Act and the GDPR</li><li data-i18n="feat.compliance.3">See what's missing and how to fix it</li><li>See which laws and standards may apply to your business, with a security checklist</li></ul></section>
   </div>
 </header>
 
@@ -74,6 +75,33 @@
     <div id="report" aria-live="polite"></div>
   </section>
 
+  <section class="card" id="map" aria-labelledby="map-h">
+    <h2 id="map-h"><span class="num">4</span> Compliance map for your business</h2>
+    <p class="muted">Pick your industry and where you work. Haq lists laws and standards that may apply, each with its official source, and a security checklist you can tick and download.</p>
+    <h3 class="sub" id="m-ind-h">Your industry <span class="opt">choose any</span></h3>
+    <div id="m-ind" class="chips" role="group" aria-labelledby="m-ind-h"></div>
+    <h3 class="sub" id="m-reg-h">Where you operate <span class="opt">choose any</span></h3>
+    <div id="m-reg" class="chips" role="group" aria-labelledby="m-reg-h"></div>
+    <button type="button" class="btn primary" id="m-run">Show what may apply</button>
+    <p id="m-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="m-results" aria-labelledby="m-res-h" hidden>
+    <div class="results-head">
+      <h2 id="m-res-h"><span class="num">5</span> What may apply</h2>
+      <div class="row">
+        <button type="button" class="btn ghost" id="m-dl">Download checklist</button>
+        <button type="button" class="btn ghost" id="m-print">Print or save as PDF</button>
+      </div>
+    </div>
+    <div id="m-list" aria-live="polite"></div>
+    <div class="card map-checklist">
+      <h3 id="m-check-h">Security checklist for every business <span class="pill" id="m-count"></span></h3>
+      <p class="muted">Steps to find and fix known vulnerabilities (CVEs) and keep systems safe. It names kinds of tools, not brands; pick any tool that fits. Your ticks stay on this device.</p>
+      <div id="m-check"></div>
+    </div>
+  </section>
+
   <aside class="notice" aria-label="Disclaimer">
     <strong>Legal information, not legal advice.</strong> Haq looks for topics in your text using open, written rules. It cannot tell whether a topic is covered well, and it does not confirm compliance. Check every result and act at your own discretion; for serious matters, consult a lawyer or free legal aid.
   </aside>
@@ -82,8 +110,10 @@
     <h2 class="section-h" id="tfaq-h" data-i18n="tabfaq.title">Questions about this page</h2>
     <details class="faq-q"><summary data-i18n="faq.compliance.q1">Who is this for?</summary><p data-i18n="faq.compliance.a1">Anyone who runs a website, app or business and wants to check their privacy notice.</p></details>
     <details class="faq-q"><summary data-i18n="faq.compliance.q2">Is my notice uploaded anywhere?</summary><p data-i18n="faq.compliance.a2">No. The check runs on your device, and nothing you paste is sent anywhere.</p></details>
+    <details class="faq-q"><summary>Does the compliance map tell me exactly which laws apply?</summary><p>No. It is a starting point that shows what may apply to your industry and region. Whether a law applies depends on your size, data and activities. Check each official source, and ask a lawyer or auditor.</p></details>
+    <details class="faq-q"><summary>Which tools should I use for the checklist?</summary><p>Haq names kinds of tools, such as dependency scanners, vulnerability scanners and SIEM, not brands. Free and paid tools exist for each; pick what fits your team.</p></details>
     <details class="faq-q"><summary data-i18n="faq.compliance.q3">Does passing mean my company follows the law?</summary><p data-i18n="faq.compliance.a3">No. It checks what your notice says, not what your company does. Use it as a first check, and ask a lawyer for advice.</p></details>
-    <p class="faq-more"><a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.docs">Read the full documentation</a><span class="sep" aria-hidden="true"> · </span><a href="https://abhisek-goswami.com/haq/troubleshooting/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.tips">More troubleshooting tips</a></p>
+    <p class="faq-more"><a href="https://abhisek-goswami.com/haq/guide/compliance-map/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.docs">Read the full documentation</a><span class="sep" aria-hidden="true"> · </span><a href="https://abhisek-goswami.com/haq/troubleshooting/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.tips">More troubleshooting tips</a></p>
   </section>
 </main>
 
@@ -96,9 +126,10 @@
     <a class="fh" href="https://github.com/Abhisek-Goswami-personal/haq/discussions/categories/ideas" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.feature">Request a feature</b><span data-i18n="foot.feature.t">Share it on the Ideas board</span></a>
     <a class="fh" href="https://github.com/Abhisek-Goswami-personal/haq/discussions" target="_blank" rel="noopener noreferrer"><b data-i18n="foot.community">Join the community</b><span data-i18n="foot.community.t">Ask, discuss and share ideas</span></a>
   </nav>
-  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name and logo are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/#legal" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
+  <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name and logo are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/#legal" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/kb/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="compliance.js"></script>
+<script type="module" src="map.js"></script>
 <script type="module" src="common.js"></script>
 </body>
 </html>

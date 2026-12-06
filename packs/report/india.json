@@ -3,7 +3,7 @@
   "name": "Report abuse (India)",
   "module": "report",
   "jurisdiction": "IN",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -57,28 +57,37 @@
   ],
   "victims": [
     {
-      "id": "anyone",
-      "label": "Anyone (any gender or age)"
+      "id": "man",
+      "label": "A man",
+      "group_label": "Men"
     },
     {
       "id": "woman",
-      "label": "A woman"
+      "label": "A woman",
+      "group_label": "Women"
     },
     {
       "id": "child",
-      "label": "A child (under 18)"
+      "label": "A child (under 18)",
+      "group_label": "Children"
     },
     {
       "id": "transgender",
-      "label": "A transgender person"
+      "label": "A transgender person",
+      "group_label": "Transgender persons"
+    },
+    {
+      "id": "group",
+      "label": "A group of people"
+    },
+    {
+      "id": "unsaid",
+      "label": "Prefer not to say"
     },
     {
       "id": "lgbtq",
-      "label": "Targeted for being LGBTQ+"
-    },
-    {
-      "id": "other",
-      "label": "Someone else (describe)"
+      "label": "Targeted for being LGBTQ+",
+      "extra": true
     }
   ],
   "questions": [
