@@ -79,8 +79,9 @@ add("in-telecom", "Telecommunications Act, 2023 and Telecom Cyber Security Rules
 add("in-ais189", "AIS-189 and AIS-190: vehicle cyber security and software updates (draft rules)", "law", ["in"], ["automotive"],
     "Draft rules under the Central Motor Vehicles Rules would make a Cyber Security Management System and software-update management a condition of vehicle approval.",
     "You make or import vehicles for India. These are draft rules published in June 2026; check the final notification.",
-    "https://hmr.araiindia.com/api/AISFiles/AIS_189_526fd260-4ced-465d-ac8f-a3c9e17a651d.pdf", "proposed",
-    "Proposed in phases from October 2026; not final yet.")
+    "https://morth.gov.in/en/ais", "proposed",
+    "Proposed in phases from October 2026; not final yet.",
+    ["https://morth.gov.in/en/Motor-Vehicle-Legislation"])
 add("in-brsr", "SEBI Business Responsibility and Sustainability Reporting (BRSR)", "law", ["in"], ["sustainability", "energy", "manufacturing", "automotive", "finance"],
     "Yearly sustainability disclosures, with BRSR Core assurance phased in for the largest companies.",
     "You are among the top 1,000 listed companies in India by market value.",

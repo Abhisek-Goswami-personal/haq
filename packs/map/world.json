@@ -194,7 +194,10 @@
       "applies": "You make or import vehicles for India. These are draft rules published in June 2026; check the final notification.",
       "dates": "Proposed in phases from October 2026; not final yet.",
       "status": "proposed",
-      "source": "https://hmr.araiindia.com/api/AISFiles/AIS_189_526fd260-4ced-465d-ac8f-a3c9e17a651d.pdf"
+      "source": "https://morth.gov.in/en/ais",
+      "watch": [
+        "https://morth.gov.in/en/Motor-Vehicle-Legislation"
+      ]
     },
     {
       "id": "in-brsr",
