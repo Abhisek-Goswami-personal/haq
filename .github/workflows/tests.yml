@@ -30,6 +30,10 @@ jobs:
         run: node tests/test_report.mjs
       - name: Benefits engine tests
         run: node tests/test_benefits.mjs
+      - name: Compliance map and reporting clock
+        run: node tests/test_map.mjs
+      - name: Translations are complete (no empty or cut-short dictionaries)
+        run: node tests/test_i18n.mjs
       - name: Haq's own privacy notice passes its own checker
         run: python -m haq check PRIVACY.md --packs gdpr,dpdp
       - name: Build the site

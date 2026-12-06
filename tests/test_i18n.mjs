@@ -1,0 +1,43 @@
+// Guards the translation dictionaries. A dictionary that was emptied or cut
+// short by a bad edit would quietly show English to everyone in that language,
+// so this fails instead: every language must be present, non-empty, and carry
+// the same labels as Hindi, and every data-i18n label in the pages must exist.
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import assert from "node:assert/strict";
+import ES from "../app/i18n-es.js";
+import FR from "../app/i18n-fr.js";
+import DE from "../app/i18n-de.js";
+import { TEXT } from "../app/i18n-text.js";
+
+const app = fileURLToPath(new URL("../app/", import.meta.url));
+const src = readFileSync(app + "i18n.js", "utf8");
+const start = src.indexOf("const STRINGS = {");
+const end = src.indexOf("\n};", start);
+assert.ok(start > 0 && end > start, "i18n.js: STRINGS block not found");
+const STRINGS = Function(`return ${src.slice(start + "const STRINGS = ".length, end + 2)}`)();
+
+const labels = { hi: STRINGS.hi, bn: STRINGS.bn, es: ES.strings, fr: FR.strings, de: DE.strings };
+const text = { hi: TEXT.hi, bn: TEXT.bn, es: ES.text, fr: FR.text, de: DE.text };
+let failures = 0;
+const check = (ok, msg) => { if (!ok) { failures++; console.error("FAIL", msg); } };
+
+const ref = Object.keys(labels.hi);
+check(ref.length > 200, `hi labels: only ${ref.length}`);
+for (const [lang, d] of Object.entries(labels)) {
+  check(d && Object.keys(d).length >= ref.length, `${lang} labels: ${d ? Object.keys(d).length : 0} of ${ref.length}`);
+  for (const k of ref) check(String(d?.[k] ?? "").trim(), `${lang} label missing or empty: ${k}`);
+}
+const most = Math.max(...Object.values(text).map((d) => Object.keys(d || {}).length));
+for (const [lang, d] of Object.entries(text)) {
+  const n = Object.keys(d || {}).length;
+  check(n > 500 && n >= most * 0.98, `${lang} text: ${n} entries (largest has ${most})`);
+  for (const [k, v] of Object.entries(d || {})) check(String(v).trim(), `${lang} text empty: ${k.slice(0, 60)}`);
+}
+for (const f of readdirSync(app).filter((f) => f.endsWith(".html"))) {
+  for (const [, key] of readFileSync(app + f, "utf8").matchAll(/data-i18n="([^"]+)"/g)) {
+    for (const lang of Object.keys(labels)) check(labels[lang][key], `${f}: ${lang} has no label "${key}"`);
+  }
+}
+assert.equal(failures, 0, `${failures} translation problem(s)`);
+console.log(`i18n ok: ${ref.length} labels and ${most} texts in 5 languages`);

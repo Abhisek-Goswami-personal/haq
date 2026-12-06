@@ -15,7 +15,13 @@ const store = {
   set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode: ticks last for this visit */ } },
 };
 const chosen = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
-const AWARE = "haq.map.aware";
+const AWARE = "haq.map.aware", FILED = "haq.map.filed";
+// Reports marked as filed, for this visit only and for this "found out" time.
+const filed = {
+  get(v) { try { const f = JSON.parse(sessionStorage.getItem(FILED) || "{}"); return f.aware === v ? f.done || [] : []; } catch { return []; } },
+  set(v, done) { try { sessionStorage.setItem(FILED, JSON.stringify({ aware: v, done })); } catch { /* private mode */ } },
+};
+const rowKey = (r) => `${r.id}-${r.order}`;
 const localInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
 const when = (d) => d.toLocaleString(document.documentElement.lang || undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 function left(ms) {
@@ -62,6 +68,13 @@ async function init() {
   $("m-aware").addEventListener("input", () => { try { sessionStorage.setItem(AWARE, $("m-aware").value); } catch { /* fine */ } clock(); });
   $("m-now").addEventListener("click", () => { $("m-aware").value = localInput(new Date()); $("m-aware").dispatchEvent(new Event("input")); });
   $("m-clock-list").addEventListener("click", (e) => { if (e.target.closest("#m-ics")) ics(); });
+  $("m-clock-list").addEventListener("change", (e) => {
+    const box = e.target.closest("input[data-filed]"); if (!box) return;
+    const v = $("m-aware").value, done = new Set(filed.get(v));
+    if (box.checked) done.add(box.dataset.filed); else done.delete(box.dataset.filed);
+    filed.set(v, [...done]); clock();
+    const again = document.querySelector(`input[data-filed="${CSS.escape(box.dataset.filed)}"]`); if (again) again.focus();
+  });
   setInterval(() => $("m-aware").value && clock(), 30e3);
   laws();
   $("law-q")?.addEventListener("input", laws);
@@ -166,35 +179,46 @@ function clock() {
   const aware = new Date(v), now = Date.now();
   if (isNaN(aware)) { box.innerHTML = ""; return; }
   const { timed, later } = clockFor(shown, aware);
+  const done = new Set(filed.get(v));
+  for (const r of timed) r.filed = done.has(rowKey(r));
   const only = (x) => (x.onlyIf ? ` <span class="ck-only">${esc(t("Only if you are in: {list}", pack.i18n).replace("{list}", x.onlyIf.map((l) => t(l, pack.i18n)).join(", ")))}</span>` : "");
   const src = (r) => `<span class="ck-law">${esc(r.law)}</span> · <a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(t("Official source", pack.i18n))}</a>`;
   // One stop on the timeline per deadline; every body due then sits under it.
-  const tone = (r) => (r.notYet ? "notyet" : r.now ? "now" : r.due - now < 0 ? "late" : r.due - now < 6 * 3600e3 ? "soon" : "ok");
+  const tone = (st) => (st.rows.every((x) => x.filed) ? "filed" : st.first.now ? "now" : st.first.due - now < 0 ? "late" : st.first.due - now < 6 * 3600e3 ? "soon" : "ok");
   const stops = [];
   for (const r of timed.filter((x) => !x.notYet)) {
     const key = r.now ? "now" : String(+r.due), last = stops[stops.length - 1];
     if (last && last.key === key) last.rows.push(r); else stops.push({ key, rows: [r], first: r });
   }
   const notYet = timed.filter((x) => x.notYet);
+  const tick = (x) => `<label class="ck-filed"><input type="checkbox" data-filed="${esc(rowKey(x))}"${x.filed ? " checked" : ""}> ${esc(t("I've filed this", pack.i18n))}</label>`;
   const stop = (st) => {
-    const r = st.first, ms = r.due - now;
-    const chip = r.now ? t("Without delay", pack.i18n) : left(ms);
-    return `<li class="ck-row ${tone(r)}">
+    const r = st.first, ms = r.due - now, all = st.rows.every((x) => x.filed);
+    const chip = all ? t("Filed", pack.i18n) : r.now ? t("Without delay", pack.i18n) : left(ms);
+    return `<li class="ck-row ${tone(st)}">
       <div class="ck-time"><b>${esc(r.now ? t("Now", pack.i18n) : r.span)}</b><span>${esc(when(r.due))}</span><span class="ck-left">${esc(chip)}</span></div>
-      <div class="ck-body">${st.rows.map((x) => `<div class="ck-item"><p class="ck-to"><b>${esc(t(x.to, pack.i18n))}</b>${only(x)}</p><p>${esc(t(x.do, pack.i18n))}</p><p class="small muted">${src(x)}</p></div>`).join("")}</div></li>`;
+      <div class="ck-body">${st.rows.map((x) => `<div class="ck-item${x.filed ? " is-filed" : ""}"><p class="ck-to"><b>${esc(t(x.to, pack.i18n))}</b>${only(x)}</p><p>${esc(t(x.do, pack.i18n))}</p><p class="small muted">${src(x)}</p>${tick(x)}</div>`).join("")}</div></li>`;
   };
-  const late = timed.filter((r) => !r.notYet && !r.now && r.due < now).length;
-  box.innerHTML = `${late ? `<p class="callout red"><b>${esc(t("Some deadlines have passed.", pack.i18n))}</b> ${esc(t("Report as soon as you can and say why it is late. Late is better than never.", pack.i18n))}</p>` : ""}
+  const open = timed.filter((r) => !r.notYet && !r.filed);
+  const late = open.filter((r) => !r.now && r.due < now).length;
+  const day = open.filter((r) => r.now || (r.due >= now && r.due - now <= 24 * 3600e3)).length;
+  const total = timed.filter((r) => !r.notYet).length, nDone = total - open.length;
+  const sum = open.length
+    ? [late ? t("{n} overdue", pack.i18n).replace("{n}", late) : "", day ? t("{n} due in the next 24 hours", pack.i18n).replace("{n}", day) : t("Nothing else due in the next 24 hours", pack.i18n), t("{n} of {m} filed", pack.i18n).replace("{n}", nDone).replace("{m}", total)].filter(Boolean).join(" · ")
+    : t("All {m} reports filed. Keep the receipts and reference numbers.", pack.i18n).replace("{m}", total);
+  box.innerHTML = `<p class="ck-sum${open.length ? "" : " all-done"}" role="status">${open.length ? `<b>${esc(t("Next 24 hours", pack.i18n))}:</b> ` : ""}${esc(sum)}</p>
+    ${late ? `<p class="callout red"><b>${esc(t("Some deadlines have passed.", pack.i18n))}</b> ${esc(t("Report as soon as you can and say why it is late. Late is better than never.", pack.i18n))}</p>` : ""}
     <ol class="ck-list">${stops.map(stop).join("")}</ol>
     ${notYet.length ? `<p class="ck-notyet small"><b>${esc(t("Starts {d}", pack.i18n).replace("{d}", new Date(notYet[0].notYet).toLocaleDateString(document.documentElement.lang || undefined, { day: "numeric", month: "long", year: "numeric" })))}:</b> ${notYet.map((x) => `${esc(t(x.to, pack.i18n))}: ${esc(t(x.do, pack.i18n))}`).join(" ")} <span class="muted">${src(notYet[0])}</span></p>` : ""}
     ${later.length ? `<h4 class="ck-then">${esc(t("Then, when the next clock starts", pack.i18n))}</h4><ul class="ck-later">${later.map((r) => `<li><b>${esc(t(r.after, pack.i18n))}:</b> ${esc(t(r.to, pack.i18n))}.${only(r)} ${esc(t(r.do, pack.i18n))} <span class="small muted">${src(r)}</span></li>`).join("")}</ul>` : ""}
     <div class="row ck-act"><button type="button" class="btn ghost small" id="m-ics">${esc(t("Add to my calendar", pack.i18n))}</button>
-    <span class="small muted">${esc(t("Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.", pack.i18n))}</span></div>`;
+    <span class="small muted">${esc(t("Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.", pack.i18n))} ${esc(t("Ticks are kept for this visit only.", pack.i18n))}</span></div>`;
 }
 
 function ics() {
   const v = $("m-aware").value; if (!v) return;
-  const { timed } = clockFor(clockItems(pack, chosen("m-ind"), regionsFor(home(), clients())), new Date(v));
+  const done = new Set(filed.get(v));
+  const timed = clockFor(clockItems(pack, chosen("m-ind"), regionsFor(home(), clients())), new Date(v)).timed.filter((r) => !done.has(rowKey(r)));
   const url = URL.createObjectURL(new Blob([clockIcs(timed)], { type: "text/calendar" }));
   const a = Object.assign(document.createElement("a"), { href: url, download: "haq-reporting-deadlines.ics" });
   document.body.append(a); a.click(); a.remove();
