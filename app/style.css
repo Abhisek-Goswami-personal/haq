@@ -1105,11 +1105,14 @@ h1{font-size:clamp(30px,5vw,40px);line-height:1.12;letter-spacing:-.028em}
 
 /* Help footer */
 .foot{margin-top:36px;padding-top:20px}
-.foot-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-bottom:16px}
+.foot-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:16px}
 .fh{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .18s var(--ease),box-shadow .2s}
 .fh b{font-size:15px}
 .fh span{font-size:13.5px;color:var(--soft)}
 .fh:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.fh.fb{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+.fh .fb-txt{color:var(--ink);font-size:inherit;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fh .fb-btn{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--card);font-size:14px;font-weight:600}
 .fh:active{transform:scale(.98)}
 .foot-legal{font-size:13.5px;color:var(--soft)}
 
@@ -1166,7 +1169,7 @@ a.path .go::after,a.module .go::after,a.c-card::after,a.card::after{content:none
 [data-theme="dark"] .alert-dialog,[data-theme="dark"] .sos{background:#2c2c2e;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.welcome-mark,.w-in,.welcome,.welcome.leaving{animation:none!important}}
 
-@media (max-width:720px){.foot-help{grid-template-columns:1fr 1fr;gap:8px}.fh{padding:12px 13px;border-radius:14px}.fh b{font-size:14.5px}.fh span{font-size:12.5px}.fh:last-child{grid-column:1/-1}}
+@media (max-width:720px){.foot-help{grid-template-columns:1fr 1fr;gap:8px}.fh{padding:12px 13px;border-radius:14px}.fh b{font-size:14.5px}.fh span{font-size:12.5px}.fh:nth-last-child(2):nth-child(odd){grid-column:1/-1}}
 
 .page-title{margin:14px 0 6px;font-size:clamp(30px,6vw,40px);font-weight:800;letter-spacing:-.03em}
 @media (max-width:720px){
