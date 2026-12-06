@@ -131,7 +131,7 @@ export function textSuggestions(pack, input, text = "") {
     const exact = w.endsWith("=");
     const word = fold(exact ? w.slice(0, -1) : w);
     if (!/^[a-z0-9ß '()-]+$/.test(word)) return low.includes(word);
-    const re = new RegExp(`(^|[^a-z0-9ß])${word.replace(/[()]/g, "\\$&")}${exact ? "(?![a-z0-9ß])" : ""}`);
+    const re = new RegExp(`(^|[^a-z0-9ß])${word.replace(/[\\^$.*+?()[\]{}|-]/g, "\\$&")}${exact ? "(?![a-z0-9ß])" : ""}`);
     return re.test(low);
   };
   // Look at every matched word together (a knife and a slap together point to
