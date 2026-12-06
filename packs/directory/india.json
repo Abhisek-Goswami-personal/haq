@@ -3,7 +3,7 @@
   "name": "Apps and websites (India)",
   "module": "directory",
   "jurisdiction": "IN",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -480,14 +480,6 @@
       "kind": "ecommerce",
       "category": "Food delivery",
       "url": "https://www.dominos.co.in/",
-      "in_person": true
-    },
-    {
-      "name": "Dunzo",
-      "aliases": [],
-      "kind": "ecommerce",
-      "category": "Delivery",
-      "url": "https://www.dunzo.com/",
       "in_person": true
     },
     {
