@@ -85,8 +85,21 @@ function draw() {
   card.hidden = false;
 }
 if (card) {
-  loadPack("packs/awareness/india.json")
-    .then((p) => { all = p.facts; facts = current(all); draw(); })
+  // India facts and, mixed in, facts on laws that reach businesses across borders
+  // (EU, UK, US). If one pack can't load, the other still shows.
+  Promise.allSettled([loadPack("packs/awareness/india.json"), loadPack("packs/awareness/global.json")])
+    .then((rs) => {
+      const [india, world] = rs.map((r) => (r.status === "fulfilled" ? r.value.facts : []));
+      if (!india.length && !world.length) throw new Error("no facts");
+      // Interleave: two India facts, then one global fact, so both kinds come up through the week.
+      all = [];
+      for (let i = 0, j = 0; i < india.length || j < world.length;) {
+        if (i < india.length) all.push(india[i++]);
+        if (i < india.length) all.push(india[i++]);
+        if (j < world.length) all.push(world[j++]);
+      }
+      facts = current(all); draw();
+    })
     .catch(() => { card.hidden = true; });
   document.getElementById("fact-next").addEventListener("click", () => {
     offset += 1;

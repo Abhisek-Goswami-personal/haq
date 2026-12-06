@@ -189,13 +189,13 @@ def validate_pack(pack: dict, name: str) -> list[str]:
         ids = set()
         for fact in pack.get("facts", []):
             where = f"{name} fact {fact.get('id', '?')}"
-            _need(fact, ("id", "law", "source", "en", "hi", "bn"), where, errors)
+            _need(fact, ("id", "law", "source", "en", "hi", "bn", "es", "fr", "de"), where, errors)
             if fact.get("id") in ids:
                 errors.append(f"{where}: duplicate id")
             ids.add(fact.get("id"))
             if fact.get("source") and not URL.match(fact["source"]):
                 errors.append(f"{where}: source must use https")
-            for lang in ("en", "hi", "bn"):
+            for lang in ("en", "hi", "bn", "es", "fr", "de"):
                 for key in ("title", "text", "example"):
                     if not str((fact.get(lang) or {}).get(key, "")).strip():
                         errors.append(f"{where}: missing {lang} {key}")

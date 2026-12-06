@@ -1,0 +1,519 @@
+{
+  "id": "awareness-global",
+  "name": "Did you know? (for businesses, worldwide)",
+  "module": "awareness",
+  "jurisdiction": "GLOBAL",
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
+    "credential": "",
+    "date": "2026-12-06"
+  },
+  "note": "Short, plain facts about data protection, cyber security and AI laws that reach businesses across borders: the EU, the UK, the US and India's outsourcing carve-out. Each has a real-life example and its official source. Home mixes them with the India facts.",
+  "watch": [
+    "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+    "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+    "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+    "https://ico.org.uk/for-organisations/",
+    "https://oag.ca.gov/privacy/ccpa",
+    "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa",
+    "https://www.hhs.gov/hipaa/index.html",
+    "https://www.indiacode.nic.in/handle/123456789/22037",
+    "https://www.sec.gov/newsroom/press-releases/2023-139"
+  ],
+  "facts": [
+    {
+      "id": "gdpr-72h",
+      "law": "GDPR (EU), Article 33",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "en": {
+        "title": "A data breach in the EU must be reported within 72 hours",
+        "text": "If a company loses or leaks personal data of people in the EU, it must tell its data protection authority within 72 hours of finding out, unless the breach is unlikely to put anyone at risk.",
+        "example": "A hacker copies your customer list on Monday morning. Tell the authority by Thursday morning, even if you are still investigating."
+      },
+      "hi": {
+        "title": "EU में डेटा उल्लंघन की रिपोर्ट 72 घंटे में करनी होती है",
+        "text": "अगर कोई कंपनी EU के लोगों का व्यक्तिगत डेटा खो दे या लीक कर दे, तो पता चलने के 72 घंटे के अंदर उसे अपने डेटा संरक्षण प्राधिकरण को बताना होता है, जब तक उल्लंघन से किसी को ख़तरा होने की संभावना न हो।",
+        "example": "सोमवार सुबह कोई हैकर आपकी ग्राहक सूची कॉपी कर लेता है। जाँच चल रही हो तब भी, गुरुवार सुबह तक प्राधिकरण को बताएँ।"
+      },
+      "bn": {
+        "title": "EU-তে তথ্য ফাঁসের রিপোর্ট ৭২ ঘণ্টার মধ্যে করতে হয়",
+        "text": "কোনও কোম্পানি EU-র মানুষের ব্যক্তিগত তথ্য হারালে বা ফাঁস করলে, জানার ৭২ ঘণ্টার মধ্যে তার তথ্য সুরক্ষা কর্তৃপক্ষকে জানাতে হবে, যদি না তাতে কারও ঝুঁকির সম্ভাবনা কম থাকে।",
+        "example": "সোমবার সকালে এক হ্যাকার আপনার গ্রাহক তালিকা কপি করে। তদন্ত চললেও বৃহস্পতিবার সকালের মধ্যে কর্তৃপক্ষকে জানান।"
+      },
+      "es": {
+        "title": "En la UE, una brecha de datos se notifica en 72 horas",
+        "text": "Si una empresa pierde o filtra datos personales de personas en la UE, debe avisar a su autoridad de protección de datos en las 72 horas siguientes a saberlo, salvo que sea improbable que ponga a alguien en riesgo.",
+        "example": "Un hacker copia tu lista de clientes el lunes por la mañana. Avisa a la autoridad antes del jueves por la mañana, aunque sigas investigando."
+      },
+      "fr": {
+        "title": "Dans l'UE, une violation de données se signale sous 72 heures",
+        "text": "Si une entreprise perd ou divulgue des données personnelles de personnes dans l'UE, elle doit prévenir son autorité de protection des données sous 72 heures après l'avoir appris, sauf si personne n'est vraisemblablement mis en danger.",
+        "example": "Un pirate copie votre liste de clients lundi matin. Prévenez l'autorité avant jeudi matin, même si l'enquête continue."
+      },
+      "de": {
+        "title": "In der EU muss eine Datenpanne in 72 Stunden gemeldet werden",
+        "text": "Verliert oder veröffentlicht ein Unternehmen personenbezogene Daten von Menschen in der EU, muss es seine Datenschutzbehörde innerhalb von 72 Stunden nach Bekanntwerden informieren, außer es ist unwahrscheinlich, dass jemand gefährdet ist.",
+        "example": "Ein Hacker kopiert am Montagmorgen Ihre Kundenliste. Melden Sie es bis Donnerstagmorgen der Behörde, auch wenn Sie noch prüfen."
+      }
+    },
+    {
+      "id": "gdpr-access",
+      "law": "GDPR (EU), Articles 12 and 15",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "en": {
+        "title": "Anyone can ask a company for a copy of their data",
+        "text": "People in the EU can ask a company what personal data it holds about them and get a copy. The company must answer within one month, and usually for free.",
+        "example": "A customer in Germany emails to ask what you know about her. Send her a copy of her data within a month."
+      },
+      "hi": {
+        "title": "कोई भी कंपनी से अपने डेटा की कॉपी माँग सकता है",
+        "text": "EU के लोग किसी कंपनी से पूछ सकते हैं कि उसके पास उनका कौन-सा व्यक्तिगत डेटा है, और उसकी कॉपी ले सकते हैं। कंपनी को एक महीने में, और आम तौर पर मुफ़्त, जवाब देना होता है।",
+        "example": "जर्मनी की एक ग्राहक ईमेल करके पूछती है कि आप उसके बारे में क्या जानते हैं। एक महीने के अंदर उसे उसके डेटा की कॉपी भेजें।"
+      },
+      "bn": {
+        "title": "যে কেউ কোম্পানির কাছে নিজের তথ্যের কপি চাইতে পারেন",
+        "text": "EU-র মানুষ কোনও কোম্পানিকে জিজ্ঞেস করতে পারেন তাদের কোন ব্যক্তিগত তথ্য তার কাছে আছে, আর তার কপি নিতে পারেন। কোম্পানিকে এক মাসের মধ্যে, সাধারণত বিনা খরচে, উত্তর দিতে হয়।",
+        "example": "জার্মানির এক গ্রাহক ইমেল করে জানতে চান আপনি তার সম্পর্কে কী জানেন। এক মাসের মধ্যে তাকে তার তথ্যের কপি পাঠান।"
+      },
+      "es": {
+        "title": "Cualquiera puede pedir a una empresa una copia de sus datos",
+        "text": "Las personas en la UE pueden preguntar a una empresa qué datos personales tiene sobre ellas y obtener una copia. La empresa debe responder en un mes, normalmente gratis.",
+        "example": "Una clienta en Alemania escribe para saber qué sabes de ella. Envíale una copia de sus datos en un mes."
+      },
+      "fr": {
+        "title": "Chacun peut demander à une entreprise une copie de ses données",
+        "text": "Les personnes dans l'UE peuvent demander à une entreprise quelles données personnelles elle détient sur elles et en obtenir une copie. L'entreprise doit répondre sous un mois, en général gratuitement.",
+        "example": "Une cliente en Allemagne écrit pour savoir ce que vous savez d'elle. Envoyez-lui une copie de ses données sous un mois."
+      },
+      "de": {
+        "title": "Jeder kann von einem Unternehmen eine Kopie seiner Daten verlangen",
+        "text": "Menschen in der EU können ein Unternehmen fragen, welche personenbezogenen Daten es über sie hat, und eine Kopie bekommen. Das Unternehmen muss innerhalb eines Monats antworten, meist kostenlos.",
+        "example": "Eine Kundin in Deutschland fragt per E-Mail, was Sie über sie wissen. Schicken Sie ihr innerhalb eines Monats eine Kopie ihrer Daten."
+      }
+    },
+    {
+      "id": "gdpr-reach",
+      "law": "GDPR (EU), Article 3(2)",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "en": {
+        "title": "Europe's privacy law can apply outside Europe",
+        "text": "The GDPR can apply to a company anywhere in the world if it offers goods or services to people in the EU, or tracks what they do there.",
+        "example": "An Indian app with a French version and users in France may have to follow the GDPR for them."
+      },
+      "hi": {
+        "title": "यूरोप का निजता कानून यूरोप के बाहर भी लागू हो सकता है",
+        "text": "अगर कोई कंपनी EU के लोगों को सामान या सेवाएँ देती है, या वहाँ उनकी गतिविधि पर नज़र रखती है, तो दुनिया में कहीं भी होने पर भी उस पर GDPR लागू हो सकता है।",
+        "example": "फ़्रेंच संस्करण और फ़्रांस में उपयोगकर्ताओं वाले किसी भारतीय ऐप को उनके लिए GDPR मानना पड़ सकता है।"
+      },
+      "bn": {
+        "title": "ইউরোপের গোপনীয়তা আইন ইউরোপের বাইরেও প্রযোজ্য হতে পারে",
+        "text": "কোনও কোম্পানি যদি EU-র মানুষকে পণ্য বা পরিষেবা দেয়, বা সেখানে তাদের কাজকর্মে নজর রাখে, তাহলে পৃথিবীর যেখানেই থাকুক, তার ওপর GDPR প্রযোজ্য হতে পারে।",
+        "example": "ফরাসি সংস্করণ আর ফ্রান্সে ব্যবহারকারী থাকা কোনও ভারতীয় অ্যাপকে তাদের জন্য GDPR মানতে হতে পারে।"
+      },
+      "es": {
+        "title": "La ley de privacidad europea puede aplicarse fuera de Europa",
+        "text": "El RGPD puede aplicarse a una empresa de cualquier parte del mundo si ofrece bienes o servicios a personas en la UE o sigue lo que hacen allí.",
+        "example": "Una app india con versión en francés y usuarios en Francia puede tener que cumplir el RGPD con ellos."
+      },
+      "fr": {
+        "title": "La loi européenne sur la vie privée peut s'appliquer hors d'Europe",
+        "text": "Le RGPD peut s'appliquer à une entreprise située n'importe où si elle propose des biens ou services à des personnes dans l'UE, ou suit ce qu'elles y font.",
+        "example": "Une appli indienne avec une version française et des utilisateurs en France peut devoir respecter le RGPD pour eux."
+      },
+      "de": {
+        "title": "Europas Datenschutzgesetz kann auch außerhalb Europas gelten",
+        "text": "Die DSGVO kann für ein Unternehmen überall auf der Welt gelten, wenn es Menschen in der EU Waren oder Dienste anbietet oder ihr Verhalten dort beobachtet.",
+        "example": "Eine indische App mit französischer Version und Nutzern in Frankreich muss für sie womöglich die DSGVO einhalten."
+      }
+    },
+    {
+      "id": "gdpr-fines",
+      "law": "GDPR (EU), Article 83",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "en": {
+        "title": "GDPR fines can reach 4% of worldwide turnover",
+        "text": "For the most serious breaches of the GDPR, a company can be fined up to €20 million or 4% of its total worldwide yearly turnover, whichever is higher.",
+        "example": "This is why EU clients ask their suppliers abroad to sign a data processing agreement."
+      },
+      "hi": {
+        "title": "GDPR का जुर्माना दुनिया भर के टर्नओवर के 4% तक हो सकता है",
+        "text": "GDPR के सबसे गंभीर उल्लंघनों पर कंपनी पर 2 करोड़ यूरो या उसके कुल सालाना वैश्विक टर्नओवर के 4% तक, जो भी ज़्यादा हो, जुर्माना लग सकता है।",
+        "example": "इसीलिए EU के ग्राहक विदेशी सप्लायरों से डेटा प्रोसेसिंग समझौते पर हस्ताक्षर करवाते हैं।"
+      },
+      "bn": {
+        "title": "GDPR-এর জরিমানা বিশ্বব্যাপী টার্নওভারের ৪% পর্যন্ত হতে পারে",
+        "text": "GDPR-এর সবচেয়ে গুরুতর লঙ্ঘনে কোম্পানির ২ কোটি ইউরো বা তার মোট বার্ষিক বিশ্বব্যাপী টার্নওভারের ৪% পর্যন্ত, যেটা বেশি, জরিমানা হতে পারে।",
+        "example": "এই কারণেই EU-র ক্লায়েন্টরা বিদেশি সরবরাহকারীদের দিয়ে ডেটা প্রসেসিং চুক্তিতে সই করান।"
+      },
+      "es": {
+        "title": "Las multas del RGPD pueden llegar al 4 % de la facturación mundial",
+        "text": "Por las infracciones más graves del RGPD, una empresa puede recibir multas de hasta 20 millones de euros o el 4 % de su facturación mundial anual, lo que sea mayor.",
+        "example": "Por eso los clientes de la UE piden a sus proveedores de fuera que firmen un acuerdo de tratamiento de datos."
+      },
+      "fr": {
+        "title": "Les amendes RGPD peuvent atteindre 4 % du chiffre d'affaires mondial",
+        "text": "Pour les violations les plus graves du RGPD, une entreprise peut payer jusqu'à 20 millions d'euros ou 4 % de son chiffre d'affaires mondial annuel, le montant le plus élevé étant retenu.",
+        "example": "C'est pourquoi les clients européens demandent à leurs fournisseurs étrangers de signer un accord de traitement des données."
+      },
+      "de": {
+        "title": "DSGVO-Bußgelder können 4 % des weltweiten Umsatzes erreichen",
+        "text": "Bei den schwersten DSGVO-Verstößen drohen bis zu 20 Millionen Euro oder 4 % des weltweiten Jahresumsatzes, je nachdem, was höher ist.",
+        "example": "Deshalb lassen EU-Kunden ihre Lieferanten im Ausland einen Auftragsverarbeitungsvertrag unterschreiben."
+      }
+    },
+    {
+      "id": "ai-act-bans",
+      "law": "EU AI Act, Article 5",
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "en": {
+        "title": "Some uses of AI are banned in the EU",
+        "text": "Since 2 February 2025, the EU bans AI for social scoring, AI that manipulates people in harmful ways, and AI that reads emotions at work or in schools, except for medical or safety reasons.",
+        "example": "Software that watches employees' faces to judge their mood can't be used on staff in the EU."
+      },
+      "hi": {
+        "title": "EU में AI के कुछ इस्तेमाल पर रोक है",
+        "text": "2 फ़रवरी 2025 से EU में सोशल स्कोरिंग के लिए AI, लोगों को नुकसानदेह तरीके से बहकाने वाला AI, और काम या स्कूल में भावनाएँ पढ़ने वाला AI प्रतिबंधित है, चिकित्सा या सुरक्षा कारणों को छोड़कर।",
+        "example": "कर्मचारियों के चेहरे देखकर उनका मूड आँकने वाला सॉफ़्टवेयर EU में स्टाफ़ पर इस्तेमाल नहीं हो सकता।"
+      },
+      "bn": {
+        "title": "EU-তে AI-এর কিছু ব্যবহার নিষিদ্ধ",
+        "text": "২ ফেব্রুয়ারি ২০২৫ থেকে EU-তে সোশ্যাল স্কোরিংয়ের AI, মানুষকে ক্ষতিকর ভাবে প্রভাবিত করা AI, আর কাজের জায়গায় বা স্কুলে আবেগ পড়া AI নিষিদ্ধ, চিকিৎসা বা নিরাপত্তার কারণ ছাড়া।",
+        "example": "কর্মীদের মুখ দেখে মেজাজ বিচার করা সফটওয়্যার EU-তে কর্মীদের ওপর ব্যবহার করা যায় না।"
+      },
+      "es": {
+        "title": "Algunos usos de la IA están prohibidos en la UE",
+        "text": "Desde el 2 de febrero de 2025, la UE prohíbe la IA para puntuación social, la IA que manipula a las personas de forma dañina y la IA que lee emociones en el trabajo o en la escuela, salvo por motivos médicos o de seguridad.",
+        "example": "Un software que observa las caras de los empleados para juzgar su estado de ánimo no puede usarse con la plantilla en la UE."
+      },
+      "fr": {
+        "title": "Certains usages de l'IA sont interdits dans l'UE",
+        "text": "Depuis le 2 février 2025, l'UE interdit l'IA de notation sociale, l'IA qui manipule les gens de façon nuisible et l'IA qui lit les émotions au travail ou à l'école, sauf pour raisons médicales ou de sécurité.",
+        "example": "Un logiciel qui observe le visage des salariés pour juger leur humeur ne peut pas être utilisé sur le personnel dans l'UE."
+      },
+      "de": {
+        "title": "Manche KI-Anwendungen sind in der EU verboten",
+        "text": "Seit 2. Februar 2025 verbietet die EU KI für Social Scoring, KI, die Menschen schädlich manipuliert, und KI, die Gefühle am Arbeitsplatz oder in der Schule ausliest, außer aus medizinischen oder Sicherheitsgründen.",
+        "example": "Software, die Gesichter von Beschäftigten auswertet, um ihre Stimmung zu beurteilen, darf in der EU nicht beim Personal eingesetzt werden."
+      }
+    },
+    {
+      "id": "ai-literacy",
+      "law": "EU AI Act, Article 4",
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "en": {
+        "title": "Staff who use AI at work need some AI training",
+        "text": "Since 2 February 2025, companies that make or use AI systems in the EU must make sure their staff know enough about AI to use it sensibly.",
+        "example": "A support team in Ireland starts using an AI chatbot. A short training on what it can and can't do helps meet this duty."
+      },
+      "hi": {
+        "title": "काम पर AI इस्तेमाल करने वाले स्टाफ़ को थोड़ी AI ट्रेनिंग चाहिए",
+        "text": "2 फ़रवरी 2025 से, EU में AI सिस्टम बनाने या इस्तेमाल करने वाली कंपनियों को यह पक्का करना है कि उनके स्टाफ़ को AI की इतनी समझ हो कि वे उसे समझदारी से इस्तेमाल करें।",
+        "example": "आयरलैंड में एक सपोर्ट टीम AI चैटबॉट इस्तेमाल करने लगती है। वह क्या कर सकता है और क्या नहीं, इस पर छोटी ट्रेनिंग इस ज़िम्मेदारी को पूरा करने में मदद करती है।"
+      },
+      "bn": {
+        "title": "কাজে AI ব্যবহার করা কর্মীদের কিছু AI প্রশিক্ষণ দরকার",
+        "text": "২ ফেব্রুয়ারি ২০২৫ থেকে, EU-তে AI সিস্টেম তৈরি বা ব্যবহার করা কোম্পানিকে নিশ্চিত করতে হবে যে কর্মীরা AI এতটা বোঝেন যাতে বুঝেশুনে ব্যবহার করতে পারেন।",
+        "example": "আয়ারল্যান্ডের এক সাপোর্ট টিম AI চ্যাটবট ব্যবহার শুরু করে। সেটা কী পারে আর কী পারে না, তা নিয়ে ছোট প্রশিক্ষণ এই দায়িত্ব পালনে সাহায্য করে।"
+      },
+      "es": {
+        "title": "Quien usa IA en el trabajo necesita algo de formación",
+        "text": "Desde el 2 de febrero de 2025, las empresas que crean o usan sistemas de IA en la UE deben asegurarse de que su personal sabe lo suficiente de IA para usarla con criterio.",
+        "example": "Un equipo de soporte en Irlanda empieza a usar un chatbot de IA. Una formación breve sobre lo que puede y no puede hacer ayuda a cumplir esta obligación."
+      },
+      "fr": {
+        "title": "Les salariés qui utilisent l'IA ont besoin d'une formation",
+        "text": "Depuis le 2 février 2025, les entreprises qui créent ou utilisent des systèmes d'IA dans l'UE doivent s'assurer que leur personnel en sait assez sur l'IA pour l'utiliser à bon escient.",
+        "example": "Une équipe support en Irlande commence à utiliser un chatbot IA. Une courte formation sur ce qu'il sait faire ou non aide à remplir cette obligation."
+      },
+      "de": {
+        "title": "Wer bei der Arbeit KI nutzt, braucht etwas KI-Schulung",
+        "text": "Seit 2. Februar 2025 müssen Unternehmen, die in der EU KI-Systeme entwickeln oder nutzen, dafür sorgen, dass ihr Personal genug über KI weiß, um sie vernünftig einzusetzen.",
+        "example": "Ein Support-Team in Irland nutzt einen KI-Chatbot. Eine kurze Schulung, was er kann und was nicht, hilft, diese Pflicht zu erfüllen."
+      }
+    },
+    {
+      "id": "nis2-24h",
+      "law": "NIS2 Directive (EU), Article 23",
+      "source": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+      "en": {
+        "title": "Serious cyber attacks: first warning within 24 hours",
+        "text": "Important organisations in the EU, such as hospitals, energy firms and cloud providers, must send an early warning within 24 hours of a significant incident, and a fuller report within 72 hours.",
+        "example": "Ransomware hits a hospital in Spain on Friday night. The first warning goes to the authorities by Saturday night."
+      },
+      "hi": {
+        "title": "गंभीर साइबर हमले: पहली चेतावनी 24 घंटे में",
+        "text": "EU के अहम संगठनों, जैसे अस्पताल, ऊर्जा कंपनियाँ और क्लाउड प्रदाता, को किसी बड़ी घटना के 24 घंटे में शुरुआती चेतावनी और 72 घंटे में विस्तृत रिपोर्ट भेजनी होती है।",
+        "example": "शुक्रवार रात स्पेन के एक अस्पताल पर रैनसमवेयर हमला होता है। पहली चेतावनी शनिवार रात तक अधिकारियों को जाती है।"
+      },
+      "bn": {
+        "title": "গুরুতর সাইবার হামলা: প্রথম সতর্কবার্তা ২৪ ঘণ্টার মধ্যে",
+        "text": "EU-র গুরুত্বপূর্ণ প্রতিষ্ঠান, যেমন হাসপাতাল, শক্তি কোম্পানি আর ক্লাউড প্রদানকারী, বড় কোনও ঘটনার ২৪ ঘণ্টার মধ্যে প্রাথমিক সতর্কবার্তা আর ৭২ ঘণ্টার মধ্যে বিস্তারিত রিপোর্ট পাঠাবে।",
+        "example": "শুক্রবার রাতে স্পেনের এক হাসপাতালে র‍্যানসমওয়্যার হামলা হয়। প্রথম সতর্কবার্তা শনিবার রাতের মধ্যে কর্তৃপক্ষের কাছে যায়।"
+      },
+      "es": {
+        "title": "Ciberataques graves: primer aviso en 24 horas",
+        "text": "Las organizaciones importantes de la UE, como hospitales, empresas de energía y proveedores de nube, deben enviar una alerta temprana en 24 horas tras un incidente significativo, y un informe más completo en 72 horas.",
+        "example": "Un ransomware ataca un hospital en España el viernes por la noche. El primer aviso llega a las autoridades antes del sábado por la noche."
+      },
+      "fr": {
+        "title": "Cyberattaques graves : première alerte sous 24 heures",
+        "text": "Les organisations importantes de l'UE, comme les hôpitaux, les énergéticiens et les fournisseurs de cloud, doivent envoyer une alerte précoce sous 24 heures après un incident important, et un rapport plus complet sous 72 heures.",
+        "example": "Un rançongiciel frappe un hôpital en Espagne vendredi soir. La première alerte part vers les autorités avant samedi soir."
+      },
+      "de": {
+        "title": "Schwere Cyberangriffe: erste Warnung in 24 Stunden",
+        "text": "Wichtige Organisationen in der EU wie Krankenhäuser, Energieversorger und Cloud-Anbieter müssen bei einem erheblichen Vorfall innerhalb von 24 Stunden eine Frühwarnung und innerhalb von 72 Stunden einen ausführlicheren Bericht senden.",
+        "example": "Ransomware trifft am Freitagabend ein Krankenhaus in Spanien. Die erste Warnung geht bis Samstagabend an die Behörden."
+      }
+    },
+    {
+      "id": "cra-24h",
+      "law": "Cyber Resilience Act (EU), Article 14",
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "en": {
+        "title": "Makers must report exploited security flaws within 24 hours",
+        "text": "Since 11 September 2026, makers of apps, software and smart devices sold in the EU must give an early warning within 24 hours when they learn that attackers are using a flaw in their product.",
+        "example": "You sell a smart camera in Europe and find out hackers are using a bug in it. Report it through the EU's single reporting platform within a day."
+      },
+      "hi": {
+        "title": "निर्माताओं को इस्तेमाल हो रही सुरक्षा खामियों की रिपोर्ट 24 घंटे में करनी है",
+        "text": "11 सितंबर 2026 से, EU में बिकने वाले ऐप, सॉफ़्टवेयर और स्मार्ट डिवाइस के निर्माताओं को पता चलने के 24 घंटे में शुरुआती चेतावनी देनी है कि हमलावर उनके प्रोडक्ट की किसी खामी का इस्तेमाल कर रहे हैं।",
+        "example": "आप यूरोप में स्मार्ट कैमरा बेचते हैं और पता चलता है कि हैकर उसकी किसी खामी का इस्तेमाल कर रहे हैं। एक दिन के अंदर EU के एकल रिपोर्टिंग प्लेटफ़ॉर्म पर रिपोर्ट करें।"
+      },
+      "bn": {
+        "title": "নির্মাতাদের ব্যবহৃত নিরাপত্তা ত্রুটির রিপোর্ট ২৪ ঘণ্টায় করতে হবে",
+        "text": "১১ সেপ্টেম্বর ২০২৬ থেকে, EU-তে বিক্রি হওয়া অ্যাপ, সফটওয়্যার আর স্মার্ট ডিভাইসের নির্মাতারা যখন জানতে পারেন যে হামলাকারীরা তাদের পণ্যের কোনও ত্রুটি কাজে লাগাচ্ছে, ২৪ ঘণ্টার মধ্যে প্রাথমিক সতর্কবার্তা দিতে হবে।",
+        "example": "আপনি ইউরোপে স্মার্ট ক্যামেরা বিক্রি করেন আর জানতে পারেন হ্যাকাররা তার একটি ত্রুটি কাজে লাগাচ্ছে। এক দিনের মধ্যে EU-র একক রিপোর্টিং প্ল্যাটফর্মে জানান।"
+      },
+      "es": {
+        "title": "Los fabricantes deben notificar fallos explotados en 24 horas",
+        "text": "Desde el 11 de septiembre de 2026, los fabricantes de apps, software y dispositivos inteligentes vendidos en la UE deben dar una alerta temprana en 24 horas cuando sepan que los atacantes usan un fallo de su producto.",
+        "example": "Vendes una cámara inteligente en Europa y descubres que unos hackers usan un fallo. Notifícalo en la plataforma única de notificación de la UE en un día."
+      },
+      "fr": {
+        "title": "Les fabricants doivent signaler les failles exploitées sous 24 heures",
+        "text": "Depuis le 11 septembre 2026, les fabricants d'applis, de logiciels et d'objets connectés vendus dans l'UE doivent donner une alerte précoce sous 24 heures quand ils apprennent que des attaquants exploitent une faille de leur produit.",
+        "example": "Vous vendez une caméra connectée en Europe et apprenez que des pirates exploitent une faille. Signalez-la sur la plateforme unique de signalement de l'UE dans la journée."
+      },
+      "de": {
+        "title": "Hersteller müssen ausgenutzte Lücken in 24 Stunden melden",
+        "text": "Seit 11. September 2026 müssen Hersteller von Apps, Software und smarten Geräten, die in der EU verkauft werden, innerhalb von 24 Stunden eine Frühwarnung abgeben, wenn sie erfahren, dass Angreifer eine Lücke in ihrem Produkt nutzen.",
+        "example": "Sie verkaufen in Europa eine smarte Kamera und erfahren, dass Hacker eine Lücke ausnutzen. Melden Sie es binnen eines Tages über die zentrale Meldeplattform der EU."
+      }
+    },
+    {
+      "id": "uk-ico-72h",
+      "law": "UK GDPR, Article 33",
+      "source": "https://ico.org.uk/for-organisations/",
+      "en": {
+        "title": "In the UK, report a data breach to the ICO within 72 hours",
+        "text": "If a personal data breach could put people at risk, a company must report it to the Information Commissioner's Office within 72 hours of finding out.",
+        "example": "A file of UK customers' details is emailed to the wrong person. If it could cause harm, report it to the ICO within 72 hours."
+      },
+      "hi": {
+        "title": "UK में डेटा उल्लंघन की रिपोर्ट ICO को 72 घंटे में करें",
+        "text": "अगर किसी व्यक्तिगत डेटा उल्लंघन से लोगों को ख़तरा हो सकता है, तो कंपनी को पता चलने के 72 घंटे में सूचना आयुक्त कार्यालय (ICO) को रिपोर्ट करनी होती है।",
+        "example": "UK ग्राहकों के विवरण वाली फ़ाइल गलत व्यक्ति को ईमेल हो जाती है। अगर इससे नुकसान हो सकता है, तो 72 घंटे में ICO को रिपोर्ट करें।"
+      },
+      "bn": {
+        "title": "UK-তে তথ্য ফাঁসের রিপোর্ট ICO-কে ৭২ ঘণ্টায় করুন",
+        "text": "কোনও ব্যক্তিগত তথ্য ফাঁসে মানুষের ঝুঁকি থাকলে, কোম্পানিকে জানার ৭২ ঘণ্টার মধ্যে ইনফরমেশন কমিশনার্স অফিস (ICO)-কে রিপোর্ট করতে হবে।",
+        "example": "UK গ্রাহকদের বিবরণের একটি ফাইল ভুল লোককে ইমেল হয়ে যায়। ক্ষতির সম্ভাবনা থাকলে ৭২ ঘণ্টার মধ্যে ICO-কে জানান।"
+      },
+      "es": {
+        "title": "En el Reino Unido, notifica una brecha al ICO en 72 horas",
+        "text": "Si una brecha de datos personales puede poner a personas en riesgo, la empresa debe notificarla a la Information Commissioner's Office en las 72 horas siguientes a saberlo.",
+        "example": "Un archivo con datos de clientes británicos se envía por error a otra persona. Si puede causar daño, notifícalo al ICO en 72 horas."
+      },
+      "fr": {
+        "title": "Au Royaume-Uni, signalez une violation à l'ICO sous 72 heures",
+        "text": "Si une violation de données personnelles peut mettre des personnes en danger, l'entreprise doit la signaler à l'Information Commissioner's Office sous 72 heures après l'avoir apprise.",
+        "example": "Un fichier de clients britanniques est envoyé par erreur à la mauvaise personne. S'il peut causer un tort, signalez-le à l'ICO sous 72 heures."
+      },
+      "de": {
+        "title": "Im Vereinigten Königreich: Datenpanne in 72 Stunden an das ICO melden",
+        "text": "Kann eine Verletzung personenbezogener Daten Menschen gefährden, muss das Unternehmen sie innerhalb von 72 Stunden nach Bekanntwerden dem Information Commissioner's Office melden.",
+        "example": "Eine Datei mit Daten britischer Kunden geht per E-Mail an die falsche Person. Kann das schaden, melden Sie es in 72 Stunden dem ICO."
+      }
+    },
+    {
+      "id": "hipaa-60",
+      "law": "HIPAA Breach Notification Rule (US)",
+      "source": "https://www.hhs.gov/hipaa/index.html",
+      "en": {
+        "title": "US health data breaches: tell patients within 60 days",
+        "text": "When patients' health information is breached, US health plans, providers and their business associates must tell each person without unreasonable delay, and no later than 60 days after finding out.",
+        "example": "A laptop with patient records is stolen from a clinic's billing vendor. The patients must be told within 60 days."
+      },
+      "hi": {
+        "title": "अमेरिका में स्वास्थ्य डेटा उल्लंघन: मरीज़ों को 60 दिन में बताएँ",
+        "text": "जब मरीज़ों की स्वास्थ्य जानकारी का उल्लंघन होता है, तो अमेरिकी हेल्थ प्लान, सेवा देने वाले और उनके बिज़नेस एसोसिएट को हर व्यक्ति को बिना अनुचित देरी के, और पता चलने के 60 दिन के अंदर, बताना होता है।",
+        "example": "किसी क्लिनिक के बिलिंग वेंडर से मरीज़ों के रिकॉर्ड वाला लैपटॉप चोरी हो जाता है। मरीज़ों को 60 दिन में बताना ज़रूरी है।"
+      },
+      "bn": {
+        "title": "আমেরিকায় স্বাস্থ্য তথ্য ফাঁস: রোগীদের ৬০ দিনের মধ্যে জানান",
+        "text": "রোগীদের স্বাস্থ্য তথ্য ফাঁস হলে আমেরিকার হেলথ প্ল্যান, পরিষেবা প্রদানকারী আর তাদের বিজনেস অ্যাসোসিয়েটকে প্রত্যেককে অযথা দেরি না করে, আর জানার ৬০ দিনের মধ্যে, জানাতে হবে।",
+        "example": "এক ক্লিনিকের বিলিং ভেন্ডরের কাছ থেকে রোগীদের রেকর্ডসহ ল্যাপটপ চুরি যায়। রোগীদের ৬০ দিনের মধ্যে জানাতে হবে।"
+      },
+      "es": {
+        "title": "Brechas de datos de salud en EE. UU.: avisar a los pacientes en 60 días",
+        "text": "Cuando se filtra información de salud de pacientes, los planes de salud, proveedores y sus socios comerciales en EE. UU. deben avisar a cada persona sin demora injustificada y, como máximo, 60 días después de saberlo.",
+        "example": "Roban un portátil con historiales de pacientes al proveedor de facturación de una clínica. Hay que avisar a los pacientes en 60 días."
+      },
+      "fr": {
+        "title": "Violations de données de santé aux États-Unis : prévenir les patients sous 60 jours",
+        "text": "Quand des informations de santé de patients sont compromises, les assureurs santé, soignants et leurs sous-traitants américains doivent prévenir chaque personne sans retard injustifié, au plus tard 60 jours après l'avoir appris.",
+        "example": "Un ordinateur avec des dossiers de patients est volé chez le prestataire de facturation d'une clinique. Les patients doivent être prévenus sous 60 jours."
+      },
+      "de": {
+        "title": "Gesundheitsdatenpannen in den USA: Patienten in 60 Tagen informieren",
+        "text": "Werden Gesundheitsdaten von Patienten verletzt, müssen US-Krankenversicherungen, Leistungserbringer und ihre Geschäftspartner jede Person ohne unangemessene Verzögerung informieren, spätestens 60 Tage nach Bekanntwerden.",
+        "example": "Beim Abrechnungsdienstleister einer Klinik wird ein Laptop mit Patientenakten gestohlen. Die Patienten müssen innerhalb von 60 Tagen informiert werden."
+      }
+    },
+    {
+      "id": "ccpa-optout",
+      "law": "California Consumer Privacy Act (US)",
+      "source": "https://oag.ca.gov/privacy/ccpa",
+      "en": {
+        "title": "Californians can stop companies selling their data",
+        "text": "People in California can tell businesses covered by the law not to sell or share their personal information, and to delete it. Covered websites show a link for this.",
+        "example": "You see \"Do Not Sell or Share My Personal Information\" at the bottom of many US websites. That link comes from this law."
+      },
+      "hi": {
+        "title": "कैलिफ़ोर्निया के लोग कंपनियों को अपना डेटा बेचने से रोक सकते हैं",
+        "text": "कैलिफ़ोर्निया के लोग इस कानून के दायरे वाली कंपनियों से कह सकते हैं कि उनकी व्यक्तिगत जानकारी न बेचें या साझा करें, और उसे मिटा दें। ऐसी वेबसाइटें इसके लिए एक लिंक दिखाती हैं।",
+        "example": "कई अमेरिकी वेबसाइटों के नीचे \"Do Not Sell or Share My Personal Information\" दिखता है। वह लिंक इसी कानून से आता है।"
+      },
+      "bn": {
+        "title": "ক্যালিফোর্নিয়ার মানুষ কোম্পানিকে তাদের তথ্য বিক্রি থামাতে বলতে পারেন",
+        "text": "ক্যালিফোর্নিয়ার মানুষ এই আইনের আওতায় থাকা কোম্পানিকে তাদের ব্যক্তিগত তথ্য বিক্রি বা শেয়ার না করতে আর মুছে ফেলতে বলতে পারেন। এমন ওয়েবসাইট এর জন্য একটি লিঙ্ক দেখায়।",
+        "example": "অনেক আমেরিকান ওয়েবসাইটের নিচে \"Do Not Sell or Share My Personal Information\" দেখা যায়। ওই লিঙ্ক এই আইন থেকেই।"
+      },
+      "es": {
+        "title": "Los californianos pueden impedir que vendan sus datos",
+        "text": "Las personas en California pueden pedir a las empresas cubiertas por la ley que no vendan ni compartan su información personal, y que la borren. Las webs cubiertas muestran un enlace para ello.",
+        "example": "Ves \"Do Not Sell or Share My Personal Information\" al pie de muchas webs de EE. UU. Ese enlace viene de esta ley."
+      },
+      "fr": {
+        "title": "Les Californiens peuvent empêcher la vente de leurs données",
+        "text": "Les personnes en Californie peuvent demander aux entreprises concernées de ne pas vendre ni partager leurs informations personnelles, et de les effacer. Les sites concernés affichent un lien pour cela.",
+        "example": "Vous voyez « Do Not Sell or Share My Personal Information » en bas de nombreux sites américains. Ce lien vient de cette loi."
+      },
+      "de": {
+        "title": "Menschen in Kalifornien können den Verkauf ihrer Daten stoppen",
+        "text": "Menschen in Kalifornien können von Unternehmen, für die das Gesetz gilt, verlangen, ihre personenbezogenen Daten nicht zu verkaufen oder zu teilen und sie zu löschen. Betroffene Websites zeigen dafür einen Link.",
+        "example": "Unten auf vielen US-Websites steht „Do Not Sell or Share My Personal Information“. Dieser Link kommt von diesem Gesetz."
+      }
+    },
+    {
+      "id": "sec-4days",
+      "law": "SEC cybersecurity disclosure rules (US)",
+      "source": "https://www.sec.gov/newsroom/press-releases/2023-139",
+      "en": {
+        "title": "US-listed companies disclose serious cyber incidents in 4 business days",
+        "text": "A company listed in the US must publicly disclose a cyber incident within four business days of deciding that it is material to investors.",
+        "example": "A listed company decides on Monday that a hack is material. Its public filing is due by Friday."
+      },
+      "hi": {
+        "title": "अमेरिका में सूचीबद्ध कंपनियाँ गंभीर साइबर घटना 4 कारोबारी दिनों में बताती हैं",
+        "text": "अमेरिका में सूचीबद्ध कंपनी को किसी साइबर घटना को निवेशकों के लिए अहम मानने के चार कारोबारी दिनों के अंदर उसे सार्वजनिक रूप से बताना होता है।",
+        "example": "एक सूचीबद्ध कंपनी सोमवार को तय करती है कि हैक अहम है। उसकी सार्वजनिक फ़ाइलिंग शुक्रवार तक करनी है।"
+      },
+      "bn": {
+        "title": "আমেরিকায় তালিকাভুক্ত কোম্পানি গুরুতর সাইবার ঘটনা ৪ কাজের দিনে জানায়",
+        "text": "আমেরিকায় তালিকাভুক্ত কোম্পানিকে কোনও সাইবার ঘটনা বিনিয়োগকারীদের কাছে গুরুত্বপূর্ণ বলে ঠিক করার চার কাজের দিনের মধ্যে প্রকাশ্যে জানাতে হয়।",
+        "example": "এক তালিকাভুক্ত কোম্পানি সোমবার ঠিক করে যে হ্যাকটি গুরুত্বপূর্ণ। তার প্রকাশ্য ফাইলিং শুক্রবারের মধ্যে।"
+      },
+      "es": {
+        "title": "Las cotizadas en EE. UU. informan de ciberincidentes graves en 4 días hábiles",
+        "text": "Una empresa que cotiza en EE. UU. debe divulgar un ciberincidente en los cuatro días hábiles siguientes a decidir que es relevante para los inversores.",
+        "example": "Una empresa cotizada decide el lunes que un hackeo es relevante. Su comunicación pública vence el viernes."
+      },
+      "fr": {
+        "title": "Les sociétés cotées aux États-Unis publient les cyberincidents graves sous 4 jours ouvrés",
+        "text": "Une société cotée aux États-Unis doit rendre public un cyberincident dans les quatre jours ouvrés suivant sa décision qu'il est significatif pour les investisseurs.",
+        "example": "Une société cotée décide lundi qu'un piratage est significatif. Sa déclaration publique est due vendredi."
+      },
+      "de": {
+        "title": "In den USA börsennotierte Unternehmen melden schwere Cybervorfälle in 4 Geschäftstagen",
+        "text": "Ein in den USA börsennotiertes Unternehmen muss einen Cybervorfall innerhalb von vier Geschäftstagen offenlegen, nachdem es entschieden hat, dass er für Anleger wesentlich ist.",
+        "example": "Ein börsennotiertes Unternehmen entscheidet am Montag, dass ein Hack wesentlich ist. Die öffentliche Meldung ist bis Freitag fällig."
+      }
+    },
+    {
+      "id": "coppa-13",
+      "law": "Children's Online Privacy Protection Act (US)",
+      "source": "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa",
+      "en": {
+        "title": "Apps for children under 13 need a parent's consent first",
+        "text": "In the US, a website or app aimed at children under 13 must get a parent's verifiable consent before collecting a child's personal information.",
+        "example": "A learning game for 8-year-olds can't ask for a child's name and email until a parent agrees."
+      },
+      "hi": {
+        "title": "13 साल से छोटे बच्चों के ऐप को पहले माता-पिता की सहमति चाहिए",
+        "text": "अमेरिका में 13 साल से छोटे बच्चों के लिए बनी वेबसाइट या ऐप को बच्चे की व्यक्तिगत जानकारी लेने से पहले माता-पिता की पुष्टि योग्य सहमति लेनी होती है।",
+        "example": "8 साल के बच्चों का एक लर्निंग गेम माता-पिता की सहमति के बिना बच्चे का नाम और ईमेल नहीं माँग सकता।"
+      },
+      "bn": {
+        "title": "১৩ বছরের কম বয়সী শিশুদের অ্যাপের আগে বাবা-মায়ের সম্মতি লাগে",
+        "text": "আমেরিকায় ১৩ বছরের কম বয়সী শিশুদের জন্য তৈরি ওয়েবসাইট বা অ্যাপকে শিশুর ব্যক্তিগত তথ্য নেওয়ার আগে বাবা-মায়ের যাচাইযোগ্য সম্মতি নিতে হয়।",
+        "example": "৮ বছরের শিশুদের একটি শেখার গেম বাবা-মা রাজি না হওয়া পর্যন্ত শিশুর নাম আর ইমেল চাইতে পারে না।"
+      },
+      "es": {
+        "title": "Las apps para menores de 13 años necesitan antes el permiso de los padres",
+        "text": "En EE. UU., una web o app dirigida a menores de 13 años debe obtener el consentimiento verificable de un padre o madre antes de recoger datos personales del niño.",
+        "example": "Un juego educativo para niños de 8 años no puede pedir el nombre y el correo del niño hasta que un padre lo acepte."
+      },
+      "fr": {
+        "title": "Les applis pour les moins de 13 ans doivent d'abord avoir l'accord d'un parent",
+        "text": "Aux États-Unis, un site ou une appli destiné aux enfants de moins de 13 ans doit obtenir le consentement vérifiable d'un parent avant de collecter des informations personnelles de l'enfant.",
+        "example": "Un jeu éducatif pour enfants de 8 ans ne peut pas demander le nom et l'e-mail de l'enfant tant qu'un parent n'a pas accepté."
+      },
+      "de": {
+        "title": "Apps für Kinder unter 13 brauchen zuerst die Zustimmung der Eltern",
+        "text": "In den USA muss eine Website oder App für Kinder unter 13 eine überprüfbare Einwilligung der Eltern einholen, bevor sie personenbezogene Daten des Kindes erhebt.",
+        "example": "Ein Lernspiel für 8-Jährige darf Namen und E-Mail des Kindes erst abfragen, wenn ein Elternteil zustimmt."
+      }
+    },
+    {
+      "id": "dpdp-outsourcing",
+      "law": "DPDP Act 2023 (India), Section 17(1)(d)",
+      "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "en": {
+        "title": "Indian firms serving clients abroad: most of DPDP steps aside",
+        "text": "When a company in India handles data of people outside India under a contract with someone outside India, most of India's data protection law does not apply to that data. It must still keep the data safe.",
+        "example": "An Indian BPO processes US customers' data for a US bank. The bank's own laws and contract apply; DPDP still asks for strong security."
+      },
+      "hi": {
+        "title": "विदेशी ग्राहकों के लिए काम करने वाली भारतीय कंपनियाँ: DPDP का ज़्यादातर हिस्सा लागू नहीं",
+        "text": "जब भारत की कोई कंपनी भारत से बाहर के किसी के साथ अनुबंध के तहत भारत से बाहर के लोगों का डेटा संभालती है, तो उस डेटा पर भारत के डेटा संरक्षण कानून का ज़्यादातर हिस्सा लागू नहीं होता। फिर भी डेटा सुरक्षित रखना ज़रूरी है।",
+        "example": "एक भारतीय BPO किसी अमेरिकी बैंक के लिए अमेरिकी ग्राहकों का डेटा संभालता है। बैंक के अपने कानून और अनुबंध लागू होते हैं; DPDP फिर भी मज़बूत सुरक्षा माँगता है।"
+      },
+      "bn": {
+        "title": "বিদেশি ক্লায়েন্টের জন্য কাজ করা ভারতীয় সংস্থা: DPDP-র বেশিরভাগ প্রযোজ্য নয়",
+        "text": "ভারতের কোনও কোম্পানি যখন ভারতের বাইরের কারও সঙ্গে চুক্তি অনুযায়ী ভারতের বাইরের মানুষের তথ্য নিয়ে কাজ করে, সেই তথ্যে ভারতের তথ্য সুরক্ষা আইনের বেশিরভাগ প্রযোজ্য হয় না। তবুও তথ্য নিরাপদ রাখতে হবে।",
+        "example": "এক ভারতীয় BPO একটি আমেরিকান ব্যাংকের হয়ে আমেরিকান গ্রাহকদের তথ্য নিয়ে কাজ করে। ব্যাংকের নিজের আইন আর চুক্তি প্রযোজ্য; DPDP তবুও কড়া নিরাপত্তা চায়।"
+      },
+      "es": {
+        "title": "Empresas indias con clientes en el extranjero: la mayor parte de la DPDP se aparta",
+        "text": "Cuando una empresa en la India trata datos de personas fuera de la India por un contrato con alguien fuera de la India, la mayor parte de la ley india de protección de datos no se aplica a esos datos. Aun así debe mantenerlos seguros.",
+        "example": "Un BPO indio trata datos de clientes estadounidenses para un banco de EE. UU. Se aplican las leyes y el contrato del banco; la DPDP sigue exigiendo una buena seguridad."
+      },
+      "fr": {
+        "title": "Entreprises indiennes au service de clients étrangers : la DPDP s'efface en grande partie",
+        "text": "Quand une entreprise en Inde traite des données de personnes hors d'Inde dans le cadre d'un contrat avec quelqu'un hors d'Inde, l'essentiel de la loi indienne sur la protection des données ne s'applique pas à ces données. Elle doit quand même les protéger.",
+        "example": "Un BPO indien traite des données de clients américains pour une banque américaine. Les lois et le contrat de la banque s'appliquent ; la DPDP exige toujours une bonne sécurité."
+      },
+      "de": {
+        "title": "Indische Firmen mit Kunden im Ausland: Der Großteil des DPDP tritt zurück",
+        "text": "Verarbeitet ein Unternehmen in Indien Daten von Menschen außerhalb Indiens im Rahmen eines Vertrags mit jemandem außerhalb Indiens, gilt für diese Daten der Großteil des indischen Datenschutzgesetzes nicht. Schützen muss es sie trotzdem.",
+        "example": "Ein indischer BPO verarbeitet Daten von US-Kunden für eine US-Bank. Es gelten die Gesetze und der Vertrag der Bank; das DPDP verlangt trotzdem gute Sicherheit."
+      }
+    }
+  ]
+}

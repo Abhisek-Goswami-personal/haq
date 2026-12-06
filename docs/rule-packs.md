@@ -12,6 +12,7 @@ Everything Haq says comes from **rule packs**: plain JSON files in the [`packs/`
 | `packs/report/` | Report | `india.json`: incidents, laws, routes, legal aid |
 | `packs/platforms/` | Report | `uber.json`, `linkedin.json`: a platform's rules, report steps, grievance contact |
 | `packs/map/` | Compliance map | `world.json`: laws and standards by industry and region, each with its official source and dates, plus the security checklist. Written by `scripts/make_map_pack.py`, with Hindi and Bengali in `scripts/map_i18n.py` and Spanish, French and German in `scripts/map_i18n_eu.py` |
+| `packs/awareness/` | Did you know? | `india.json`: facts about Indian laws; `global.json`: facts about laws that reach businesses across borders (EU, UK, US, and India's outsourcing carve-out). Each fact has a title, text and example in all six languages, its law and its official source, and may carry `from`/`until` dates. Each pack needs at least 14 facts on any day. |
 
 ### Compliance map entries
 
