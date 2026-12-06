@@ -1561,9 +1561,7 @@ html,body{overflow-x:clip}
 .device .how-nav{flex-wrap:nowrap}.device .how-nav .btn{flex:0 1 auto;min-width:0;white-space:nowrap}@media (max-width:420px){.device .how-nav{gap:6px;padding:10px 12px}.device .how-nav .btn{padding:8px 12px;font-size:14px}}
 .update-bar .btn{margin:0!important;min-height:36px;display:inline-flex;align-items:center;justify-content:center}@media (max-width:520px){.update-bar span{flex:1 1 100%}.update-bar .btn{flex:1 1 0}}
 .row{align-items:center}.row > .btn,.row > label.btn{margin-top:0;margin-bottom:0}
-/* Public beta: header tag on every page, explainer on Home */
-.beta-tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--ink);color:var(--card);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;flex:none}
-.beta-tag:hover{opacity:.85}
+/* "Haq is new" explainer on Home */
 .beta{position:relative;margin:28px 0;padding:24px;border-radius:24px;background:var(--card);box-shadow:var(--shadow)}
 .beta .section-h{margin:10px 0 6px}
 .beta-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--fill,rgba(127,127,127,.12));color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
@@ -1578,7 +1576,6 @@ html,body{overflow-x:clip}
 .beta-act .btn{margin:0!important}
 @media (max-width:600px){.beta{padding:20px 16px}.beta-list{grid-template-columns:1fr}}
 @media (max-width:420px){.brand .tag{display:none}}
-@media (max-width:640px){.beta-tag{display:none}}
 @media (max-width:380px){.brand{gap:6px;font-size:21px}.brand .mark{width:28px;height:28px}}
 @media (max-width:400px){.topright{gap:6px}.langbar .lang-pick select{max-width:116px;padding:0 22px 0 30px!important;background-position:right 8px center!important}.brand .home{flex:none}}
 @media (max-width:340px){.langbar .lang-pick::before{display:none}.langbar .lang-pick select{padding-left:12px!important}.brand .home{font-size:0;gap:0}.brand .home .mark{margin:0}}
