@@ -1556,3 +1556,5 @@ html,body{overflow-x:clip}
 .how-clock li.soon em{background:color-mix(in srgb,#ff9f0a 18%,var(--card));color:#a05a00}
 .how-clock li.now em{background:color-mix(in srgb,#ff3b30 14%,var(--card));color:#c4170c}
 .device .how-nav{flex-wrap:nowrap}.device .how-nav .btn{flex:0 1 auto;min-width:0;white-space:nowrap}@media (max-width:420px){.device .how-nav{gap:6px;padding:10px 12px}.device .how-nav .btn{padding:8px 12px;font-size:14px}}
+.update-bar .btn{margin:0!important;min-height:36px;display:inline-flex;align-items:center;justify-content:center}@media (max-width:520px){.update-bar span{flex:1 1 100%}.update-bar .btn{flex:1 1 0}}
+.row{align-items:center}.row > .btn,.row > label.btn{margin-top:0;margin-bottom:0}
