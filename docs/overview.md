@@ -51,10 +51,10 @@ India first, worldwide by design. Version 1.0 covers:
 
 ## Licence and use
 
-Haq is free to use at [haq.abhisek-goswami.com](https://haq.abhisek-goswami.com). You may also download the official package and run it unchanged on your own device for personal, non-commercial use. The source is public so anyone can check how Haq works, but it is **all rights reserved**: changing it, hosting it for others, embedding it or reusing its code or rule packs needs written permission. Ask by [opening an issue](https://github.com/Abhisek-Goswami-personal/haq/issues). See the [licence](https://github.com/Abhisek-Goswami-personal/haq/blob/main/LICENSE).
+Haq is free to use at [haq.abhisek-goswami.com](https://haq.abhisek-goswami.com). You may also download the official package and run it unchanged on your own device for personal, non-commercial use. The source is public so anyone can check how Haq works, but it is **all rights reserved**: changing it, hosting it for others, embedding it or reusing its code or rule packs needs written permission. Ask by [opening an issue](https://github.com/Abhisek-Goswami-personal/haq/issues). See the licence.
 
 ## Privacy
 
 Haq collects no personal data. Read the [privacy notice and imprint](https://haq.abhisek-goswami.com/privacy.html), written for India's DPDP Act 2023 and Rules 2025 and the GDPR.
 
-See the [changelog](https://github.com/Abhisek-Goswami-personal/haq/blob/main/CHANGELOG.md) for what changed in each release.
+See [What's new](https://abhisek-goswami.com/haq/whats-new/) for what changed in each release.

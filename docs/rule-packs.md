@@ -4,7 +4,7 @@ description: How Haq's rule packs are written, reviewed, labelled and kept up to
 order: 7
 ---
 
-Everything Haq says comes from **rule packs**: plain JSON files in the [`packs/`](https://github.com/Abhisek-Goswami-personal/haq/tree/main/packs) folder that anyone can read.
+Everything Haq says comes from **rule packs**: plain JSON files in the `packs/` folder that anyone can read.
 
 | Folder | Module | Example |
 | --- | --- | --- |

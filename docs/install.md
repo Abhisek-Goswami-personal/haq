@@ -17,20 +17,7 @@ After your first visit, Haq also works **offline**: your browser keeps a copy of
 
 ## Run it on your own computer
 
-You can download the official package and run it unchanged on your own device for personal, non-commercial use (see the [licence](https://github.com/Abhisek-Goswami-personal/haq/blob/main/LICENSE)). You need [Python 3.9 or newer](https://www.python.org/downloads/). No other installs.
-
-1. Download the package: [haq-main.zip](https://github.com/Abhisek-Goswami-personal/haq/archive/refs/heads/main.zip), or a fixed version from [Releases](https://github.com/Abhisek-Goswami-personal/haq/releases).
-2. Unzip it, open a terminal in the unzipped folder, and run:
-
-   ```bash
-   python3 -m http.server 8000
-   ```
-
-3. Open <http://localhost:8000/app/>.
-
-On Windows, use `py -m http.server 8000` if `python3` is not found. If you use Git, `git clone https://github.com/Abhisek-Goswami-personal/haq.git` gives you the same files.
-
-When you run the package straight from the folder, the footer does not show the fingerprint check, because the fingerprint list is made by the build. To get it too, run `node scripts/build.mjs` (needs [Node.js 20 or newer](https://nodejs.org/)) and serve the `dist` folder instead.
+Haq runs in your browser and works offline once opened, so there is nothing to install. To run Haq on your own servers or inside your product, ask in [GitHub Discussions](https://github.com/Abhisek-Goswami-personal/haq/discussions) and we will help you set it up.
 
 ## Security warnings are normal
 

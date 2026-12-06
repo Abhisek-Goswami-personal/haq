@@ -1118,6 +1118,7 @@ export default {
   "An Indian SaaS company with clients in the EU, UK and US": "Una empresa SaaS india con clientes en la UE, el Reino Unido y EE. UU.",
   "Found out 2 hours ago. Add every deadline to your calendar in one tap.": "Te enteraste hace 2 horas. Añade cada plazo a tu calendario con un toque.",
   "and {n} more": "y {n} más",
+  "Read the knowledge base": "Leer la base de conocimiento",
   "Where you operate": "Dónde operas",
   "Show what may apply": "Ver qué puede aplicarse",
   "What may apply": "Qué puede aplicarse",

@@ -189,7 +189,7 @@ function refresh() {
 }
 
 // What Haq found for the app name the person typed.
-const ADD_APP = "https://github.com/Abhisek-Goswami-personal/haq/discussions/categories/ideas";
+const ADD_APP = "https://abhisek-goswami.com/haq/roadmap/#request";
 function renderAppMatch() {
   const name = $("app-name").value.trim();
   const show = platformId() === "other" && Boolean(name) && Boolean(dir);

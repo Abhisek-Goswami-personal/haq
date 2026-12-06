@@ -101,7 +101,7 @@ The answer values come from the pack: `places`, `types`, `victims` and `question
 
 The Python engine (`haq/engine.py`) gives the same compliance results as `engine.js`. Both are tested against the same cases in `tests/cases.json`.
 
-Keep the notice from [DISCLAIMER.md](https://github.com/Abhisek-Goswami-personal/haq/blob/main/DISCLAIMER.md) wherever you show results: they are legal information as per law, not legal advice.
+Keep the notice from DISCLAIMER.md wherever you show results: they are legal information as per law, not legal advice.
 
 ### Checking packs you load
 
@@ -143,16 +143,5 @@ A pack can only be marked `"verified"` when its reviewer is a lawyer or a legal 
 
 ## 5. Self-host
 
-Self-host to embed Haq, change it, add packs before they are merged, or keep everything on your own domain.
+Want Haq on your own domain, embedded in your product, or with packs of your own? Self-hosting is set up with you: ask in [GitHub Discussions](https://github.com/Abhisek-Goswami-personal/haq/discussions), say what you want to build, and we will share what you need.
 
-```bash
-git clone https://github.com/Abhisek-Goswami-personal/haq.git
-cd haq
-npm run build   # validates packs, writes dist/ and manifest.json
-```
-
-Serve `dist/` from any static host. On Cloudflare Workers, `npx wrangler deploy` uses the included `wrangler.jsonc`. On other hosts, copy the security headers from `app/_headers`.
-
-To embed your copy in your own site, change `frame-ancestors 'none'` in `app/_headers` to your own origin, for example `frame-ancestors https://intranet.example.com`.
-
-The full steps, including signing and continuous deployment, are in [Deploy](deploy.md).
