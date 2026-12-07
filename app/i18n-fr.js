@@ -332,6 +332,7 @@ export default {
   "report.quick.note": "Parcours rapide : vous avez passé les autres questions, donc il manque des détails dans les plaintes. Avant de les envoyer, utilisez « Modifier les réponses » pour ajouter la date, le lieu et les preuves."
   },
   text: {
+  "Registered in:": "Immatriculée en :",
   "Where is your business registered?": "Où votre entreprise est-elle immatriculée ?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "Haq s'en sert pour le signalement de fuite, la vérification de la politique de confidentialité et la cartographie de conformité. Cela reste sur cet appareil.",
   "Choose a country…": "Choisissez un pays…",

@@ -332,6 +332,7 @@ export default {
   "report.quick.note": "Schneller Weg: Du hast die übrigen Fragen übersprungen, deshalb fehlen in den Beschwerden Angaben. Bevor du sie sendest, ergänze über „Antworten bearbeiten“ Datum, Ort und Beweise."
   },
   text: {
+  "Registered in:": "Eingetragen in:",
   "Where is your business registered?": "Wo ist dein Unternehmen eingetragen?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "Haq nutzt das für die Meldung einer Datenpanne, die Prüfung der Datenschutzerklärung und die Compliance-Karte. Es bleibt auf diesem Gerät.",
   "Choose a country…": "Land wählen…",

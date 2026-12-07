@@ -332,6 +332,7 @@ export default {
   "report.quick.note": "Ruta rápida: te saltaste el resto de preguntas, así que a las quejas les faltan datos. Antes de enviarlas, usa \"Editar respuestas\" para añadir la fecha, el lugar y las pruebas."
   },
   text: {
+  "Registered in:": "Registrada en:",
   "Where is your business registered?": "¿Dónde está registrada tu empresa?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "Haq lo usa para el aviso de brecha, la revisión del aviso de privacidad y el mapa de cumplimiento. Se queda en este dispositivo.",
   "Choose a country…": "Elige un país…",

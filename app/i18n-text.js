@@ -7,6 +7,7 @@ import DE from "./i18n-de.js";
 
 export const TEXT = {
  "hi": {
+  "Registered in:": "रजिस्टर्ड देश:",
   "Where is your business registered?": "आपका व्यवसाय कहाँ रजिस्टर्ड है?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "हक़ इसे साइबर लीक रिपोर्ट, प्राइवेसी नोटिस की जाँच और अनुपालन मैपिंग के लिए इस्तेमाल करता है। यह इसी डिवाइस पर रहता है।",
   "Choose a country…": "देश चुनें…",
@@ -981,6 +982,7 @@ export const TEXT = {
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "पक्का नहीं पता, कोई बात नहीं। हक़ सामान्य रास्ता दिखाएगा, और आप कभी भी अपना जवाब बदल सकते हैं।"
  },
  "bn": {
+  "Registered in:": "রেজিস্টার্ড দেশ:",
   "Where is your business registered?": "আপনার ব্যবসা কোথায় রেজিস্টার্ড?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "হক এটি সাইবার ফাঁসের রিপোর্ট, প্রাইভেসি নোটিস যাচাই আর কমপ্লায়েন্স ম্যাপিংয়ের জন্য ব্যবহার করে। এটি এই ডিভাইসেই থাকে।",
   "Choose a country…": "দেশ বেছে নিন…",
