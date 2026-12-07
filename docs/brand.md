@@ -33,7 +33,7 @@ Tagline: **Your data, your rights.**
 | Text | `#1d1d1f` | `#f2f2f7` |
 | Soft text | `#6e6e73` | `#aeaeb2` |
 | Lines | `#d2d2d7` | `#3a3a3c` |
-| Haq pink (accent) | `#e8175d` | `#ff6b9c` for text |
+| Haq pink (accent, buttons and badges behind white text) | `#e3165b` | `#e3165b` for fills, `#ff6b9c` for text |
 | Pink for text and links | `#c7144e` | `#ff6b9c` |
 | Logo gradient | `#ff4d8d` to `#d4114f` | same |
 | SOS red (only for emergencies): buttons and anything behind white text | `#d70015` | `#d70015` |
@@ -41,9 +41,9 @@ Tagline: **Your data, your rights.**
 
 Light mode is the default. Dark mode is a soft charcoal, never pure black.
 
-Red is kept for SOS and danger, so people learn that red means "act now". Pink is Haq's own colour. White text always sits on the deeper SOS red `#d70015`, so the emergency buttons stay easy to read (more than 5:1).
+Red is kept for SOS and danger, so people learn that red means "act now". Pink is Haq's own colour. White text always sits on the deeper SOS red `#d70015`, so the emergency buttons stay easy to read (more than 5:1). White text on Haq pink `#e3165b` is 4.6:1, so pink buttons pass too.
 
-Icon tiles use gentle tints: blue `#e8f0fe` / `#0a66d8`, amber `#fff4d6` / `#b26b00`, green `#e3f6ea` / `#1a8a44`, pink `#fde7ef` / `#e8175d`.
+Icon tiles use gentle tints: blue `#e8f0fe` / `#0a66d8`, amber `#fff4d6` / `#b26b00`, green `#e3f6ea` / `#1a8a44`, pink `#fde7ef` / `#e3165b`.
 
 ## Type
 

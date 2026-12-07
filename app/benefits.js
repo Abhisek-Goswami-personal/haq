@@ -56,7 +56,7 @@ async function init() {
   $("profile").addEventListener("input", live);
   $("profile").addEventListener("change", live);
   live();
-  $("pack-review").textContent = `Rule pack: ${pack.name}, v${pack.version}, ${pack.status === "verified" ? "verified" : "source-checked"}. ${reviewLabel(pack)}.`;
+  $("pack-review").textContent = `Rules: ${pack.name}, version ${pack.version}${pack.status === "verified" ? ", verified" : ""}. ${reviewLabel(pack)}.`;
 }
 
 function drawAbout() {

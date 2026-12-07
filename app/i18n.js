@@ -184,7 +184,7 @@ const STRINGS = {
     "faq.g3.q": "कानून और संपर्क कितने ताज़ा हैं?",
     "faq.g3.a": "हर नियम पैक में आख़िरी जाँच की तारीख़ और आधिकारिक स्रोत का लिंक होता है। हर हफ़्ते एक जाँच उन स्रोतों पर नज़र रखती है और बदलाव होने पर उसे दिखाती है ताकि उसे परखा जा सके।",
     "faq.g4.q": "हक़ किसने बनाया, और इसे कौन जाँचता है?",
-    "faq.g4.a": "हक़ को अभिषेक गोस्वामी ने आधिकारिक स्रोतों पर रिसर्च और जनरेटिव AI टूल की मदद से बनाया है, और यह लगातार बढ़ रहा है। \"स्रोत से जाँचा गया\" वाले पैक आधिकारिक स्रोतों से लिखे गए हैं और हर हफ़्ते उनसे मिलाए जाते हैं, पर अभी किसी वकील ने इन्हें नहीं जाँचा है; वकील की जाँच के बाद पैक \"सत्यापित\" होता है।",
+    "faq.g4.a": "हक़ को अभिषेक गोस्वामी ने आधिकारिक स्रोतों पर रिसर्च और जनरेटिव AI टूल की मदद से बनाया है, और यह लगातार बढ़ रहा है। \"आधिकारिक स्रोतों से जाँचा गया\" वाले पैक आधिकारिक स्रोतों से लिखे गए हैं और हर हफ़्ते उनसे मिलाए जाते हैं, पर अभी किसी वकील ने इन्हें नहीं जाँचा है; वकील की जाँच के बाद पैक \"सत्यापित\" होता है।",
     "faq.g5.q": "क्या मैं हक़ किसी और के लिए, जैसे दोस्त या माता-पिता के लिए, इस्तेमाल कर सकता/सकती हूँ?",
     "faq.g5.a": "हाँ। आप किसी और के साथ हुई घटना की शिकायत कर सकते हैं और परिवार के सदस्य के लिए योजनाएँ देख सकते हैं। हो सके तो पहले उनसे पूछें, और भेजने का फ़ैसला उन्हें करने दें।",
     "faq.g6.q": "डार्क मोड या दूसरी भाषा कैसे चुनें?",
@@ -512,7 +512,7 @@ const STRINGS = {
     "faq.g3.q": "আইন আর যোগাযোগ কতটা হালনাগাদ?",
     "faq.g3.a": "প্রতিটি নিয়ম প্যাকে শেষ যাচাইয়ের তারিখ আর সরকারি উৎসের লিঙ্ক থাকে। প্রতি সপ্তাহে একটি যাচাই সেই উৎসগুলিতে নজর রাখে, আর কোনও বদল হলে জানিয়ে দেয় যাতে তা পরীক্ষা করা যায়।",
     "faq.g4.q": "হক কে বানিয়েছেন, আর কে যাচাই করেন?",
-    "faq.g4.a": "হক বানিয়েছেন অভিষেক গোস্বামী, সরকারি উৎস নিয়ে গবেষণা আর জেনারেটিভ AI টুলের সাহায্যে, আর এটি বেড়েই চলেছে। \"উৎস মিলিয়ে দেখা\" প্যাকগুলি সরকারি উৎস থেকে লেখা আর প্রতি সপ্তাহে তার সঙ্গে মেলানো হয়, তবে এখনও কোনও উকিল যাচাই করেননি; উকিল যাচাই করলে প্যাকটি \"যাচাই করা\" হয়।",
+    "faq.g4.a": "হক বানিয়েছেন অভিষেক গোস্বামী, সরকারি উৎস নিয়ে গবেষণা আর জেনারেটিভ AI টুলের সাহায্যে, আর এটি বেড়েই চলেছে। \"সরকারি উৎসের সঙ্গে মিলিয়ে দেখা\" প্যাকগুলি সরকারি উৎস থেকে লেখা আর প্রতি সপ্তাহে তার সঙ্গে মেলানো হয়, তবে এখনও কোনও উকিল যাচাই করেননি; উকিল যাচাই করলে প্যাকটি \"যাচাই করা\" হয়।",
     "faq.g5.q": "আমি কি অন্য কারও জন্য, যেমন বন্ধু বা বাবা-মায়ের জন্য, হক ব্যবহার করতে পারি?",
     "faq.g5.a": "হ্যাঁ। অন্য কারও সঙ্গে যা ঘটেছে তার রিপোর্ট করতে পারেন, আর পরিবারের কারও জন্য প্রকল্প দেখতে পারেন। পারলে আগে তাঁদের জিজ্ঞেস করুন, আর কী পাঠাবেন তা তাঁদেরই ঠিক করতে দিন।",
     "faq.g6.q": "ডার্ক মোড বা অন্য ভাষা কীভাবে বাছব?",
@@ -705,8 +705,8 @@ export const t = (en, extra) => (currentLang() !== "en" && (own(extra?.[currentL
 // type is never touched.
 const pageOriginal = new Map(); // text node or element -> English
 const NO = "script,style,textarea,pre,code,input,#pack-print,.notranslate,[data-i18n]";
-const PACKLINE = /^Rule pack: (.*), (v[\d.]+), (source-checked|community draft|verified)\. Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)\.$/;
-const PACKLINE_T = { es: "Paquete de reglas: $1, $2, $3. Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $4).", fr: "Paquet de règles : $1, $2, $3. Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $4).", de: "Regelpaket: $1, $2, $3. Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $4).", hi: "नियम पैक: $1, $2, $3। आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $4)।", bn: "নিয়ম প্যাক: $1, $2, $3। সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $4)।" };
+const PACKLINE = /^Rules: (.*), version ([\d.]+)\. Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)\.$/;
+const PACKLINE_T = { es: "Reglas: $1, versión $2. Escritas a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $3).", fr: "Règles : $1, version $2. Rédigées à partir de sources officielles ; pas encore relues par un avocat (dernière vérification $3).", de: "Regeln: $1, Version $2. Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $3).", hi: "नियम: $1, संस्करण $2। आधिकारिक स्रोतों से लिखे गए; अभी किसी वकील ने नहीं जाँचे (आख़िरी जाँच $3)।", bn: "নিয়ম: $1, সংস্করণ $2। সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $3)।" };
 // Route titles that carry any app's name, so apps outside the full list read well too.
 // $1, $2… are filled with the matching part, itself translated when the dictionary knows it.
 const NAMED = [
@@ -734,13 +734,13 @@ const NAMED = [
   [/^Complaints ready for (.+), its grievance officer, the police and free legal aid\.$/, { hi: "$1, उसके शिकायत अधिकारी, पुलिस और मुफ़्त कानूनी मदद के लिए शिकायतें तैयार हैं।", bn: "$1, তার অভিযোগ অফিসার, পুলিশ আর বিনামূল্যে আইনি সাহায্যের জন্য অভিযোগ তৈরি।" , es: "Denuncias listas para $1, su responsable de quejas, la policía y la asistencia jurídica gratuita.", fr: "Plaintes prêtes pour $1, son responsable des réclamations, la police et l'aide juridique gratuite.", de: "Beschwerden fertig für $1, den Beschwerdebeauftragten, die Polizei und die kostenlose Rechtshilfe." }],
   [/^₹([\d,]+) a month$/, { hi: "₹$1 महीना", bn: "মাসে ₹$1" , es: "₹$1 al mes", fr: "₹$1 par mois", de: "₹$1 im Monat" }],
   [/^Haq (\S+) · (\d+) rule packs · rules last reviewed ([\d-]+) · each pack checked against its SHA-256 fingerprint\.$/, { hi: "हक़ $1 · $2 नियम पैक · नियम आख़िरी बार जाँचे गए $3 · हर पैक उसके SHA-256 फ़िंगरप्रिंट से जाँचा गया।", bn: "হক $1 · $2টি নিয়ম প্যাক · নিয়ম শেষ যাচাই $3 · প্রতিটি প্যাক তার SHA-256 ফিঙ্গারপ্রিন্টের সঙ্গে মেলানো।" , es: "Haq $1 · $2 paquetes de reglas · reglas revisadas por última vez el $3 · cada paquete comprobado con su huella SHA-256.", fr: "Haq $1 · $2 paquets de règles · règles relues le $3 · chaque paquet vérifié avec son empreinte SHA-256.", de: "Haq $1 · $2 Regelpakete · Regeln zuletzt geprüft am $3 · jedes Paket gegen seinen SHA-256-Fingerabdruck geprüft." }],
-  [/^Rule pack (v[\d.]+) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\) ·$/, { hi: "नियम पैक $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2) ·", bn: "নিয়ম প্যাক $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2) ·" , es: "Paquete de reglas $1 · Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $2) ·", fr: "Paquet de règles $1 · Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $2) ·", de: "Regelpaket $1 · Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $2) ·" }],
+  [/^Rules version ([\d.]+) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\) ·$/, { hi: "नियम संस्करण $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2) ·", bn: "নিয়ম সংস্করণ $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2) ·" , es: "Reglas, versión $1 · Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $2) ·", fr: "Règles, version $1 · Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $2) ·", de: "Regeln, Version $1 · Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $2) ·" }],
 ];
 // Other dictionaries (for example a rule pack's own Hindi and Bengali) can join the lookup.
 const EXTRA = [];
 export function addDictionary(dict) { if (dict && !EXTRA.includes(dict)) EXTRA.push(dict); }
-const GRIEV = /^Grievance officer: (.*) · rule pack (v[\d.]+), Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/;
-const GRIEV_T = { es: "Responsable de quejas: $1 · paquete de reglas $2, escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $3)", fr: "Responsable des réclamations : $1 · paquet de règles $2, rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $3)", de: "Beschwerdebeauftragter: $1 · Regelpaket $2, aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $3)", hi: "शिकायत अधिकारी: $1 · नियम पैक $2, आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $3)", bn: "অভিযোগ অফিসার: $1 · নিয়ম প্যাক $2, সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $3)" };
+const GRIEV = /^Grievance officer: (.*) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/;
+const GRIEV_T = { es: "Responsable de quejas: $1 · Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $2)", fr: "Responsable des réclamations : $1 · Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $2)", de: "Beschwerdebeauftragter: $1 · Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $2)", hi: "शिकायत अधिकारी: $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2)", bn: "অভিযোগ অফিসার: $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2)" };
 function lookup(en, lang) {
   const dict = TEXT[lang] || {};
   const d = new Proxy(dict, { get: (o, k) => own(o, k) });
@@ -756,7 +756,7 @@ function lookup(en, lang) {
     if (m && tr[lang]) return tr[lang].replace(/\$(\d)/g, (_, k) => (m[k] && m[k] !== en && lookup(m[k], lang)) || m[k] || "");
   }
   const pl = en.match(PACKLINE);
-  if (pl && PACKLINE_T[lang]) return PACKLINE_T[lang].replace("$1", d[pl[1]] || pl[1]).replace("$2", pl[2]).replace("$3", d[pl[3]] || pl[3]).replace("$4", pl[4]);
+  if (pl && PACKLINE_T[lang]) return PACKLINE_T[lang].replace("$1", d[pl[1]] || pl[1]).replace("$2", pl[2]).replace("$3", pl[3]);
   const g = en.match(GRIEV);
   if (g && GRIEV_T[lang]) return en.replace(GRIEV, GRIEV_T[lang].replace("$1", d[g[1]] || g[1]));
   for (const sep of [" · ", ", "]) {
