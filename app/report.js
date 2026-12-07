@@ -241,7 +241,8 @@ function renderPlatformCard(plat) {
     <div class="pc-head"><strong>${esc(plat.name)}</strong> <span class="pill">${esc(plat.category)}</span>${law ? ` <span class="pill soft">${esc(law)}</span>` : ""}</div>
     ${svc && svc.available === false ? `<p class="notice svc">${esc(svc.note)}</p>` : `
     ${plat.rules.length ? `<ul class="pc-rules">${plat.rules.map((r) => `<li>${esc(r.title)}</li>`).join("")}</ul>` : ""}
-    <p class="muted small">Grievance officer: ${g.email ? esc(g.email) : g.url ? "official complaint form" : t("find it in the app's Help or Legal pages")} · ${esc(reviewLabel(plat))}</p>`}`;
+    <p class="muted small">Grievance officer: ${g.email ? esc(g.email) : g.url ? "official complaint form" : t("find it in the app's Help or Legal pages")} · ${esc(reviewLabel(plat))}</p>
+    <p class="muted small gloss">${esc(t("A grievance officer is the person an app must name in India to handle complaints, within a deadline set by law."))}</p>`}`;
 }
 
 function renderLive() {

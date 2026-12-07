@@ -332,6 +332,14 @@ export default {
   "report.quick.note": "Parcours rapide : vous avez passé les autres questions, donc il manque des détails dans les plaintes. Avant de les envoyer, utilisez « Modifier les réponses » pour ajouter la date, le lieu et les preuves."
   },
   text: {
+  "Not registered, or work for yourself? Pick the country where you live and work.": "Pas immatriculé, ou indépendant ? Choisissez le pays où vous vivez et travaillez.",
+  "Where is your business registered? Tap one to see your deadlines now:": "Où votre entreprise est-elle immatriculée ? Touchez un pays pour voir vos délais tout de suite :",
+  "Several, or another EU state": "Plusieurs, ou un autre pays de l'UE",
+  "Draft the notice": "Brouillon de la notification",
+  "Copy": "Copier",
+  "Copied": "Copié",
+  "A starting point in English to fill in and adapt. If the authority has its own form or portal, use that. Not legal advice.": "Une base en anglais à compléter et adapter. Si l'autorité a son propre formulaire ou portail, utilisez-le. Ce n'est pas un conseil juridique.",
+  "A grievance officer is the person an app must name in India to handle complaints, within a deadline set by law.": "Le responsable des réclamations est la personne que chaque app doit désigner en Inde pour traiter les plaintes, dans un délai fixé par la loi.",
   "Where is your business registered?": "Où votre entreprise est-elle immatriculée ?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "Haq s'en sert pour le signalement de fuite, la vérification de la politique de confidentialité et la cartographie de conformité. Cela reste sur cet appareil.",
   "Choose a country…": "Choisissez un pays…",

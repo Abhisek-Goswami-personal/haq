@@ -7,6 +7,14 @@ import DE from "./i18n-de.js";
 
 export const TEXT = {
  "hi": {
+  "Not registered, or work for yourself? Pick the country where you live and work.": "रजिस्टर्ड नहीं हैं या खुद का काम करते हैं? वह देश चुनें जहाँ आप रहते और काम करते हैं।",
+  "Where is your business registered? Tap one to see your deadlines now:": "आपका व्यवसाय कहाँ रजिस्टर्ड है? अपनी समय-सीमाएँ अभी देखने के लिए एक चुनें:",
+  "Several, or another EU state": "कई देश, या EU का कोई और देश",
+  "Draft the notice": "सूचना का मसौदा",
+  "Copy": "कॉपी करें",
+  "Copied": "कॉपी हो गया",
+  "A starting point in English to fill in and adapt. If the authority has its own form or portal, use that. Not legal advice.": "अंग्रेज़ी में एक शुरुआती मसौदा, जिसे भरकर बदलें। अगर संस्था का अपना फ़ॉर्म या पोर्टल है, तो उसी का इस्तेमाल करें। यह कानूनी सलाह नहीं है।",
+  "A grievance officer is the person an app must name in India to handle complaints, within a deadline set by law.": "शिकायत अधिकारी वह व्यक्ति है जिसे भारत में हर ऐप को शिकायतें सुलझाने के लिए नियुक्त करना होता है, कानून में तय समय के अंदर।",
   "Where is your business registered?": "आपका व्यवसाय कहाँ रजिस्टर्ड है?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "हक़ इसे साइबर लीक रिपोर्ट, प्राइवेसी नोटिस की जाँच और अनुपालन मैपिंग के लिए इस्तेमाल करता है। यह इसी डिवाइस पर रहता है।",
   "Choose a country…": "देश चुनें…",
@@ -981,6 +989,14 @@ export const TEXT = {
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "पक्का नहीं पता, कोई बात नहीं। हक़ सामान्य रास्ता दिखाएगा, और आप कभी भी अपना जवाब बदल सकते हैं।"
  },
  "bn": {
+  "Not registered, or work for yourself? Pick the country where you live and work.": "রেজিস্টার্ড নয় বা নিজের কাজ করেন? যে দেশে থাকেন ও কাজ করেন, সেটি বেছে নিন।",
+  "Where is your business registered? Tap one to see your deadlines now:": "আপনার ব্যবসা কোথায় রেজিস্টার্ড? এখনই সময়সীমা দেখতে একটি বাছুন:",
+  "Several, or another EU state": "একাধিক দেশ, বা EU-র অন্য দেশ",
+  "Draft the notice": "নোটিসের খসড়া",
+  "Copy": "কপি করুন",
+  "Copied": "কপি হয়েছে",
+  "A starting point in English to fill in and adapt. If the authority has its own form or portal, use that. Not legal advice.": "ইংরেজিতে একটি শুরুর খসড়া, পূরণ করে বদলে নিন। কর্তৃপক্ষের নিজস্ব ফর্ম বা পোর্টাল থাকলে সেটিই ব্যবহার করুন। এটি আইনি পরামর্শ নয়।",
+  "A grievance officer is the person an app must name in India to handle complaints, within a deadline set by law.": "অভিযোগ অফিসার হলেন সেই ব্যক্তি, যাঁকে ভারতে প্রতিটি অ্যাপকে অভিযোগ মেটানোর জন্য নিয়োগ করতে হয়, আইনে বাঁধা সময়ের মধ্যে।",
   "Where is your business registered?": "আপনার ব্যবসা কোথায় রেজিস্টার্ড?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "হক এটি সাইবার ফাঁসের রিপোর্ট, প্রাইভেসি নোটিস যাচাই আর কমপ্লায়েন্স ম্যাপিংয়ের জন্য ব্যবহার করে। এটি এই ডিভাইসেই থাকে।",
   "Choose a country…": "দেশ বেছে নিন…",

@@ -663,7 +663,7 @@
     "legal_aid": {
       "title": "Get free legal help",
       "text": "Free government legal aid is available to many people, including all women and children and members of the transgender community in many states. Call NALSA or apply online.",
-      "url": "https://nalsa.gov.in/lsams",
+      "url": "https://scourtapp.nic.in/lsams/nologin/applicationFiling.action?requestLocale=en",
       "phone": "15100",
       "action": "portal"
     }
@@ -685,7 +685,7 @@
   "legal_aid": {
     "name": "NALSA free legal aid",
     "phone": "15100",
-    "apply_url": "https://nalsa.gov.in/lsams",
+    "apply_url": "https://scourtapp.nic.in/lsams/nologin/applicationFiling.action?requestLocale=en",
     "info_url": "https://nalsa.gov.in/",
     "eligible": [
       "Women and children",

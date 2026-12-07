@@ -1663,3 +1663,13 @@ html,body{overflow-x:clip}
 .reg-line{margin:.2rem 0 .8rem}
 .reg-note p{margin:.4rem 0}
 .reg-tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px}
+
+/* Breach clock: one-tap registration and notice drafts */
+.ck-q{display:block;margin-bottom:8px;color:var(--ink);font-weight:600}
+.ck-quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ck-draft{margin-top:8px}
+.ck-draft summary{cursor:pointer;font-weight:600;color:var(--pinkink)}
+.ck-draft textarea{width:100%;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;margin:6px 0}
+.gloss{font-style:italic}
+/* The notice box is shorter on phones, so the next steps stay in reach. */
+@media (max-width:560px){#notice{min-height:9em;height:9em}}
