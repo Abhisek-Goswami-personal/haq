@@ -22,53 +22,75 @@ export function mapFor(pack, industries = [], regions = []) {
   };
 }
 
-// Why an entry is listed: the company's own region ("home") or a region where
-// its clients or users are ("clients"). Entries from both count as home.
+// One region or several: the company can be registered in more than one place.
+const many = (h) => (Array.isArray(h) ? h.filter(Boolean) : h ? [h] : []);
+
+// Why an entry is listed: a region where the company is registered ("home") or
+// a region where its clients or users are ("clients"). Entries from both count as home.
 export function whyFor(item, home) {
-  return !home || item.regions.includes(home) ? "home" : "clients";
+  const homes = many(home);
+  return !homes.length || item.regions.some((r) => homes.includes(r)) ? "home" : "clients";
 }
 
 // Notes that explain how laws from the clients' regions can reach the company,
 // and rules that change what applies (such as India's outsourcing carve-out).
 export function notesFor(pack, home, clients = []) {
-  const away = clients.filter((c) => c && c !== home);
+  const homes = many(home);
+  const away = clients.filter((c) => c && !homes.includes(c));
   const notes = [];
-  if (home === "other" || away.includes("other")) notes.push({ text: pack.other_note });
+  if (homes.includes("other") || away.includes("other")) notes.push({ text: pack.other_note });
   for (const r of pack.regions) {
     if (r.id !== "other" && away.includes(r.id) && r.client_note) notes.push({ text: r.client_note });
   }
   for (const rule of pack.rules || []) {
-    if (rule.home === home && away.some((c) => c !== rule.clients_outside)) notes.push({ text: rule.text, source: rule.source, item: rule.item, rule: rule.id });
+    if (homes.includes(rule.home) && away.some((c) => c !== rule.clients_outside)) notes.push({ text: rule.text, source: rule.source, item: rule.item, rule: rule.id });
   }
   return notes;
 }
 
-// A first guess at the company's region from the device's time zone. Only a
-// default: people change it with one tap, and nothing leaves the device.
-const EU_TZ = /^Europe\/(Amsterdam|Athens|Berlin|Bratislava|Brussels|Bucharest|Budapest|Copenhagen|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Nicosia|Paris|Prague|Riga|Rome|Sofia|Stockholm|Tallinn|Vienna|Vilnius|Warsaw|Zagreb|Busingen|Mariehamn)$|^Atlantic\/(Canary|Madeira|Azores)$|^Asia\/Nicosia$/;
-const UK_TZ = /^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/;
-const US_TZ = /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Yakutat|Metlakatla|Adak|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)$|^Pacific\/Honolulu$|^US\//;
-export function guessHome(tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })()) {
-  if (!tz || /^Asia\/(Kolkata|Calcutta)$/.test(tz)) return "in";
-  return EU_TZ.test(tz) ? "eu" : UK_TZ.test(tz) ? "uk" : US_TZ.test(tz) ? "us" : "other";
+// Where the business is registered: India, any of the 27 EU member states,
+// the UK or the US (ISO 3166 codes), and the region whose laws follow. "EU"
+// stands for the Union as a whole, as in shared links. Haq asks; it never guesses.
+export const EU_STATES = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"];
+export const COUNTRIES = ["IN", ...EU_STATES, "GB", "US"];
+export function regionOf(code) {
+  const c = String(code || "").toUpperCase();
+  return c === "IN" ? "in" : c === "GB" ? "uk" : c === "US" ? "us" : c === "EU" || EU_STATES.includes(c) ? "eu" : null;
 }
-// Company region plus client regions, as the list mapFor takes.
+// The regions of the registered countries, once each, in the order chosen.
+export function homesFor(countries = []) {
+  return [...new Set(countries.map(regionOf).filter(Boolean))];
+}
+// The notice checks Haq has for those regions. The UK kept the GDPR's rules
+// in its UK GDPR, so the EU check is the closest guide until the UK check
+// arrives; the UK and US checks are planned.
+export function noticePacksFor(homes = []) {
+  const packs = [];
+  if (homes.includes("eu") || homes.includes("uk")) packs.push("gdpr");
+  if (homes.includes("in")) packs.push("dpdp");
+  return { packs, planned: homes.filter((h) => h === "uk" || h === "us") };
+}
+
+// Company regions plus client regions, as the list mapFor takes.
 export function regionsFor(home, clients = []) {
-  return [...new Set([home, ...clients].filter(Boolean))];
+  return [...new Set([...many(home), ...clients].filter(Boolean))];
 }
 
 // The checklist and the matched entries as Markdown, for download.
 // tr translates English text (the page's language); ticks are the done items.
-export function mapMarkdown(pack, { industries = [], regions = [], home = "", clients = [], ticks = [], tr = (x) => x, today = "" } = {}) {
+export function mapMarkdown(pack, { industries = [], regions = [], home = "", clients = [], registered = "", ticks = [], tr = (x) => x, today = "" } = {}) {
   const label = (list, id) => tr((list.find((x) => x.id === id) || { label: id }).label);
-  if (home) regions = regionsFor(home, clients);
+  const homes = many(home);
+  if (homes.length) regions = regionsFor(homes, clients);
+  home = homes.length ? homes : "";
   const r = mapFor(pack, industries, regions);
-  const away = clients.filter((c) => c !== home);
+  const away = clients.filter((c) => !homes.includes(c));
   const out = [
     `# ${tr("Compliance map and security checklist")}`, "",
     `${tr("Industry")}: ${industries.map((i) => label(pack.industries, i)).join(", ")}  `,
     ...(home
-      ? [`${tr("Your company is based in")}: ${label(pack.regions, home)}  `,
+      ? [...(registered ? [`${tr("Registered in")}: ${registered}  `] : []),
+        `${tr("Your company is based in")}: ${homes.map((h) => label(pack.regions, h)).join(", ")}  `,
         `${tr("Your clients or users are in")}: ${away.length ? away.map((x) => label(pack.regions, x)).join(", ") : tr("Only where your company is")}  `]
       : [`${tr("Regions")}: ${regions.map((x) => label(pack.regions, x)).join(", ")}  `]),
     `${tr("Made with Haq")}${today ? `, ${today}` : ""}. https://haq.abhisek-goswami.com/compliance.html#map`, "",

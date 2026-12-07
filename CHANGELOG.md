@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Compliance asks where your business is registered, first.** A new question at the top of Compliance: choose India, any of the 27 EU member states, the UK or the US from a list, and add more than one if your business is registered in several. Nothing is chosen for you (Haq no longer guesses from the phone's time zone), and the countries stay on your device. A line then reads *Registered in: Germany, India · Change*. The breach report counts deadlines for every registered region, the notice check ticks the GDPR and the DPDP Act to match (UK: the GDPR check as a close guide; UK and US notice checks are planned for Haq 2.0, and the page says so), and the compliance map lists the laws of every registered region, each labelled with its region, with the clients question as before. "Other countries" is no longer offered as a place of registration; a link asks for your country on the roadmap. Sample businesses and shared links (`home=in,eu`) show as a sample and leave your own answer as it was. In all six languages.
 - **Report on phones gets to the first question sooner:** the sample-case picker is one row, and the feature list and the note on how samples were chosen stay on larger screens.
 - **Kinder Review step:** one line explains why Haq asks you to confirm the details (complaints go out in your name) and that you can still change anything. In all six languages.
 - **Plainer footer:** "each pack checked against its SHA-256 fingerprint" now reads "each pack checked so nobody can change it in secret", in all six languages.

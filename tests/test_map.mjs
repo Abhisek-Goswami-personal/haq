@@ -1,6 +1,6 @@
 // Compliance map: the right laws and standards for an industry and region.
 import { readFileSync } from "node:fs";
-import { clockFor, clockIcs, clockItems, guessHome, mapFor, mapMarkdown, notesFor, regionsFor, whyFor } from "../app/map-engine.js";
+import { COUNTRIES, EU_STATES, clockFor, clockIcs, clockItems, homesFor, mapFor, mapMarkdown, noticePacksFor, notesFor, regionOf, regionsFor, whyFor } from "../app/map-engine.js";
 
 const pack = JSON.parse(readFileSync(new URL("../packs/map/world.json", import.meta.url), "utf8"));
 let failed = 0;
@@ -94,9 +94,34 @@ test("all regions: every region's laws, every reach note", () => {
   const n = notesFor(pack, "in", all);
   if (n.length !== 5) throw new Error(`${n.length} notes`); // other, eu, uk, us, outsourcing
 });
-test("time zone gives a first guess at the company's region", () => {
-  const cases = { "Asia/Kolkata": "in", "Asia/Calcutta": "in", "Europe/Berlin": "eu", "Europe/Dublin": "eu", "Europe/London": "uk", "America/New_York": "us", "America/Indiana/Indianapolis": "us", "Pacific/Honolulu": "us", "Europe/Zurich": "other", "Asia/Tokyo": "other", "": "in" };
-  for (const [tz, want] of Object.entries(cases)) if (guessHome(tz) !== want) throw new Error(`${tz}: ${guessHome(tz)}`);
+test("registered countries: India, the 27 EU states, the UK and the US, each to its region", () => {
+  if (EU_STATES.length !== 27 || new Set(EU_STATES).size !== 27) throw new Error("27 EU states expected");
+  if (COUNTRIES.length !== 30) throw new Error(`${COUNTRIES.length} countries`);
+  const cases = { IN: "in", DE: "eu", fr: "eu", GR: "eu", EU: "eu", GB: "uk", US: "us", CH: null, JP: null, "": null };
+  for (const [c, want] of Object.entries(cases)) if (regionOf(c) !== want) throw new Error(`${c}: ${regionOf(c)}`);
+  if (JSON.stringify(homesFor(["DE", "IN", "FR", "CH"])) !== JSON.stringify(["eu", "in"])) throw new Error("homes: " + homesFor(["DE", "IN", "FR", "CH"]));
+  if (homesFor([]).length) throw new Error("no default region");
+});
+test("registered regions pick the notice checks; UK and US checks are planned", () => {
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (!eq(noticePacksFor(["in"]), { packs: ["dpdp"], planned: [] })) throw new Error("India");
+  if (!eq(noticePacksFor(["eu", "in"]), { packs: ["gdpr", "dpdp"], planned: [] })) throw new Error("EU + India");
+  if (!eq(noticePacksFor(["uk"]), { packs: ["gdpr"], planned: ["uk"] })) throw new Error("UK");
+  if (!eq(noticePacksFor(["us"]), { packs: [], planned: ["us"] })) throw new Error("US");
+});
+test("registered in several regions: each one's laws count as the company's", () => {
+  const r = mapFor(pack, ["tech"], regionsFor(["in", "eu"], ["us"]));
+  if (whyFor(r.laws.find((x) => x.id === "eu-gdpr"), ["in", "eu"]) !== "home") throw new Error("GDPR is home");
+  if (whyFor(r.laws.find((x) => x.id === "in-dpdp"), ["in", "eu"]) !== "home") throw new Error("DPDP is home");
+  if (whyFor(r.laws.find((x) => x.id === "us-state-privacy"), ["in", "eu"]) !== "clients") throw new Error("US is clients");
+  const n = notesFor(pack, ["in", "eu"], ["eu", "us"]);
+  const note = (id) => pack.regions.find((x) => x.id === id).client_note;
+  if (n.some((x) => x.text === note("eu"))) throw new Error("no EU reach note when registered in the EU");
+  if (!n.some((x) => x.text === note("us"))) throw new Error("US reach note expected");
+  const clk = clockItems(pack, [], regionsFor(["in", "eu"], []));
+  if (!clk.some((x) => x.id === "in-dpdp") || !clk.some((x) => x.id === "eu-gdpr")) throw new Error("clock covers every registered region");
+  const md = mapMarkdown(pack, { industries: ["tech"], home: ["in", "eu"], clients: ["us"], registered: "India, Germany" });
+  if (!md.includes("Registered in: India, Germany") || !md.includes("Your company is based in: India, European Union")) throw new Error(md.slice(0, 400));
 });
 test("download names the company's region, the clients and why", () => {
   const md = mapMarkdown(pack, { industries: ["tech"], home: "in", clients: ["eu"] });

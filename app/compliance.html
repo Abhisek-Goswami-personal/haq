@@ -40,6 +40,18 @@
 </header>
 
 <main class="wrap">
+  <section class="card reg" id="reg" aria-labelledby="reg-h">
+    <h2 id="reg-h">Where is your business registered?</h2>
+    <p class="muted small">Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.</p>
+    <div id="reg-pick">
+      <select id="reg-sel" aria-labelledby="reg-h" data-nodraft><option value="">Choose a country…</option></select>
+      <ul id="reg-list" class="chips reg-list" aria-live="polite"></ul>
+      <p class="small muted">Registered in more than one country? Choose each one.</p>
+      <p class="small"><span>Country not listed?</span> <a href="https://abhisek-goswami.com/haq/roadmap/#request" target="_blank" rel="noopener noreferrer">Ask for it on the roadmap</a></p>
+      <button type="button" class="btn primary" id="reg-ok" disabled>Continue</button>
+    </div>
+    <p id="reg-bar" class="reg-bar" hidden></p>
+  </section>
   <section class="card clock" id="clock" aria-labelledby="m-clock-h">
     <div class="clock-head">
       <span class="clock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg></span>
@@ -72,6 +84,7 @@
       <label class="check"><input type="checkbox" name="pack" value="gdpr" checked> GDPR (EU and EEA): Article 13</label>
       <label class="check"><input type="checkbox" name="pack" value="dpdp" checked> India: DPDP Act 2023</label>
     </fieldset>
+    <div id="reg-note" class="small reg-note" aria-live="polite" hidden></div>
     <details class="law-all" id="law-all"><summary><span class="la-h"><b>All laws and standards in Haq</b> <span class="pill" id="law-n"></span></span><span class="la-s">The two above can check a privacy notice. The rest show what they need in the compliance map.</span></summary>
       <input type="search" id="law-q" class="la-q" placeholder="Search laws" aria-label="Search laws" data-nodraft>
       <div id="law-list"></div>
@@ -107,8 +120,8 @@
     </div>
     <h3 class="sub" id="m-ind-h">Your industry <span class="opt">choose any</span></h3>
     <div id="m-ind" class="chips" role="group" aria-labelledby="m-ind-h"></div>
-    <h3 class="sub" id="m-home-h">Your company is in <span class="opt">choose one</span></h3>
-    <div id="m-home" class="chips" role="radiogroup" aria-labelledby="m-home-h"></div>
+    <h3 class="sub" id="m-home-h">Your company is in</h3>
+    <p id="m-home" class="reg-line" aria-labelledby="m-home-h"></p>
     <h3 class="sub" id="m-cli-h">Your clients or users are in <span class="opt">choose any</span></h3>
     <div id="m-cli" class="chips" role="group" aria-labelledby="m-cli-h"></div>
     <p id="m-scope" class="map-scope small" aria-live="polite"></p>
