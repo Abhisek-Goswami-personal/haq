@@ -58,14 +58,33 @@ jobs:
           # macOS keeps its trusted certificates here; point this Python at them.
           echo "SSL_CERT_FILE=/etc/ssl/cert.pem" >> "$GITHUB_ENV"
           "$dir/bin/python3" --version
+      # truststore lets Python use the Mac's own certificate checks, which fill in the
+      # intermediate certificates many Indian government sites forget to send.
+      # Pinned to a release commit; if git isn't available the run carries on without it.
+      - name: Mac certificate store for Python
+        if: runner.environment == 'self-hosted'
+        continue-on-error: true
+        env:
+          TS_TAG: v0.10.4
+          TS_COMMIT: 0714f72a739d182cdb8502f4e1bb4cf7ebfe4eb5
+        run: |
+          lib="$HOME/.haq-watch/lib-truststore-$TS_TAG"
+          if [ ! -f "$lib/truststore/__init__.py" ]; then
+            tmp="$(mktemp -d)"
+            git clone -q --depth 1 --branch "$TS_TAG" https://github.com/sethmlarson/truststore "$tmp/ts"
+            test "$(git -C "$tmp/ts" rev-parse HEAD)" = "$TS_COMMIT"
+            mkdir -p "$lib" && cp -R "$tmp/ts/src/truststore" "$lib/"
+            rm -rf "$tmp"
+          fi
+          echo "PYTHONPATH=$lib" >> "$GITHUB_ENV"
       # The page fingerprints from the last run live in the Actions cache, not in the repo,
       # so the watcher never needs to push to main (main only accepts pull requests).
       - name: Restore last week's fingerprints
         uses: actions/cache/restore@v5
         with:
           path: .github/watch-state.json
-          key: watch-state-${{ github.run_id }}
-          restore-keys: watch-state-
+          key: watch-state-${{ runner.environment }}-${{ github.run_id }}
+          restore-keys: watch-state-${{ runner.environment }}-
       - name: Use the runner's own copy if the cache expired
         if: runner.environment == 'self-hosted'
         run: |
@@ -82,8 +101,66 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: .github/watch-state.json
-          key: watch-state-${{ github.run_id }}
+          key: watch-state-${{ runner.environment }}-${{ github.run_id }}
+      # With the Mac runner, the US step below writes the one combined issue.
+      - name: Hand over to the US step
+        if: always() && runner.environment == 'self-hosted' && steps.check.outcome == 'success'
+        uses: actions/upload-artifact@v5
+        with:
+          name: watch-india
+          path: |
+            watch-result.json
+            watch-failed.txt
+          retention-days: 7
       - name: Open an issue for changed sources
+        if: steps.check.outputs.changed == 'true' && runner.environment != 'self-hosted'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require("fs");
+            const day = new Date().toISOString().slice(0, 10);
+            const issue = { owner: context.repo.owner, repo: context.repo.repo,
+              title: `Official source changed: review rule packs (${day})`,
+              body: fs.readFileSync("watch-report.md", "utf8") };
+            try { await github.rest.issues.create({ ...issue, labels: ["law-change"] }); }
+            catch { await github.rest.issues.create(issue); }
+
+  # Second step, only when the Mac runner is in use: whatever India couldn't reach
+  # (US agencies, ISO, some sites that block India's networks) is re-checked from
+  # GitHub's US servers, and one combined report and issue come out of it.
+  # If the Mac step didn't run at all (for example the Mac was off for a day),
+  # this step checks every source on its own, so a week is never skipped.
+  us-recheck:
+    needs: watch
+    if: always() && vars.WATCH_RUNNER == 'india'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Restore last week's fingerprints (US)
+        uses: actions/cache/restore@v5
+        with:
+          path: .github/watch-state.json
+          key: watch-state-github-hosted-${{ github.run_id }}
+          restore-keys: watch-state-github-hosted-
+      - name: Get the India results
+        uses: actions/download-artifact@v6
+        continue-on-error: true
+        with:
+          name: watch-india
+          path: watch-india
+      - name: Re-check what India couldn't reach
+        id: check
+        run: python scripts/watch_sources.py --only watch-india/watch-failed.txt --combine watch-india/watch-result.json
+      - name: Save this week's fingerprints (US)
+        uses: actions/cache/save@v5
+        with:
+          path: .github/watch-state.json
+          key: watch-state-github-hosted-${{ github.run_id }}
+      - name: Open one issue for changed sources
         if: steps.check.outputs.changed == 'true'
         uses: actions/github-script@v8
         with:
