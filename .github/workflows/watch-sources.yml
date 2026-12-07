@@ -29,14 +29,19 @@ jobs:
       run:
         shell: bash   # on Windows this is Git Bash (comes with Git for Windows)
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        env:
+          # On a self-hosted runner, install Python inside the runner's own folder.
+          # Without this it tries /Users/runner (GitHub's own machines), which a
+          # Standard user can't create.
+          AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
         with:
           python-version: "3.12"
       # The page fingerprints from the last run live in the Actions cache, not in the repo,
       # so the watcher never needs to push to main (main only accepts pull requests).
       - name: Restore last week's fingerprints
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: .github/watch-state.json
           key: watch-state-${{ github.run_id }}
@@ -54,13 +59,13 @@ jobs:
         if: runner.environment == 'self-hosted'
         run: mkdir -p "$HOME/.haq-watch" && cp .github/watch-state.json "$HOME/.haq-watch/watch-state.json"
       - name: Save this week's fingerprints
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: .github/watch-state.json
           key: watch-state-${{ github.run_id }}
       - name: Open an issue for changed sources
         if: steps.check.outputs.changed == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const fs = require("fs");
