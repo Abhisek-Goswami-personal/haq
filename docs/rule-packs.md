@@ -41,7 +41,7 @@ The shield fills with the share of shown items that are ticked, by the person or
 
 ### Reporting deadlines (Compliance map)
 
-Map entries may carry **`deadlines`**: who must be told after an incident, and by when. They drive the reporting clock at the top of Compliance and appear in the downloaded checklist.
+Map entries may carry **`deadlines`**: who must be told after an incident, and by when. They drive the reporting clock at the top of Compliance (for every region where the business says it is registered) and appear in the downloaded checklist.
 
 ```json
 "deadlines": [
@@ -100,7 +100,7 @@ Each region also has a `client_note`: why its laws can reach a company based som
 }
 ```
 
-A rule shows when the company is in `home` and at least one client region is not `clients_outside`; `item` puts the note on that entry's card. The validator checks that every region has a `client_note` and that each rule names real regions, a real entry and an `https` source. Translations: Hindi and Bengali in `scripts/map_i18n.py`, Spanish, French and German in `scripts/map_i18n_eu.py`.
+A rule shows when the company is registered in `home` (one of its registered regions) and at least one client region is not `clients_outside`; `item` puts the note on that entry's card. The validator checks that every region has a `client_note` and that each rule names real regions, a real entry and an `https` source. Translations: Hindi and Bengali in `scripts/map_i18n.py`, Spanish, French and German in `scripts/map_i18n_eu.py`.
 
 ## The review field
 

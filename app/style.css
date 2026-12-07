@@ -1649,3 +1649,17 @@ html,body{overflow-x:clip}
   .example-bar .eb-select{grid-column:1;order:0;min-width:0}
   .example-bar select{padding-right:34px!important;text-overflow:ellipsis;width:100%}
 }
+
+/* Where the business is registered: asked first, kept on the device. */
+.reg h2{margin-top:0}
+.reg select{max-width:100%;min-width:min(320px,100%)}
+.reg-list{list-style:none;padding:0;margin:10px 0 4px}
+.reg-list:empty{display:none}
+.reg-list li{display:flex;align-items:center;gap:6px;border:1px solid var(--pink);border-radius:999px;padding:4px 6px 4px 14px;background:var(--fill-2)}
+.reg-list button{border:0;background:none;color:inherit;font:inherit;font-size:1.1em;line-height:1;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.reg-list button:hover,.reg-list button:focus-visible{background:var(--line)}
+.reg-bar{margin:.2rem 0 0;font-weight:600}
+.reg-bar .linkish,.reg-line .linkish{border:0;background:none;padding:0;color:var(--pinkink);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.reg-line{margin:.2rem 0 .8rem}
+.reg-note p{margin:.4rem 0}
+.reg-tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px}

@@ -1,7 +1,7 @@
 // Check tab: compliance map. Pick industries and regions; Haq lists laws and
 // standards that may apply, each with its official source, and a security
 // checklist to tick and download. Runs on the device; ticks stay on this phone.
-import { clockFor, clockIcs, clockItems, guessHome, mapFor, mapMarkdown, notesFor, regionsFor, whyFor } from "./map-engine.js";
+import { COUNTRIES, EU_STATES, clockFor, clockIcs, clockItems, homesFor, mapFor, mapMarkdown, noticePacksFor, notesFor, regionOf, regionsFor, whyFor } from "./map-engine.js";
 import { loadPack } from "./common.js";
 import { addDictionary, t } from "./i18n.js";
 
@@ -36,11 +36,10 @@ async function init() {
   pack = await loadPack("packs/map/world.json");
   addDictionary(pack.i18n);
   $("m-ind").innerHTML = pack.industries.map((i) => `<label class="chip"><input type="checkbox" name="m-ind" value="${esc(i.id)}"> ${esc(i.label)}</label>`).join("");
-  $("m-home").innerHTML = pack.regions.map((r) => `<label class="chip"><input type="radio" name="m-home" value="${esc(r.id)}"${r.id === guessHome() ? " checked" : ""}> ${esc(r.label)}</label>`).join("");
   $("m-cli").innerHTML = `<label class="chip"><input type="checkbox" name="m-cli" value="same" checked> <span>Only my region</span></label>` +
     pack.regions.map((r) => `<label class="chip"><input type="checkbox" name="m-cli" value="${esc(r.id)}"> ${esc(r.label)}</label>`).join("") +
     `<label class="chip"><input type="checkbox" name="m-cli" value="all"> <span>All of these</span></label>`;
-  $("m-home").addEventListener("change", changed);
+  initReg();
   $("m-cli").addEventListener("change", (e) => { pickClients(e.target); changed(); });
   syncClients();
   $("m-ind").addEventListener("change", () => !$("m-results").hidden && run(false));
@@ -62,7 +61,7 @@ async function init() {
     store.set([...ticks]);
     count();
   });
-  addEventListener("haq:lang", () => { scope(); if (!$("m-results").hidden) run(false); });
+  addEventListener("haq:lang", () => { regRender(); scope(); if (!$("m-results").hidden) run(false); });
   // Reporting clock: the time is kept for this visit only.
   try { const a = sessionStorage.getItem(AWARE); if (a) $("m-aware").value = a; } catch { /* private mode */ }
   $("m-aware").addEventListener("input", () => { try { sessionStorage.setItem(AWARE, $("m-aware").value); } catch { /* fine */ } clock(); });
@@ -79,7 +78,6 @@ async function init() {
   laws();
   $("law-q")?.addEventListener("input", laws);
   addEventListener("haq:lang", laws);
-  $("m-home").addEventListener("change", clock);
   $("m-cli").addEventListener("change", clock);
   $("m-ind").addEventListener("change", clock);
   clock();
@@ -87,9 +85,95 @@ async function init() {
   addEventListener("hashchange", fromLink);
 }
 
-const home = () => (document.querySelector('input[name="m-home"]:checked') || {}).value || "in";
+// Where the business is registered (ISO country codes). Asked at the top of
+// the page, never guessed, and kept on this device. A sample business from a
+// link shows instead for this visit, without replacing the person's own.
+const REG = "haq.reg";
+const reg = {
+  own() { try { return (JSON.parse(localStorage.getItem(REG) || "[]") || []).filter((c) => COUNTRIES.includes(c)); } catch { return []; } },
+  save(v) { try { localStorage.setItem(REG, JSON.stringify(v)); } catch { /* private mode: kept for this visit */ } mem = v; },
+};
+let mem = null, sample = null, open = false;
+const countries = () => sample || mem || (mem = reg.own());
+const homes = () => homesFor(countries());
+const country = (c) => { try { return new Intl.DisplayNames([document.documentElement.lang || "en", "en"], { type: "region" }).of(c) || c; } catch { return c; } };
+const countryNames = (list = countries()) => list.map(country).join(", ");
 // Client regions other than the company's own; an empty list means "only my region".
-const clients = () => chosen("m-cli").filter((c) => !["same", "all", home()].includes(c));
+const clients = () => chosen("m-cli").filter((c) => !["same", "all", ...homes()].includes(c));
+
+function initReg() {
+  open = !countries().length;
+  $("reg-sel").addEventListener("change", (e) => {
+    const c = e.target.value; if (!c) return;
+    sample = null;
+    const now = countries();
+    if (!now.includes(c)) setReg([...now, c]);
+    e.target.value = "";
+  });
+  $("reg-list").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-del]"); if (!b) return;
+    setReg(countries().filter((c) => c !== b.dataset.del));
+    $("reg-sel").focus();
+  });
+  $("reg-ok").addEventListener("click", () => { open = false; regRender(); $("reg-bar").querySelector("button")?.focus(); });
+  $("reg-bar").addEventListener("click", (e) => {
+    if (e.target.closest("#reg-change")) { open = true; regRender(); $("reg-sel").focus(); }
+    if (e.target.closest("#reg-back")) { sample = null; open = !countries().length; regRender(); regApplied(false); }
+  });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-reg]")) { e.preventDefault(); open = true; regRender(); $("reg").scrollIntoView({ block: "start" }); $("reg-sel").focus(); } });
+  regRender();
+  regApplied(true);
+}
+function setReg(list) {
+  reg.save(list);
+  regRender();
+  regApplied(true);
+}
+// Draws the question, the chosen countries and the "Registered in" line.
+function regRender() {
+  const list = countries(), lang = document.documentElement.lang || "en";
+  const sel = $("reg-sel"), opt = (c) => `<option value="${c}"${list.includes(c) ? " disabled" : ""}>${esc(country(c))}</option>`;
+  const cmp = (a, b) => { try { return country(a).localeCompare(country(b), lang); } catch { return country(a).localeCompare(country(b)); } };
+  const eu = [...EU_STATES].sort(cmp);
+  sel.innerHTML = `<option value="">${esc(t("Choose a country…"))}</option>${["IN", "GB", "US"].map(opt).join("")}<optgroup label="${esc(t("European Union", pack.i18n))}">${eu.map(opt).join("")}</optgroup>`;
+  $("reg-list").innerHTML = list.map((c) => `<li><span class="notranslate">${esc(country(c))}</span><button type="button" data-del="${c}"><span aria-hidden="true">×</span><span class="sr">${esc(t("Remove"))} ${esc(country(c))}</span></button></li>`).join("");
+  $("reg-ok").disabled = !list.length;
+  const show = !open && list.length;
+  $("reg-pick").hidden = !!show;
+  $("reg-bar").hidden = !show;
+  $("reg-bar").innerHTML = show ? (sample
+    ? `<span>${esc(t("Sample business"))}</span> · <span>${esc(t("Registered in"))}:</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-back">${esc(t("Back to my business"))}</button>`
+    : `<span>${esc(t("Registered in"))}:</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-change">${esc(t("Change", pack.i18n))}</button>`) : "";
+  const hs = homes(), rname = (id) => t((pack.regions.find((r) => r.id === id) || { label: id }).label, pack.i18n);
+  $("m-home").innerHTML = hs.length
+    ? `${list.map((c) => `<b class="notranslate">${esc(country(c))}</b>${regionOf(c) === "eu" && c !== "EU" ? ` <span class="reg-tag">${esc(rname("eu"))}</span>` : ""}`).join(", ")} · <a href="#reg" data-reg>${esc(t("Change", pack.i18n))}</a>`
+    : `<span>${esc(t("Choose where your business is registered first."))}</span> <a href="#reg" data-reg>${esc(t("Choose a country"))}</a>`;
+  regNote();
+}
+// After a change: the notice check, the clients, the clock and the map follow.
+function regApplied(packs) {
+  if (packs && !sample && homes().length) {
+    const want = noticePacksFor(homes()).packs;
+    document.querySelectorAll('input[name="pack"]').forEach((b) => (b.checked = want.includes(b.value)));
+  }
+  regNote();
+  syncClients();
+  clock();
+  if (!$("m-results").hidden) run(false);
+}
+// Step 2: why these laws are ticked, and which notice checks are still to come.
+function regNote() {
+  const box = $("reg-note"); if (!box) return;
+  const hs = homes();
+  if (!hs.length || sample) { box.hidden = true; box.innerHTML = ""; return; }
+  const { packs, planned } = noticePacksFor(hs);
+  const lines = [];
+  if (packs.length) lines.push(`<p class="muted">${esc(t("Chosen for where your business is registered. You can change it."))}</p>`);
+  if (planned.includes("uk")) lines.push(`<p class="check-note">${esc(t("UK: a notice check for the UK GDPR is planned for Haq 2.0. The UK GDPR keeps most of the GDPR's rules, so the GDPR check is a close guide for now."))}</p>`);
+  if (planned.includes("us")) lines.push(`<p class="check-note">${esc(t("US: a notice check for US state privacy laws is planned for Haq 2.0. Until then, check against the GDPR or the DPDP Act if you have users in the EU or India."))}</p>`);
+  box.innerHTML = lines.join("");
+  box.hidden = !lines.length;
+}
 
 // "Only my region" and the regions exclude each other; "All of these" ticks every region.
 function pickClients(box) {
@@ -104,8 +188,9 @@ function pickClients(box) {
 function syncClients() {
   const boxes = [...document.querySelectorAll('input[name="m-cli"]')];
   const regs = boxes.filter((b) => !["same", "all"].includes(b.value));
-  regs.forEach((b) => { const own = b.value === home(); b.disabled = own; if (own) b.checked = !boxes.find((x) => x.value === "same").checked; b.closest("label").classList.toggle("own", own); });
-  const away = regs.filter((b) => b.value !== home());
+  const hs = homes();
+  regs.forEach((b) => { const own = hs.includes(b.value); b.disabled = own; if (own) b.checked = !boxes.find((x) => x.value === "same").checked; b.closest("label").classList.toggle("own", own); });
+  const away = regs.filter((b) => !hs.includes(b.value));
   boxes.find((b) => b.value === "all").checked = away.every((b) => b.checked);
   if (!away.some((b) => b.checked)) { boxes.find((b) => b.value === "same").checked = true; regs.forEach((b) => (b.checked = false)); }
   scope();
@@ -117,10 +202,11 @@ function changed() {
 // One plain line saying what the map covers now.
 function scope() {
   const name = (id) => t((pack.regions.find((r) => r.id === id) || { label: id }).label, pack.i18n);
-  const away = clients();
+  const away = clients(), hs = homes();
+  if (!hs.length) { $("m-scope").textContent = ""; return; }
   $("m-scope").textContent = away.length
-    ? `${t("Laws for", pack.i18n)} ${name(home())} + ${away.map(name).join(", ")}`
-    : `${t("Laws for", pack.i18n)} ${name(home())}`;
+    ? `${t("Laws for", pack.i18n)} ${hs.map(name).join(", ")} + ${away.map(name).join(", ")}`
+    : `${t("Laws for", pack.i18n)} ${hs.map(name).join(", ")}`;
 }
 
 // Links such as compliance.html#map&industry=tech&home=in&clients=eu,uk open a ready map.
@@ -129,25 +215,32 @@ function fromLink() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.has("map")) return;
   const ind = (h.get("industry") || "").split(",");
-  let hm = h.get("home"), cl = (h.get("clients") || "").split(",").filter(Boolean);
-  if (!hm && h.get("region")) { const reg = h.get("region").split(","); hm = reg.includes("in") ? "in" : reg[0]; cl = reg.filter((r) => r !== hm); }
+  let hm = (h.get("home") || "").split(",").filter(Boolean), cl = (h.get("clients") || "").split(",").filter(Boolean);
+  if (!hm.length && h.get("region")) { const r = h.get("region").split(","); hm = [r.includes("in") ? "in" : r[0]]; cl = r.filter((x) => x !== hm[0]); }
   if (cl.includes("all")) cl = pack.regions.map((r) => r.id);
+  // A link names regions (home=in,eu); it shows as a sample business for this
+  // visit and leaves the person's own registration as it was.
+  const BY = { in: "IN", eu: "EU", uk: "GB", us: "US" };
+  const linked = hm.map((x) => BY[x]).filter(Boolean);
+  if (linked.length) { sample = linked; open = false; }
   document.querySelectorAll('input[name="m-ind"]').forEach((i) => (i.checked = ind.includes(i.value)));
-  if (hm) document.querySelectorAll('input[name="m-home"]').forEach((i) => (i.checked = i.value === hm));
-  document.querySelectorAll('input[name="m-cli"]').forEach((i) => (i.checked = i.value === "same" ? !cl.some((c) => c !== hm) : cl.includes(i.value)));
+  document.querySelectorAll('input[name="m-cli"]').forEach((i) => (i.checked = i.value === "same" ? !cl.some((c) => !homes().includes(c)) : cl.includes(i.value)));
+  regRender();
   syncClients();
   if (chosen("m-ind").length) run(true);
   else $("map").scrollIntoView({ block: "start" });
 }
 
 function run(scroll) {
-  const err = $("m-error"), ind = chosen("m-ind"), hm = home(), away = clients(), reg = regionsFor(hm, away);
+  const err = $("m-error"), ind = chosen("m-ind"), hm = homes(), away = clients(), reg = regionsFor(hm, away);
   err.hidden = true;
+  if (!hm.length) { err.textContent = t("Choose where your business is registered first."); err.hidden = false; return; }
   if (!ind.length) { err.textContent = t("Choose at least one industry.", pack.i18n); err.hidden = false; return; }
   const r = mapFor(pack, ind, reg);
   const notes = notesFor(pack, hm, away);
+  const rlabel = (id) => (pack.regions.find((r) => r.id === id) || { label: id }).label;
   const card = (it) => `<article class="map-item">
-    <h4>${esc(it.name)}${it.status !== "in-force" ? ` <span class="status-badge">${esc(STATUS[it.status])}</span>` : ""}${it.kind === "law" ? ` <span class="why-badge ${whyFor(it, hm)}">${esc(whyFor(it, hm) === "home" ? "Where your company is" : "Where your clients are")}</span>` : ""}</h4>
+    <h4>${esc(it.name)}${it.status !== "in-force" ? ` <span class="status-badge">${esc(STATUS[it.status])}</span>` : ""}${it.kind === "law" ? ` <span class="why-badge ${whyFor(it, hm)}">${esc(whyFor(it, hm) === "home" ? "Where your company is" : "Where your clients are")}</span>` : ""}${hm.length + away.length > 1 ? it.regions.filter((r) => reg.includes(r)).map((r) => ` <span class="reg-tag">${esc(rlabel(r))}</span>`).join("") : ""}</h4>
 
     <p>${esc(it.what)}</p>
     ${notes.filter((n) => n.item === it.id).map((n) => `<p class="check-note rule-note small">${esc(n.text)} <a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${esc("Read the law")}</a></p>`).join("")}
@@ -171,10 +264,14 @@ function run(scroll) {
 }
 
 function clock() {
-  const box = $("m-clock-list"), v = $("m-aware").value, ind = chosen("m-ind"), hm = home(), away = clients();
+  const box = $("m-clock-list"), v = $("m-aware").value, ind = chosen("m-ind"), hm = homes(), away = clients();
+  if (!hm.length) {
+    $("m-clock-for").innerHTML = `${esc(t("Choose where your business is registered first."))} <a href="#reg" data-reg>${esc(t("Choose a country"))}</a>`;
+    box.innerHTML = ""; return;
+  }
   const shown = clockItems(pack, ind, regionsFor(hm, away));
   const name = (id) => t((pack.regions.find((r) => r.id === id) || { label: id }).label, pack.i18n);
-  $("m-clock-for").innerHTML = `${esc(t("For a company in {home}", pack.i18n).replace("{home}", name(hm)))}${away.length ? esc(t(", with clients in {list}", pack.i18n).replace("{list}", away.map(name).join(", "))) : ""}${ind.length ? "" : esc(t(", any industry", pack.i18n))}. <a href="#map">${esc(t("Change", pack.i18n))}</a>`;
+  $("m-clock-for").innerHTML = `${esc(t("For a company in {home}", pack.i18n).replace("{home}", hm.map(name).join(", ")))}${away.length ? esc(t(", with clients in {list}", pack.i18n).replace("{list}", away.map(name).join(", "))) : ""}${ind.length ? "" : esc(t(", any industry", pack.i18n))}. <a href="#reg" data-reg>${esc(t("Change", pack.i18n))}</a>`;
   if (!v) { box.innerHTML = ""; return; }
   const aware = new Date(v), now = Date.now();
   if (isNaN(aware)) { box.innerHTML = ""; return; }
@@ -218,7 +315,7 @@ function clock() {
 function ics() {
   const v = $("m-aware").value; if (!v) return;
   const done = new Set(filed.get(v));
-  const timed = clockFor(clockItems(pack, chosen("m-ind"), regionsFor(home(), clients())), new Date(v)).timed.filter((r) => !done.has(rowKey(r)));
+  const timed = clockFor(clockItems(pack, chosen("m-ind"), regionsFor(homes(), clients())), new Date(v)).timed.filter((r) => !done.has(rowKey(r)));
   const url = URL.createObjectURL(new Blob([clockIcs(timed)], { type: "text/calendar" }));
   const a = Object.assign(document.createElement("a"), { href: url, download: "haq-reporting-deadlines.ics" });
   document.body.append(a); a.click(); a.remove();
@@ -253,7 +350,7 @@ function count() {
 }
 
 function download() {
-  const md = mapMarkdown(pack, { industries: chosen("m-ind"), home: home(), clients: clients(), ticks: store.get(), tr: (x) => t(x, pack.i18n), today: new Date().toISOString().slice(0, 10) });
+  const md = mapMarkdown(pack, { industries: chosen("m-ind"), home: homes(), clients: clients(), registered: countryNames(), ticks: store.get(), tr: (x) => t(x, pack.i18n), today: new Date().toISOString().slice(0, 10) });
   const url = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
   const a = Object.assign(document.createElement("a"), { href: url, download: "haq-compliance-checklist.md" });
   document.body.append(a); a.click(); a.remove();
