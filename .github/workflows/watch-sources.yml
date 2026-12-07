@@ -60,21 +60,31 @@ jobs:
           "$dir/bin/python3" --version
       # truststore lets Python use the Mac's own certificate checks, which fill in the
       # intermediate certificates many Indian government sites forget to send.
-      # Pinned to a release commit; if git isn't available the run carries on without it.
+      # The Mac has no git (no Xcode tools), so the release is downloaded as an archive
+      # and every file is checked against its known SHA-256 before it's used.
+      # If anything doesn't match, the run carries on without it.
       - name: Mac certificate store for Python
         if: runner.environment == 'self-hosted'
         continue-on-error: true
         env:
-          TS_TAG: v0.10.4
-          TS_COMMIT: 0714f72a739d182cdb8502f4e1bb4cf7ebfe4eb5
+          TS_COMMIT: 0714f72a739d182cdb8502f4e1bb4cf7ebfe4eb5   # truststore v0.10.4
         run: |
-          lib="$HOME/.haq-watch/lib-truststore-$TS_TAG"
+          lib="$HOME/.haq-watch/lib-truststore-0.10.4"
           if [ ! -f "$lib/truststore/__init__.py" ]; then
             tmp="$(mktemp -d)"
-            git clone -q --depth 1 --branch "$TS_TAG" https://github.com/sethmlarson/truststore "$tmp/ts"
-            test "$(git -C "$tmp/ts" rev-parse HEAD)" = "$TS_COMMIT"
-            mkdir -p "$lib" && cp -R "$tmp/ts/src/truststore" "$lib/"
-            rm -rf "$tmp"
+            curl -fsSL --retry 3 -o "$tmp/ts.tgz" "https://codeload.github.com/sethmlarson/truststore/tar.gz/$TS_COMMIT"
+            tar -xzf "$tmp/ts.tgz" -C "$tmp"
+            cd "$tmp"/truststore-*/src/truststore
+            shasum -a 256 -c - <<'SUMS'
+          06eee4aa49a9ba784bb23e710aef204ffdb992da0f5dc4a7c1ef151e4d46989a  __init__.py
+          0910c84046483677663181b1c1b9f5db1ce5baddf89b4e9ed94248d8846a232e  _api.py
+          9d994b90e9accd413483aaf2470055198e423b33f2b9d72c889b4359aacce4b4  _macos.py
+          cc1f9242f272764b3bb50d32230acfe860f77d035249a3e2abbcf0e321794f8d  _openssl.py
+          3540f87d529d483d36ae2efe75bd2d9ced15a8b3fd687bb3992b5c5bbb40974f  _ssl_constants.py
+          ac01f22980fc33bb7e6d77c6f1580e55add3a5f85585bb78ad94253b8e58b8ff  _windows.py
+          SUMS
+            mkdir -p "$lib/truststore" && cp *.py "$lib/truststore/"
+            cd / && rm -rf "$tmp"
           fi
           echo "PYTHONPATH=$lib" >> "$GITHUB_ENV"
       # The page fingerprints from the last run live in the Actions cache, not in the repo,
@@ -93,6 +103,8 @@ jobs:
           fi
       - name: Check sources
         id: check
+        env:
+          WATCH_WHERE: India (${{ runner.name }})
         run: python scripts/watch_sources.py
       - name: Keep a copy on the runner
         if: runner.environment == 'self-hosted'
@@ -105,7 +117,7 @@ jobs:
       # With the Mac runner, the US step below writes the one combined issue.
       - name: Hand over to the US step
         if: always() && runner.environment == 'self-hosted' && steps.check.outcome == 'success'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: watch-india
           path: |
@@ -147,7 +159,7 @@ jobs:
           key: watch-state-github-hosted-${{ github.run_id }}
           restore-keys: watch-state-github-hosted-
       - name: Get the India results
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         continue-on-error: true
         with:
           name: watch-india
