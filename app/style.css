@@ -1637,3 +1637,15 @@ html,body{overflow-x:clip}
 .error .err-line+.err-line{margin-top:4px}
 /* The note about placeholders in sample cases shows once a sample is chosen */
 .top:has(#example option[value=""]:checked) .eb-note{display:none}
+
+/* Report on phones: get to the first question sooner (Haq UX suggestion).
+   The feature list and the "how were these chosen" note stay on larger screens;
+   the sample-case picker becomes one row, and its label stays for screen readers. */
+@media (max-width:560px){
+  body:has(.wizard) .tab-feats,body:has(.wizard) .eb-about{display:none}
+  .example-bar{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 10px;margin-top:10px}
+  .example-bar .eb-ico{display:none}
+  .example-bar .eb-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .example-bar .eb-select{grid-column:1;order:0;min-width:0}
+  .example-bar select{padding-right:34px!important;text-overflow:ellipsis;width:100%}
+}

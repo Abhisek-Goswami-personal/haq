@@ -458,6 +458,7 @@ export default {
   "Lawyer's name": "Nom de l'avocat",
   "Bar enrolment number": "Numéro d'inscription au barreau",
   "The details above are true to the best of my knowledge.": "Les informations ci-dessus sont exactes à ma connaissance.",
+  "One last step. Complaints go out in your name, so Haq asks you to confirm the details are true as far as you know. You can still change anything above.": "Une dernière étape. Les plaintes partent en votre nom, donc Haq vous demande de confirmer que les informations sont exactes à votre connaissance. Vous pouvez encore tout modifier plus haut.",
   "Free legal aid can review it with you: call": "L'aide juridique gratuite peut le vérifier avec vous : appelez le",
   "← Back": "← Retour",
   "Next →": "Suivant →",

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Report on phones gets to the first question sooner:** the sample-case picker is one row, and the feature list and the note on how samples were chosen stay on larger screens.
+- **Kinder Review step:** one line explains why Haq asks you to confirm the details (complaints go out in your name) and that you can still change anything. In all six languages.
+- **Plainer footer:** "each pack checked against its SHA-256 fingerprint" now reads "each pack checked so nobody can change it in secret", in all six languages.
+- **Privacy notice:** the help line now offers help "in your language" (was "in Hindi or Bengali").
+- **Search data:** the home page no longer links a GitHub profile; Haq links to GitHub only for Discussions and Issues.
 - **Brand colours everywhere:** the phone status bar and installed-app colour use Haq pink `#e3165b` (was an older pink), the install splash screen uses the light background, and pink text in dark mode matches the brand guide (`#ff6b9c`).
 - **LinkedIn grievance route** now opens LinkedIn's India Grievance Officer Form. LinkedIn no longer lists an email for its grievance officer.
 - **Ola terms link** points to Ola's terms and policies page; the old terms address no longer works.

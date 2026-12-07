@@ -458,6 +458,7 @@ export default {
   "Lawyer's name": "Name der Anwältin oder des Anwalts",
   "Bar enrolment number": "Zulassungsnummer der Anwaltskammer",
   "The details above are true to the best of my knowledge.": "Die obigen Angaben sind nach bestem Wissen wahr.",
+  "One last step. Complaints go out in your name, so Haq asks you to confirm the details are true as far as you know. You can still change anything above.": "Ein letzter Schritt. Beschwerden gehen in deinem Namen raus, deshalb bittet Haq dich zu bestätigen, dass die Angaben nach deinem Wissen stimmen. Du kannst oben noch alles ändern.",
   "Free legal aid can review it with you: call": "Die kostenlose Rechtshilfe kann es mit dir prüfen: Ruf an unter",
   "← Back": "← Zurück",
   "Next →": "Weiter →",
