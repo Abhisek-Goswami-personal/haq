@@ -31,13 +31,33 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        env:
-          # On a self-hosted runner, install Python inside the runner's own folder.
-          # Without this it tries /Users/runner (GitHub's own machines), which a
-          # Standard user can't create.
-          AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
+        if: runner.environment != 'self-hosted'
         with:
           python-version: "3.12"
+      # setup-python installs Python on a Mac with sudo, which the runner's Standard
+      # user can't do (on purpose). So on the self-hosted Mac we use a portable Python
+      # build kept in the runner user's home folder: downloaded once, checked against
+      # its published SHA-256, no admin rights needed.
+      - name: Portable Python on the self-hosted Mac
+        if: runner.environment == 'self-hosted'
+        env:
+          PY_URL: https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.12.16+20261201-aarch64-apple-darwin-install_only.tar.gz
+          PY_SHA: 0e261d16dc690890b864c7e4895dd353b2b90d53177822ad3c16c5949e1417c2
+        run: |
+          dir="$HOME/.haq-watch/python-3.12.16"
+          if [ ! -x "$dir/bin/python3" ]; then
+            tmp="$(mktemp -d)"
+            curl -fsSL --retry 3 -o "$tmp/py.tgz" "$PY_URL"
+            echo "$PY_SHA  $tmp/py.tgz" | shasum -a 256 -c -
+            mkdir -p "$dir"
+            tar -xzf "$tmp/py.tgz" -C "$dir" --strip-components 1
+            rm -rf "$tmp"
+          fi
+          echo "$dir/bin" >> "$GITHUB_PATH"
+          ln -sf python3 "$dir/bin/python"
+          # macOS keeps its trusted certificates here; point this Python at them.
+          echo "SSL_CERT_FILE=/etc/ssl/cert.pem" >> "$GITHUB_ENV"
+          "$dir/bin/python3" --version
       # The page fingerprints from the last run live in the Actions cache, not in the repo,
       # so the watcher never needs to push to main (main only accepts pull requests).
       - name: Restore last week's fingerprints
