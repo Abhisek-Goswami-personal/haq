@@ -65,7 +65,7 @@ On Report, words people type are matched in all six languages: English and Hingl
 2. Import it in `app/i18n.js` and `app/i18n-text.js`, and add it to `LANGS` and `SHORT` in `app/i18n.js`, and to the service worker's file list in `app/sw.js`.
 3. Add the language to each pack's translations: daily facts (`packs/awareness/india.json` and `global.json`), schemes (`packs/benefits/india.json` `i18n`) and the compliance map (`scripts/map_i18n_eu.py` or a new file, then run `scripts/make_map_pack.py`).
 4. Add typed words to `text_hints` in `packs/report/india.json`.
-5. Run the tests; `tests/test_map.mjs` fails until every map line is translated.
+5. Run the tests; `tests/test_map.mjs` fails until every map line is translated, and `tests/test_i18n.mjs` fails until every fixed label, including the hidden ones screen readers read out (`aria-label`, `title`, `placeholder`), is translated.
 
 ## Coming next
 
