@@ -67,5 +67,9 @@ writeFileSync(join(dist, "manifest.json"), JSON.stringify(manifest, null, 2) + "
 // Give the service worker a fresh cache name for this build.
 const swPath = join(dist, "sw.js");
 writeFileSync(swPath, readFileSync(swPath, "utf8").replace("__BUILD_ID__", buildId));
+// The sitemap's dates are the build date, so search engines see when the pages last changed.
+const mapPath = join(dist, "sitemap.xml");
+const builtOn = new Date().toISOString().slice(0, 10);
+writeFileSync(mapPath, readFileSync(mapPath, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${builtOn}</lastmod>`));
 
 console.log(`Built Haq ${pkg.version} (${buildId}) with ${packs.length} rule packs into dist/.`);
