@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Brand colours everywhere:** the phone status bar and installed-app colour use Haq pink `#e3165b` (was an older pink), the install splash screen uses the light background, and pink text in dark mode matches the brand guide (`#ff6b9c`).
 - **LinkedIn grievance route** now opens LinkedIn's India Grievance Officer Form. LinkedIn no longer lists an email for its grievance officer.
 - **Ola terms link** points to Ola's terms and policies page; the old terms address no longer works.
 - **Screen readers in every language:** the jump buttons at the top of Compliance were announced as "On this page" in English whatever language was chosen; the label is now translated in all six languages, and a test checks every fixed screen-reader label.
