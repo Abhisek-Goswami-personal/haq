@@ -977,11 +977,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--pink)}
 .sos-card:hover{box-shadow:0 2px 6px rgba(0,0,0,.05),0 16px 34px -14px rgba(255,59,48,.55)!important;transform:translateY(-1px)}
 .sos-card strong,.sos-card b{color:#d70015}
 .sos-card .muted,.sos-card small,.sos-card span{color:var(--soft)}
-.sos-card > :first-child{background:#ff3b30!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(255,59,48,.8)}
+.sos-card > :first-child{background:#d70015!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(255,59,48,.8)}
 .sos-card svg,.sos-card .i{color:#ff3b30}
 .sos{box-shadow:0 30px 80px -20px rgba(0,0,0,.3)}
 .sos::backdrop,.alert-dialog::backdrop{background:rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.sos-call{background:#ff3b30!important;box-shadow:0 10px 24px -10px rgba(255,59,48,.8)}
+.sos-call{background:#d70015!important;box-shadow:0 10px 24px -10px rgba(255,59,48,.8)}
 
 /* What's new banner */
 .launch{background:var(--card)!important}
@@ -1131,7 +1131,7 @@ a.path .go::after,a.module .go::after,a.c-card::after,a.card::after{content:none
 @media (max-width:720px){.theme-toggle{width:36px;height:36px}}
 
 /* SOS: red, white and a soft shadow, the same on every page */
-.emergency .sos-link,.emergency a.sos-link{background:#ff3b30!important;color:#fff!important;border-radius:999px;padding:3px 12px;box-shadow:0 4px 12px -4px rgba(255,59,48,.7)}
+.emergency .sos-link,.emergency a.sos-link{background:#d70015!important;color:#fff!important;border-radius:999px;padding:3px 12px;box-shadow:0 4px 12px -4px rgba(255,59,48,.7)}
 .appnav a[aria-current="page"]{box-shadow:0 1px 3px rgba(0,0,0,.08),0 6px 16px -8px rgba(232,23,93,.45)}
 
 /* ---------- Dark mode: soft greys, never pure black ---------- */
@@ -1620,3 +1620,11 @@ html,body{overflow-x:clip}
   .emergency a[href^="tel:"]{position:relative}
   .emergency a[href^="tel:"]::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 }
+/* Review: the two answers the complaints need sit in calm, full-width rows that are easy to tap */
+.confirm{padding:12px 14px;border-radius:14px;background:var(--fill-2,rgba(118,118,128,.08));min-height:44px;gap:12px}
+.confirm input{width:22px;height:22px;flex:none}
+.confirm:has(input:checked){background:var(--accent-tint)}
+.error .err-line{display:block}
+.error .err-line+.err-line{margin-top:4px}
+/* The note about placeholders in sample cases shows once a sample is chosen */
+.top:has(#example option[value=""]:checked) .eb-note{display:none}

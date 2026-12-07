@@ -143,11 +143,11 @@ While either is on, a red banner with call links stays at the top of the page. H
 
 ## Sample cases
 
-The sample cases (the **Try a sample case** menu, and links such as `report.html#example=uber-driver`) never use real-looking names or phone numbers. They fill in placeholders: `<your name>`, `<your phone number>`, `<your address>` and, for someone named in an app, `<name in the app>`. A note under the menu says so, and while any placeholder is left, the result shows a reminder to replace it before sending. Places, dates and order IDs in the samples are made up.
+The sample cases (the **Try a sample case** menu, and links such as `report.html#example=uber-driver`) never use real-looking names or phone numbers. They fill in placeholders: `<your name>`, `<your phone number>`, `<your address>` and, for someone named in an app, `<name in the app>`. Once a sample is chosen, a note under the menu says so, and while any placeholder is left, the result shows a reminder to replace it before sending. Places, dates and order IDs in the samples are made up.
 
 ## Required answers, Review and the FIR form
 
-Only three answers are required: where it happened (and which app, for apps), what happened, and the confirmation on the Review step. A missing one is outlined next to the question; the page scrolls there and focus moves to it. The step bar can go back freely but can't skip forward past a required answer.
+Only a few answers are required: where it happened (and which app, for apps), what happened, and, on the Review step, who checked it and the confirmation that the details are true (the complaints and the FIR form state both). A missing one is outlined next to the question; the page scrolls there and focus moves to it. On Review, if both are missing, both are outlined and listed at once, so nobody has to find them one at a time. The step bar can go back freely but can't skip forward past a required answer.
 
 Everything else is optional. The Review step lists every answer with an **Edit** button, and a row of **+** chips for details that would make the complaint stronger (who it happened to, the date, who did it, your name, how to reach you). Tapping one opens that field.
 
