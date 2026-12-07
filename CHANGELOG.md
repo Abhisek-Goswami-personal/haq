@@ -12,6 +12,9 @@
 - **A calmer Review step.** If both *Who checked this?* and the confirmation are missing, both are outlined and listed at once instead of one after the other. The confirmation is now a full-width row that is easy to tap. The note about placeholders shows once a sample case is chosen.
 - **Plainer download buttons** in the privacy notice check: **Download report (text)** and **Download data (JSON, for developers)**.
 - **Languages listed correctly** in the search-engine summary of Home and in the translation guide: all six built-in languages.
+- **A slightly deeper Haq pink.** Buttons and badges use `#e3165b` instead of `#e8175d`, so white text on them passes 4.5:1 (it was 4.46:1). The brand guide lists it.
+- **More room on phones in Report.** **Back**, **Just tell me where to go** and **Next** share one row, and **Back** shows only its arrow (screen readers still say *Back*). The bar at the bottom is about half as tall, so more of each question shows.
+- **Plainer words about the rules.** The line under Report and Schemes now starts *Rules: … version …* instead of *Rule pack: … v…, source-checked*. The grievance officer line on app cards drops the pack version. In Compliance, the badge reads *Checked against official sources* (was *Source-checked*). All six languages are updated.
 
 ## 1.1.3 (2026-12-07)
 

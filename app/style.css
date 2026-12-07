@@ -188,7 +188,16 @@ a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center
 .wizard-nav .btn.primary{margin-top:0}
 .wizard-nav .btn:disabled{opacity:.4;cursor:default}
 .wizard-nav .quick{margin-left:auto}
-@media (max-width:560px){.wizard-nav{flex-wrap:wrap}.wizard-nav .quick{order:3;flex:1 1 100%;margin:0}}
+/* Phones: Back, the quick route and Next share one row, so the bar takes less of the screen.
+   Back shows only its arrow; its words stay for screen readers. */
+@media (max-width:560px){
+  .wizard-nav{flex-wrap:nowrap;gap:8px}
+  .wizard-nav #back{flex:none;width:46px;min-width:46px;height:46px;padding:0;border-radius:50%;font-size:0;display:grid;place-items:center}
+  .wizard-nav #back::before{content:"←";font-size:20px;line-height:1}
+  .wizard-nav .quick{flex:1 1 auto;min-width:0;margin:0;min-height:46px;padding:6px 12px;font-size:14px;line-height:1.2;white-space:normal}
+  .wizard-nav #next,.wizard-nav #go{flex:none;margin-left:auto}
+  .wizard-nav .quick:not([hidden])+#next{margin-left:0}
+}
 .quick-note{margin:0 0 14px}
 .summary dl{display:grid;gap:8px;margin:0 0 10px}
 .summary dl div{display:grid;grid-template-columns:140px 1fr;gap:10px}
@@ -849,10 +858,10 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
 :root{
   color-scheme:light;
   --bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--soft:#6e6e73;--muted:var(--soft);--line:#e3e3e8;
-  --pink:#e8175d;--pinkink:#c7144e;--accent-tint:rgba(232,23,93,.08);
+  --pink:#e3165b;--pinkink:#c7144e;--accent-tint:rgba(232,23,93,.08);
   --fill:rgba(118,118,128,.12);--fill-2:rgba(118,118,128,.08);
   --good:#1f7a36;--goodbg:#e8f6ec;--warn:#8a4b00;--warnbg:#fff4e2;--bad:#c4161c;--badbg:#ffeef0;--na:#6e6e73;--nabg:#f2f2f7;
-  --brand:linear-gradient(180deg,#ff3d7f 0%,#e8175d 100%);
+  --brand:linear-gradient(180deg,#ff3d7f 0%,#e3165b 100%);
   --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -8px rgba(0,0,0,.08);
   --shadow-lift:0 2px 6px rgba(0,0,0,.05),0 18px 40px -16px rgba(0,0,0,.16);
   --glass:rgba(255,255,255,.72);
@@ -945,19 +954,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--pink)}
 .chip:has(input:checked){background:var(--accent-tint);border-color:rgba(232,23,93,.45);color:var(--pinkink);font-weight:600}
 
 /* Icon tiles, iOS style: each kind has its own colour, glyph in white when chosen */
-.tile .ico{--c1:#ff6b9a;--c2:#e8175d;width:42px;height:42px;border-radius:12px;color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.tile .ico{--c1:#ff6b9a;--c2:#e3165b;width:42px;height:42px;border-radius:12px;color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,#fff)}
 .tile:nth-child(2) .ico{--c1:#ffae4a;--c2:#f07a00}
 .tile:nth-child(3) .ico{--c1:#b38bff;--c2:#8a4fff}
 .tile:nth-child(4) .ico{--c1:#5ac8fa;--c2:#0a84ff}
 .tile:nth-child(5) .ico{--c1:#a1a1a6;--c2:#6e6e73}
 .tile:has(input:checked) .ico{background:linear-gradient(180deg,var(--c1),var(--c2));color:#fff;box-shadow:0 4px 10px -4px var(--c2)}
 .i .f{opacity:.18}
-.path-ico{width:48px;height:48px;border-radius:13px;color:#fff;background:linear-gradient(180deg,#ff6b9a,#e8175d);box-shadow:0 6px 14px -6px rgba(232,23,93,.6)}
+.path-ico{width:48px;height:48px;border-radius:13px;color:#fff;background:linear-gradient(180deg,#ff6b9a,#e3165b);box-shadow:0 6px 14px -6px rgba(232,23,93,.6)}
 .path[href="benefits.html"] .path-ico{background:linear-gradient(180deg,#5ac8fa,#0a84ff);box-shadow:0 6px 14px -6px rgba(10,132,255,.6)}
 .path[href="compliance.html"] .path-ico{background:linear-gradient(180deg,#5fd97a,#28a745);box-shadow:0 6px 14px -6px rgba(40,167,69,.6)}
 .path-ico .i .f{opacity:.3;fill:#fff}
 .path-time{border:0;background:var(--fill-2);color:var(--soft)}
-.eb-ico{background:linear-gradient(180deg,#ff6b9a,#e8175d)!important;color:#fff!important;border-radius:12px!important}
+.eb-ico{background:linear-gradient(180deg,#ff6b9a,#e3165b)!important;color:#fff!important;border-radius:12px!important}
 .alert-icon{color:var(--bad)}
 
 /* Report wizard */
@@ -1610,11 +1619,11 @@ html,body{overflow-x:clip}
    and white text on the lighter dark-mode pink is hard to read. */
 [data-theme="dark"] .eb-about summary,[data-theme="dark"] .sos-efir summary,[data-theme="dark"] .faq-q summary::after,[data-theme="dark"] .text-hints .said,[data-theme="dark"] .sc-block h4 .i{color:var(--pinkink)}
 [data-theme="dark"] .jump .urgent,[data-theme="dark"] .late .ck-left,[data-theme="dark"] .now .ck-left,[data-theme="dark"] .how-clock li.now em{color:#ff6961}
-[data-theme="dark"] .btn.primary{background:#e8175d!important;border-color:#e8175d}
-[data-theme="dark"] .count,[data-theme="dark"] .pill,[data-theme="dark"] .rnum,[data-theme="dark"] .stepper li.current .dot{background:#e8175d}
+[data-theme="dark"] .btn.primary{background:#e3165b!important;border-color:#e3165b}
+[data-theme="dark"] .count,[data-theme="dark"] .pill,[data-theme="dark"] .rnum,[data-theme="dark"] .stepper li.current .dot{background:#e3165b}
 /* The chosen sample case in How Haq works is an ink-coloured pill; in dark mode ink is near-white, so its text turns dark. */
 [data-theme="dark"] .how .how-case[aria-pressed="true"]{color:#1c1c1e!important}
-[data-theme="dark"] .how .how-steps li.on .dot{background:#e8175d!important}
+[data-theme="dark"] .how .how-steps li.on .dot{background:#e3165b!important}
 /* Touch screens: the 112, 181 and 1098 call links in the red banner get a 44 pt tap area too. */
 @media (pointer:coarse){
   .emergency a[href^="tel:"]{position:relative}
