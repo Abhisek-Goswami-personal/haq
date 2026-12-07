@@ -248,7 +248,7 @@ add("iso-21434", "ISO/SAE 21434: road vehicle cybersecurity engineering", "stand
 add("iatf-16949", "IATF 16949: automotive quality management", "standard", ANY, ["automotive"],
     "The quality system most car makers require from parts suppliers.",
     "You make parts for the automotive supply chain.",
-    "https://www.iatfglobaloversight.org/")
+    "https://www.iatfglobaloversight.org/iatf-169492016/about/")
 add("iso-42001", "ISO/IEC 42001: AI management system", "standard", ANY, ["ai"],
     "A managed system for responsible AI: risks, impact, data and oversight. Often used to prepare for the EU AI Act.",
     "You build or use AI and want to show it is governed.",

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **LinkedIn grievance route** now opens LinkedIn's India Grievance Officer Form. LinkedIn no longer lists an email for its grievance officer.
+- **Ola terms link** points to Ola's terms and policies page; the old terms address no longer works.
+- **Official-source watcher:** checks from India first and re-checks the rest from GitHub's servers, with one combined report. Fewer false alarms: pages checked again within a day can't raise an alarm, rotating pages are compared monthly, and sites that block automated checks go on a monthly hand-check list.
+
 ## 1.1.3 (2026-12-07)
 
 - **Breach report: tick as you go.** Every deadline in the cyber breach report has an **I've filed this** box. Filed reports turn grey and drop out of the calendar file, and a line at the top sums up the **next 24 hours**: how many are overdue, how many are due, and how many of the total are filed. Ticks are kept for this visit only, and only for the same *found out* time.

@@ -19,6 +19,7 @@ Every run writes watch-result.json and watch-failed.txt for the next step.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
 import os
@@ -44,6 +45,18 @@ TAGS = re.compile(r"<!--.*?-->|<(script|style|noscript|template)\b.*?</\1>|<[^>]
 # visitor counters and other long runs of digits (amounts in Indian notation have commas).
 NOISE = re.compile(r"\b\d{1,2}:\d{2}(:\d{2})?\s*([ap]\.?m\.?)?|\b\d{5,}\b|visitors?\s*(count|no\.?)?\s*:?\s*[\d,]+", re.I)
 VERSION = 2  # bump when the fingerprint changes, so old fingerprints aren't compared
+
+# Sites that turn away automated checks from both India and GitHub's servers. Listing
+# them every week buried real problems, so they get one "check by hand" list in the
+# first week of each month and a one-line count in other weeks.
+BLOCKED_HOSTS = ("indiacode.nic.in", "ftc.gov", "sec.gov", "hhs.gov", "pib.gov.in", "iso.org",
+                 "unece.org", "bills.parliament.uk", "dodcio.defense.gov", "blinkit.com",
+                 "swiggy.com", "olacabs.com", "india.gov.in")
+# Pages whose text rotates (news, listings) even when nothing about the standard changes.
+# They are compared once a month, in the first week, instead of every week.
+MONTHLY = ("https://cloudsecurityalliance.org/star",)
+# A page checked again within this many hours (for example a test run) can't raise an alarm.
+MIN_HOURS = 20
 SPACE = re.compile(r"\s+")
 
 
@@ -117,14 +130,23 @@ def main() -> int:
         old = {}  # fingerprints from an older method can't be compared; start again
     new, changed, failed, noisy = dict(old), [], [], []
     new["_version"] = VERSION
+    now = dt.datetime.now(dt.timezone.utc)
+    first_week = now.astimezone(dt.timezone(dt.timedelta(hours=5, minutes=30))).day <= 7
+    seen = dict(old.get("_seen", {}))
     for url, packs in watched.items():
+        if url in MONTHLY and url in old and not first_week:
+            continue  # compared in the first week of each month
         try:
             fp = fingerprint(fetch(url))
         except Exception as e:  # noqa: BLE001 - report every failure, keep going
             failed.append((url, packs, reason(e)))
             print(f"could not check: {url} -> {reason(e)}")
             continue
-        if url in old and old[url] != fp:
+        last = seen.get(url)
+        recent = bool(last) and (now - dt.datetime.fromisoformat(last)).total_seconds() < MIN_HOURS * 3600
+        if url in old and old[url] != fp and recent:
+            print(f"changed since a check less than {MIN_HOURS} hours ago, not an alarm: {url}")
+        elif url in old and old[url] != fp:
             # Fetch once more. A real change looks the same twice; a page that changes on
             # every visit (live counters, rotating banners) doesn't, so it isn't an alarm.
             try:
@@ -137,6 +159,8 @@ def main() -> int:
                 noisy.append((url, packs))
                 print(f"changes on every visit: {url}")
         new[url] = fp
+        seen[url] = now.isoformat(timespec="seconds")
+    new["_seen"] = seen
 
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(new, indent=2, sort_keys=True) + "\n")
@@ -166,8 +190,14 @@ def main() -> int:
         lines += ["## Changed", ""] + [f"- [ ] {url} (used by {', '.join(p)})" for url, p in changed] + [""]
     if noisy:
         lines += ["## Changes on every visit (check by hand)", ""] + [f"- {url} (used by {', '.join(p)})" for url, p in noisy] + [""]
-    if failed:
-        lines += ["## Could not check (check by hand)", ""] + [f"- {url} (used by {', '.join(p)}): {err}" for url, p, err in failed] + [""]
+    blocked = [x for x in failed if any(h in x[0] for h in BLOCKED_HOSTS)]
+    other = [x for x in failed if x not in blocked]
+    if other:
+        lines += ["## Could not check (check by hand)", ""] + [f"- {url} (used by {', '.join(p)}): {err}" for url, p, err in other] + [""]
+    if blocked and first_week:
+        lines += ["## Monthly check by hand (these sites block automated checks)", ""] + [f"- {url} (used by {', '.join(p)})" for url, p, _ in blocked] + [""]
+    elif blocked:
+        lines += [f"{len(blocked)} sources on sites that block automated checks are listed for a hand check in the first week of each month.", ""]
     (ROOT / "watch-report.md").write_text("\n".join(lines))
 
     summary = f"{total} sources: {len(changed)} changed, {len(noisy)} change on every visit, {len(failed)} could not be checked."

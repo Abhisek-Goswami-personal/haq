@@ -127,7 +127,7 @@ The app shows this on every page. Until a lawyer or legal aid service reviews a 
 ## How packs stay up to date
 
 1. **Every Monday at 11:00 IST**, a GitHub Action checks the official pages each pack lists under `watch`.
-2. If a page changed, it **opens an issue** listing the affected packs.
+2. If a page changed, it **opens an issue** listing the affected packs. A page checked again within a day (for example a test run) can't raise an alarm, and pages whose text rotates are compared monthly. Sites that block automated checks go on a hand-check list in the first week of each month.
 3. A person reads the change and updates the pack in a **pull request**.
 4. Tests and pack validation run automatically. The owner must **approve** every pack change.
 5. After merging, the site **rebuilds and deploys on its own**, and every app picks up the new packs the next time it is opened.

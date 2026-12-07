@@ -18,8 +18,8 @@
   },
   "sources": [
     {
-      "title": "Ola terms of use",
-      "url": "https://www.olacabs.com/terms"
+      "title": "Ola terms and policies (links to the India terms and conditions)",
+      "url": "https://www.olacabs.com/info/faqs"
     },
     {
       "title": "Consumer Protection (E-Commerce) Rules, 2020: grievance officer duties (Lok Sabha answer)",
@@ -27,7 +27,7 @@
     }
   ],
   "watch": [
-    "https://www.olacabs.com/terms"
+    "https://www.olacabs.com/info/faqs"
   ],
   "rules": [
     {
