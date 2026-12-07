@@ -327,8 +327,25 @@ function validate(n) {
   if (n === 1 && platformId() === "other" && !$("app-name").value.trim()) return fail("Type the name of the app or website.", $("app-name").closest("label") || $("app-name"));
   if (n === 2 && !checked("type").length) return fail("Choose at least one thing that happened.", $("types"));
   if (n === 2 && checked("type").includes("other") && !$("other-text").value.trim()) return fail("Describe what happened in a few words.", $("other-text").closest("label") || $("other-text"));
-  if (n === 6 && !checked("reviewer").length) return fail("Choose who reviewed it.", document.querySelector('input[name="reviewer"]')?.closest(".chips,fieldset,div"));
-  if (n === 6 && !$("confirm").checked) return fail("Confirm that the details are true to the best of your knowledge.", $("confirm").closest("label"));
+  // Review: both answers the complaints need are pointed out at once, not one after the other.
+  if (n === 6) {
+    const missing = [];
+    if (!checked("reviewer").length) missing.push(["Choose who reviewed it.", document.querySelector('input[name="reviewer"]')?.closest(".chips,fieldset,div")]);
+    if (!$("confirm").checked) missing.push(["Confirm that the details are true to the best of your knowledge.", $("confirm").closest("label")]);
+    if (missing.length) {
+      for (const [, el] of missing.slice(1)) {
+        el?.classList.add("ask-here");
+        const clear = () => el.classList.remove("ask-here");
+        el?.addEventListener("change", clear, { once: true });
+      }
+      fail(missing[0][0], missing[0][1]);
+      if (missing.length > 1) {
+        // One line per missing answer, each its own text so it is translated.
+        $("error").replaceChildren(...missing.map(([m]) => Object.assign(document.createElement("span"), { textContent: m, className: "err-line" })));
+      }
+      return false;
+    }
+  }
   return true;
 }
 
@@ -765,7 +782,7 @@ function details() {
 $("go").addEventListener("click", () => showRoute(false));
 $("quick").addEventListener("click", () => showRoute(true));
 function showRoute(quick) {
-  for (const n of quick ? [1, 2] : [1, 2, 6]) if (!validate(n)) { if (n !== 6) goTo(n); return showError($("error").textContent); }
+  for (const n of quick ? [1, 2] : [1, 2, 6]) if (!validate(n)) { if (n !== 6) { goTo(n); showError($("error").textContent); } return; }
   $("quick-note").hidden = !quick;
   const report = buildReport({ pack, platform: platform(), place: place(), types: checked("type"), victims: victims(), answers: answers(), service: service() });
   const d = details();

@@ -848,7 +848,7 @@ html.no-scroll,html.no-scroll body{overflow:hidden}
    ===================================================================== */
 :root{
   color-scheme:light;
-  --bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--soft:#6e6e73;--line:#e3e3e8;
+  --bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--soft:#6e6e73;--muted:var(--soft);--line:#e3e3e8;
   --pink:#e8175d;--pinkink:#c7144e;--accent-tint:rgba(232,23,93,.08);
   --fill:rgba(118,118,128,.12);--fill-2:rgba(118,118,128,.08);
   --good:#1f7a36;--goodbg:#e8f6ec;--warn:#8a4b00;--warnbg:#fff4e2;--bad:#c4161c;--badbg:#ffeef0;--na:#6e6e73;--nabg:#f2f2f7;
@@ -895,7 +895,7 @@ a{color:var(--pinkink);text-decoration-thickness:1px;text-underline-offset:2px}
   :root{--tabbar:70px}
   body{font-size:16px}
   .appnav{left:12px;right:12px;padding:4px;border-radius:26px;background:rgba(255,255,255,.78)!important;border:1px solid rgba(0,0,0,.06)!important;box-shadow:0 10px 30px -12px rgba(0,0,0,.25)!important;backdrop-filter:saturate(180%) blur(22px)!important;-webkit-backdrop-filter:saturate(180%) blur(22px)!important}
-  .appnav a{min-height:52px;border-radius:20px;font-size:11px;font-weight:600;color:#8e8e93;gap:2px}
+  .appnav a{min-height:52px;border-radius:20px;font-size:11px;font-weight:600;color:#6e6e73;gap:2px}
   .appnav a:hover{background:none}
   .appnav a[aria-current="page"]{background:var(--accent-tint)!important;color:var(--pink)!important;box-shadow:none!important}
   .appnav a[aria-current="page"] .i{color:var(--pink)}
@@ -977,11 +977,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--pink)}
 .sos-card:hover{box-shadow:0 2px 6px rgba(0,0,0,.05),0 16px 34px -14px rgba(255,59,48,.55)!important;transform:translateY(-1px)}
 .sos-card strong,.sos-card b{color:#d70015}
 .sos-card .muted,.sos-card small,.sos-card span{color:var(--soft)}
-.sos-card > :first-child{background:#ff3b30!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(255,59,48,.8)}
+.sos-card > :first-child{background:#d70015!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(255,59,48,.8)}
 .sos-card svg,.sos-card .i{color:#ff3b30}
 .sos{box-shadow:0 30px 80px -20px rgba(0,0,0,.3)}
 .sos::backdrop,.alert-dialog::backdrop{background:rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.sos-call{background:#ff3b30!important;box-shadow:0 10px 24px -10px rgba(255,59,48,.8)}
+.sos-call{background:#d70015!important;box-shadow:0 10px 24px -10px rgba(255,59,48,.8)}
 
 /* What's new banner */
 .launch{background:var(--card)!important}
@@ -1131,13 +1131,13 @@ a.path .go::after,a.module .go::after,a.c-card::after,a.card::after{content:none
 @media (max-width:720px){.theme-toggle{width:36px;height:36px}}
 
 /* SOS: red, white and a soft shadow, the same on every page */
-.emergency .sos-link,.emergency a.sos-link{background:#ff3b30!important;color:#fff!important;border-radius:999px;padding:3px 12px;box-shadow:0 4px 12px -4px rgba(255,59,48,.7)}
+.emergency .sos-link,.emergency a.sos-link{background:#d70015!important;color:#fff!important;border-radius:999px;padding:3px 12px;box-shadow:0 4px 12px -4px rgba(255,59,48,.7)}
 .appnav a[aria-current="page"]{box-shadow:0 1px 3px rgba(0,0,0,.08),0 6px 16px -8px rgba(232,23,93,.45)}
 
 /* ---------- Dark mode: soft greys, never pure black ---------- */
 [data-theme="dark"]{
   color-scheme:dark;
-  --bg:#1c1c1e;--card:#2c2c2e;--ink:#f2f2f7;--soft:#aeaeb2;--line:#3a3a3c;
+  --bg:#1c1c1e;--card:#2c2c2e;--ink:#f2f2f7;--soft:#aeaeb2;--muted:var(--soft);--line:#3a3a3c;
   --pink:#ff4d8d;--pinkink:#ff7aa8;--accent-tint:rgba(255,77,141,.16);
   --fill:rgba(142,142,147,.24);--fill-2:rgba(142,142,147,.16);
   --good:#4cd97b;--goodbg:rgba(52,199,89,.16);--warn:#ffb340;--warnbg:rgba(255,159,10,.16);--bad:#ff6961;--badbg:rgba(255,69,58,.16);--na:#aeaeb2;--nabg:rgba(142,142,147,.16);
@@ -1260,13 +1260,14 @@ h2:has(>.num),h3:has(>.num){display:flex;align-items:center;gap:10px}
 /* Bottom tab bar, Apple style: floating glass pill, icon over label, a soft lit pill for the open tab */
 @media (max-width:720px){
   .appnav{left:14px!important;right:14px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:6px!important;border-radius:30px!important;display:grid!important;grid-template-columns:repeat(5,1fr);gap:2px;background:rgba(255,255,255,.72)!important;border:.5px solid rgba(0,0,0,.08)!important;box-shadow:0 18px 40px -18px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.05)!important}
-  .appnav a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:24px!important;font-size:10.5px;letter-spacing:.01em;color:#8e8e93}
+  .appnav a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:24px!important;font-size:10.5px;letter-spacing:.01em;color:#6e6e73}
   .appnav .i{width:23px;height:23px;transition:transform .25s cubic-bezier(.2,1.4,.3,1)}
   .appnav a[aria-current="page"]{background:linear-gradient(180deg,rgba(232,23,93,.13),rgba(232,23,93,.07))!important;color:var(--pinkink)!important;box-shadow:inset 0 0 0 .5px rgba(232,23,93,.2),0 6px 14px -8px rgba(232,23,93,.5)!important}
   .appnav a[aria-current="page"] .i{transform:translateY(-1px) scale(1.08)}
   body.has-appnav{padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 24px)}
   [data-theme="dark"] .appnav{background:rgba(44,44,46,.74)!important;border-color:rgba(255,255,255,.1)!important}
   [data-theme="dark"] .appnav a[aria-current="page"]{color:#ff6b9c!important}
+  [data-theme="dark"] .appnav a{color:#aeaeb2}
 }
 @media (min-width:721px){
   .appnav a{border-radius:14px}
@@ -1604,3 +1605,26 @@ html,body{overflow-x:clip}
   .flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .flow li:not(:last-child)::after{content:"→";left:auto;right:-12px;top:50%;bottom:auto;transform:translateY(-50%)}
 }
+
+/* Dark mode contrast: pink and red text made for white cards are too dark on charcoal,
+   and white text on the lighter dark-mode pink is hard to read. */
+[data-theme="dark"] .eb-about summary,[data-theme="dark"] .sos-efir summary,[data-theme="dark"] .faq-q summary::after,[data-theme="dark"] .text-hints .said,[data-theme="dark"] .sc-block h4 .i{color:var(--pinkink)}
+[data-theme="dark"] .jump .urgent,[data-theme="dark"] .late .ck-left,[data-theme="dark"] .now .ck-left,[data-theme="dark"] .how-clock li.now em{color:#ff6961}
+[data-theme="dark"] .btn.primary{background:#e8175d!important;border-color:#e8175d}
+[data-theme="dark"] .count,[data-theme="dark"] .pill,[data-theme="dark"] .rnum,[data-theme="dark"] .stepper li.current .dot{background:#e8175d}
+/* The chosen sample case in How Haq works is an ink-coloured pill; in dark mode ink is near-white, so its text turns dark. */
+[data-theme="dark"] .how .how-case[aria-pressed="true"]{color:#1c1c1e!important}
+[data-theme="dark"] .how .how-steps li.on .dot{background:#e8175d!important}
+/* Touch screens: the 112, 181 and 1098 call links in the red banner get a 44 pt tap area too. */
+@media (pointer:coarse){
+  .emergency a[href^="tel:"]{position:relative}
+  .emergency a[href^="tel:"]::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+}
+/* Review: the two answers the complaints need sit in calm, full-width rows that are easy to tap */
+.confirm{padding:12px 14px;border-radius:14px;background:var(--fill-2,rgba(118,118,128,.08));min-height:44px;gap:12px}
+.confirm input{width:22px;height:22px;flex:none}
+.confirm:has(input:checked){background:var(--accent-tint)}
+.error .err-line{display:block}
+.error .err-line+.err-line{margin-top:4px}
+/* The note about placeholders in sample cases shows once a sample is chosen */
+.top:has(#example option[value=""]:checked) .eb-note{display:none}
