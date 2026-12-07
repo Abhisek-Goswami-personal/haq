@@ -62,9 +62,8 @@
   },
   "grievance": {
     "text": "If your report is not resolved, write to LinkedIn's grievance officer for India, or use the India Grievance Officer Form on LinkedIn's help page.",
-    "email": "tmampilly@linkedin.com",
-    "email_note": "Listed by the Government of India on the GAC website.",
-    "url": "https://www.linkedin.com/help/linkedin/answer/129239"
+    "url": "https://www.linkedin.com/help/linkedin/ask/LGO",
+    "form_note": "LinkedIn's help page lists this form as the way to reach its Grievance Officer for India."
   },
   "ecommerce": false,
   "in_person": false,

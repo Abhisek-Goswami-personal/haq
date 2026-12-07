@@ -667,6 +667,7 @@ export default {
   "Escalate to LinkedIn's grievance officer": "Faire remonter au responsable des réclamations de LinkedIn",
   "If your report is not resolved, write to LinkedIn's grievance officer for India, or use the India Grievance Officer Form on LinkedIn's help page.": "Si votre signalement n'est pas résolu, écrivez au responsable des réclamations de LinkedIn pour l'Inde, ou utilisez le formulaire India Grievance Officer de l'aide LinkedIn.",
   "Listed by the Government of India on the GAC website.": "Répertorié par le gouvernement indien sur le site du GAC.",
+  "LinkedIn's help page lists this form as the way to reach its Grievance Officer for India.": "La page d'aide de LinkedIn indique ce formulaire pour joindre son responsable des réclamations pour l'Inde.",
   "No intimate images without consent": "Pas d'images intimes sans consentement",
   "Example: A person I don't know sends me abusive and sexual messages every day from new accounts, after I blocked him twice.": "Exemple : Une personne que je ne connais pas m'envoie chaque jour des messages injurieux et sexuels depuis de nouveaux comptes, après que je l'ai bloquée deux fois.",
   "Facebook's own rules": "Les règles de Facebook",

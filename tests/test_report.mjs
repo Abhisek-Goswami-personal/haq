@@ -77,9 +77,10 @@ test("Instagram: intermediary, 7-day deadline, Meta form (no email)", () => {
   has(ids(r), "gac", "routes");
 });
 
-test("LinkedIn: grievance email from the government list", () => {
+test("LinkedIn: India Grievance Officer form (no email listed any more)", () => {
   const g = buildReport({ pack, place: "app", platform: P.linkedin, types: ["online"] }).routes.find((x) => x.id === "platform_grievance");
-  eq(g.email, "tmampilly@linkedin.com", "email"); eq(g.action, "email", "action");
+  eq(g.email, null, "email"); eq(g.action, "portal", "action");
+  if (!/linkedin\.com\/help\/linkedin\/ask\/LGO/.test(g.url || "")) throw new Error("form link missing");
 });
 
 test("Zomato and Rapido: e-commerce one-month deadline, consumer route, no GAC", () => {
