@@ -41,5 +41,19 @@ class HomeStructuredData(unittest.TestCase):
                 self.assertEqual(item["acceptedAnswer"]["text"], visible[item["name"]])
 
 
+class PageFaqData(unittest.TestCase):
+    """Report, Schemes, Compliance and Community carry FAQ data that matches what they show."""
+
+    def test_each_page(self):
+        for name in ["report.html", "benefits.html", "compliance.html", "community.html"]:
+            page = (ROOT / "app" / name).read_text(encoding="utf-8")
+            with self.subTest(name):
+                m = re.search(r'<script type="application/ld\+json" id="faq-ld">(.*?)</script>', page, re.S)
+                self.assertIsNotNone(m, "no FAQ data: run python3 scripts/faq_ld.py")
+                visible = {_plain(q): _plain(a) for q, a in re.findall(r"<summary[^>]*>(.*?)</summary><p[^>]*>(.*?)</p>", page, re.S)}
+                data = json.loads(m.group(1))["mainEntity"]
+                self.assertEqual({d["name"]: d["acceptedAnswer"]["text"] for d in data}, visible)
+
+
 if __name__ == "__main__":
     unittest.main()
