@@ -332,6 +332,14 @@ export default {
   "report.quick.note": "Ruta rápida: te saltaste el resto de preguntas, así que a las quejas les faltan datos. Antes de enviarlas, usa \"Editar respuestas\" para añadir la fecha, el lugar y las pruebas."
   },
   text: {
+  "Not registered, or work for yourself? Pick the country where you live and work.": "¿No estás registrado o trabajas por tu cuenta? Elige el país donde vives y trabajas.",
+  "Where is your business registered? Tap one to see your deadlines now:": "¿Dónde está registrada tu empresa? Toca una opción para ver tus plazos ahora:",
+  "Several, or another EU state": "Varios, u otro país de la UE",
+  "Draft the notice": "Borrador del aviso",
+  "Copy": "Copiar",
+  "Copied": "Copiado",
+  "A starting point in English to fill in and adapt. If the authority has its own form or portal, use that. Not legal advice.": "Un punto de partida en inglés para completar y adaptar. Si la autoridad tiene su propio formulario o portal, úsalo. No es asesoramiento jurídico.",
+  "A grievance officer is the person an app must name in India to handle complaints, within a deadline set by law.": "El responsable de quejas es la persona que cada app debe nombrar en India para atender quejas, en un plazo fijado por ley.",
   "Where is your business registered?": "¿Dónde está registrada tu empresa?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "Haq lo usa para el aviso de brecha, la revisión del aviso de privacidad y el mapa de cumplimiento. Se queda en este dispositivo.",
   "Choose a country…": "Elige un país…",

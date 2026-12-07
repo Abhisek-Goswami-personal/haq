@@ -66,7 +66,11 @@ async function init() {
   try { const a = sessionStorage.getItem(AWARE); if (a) $("m-aware").value = a; } catch { /* private mode */ }
   $("m-aware").addEventListener("input", () => { try { sessionStorage.setItem(AWARE, $("m-aware").value); } catch { /* fine */ } clock(); });
   $("m-now").addEventListener("click", () => { $("m-aware").value = localInput(new Date()); $("m-aware").dispatchEvent(new Event("input")); });
-  $("m-clock-list").addEventListener("click", (e) => { if (e.target.closest("#m-ics")) ics(); });
+  $("m-clock-list").addEventListener("click", (e) => {
+    if (e.target.closest("#m-ics")) ics();
+    const c = e.target.closest("[data-copy]");
+    if (c) { const ta = c.parentElement.querySelector("textarea"); ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).catch(() => document.execCommand("copy")).finally(() => { c.textContent = t("Copied"); setTimeout(() => (c.textContent = t("Copy")), 2000); }); }
+  });
   $("m-clock-list").addEventListener("change", (e) => {
     const box = e.target.closest("input[data-filed]"); if (!box) return;
     const v = $("m-aware").value, done = new Set(filed.get(v));
@@ -90,7 +94,7 @@ async function init() {
 // link shows instead for this visit, without replacing the person's own.
 const REG = "haq.reg";
 const reg = {
-  own() { try { return (JSON.parse(localStorage.getItem(REG) || "[]") || []).filter((c) => COUNTRIES.includes(c)); } catch { return []; } },
+  own() { try { return (JSON.parse(localStorage.getItem(REG) || "[]") || []).filter((c) => c === "EU" || COUNTRIES.includes(c)); } catch { return []; } },
   save(v) { try { localStorage.setItem(REG, JSON.stringify(v)); } catch { /* private mode: kept for this visit */ } mem = v; },
 };
 let mem = null, sample = null, open = false;
@@ -120,6 +124,7 @@ function initReg() {
     if (e.target.closest("#reg-change")) { open = true; regRender(); $("reg-sel").focus(); }
     if (e.target.closest("#reg-back")) { sample = null; open = !countries().length; regRender(); regApplied(false); }
   });
+  $("m-clock-for").addEventListener("click", (e) => { const q = e.target.closest("[data-quick]"); if (!q) return; sample = null; open = false; setReg([q.dataset.quick]); $("m-aware").focus(); });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-reg]")) { e.preventDefault(); open = true; regRender(); $("reg").scrollIntoView({ block: "start" }); $("reg-sel").focus(); } });
   regRender();
   regApplied(true);
@@ -266,7 +271,11 @@ function run(scroll) {
 function clock() {
   const box = $("m-clock-list"), v = $("m-aware").value, ind = chosen("m-ind"), hm = homes(), away = clients();
   if (!hm.length) {
-    $("m-clock-for").innerHTML = `${esc(t("Choose where your business is registered first."))} <a href="#reg" data-reg>${esc(t("Choose a country"))}</a>`;
+    // In a hurry: one tap here sets where the business is registered, no scrolling.
+    const quick = [["IN", country("IN")], ["EU", t("European Union", pack.i18n)], ["GB", country("GB")], ["US", country("US")]];
+    $("m-clock-for").innerHTML = `<span class="ck-q">${esc(t("Where is your business registered? Tap one to see your deadlines now:"))}</span>
+      <span class="ck-quick">${quick.map(([c, l]) => `<button type="button" class="btn ghost small" data-quick="${c}"><span class="notranslate">${esc(l)}</span></button>`).join("")}</span>
+      <a href="#reg" data-reg>${esc(t("Several, or another EU state"))}</a>`;
     box.innerHTML = ""; return;
   }
   const shown = clockItems(pack, ind, regionsFor(hm, away));
@@ -294,7 +303,7 @@ function clock() {
     const chip = all ? t("Filed", pack.i18n) : r.now ? t("Without delay", pack.i18n) : left(ms);
     return `<li class="ck-row ${tone(st)}">
       <div class="ck-time"><b>${esc(r.now ? t("Now", pack.i18n) : r.span)}</b><span>${esc(when(r.due))}</span><span class="ck-left">${esc(chip)}</span></div>
-      <div class="ck-body">${st.rows.map((x) => `<div class="ck-item${x.filed ? " is-filed" : ""}"><p class="ck-to"><b>${esc(t(x.to, pack.i18n))}</b>${only(x)}</p><p>${esc(t(x.do, pack.i18n))}</p><p class="small muted">${src(x)}</p>${tick(x)}</div>`).join("")}</div></li>`;
+      <div class="ck-body">${st.rows.map((x) => `<div class="ck-item${x.filed ? " is-filed" : ""}"><p class="ck-to"><b>${esc(t(x.to, pack.i18n))}</b>${only(x)}</p><p>${esc(t(x.do, pack.i18n))}</p><p class="small muted">${src(x)}</p>${tick(x)}${draft(x, aware)}</div>`).join("")}</div></li>`;
   };
   const open = timed.filter((r) => !r.notYet && !r.filed);
   const late = open.filter((r) => !r.now && r.due < now).length;
@@ -303,6 +312,7 @@ function clock() {
   const sum = open.length
     ? [late ? t("{n} overdue", pack.i18n).replace("{n}", late) : "", day ? t("{n} due", pack.i18n).replace("{n}", day) : t("nothing else due", pack.i18n), t("{n} of {m} filed", pack.i18n).replace("{n}", nDone).replace("{m}", total)].filter(Boolean).join(" · ")
     : t("All {m} reports filed. Keep the receipts and reference numbers.", pack.i18n).replace("{m}", total);
+  const openDrafts = [...box.querySelectorAll(".ck-draft[open]")].map((d) => d.closest(".ck-item")?.querySelector("[data-filed]")?.dataset.filed);
   box.innerHTML = `<p class="ck-sum${open.length ? "" : " all-done"}" role="status">${open.length ? `<b>${esc(t("Next 24 hours", pack.i18n))}:</b> ` : ""}${esc(sum)}</p>
     ${late ? `<p class="callout red"><b>${esc(t("Some deadlines have passed.", pack.i18n))}</b> ${esc(t("Report as soon as you can and say why it is late. Late is better than never.", pack.i18n))}</p>` : ""}
     <ol class="ck-list">${stops.map(stop).join("")}</ol>
@@ -310,6 +320,29 @@ function clock() {
     ${later.length ? `<h4 class="ck-then">${esc(t("Then, when the next clock starts", pack.i18n))}</h4><ul class="ck-later">${later.map((r) => `<li><b>${esc(t(r.after, pack.i18n))}:</b> ${esc(t(r.to, pack.i18n))}.${only(r)} ${esc(t(r.do, pack.i18n))} <span class="small muted">${src(r)}</span></li>`).join("")}</ul>` : ""}
     <div class="row ck-act"><button type="button" class="btn ghost small" id="m-ics">${esc(t("Add to my calendar", pack.i18n))}</button>
     <span class="small muted">${esc(t("Times are in this phone's time zone. Some clocks start at a later step, such as deciding the incident is major; check each law.", pack.i18n))} ${esc(t("Ticks are kept for this visit only.", pack.i18n))}</span></div>`;
+  for (const k of openDrafts) { const b = k && box.querySelector(`input[data-filed="${CSS.escape(k)}"]`); b?.closest(".ck-item")?.querySelector(".ck-draft")?.setAttribute("open", ""); }
+}
+
+// A notice to fill in, for each authority on the clock. English, because most
+// authorities take it; the official form or portal comes first where there is one.
+function draftText(x, aware) {
+  const at = aware.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+  return [`Subject: Notice of a security incident / personal data breach: [your organisation]`, "",
+    `To: ${x.to}`, `Under: ${x.law}`, `Official source: ${x.source}`, "",
+    `1. Who we are: [organisation name, registration number, address]. Contact: [name, role, email, phone]${/GDPR|DPDP|Data Protection/i.test(x.law) ? "; data protection officer: [name, email]" : ""}.`,
+    `2. When: we became aware on ${at}. The incident started on [date and time, if known] and is [ongoing / contained].`,
+    "3. What happened: [type of incident, such as ransomware, phishing, unauthorised access or data sent to the wrong person; how it was found].",
+    "4. Who and what is affected: [categories and approximate number of people; categories and approximate number of records; systems and services affected; countries].",
+    "5. Likely consequences: [for the people affected and for our services].",
+    "6. What we have done and will do: [containment, recovery, how and when affected people are told].",
+    "7. This is our [first / follow-up / final] report. We will send more details as we learn them.", "",
+    `What this step asks: ${x.do}`].join("\n");
+}
+function draft(x, aware) {
+  return `<details class="ck-draft"><summary>${esc(t("Draft the notice"))}</summary>
+    <p class="small muted">${esc(t("A starting point in English to fill in and adapt. If the authority has its own form or portal, use that. Not legal advice."))}</p>
+    <textarea class="notranslate" rows="12" readonly data-nodraft aria-label="${esc(t("Draft the notice"))}">${esc(draftText(x, aware))}</textarea>
+    <button type="button" class="btn ghost small" data-copy>${esc(t("Copy"))}</button></details>`;
 }
 
 function ics() {

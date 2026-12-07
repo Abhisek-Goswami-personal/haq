@@ -332,6 +332,14 @@ export default {
   "report.quick.note": "Schneller Weg: Du hast die übrigen Fragen übersprungen, deshalb fehlen in den Beschwerden Angaben. Bevor du sie sendest, ergänze über „Antworten bearbeiten“ Datum, Ort und Beweise."
   },
   text: {
+  "Not registered, or work for yourself? Pick the country where you live and work.": "Nicht eingetragen oder selbstständig? Wähle das Land, in dem du lebst und arbeitest.",
+  "Where is your business registered? Tap one to see your deadlines now:": "Wo ist dein Unternehmen eingetragen? Tippe auf eins, um deine Fristen sofort zu sehen:",
+  "Several, or another EU state": "Mehrere oder ein anderes EU-Land",
+  "Draft the notice": "Entwurf der Meldung",
+  "Copy": "Kopieren",
+  "Copied": "Kopiert",
+  "A starting point in English to fill in and adapt. If the authority has its own form or portal, use that. Not legal advice.": "Ein Ausgangspunkt auf Englisch zum Ausfüllen und Anpassen. Hat die Behörde ein eigenes Formular oder Portal, nutze das. Keine Rechtsberatung.",
+  "A grievance officer is the person an app must name in India to handle complaints, within a deadline set by law.": "Der Beschwerdebeauftragte ist die Person, die jede App in Indien für Beschwerden benennen muss, mit einer gesetzlichen Frist.",
   "Where is your business registered?": "Wo ist dein Unternehmen eingetragen?",
   "Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.": "Haq nutzt das für die Meldung einer Datenpanne, die Prüfung der Datenschutzerklärung und die Compliance-Karte. Es bleibt auf diesem Gerät.",
   "Choose a country…": "Land wählen…",
