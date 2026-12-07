@@ -5,6 +5,8 @@
 - **LinkedIn grievance route** now opens LinkedIn's India Grievance Officer Form. LinkedIn no longer lists an email for its grievance officer.
 - **Ola terms link** points to Ola's terms and policies page; the old terms address no longer works.
 - **Official-source watcher:** checks from India first and re-checks the rest from GitHub's servers, with one combined report. Fewer false alarms: pages checked again within a day can't raise an alarm, rotating pages are compared monthly, and sites that block automated checks go on a monthly hand-check list.
+- **Easier to read and tap.** On phones, the tab bar's labels are darker so they are readable in bright light. In dark mode, the chosen sample case in *How Haq works* is readable again (it was white on near-white), primary buttons and number badges use a deeper pink behind white text, pink links such as *How were these sample cases chosen?* and the red *Cyber breach report* button are lighter, and the note on the privacy page is easier to read. Filed deadlines in the breach report now turn grey as intended. On touch screens, the 112, 181 and 1098 call links in the red banner have a larger tap area.
+- **Languages listed correctly** in the search-engine summary of Home and in the translation guide: all six built-in languages.
 
 ## 1.1.3 (2026-12-07)
 
