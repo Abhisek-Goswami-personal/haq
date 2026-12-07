@@ -4,6 +4,8 @@
 
 - **LinkedIn grievance route** now opens LinkedIn's India Grievance Officer Form. LinkedIn no longer lists an email for its grievance officer.
 - **Ola terms link** points to Ola's terms and policies page; the old terms address no longer works.
+- **Screen readers in every language:** the jump buttons at the top of Compliance were announced as "On this page" in English whatever language was chosen; the label is now translated in all six languages, and a test checks every fixed screen-reader label.
+- **Search and AI summaries:** the home page's search-engine data said Haq was in English, Hindi and Bengali only and gave an old version number, and `llms.txt` named 1.1.2. Both now match the app (six languages, 1.1.3), and a test keeps them matched.
 - **Official-source watcher:** checks from India first and re-checks the rest from GitHub's servers, with one combined report. Fewer false alarms: pages checked again within a day can't raise an alarm, rotating pages are compared monthly, and sites that block automated checks go on a monthly hand-check list.
 
 ## 1.1.3 (2026-12-07)

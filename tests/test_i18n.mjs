@@ -38,6 +38,12 @@ for (const f of readdirSync(app).filter((f) => f.endsWith(".html"))) {
   for (const [, key] of readFileSync(app + f, "utf8").matchAll(/data-i18n="([^"]+)"/g)) {
     for (const lang of Object.keys(labels)) check(labels[lang][key], `${f}: ${lang} has no label "${key}"`);
   }
+  // Fixed aria-label, title and placeholder text is read out by screen readers,
+  // so it needs a translation too ("e.g. ..." samples are translated by pattern).
+  for (const [, attr, en] of readFileSync(app + f, "utf8").matchAll(/\s(aria-label|title|placeholder)="([^"$]*[A-Za-z][^"$]*)"/g)) {
+    if (/^e\.g\. /.test(en)) continue;
+    for (const lang of Object.keys(text)) check(text[lang][en.trim()], `${f}: ${lang} has no text for ${attr} "${en}"`);
+  }
 }
 assert.equal(failures, 0, `${failures} translation problem(s)`);
 console.log(`i18n ok: ${ref.length} labels and ${most} texts in 5 languages`);
