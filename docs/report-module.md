@@ -15,7 +15,7 @@ The Report module helps someone who faced abuse turn it into proof and a clear r
 | 3. Who | Anyone, a woman, a child under 18, a transgender person, someone targeted for being LGBTQ+, or someone else (described in a box). Then quick yes/no questions: danger, threats, injury, weapon, being blocked, repeated contact, private images, account or phone misuse, pretending to be someone else, false claims, public place. |
 | 4. Details | Date, time, references, the person involved, what happened, witnesses. Every box shows an example. While the person writes what happened, Haq suggests answers and laws from their words (see below). |
 | 5. Proof | Files get a SHA-256 fingerprint on the device. |
-| 6. Review | "I reviewed it myself" or "A lawyer reviewed it" (with the lawyer's name and, optionally, Bar enrolment number), and a confirmation that the details are true. |
+| 6. Review | "I reviewed it myself" or "A lawyer reviewed it" (with the lawyer's name and, optionally, Bar enrolment number), and a confirmation that the details are true. A short line above the confirmation explains why it is asked: complaints go out in the person's name, and they can still change anything. |
 
 Once steps 1 and 2 are answered, **Just tell me where to go** appears between **Back** and **Next** and shows the route at once (on phones, the three share one row and **Back** shows only its arrow, so the bar covers less of the screen): the remaining steps are skipped, a note says the complaints have gaps, and **Edit answers** goes back to fill them. The evidence pack then says *Not reviewed yet*.
 
@@ -143,7 +143,7 @@ While either is on, a red banner with call links stays at the top of the page. H
 
 ## Sample cases
 
-The sample cases (the **Try a sample case** menu, and links such as `report.html#example=uber-driver`) never use real-looking names or phone numbers. They fill in placeholders: `<your name>`, `<your phone number>`, `<your address>` and, for someone named in an app, `<name in the app>`. Once a sample is chosen, a note under the menu says so, and while any placeholder is left, the result shows a reminder to replace it before sending. Places, dates and order IDs in the samples are made up.
+The sample cases (the **Try a sample case** menu, and links such as `report.html#example=uber-driver`) never use real-looking names or phone numbers. They fill in placeholders: `<your name>`, `<your phone number>`, `<your address>` and, for someone named in an app, `<name in the app>`. On phones the menu is one compact row (its label stays for screen readers), and the feature list and *How were these sample cases chosen?* note are left out so the first question comes sooner. Once a sample is chosen, a note under the menu says so, and while any placeholder is left, the result shows a reminder to replace it before sending. Places, dates and order IDs in the samples are made up.
 
 ## Required answers, Review and the FIR form
 
