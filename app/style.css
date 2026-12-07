@@ -1147,7 +1147,7 @@ a.path .go::after,a.module .go::after,a.c-card::after,a.card::after{content:none
 [data-theme="dark"]{
   color-scheme:dark;
   --bg:#1c1c1e;--card:#2c2c2e;--ink:#f2f2f7;--soft:#aeaeb2;--muted:var(--soft);--line:#3a3a3c;
-  --pink:#ff4d8d;--pinkink:#ff7aa8;--accent-tint:rgba(255,77,141,.16);
+  --pink:#ff4d8d;--pinkink:#ff6b9c;--accent-tint:rgba(255,77,141,.16);
   --fill:rgba(142,142,147,.24);--fill-2:rgba(142,142,147,.16);
   --good:#4cd97b;--goodbg:rgba(52,199,89,.16);--warn:#ffb340;--warnbg:rgba(255,159,10,.16);--bad:#ff6961;--badbg:rgba(255,69,58,.16);--na:#aeaeb2;--nabg:rgba(142,142,147,.16);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px -8px rgba(0,0,0,.5);
