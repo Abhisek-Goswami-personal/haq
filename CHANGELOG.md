@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Small-fraud facts, no promised amount.** The 2027 bank-fraud facts no longer read like "₹25,000 back": the title of the small-fraud fact says part of the loss may come back, and the five-day fact says a separate rule may give partial compensation on strict conditions. The conditions themselves (85% of the loss or ₹25,000, whichever is less, once in your life, losses up to ₹50,000, reported to the bank and to cybercrime.gov.in or 1930 within five days) were re-checked against the RBI's Third Amendment Directions, 2026. In all six languages.
 - **Sample notice works offline.** In Compliance, **Try a sample notice** filled the box with the Home page's code when the phone was offline; the sample is now saved with the app, and a file that isn't saved shows a clear message instead of a page's code.
 - **Compliance messages in every language.** *Loaded the sample notice…*, *Loaded* with a file's name, *Paste a privacy notice or open a file first* and *Choose at least one law* showed in English whatever language was chosen; they are now in all six languages, and a test checks them.
 - **"Did you know?" facts stay checked.** Every fact now records the day it was last checked against its official source and the day it must be checked again (about six months later, or the day a dated fact starts or ends). The build fails if a fact has no official source or no dates, or if its source is news or a law firm's note rather than the law, a regulator or a government site. `python3 -m haq.validate --due` lists the facts to re-check.
