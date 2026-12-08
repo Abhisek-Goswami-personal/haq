@@ -511,7 +511,7 @@ function sosLinks() {
   const intl = digits.replace(/^\+/, "").replace(/^0/, "");
   const wa = intl.length === 10 ? `91${intl}` : intl;
   const c = sosBest ? fromPos(sosBest) : coords && coords.method === "gps" ? coords : null;
-  const msg = sosMessage(c, name);
+  const msg = sosMessage(c, name, currentLang());
   $("sos-msg").textContent = msg;
   const ok = digits.replace(/\D/g, "").length >= 6;
   const set = (id, href) => { const a = $(id); if (ok) { a.href = href; a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); } };
@@ -1020,4 +1020,4 @@ function showError(msg) { $("error").textContent = msg; $("error").hidden = fals
 init();
 
 // Language changed: draw the route again so its labels follow.
-document.addEventListener("haq:lang", () => { renderLive(); if (last) regen(); });
+document.addEventListener("haq:lang", () => { renderLive(); if (last) regen(); if ($("sos-msg").textContent) sosLinks(); });

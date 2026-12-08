@@ -275,7 +275,24 @@ export const mapsLink = ({ lat, lng }) => `https://www.google.com/maps/search/?a
 const line = (label, value) => (value ? `${label}: ${value}\n` : "");
 
 // The SOS message a person can send to someone they trust (they press send).
-export function sosMessage(c, name = "") {
+// Other languages put the location link on its own line, so no punctuation sticks to it.
+const SOS_TEXT = {
+  hi: { help: "मुझे मदद चाहिए।", unsafe: "मुझे अभी सुरक्षित महसूस नहीं हो रहा।", loc: "मेरी लोकेशन", at: (t) => `समय ${t}`, acc: (m) => `लगभग ${m} मीटर तक सटीक`, call: "कृपया मुझे कॉल करें, या 112 पर कॉल करें।" },
+  bn: { help: "আমার সাহায্য দরকার।", unsafe: "আমি এখন নিরাপদ বোধ করছি না।", loc: "আমার অবস্থান", at: (t) => `সময় ${t}`, acc: (m) => `প্রায় ${m} মিটার পর্যন্ত নির্ভুল`, call: "দয়া করে আমাকে ফোন করুন, বা 112-এ ফোন করুন।" },
+  es: { help: "Necesito ayuda.", unsafe: "No me siento a salvo ahora mismo.", loc: "Mi ubicación", at: (t) => `a las ${t}`, acc: (m) => `precisión de unos ${m} m`, call: "Llámame, por favor, o llama al 112." },
+  fr: { help: "J'ai besoin d'aide.", unsafe: "Je ne me sens pas en sécurité en ce moment.", loc: "Ma position", at: (t) => `à ${t}`, acc: (m) => `précise à environ ${m} m`, call: "Appelle-moi, s'il te plaît, ou appelle le 112." },
+  de: { help: "Ich brauche Hilfe.", unsafe: "Ich fühle mich gerade nicht sicher.", loc: "Mein Standort", at: (t) => `um ${t}`, acc: (m) => `auf etwa ${m} m genau`, call: "Bitte ruf mich an oder wähl die 112." },
+};
+
+export function sosMessage(c, name = "", lang = "en") {
+  const L = SOS_TEXT[lang];
+  if (L) {
+    const head = `${name ? `${name}, ` : ""}${L.help} ${L.unsafe}`;
+    if (!c) return `${head}\n${L.call}`;
+    const t = c.capturedAt ? new Date(c.capturedAt).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }) : "";
+    const extra = [t && L.at(t), c.accuracy && L.acc(Math.round(c.accuracy))].filter(Boolean).join(", ");
+    return `${head}\n${L.loc}${extra ? ` (${extra})` : ""}:\nhttps://maps.google.com/?q=${c.lat.toFixed(6)},${c.lng.toFixed(6)}\n${L.call}`;
+  }
   const hi = name ? `${name}, I need help.` : "I need help.";
   if (!c) return `${hi} I don't feel safe right now. Please call me, or call 112.`;
   const t = c.capturedAt ? new Date(c.capturedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
