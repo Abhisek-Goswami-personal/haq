@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Glass look, matched to the website.** The bottom bar on phones, the Report step bar, the Back/Next bar and the menu on larger screens are now frosted glass that lets the page show softly through, with smoother, springier taps. Content cards stay solid so text keeps full contrast, and SOS is unchanged. Phones that turn on *Reduce transparency* or *Increase contrast*, or can't blur, get solid bars; *Reduce motion* turns off the spring. Light and dark.
 - **Screen readers hear the result.** After **Show my route**, **Just tell me where to go**, **Show my schemes**, the privacy notice check and the compliance map, the page moved to the result but focus stayed behind, so a screen reader said nothing and the next Tab started at the top of the page. Focus now moves to the result's heading (*Your route*, *Schemes for you*, *Your report*, *What may apply*), and Tab continues from there.
 - **Cleaner answers for search engines and AI assistants.** The question-and-answer data on Report, Schemes and Compliance had picked up other boxes on the page, so one "question" was the whole Report form. It now holds only the questions under *Questions about this page*, and a test checks each is one short question with an answer.
 - **"Did you know?" stays focused: one in, one out.** Each facts pack now has a fixed size (35 India, 14 business); a new fact replaces an old one instead of growing the list.
