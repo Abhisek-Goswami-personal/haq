@@ -1680,35 +1680,47 @@ html,body{overflow-x:clip}
 /* The notice box is shorter on phones, so the next steps stay in reach. */
 @media (max-width:560px){#notice{min-height:9em;height:9em}}
 
-/* Glass layer (portfolio #51): one frosted look for every floating bar, matched to the website.
-   Content cards stay solid so text keeps full contrast. SOS is unchanged. */
-:root{--g-bg:rgba(250,250,252,.84);--g-blur:saturate(180%) blur(16px);--g-edge:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.35);--g-ring:0 0 0 1px rgba(0,0,0,.06);--g-drop:0 10px 30px -12px rgba(0,0,0,.25);--spring:cubic-bezier(.32,1.28,.54,1)}
-[data-theme="dark"]{--g-bg:rgba(44,44,46,.84);--g-edge:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.06);--g-ring:0 0 0 1px rgba(255,255,255,.08);--g-drop:0 10px 30px -12px rgba(0,0,0,.7)}
-.appnav,[data-theme="dark"] .appnav{background:var(--g-bg)!important;-webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important;border:0!important;box-shadow:var(--g-edge),var(--g-ring),var(--g-drop)!important}
-.appnav a{transition:background-color .3s var(--ease),color .2s,transform .35s var(--spring)}
-@media (max-width:720px){.appnav a:not([aria-current="page"]){color:#545458!important}[data-theme="dark"] .appnav a:not([aria-current="page"]){color:#c7c7cc!important}}
+/* Glass layer (portfolio #51), following UX's spec: glass only on the frame (tab bar, menu,
+   Back/Next bar), never on content. Ink-coloured text on glass, 12px minimum, a solid pill
+   behind the active tab. At most two blurred layers on screen. SOS and dialogs unchanged. */
+:root{--glass:rgba(250,250,252,.84);--glass-solid:#f5f5f7;--glass-blur:saturate(160%) blur(16px);--glass-edge:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.35);--glass-ring:0 0 0 1px rgba(0,0,0,.06);--glass-drop:0 10px 30px -12px rgba(0,0,0,.25);--glass-ink:#1c1c1e;--tab-on:#fff;--tab-on-ink:#c7144e;--spring:cubic-bezier(.32,1.28,.54,1)}
+[data-theme="dark"]{--glass:rgba(30,30,32,.84);--glass-solid:#1c1c1e;--glass-edge:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.06);--glass-ring:0 0 0 1px rgba(255,255,255,.08);--glass-drop:0 10px 30px -12px rgba(0,0,0,.7);--glass-ink:#f5f5f7;--tab-on:#3a3a3c;--tab-on-ink:#ff8fb3}
+/* Tab bar (phones) and menu (larger screens) */
+.appnav,[data-theme="dark"] .appnav{background:var(--glass)!important;-webkit-backdrop-filter:var(--glass-blur)!important;backdrop-filter:var(--glass-blur)!important;border:0!important;box-shadow:var(--glass-edge),var(--glass-ring),var(--glass-drop)!important}
+.appnav a,[data-theme="dark"] .appnav a{color:var(--glass-ink)!important;transition:background-color .2s var(--ease),color .2s,transform .35s var(--spring)}
+.appnav a:hover{background:transparent}
+.appnav a[aria-current="page"],[data-theme="dark"] .appnav a[aria-current="page"]{background:var(--tab-on)!important;color:var(--tab-on-ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.12),0 3px 10px rgba(0,0,0,.06)!important}
+.appnav a[aria-current="page"] .i,[data-theme="dark"] .appnav a[aria-current="page"] .i{color:var(--tab-on-ink)!important}
 .appnav a:active{transform:scale(.94)}
-.stepper,.live-strip,[data-theme="dark"] .stepper,[data-theme="dark"] .live-strip{background:var(--g-bg)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
 @media (max-width:720px){
-  .wizard-nav,[data-theme="dark"] .wizard-nav{background:var(--g-bg)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:0;box-shadow:var(--g-edge),var(--g-ring),var(--g-drop)!important}
+  .appnav{border-radius:24px!important}
+  .appnav{left:8px!important;right:8px!important;padding:3px!important;gap:0!important;display:flex!important;justify-content:space-between}
+  .appnav a{flex:1 1 auto;font-size:12px!important;border-radius:20px;padding-left:6px!important;padding-right:6px!important;letter-spacing:-.02em;min-width:0}
+  .appnav a span{white-space:nowrap}
+  .wizard-nav,[data-theme="dark"] .wizard-nav{background:var(--glass)!important;-webkit-backdrop-filter:var(--glass-blur)!important;backdrop-filter:var(--glass-blur)!important;border:0!important;border-radius:24px;box-shadow:var(--glass-edge),var(--glass-ring),var(--glass-drop)!important}
 }
-.lang-glider{transition:transform .45s var(--spring)}
-.btn{transition:transform .3s var(--spring),background-color .2s,box-shadow .2s,opacity .2s}
+/* Step bar and live strip scroll over content: solid, so Report has two blurred layers, not three */
+.stepper,[data-theme="dark"] .stepper{background:var(--glass-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.live-strip{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-theme="dark"] .live-strip{background:#2c2c2e!important}
+/* Smoother presses: spring on open (350ms), quick settle (200ms) */
+.lang-glider{transition:transform .35s var(--spring)}
+.btn{transition:transform .35s var(--spring),background-color .2s,box-shadow .2s,opacity .2s}
 .btn:active:not(:disabled){transform:scale(.96)}
-.launch{box-shadow:var(--g-edge),var(--shadow)!important}
-.alert-dialog{box-shadow:var(--g-edge),0 30px 80px -20px rgba(0,0,0,.5)}
+.launch{box-shadow:var(--glass-edge),var(--shadow)!important}
+/* Nothing that opens or runs SOS gets a spring */
+.sos .btn,.sos-link,.sos-card,.sos-call,.sos-go{transition:transform .18s var(--ease),background-color .2s,box-shadow .2s,opacity .2s}
+.sos .btn:active:not(:disabled){transform:scale(.97)}
 /* Fallbacks: no blur support, reduced transparency, more contrast, reduced motion */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .appnav,.stepper,.live-strip,.wizard-nav{background:#f5f5f7!important}
-  [data-theme="dark"] .appnav,[data-theme="dark"] .stepper,[data-theme="dark"] .live-strip,[data-theme="dark"] .wizard-nav{background:#2c2c2e!important}
+  .appnav,.wizard-nav,[data-theme="dark"] .appnav,[data-theme="dark"] .wizard-nav{background:var(--glass-solid)!important}
 }
 @media (prefers-reduced-transparency:reduce){
-  .appnav,.stepper,.live-strip,.wizard-nav{background:#f5f5f7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  [data-theme="dark"] .appnav,[data-theme="dark"] .stepper,[data-theme="dark"] .live-strip,[data-theme="dark"] .wizard-nav{background:#2c2c2e!important}
+  .appnav,.wizard-nav,[data-theme="dark"] .appnav,[data-theme="dark"] .wizard-nav{background:var(--glass-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
 @media (prefers-contrast:more){
-  .appnav,.stepper,.live-strip,.wizard-nav{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 0 0 1px #000!important}
-  [data-theme="dark"] .appnav,[data-theme="dark"] .stepper,[data-theme="dark"] .live-strip,[data-theme="dark"] .wizard-nav{background:#000!important;box-shadow:0 0 0 1px #fff!important}
+  .appnav,.wizard-nav{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 0 0 1px #000!important}
+  [data-theme="dark"] .appnav,[data-theme="dark"] .wizard-nav{background:#000!important;box-shadow:0 0 0 1px #fff!important}
 }
 @media (prefers-reduced-motion:reduce){
   .appnav a,.btn,.lang-glider{transition:none}
