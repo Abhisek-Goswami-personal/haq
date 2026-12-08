@@ -1,9 +1,6 @@
 // Hindi and Bengali for text that Haq's scripts and rule packs put on the page,
 // keyed by the English. Fixed page text uses data-i18n keys in i18n.js instead.
 // English is the reference text.
-import ES from "./i18n-es.js";
-import FR from "./i18n-fr.js";
-import DE from "./i18n-de.js";
 
 export const TEXT = {
  "hi": {
@@ -1985,6 +1982,3 @@ export const TEXT = {
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "নিশ্চিত না হলেও চলবে। হক সাধারণ পথ দেখাবে, আর আপনি যেকোনো সময় উত্তর বদলাতে পারেন।"
  }
 };
-TEXT.es = ES.text;
-TEXT.fr = FR.text;
-TEXT.de = DE.text;

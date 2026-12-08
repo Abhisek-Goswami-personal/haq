@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Pages open about 2.5× faster on phones.** Every page used to download all five language dictionaries (about 1 MB) before showing anything, even in English. Now a page downloads only the language you use; switching language fetches just that one. On a typical mobile connection the Report page went from about 7.3 to 2.9 seconds. Every language is still saved for offline use after the first visit.
+- **Welcome logo never cut off.** On shorter phones the welcome screen slid under the red "In danger right now?" bar, so the top of the Haq logo was hidden. It now starts below the bar and scrolls when needed.
+- **Clearer emergency pop-ups.** The siren in the "Get safe first" pop-up is white on its pink tile again (it had turned dark red), and every call button shows a phone handset.
+- **Footer says what the check does.** "each pack checked so nobody can change it in secret" promised more than a check in the browser can; it now reads "each pack checked against its published fingerprint", in all six languages.
 - **Copyright names the icons.** The footer on every page (in all six languages), the brand guide and the licence now say that Haq's icons and illustrations, like its name, logo and design, are protected by copyright, all rights reserved. The licence has a new section on the name, logo, icons and design.
 - **Designed icons everywhere.** Emoji and text symbols used as icons (📞 💬 📋 ✉️ ⬇️ 🚑 🚨 💡 📍 ❓ ▶ ☀ ☾ ⚙ ✓ ← → ▸) are now Haq's own line icons: call, chat, copy, mail, download, ambulance, siren, tip, location, help, play and pause, sun and moon, settings, tick and arrows. They line up with the text and follow light and dark mode. Every button reads the same in all six languages; the tour's **Pause** button is now translated too (it showed in English before).
 - **Easier to tap on phones and iPads.** The language menu, the What's new close button, *Read the law*, the tour's full-screen button, the tour and module tabs, the Report step dots, every expandable header and phone numbers inside sentences now have a tap area of at least 44px. Nothing looks different.

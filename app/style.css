@@ -1769,3 +1769,10 @@ details.rule[open] summary::before{content:"";transform:rotate(90deg)}
   /* phone numbers inside sentences: a bigger hit area, same look */
   p a[href^="tel:"],li a[href^="tel:"],.emergency a[href^="tel:"],span a[href^="tel:"]{display:inline-block;padding:12px 4px;margin:-12px -4px}
 }
+/* Welcome: never slides under the red SOS bar. The card is centred when it fits and starts
+   below the bar (and scrolls) when the phone is short, so the logo is never cut. */
+.welcome,html.welcoming #welcome{overflow-y:auto;overscroll-behavior:contain;align-items:safe center;padding-top:calc(var(--em-h,52px) + 16px)}
+.welcome-card{margin:auto 0}
+@media (max-width:400px){.welcome,html.welcoming #welcome{--em-h:84px}}
+/* The popup's icon stays white on its pink tile (an older rule made it dark red, which showed once emoji became drawn icons) */
+.alert-icon{color:#fff}

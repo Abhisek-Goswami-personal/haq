@@ -1,8 +1,4 @@
 import { icon } from "./icons.js";
-import { TEXT } from "./i18n-text.js";
-import ES from "./i18n-es.js";
-import FR from "./i18n-fr.js";
-import DE from "./i18n-de.js";
 
 // Haq languages.
 //
@@ -677,9 +673,22 @@ const STRINGS = {
   }
 };
 
-STRINGS.es = ES.strings;
-STRINGS.fr = FR.strings;
-STRINGS.de = DE.strings;
+// Dictionaries load on demand, so a page downloads only the language it shows
+// (all five together were about 1 MB and slowed every page on phones).
+const TEXT = {};
+const LOADERS = {
+  hi: () => import("./i18n-text.js").then((m) => { TEXT.hi = m.TEXT.hi; TEXT.bn = m.TEXT.bn; }),
+  es: () => import("./i18n-es.js").then((m) => { TEXT.es = m.default.text; STRINGS.es = m.default.strings; }),
+  fr: () => import("./i18n-fr.js").then((m) => { TEXT.fr = m.default.text; STRINGS.fr = m.default.strings; }),
+  de: () => import("./i18n-de.js").then((m) => { TEXT.de = m.default.text; STRINGS.de = m.default.strings; }),
+};
+LOADERS.bn = LOADERS.hi;
+const loading = new Map();
+export function loadLang(lang) {
+  if (!LOADERS[lang]) return Promise.resolve();
+  if (!loading.has(lang)) loading.set(lang, LOADERS[lang]().catch((e) => { loading.delete(lang); throw e; }));
+  return loading.get(lang);
+}
 
 const LANGS = [["en", "English"], ["hi", "हिन्दी"], ["bn", "বাংলা"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"]];
 export const LANG_CODES = LANGS.map(([id]) => id);
@@ -699,6 +708,8 @@ const english = new WeakMap(); // original English of each translated node
 // The current language, and a lookup for text that scripts draw (keyed by the
 // English). Pages listen for "haq:lang" to redraw that text.
 export const currentLang = () => store.get("lang", "en");
+// The page waits for its own language before drawing anything (English needs nothing).
+try { await loadLang(currentLang()); } catch { /* offline and not cached: English until it loads */ }
 // Only a dictionary's own text counts, so words like "toString" or "__proto__"
 // that someone types are never swapped for something built into JavaScript.
 const own = (o, k) => (o && typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k) && typeof o[k] === "string" ? o[k] : undefined);
@@ -739,7 +750,7 @@ const NAMED = [
   [/^Matched sentence, as evidence: (.+)$/, { hi: "मिला हुआ वाक्य, सबूत के तौर पर: $1", bn: "মিলে যাওয়া বাক্য, প্রমাণ হিসেবে: $1" , es: "Frase que coincidió, como prueba: $1", fr: "Phrase trouvée, comme preuve : $1", de: "Passender Satz, als Beleg: $1" }],
   [/^Complaints ready for (.+), its grievance officer, the police and free legal aid\.$/, { hi: "$1, उसके शिकायत अधिकारी, पुलिस और मुफ़्त कानूनी मदद के लिए शिकायतें तैयार हैं।", bn: "$1, তার অভিযোগ অফিসার, পুলিশ আর বিনামূল্যে আইনি সাহায্যের জন্য অভিযোগ তৈরি।" , es: "Denuncias listas para $1, su responsable de quejas, la policía y la asistencia jurídica gratuita.", fr: "Plaintes prêtes pour $1, son responsable des réclamations, la police et l'aide juridique gratuite.", de: "Beschwerden fertig für $1, den Beschwerdebeauftragten, die Polizei und die kostenlose Rechtshilfe." }],
   [/^₹([\d,]+) a month$/, { hi: "₹$1 महीना", bn: "মাসে ₹$1" , es: "₹$1 al mes", fr: "₹$1 par mois", de: "₹$1 im Monat" }],
-  [/^Haq (\S+) · (\d+) rule packs · rules last reviewed ([\d-]+) · each pack checked so nobody can change it in secret\.$/, { hi: "हक़ $1 · $2 नियम पैक · नियम आख़िरी बार जाँचे गए $3 · हर पैक जाँचा गया, ताकि कोई उसे चुपके से न बदल सके।", bn: "হক $1 · $2টি নিয়ম প্যাক · নিয়ম শেষ যাচাই $3 · প্রতিটি প্যাক যাচাই করা, যাতে কেউ গোপনে বদলাতে না পারে।" , es: "Haq $1 · $2 paquetes de reglas · reglas revisadas por última vez el $3 · cada paquete comprobado para que nadie pueda cambiarlo en secreto.", fr: "Haq $1 · $2 paquets de règles · règles relues le $3 · chaque paquet vérifié pour que personne ne puisse le modifier en secret.", de: "Haq $1 · $2 Regelpakete · Regeln zuletzt geprüft am $3 · jedes Paket geprüft, damit niemand es heimlich ändern kann." }],
+  [/^Haq (\S+) · (\d+) rule packs · rules last reviewed ([\d-]+) · each pack checked against its published fingerprint\.$/, { hi: "हक़ $1 · $2 नियम पैक · नियम आख़िरी बार जाँचे गए $3 · हर पैक उसके प्रकाशित फ़िंगरप्रिंट से जाँचा गया।", bn: "হক $1 · $2টি নিয়ম প্যাক · নিয়ম শেষ যাচাই $3 · প্রতিটি প্যাক তার প্রকাশিত ফিঙ্গারপ্রিন্টের সঙ্গে মিলিয়ে যাচাই করা।" , es: "Haq $1 · $2 paquetes de reglas · reglas revisadas por última vez el $3 · cada paquete comprobado con su huella publicada.", fr: "Haq $1 · $2 paquets de règles · règles relues le $3 · chaque paquet vérifié avec son empreinte publiée.", de: "Haq $1 · $2 Regelpakete · Regeln zuletzt geprüft am $3 · jedes Paket mit seinem veröffentlichten Fingerabdruck geprüft." }],
   [/^Rules version ([\d.]+) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\) ·$/, { hi: "नियम संस्करण $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2) ·", bn: "নিয়ম সংস্করণ $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2) ·" , es: "Reglas, versión $1 · Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $2) ·", fr: "Règles, version $1 · Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $2) ·", de: "Regeln, Version $1 · Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $2) ·" }],
 ];
 // Other dictionaries (for example a rule pack's own Hindi and Bengali) can join the lookup.
@@ -975,7 +986,8 @@ function langBar() {
     btns[n].click();
   });
   markSeg();
-  select.addEventListener("change", () => {
+  select.addEventListener("change", async () => {
+    try { await loadLang(select.value); } catch { /* not reachable: labels stay as they are */ }
     store.set("lang", select.value);
     restoreMachine();
     applyBuiltIn(select.value);
