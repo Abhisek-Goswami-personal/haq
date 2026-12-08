@@ -19,12 +19,19 @@ Copyright (c) 2026 Abhisek Goswami. All rights reserved.
    needs prior written permission from Abhisek Goswami. Ask by opening an issue
    at https://github.com/Abhisek-Goswami-personal/haq/issues.
 
-4. Contributions
+4. Name, logo, icons and design
+   The Haq name, logo, icon set (app/icons.js), illustrations, animations and
+   visual design are original works by Abhisek Goswami, all rights reserved.
+   They may not be copied, changed, or used in other apps, websites or
+   materials without prior written permission. The logo may be shown unchanged
+   to link to or talk about Haq.
+
+5. Contributions
    By submitting an issue, pull request or other contribution, you agree that
    Abhisek Goswami may use, change and publish it as part of Haq under these
    terms, and you confirm you have the right to give it.
 
-5. No warranty
+6. No warranty
    HAQ IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
    INCLUDING FITNESS FOR A PARTICULAR PURPOSE. HAQ SHOWS LEGAL INFORMATION, NOT
    LEGAL ADVICE. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES

@@ -260,7 +260,7 @@ export default {
   "beta.road": "Voir la feuille de route",
   "foot.community": "Rejoindre la communauté",
   "foot.community.t": "Questions, échanges et idées",
-  "foot.legal": "Haq est gratuit. © 2026 Abhisek Goswami. L'appli, le nom et le logo Haq sont protégés par le droit d'auteur, tous droits réservés.",
+  "foot.legal": "Haq est gratuit. © 2026 Abhisek Goswami. L'appli, le nom, le logo, les icônes et les illustrations Haq sont protégés par le droit d'auteur, tous droits réservés.",
   "foot.imprint": "Mentions légales",
   "foot.docs": "Documentation",
   "foot.privacy": "Confidentialité",

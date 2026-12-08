@@ -1,4 +1,5 @@
 // Haq's icon set: simple line icons with a soft duotone fill, drawn for Haq.
+// © 2026 Abhisek Goswami. All rights reserved. Original icons; not licensed for reuse outside Haq (see LICENSE, section 4).
 // icon(name) returns SVG markup. Elements with data-icon="name" are filled
 // in automatically by nav.js on every page.
 
