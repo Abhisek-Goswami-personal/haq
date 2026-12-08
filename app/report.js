@@ -12,7 +12,7 @@ const PLATFORM_IDS = ["instagram", "facebook", "linkedin", "uber", "ola", "rapid
 const STEPS = ["Where", "What", "Who", "Details", "Proof", "Review"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const tel = (n) => `<a class="btn ghost small" href="tel:${esc(n)}">${icon("phone")}Call ${esc(n)}</a>`;
+const tel = (n) => `<a class="btn ghost small" href="tel:${esc(n)}">${icon("call")}Call ${esc(n)}</a>`;
 const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label || url)}</a>`;
 
 let pack, dir = null, platforms = {}, files = [], last = null, step = 1, coords = null, draft = null;
@@ -617,7 +617,7 @@ function showAlert(kind) {
   const u = URGENT[kind];
   $("alert-body").innerHTML = `<p class="alert-icon" aria-hidden="true">${icon(kind === "in_danger" ? "siren" : "ambulance")}</p>
     <h2 id="alert-title">${u.title}</h2><p>${u.text}</p>
-    <div class="alert-calls">${u.calls.map(([n, l], i) => `<a class="btn ${i === 0 ? "primary big" : "ghost"}" href="tel:${n}">${icon("phone")}${l}: ${n}</a>`).join("")}</div>
+    <div class="alert-calls">${u.calls.map(([n, l], i) => `<a class="btn ${i === 0 ? "primary big" : "ghost"}" href="tel:${n}">${icon("call")}${l}: ${n}</a>`).join("")}</div>
     <p class="muted small">${u.tip}</p>`;
   const d = $("alert-dialog");
   if (!d.open) d.showModal();

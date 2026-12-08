@@ -1,8 +1,4 @@
 import { icon } from "./icons.js";
-import { TEXT } from "./i18n-text.js";
-import ES from "./i18n-es.js";
-import FR from "./i18n-fr.js";
-import DE from "./i18n-de.js";
 
 // Haq languages.
 //
@@ -677,9 +673,22 @@ const STRINGS = {
   }
 };
 
-STRINGS.es = ES.strings;
-STRINGS.fr = FR.strings;
-STRINGS.de = DE.strings;
+// Dictionaries load on demand, so a page downloads only the language it shows
+// (all five together were about 1 MB and slowed every page on phones).
+const TEXT = {};
+const LOADERS = {
+  hi: () => import("./i18n-text.js").then((m) => { TEXT.hi = m.TEXT.hi; TEXT.bn = m.TEXT.bn; }),
+  es: () => import("./i18n-es.js").then((m) => { TEXT.es = m.default.text; STRINGS.es = m.default.strings; }),
+  fr: () => import("./i18n-fr.js").then((m) => { TEXT.fr = m.default.text; STRINGS.fr = m.default.strings; }),
+  de: () => import("./i18n-de.js").then((m) => { TEXT.de = m.default.text; STRINGS.de = m.default.strings; }),
+};
+LOADERS.bn = LOADERS.hi;
+const loading = new Map();
+export function loadLang(lang) {
+  if (!LOADERS[lang]) return Promise.resolve();
+  if (!loading.has(lang)) loading.set(lang, LOADERS[lang]().catch((e) => { loading.delete(lang); throw e; }));
+  return loading.get(lang);
+}
 
 const LANGS = [["en", "English"], ["hi", "हिन्दी"], ["bn", "বাংলা"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"]];
 export const LANG_CODES = LANGS.map(([id]) => id);
@@ -699,6 +708,8 @@ const english = new WeakMap(); // original English of each translated node
 // The current language, and a lookup for text that scripts draw (keyed by the
 // English). Pages listen for "haq:lang" to redraw that text.
 export const currentLang = () => store.get("lang", "en");
+// The page waits for its own language before drawing anything (English needs nothing).
+try { await loadLang(currentLang()); } catch { /* offline and not cached: English until it loads */ }
 // Only a dictionary's own text counts, so words like "toString" or "__proto__"
 // that someone types are never swapped for something built into JavaScript.
 const own = (o, k) => (o && typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k) && typeof o[k] === "string" ? o[k] : undefined);
@@ -975,7 +986,8 @@ function langBar() {
     btns[n].click();
   });
   markSeg();
-  select.addEventListener("change", () => {
+  select.addEventListener("change", async () => {
+    try { await loadLang(select.value); } catch { /* not reachable: labels stay as they are */ }
     store.set("lang", select.value);
     restoreMachine();
     applyBuiltIn(select.value);
