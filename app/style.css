@@ -1673,3 +1673,18 @@ html,body{overflow-x:clip}
 .gloss{font-style:italic}
 /* The notice box is shorter on phones, so the next steps stay in reach. */
 @media (max-width:560px){#notice{min-height:9em;height:9em}}
+
+/* Check page: the three jobs, all visible on a 360px phone without sideways scrolling.
+   The breach report is first, full width and red, because it is the urgent one;
+   the notice check and the map sit side by side under it. Three in a row on wider screens. */
+.jump.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;overflow:visible;padding:0}
+.jobs .job{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:left;font-weight:650;font-size:15px;line-height:1.25;overflow-wrap:break-word;box-shadow:var(--shadow)}
+.jobs .job:hover{border-color:var(--pinkink)}
+.jobs .job:focus-visible{outline:3px solid var(--pinkink);outline-offset:2px}
+.jobs .job-i{display:inline-flex;flex:none;color:var(--pinkink)}
+.jobs .job-i .i{width:26px;height:26px}
+.jobs .job-urgent{grid-column:1/-1;background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 40%,transparent);color:var(--bad);font-size:16px}
+.jobs .job-urgent .job-i{color:var(--bad)}
+:lang(de) .jobs .job{hyphens:auto}
+@media (max-width:380px){.jobs .job{font-size:14px;padding:10px 10px;gap:8px}.jobs .job-i .i{width:22px;height:22px}}
+@media (min-width:721px){.jump.jobs{grid-template-columns:repeat(3,minmax(0,1fr))}.jobs .job-urgent{grid-column:auto;font-size:15px}}
