@@ -1777,3 +1777,15 @@ details.rule[open] summary::before{content:"";transform:rotate(90deg)}
 /* The popup's icon stays white on its pink tile (an older rule made it dark red, which showed once emoji became drawn icons) */
 .alert-icon{color:#fff}
 #sos-msg{white-space:pre-line;overflow-wrap:anywhere}
+
+/* Safari: no flicker. WebKit repaints blurred layers late, so (1) the dim behind
+   pop-ups is plain colour, (2) pop-ups fade in from their first frame with no
+   scaling, (3) fixed glass bars get their own layer, (4) moving between pages
+   cross-fades instead of flashing blank. */
+@view-transition{navigation:auto}
+html{background:var(--bg)}
+.sos::backdrop,.alert-dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none}
+@keyframes dlgin{from{opacity:0}to{opacity:1}}
+.sos[open],.alert-dialog[open]{animation:dlgin .18s ease-out both}
+.appnav,.wizard-nav,.urgent{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
