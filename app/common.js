@@ -66,7 +66,7 @@ async function showStatus() {
   const newest = m.packs.map((p) => p.review_date).sort().at(-1);
   const sig = await verifySignature(m);
   const sigText = sig === true ? " · manifest signature verified" : sig === false ? " · WARNING: manifest signature did not verify" : "";
-  el.textContent = `Haq ${m.version} · ${m.packs.length} rule packs · rules last reviewed ${newest} · each pack checked so nobody can change it in secret${sigText}.`;
+  el.textContent = `Haq ${m.version} · ${m.packs.length} rule packs · rules last reviewed ${newest} · each pack checked against its published fingerprint${sigText}.`;
   if (sig === false) el.classList.add("error");
 }
 
