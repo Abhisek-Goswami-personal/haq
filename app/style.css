@@ -1763,8 +1763,7 @@ details.rule[open] summary::before{content:"";transform:rotate(90deg)}
 }
 @media (pointer:coarse){
   .appnav a{min-height:44px}
-  details:not(.mt-help):not(.mt-settings)>summary{min-height:44px;display:flex;align-items:center}
-  details.rule>summary{flex-wrap:wrap}
+  details:not(.mt-help):not(.mt-settings)>summary{min-height:44px}
   .stepper button,.stepper .dot{position:relative}
   .stepper button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
   /* phone numbers inside sentences: a bigger hit area, same look */
