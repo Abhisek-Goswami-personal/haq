@@ -1,6 +1,7 @@
 // "See how Haq works": an interactive walk-through on the home page, for all
 // three modules. It runs the real engines on real sample cases, so what it
 // shows is exactly what the module would show. Nothing is sent anywhere.
+import { icon } from "./icons.js";
 import { buildReport, tokensFor, whoText, matches, EXAMPLES } from "./report-engine.js";
 import { mapFor, regionsFor, clockItems, clockFor } from "./map-engine.js";
 import { matchSchemes } from "./benefits-engine.js";
@@ -11,7 +12,7 @@ import { addDictionary, t } from "./i18n.js";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const chips = (list, cls = "") => `<ul class="how-tags ${cls}">${list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
-const meter = '<p class="how-meter"><span aria-hidden="true">🔒</span> Sent to Haq while you did all this: <b>0 bytes</b>.</p>';
+const meter = `<p class="how-meter">${icon("lock")} Sent to Haq while you did all this: <b>0 bytes</b>.</p>`;
 
 // Two short sample notices for the privacy check demo.
 const NOTICES = [
@@ -168,7 +169,7 @@ function nextCase() {
 }
 
 function play() {
-  $("how-play").textContent = "⏸ Pause";
+  $("how-play").innerHTML = `${icon("pause")}<span>Pause</span>`;
   if (!auto || step === 3) show(0);
   clearInterval(timer);
   timer = setInterval(() => {
@@ -180,7 +181,7 @@ function play() {
 function stop() {
   clearInterval(timer);
   timer = null;
-  $("how-play").textContent = "▶ Play";
+  $("how-play").innerHTML = `${icon("play")}<span>Play</span>`;
 }
 
 function show(i) {

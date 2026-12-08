@@ -12,7 +12,7 @@ const PLATFORM_IDS = ["instagram", "facebook", "linkedin", "uber", "ola", "rapid
 const STEPS = ["Where", "What", "Who", "Details", "Proof", "Review"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const tel = (n) => `<a class="btn ghost small" href="tel:${esc(n)}">📞 Call ${esc(n)}</a>`;
+const tel = (n) => `<a class="btn ghost small" href="tel:${esc(n)}">${icon("phone")}Call ${esc(n)}</a>`;
 const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label || url)}</a>`;
 
 let pack, dir = null, platforms = {}, files = [], last = null, step = 1, coords = null, draft = null;
@@ -200,8 +200,8 @@ function renderAppMatch() {
   $("any-app-guide").hidden = platformId() !== "other" || Boolean(entry && entry.pack);
   const add = `<a href="${esc(ADD_APP)}" target="_blank" rel="noopener noreferrer">${t(entry ? "Ask for full steps for this app" : "Ask for this app to be added")}</a>`;
   let html = "";
-  if (entry && entry.pack) html = `✓ <span>${t("Haq has full steps for this app.")}</span>`;
-  else if (entry) html = `✓ <span>${t("Found in Haq's list of apps.")}</span> ${add}`;
+  if (entry && entry.pack) html = `${icon("check")}<span>${t("Haq has full steps for this app.")}</span>`;
+  else if (entry) html = `${icon("check")}<span>${t("Found in Haq's list of apps.")}</span> ${add}`;
   else if (show) {
     const paid = checked("paid")[0];
     const said = paid === "yes" ? "Got it: a paid service. Haq will show the app's grievance officer first, then the National Consumer Helpline."
@@ -404,7 +404,7 @@ let watchId = null, watchTimer = null, best = null;
 function setCoords(c, source) {
   coords = c;
   $("coords").innerHTML = c && c.method !== "gps"
-    ? `📍 ${c.lat.toFixed(6)}, ${c.lng.toFixed(6)} <span class="muted">(${esc(source)})</span> · ${link(mapsLink(c), "Open in Google Maps")}`
+    ? `${icon("pin")} ${c.lat.toFixed(6)}, ${c.lng.toFixed(6)} <span class="muted">(${esc(source)})</span> · ${link(mapsLink(c), "Open in Google Maps")}`
     : "";
   if (!c || c.method !== "gps") $("loc-record").hidden = true;
 }
@@ -435,7 +435,7 @@ async function renderRecord(c) {
   c.fingerprint = await sha256(new TextEncoder().encode(canonical));
   if (coords !== c) return;
   $("loc-record").innerHTML = `
-    <p class="lr-head"><span aria-hidden="true">🛰️</span> <strong>Location record</strong> <span class="pill soft">device GPS</span></p>
+    <p class="lr-head">${icon("pin")} <strong>Location record</strong> <span class="pill soft">device GPS</span></p>
     <dl>
       <dt>Position</dt><dd>${c.lat.toFixed(6)}, ${c.lng.toFixed(6)} · ${link(mapsLink(c), "Open in Google Maps")}</dd>
       <dt>Accuracy</dt><dd>about ${Math.round(c.accuracy)} m${c.altitude != null ? ` · altitude ${Math.round(c.altitude)} m` : ""}</dd>
@@ -613,7 +613,7 @@ function showAlert(kind) {
   const u = URGENT[kind];
   $("alert-body").innerHTML = `<p class="alert-icon" aria-hidden="true">${icon(kind === "in_danger" ? "siren" : "ambulance")}</p>
     <h2 id="alert-title">${u.title}</h2><p>${u.text}</p>
-    <div class="alert-calls">${u.calls.map(([n, l], i) => `<a class="btn ${i === 0 ? "primary big" : "ghost"}" href="tel:${n}">📞 ${l}: ${n}</a>`).join("")}</div>
+    <div class="alert-calls">${u.calls.map(([n, l], i) => `<a class="btn ${i === 0 ? "primary big" : "ghost"}" href="tel:${n}">${icon("phone")}${l}: ${n}</a>`).join("")}</div>
     <p class="muted small">${u.tip}</p>`;
   const d = $("alert-dialog");
   if (!d.open) d.showModal();
@@ -623,7 +623,7 @@ function updateUrgent() {
   const on = checked("q").filter((q) => URGENT[q]);
   const kinds = [...new Set(on.map((q) => (q === "serious_injury" ? "injury" : q)))];
   $("urgent").hidden = !kinds.length;
-  $("urgent").innerHTML = kinds.map((k) => `<p><strong>${k === "in_danger" ? "🚨" : "🚑"} ${URGENT[k].banner}</strong> ${URGENT[k].calls.slice(0, 2).map(([n]) => `<a href="tel:${n}">Call ${n}</a>`).join(" · ")}</p>`).join("");
+  $("urgent").innerHTML = kinds.map((k) => `<p><strong>${icon(k === "in_danger" ? "siren" : "ambulance")} ${URGENT[k].banner}</strong> ${URGENT[k].calls.slice(0, 2).map(([n]) => `<a href="tel:${n}">Call ${n}</a>`).join(" · ")}</p>`).join("");
 }
 
 function readMapsLink() {
@@ -723,7 +723,7 @@ $("files").addEventListener("change", async (e) => {
 function renderFiles() {
   $("file-count").textContent = files.length ? `${files.length} file${files.length > 1 ? "s" : ""} added` : "";
   $("file-list").innerHTML = files.map((f, i) => `
-    <li>${f.url ? `<img src="${f.url}" alt="">` : '<span class="ficon" aria-hidden="true">📄</span>'}
+    <li>${f.url ? `<img src="${f.url}" alt="">` : '<span class="ficon">${icon("file")}</span>'}
       <div><strong>${esc(f.name)}</strong> <span class="muted">${(f.size / 1024).toFixed(0)} KB · modified ${f.modified.toLocaleString()}</span>
       <br><code title="SHA-256 fingerprint">${f.sha256}</code></div>
       <button type="button" class="btn ghost small" data-remove="${i}" aria-label="Remove ${esc(f.name)}">Remove</button></li>`).join("");
@@ -801,12 +801,12 @@ const DRAFT_FOR = { platform_report: "platform", platform_grievance: "grievance"
 function actionsFor(r, dr) {
   const key = DRAFT_FOR[r.id];
   const draft = key ? dr[key] : null;
-  const copyBtn = draft ? `<button type="button" class="btn ghost small" data-copy="${key}">📋 Copy complaint</button>` : "";
+  const copyBtn = draft ? `<button type="button" class="btn ghost small" data-copy="${key}">${icon("copy")}Copy complaint</button>` : "";
   const btns = [];
   if (r.phone) btns.push(tel(r.phone));
-  if (r.action === "email" && r.email && draft) btns.push(`<a class="btn primary small" href="${esc(mailtoLink(r.email, draft))}">✉️ Open email, complaint filled in</a>`, copyBtn);
-  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>⬇️ Download FIR information (PDF)</button>`, copyBtn);
-  else if ((r.action === "portal" || r.action === "email") && r.url) btns.push(draft ? `<button type="button" class="btn primary small" data-copy-open="${key}" data-url="${esc(r.url)}">📋 Copy complaint and open the portal</button>` : `<a class="btn primary small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the official page</a>`);
+  if (r.action === "email" && r.email && draft) btns.push(`<a class="btn primary small" href="${esc(mailtoLink(r.email, draft))}">${icon("mail")}Open email, complaint filled in</a>`, copyBtn);
+  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>${icon("download")}Download FIR information (PDF)</button>`, copyBtn);
+  else if ((r.action === "portal" || r.action === "email") && r.url) btns.push(draft ? `<button type="button" class="btn primary small" data-copy-open="${key}" data-url="${esc(r.url)}">${icon("copy")}Copy complaint and open the portal</button>` : `<a class="btn primary small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the official page</a>`);
   else if (r.action === "info" && draft) btns.push(copyBtn);
   else if (r.action === "steps") { if (r.url) btns.push(`<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the platform</a>`); btns.push(copyBtn); }
   return btns.filter(Boolean).join(" ");
@@ -882,7 +882,7 @@ function render({ report, drafts: dr }) {
     <article class="pack"><h3>Your complaints</h3>
       ${Object.entries({ grievance: "To a grievance officer", authority: "For an online portal (cyber crime, NCW, consumer)", police: "To the police", platform: "To the platform" }).map(([k, label]) => `
         <details class="draft"><summary>${label}</summary><pre id="draft-${k}">${esc(dr[k].subject)}\n\n${esc(dr[k].body)}</pre>
-        <button type="button" class="btn ghost small" data-copy="${k}">📋 Copy</button></details>`).join("")}
+        <button type="button" class="btn ghost small" data-copy="${k}">${icon("copy")}Copy</button></details>`).join("")}
     </article>
     <article class="pack aid"><h3>Free legal help</h3>
       <p>${esc(aid.name)}: call <a href="tel:${esc(aid.phone)}">${esc(aid.phone)}</a> or ${link(aid.apply_url, "apply online")}. You may be eligible if you are one of:</p>
@@ -906,11 +906,11 @@ function render({ report, drafts: dr }) {
     regen();
   });
   const textOf = (k) => `${dr[k].subject}\n\n${dr[k].body}`;
-  const flash = (b, msg) => { const t = b.textContent; b.textContent = msg; setTimeout(() => (b.textContent = t), 1600); };
-  $("out").querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => { await copy(textOf(b.dataset.copy)); flash(b, "✓ Copied"); }));
+  const flash = (b, msg) => { const h = b.innerHTML; b.innerHTML = `${icon("check")}<span>${esc(msg)}</span>`; setTimeout(() => (b.innerHTML = h), 1600); };
+  $("out").querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => { await copy(textOf(b.dataset.copy)); flash(b, "Copied"); }));
   $("out").querySelectorAll("[data-copy-open]").forEach((b) => b.addEventListener("click", async () => {
     await copy(textOf(b.dataset.copyOpen));
-    flash(b, "✓ Copied: paste it in the portal");
+    flash(b, "Copied: paste it in the portal");
     window.open(b.dataset.url, "_blank", "noopener,noreferrer");
   }));
   $("out").querySelectorAll("[data-print-complaint]").forEach((b) => b.addEventListener("click", printComplaint));

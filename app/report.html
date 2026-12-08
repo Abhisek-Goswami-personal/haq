@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <p class="brand notranslate"><a href="./" class="home"><img class="mark" src="logo.svg" alt="" width="34" height="34"> Haq</a> <span class="tag" data-i18n="tag.report">Report · India</span></p>
-      <div class="topright"><a class="btn ghost small community" href="community.html" data-i18n="nav.community">💬 Community</a><div class="langbar" id="langbar"></div></div>
+      <div class="topright"><a class="btn ghost small community" href="community.html"><span data-icon="chat"></span><span data-i18n="nav.community">Community</span></a><div class="langbar" id="langbar"></div></div>
     </div>
     <h1 class="page-title" data-i18n="page.report.title">Report abuse or harassment</h1>
     <p class="lede"><span data-i18n="report.lede1">Turn what happened into proof and a clear route: the laws that may apply, where to go first, and complaints and a digital FIR ready to send.</span> <strong>Everything stays on this device.</strong> Nothing is sent anywhere, and closing the page clears it.</p>
@@ -55,7 +55,7 @@
   <button type="button" class="sos-card" id="sos-open">
     <span class="sos-ring" aria-hidden="true">SOS</span>
     <span class="sos-text"><b>Is it happening right now?</b><span>Someone is following you, or you're not safe. Get help in one tap.</span></span>
-    <span class="sos-go" aria-hidden="true">→</span>
+    <span class="sos-go" data-icon="next" aria-hidden="true"></span>
   </button>
   <div id="urgent" class="urgent" role="alert" hidden></div>
   <nav class="stepper" aria-label="Steps">
@@ -113,7 +113,7 @@
           <h3 class="sub">Where exactly? <span class="opt">optional</span></h3>
           <p class="muted">Your location stays on this device. It is only added to the complaints you choose to send.</p>
           <div class="loc-live">
-            <button type="button" class="btn primary" id="locate"><span aria-hidden="true">📍</span> <span id="locate-label">Use my live location</span></button>
+            <button type="button" class="btn primary" id="locate"><span data-icon="pin"></span> <span id="locate-label">Use my live location</span></button>
             <p class="muted small">Best if you are still where it happened. Haq records the position, how accurate it is and the exact time, which helps an investigation.</p>
             <div id="loc-meter" class="loc-meter" hidden><span class="loc-pulse" aria-hidden="true"></span><span id="locate-msg" aria-live="polite"></span></div>
           </div>
@@ -218,9 +218,9 @@
       </section>
 
       <div class="wizard-nav">
-        <button type="button" class="btn ghost" id="back">← Back</button>
+        <button type="button" class="btn ghost" id="back"><span data-icon="back"></span><span>Back</span></button>
         <button type="button" class="btn ghost quick" id="quick" data-i18n="report.quick" hidden>Just tell me where to go</button>
-        <button type="button" class="btn primary" id="next">Next →</button>
+        <button type="button" class="btn primary" id="next"><span>Next</span><span data-icon="next"></span></button>
         <button type="button" class="btn primary big" id="go" data-i18n="report.go" hidden>Show my route</button>
       </div>
       <p id="error" class="error" role="alert" hidden></p>

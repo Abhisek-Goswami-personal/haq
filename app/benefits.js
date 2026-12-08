@@ -220,7 +220,7 @@ function showResults(scroll = true) {
   const pr = readProfile();
   const sharpen = pr.age === undefined || !pr.work;
   $("out").innerHTML = `
-    ${sharpen ? `<p class="tip">💡 ${esc(tr("Tip: add your age and work status for a sharper list. Most schemes depend on them."))}</p>` : ""}
+    ${sharpen ? `<p class="tip">${icon("bulb")}${esc(tr("Tip: add your age and work status for a sharper list. Most schemes depend on them."))}</p>` : ""}
     ${r.likely.length ? `<h3 class="group"><span class="pill covered">${tr("You may be eligible")}</span></h3>${r.likely.map((x) => card(x.scheme)).join("")}` : ""}
     ${r.check.length ? `<h3 class="group"><span class="pill partly">${tr("Worth checking")}</span></h3>${r.check.map((x) => card(x.scheme, checkExtra(x))).join("")}` : ""}
     ${!r.likely.length && !r.check.length ? `<p>${tr("No central scheme in Haq's list matched your answers. State schemes may still fit.")}</p>` : ""}
