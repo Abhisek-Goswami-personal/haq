@@ -211,7 +211,14 @@ def validate_pack(pack: dict, name: str) -> list[str]:
                 elif f["type"] == "number" and not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals):
                     errors.append(f"{name} {sid}: '{f['id']}' needs a number")
     elif module == "awareness":
-        _need(pack, ("facts", "watch"), name, errors)
+        _need(pack, ("facts", "watch", "max_facts"), name, errors)
+        # One in, one out: a pack never holds more facts than its max_facts (decided in portfolio #62).
+        # Raising max_facts is a content decision, made in review, not a way around this check.
+        cap = pack.get("max_facts")
+        if cap is not None and (not isinstance(cap, int) or isinstance(cap, bool) or cap < 14):
+            errors.append(f"{name}: max_facts must be a whole number of at least 14")
+        elif cap is not None and len(pack.get("facts", [])) > cap:
+            errors.append(f"{name}: {len(pack['facts'])} facts, more than max_facts {cap}; retire one for each one you add")
         watched = set(pack.get("watch", []))
         for fact in pack.get("facts", []):
             if fact.get("source") and fact["source"] not in watched:

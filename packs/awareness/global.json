@@ -24,6 +24,7 @@
     "https://www.indiacode.nic.in/handle/123456789/22037",
     "https://www.sec.gov/newsroom/press-releases/2023-139"
   ],
+  "max_facts": 14,
   "facts": [
     {
       "id": "gdpr-72h",

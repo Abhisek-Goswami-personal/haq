@@ -12,6 +12,7 @@
     "date": "2026-12-05"
   },
   "note": "Short, plain facts about laws and privacy, each with a real-life example and its official source. Home shows one at a time and changes it twice a day by the clock, on the device.",
+  "max_facts": 35,
   "facts": [
     {
       "id": "zero-fir",
