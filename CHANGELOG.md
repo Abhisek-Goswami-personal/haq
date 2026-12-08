@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Report step bar, easier to use on phones.** Screen readers now hear each step's name on phones ("1 Where", not just "1") and which step is current, and each step number has a 44px-tall tap area on touch screens. It looks the same. In all six languages.
 - **Bank-fraud facts, accurate.** "Did you know?" no longer promises that everyone gets everything back: the titles say when the full refund applies (fraud that wasn't your fault, reported in time), and the 2027 fact says what happens if you were tricked into sharing an OTP or PIN.
 - **Breach report, faster in a crisis.** If you haven't said where your business is registered, the breach report asks right there: one tap on India, European Union, United Kingdom or United States shows your deadlines, with no scrolling. Each deadline now has **Draft the notice**: a notice in English with the facts authorities usually ask for (who you are, when you found out, what happened, who is affected, likely consequences, what you are doing), the law and its official source, and a **Copy** button. It is a starting point to adapt; where an authority has its own form or portal, Haq says to use that.
 - **For freelancers and sole traders:** under "Where is your business registered?", a line says what to pick if you are not registered: the country where you live and work.

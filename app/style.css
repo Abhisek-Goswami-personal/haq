@@ -211,7 +211,7 @@ a.btn{text-decoration:none;display:inline-block}
 @media (max-width:820px){
   .wizard-body{grid-template-columns:minmax(0,1fr)}
   .live{position:static;order:-1}
-  .stepper .lbl{display:none}
+  .stepper .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .summary dl div{grid-template-columns:1fr;gap:0}
 }
 @media print{
@@ -1673,3 +1673,10 @@ html,body{overflow-x:clip}
 .gloss{font-style:italic}
 /* The notice box is shorter on phones, so the next steps stay in reach. */
 @media (max-width:560px){#notice{min-height:9em;height:9em}}
+
+/* Report steps on phones: the step names are hidden from view but still read by screen readers
+   ("1 Where", not just "1"), and each step button gets a 44px-tall tap area on touch screens. */
+@media (pointer:coarse){
+  .stepper button{position:relative}
+  .stepper button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+}

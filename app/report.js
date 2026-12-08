@@ -292,7 +292,11 @@ function addFacts(facts) {
 function goTo(n, scroll = true) {
   step = Math.min(Math.max(n, 1), STEPS.length);
   document.querySelectorAll(".step").forEach((s) => { s.hidden = Number(s.dataset.step) !== step; });
-  document.querySelectorAll("#step-nav li").forEach((li, i) => { li.className = i + 1 === step ? "current" : i + 1 < step ? "done" : ""; });
+  document.querySelectorAll("#step-nav li").forEach((li, i) => {
+    li.className = i + 1 === step ? "current" : i + 1 < step ? "done" : "";
+    const b = li.querySelector("button");
+    if (i + 1 === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
   $("progress-bar").style.width = `${((step - 1) / (STEPS.length - 1)) * 100}%`;
   $("back").disabled = step === 1;
   $("next").hidden = step === STEPS.length;
