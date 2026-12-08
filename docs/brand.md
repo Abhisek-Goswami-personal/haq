@@ -8,7 +8,7 @@ order: 10
 
 The look of Haq in one place: the logo, colours, type, shapes and motion. The full documentation is at [abhisek-goswami.com/haq](https://abhisek-goswami.com/haq/). Use this page when you write about Haq, make a post about it, or build something that sits next to it.
 
-© 2026 Abhisek Goswami. The Haq name, logo and app design are protected by copyright, all rights reserved. You may show the logo unchanged to link to or talk about Haq. Please don't change it, use it for another product, or suggest that Haq endorses you. For anything else, ask first through [abhisek-goswami.com/#contact](https://abhisek-goswami.com/#contact). See the [imprint](https://abhisek-goswami.com/legal/).
+© 2026 Abhisek Goswami. The Haq name, logo, icons, illustrations and app design are protected by copyright, all rights reserved. You may show the logo unchanged to link to or talk about Haq. Please don't change it, use it for another product, or suggest that Haq endorses you. For anything else, ask first through [abhisek-goswami.com/#contact](https://abhisek-goswami.com/#contact). See the [imprint](https://abhisek-goswami.com/legal/).
 
 ## Logo
 

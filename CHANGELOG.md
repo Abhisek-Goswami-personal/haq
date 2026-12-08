@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Copyright names the icons.** The footer on every page (in all six languages), the brand guide and the licence now say that Haq's icons and illustrations, like its name, logo and design, are protected by copyright, all rights reserved. The licence has a new section on the name, logo, icons and design.
 - **Designed icons everywhere.** Emoji and text symbols used as icons (📞 💬 📋 ✉️ ⬇️ 🚑 🚨 💡 📍 ❓ ▶ ☀ ☾ ⚙ ✓ ← → ▸) are now Haq's own line icons: call, chat, copy, mail, download, ambulance, siren, tip, location, help, play and pause, sun and moon, settings, tick and arrows. They line up with the text and follow light and dark mode. Every button reads the same in all six languages; the tour's **Pause** button is now translated too (it showed in English before).
 - **Easier to tap on phones and iPads.** The language menu, the What's new close button, *Read the law*, the tour's full-screen button, the tour and module tabs, the Report step dots, every expandable header and phone numbers inside sentences now have a tap area of at least 44px. Nothing looks different.
 - **German home page fits small phones.** The intro was 3px wider than a 360px screen in German.
