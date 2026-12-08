@@ -578,34 +578,34 @@
       "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
       "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
       "en": {
-        "title": "Report bank fraud within 3 days to lose nothing",
-        "text": "If money leaves your account through a fraud that wasn't your fault, and you tell your bank within three working days, you can get the full amount back.",
+        "title": "Fraud that wasn't your fault? Tell your bank within 3 days",
+        "text": "If money leaves your account through a fraud that wasn't your fault, and you tell your bank within three working days, the bank must give you the full amount back. If you tell it later, you may have to bear part of the loss.",
         "example": "Got an SMS for a payment you never made? Call your bank at once, and call 1930 for cyber fraud."
       },
       "hi": {
-        "title": "बैंक धोखाधड़ी 3 दिन में बताएँ, नुकसान शून्य",
-        "text": "अगर ऐसी धोखाधड़ी से पैसा कटा जिसमें आपकी ग़लती नहीं थी, और आपने तीन कामकाजी दिन में बैंक को बताया, तो पूरी रक़म वापस मिल सकती है।",
+        "title": "ग़लती आपकी नहीं? 3 दिन में बैंक को बताएँ",
+        "text": "अगर ऐसी धोखाधड़ी से पैसा कटा जिसमें आपकी ग़लती नहीं थी, और आपने तीन कामकाजी दिन में बैंक को बताया, तो बैंक को पूरी रक़म लौटानी होगी। देर से बताने पर नुकसान का कुछ हिस्सा आपको उठाना पड़ सकता है।",
         "example": "ऐसे भुगतान का SMS आया जो आपने किया ही नहीं? तुरंत बैंक को कॉल करें, और साइबर ठगी के लिए 1930 पर कॉल करें।"
       },
       "bn": {
-        "title": "ব্যাংক প্রতারণা ৩ দিনে জানান, ক্ষতি শূন্য",
-        "text": "আপনার দোষ ছাড়াই প্রতারণায় টাকা কাটলে, আর তিন কাজের দিনের মধ্যে ব্যাংককে জানালে, পুরো টাকা ফেরত পেতে পারেন।",
+        "title": "দোষ আপনার নয়? ৩ দিনে ব্যাংককে জানান",
+        "text": "আপনার দোষ ছাড়াই প্রতারণায় টাকা কাটলে, আর তিন কাজের দিনের মধ্যে ব্যাংককে জানালে, ব্যাংককে পুরো টাকা ফেরত দিতে হবে। দেরিতে জানালে ক্ষতির কিছুটা আপনাকে বইতে হতে পারে।",
         "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর সাইবার প্রতারণার জন্য 1930-এ ফোন করুন।"
       },
       "until": "2026-12-31",
       "es": {
-        "title": "Denuncia el fraude bancario en 3 días para no perder nada",
-        "text": "Si sale dinero de tu cuenta por un fraude que no fue culpa tuya y avisas a tu banco en tres días hábiles, puedes recuperar todo el importe.",
+        "title": "¿Un fraude que no fue culpa tuya? Avisa a tu banco en 3 días",
+        "text": "Si sale dinero de tu cuenta por un fraude que no fue culpa tuya y avisas a tu banco en tres días hábiles, el banco debe devolverte todo el importe. Si avisas más tarde, puede que tengas que asumir parte de la pérdida.",
         "example": "¿Te llegó un SMS de un pago que nunca hiciste? Llama a tu banco enseguida, y al 1930 por fraude cibernético."
       },
       "fr": {
-        "title": "Signalez une fraude bancaire sous 3 jours pour ne rien perdre",
-        "text": "Si de l'argent quitte votre compte à cause d'une fraude dont vous n'êtes pas responsable, et que vous prévenez votre banque sous trois jours ouvrés, vous pouvez récupérer la totalité.",
+        "title": "Une fraude dont vous n'êtes pas responsable ? Prévenez votre banque sous 3 jours",
+        "text": "Si de l'argent quitte votre compte à cause d'une fraude dont vous n'êtes pas responsable, et que vous prévenez votre banque sous trois jours ouvrés, la banque doit vous rendre la totalité. Si vous prévenez plus tard, une partie de la perte peut rester à votre charge.",
         "example": "Un SMS pour un paiement que vous n'avez jamais fait ? Appelez votre banque tout de suite, et le 1930 pour la cyberfraude."
       },
       "de": {
-        "title": "Bankbetrug in 3 Tagen melden, um nichts zu verlieren",
-        "text": "Verlässt Geld dein Konto durch einen Betrug, an dem du keine Schuld hast, und meldest du es der Bank innerhalb von drei Werktagen, bekommst du den vollen Betrag zurück.",
+        "title": "Betrug ohne deine Schuld? Melde ihn der Bank in 3 Tagen",
+        "text": "Verlässt Geld dein Konto durch einen Betrug, an dem du keine Schuld hast, und meldest du es der Bank innerhalb von drei Werktagen, muss die Bank dir den vollen Betrag zurückgeben. Meldest du es später, musst du eventuell einen Teil des Verlusts selbst tragen.",
         "example": "SMS über eine Zahlung, die du nie gemacht hast? Ruf sofort deine Bank an, und bei Cyberbetrug die 1930."
       }
     },
@@ -651,33 +651,33 @@
       "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
       "from": "2027-01-01",
       "en": {
-        "title": "Report bank fraud within 5 days to lose nothing",
-        "text": "If money leaves your account through a breach that was neither your fault nor your bank's, and you report it within five calendar days, you get it all back. If your bank was at fault, you get it back whenever you report.",
+        "title": "Fraud that wasn't your fault? Report it within 5 days",
+        "text": "If money leaves your account through a breach that was neither your fault nor your bank's, and you report it within five calendar days, the bank must give it all back. If your bank was at fault, it must give it back whenever you report. If you were tricked into sharing an OTP or PIN, this full refund doesn't apply, but you may get up to ₹25,000 back.",
         "example": "Got an SMS for a payment you never made? Call your bank at once, and also report it on cybercrime.gov.in or by calling 1930."
       },
       "hi": {
-        "title": "बैंक धोखाधड़ी 5 दिन में बताएँ, नुकसान शून्य",
-        "text": "अगर ऐसी सेंधमारी से पैसा कटा जिसमें न आपकी ग़लती थी न बैंक की, और आपने पाँच दिन के अंदर शिकायत की, तो पूरी रक़म वापस मिलेगी। अगर ग़लती बैंक की थी, तो आप जब भी बताएँ, पैसा वापस मिलेगा।",
+        "title": "ग़लती आपकी नहीं? 5 दिन में शिकायत करें",
+        "text": "अगर ऐसी सेंधमारी से पैसा कटा जिसमें न आपकी ग़लती थी न बैंक की, और आपने पाँच दिन के अंदर शिकायत की, तो बैंक को पूरी रक़म लौटानी होगी। अगर ग़लती बैंक की थी, तो आप जब भी बताएँ, बैंक को पैसा लौटाना होगा। अगर किसी ने धोखे से आपका OTP या PIN ले लिया, तो पूरी रक़म का यह नियम लागू नहीं होता, पर ₹25,000 तक वापस मिल सकते हैं।",
         "example": "ऐसे भुगतान का SMS आया जो आपने किया ही नहीं? तुरंत बैंक को कॉल करें, और cybercrime.gov.in पर या 1930 पर कॉल करके भी शिकायत करें।"
       },
       "bn": {
-        "title": "ব্যাংক প্রতারণা ৫ দিনে জানান, ক্ষতি শূন্য",
-        "text": "যদি এমন কোনও ফাঁক দিয়ে টাকা কাটে যাতে আপনার দোষ নেই, ব্যাংকেরও নেই, আর পাঁচ দিনের মধ্যে অভিযোগ করেন, তাহলে পুরো টাকা ফেরত পাবেন। দোষ ব্যাংকের হলে, যখনই জানান, টাকা ফেরত পাবেন।",
+        "title": "দোষ আপনার নয়? ৫ দিনে অভিযোগ করুন",
+        "text": "যদি এমন কোনও ফাঁক দিয়ে টাকা কাটে যাতে আপনার দোষ নেই, ব্যাংকেরও নেই, আর পাঁচ দিনের মধ্যে অভিযোগ করেন, তাহলে ব্যাংককে পুরো টাকা ফেরত দিতে হবে। দোষ ব্যাংকের হলে, যখনই জানান, ব্যাংককে টাকা ফেরত দিতে হবে। কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে পুরো টাকা ফেরতের এই নিয়ম খাটে না, তবে ₹২৫,০০০ পর্যন্ত ফেরত পেতে পারেন।",
         "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর cybercrime.gov.in-এ বা 1930-এ ফোন করেও অভিযোগ জানান।"
       },
       "es": {
-        "title": "Denuncia el fraude bancario en 5 días para no perder nada",
-        "text": "Si sale dinero de tu cuenta por una brecha que no fue culpa tuya ni de tu banco y lo denuncias en cinco días naturales, lo recuperas todo. Si la culpa fue de tu banco, lo recuperas sea cuando sea que lo denuncies.",
+        "title": "¿Un fraude que no fue culpa tuya? Denúncialo en 5 días",
+        "text": "Si sale dinero de tu cuenta por una brecha que no fue culpa tuya ni de tu banco y lo denuncias en cinco días naturales, el banco debe devolvértelo todo. Si la culpa fue de tu banco, debe devolvértelo sea cuando sea que lo denuncies. Si te engañaron para compartir un OTP o PIN, esta devolución completa no se aplica, pero puedes recuperar hasta ₹25.000.",
         "example": "¿Te llegó un SMS de un pago que nunca hiciste? Llama a tu banco enseguida y denúncialo también en cybercrime.gov.in o llamando al 1930."
       },
       "fr": {
-        "title": "Signalez une fraude bancaire sous 5 jours pour ne rien perdre",
-        "text": "Si de l'argent quitte votre compte à cause d'une faille dont ni vous ni votre banque n'êtes responsables, et que vous le signalez sous cinq jours calendaires, vous récupérez tout. Si votre banque est en faute, vous récupérez tout quel que soit le moment du signalement.",
+        "title": "Une fraude dont vous n'êtes pas responsable ? Signalez-la sous 5 jours",
+        "text": "Si de l'argent quitte votre compte à cause d'une faille dont ni vous ni votre banque n'êtes responsables, et que vous la signalez sous cinq jours calendaires, la banque doit tout vous rendre. Si votre banque est en faute, elle doit vous rembourser quel que soit le moment du signalement. Si l'on vous a piégé pour obtenir un OTP ou un PIN, ce remboursement intégral ne s'applique pas, mais vous pouvez récupérer jusqu'à ₹25 000.",
         "example": "Un SMS pour un paiement que vous n'avez jamais fait ? Appelez votre banque tout de suite, et signalez-le aussi sur cybercrime.gov.in ou au 1930."
       },
       "de": {
-        "title": "Bankbetrug in 5 Tagen melden, um nichts zu verlieren",
-        "text": "Verlässt Geld dein Konto durch eine Sicherheitslücke, an der weder du noch deine Bank schuld seid, und meldest du es innerhalb von fünf Kalendertagen, bekommst du alles zurück. War deine Bank schuld, bekommst du es zurück, egal wann du meldest.",
+        "title": "Betrug ohne deine Schuld? Melde ihn in 5 Tagen",
+        "text": "Verlässt Geld dein Konto durch eine Sicherheitslücke, an der weder du noch deine Bank schuld seid, und meldest du es innerhalb von fünf Kalendertagen, muss die Bank dir alles zurückgeben. War deine Bank schuld, muss sie es zurückgeben, egal wann du meldest. Hat dich jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, gilt diese volle Erstattung nicht, aber du kannst bis zu ₹25.000 zurückbekommen.",
         "example": "SMS über eine Zahlung, die du nie gemacht hast? Ruf sofort deine Bank an und melde es auch auf cybercrime.gov.in oder unter 1930."
       }
     },
