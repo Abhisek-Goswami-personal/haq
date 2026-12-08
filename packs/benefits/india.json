@@ -253,7 +253,7 @@
         "first": "Call the helpline, or use the grievance section on the Maandhan portal.",
         "portal": "https://maandhan.in/",
         "phone": "14434",
-        "source": "https://www.india.gov.in/spotlight/pradhanmantri-shram-yogi-maan-dhan-pm-sym-pension-scheme-unorganised-workers"
+        "source": "https://labour.gov.in/pm-sym"
       }
     },
     {
@@ -543,7 +543,7 @@
       ],
       "grievance": {
         "first": "Call or email the NSP helpdesk (8 am to 8 pm). For verification or payment problems, write to the grievance officer of the ministry that runs your scholarship.",
-        "portal": "https://scholarships.gov.in/public/nodalOfficersList/grievance_redressal_officer.pdf",
+        "portal": "https://scholarships.gov.in/public/Officers",
         "phone": "01206619540",
         "email": "helpdesk@nsp.gov.in",
         "source": "https://scholarships.gov.in/terms-conditions"
@@ -704,7 +704,7 @@
     "https://transgender.dosje.gov.in/",
     "https://eshram.gov.in/grievance",
     "https://gms.eshram.gov.in/",
-    "https://www.india.gov.in/spotlight/pradhanmantri-shram-yogi-maan-dhan-pm-sym-pension-scheme-unorganised-workers",
+    "https://labour.gov.in/pm-sym",
     "https://pfrda.org.in/web/pfrda/compliance/grievance",
     "https://www.npscra.proteantech.in/nps-grievances-sg.php",
     "https://centralbank.bank.in/en/customer_care",

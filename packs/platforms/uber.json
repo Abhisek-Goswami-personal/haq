@@ -24,7 +24,7 @@
     },
     {
       "title": "Uber Help",
-      "url": "https://help.uber.com/"
+      "url": "https://help.uber.com/riders"
     },
     {
       "title": "Uber India: mandatory disclosures (safety helpline, registered address)",
@@ -66,12 +66,12 @@
       "You can also report through help.uber.com.",
       "Save the ticket number Uber gives you."
     ],
-    "url": "https://help.uber.com/"
+    "url": "https://help.uber.com/riders"
   },
   "grievance": {
     "text": "Email Uber India's grievance redressal office with your ticket number and evidence pack.",
     "email": "grievanceredressaloffice@uber.com",
-    "url": "https://help.uber.com/"
+    "url": "https://help.uber.com/riders"
   },
   "services": {
     "rides": {
@@ -80,13 +80,13 @@
       "safety_line": "+918800688666",
       "support": {
         "text": "Uber support: in the app go to Help, pick the trip and report the issue, or use help.uber.com. During a trip, the shield icon opens the 24x7 safety helpline.",
-        "url": "https://help.uber.com/"
+        "url": "https://help.uber.com/riders"
       },
       "grievance": {
         "text": "If support closes your report without action, email Uber India's grievance redressal office with your registered phone number, trip details, support ticket number and evidence pack.",
         "email": "grievanceredressaloffice@uber.com",
         "email_note": "This address is published by consumer complaint sites, not on uber.com. If it bounces, ask Uber support for the current grievance officer's contact.",
-        "url": "https://help.uber.com/"
+        "url": "https://help.uber.com/riders"
       }
     },
     "driver": {
@@ -99,13 +99,13 @@
           "Save the order or job ID, the name shown in the app, chats and call logs, and note the ticket number.",
           "If you have a hub, store or team lead, tell them too and ask them to note it in writing."
         ],
-        "url": "https://help.uber.com/"
+        "url": "https://help.uber.com/riders"
       },
       "grievance": {
         "text": "If partner support does not act, write to Uber's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
         "email": "grievanceredressaloffice@uber.com",
         "email_note": "This address is published by consumer complaint sites, not on uber.com. If it bounces, ask Uber support for the current grievance officer's contact.",
-        "url": "https://help.uber.com/"
+        "url": "https://help.uber.com/riders"
       }
     },
     "eats": {

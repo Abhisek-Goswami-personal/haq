@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Emergency message in your language.** The message Haq prepares for someone you trust ("I need help…") now follows the language you picked (Hindi, Bengali, Spanish, French, German; English as before). The map link sits on its own line so it always opens.
+- **Three official links updated.** PM-SYM now points to the Ministry of Labour's page, the scholarships grievance list to the National Scholarship Portal's officers page, and Uber support to Uber's rider help centre. The old addresses had stopped working.
 - **Pages open about 2.5× faster on phones.** Every page used to download all five language dictionaries (about 1 MB) before showing anything, even in English. Now a page downloads only the language you use; switching language fetches just that one. On a typical mobile connection the Report page went from about 7.3 to 2.9 seconds. Every language is still saved for offline use after the first visit.
 - **Welcome logo never cut off.** On shorter phones the welcome screen slid under the red "In danger right now?" bar, so the top of the Haq logo was hidden. It now starts below the bar and scrolls when needed.
 - **Clearer emergency pop-ups.** The siren in the "Get safe first" pop-up is white on its pink tile again (it had turned dark red), and every call button shows a phone handset.

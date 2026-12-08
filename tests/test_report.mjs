@@ -266,6 +266,23 @@ test("a man gets no women-only laws; a group with women or children gets theirs"
 });
 
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll report tests passed.");
+// SOS message follows the chosen language; the link stays on its own line.
+{
+  const { sosMessage } = await import("../app/report-engine.js");
+  const assert = (await import("node:assert/strict")).default;
+  const c = { lat: 22.5726, lng: 88.3639, accuracy: 12, capturedAt: "2026-12-08T10:00:00Z" };
+  for (const lang of ["hi", "bn", "es", "fr", "de"]) {
+    const m = sosMessage(c, "Asha", lang);
+    assert.ok(m.startsWith("Asha, "), lang);
+    assert.ok(m.includes("\nhttps://maps.google.com/?q=22.572600,88.363900\n"), lang);
+    assert.ok(m.includes("112"), lang);
+    assert.ok(!m.includes("I need help"), lang);
+    assert.ok(sosMessage(null, "", lang).includes("112"), lang);
+  }
+  assert.ok(sosMessage(c, "", "en").startsWith("I need help."));
+  console.log("ok - SOS message in every language");
+}
+
 process.exit(failed ? 1 : 0);
 
 // Location record text used in complaints and the evidence pack

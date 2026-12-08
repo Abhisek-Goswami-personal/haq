@@ -1776,3 +1776,4 @@ details.rule[open] summary::before{content:"";transform:rotate(90deg)}
 @media (max-width:400px){.welcome,html.welcoming #welcome{--em-h:84px}}
 /* The popup's icon stays white on its pink tile (an older rule made it dark red, which showed once emoji became drawn icons) */
 .alert-icon{color:#fff}
+#sos-msg{white-space:pre-line;overflow-wrap:anywhere}
