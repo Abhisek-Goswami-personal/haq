@@ -93,8 +93,10 @@ async function init() {
 // the page, never guessed, and kept on this device. A sample business from a
 // link shows instead for this visit, without replacing the person's own.
 const REG = "haq.reg";
+// Only known country codes are ever kept or shown.
+const known = (c) => c === "EU" || COUNTRIES.includes(c);
 const reg = {
-  own() { try { return (JSON.parse(localStorage.getItem(REG) || "[]") || []).filter((c) => c === "EU" || COUNTRIES.includes(c)); } catch { return []; } },
+  own() { try { return (JSON.parse(localStorage.getItem(REG) || "[]") || []).filter(known); } catch { return []; } },
   save(v) { try { localStorage.setItem(REG, JSON.stringify(v)); } catch { /* private mode: kept for this visit */ } mem = v; },
 };
 let mem = null, sample = null, open = false;
@@ -130,6 +132,7 @@ function initReg() {
   regApplied(true);
 }
 function setReg(list) {
+  list = list.filter(known);
   reg.save(list);
   regRender();
   regApplied(true);
@@ -137,11 +140,11 @@ function setReg(list) {
 // Draws the question, the chosen countries and the "Registered in" line.
 function regRender() {
   const list = countries(), lang = document.documentElement.lang || "en";
-  const sel = $("reg-sel"), opt = (c) => `<option value="${c}"${list.includes(c) ? " disabled" : ""}>${esc(country(c))}</option>`;
+  const sel = $("reg-sel"), opt = (c) => `<option value="${esc(c)}"${list.includes(c) ? " disabled" : ""}>${esc(country(c))}</option>`;
   const cmp = (a, b) => { try { return country(a).localeCompare(country(b), lang); } catch { return country(a).localeCompare(country(b)); } };
   const eu = [...EU_STATES].sort(cmp);
   sel.innerHTML = `<option value="">${esc(t("Choose a country…"))}</option>${["IN", "GB", "US"].map(opt).join("")}<optgroup label="${esc(t("European Union", pack.i18n))}">${eu.map(opt).join("")}</optgroup>`;
-  $("reg-list").innerHTML = list.map((c) => `<li><span class="notranslate">${esc(country(c))}</span><button type="button" data-del="${c}"><span aria-hidden="true">×</span><span class="sr">${esc(t("Remove"))} ${esc(country(c))}</span></button></li>`).join("");
+  $("reg-list").innerHTML = list.map((c) => `<li><span class="notranslate">${esc(country(c))}</span><button type="button" data-del="${esc(c)}"><span aria-hidden="true">×</span><span class="sr">${esc(t("Remove"))} ${esc(country(c))}</span></button></li>`).join("");
   $("reg-ok").disabled = !list.length;
   const show = !open && list.length;
   $("reg-pick").hidden = !!show;
@@ -274,7 +277,7 @@ function clock() {
     // In a hurry: one tap here sets where the business is registered, no scrolling.
     const quick = [["IN", country("IN")], ["EU", t("European Union", pack.i18n)], ["GB", country("GB")], ["US", country("US")]];
     $("m-clock-for").innerHTML = `<span class="ck-q">${esc(t("Where is your business registered? Tap one to see your deadlines now:"))}</span>
-      <span class="ck-quick">${quick.map(([c, l]) => `<button type="button" class="btn ghost small" data-quick="${c}"><span class="notranslate">${esc(l)}</span></button>`).join("")}</span>
+      <span class="ck-quick">${quick.map(([c, l]) => `<button type="button" class="btn ghost small" data-quick="${esc(c)}"><span class="notranslate">${esc(l)}</span></button>`).join("")}</span>
       <a href="#reg" data-reg>${esc(t("Several, or another EU state"))}</a>`;
     box.innerHTML = ""; return;
   }
