@@ -332,6 +332,7 @@ export default {
   "report.quick.note": "Schneller Weg: Du hast die übrigen Fragen übersprungen, deshalb fehlen in den Beschwerden Angaben. Bevor du sie sendest, ergänze über „Antworten bearbeiten“ Datum, Ort und Beweise."
   },
   text: {
+  "(added by you)": "(von dir hinzugefügt)",
   "Loaded the sample notice for a fictional app": "Beispielerklärung einer erfundenen App geladen",
   "Paste a privacy notice or open a file first.": "Füge zuerst eine Datenschutzerklärung ein oder öffne eine Datei.",
   "Choose at least one law.": "Wähle mindestens ein Gesetz.",

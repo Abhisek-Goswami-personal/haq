@@ -332,6 +332,7 @@ export default {
   "report.quick.note": "Parcours rapide : vous avez passé les autres questions, donc il manque des détails dans les plaintes. Avant de les envoyer, utilisez « Modifier les réponses » pour ajouter la date, le lieu et les preuves."
   },
   text: {
+  "(added by you)": "(ajoutée par vous)",
   "Loaded the sample notice for a fictional app": "Politique d'exemple d'une appli fictive chargée",
   "Paste a privacy notice or open a file first.": "Collez d'abord une politique de confidentialité ou ouvrez un fichier.",
   "Choose at least one law.": "Choisissez au moins une loi.",

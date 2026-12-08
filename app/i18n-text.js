@@ -7,6 +7,7 @@ import DE from "./i18n-de.js";
 
 export const TEXT = {
  "hi": {
+  "(added by you)": "(आपने जोड़ा)",
   "Loaded the sample notice for a fictional app": "एक काल्पनिक ऐप का नमूना नोटिस लोड हो गया",
   "Paste a privacy notice or open a file first.": "पहले कोई प्राइवेसी नोटिस चिपकाएँ या फ़ाइल खोलें।",
   "Choose at least one law.": "कम से कम एक क़ानून चुनें।",
@@ -994,6 +995,7 @@ export const TEXT = {
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "पक्का नहीं पता, कोई बात नहीं। हक़ सामान्य रास्ता दिखाएगा, और आप कभी भी अपना जवाब बदल सकते हैं।"
  },
  "bn": {
+  "(added by you)": "(আপনি যোগ করেছেন)",
   "Loaded the sample notice for a fictional app": "একটি কাল্পনিক অ্যাপের নমুনা নোটিস লোড হয়েছে",
   "Paste a privacy notice or open a file first.": "আগে একটি প্রাইভেসি নোটিস পেস্ট করুন বা ফাইল খুলুন।",
   "Choose at least one law.": "অন্তত একটি আইন বেছে নিন।",

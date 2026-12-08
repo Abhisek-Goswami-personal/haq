@@ -332,6 +332,7 @@ export default {
   "report.quick.note": "Ruta rápida: te saltaste el resto de preguntas, así que a las quejas les faltan datos. Antes de enviarlas, usa \"Editar respuestas\" para añadir la fecha, el lugar y las pruebas."
   },
   text: {
+  "(added by you)": "(añadida por ti)",
   "Loaded the sample notice for a fictional app": "Se cargó el aviso de ejemplo de una app ficticia",
   "Paste a privacy notice or open a file first.": "Primero pega un aviso de privacidad o abre un archivo.",
   "Choose at least one law.": "Elige al menos una ley.",
