@@ -1708,8 +1708,8 @@ html,body{overflow-x:clip}
 .btn{transition:transform .35s var(--spring),background-color .2s,box-shadow .2s,opacity .2s}
 .btn:active:not(:disabled){transform:scale(.96)}
 .launch{box-shadow:var(--glass-edge),var(--shadow)!important}
-/* Nothing that opens or runs SOS gets a spring */
-.sos .btn,.sos-link,.sos-card,.sos-call,.sos-go{transition:transform .18s var(--ease),background-color .2s,box-shadow .2s,opacity .2s}
+/* Nothing that opens or runs SOS gets a spring: its buttons keep exactly the timing they had */
+.sos .btn{transition:opacity .15s,box-shadow .2s,transform .15s var(--ease),background-color .2s}
 .sos .btn:active:not(:disabled){transform:scale(.97)}
 /* Fallbacks: no blur support, reduced transparency, more contrast, reduced motion */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
