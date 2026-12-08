@@ -52,6 +52,7 @@ $("run").addEventListener("click", async () => {
     render();
     $("results").hidden = false;
     $("step3").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("step3").focus({ preventScroll: true });
   } catch (e) {
     showError(e.message + " If you opened this file directly, run it from a local server (see the README).");
   }

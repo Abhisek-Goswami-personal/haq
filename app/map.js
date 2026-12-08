@@ -265,7 +265,7 @@ function run(scroll) {
   count();
   clock();
   $("m-results").hidden = false;
-  if (scroll) $("m-res-h").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) { $("m-res-h").scrollIntoView({ behavior: "smooth", block: "start" }); $("m-res-h").focus({ preventScroll: true }); }
 }
 
 function clock() {

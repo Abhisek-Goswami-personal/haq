@@ -19,8 +19,13 @@ def plain(s: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 
+# Only the questions under "Questions about this page" (details.faq-q) count; other boxes on
+# the page, such as "How were these sample cases chosen?" or the SOS message preview, don't.
+FAQ = re.compile(r'<details class="faq-q"[^>]*>\s*<summary[^>]*>((?:(?!</summary>).)*)</summary>\s*<p[^>]*>((?:(?!</p>).)*)</p>', re.S)
+
+
 def pairs(page: str):
-    return [(plain(q), plain(a)) for q, a in re.findall(r"<summary[^>]*>(.*?)</summary><p[^>]*>(.*?)</p>", page, re.S)]
+    return [(q, a) for q, a in ((plain(q), plain(a)) for q, a in FAQ.findall(page)) if q and a]
 
 
 def block(page: str) -> str:
