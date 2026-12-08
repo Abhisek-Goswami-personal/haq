@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- "Did you know?" bank-fraud facts no longer promise that everyone gets everything back: the titles now say when the full refund applies (fraud that wasn't your fault, reported in time), and the 2027 fact says what happens if you were tricked into sharing an OTP or PIN. All six languages.
 
 - **Breach report, faster in a crisis.** If you haven't said where your business is registered, the breach report asks right there: one tap on India, European Union, United Kingdom or United States shows your deadlines, with no scrolling. Each deadline now has **Draft the notice**: a notice in English with the facts authorities usually ask for (who you are, when you found out, what happened, who is affected, likely consequences, what you are doing), the law and its official source, and a **Copy** button. It is a starting point to adapt; where an authority has its own form or portal, Haq says to use that.
 - **For freelancers and sole traders:** under "Where is your business registered?", a line says what to pick if you are not registered: the country where you live and work.
