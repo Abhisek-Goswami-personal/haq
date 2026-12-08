@@ -228,7 +228,7 @@ function showResults(scroll = true) {
     ${r.no.length ? `<details class="pack"><summary>${tr("Not a match")} (${r.no.length})</summary><ul>${r.no.map((x) => `<li><strong>${esc(tr(x.scheme.name))}:</strong> ${esc(tr(x.why))}</li>`).join("")}</ul></details>` : ""}`;
   $("result").hidden = false;
   markDocs();
-  if (scroll) $("r-title").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) { $("r-title").scrollIntoView({ behavior: "smooth", block: "start" }); $("r-title").focus({ preventScroll: true }); }
 }
 
 init();

@@ -26,8 +26,13 @@ $("file").addEventListener("change", async (e) => {
 });
 
 $("sample").addEventListener("click", async () => {
-  const res = await fetch("../examples/sample-privacy-notice.md");
-  $("notice").value = await res.text();
+  let text = "";
+  try {
+    const res = await fetch("../examples/sample-privacy-notice.md");
+    if (res.ok) text = await res.text();
+  } catch { /* offline and not cached yet */ }
+  if (!text || /^\s*<!doctype/i.test(text)) return showError("The sample notice isn't available offline yet. Connect once and try again.");
+  $("notice").value = text;
   sourceName = "sample-privacy-notice.md";
   $("filename").textContent = "Loaded the sample notice for a fictional app";
 });
@@ -47,6 +52,7 @@ $("run").addEventListener("click", async () => {
     render();
     $("results").hidden = false;
     $("step3").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("step3").focus({ preventScroll: true });
   } catch (e) {
     showError(e.message + " If you opened this file directly, run it from a local server (see the README).");
   }

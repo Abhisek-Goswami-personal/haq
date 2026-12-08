@@ -45,5 +45,9 @@ for (const f of readdirSync(app).filter((f) => f.endsWith(".html"))) {
     for (const lang of Object.keys(text)) check(text[lang][en.trim()], `${f}: ${lang} has no text for ${attr} "${en}"`);
   }
 }
+// Messages the Compliance page writes itself (sample loaded, errors) are shown in every language.
+for (const [, en] of readFileSync(app + "compliance.js", "utf8").matchAll(/(?:showError\(|textContent = )"([^"]+)"/g)) {
+  for (const lang of Object.keys(text)) check(text[lang][en], `compliance.js: ${lang} has no text for "${en}"`);
+}
 assert.equal(failures, 0, `${failures} translation problem(s)`);
 console.log(`i18n ok: ${ref.length} labels and ${most} texts in 5 languages`);

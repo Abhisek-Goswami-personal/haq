@@ -792,6 +792,7 @@ function showRoute(quick) {
   $("form").hidden = true;
   $("result").hidden = false;
   $("r-title").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("r-title").focus({ preventScroll: true }); // screen readers hear "Your route"; Tab continues from here
 }
 
 // Which draft goes with which route, and how it is sent.

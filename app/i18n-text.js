@@ -7,6 +7,11 @@ import DE from "./i18n-de.js";
 
 export const TEXT = {
  "hi": {
+  "(added by you)": "(आपने जोड़ा)",
+  "Loaded the sample notice for a fictional app": "एक काल्पनिक ऐप का नमूना नोटिस लोड हो गया",
+  "Paste a privacy notice or open a file first.": "पहले कोई प्राइवेसी नोटिस चिपकाएँ या फ़ाइल खोलें।",
+  "Choose at least one law.": "कम से कम एक क़ानून चुनें।",
+  "The sample notice isn't available offline yet. Connect once and try again.": "नमूना नोटिस अभी ऑफ़लाइन उपलब्ध नहीं है। एक बार इंटरनेट से जुड़ें और फिर कोशिश करें।",
   "Not registered, or work for yourself? Pick the country where you live and work.": "रजिस्टर्ड नहीं हैं या खुद का काम करते हैं? वह देश चुनें जहाँ आप रहते और काम करते हैं।",
   "Where is your business registered? Tap one to see your deadlines now:": "आपका व्यवसाय कहाँ रजिस्टर्ड है? अपनी समय-सीमाएँ अभी देखने के लिए एक चुनें:",
   "Several, or another EU state": "कई देश, या EU का कोई और देश",
@@ -990,6 +995,11 @@ export const TEXT = {
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "पक्का नहीं पता, कोई बात नहीं। हक़ सामान्य रास्ता दिखाएगा, और आप कभी भी अपना जवाब बदल सकते हैं।"
  },
  "bn": {
+  "(added by you)": "(আপনি যোগ করেছেন)",
+  "Loaded the sample notice for a fictional app": "একটি কাল্পনিক অ্যাপের নমুনা নোটিস লোড হয়েছে",
+  "Paste a privacy notice or open a file first.": "আগে একটি প্রাইভেসি নোটিস পেস্ট করুন বা ফাইল খুলুন।",
+  "Choose at least one law.": "অন্তত একটি আইন বেছে নিন।",
+  "The sample notice isn't available offline yet. Connect once and try again.": "নমুনা নোটিস এখনও অফলাইনে পাওয়া যাচ্ছে না। একবার ইন্টারনেটে যুক্ত হয়ে আবার চেষ্টা করুন।",
   "Not registered, or work for yourself? Pick the country where you live and work.": "রেজিস্টার্ড নয় বা নিজের কাজ করেন? যে দেশে থাকেন ও কাজ করেন, সেটি বেছে নিন।",
   "Where is your business registered? Tap one to see your deadlines now:": "আপনার ব্যবসা কোথায় রেজিস্টার্ড? এখনই সময়সীমা দেখতে একটি বাছুন:",
   "Several, or another EU state": "একাধিক দেশ, বা EU-র অন্য দেশ",

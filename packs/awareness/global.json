@@ -24,11 +24,14 @@
     "https://www.indiacode.nic.in/handle/123456789/22037",
     "https://www.sec.gov/newsroom/press-releases/2023-139"
   ],
+  "max_facts": 14,
   "facts": [
     {
       "id": "gdpr-72h",
       "law": "GDPR (EU), Article 33",
       "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "A data breach in the EU must be reported within 72 hours",
         "text": "If a company loses or leaks personal data of people in the EU, it must tell its data protection authority within 72 hours of finding out, unless the breach is unlikely to put anyone at risk.",
@@ -64,6 +67,8 @@
       "id": "gdpr-access",
       "law": "GDPR (EU), Articles 12 and 15",
       "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Anyone can ask a company for a copy of their data",
         "text": "People in the EU can ask a company what personal data it holds about them and get a copy. The company must answer within one month, and usually for free.",
@@ -99,6 +104,8 @@
       "id": "gdpr-reach",
       "law": "GDPR (EU), Article 3(2)",
       "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Europe's privacy law can apply outside Europe",
         "text": "The GDPR can apply to a company anywhere in the world if it offers goods or services to people in the EU, or tracks what they do there.",
@@ -134,6 +141,8 @@
       "id": "gdpr-fines",
       "law": "GDPR (EU), Article 83",
       "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "GDPR fines can reach 4% of worldwide turnover",
         "text": "For the most serious breaches of the GDPR, a company can be fined up to €20 million or 4% of its total worldwide yearly turnover, whichever is higher.",
@@ -169,6 +178,8 @@
       "id": "ai-act-bans",
       "law": "EU AI Act, Article 5",
       "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Some uses of AI are banned in the EU",
         "text": "Since 2 February 2025, the EU bans AI for social scoring, AI that manipulates people in harmful ways, and AI that reads emotions at work or in schools, except for medical or safety reasons.",
@@ -204,6 +215,8 @@
       "id": "ai-literacy",
       "law": "EU AI Act, Article 4",
       "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Staff who use AI at work need some AI training",
         "text": "Since 2 February 2025, companies that make or use AI systems in the EU must make sure their staff know enough about AI to use it sensibly.",
@@ -239,6 +252,8 @@
       "id": "nis2-24h",
       "law": "NIS2 Directive (EU), Article 23",
       "source": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Serious cyber attacks: first warning within 24 hours",
         "text": "Important organisations in the EU, such as hospitals, energy firms and cloud providers, must send an early warning within 24 hours of a significant incident, and a fuller report within 72 hours.",
@@ -274,6 +289,8 @@
       "id": "cra-24h",
       "law": "Cyber Resilience Act (EU), Article 14",
       "source": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Makers must report exploited security flaws within 24 hours",
         "text": "Since 11 September 2026, makers of apps, software and smart devices sold in the EU must give an early warning within 24 hours when they learn that attackers are using a flaw in their product.",
@@ -309,6 +326,8 @@
       "id": "uk-ico-72h",
       "law": "UK GDPR, Article 33",
       "source": "https://ico.org.uk/for-organisations/",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "In the UK, report a data breach to the ICO within 72 hours",
         "text": "If a personal data breach could put people at risk, a company must report it to the Information Commissioner's Office within 72 hours of finding out.",
@@ -344,6 +363,8 @@
       "id": "hipaa-60",
       "law": "HIPAA Breach Notification Rule (US)",
       "source": "https://www.hhs.gov/hipaa/index.html",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "US health data breaches: tell patients within 60 days",
         "text": "When patients' health information is breached, US health plans, providers and their business associates must tell each person without unreasonable delay, and no later than 60 days after finding out.",
@@ -379,6 +400,8 @@
       "id": "ccpa-optout",
       "law": "California Consumer Privacy Act (US)",
       "source": "https://oag.ca.gov/privacy/ccpa",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Californians can stop companies selling their data",
         "text": "People in California can tell businesses covered by the law not to sell or share their personal information, and to delete it. Covered websites show a link for this.",
@@ -414,6 +437,8 @@
       "id": "sec-4days",
       "law": "SEC cybersecurity disclosure rules (US)",
       "source": "https://www.sec.gov/newsroom/press-releases/2023-139",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "US-listed companies disclose serious cyber incidents in 4 business days",
         "text": "A company listed in the US must publicly disclose a cyber incident within four business days of deciding that it is material to investors.",
@@ -449,6 +474,8 @@
       "id": "coppa-13",
       "law": "Children's Online Privacy Protection Act (US)",
       "source": "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Apps for children under 13 need a parent's consent first",
         "text": "In the US, a website or app aimed at children under 13 must get a parent's verifiable consent before collecting a child's personal information.",
@@ -484,6 +511,8 @@
       "id": "dpdp-outsourcing",
       "law": "DPDP Act 2023 (India), Section 17(1)(d)",
       "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "checked_on": "2026-12-06",
+      "recheck_by": "2027-06-04",
       "en": {
         "title": "Indian firms serving clients abroad: most of DPDP steps aside",
         "text": "When a company in India handles data of people outside India under a contract with someone outside India, most of India's data protection law does not apply to that data. It must still keep the data safe.",

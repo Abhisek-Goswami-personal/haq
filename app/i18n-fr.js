@@ -332,6 +332,11 @@ export default {
   "report.quick.note": "Parcours rapide : vous avez passé les autres questions, donc il manque des détails dans les plaintes. Avant de les envoyer, utilisez « Modifier les réponses » pour ajouter la date, le lieu et les preuves."
   },
   text: {
+  "(added by you)": "(ajoutée par vous)",
+  "Loaded the sample notice for a fictional app": "Politique d'exemple d'une appli fictive chargée",
+  "Paste a privacy notice or open a file first.": "Collez d'abord une politique de confidentialité ou ouvrez un fichier.",
+  "Choose at least one law.": "Choisissez au moins une loi.",
+  "The sample notice isn't available offline yet. Connect once and try again.": "La politique d'exemple n'est pas encore disponible hors ligne. Connectez-vous une fois, puis réessayez.",
   "Not registered, or work for yourself? Pick the country where you live and work.": "Pas immatriculé, ou indépendant ? Choisissez le pays où vous vivez et travaillez.",
   "Where is your business registered? Tap one to see your deadlines now:": "Où votre entreprise est-elle immatriculée ? Touchez un pays pour voir vos délais tout de suite :",
   "Several, or another EU state": "Plusieurs, ou un autre pays de l'UE",

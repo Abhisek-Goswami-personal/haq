@@ -12,11 +12,14 @@
     "date": "2026-12-05"
   },
   "note": "Short, plain facts about laws and privacy, each with a real-life example and its official source. Home shows one at a time and changes it twice a day by the clock, on the device.",
+  "max_facts": 35,
   "facts": [
     {
       "id": "zero-fir",
       "law": "BNSS 2023, Section 173(1)",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Any police station must take your complaint",
         "text": "You can report a crime at any police station in India, even if it happened somewhere else. This is called a Zero FIR. The police then send it to the right station.",
@@ -52,6 +55,8 @@
       "id": "free-fir",
       "law": "BNSS 2023, Section 173(2)",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Your FIR copy is free",
         "text": "When the police write down your complaint as an FIR, they must give you a copy free of cost.",
@@ -87,6 +92,8 @@
       "id": "efir",
       "law": "BNSS 2023, Section 173(1)(ii)",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Complained online? Sign within 3 days",
         "text": "You can give information to the police electronically, but you must go and sign it within three days for it to be taken on record.",
@@ -122,6 +129,8 @@
       "id": "police-refuse",
       "law": "BNSS 2023, Section 173(4)",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Police won't write your complaint? Go to the SP",
         "text": "If a police station refuses to register your complaint, you can send it in writing by post to the Superintendent of Police. If that doesn't work, you can go to a magistrate.",
@@ -157,6 +166,8 @@
       "id": "woman-officer",
       "law": "BNSS 2023, Section 173(1), proviso",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "A woman officer should record it",
         "text": "When a woman reports a sexual offence, the information should be recorded by a woman police officer.",
@@ -192,6 +203,8 @@
       "id": "free-treatment",
       "law": "BNSS 2023, Section 397",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Free treatment for survivors, at any hospital",
         "text": "Every hospital, government or private, must give free first aid and treatment to survivors of rape, acid attack and sexual offences against children.",
@@ -227,6 +240,8 @@
       "id": "arrest-woman",
       "law": "BNSS 2023, Section 43(5)",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "No arrest of women at night, except rarely",
         "text": "A woman should not be arrested after sunset and before sunrise. In exceptional cases, a woman police officer needs a magistrate's written permission first.",
@@ -262,6 +277,8 @@
       "id": "24-hours",
       "law": "BNSS 2023, Section 58",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Before a magistrate within 24 hours",
         "text": "Anyone arrested must be taken before a magistrate within 24 hours, not counting travel time. Police can't simply keep them longer.",
@@ -297,6 +314,8 @@
       "id": "arrest-reasons",
       "law": "BNSS 2023, Section 47",
       "source": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "You must be told why you're arrested",
         "text": "Police must tell an arrested person the reasons for the arrest. If the offence allows bail, they must also say that the person can get bail.",
@@ -332,6 +351,8 @@
       "id": "pocso-report",
       "law": "POCSO Act 2012, Section 19",
       "source": "https://www.indiacode.nic.in/handle/123456789/2079",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Know about child sexual abuse? You must report it",
         "text": "Anyone who knows that a child has been sexually abused must tell the police or the Special Juvenile Police Unit. The law protects every child under 18.",
@@ -367,6 +388,8 @@
       "id": "66a",
       "law": "Shreya Singhal v. Union of India (2015)",
       "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Section 66A of the IT Act no longer exists",
         "text": "The Supreme Court struck down Section 66A in 2015. No one can be charged under it for posts or messages online.",
@@ -401,7 +424,9 @@
     {
       "id": "intimate-2h",
       "law": "IT Rules 2021, Rule 3(2), as amended in 2026",
-      "source": "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026",
+      "source": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+      "checked_on": "2026-12-08",
+      "recheck_by": "2027-06-06",
       "en": {
         "title": "Your private photos shared? Apps must act within 2 hours",
         "text": "When you complain that someone's intimate or morphed photos are online, the social media app must act on it within 2 hours.",
@@ -436,7 +461,9 @@
     {
       "id": "grievance-7",
       "law": "IT Rules 2021, Rule 3(2), as amended in 2026",
-      "source": "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026",
+      "source": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+      "checked_on": "2026-12-08",
+      "recheck_by": "2027-06-06",
       "en": {
         "title": "Social media apps have 7 days to fix your complaint",
         "text": "Every social media app in India must have a grievance officer. They must reply within 24 hours and resolve your complaint within 7 days.",
@@ -472,6 +499,8 @@
       "id": "gac-appeal",
       "law": "IT Rules 2021, Grievance Appellate Committee",
       "source": "https://gac.gov.in/",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "App ignored you? Appeal to the government committee",
         "text": "If a social media app's grievance officer doesn't help, you can appeal online to the Grievance Appellate Committee within 30 days.",
@@ -507,6 +536,8 @@
       "id": "ecom-month",
       "law": "Consumer Protection (E-Commerce) Rules 2020, Rule 4(5)",
       "source": "https://consumerhelpline.gov.in/",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Shopping and delivery apps: one month to resolve",
         "text": "Shopping, ride and delivery apps must have a grievance officer who replies within 48 hours and resolves your complaint within one month.",
@@ -542,6 +573,8 @@
       "id": "consumer-2y",
       "law": "Consumer Protection Act 2019, Section 69",
       "source": "https://www.indiacode.nic.in/handle/123456789/15256",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "You have 2 years to file a consumer case",
         "text": "You can file a consumer complaint within two years of the problem, and you can file it online on e-Daakhil without a lawyer.",
@@ -577,6 +610,8 @@
       "id": "bank-3days",
       "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
       "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+      "checked_on": "2026-12-08",
+      "recheck_by": "2026-12-31",
       "en": {
         "title": "Fraud that wasn't your fault? Tell your bank within 3 days",
         "text": "If money leaves your account through a fraud that wasn't your fault, and you tell your bank within three working days, the bank must give you the full amount back. If you tell it later, you may have to bear part of the loss.",
@@ -613,6 +648,8 @@
       "id": "bank-10days",
       "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
       "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+      "checked_on": "2026-12-08",
+      "recheck_by": "2026-12-31",
       "en": {
         "title": "Banks must credit disputed fraud money within 10 days",
         "text": "Once you report an unauthorised electronic transaction, the bank must put the amount back in your account within 10 working days while it looks into it.",
@@ -649,35 +686,37 @@
       "id": "bank-5days",
       "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
       "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+      "checked_on": "2026-12-08",
+      "recheck_by": "2027-01-01",
       "from": "2027-01-01",
       "en": {
         "title": "Fraud that wasn't your fault? Report it within 5 days",
-        "text": "If money leaves your account through a breach that was neither your fault nor your bank's, and you report it within five calendar days, the bank must give it all back. If your bank was at fault, it must give it back whenever you report. If you were tricked into sharing an OTP or PIN, this full refund doesn't apply, but you may get up to ₹25,000 back.",
+        "text": "If money leaves your account through a breach that was neither your fault nor your bank's, and you report it within five calendar days, the bank must give it all back. If your bank was at fault, it must give it back whenever you report. If you were tricked into sharing an OTP or PIN, this full refund doesn't apply; a separate rule may give partial compensation for small frauds, on strict conditions.",
         "example": "Got an SMS for a payment you never made? Call your bank at once, and also report it on cybercrime.gov.in or by calling 1930."
       },
       "hi": {
         "title": "ग़लती आपकी नहीं? 5 दिन में शिकायत करें",
-        "text": "अगर ऐसी सेंधमारी से पैसा कटा जिसमें न आपकी ग़लती थी न बैंक की, और आपने पाँच दिन के अंदर शिकायत की, तो बैंक को पूरी रक़म लौटानी होगी। अगर ग़लती बैंक की थी, तो आप जब भी बताएँ, बैंक को पैसा लौटाना होगा। अगर किसी ने धोखे से आपका OTP या PIN ले लिया, तो पूरी रक़म का यह नियम लागू नहीं होता, पर ₹25,000 तक वापस मिल सकते हैं।",
+        "text": "अगर ऐसी सेंधमारी से पैसा कटा जिसमें न आपकी ग़लती थी न बैंक की, और आपने पाँच दिन के अंदर शिकायत की, तो बैंक को पूरी रक़म लौटानी होगी। अगर ग़लती बैंक की थी, तो आप जब भी बताएँ, बैंक को पैसा लौटाना होगा। अगर किसी ने धोखे से आपका OTP या PIN ले लिया, तो पूरी रक़म का यह नियम लागू नहीं होता; छोटी ठगी में एक अलग नियम सख़्त शर्तों पर कुछ मुआवज़ा दे सकता है।",
         "example": "ऐसे भुगतान का SMS आया जो आपने किया ही नहीं? तुरंत बैंक को कॉल करें, और cybercrime.gov.in पर या 1930 पर कॉल करके भी शिकायत करें।"
       },
       "bn": {
         "title": "দোষ আপনার নয়? ৫ দিনে অভিযোগ করুন",
-        "text": "যদি এমন কোনও ফাঁক দিয়ে টাকা কাটে যাতে আপনার দোষ নেই, ব্যাংকেরও নেই, আর পাঁচ দিনের মধ্যে অভিযোগ করেন, তাহলে ব্যাংককে পুরো টাকা ফেরত দিতে হবে। দোষ ব্যাংকের হলে, যখনই জানান, ব্যাংককে টাকা ফেরত দিতে হবে। কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে পুরো টাকা ফেরতের এই নিয়ম খাটে না, তবে ₹২৫,০০০ পর্যন্ত ফেরত পেতে পারেন।",
+        "text": "যদি এমন কোনও ফাঁক দিয়ে টাকা কাটে যাতে আপনার দোষ নেই, ব্যাংকেরও নেই, আর পাঁচ দিনের মধ্যে অভিযোগ করেন, তাহলে ব্যাংককে পুরো টাকা ফেরত দিতে হবে। দোষ ব্যাংকের হলে, যখনই জানান, ব্যাংককে টাকা ফেরত দিতে হবে। কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে পুরো টাকা ফেরতের এই নিয়ম খাটে না; ছোট প্রতারণায় আলাদা একটি নিয়ম কড়া শর্তে কিছু ক্ষতিপূরণ দিতে পারে।",
         "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর cybercrime.gov.in-এ বা 1930-এ ফোন করেও অভিযোগ জানান।"
       },
       "es": {
         "title": "¿Un fraude que no fue culpa tuya? Denúncialo en 5 días",
-        "text": "Si sale dinero de tu cuenta por una brecha que no fue culpa tuya ni de tu banco y lo denuncias en cinco días naturales, el banco debe devolvértelo todo. Si la culpa fue de tu banco, debe devolvértelo sea cuando sea que lo denuncies. Si te engañaron para compartir un OTP o PIN, esta devolución completa no se aplica, pero puedes recuperar hasta ₹25.000.",
+        "text": "Si sale dinero de tu cuenta por una brecha que no fue culpa tuya ni de tu banco y lo denuncias en cinco días naturales, el banco debe devolvértelo todo. Si la culpa fue de tu banco, debe devolvértelo sea cuando sea que lo denuncies. Si te engañaron para compartir un OTP o PIN, esta devolución completa no se aplica; otra norma puede dar una compensación parcial en fraudes pequeños, con condiciones estrictas.",
         "example": "¿Te llegó un SMS de un pago que nunca hiciste? Llama a tu banco enseguida y denúncialo también en cybercrime.gov.in o llamando al 1930."
       },
       "fr": {
         "title": "Une fraude dont vous n'êtes pas responsable ? Signalez-la sous 5 jours",
-        "text": "Si de l'argent quitte votre compte à cause d'une faille dont ni vous ni votre banque n'êtes responsables, et que vous la signalez sous cinq jours calendaires, la banque doit tout vous rendre. Si votre banque est en faute, elle doit vous rembourser quel que soit le moment du signalement. Si l'on vous a piégé pour obtenir un OTP ou un PIN, ce remboursement intégral ne s'applique pas, mais vous pouvez récupérer jusqu'à ₹25 000.",
+        "text": "Si de l'argent quitte votre compte à cause d'une faille dont ni vous ni votre banque n'êtes responsables, et que vous la signalez sous cinq jours calendaires, la banque doit tout vous rendre. Si votre banque est en faute, elle doit vous rembourser quel que soit le moment du signalement. Si l'on vous a piégé pour obtenir un OTP ou un PIN, ce remboursement intégral ne s'applique pas ; une autre règle peut accorder une indemnisation partielle pour les petites fraudes, sous conditions strictes.",
         "example": "Un SMS pour un paiement que vous n'avez jamais fait ? Appelez votre banque tout de suite, et signalez-le aussi sur cybercrime.gov.in ou au 1930."
       },
       "de": {
         "title": "Betrug ohne deine Schuld? Melde ihn in 5 Tagen",
-        "text": "Verlässt Geld dein Konto durch eine Sicherheitslücke, an der weder du noch deine Bank schuld seid, und meldest du es innerhalb von fünf Kalendertagen, muss die Bank dir alles zurückgeben. War deine Bank schuld, muss sie es zurückgeben, egal wann du meldest. Hat dich jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, gilt diese volle Erstattung nicht, aber du kannst bis zu ₹25.000 zurückbekommen.",
+        "text": "Verlässt Geld dein Konto durch eine Sicherheitslücke, an der weder du noch deine Bank schuld seid, und meldest du es innerhalb von fünf Kalendertagen, muss die Bank dir alles zurückgeben. War deine Bank schuld, muss sie es zurückgeben, egal wann du meldest. Hat dich jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, gilt diese volle Erstattung nicht; eine eigene Regel kann bei kleinem Betrug unter strengen Bedingungen einen Teil erstatten.",
         "example": "SMS über eine Zahlung, die du nie gemacht hast? Ruf sofort deine Bank an und melde es auch auf cybercrime.gov.in oder unter 1930."
       }
     },
@@ -685,6 +724,8 @@
       "id": "bank-45days",
       "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
       "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+      "checked_on": "2026-12-08",
+      "recheck_by": "2027-01-01",
       "from": "2027-01-01",
       "en": {
         "title": "Your bank must answer a fraud complaint within 45 days",
@@ -721,35 +762,37 @@
       "id": "bank-small-fraud",
       "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
       "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+      "checked_on": "2026-12-08",
+      "recheck_by": "2027-01-01",
       "from": "2027-01-01",
       "until": "2027-12-31",
       "en": {
-        "title": "Tricked into a small fraud? Up to ₹25,000 back",
+        "title": "Tricked into a small fraud? Part of it may come back",
         "text": "If someone tricked you into sharing an OTP or PIN and you lost up to ₹50,000, your bank can pay you 85% of what you lost, up to ₹25,000, once in your life, if it finds your claim genuine.",
         "example": "Report it on cybercrime.gov.in or by calling 1930, and to your bank, within five days of the fraud. This covers frauds in 2027."
       },
       "hi": {
-        "title": "छोटी ठगी में फँसे? ₹25,000 तक वापस",
+        "title": "छोटी ठगी में फँसे? कुछ रक़म वापस मिल सकती है",
         "text": "अगर किसी ने धोखे से आपका OTP या PIN ले लिया और आपके ₹50,000 तक गए, तो बैंक आपको नुकसान का 85% दे सकता है, ज़्यादा से ज़्यादा ₹25,000, ज़िंदगी में एक बार, अगर उसे आपका दावा सच्चा लगे।",
         "example": "ठगी के पाँच दिन के अंदर cybercrime.gov.in पर या 1930 पर कॉल करके, और अपने बैंक को, शिकायत करें। यह 2027 में हुई ठगी पर लागू है।"
       },
       "bn": {
-        "title": "ছোট প্রতারণার শিকার? ₹২৫,০০০ পর্যন্ত ফেরত",
+        "title": "ছোট প্রতারণার শিকার? কিছু টাকা ফেরত পেতে পারেন",
         "text": "কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে আর ₹৫০,০০০ পর্যন্ত খোয়া গেলে, ব্যাংক আপনাকে ক্ষতির ৮৫% দিতে পারে, সর্বোচ্চ ₹২৫,০০০, জীবনে একবার, যদি আপনার দাবি সত্যি বলে মনে করে।",
         "example": "প্রতারণার পাঁচ দিনের মধ্যে cybercrime.gov.in-এ বা 1930-এ ফোন করে, আর নিজের ব্যাংকে, অভিযোগ জানান। এটা ২০২৭ সালে হওয়া প্রতারণার জন্য।"
       },
       "es": {
-        "title": "¿Te engañaron en un fraude pequeño? Hasta ₹25.000 de vuelta",
+        "title": "¿Te engañaron en un fraude pequeño? Podrías recuperar una parte",
         "text": "Si alguien te engañó para compartir un OTP o PIN y perdiste hasta ₹50.000, tu banco puede pagarte el 85 % de lo perdido, hasta ₹25.000, una vez en la vida, si considera que tu reclamación es auténtica.",
         "example": "Denúncialo en cybercrime.gov.in o llamando al 1930, y a tu banco, en los cinco días siguientes al fraude. Esto cubre fraudes en 2027."
       },
       "fr": {
-        "title": "Piégé dans une petite fraude ? Jusqu'à ₹25 000 remboursés",
+        "title": "Piégé dans une petite fraude ? Une partie peut vous être remboursée",
         "text": "Si quelqu'un vous a piégé pour obtenir un OTP ou un PIN et que vous avez perdu jusqu'à ₹50 000, votre banque peut vous rembourser 85 % de la perte, jusqu'à ₹25 000, une fois dans votre vie, si elle juge votre demande sincère.",
         "example": "Signalez-le sur cybercrime.gov.in ou au 1930, et à votre banque, dans les cinq jours suivant la fraude. Cela couvre les fraudes de 2027."
       },
       "de": {
-        "title": "Bei kleinem Betrug reingelegt? Bis zu ₹25.000 zurück",
+        "title": "Bei kleinem Betrug reingelegt? Ein Teil kann zurückkommen",
         "text": "Hat dich jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, und du hast bis zu ₹50.000 verloren, kann deine Bank dir 85 % des Verlusts erstatten, bis zu ₹25.000, einmal im Leben, wenn sie deinen Antrag für echt hält.",
         "example": "Melde es innerhalb von fünf Tagen nach dem Betrug auf cybercrime.gov.in oder unter 1930 und bei deiner Bank. Das gilt für Betrugsfälle im Jahr 2027."
       }
@@ -758,6 +801,8 @@
       "id": "good-samaritan",
       "law": "Motor Vehicles Act 1988, Section 134A",
       "source": "https://indiacode.nic.in/bitstream/123456789/1798/1/A1988-59.pdf",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Helping a road accident victim won't get you in trouble",
         "text": "A person who helps a road accident victim in good faith, or takes them to hospital, can't be held liable and can't be forced to give their personal details.",
@@ -793,6 +838,8 @@
       "id": "dv-family",
       "law": "Protection of Women from Domestic Violence Act 2005",
       "source": "https://www.indiacode.nic.in/handle/123456789/2021",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Domestic violence law protects more than wives",
         "text": "The law covers women living with the abuser in a family home, including mothers, sisters, widows and women in live-in relationships, not only wives.",
@@ -828,6 +875,8 @@
       "id": "posh",
       "law": "Sexual Harassment of Women at Workplace Act 2013, Section 9",
       "source": "https://www.indiacode.nic.in/bitstream/123456789/15102/1/sexual_harassment_at_workplace_act_sw.pdf",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Harassed at work? Complain within 3 months",
         "text": "A woman can complain in writing to her workplace's Internal Committee within three months of the incident. If there is no committee, she can go to the Local Committee of the district.",
@@ -863,6 +912,8 @@
       "id": "legal-aid",
       "law": "Legal Services Authorities Act 1987, Section 12",
       "source": "https://nalsa.gov.in/",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Free lawyer for every woman and child",
         "text": "All women and children can get free legal aid from the government, whatever their income. So can many others, such as SC/ST members and people with disabilities.",
@@ -898,6 +949,8 @@
       "id": "rti",
       "law": "Right to Information Act 2005, Section 7(1)",
       "source": "https://dopt.gov.in/rtigov/webactrti.htm",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Government offices must answer your RTI in 30 days",
         "text": "A government office must reply to your RTI request within 30 days, and within 48 hours if it concerns someone's life or liberty.",
@@ -933,6 +986,8 @@
       "id": "dpdp-consent",
       "law": "DPDP Act 2023 Section 6 (coming into force in stages)",
       "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "You can take back your consent any time",
         "text": "When an app uses your personal data because you agreed, you can withdraw that consent at any time, as easily as you gave it.",
@@ -968,6 +1023,8 @@
       "id": "dpdp-erase",
       "law": "DPDP Act 2023 Section 12 (coming into force in stages)",
       "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "You can ask an app to delete your data",
         "text": "You can ask a company to correct or erase your personal data, once it is no longer needed for the purpose you gave it.",
@@ -1003,6 +1060,8 @@
       "id": "dpdp-children",
       "law": "DPDP Act 2023 Section 9 (coming into force in stages)",
       "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Apps need a parent's consent for children's data",
         "text": "Apps must get a parent's verifiable consent before using the data of anyone under 18, and must not track children or show them targeted ads.",
@@ -1038,6 +1097,8 @@
       "id": "dpdp-breach",
       "law": "DPDP Act 2023 Section 8(6) (coming into force in stages)",
       "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "If your data leaks, the company must tell you",
         "text": "A company that suffers a personal data breach must inform the Data Protection Board and each person affected.",
@@ -1073,6 +1134,8 @@
       "id": "dpdp-penalty",
       "law": "DPDP Act 2023 Schedule (coming into force in stages)",
       "source": "https://www.indiacode.nic.in/handle/123456789/22037",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Up to ₹250 crore fine for not protecting data",
         "text": "A company that fails to take reasonable security safeguards to prevent a data breach can be fined up to ₹250 crore.",
@@ -1108,6 +1171,8 @@
       "id": "navtej",
       "law": "Navtej Singh Johar v. Union of India (2018)",
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Love between consenting adults is not a crime",
         "text": "Since 2018, consensual relationships between adults of the same sex are not a crime in India. Abuse against LGBTQ+ people is punished like any other abuse.",
@@ -1143,6 +1208,8 @@
       "id": "cyber-1930",
       "law": "National Cyber Crime Reporting Portal",
       "source": "https://cybercrime.gov.in/",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Lost money online? The first hour matters",
         "text": "Call 1930 or report on cybercrime.gov.in as fast as you can. Quick reporting helps freeze the money before it moves further.",
@@ -1178,6 +1245,8 @@
       "id": "helplines",
       "law": "Emergency Response Support System and helplines",
       "source": "https://eparlib.sansad.in/bitstream/123456789/3019393/1/AU1053_iVvXp2.pdf",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Three numbers worth saving",
         "text": "112 for any emergency, 181 for women in distress, and 1098 for children in danger. They are free and work 24 hours a day.",
@@ -1213,6 +1282,8 @@
       "id": "evidence",
       "law": "Bharatiya Sakshya Adhiniyam 2023, Section 63",
       "source": "https://www.indiacode.nic.in/handle/123456789/20063",
+      "checked_on": "2026-12-05",
+      "recheck_by": "2027-06-03",
       "en": {
         "title": "Screenshots can be evidence in court",
         "text": "Electronic records like screenshots, chats and recordings are accepted in court with a certificate about the device they came from. Keep the original files and the phone.",
@@ -1262,7 +1333,7 @@
     "https://www.indiacode.nic.in/handle/123456789/20099",
     "https://www.indiacode.nic.in/handle/123456789/2021",
     "https://www.indiacode.nic.in/handle/123456789/22037",
-    "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026",
+    "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
     "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
     "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543"
   ]

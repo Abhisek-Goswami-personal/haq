@@ -332,6 +332,11 @@ export default {
   "report.quick.note": "Schneller Weg: Du hast die übrigen Fragen übersprungen, deshalb fehlen in den Beschwerden Angaben. Bevor du sie sendest, ergänze über „Antworten bearbeiten“ Datum, Ort und Beweise."
   },
   text: {
+  "(added by you)": "(von dir hinzugefügt)",
+  "Loaded the sample notice for a fictional app": "Beispielerklärung einer erfundenen App geladen",
+  "Paste a privacy notice or open a file first.": "Füge zuerst eine Datenschutzerklärung ein oder öffne eine Datei.",
+  "Choose at least one law.": "Wähle mindestens ein Gesetz.",
+  "The sample notice isn't available offline yet. Connect once and try again.": "Die Beispielerklärung ist offline noch nicht verfügbar. Verbinde dich einmal und versuche es erneut.",
   "Not registered, or work for yourself? Pick the country where you live and work.": "Nicht eingetragen oder selbstständig? Wähle das Land, in dem du lebst und arbeitest.",
   "Where is your business registered? Tap one to see your deadlines now:": "Wo ist dein Unternehmen eingetragen? Tippe auf eins, um deine Fristen sofort zu sehen:",
   "Several, or another EU state": "Mehrere oder ein anderes EU-Land",

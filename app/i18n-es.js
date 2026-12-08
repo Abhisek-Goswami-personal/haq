@@ -332,6 +332,11 @@ export default {
   "report.quick.note": "Ruta rápida: te saltaste el resto de preguntas, así que a las quejas les faltan datos. Antes de enviarlas, usa \"Editar respuestas\" para añadir la fecha, el lugar y las pruebas."
   },
   text: {
+  "(added by you)": "(añadida por ti)",
+  "Loaded the sample notice for a fictional app": "Se cargó el aviso de ejemplo de una app ficticia",
+  "Paste a privacy notice or open a file first.": "Primero pega un aviso de privacidad o abre un archivo.",
+  "Choose at least one law.": "Elige al menos una ley.",
+  "The sample notice isn't available offline yet. Connect once and try again.": "El aviso de ejemplo aún no está disponible sin conexión. Conéctate una vez y vuelve a intentarlo.",
   "Not registered, or work for yourself? Pick the country where you live and work.": "¿No estás registrado o trabajas por tu cuenta? Elige el país donde vives y trabajas.",
   "Where is your business registered? Tap one to see your deadlines now:": "¿Dónde está registrada tu empresa? Toca una opción para ver tus plazos ahora:",
   "Several, or another EU state": "Varios, u otro país de la UE",

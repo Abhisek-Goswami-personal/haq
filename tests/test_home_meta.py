@@ -50,9 +50,12 @@ class PageFaqData(unittest.TestCase):
             with self.subTest(name):
                 m = re.search(r'<script type="application/ld\+json" id="faq-ld">(.*?)</script>', page, re.S)
                 self.assertIsNotNone(m, "no FAQ data: run python3 scripts/faq_ld.py")
-                visible = {_plain(q): _plain(a) for q, a in re.findall(r"<summary[^>]*>(.*?)</summary><p[^>]*>(.*?)</p>", page, re.S)}
+                visible = {_plain(q): _plain(a) for q, a in re.findall(r'<details class="faq-q"[^>]*>\s*<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>', page, re.S)}
                 data = json.loads(m.group(1))["mainEntity"]
                 self.assertEqual({d["name"]: d["acceptedAnswer"]["text"] for d in data}, visible)
+                for d in data:  # a question is one short line with a real answer, never a chunk of the page
+                    self.assertLess(len(d["name"]), 200, d["name"][:80])
+                    self.assertTrue(d["acceptedAnswer"]["text"].strip(), d["name"])
 
 
 if __name__ == "__main__":
