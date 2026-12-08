@@ -829,7 +829,7 @@ function lawSourceName(u) {
 }
 function lawRow(l, on) {
   return `<li><label class="lawpick"><input type="checkbox" data-law="${esc(l.ref)}"${on ? " checked" : ""}>
-    <span><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(earlier ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</span></label>
+    <span><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(${esc(t("earlier"))} ${esc(l.old)})</span>` : ""}: ${esc(l.title)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</span></label>
     ${l.needs ? `<p class="needs"><b>${t("The police will want:")}</b> ${esc(t(l.needs))}</p>` : ""}
     ${l.source ? `<p class="src">${t("Source:")} ${link(l.source, lawSourceName(l.source))}</p>` : ""}</li>`;
 }
