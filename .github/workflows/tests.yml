@@ -34,6 +34,10 @@ jobs:
         run: node tests/test_map.mjs
       - name: Translations are complete (no empty or cut-short dictionaries)
         run: node tests/test_i18n.mjs
+      - name: Every app script parses
+        run: node tests/test_syntax.mjs
+      - name: Offline cache (service worker)
+        run: node tests/test_sw.mjs
       - name: Haq's own privacy notice passes its own checker
         run: python -m haq check PRIVACY.md --packs gdpr,dpdp
       - name: Build the site

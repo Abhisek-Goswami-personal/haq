@@ -1726,3 +1726,47 @@ html,body{overflow-x:clip}
   .appnav a,.btn,.lang-glider{transition:none}
   .appnav a:active,.btn:active:not(:disabled){transform:none}
 }
+
+/* Designed icons instead of text symbols (portfolio audit, 8 Dec) */
+.i.mr,.btn>.i{width:1.15em;height:1.15em}
+.c-ico .i{width:28px;height:28px;color:var(--pink)}
+.ficon .i{width:32px;height:32px;color:var(--soft)}
+.tip .i{width:18px;height:18px;margin-right:6px;color:#b78900;vertical-align:-.25em}
+.theme-toggle .i{width:18px;height:18px}
+.sos-go .i{width:22px;height:22px}
+.how-meter .i{width:18px;height:18px;margin-right:4px;color:var(--good)}
+.lr-head .i{width:18px;height:18px;color:var(--pink)}
+.alert-calls .btn .i,.urgent .i{width:1.1em;height:1.1em;margin-right:6px;vertical-align:-.18em}
+.community{display:inline-flex;align-items:center;gap:6px}
+.community .i{width:16px;height:16px}
+#how-play,#how-back,#back,#next{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#how-play .i,#how-back .i,#back .i,#next .i{width:18px;height:18px}
+details.rule summary::before{content:"";align-self:center;width:14px;height:14px;flex:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;background:currentColor;color:var(--soft);transition:transform .2s var(--ease)}
+details.rule[open] summary::before{content:"";transform:rotate(90deg)}
+.mt-settings summary::before{content:"";width:18px;height:18px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E") center/contain no-repeat;background:currentColor;color:var(--soft)}
+.sc-docs li::before{content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4 4 9-9'/%3E%3C/svg%3E") center/12px no-repeat,linear-gradient(135deg,#1fae6b,#118a52)}
+.flow li:not(:last-child)::after{content:"";width:16px;height:16px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;background:currentColor;color:var(--pink)}
+@media (max-width:560px){
+  .wizard-nav #back::before{content:none}
+  .wizard-nav #back .i{width:22px;height:22px}
+}
+@media (max-width:720px){.flow li:not(:last-child)::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E")}}
+@media (prefers-reduced-motion:reduce){details.rule summary::before{transition:none}}
+/* Audit, 8 Dec: every control at least 44px to tap on phones; German hero fits small phones */
+.how-tabs button,.how-steps button{min-height:44px}
+.hero-copy,.hero-art{min-width:0}
+.langbar #mt-go,.mt-pop .btn{white-space:normal;max-width:min(86vw,340px)}
+@media (pointer:coarse){
+  #lang-select{min-height:44px}
+  .launch-x,.device-btn,.fact-src{position:relative}
+  .launch-x::after,.device-btn::after,.fact-src::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+}
+@media (pointer:coarse){
+  .appnav a{min-height:44px}
+  details:not(.mt-help):not(.mt-settings)>summary{min-height:44px;display:flex;align-items:center}
+  details.rule>summary{flex-wrap:wrap}
+  .stepper button,.stepper .dot{position:relative}
+  .stepper button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+  /* phone numbers inside sentences: a bigger hit area, same look */
+  p a[href^="tel:"],li a[href^="tel:"],.emergency a[href^="tel:"],span a[href^="tel:"]{display:inline-block;padding:12px 4px;margin:-12px -4px}
+}
