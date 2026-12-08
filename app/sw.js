@@ -6,7 +6,7 @@ const SHELL = [
   "./", "./index.html", "./report.html", "./compliance.html", "./style.css",
   "./common.js", "./engine.js", "./compliance.js", "./map.js", "./map-engine.js", "./report.js", "./report-engine.js",
   "./benefits.html", "./community.html", "./privacy.html", "./benefits.js", "./benefits-engine.js", "./i18n.js", "./how.js", "./draft.js", "./nav.js", "./places-in.js", "./icons.js", "./i18n-text.js", "./i18n-es.js", "./i18n-fr.js", "./i18n-de.js", "./theme.js", "./home.js", "./logo.svg",
-  "./icon.svg", "./app.webmanifest",
+  "./icon.svg", "./app.webmanifest", "./examples/sample-privacy-notice.md",
 ];
 
 self.addEventListener("install", (e) => {
@@ -36,5 +36,9 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(fetch(e.request).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
     return res;
-  }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || caches.match("./index.html"))));
+  }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((hit) => {
+    if (hit) return hit;
+    // Only a page falls back to Home; a missing file stays missing, so it is never read as a web page.
+    return e.request.mode === "navigate" ? caches.match("./index.html") : Response.error();
+  })));
 });

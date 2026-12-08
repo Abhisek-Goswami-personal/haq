@@ -45,6 +45,36 @@ class Packs(unittest.TestCase):
         pack["review"]["reviewer_type"] = "lawyer"
         self.assertEqual(validate_pack(pack, "gdpr"), [])
 
+    def test_facts_need_official_source_and_dates(self):
+        from haq.validate import validate_pack
+        pack = load_pack(ROOT / "packs/awareness/india.json")
+        fact = pack["facts"][0]
+        del fact["checked_on"]
+        self.assertTrue(any("missing 'checked_on'" in e for e in validate_pack(pack, "india")))
+        fact["checked_on"] = "2026-12-05"
+        fact["recheck_by"] = "2028-01-01"
+        self.assertTrue(any("six months" in e for e in validate_pack(pack, "india")))
+        fact["recheck_by"] = "2026-12-01"
+        self.assertTrue(any("before checked_on" in e for e in validate_pack(pack, "india")))
+        fact["recheck_by"] = "2027-06-01"
+        fact["source"] = "https://www.example-lawfirm.com/note"
+        errs = validate_pack(pack, "india")
+        self.assertTrue(any("official site" in e for e in errs))
+        self.assertTrue(any("watch list" in e for e in errs))
+        fact["source"] = "https://www.indiacode.nic.in/handle/123456789/20099"
+        fact["until"] = "2027-01-31"
+        self.assertTrue(any("on or before until" in e for e in validate_pack(pack, "india")))
+
+    def test_facts_due_lists_only_live_facts_past_recheck(self):
+        from haq.validate import facts_due
+        self.assertEqual(facts_due("2026-12-08", ROOT), [])  # every fact was checked on or before this day
+        due = facts_due("2099-01-01", ROOT)
+        facts = [f for p in ("india", "global") for f in load_pack(ROOT / f"packs/awareness/{p}.json")["facts"]]
+        ended = [f["id"] for f in facts if f.get("until")]
+        self.assertTrue(due)
+        for fid in ended:  # facts with an end date have switched themselves off by then
+            self.assertFalse(any(f" {fid}:" in d for d in due), fid)
+
 
 class Cli(unittest.TestCase):
     def test_exit_code(self):

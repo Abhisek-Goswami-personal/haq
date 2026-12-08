@@ -714,6 +714,7 @@ const PACKLINE_T = { es: "Reglas: $1, versión $2. Escritas a partir de fuentes 
 // Route titles that carry any app's name, so apps outside the full list read well too.
 // $1, $2… are filled with the matching part, itself translated when the dictionary knows it.
 const NAMED = [
+  [/^Loaded (.+)$/, { hi: "$1 लोड हो गई", bn: "$1 লোড হয়েছে", es: "Cargado: $1", fr: "Chargé : $1", de: "Geladen: $1" }],
   [/^Report it on (.+)$/, { hi: "$1 पर रिपोर्ट करें", bn: "$1-এ রিপোর্ট করুন" , es: "Denúncialo en $1", fr: "Signalez-le sur $1", de: "Melde es bei $1" }],
   [/^Escalate to (.+)'s grievance officer$/, { hi: "$1 के शिकायत अधिकारी तक ले जाएँ", bn: "$1-এর অভিযোগ অফিসারের কাছে নিয়ে যান" , es: "Escala al responsable de quejas de $1", fr: "Faire remonter au responsable des réclamations de $1", de: "An den Beschwerdebeauftragten von $1 weitergeben" }],
   [/^Step (\d+) of (\d+)$/, { hi: "चरण $1 / $2", bn: "ধাপ $1 / $2" , es: "Paso $1 de $2", fr: "Étape $1 sur $2", de: "Schritt $1 von $2" }],

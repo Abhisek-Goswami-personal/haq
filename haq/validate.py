@@ -9,6 +9,7 @@ import json
 import re
 from datetime import date, timedelta
 import sys
+from urllib.parse import urlparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,6 +19,9 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL = re.compile(r"^https://")
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$")
 OPS = {"eq", "ne", "lt", "lte", "gt", "gte", "in"}
+# "Did you know?" facts cite the law itself or the body that runs it, never news or law-firm notes.
+OFFICIAL_HOSTS = (".gov.in", ".nic.in", ".sansad.in", "rbi.org.in", ".europa.eu", ".gov.uk", "ico.org.uk", ".gov")
+RECHECK_MAX_DAYS = 200  # about six months, with a little room
 
 
 def _next_day(day: str) -> str:
@@ -25,6 +29,11 @@ def _next_day(day: str) -> str:
         return (date.fromisoformat(day) + timedelta(days=1)).isoformat()
     except ValueError:
         return day
+
+
+def _official(url: str) -> bool:
+    host = urlparse(url).hostname or ""
+    return any(host == h.lstrip(".") or host.endswith(h if h.startswith(".") else "." + h) for h in OFFICIAL_HOSTS)
 
 
 def _need(obj: dict, keys: tuple, where: str, errors: list) -> None:
@@ -203,10 +212,31 @@ def validate_pack(pack: dict, name: str) -> list[str]:
                     errors.append(f"{name} {sid}: '{f['id']}' needs a number")
     elif module == "awareness":
         _need(pack, ("facts", "watch"), name, errors)
+        watched = set(pack.get("watch", []))
+        for fact in pack.get("facts", []):
+            if fact.get("source") and fact["source"] not in watched:
+                errors.append(f"{name} fact {fact.get('id', '?')}: add its source to the pack's watch list")
         ids = set()
         for fact in pack.get("facts", []):
             where = f"{name} fact {fact.get('id', '?')}"
-            _need(fact, ("id", "law", "source", "en", "hi", "bn", "es", "fr", "de"), where, errors)
+            _need(fact, ("id", "law", "source", "checked_on", "recheck_by", "en", "hi", "bn", "es", "fr", "de"), where, errors)
+            if fact.get("source") and not _official(fact["source"]):
+                errors.append(f"{where}: source must be an official site (law, regulator or government), not news or a law firm")
+            # When the fact was last confirmed against its source, and when it must be confirmed again:
+            # about six months later, or the fact's own start or end date if that comes first.
+            dates_ok = True
+            for key in ("checked_on", "recheck_by"):
+                if key in fact and not DATE.match(str(fact[key])):
+                    errors.append(f"{where}: {key} must be YYYY-MM-DD")
+                    dates_ok = False
+            if dates_ok and fact.get("checked_on") and fact.get("recheck_by"):
+                gap = (date.fromisoformat(fact["recheck_by"]) - date.fromisoformat(fact["checked_on"])).days
+                if gap < 0:
+                    errors.append(f"{where}: recheck_by is before checked_on")
+                elif gap > RECHECK_MAX_DAYS:
+                    errors.append(f"{where}: recheck_by is more than about six months after checked_on")
+                if fact.get("until") and fact["recheck_by"] > fact["until"]:
+                    errors.append(f"{where}: recheck_by must be on or before until")
             if fact.get("id") in ids:
                 errors.append(f"{where}: duplicate id")
             ids.add(fact.get("id"))
@@ -321,7 +351,26 @@ def validate_all(root: Path = ROOT) -> list[str]:
     return errors
 
 
+def facts_due(on: str | None = None, root: Path = ROOT) -> list[str]:
+    """Facts whose recheck_by date has come: confirm each against its source again, or switch it off."""
+    day = on or date.today().isoformat()
+    due = []
+    for path in sorted((root / "packs" / "awareness").glob("*.json")):
+        for fact in json.loads(path.read_text(encoding="utf-8")).get("facts", []):
+            if fact.get("until", "9999-12-31") < day:
+                continue  # already switched off by its own end date
+            if fact.get("recheck_by", "0000-00-00") <= day:
+                due.append(f"{path.relative_to(root)} {fact.get('id')}: recheck by {fact.get('recheck_by')} (checked {fact.get('checked_on')}) {fact.get('source')}")
+    return due
+
+
 if __name__ == "__main__":
+    if "--due" in sys.argv:
+        # python -m haq.validate --due [YYYY-MM-DD]: list facts to re-confirm (never fails the build)
+        rest = sys.argv[sys.argv.index("--due") + 1:]
+        listed = facts_due(rest[0] if rest else None)
+        print("\n".join(listed) if listed else "No facts are due for a recheck.")
+        sys.exit(0)
     problems = validate_all()
     for p in problems:
         print("✗", p)
