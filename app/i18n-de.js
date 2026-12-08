@@ -493,6 +493,7 @@ export default {
   "← Back": "← Zurück",
   "Next →": "Weiter →",
   "Laws that may apply": "Gesetze, die gelten könnten",
+  "earlier": "früher",
   "Intentional insult with intent to provoke breach of peace": "Vorsätzliche Beleidigung mit der Absicht, den öffentlichen Frieden zu stören",
   "Criminal intimidation (threats)": "Kriminelle Einschüchterung (Drohungen)",
   "Obscene acts or words in or near a public place": "Obszöne Handlungen oder Worte an oder nahe einem öffentlichen Ort",

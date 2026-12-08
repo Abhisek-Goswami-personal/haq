@@ -690,32 +690,32 @@
       "from": "2027-01-01",
       "en": {
         "title": "Fraud that wasn't your fault? Report it within 5 days",
-        "text": "If money leaves your account through a breach that was neither your fault nor your bank's, and you report it within five calendar days, the bank must give it all back. If your bank was at fault, it must give it back whenever you report. If you were tricked into sharing an OTP or PIN, this full refund doesn't apply, but you may get up to ₹25,000 back.",
+        "text": "If money leaves your account through a breach that was neither your fault nor your bank's, and you report it within five calendar days, the bank must give it all back. If your bank was at fault, it must give it back whenever you report. If you were tricked into sharing an OTP or PIN, this full refund doesn't apply; a separate rule may give partial compensation for small frauds, on strict conditions.",
         "example": "Got an SMS for a payment you never made? Call your bank at once, and also report it on cybercrime.gov.in or by calling 1930."
       },
       "hi": {
         "title": "ग़लती आपकी नहीं? 5 दिन में शिकायत करें",
-        "text": "अगर ऐसी सेंधमारी से पैसा कटा जिसमें न आपकी ग़लती थी न बैंक की, और आपने पाँच दिन के अंदर शिकायत की, तो बैंक को पूरी रक़म लौटानी होगी। अगर ग़लती बैंक की थी, तो आप जब भी बताएँ, बैंक को पैसा लौटाना होगा। अगर किसी ने धोखे से आपका OTP या PIN ले लिया, तो पूरी रक़म का यह नियम लागू नहीं होता, पर ₹25,000 तक वापस मिल सकते हैं।",
+        "text": "अगर ऐसी सेंधमारी से पैसा कटा जिसमें न आपकी ग़लती थी न बैंक की, और आपने पाँच दिन के अंदर शिकायत की, तो बैंक को पूरी रक़म लौटानी होगी। अगर ग़लती बैंक की थी, तो आप जब भी बताएँ, बैंक को पैसा लौटाना होगा। अगर किसी ने धोखे से आपका OTP या PIN ले लिया, तो पूरी रक़म का यह नियम लागू नहीं होता; छोटी ठगी में एक अलग नियम सख़्त शर्तों पर कुछ मुआवज़ा दे सकता है।",
         "example": "ऐसे भुगतान का SMS आया जो आपने किया ही नहीं? तुरंत बैंक को कॉल करें, और cybercrime.gov.in पर या 1930 पर कॉल करके भी शिकायत करें।"
       },
       "bn": {
         "title": "দোষ আপনার নয়? ৫ দিনে অভিযোগ করুন",
-        "text": "যদি এমন কোনও ফাঁক দিয়ে টাকা কাটে যাতে আপনার দোষ নেই, ব্যাংকেরও নেই, আর পাঁচ দিনের মধ্যে অভিযোগ করেন, তাহলে ব্যাংককে পুরো টাকা ফেরত দিতে হবে। দোষ ব্যাংকের হলে, যখনই জানান, ব্যাংককে টাকা ফেরত দিতে হবে। কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে পুরো টাকা ফেরতের এই নিয়ম খাটে না, তবে ₹২৫,০০০ পর্যন্ত ফেরত পেতে পারেন।",
+        "text": "যদি এমন কোনও ফাঁক দিয়ে টাকা কাটে যাতে আপনার দোষ নেই, ব্যাংকেরও নেই, আর পাঁচ দিনের মধ্যে অভিযোগ করেন, তাহলে ব্যাংককে পুরো টাকা ফেরত দিতে হবে। দোষ ব্যাংকের হলে, যখনই জানান, ব্যাংককে টাকা ফেরত দিতে হবে। কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে পুরো টাকা ফেরতের এই নিয়ম খাটে না; ছোট প্রতারণায় আলাদা একটি নিয়ম কড়া শর্তে কিছু ক্ষতিপূরণ দিতে পারে।",
         "example": "যে পেমেন্ট করেননি তার SMS এসেছে? সঙ্গে সঙ্গে ব্যাংকে ফোন করুন, আর cybercrime.gov.in-এ বা 1930-এ ফোন করেও অভিযোগ জানান।"
       },
       "es": {
         "title": "¿Un fraude que no fue culpa tuya? Denúncialo en 5 días",
-        "text": "Si sale dinero de tu cuenta por una brecha que no fue culpa tuya ni de tu banco y lo denuncias en cinco días naturales, el banco debe devolvértelo todo. Si la culpa fue de tu banco, debe devolvértelo sea cuando sea que lo denuncies. Si te engañaron para compartir un OTP o PIN, esta devolución completa no se aplica, pero puedes recuperar hasta ₹25.000.",
+        "text": "Si sale dinero de tu cuenta por una brecha que no fue culpa tuya ni de tu banco y lo denuncias en cinco días naturales, el banco debe devolvértelo todo. Si la culpa fue de tu banco, debe devolvértelo sea cuando sea que lo denuncies. Si te engañaron para compartir un OTP o PIN, esta devolución completa no se aplica; otra norma puede dar una compensación parcial en fraudes pequeños, con condiciones estrictas.",
         "example": "¿Te llegó un SMS de un pago que nunca hiciste? Llama a tu banco enseguida y denúncialo también en cybercrime.gov.in o llamando al 1930."
       },
       "fr": {
         "title": "Une fraude dont vous n'êtes pas responsable ? Signalez-la sous 5 jours",
-        "text": "Si de l'argent quitte votre compte à cause d'une faille dont ni vous ni votre banque n'êtes responsables, et que vous la signalez sous cinq jours calendaires, la banque doit tout vous rendre. Si votre banque est en faute, elle doit vous rembourser quel que soit le moment du signalement. Si l'on vous a piégé pour obtenir un OTP ou un PIN, ce remboursement intégral ne s'applique pas, mais vous pouvez récupérer jusqu'à ₹25 000.",
+        "text": "Si de l'argent quitte votre compte à cause d'une faille dont ni vous ni votre banque n'êtes responsables, et que vous la signalez sous cinq jours calendaires, la banque doit tout vous rendre. Si votre banque est en faute, elle doit vous rembourser quel que soit le moment du signalement. Si l'on vous a piégé pour obtenir un OTP ou un PIN, ce remboursement intégral ne s'applique pas ; une autre règle peut accorder une indemnisation partielle pour les petites fraudes, sous conditions strictes.",
         "example": "Un SMS pour un paiement que vous n'avez jamais fait ? Appelez votre banque tout de suite, et signalez-le aussi sur cybercrime.gov.in ou au 1930."
       },
       "de": {
         "title": "Betrug ohne deine Schuld? Melde ihn in 5 Tagen",
-        "text": "Verlässt Geld dein Konto durch eine Sicherheitslücke, an der weder du noch deine Bank schuld seid, und meldest du es innerhalb von fünf Kalendertagen, muss die Bank dir alles zurückgeben. War deine Bank schuld, muss sie es zurückgeben, egal wann du meldest. Hat dich jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, gilt diese volle Erstattung nicht, aber du kannst bis zu ₹25.000 zurückbekommen.",
+        "text": "Verlässt Geld dein Konto durch eine Sicherheitslücke, an der weder du noch deine Bank schuld seid, und meldest du es innerhalb von fünf Kalendertagen, muss die Bank dir alles zurückgeben. War deine Bank schuld, muss sie es zurückgeben, egal wann du meldest. Hat dich jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, gilt diese volle Erstattung nicht; eine eigene Regel kann bei kleinem Betrug unter strengen Bedingungen einen Teil erstatten.",
         "example": "SMS über eine Zahlung, die du nie gemacht hast? Ruf sofort deine Bank an und melde es auch auf cybercrime.gov.in oder unter 1930."
       }
     },
@@ -766,32 +766,32 @@
       "from": "2027-01-01",
       "until": "2027-12-31",
       "en": {
-        "title": "Tricked into a small fraud? Up to ₹25,000 back",
+        "title": "Tricked into a small fraud? Part of it may come back",
         "text": "If someone tricked you into sharing an OTP or PIN and you lost up to ₹50,000, your bank can pay you 85% of what you lost, up to ₹25,000, once in your life, if it finds your claim genuine.",
         "example": "Report it on cybercrime.gov.in or by calling 1930, and to your bank, within five days of the fraud. This covers frauds in 2027."
       },
       "hi": {
-        "title": "छोटी ठगी में फँसे? ₹25,000 तक वापस",
+        "title": "छोटी ठगी में फँसे? कुछ रक़म वापस मिल सकती है",
         "text": "अगर किसी ने धोखे से आपका OTP या PIN ले लिया और आपके ₹50,000 तक गए, तो बैंक आपको नुकसान का 85% दे सकता है, ज़्यादा से ज़्यादा ₹25,000, ज़िंदगी में एक बार, अगर उसे आपका दावा सच्चा लगे।",
         "example": "ठगी के पाँच दिन के अंदर cybercrime.gov.in पर या 1930 पर कॉल करके, और अपने बैंक को, शिकायत करें। यह 2027 में हुई ठगी पर लागू है।"
       },
       "bn": {
-        "title": "ছোট প্রতারণার শিকার? ₹২৫,০০০ পর্যন্ত ফেরত",
+        "title": "ছোট প্রতারণার শিকার? কিছু টাকা ফেরত পেতে পারেন",
         "text": "কেউ ঠকিয়ে আপনার OTP বা PIN নিয়ে নিলে আর ₹৫০,০০০ পর্যন্ত খোয়া গেলে, ব্যাংক আপনাকে ক্ষতির ৮৫% দিতে পারে, সর্বোচ্চ ₹২৫,০০০, জীবনে একবার, যদি আপনার দাবি সত্যি বলে মনে করে।",
         "example": "প্রতারণার পাঁচ দিনের মধ্যে cybercrime.gov.in-এ বা 1930-এ ফোন করে, আর নিজের ব্যাংকে, অভিযোগ জানান। এটা ২০২৭ সালে হওয়া প্রতারণার জন্য।"
       },
       "es": {
-        "title": "¿Te engañaron en un fraude pequeño? Hasta ₹25.000 de vuelta",
+        "title": "¿Te engañaron en un fraude pequeño? Podrías recuperar una parte",
         "text": "Si alguien te engañó para compartir un OTP o PIN y perdiste hasta ₹50.000, tu banco puede pagarte el 85 % de lo perdido, hasta ₹25.000, una vez en la vida, si considera que tu reclamación es auténtica.",
         "example": "Denúncialo en cybercrime.gov.in o llamando al 1930, y a tu banco, en los cinco días siguientes al fraude. Esto cubre fraudes en 2027."
       },
       "fr": {
-        "title": "Piégé dans une petite fraude ? Jusqu'à ₹25 000 remboursés",
+        "title": "Piégé dans une petite fraude ? Une partie peut vous être remboursée",
         "text": "Si quelqu'un vous a piégé pour obtenir un OTP ou un PIN et que vous avez perdu jusqu'à ₹50 000, votre banque peut vous rembourser 85 % de la perte, jusqu'à ₹25 000, une fois dans votre vie, si elle juge votre demande sincère.",
         "example": "Signalez-le sur cybercrime.gov.in ou au 1930, et à votre banque, dans les cinq jours suivant la fraude. Cela couvre les fraudes de 2027."
       },
       "de": {
-        "title": "Bei kleinem Betrug reingelegt? Bis zu ₹25.000 zurück",
+        "title": "Bei kleinem Betrug reingelegt? Ein Teil kann zurückkommen",
         "text": "Hat dich jemand dazu gebracht, ein OTP oder eine PIN preiszugeben, und du hast bis zu ₹50.000 verloren, kann deine Bank dir 85 % des Verlusts erstatten, bis zu ₹25.000, einmal im Leben, wenn sie deinen Antrag für echt hält.",
         "example": "Melde es innerhalb von fünf Tagen nach dem Betrug auf cybercrime.gov.in oder unter 1930 und bei deiner Bank. Das gilt für Betrugsfälle im Jahr 2027."
       }

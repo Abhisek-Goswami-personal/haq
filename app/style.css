@@ -229,7 +229,8 @@ a.btn{text-decoration:none;display:inline-block}
 .lawpick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 8px;border-radius:10px}
 .lawpick:hover{background:var(--bg)}
 .lawpick input{width:18px;height:18px;margin-top:3px;accent-color:var(--pink);flex:none}
-.lawpick:has(input:not(:checked)) span{opacity:.6}
+/* Unticked laws stay fully readable (people are asked to read each one); ticked ones get a soft tint */
+.lawpick:has(input:checked){background:var(--accent-tint,rgba(227,22,91,.08))}
 .morelaws{margin:10px 0}
 .morelaws summary{cursor:pointer;font-weight:700;color:var(--pinkink)}
 .grow{flex:1;min-width:200px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
@@ -1600,12 +1601,17 @@ html,body{overflow-x:clip}
 @media (max-width:400px){.topright{gap:6px}.langbar .lang-pick select{max-width:116px;padding:0 22px 0 30px!important;background-position:right 8px center!important}.brand .home{flex:none}}
 @media (max-width:340px){.langbar .lang-pick::before{display:none}.langbar .lang-pick select{padding-left:12px!important}.brand .home{font-size:0;gap:0}.brand .home .mark{margin:0}}
 
-/* Check page: one row of jump buttons that scrolls sideways on phones, instead of three stacked rows */
+/* Compliance page: three jobs, each one tap away. On phones they sit side by side as three
+   equal tiles (icon above words), so none is hidden off-screen; the breach one comes first. */
 .jump-h{margin:16px 0 0}
+.jump .btn{gap:8px}
+.jump .ji{display:inline-flex}
+.jump .ji .i{width:18px;height:18px}
 @media (max-width:560px){
-  .jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;scroll-snap-type:x proximity}
-  .jump::-webkit-scrollbar{display:none}
-  .jump .btn{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+  .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+  .jump .btn{flex-direction:column;gap:4px;min-height:72px;padding:10px 6px;border-radius:16px;font-size:13px;line-height:1.25;white-space:normal;overflow-wrap:break-word}
+  :lang(de) .jump .btn{hyphens:auto}
+  .jump .ji .i{width:22px;height:22px}
 }
 /* Narrow phones: module tabs keep their words whole; icons drop out to make room */
 @media (max-width:400px){.how-tabs button{padding:8px 4px;font-size:13px;gap:4px}.how-tabs button .i{display:none}}
