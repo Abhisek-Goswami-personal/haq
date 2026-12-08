@@ -211,7 +211,7 @@ a.btn{text-decoration:none;display:inline-block}
 @media (max-width:820px){
   .wizard-body{grid-template-columns:minmax(0,1fr)}
   .live{position:static;order:-1}
-  .stepper .lbl{display:none}
+  .stepper .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .summary dl div{grid-template-columns:1fr;gap:0}
 }
 @media print{

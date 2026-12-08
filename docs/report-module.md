@@ -147,7 +147,7 @@ The sample cases (the **Try a sample case** menu, and links such as `report.html
 
 ## Required answers, Review and the FIR form
 
-Only a few answers are required: where it happened (and which app, for apps), what happened, and, on the Review step, who checked it and the confirmation that the details are true (the complaints and the FIR form state both). A missing one is outlined next to the question; the page scrolls there and focus moves to it. On Review, if both are missing, both are outlined and listed at once, so nobody has to find them one at a time. The step bar can go back freely but can't skip forward past a required answer.
+Only a few answers are required: where it happened (and which app, for apps), what happened, and, on the Review step, who checked it and the confirmation that the details are true (the complaints and the FIR form state both). A missing one is outlined next to the question; the page scrolls there and focus moves to it. On Review, if both are missing, both are outlined and listed at once, so nobody has to find them one at a time. The step bar can go back freely but can't skip forward past a required answer. On phones the step bar shows only the numbers, but screen readers still hear each step's name ("1 Where"), the current step is announced as current, and each number has a 44px-tall tap area on touch screens.
 
 Everything else is optional. The Review step lists every answer with an **Edit** button, and a row of **+** chips for details that would make the complaint stronger (who it happened to, the date, who did it, your name, how to reach you). Tapping one opens that field.
 
