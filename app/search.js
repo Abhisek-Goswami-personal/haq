@@ -51,11 +51,47 @@ const GROUPS = [
   ["guides", "Guides"],
 ];
 
-const SUGGEST = ["UPI fraud", "Uber", "Instagram", "pension", "data breach", "FIR"];
+// Ready-made answers to "What do you need help with?", each with the words it searches for.
+const SUGGEST = [
+  ["Someone is harassing me", "harassment"],
+  ["I lost money online", "fraud"],
+  ["Something happened on an app", "app"],
+  ["Which government schemes can I get?", "scheme"],
+  ["My company had a data breach", "breach"],
+  ["I need a free lawyer", "lawyer"],
+];
+const REQUEST_PAGE = "https://abhisek-goswami.com/haq/request/";
 
 // The search's own words in every language (keyed by the English, like the rest of Haq).
 const DICT = {
   hi: {
+    "What do you need help with?": "आपको किस बात में मदद चाहिए?",
+    "Type in your own words, or tap one of these.": "अपने शब्दों में लिखें, या इनमें से किसी पर टैप करें।",
+    "Someone is harassing me": "कोई मुझे परेशान कर रहा है",
+    "I lost money online": "मेरे पैसे ऑनलाइन चले गए",
+    "Something happened on an app": "किसी ऐप पर कुछ हुआ",
+    "Which government schemes can I get?": "मुझे कौन-सी सरकारी योजनाएँ मिल सकती हैं?",
+    "My company had a data breach": "मेरी कंपनी का डेटा लीक हुआ",
+    "I need a free lawyer": "मुझे मुफ़्त वकील चाहिए",
+    "Do you wish to add it to Haq?": "क्या आप इसे Haq में जुड़वाना चाहेंगे?",
+    "Can't find what you need?": "जो चाहिए वह नहीं मिला?",
+    "Ask for it to be added": "इसे जोड़ने के लिए कहें",
+    "Tell us what's missing. Your email app opens with this filled in, and nothing is sent until you send it.": "बताएँ कि क्या कमी है। आपका ईमेल ऐप यह सब भरकर खुलेगा, और जब तक आप ख़ुद न भेजें, कुछ नहीं जाता।",
+    "Your name": "आपका नाम",
+    "optional": "वैकल्पिक",
+    "What should be added, and why?": "क्या जोड़ा जाए, और क्यों?",
+    "For example: add Snapchat, because someone is harassing me there.": "जैसे: Snapchat जोड़ें, क्योंकि वहाँ कोई मुझे परेशान कर रहा है।",
+    "What is it about?": "यह किस बारे में है?",
+    "Functionality": "सुविधा",
+    "Something Haq should do": "कोई काम जो Haq को करना चाहिए",
+    "How it works": "यह कैसे काम करता है",
+    "How it looks": "यह कैसा दिखता है",
+    "Please write a few words about what should be added.": "कृपया कुछ शब्दों में लिखें कि क्या जोड़ा जाए।",
+    "Back": "वापस",
+    "Continue to email": "ईमेल पर आगे बढ़ें",
+    "Thank you": "धन्यवाद",
+    "Finish in the page that opened: it opens your email app with everything filled in.": "जो पेज खुला है, वहाँ पूरा करें: वह आपका ईमेल ऐप सब भरकर खोलता है।",
+    "Back to search": "खोज पर वापस",
     "Search": "खोजें", "Search Haq": "Haq में खोजें", "What happened? Search Haq…": "क्या हुआ? Haq में खोजें…",
     "Search: what happened, an app, a law, a scheme…": "खोजें: क्या हुआ, कोई ऐप, क़ानून, योजना…",
     "Close": "बंद करें", "Try": "आज़माएँ", "Searches stay on this device.": "खोज इसी डिवाइस पर रहती है।",
@@ -81,6 +117,33 @@ const DICT = {
     "Open in Report": "रिपोर्ट में खोलें", "Open in Schemes": "योजनाओं में खोलें", "Open the compliance map": "अनुपालन मैप खोलें", "Report on this app": "इस ऐप पर रिपोर्ट करें",
   },
   bn: {
+    "What do you need help with?": "আপনার কী বিষয়ে সাহায্য দরকার?",
+    "Type in your own words, or tap one of these.": "নিজের ভাষায় লিখুন, বা এগুলোর একটিতে ট্যাপ করুন।",
+    "Someone is harassing me": "কেউ আমাকে হয়রান করছে",
+    "I lost money online": "অনলাইনে আমার টাকা চলে গেছে",
+    "Something happened on an app": "কোনও অ্যাপে কিছু ঘটেছে",
+    "Which government schemes can I get?": "আমি কোন সরকারি প্রকল্প পেতে পারি?",
+    "My company had a data breach": "আমার কোম্পানির ডেটা ফাঁস হয়েছে",
+    "I need a free lawyer": "আমার বিনামূল্যে উকিল দরকার",
+    "Do you wish to add it to Haq?": "আপনি কি এটা Haq-এ যোগ করাতে চান?",
+    "Can't find what you need?": "যা দরকার তা পাচ্ছেন না?",
+    "Ask for it to be added": "এটা যোগ করতে বলুন",
+    "Tell us what's missing. Your email app opens with this filled in, and nothing is sent until you send it.": "জানান কী নেই। আপনার ইমেল অ্যাপ সব ভরে খুলবে, আর আপনি নিজে না পাঠালে কিছুই যায় না।",
+    "Your name": "আপনার নাম",
+    "optional": "ঐচ্ছিক",
+    "What should be added, and why?": "কী যোগ করা উচিত, আর কেন?",
+    "For example: add Snapchat, because someone is harassing me there.": "যেমন: Snapchat যোগ করুন, কারণ সেখানে কেউ আমাকে হয়রান করছে।",
+    "What is it about?": "এটা কী নিয়ে?",
+    "Functionality": "সুবিধা",
+    "Something Haq should do": "যা Haq-এর করা উচিত",
+    "How it works": "এটা কীভাবে কাজ করে",
+    "How it looks": "এটা দেখতে কেমন",
+    "Please write a few words about what should be added.": "কী যোগ করা উচিত তা কয়েকটি শব্দে লিখুন।",
+    "Back": "ফিরে যান",
+    "Continue to email": "ইমেলে এগিয়ে যান",
+    "Thank you": "ধন্যবাদ",
+    "Finish in the page that opened: it opens your email app with everything filled in.": "যে পেজটি খুলেছে সেখানে শেষ করুন: সেটি আপনার ইমেল অ্যাপ সব ভরে খোলে।",
+    "Back to search": "খোঁজায় ফিরে যান",
     "Search": "খুঁজুন", "Search Haq": "Haq-এ খুঁজুন", "What happened? Search Haq…": "কী হয়েছে? Haq-এ খুঁজুন…",
     "Search: what happened, an app, a law, a scheme…": "খুঁজুন: কী হয়েছে, কোনও অ্যাপ, আইন, প্রকল্প…",
     "Close": "বন্ধ করুন", "Try": "চেষ্টা করুন", "Searches stay on this device.": "খোঁজা এই ডিভাইসেই থাকে।",
@@ -106,6 +169,33 @@ const DICT = {
     "Open in Report": "রিপোর্টে খুলুন", "Open in Schemes": "প্রকল্পে খুলুন", "Open the compliance map": "সম্মতি ম্যাপ খুলুন", "Report on this app": "এই অ্যাপে রিপোর্ট করুন",
   },
   es: {
+    "What do you need help with?": "¿Con qué necesitas ayuda?",
+    "Type in your own words, or tap one of these.": "Escribe con tus palabras o toca una de estas.",
+    "Someone is harassing me": "Alguien me está acosando",
+    "I lost money online": "Perdí dinero en línea",
+    "Something happened on an app": "Pasó algo en una app",
+    "Which government schemes can I get?": "¿Qué programas del Gobierno puedo recibir?",
+    "My company had a data breach": "Mi empresa sufrió una brecha de datos",
+    "I need a free lawyer": "Necesito un abogado gratuito",
+    "Do you wish to add it to Haq?": "¿Quieres que lo añadamos a Haq?",
+    "Can't find what you need?": "¿No encuentras lo que necesitas?",
+    "Ask for it to be added": "Pide que se añada",
+    "Tell us what's missing. Your email app opens with this filled in, and nothing is sent until you send it.": "Cuéntanos qué falta. Tu app de correo se abre con esto ya escrito, y no se envía nada hasta que tú lo envíes.",
+    "Your name": "Tu nombre",
+    "optional": "opcional",
+    "What should be added, and why?": "¿Qué se debería añadir y por qué?",
+    "For example: add Snapchat, because someone is harassing me there.": "Por ejemplo: añadir Snapchat, porque alguien me acosa allí.",
+    "What is it about?": "¿De qué se trata?",
+    "Functionality": "Funcionalidad",
+    "Something Haq should do": "Algo que Haq debería hacer",
+    "How it works": "Cómo funciona",
+    "How it looks": "Cómo se ve",
+    "Please write a few words about what should be added.": "Escribe unas palabras sobre lo que se debería añadir.",
+    "Back": "Atrás",
+    "Continue to email": "Continuar al correo",
+    "Thank you": "Gracias",
+    "Finish in the page that opened: it opens your email app with everything filled in.": "Termina en la página que se abrió: abre tu app de correo con todo ya escrito.",
+    "Back to search": "Volver a la búsqueda",
     "Search": "Buscar", "Search Haq": "Buscar en Haq", "What happened? Search Haq…": "¿Qué pasó? Busca en Haq…",
     "Search: what happened, an app, a law, a scheme…": "Busca: qué pasó, una app, una ley, un programa…",
     "Close": "Cerrar", "Try": "Prueba", "Searches stay on this device.": "Las búsquedas se quedan en este dispositivo.",
@@ -131,6 +221,33 @@ const DICT = {
     "Open in Report": "Abrir en Denunciar", "Open in Schemes": "Abrir en Programas", "Open the compliance map": "Abrir el mapa de cumplimiento", "Report on this app": "Denunciar en esta app",
   },
   fr: {
+    "What do you need help with?": "De quoi avez-vous besoin ?",
+    "Type in your own words, or tap one of these.": "Écrivez avec vos mots, ou touchez l’une de ces options.",
+    "Someone is harassing me": "Quelqu’un me harcèle",
+    "I lost money online": "J’ai perdu de l’argent en ligne",
+    "Something happened on an app": "Il s’est passé quelque chose sur une app",
+    "Which government schemes can I get?": "À quels programmes du gouvernement ai-je droit ?",
+    "My company had a data breach": "Mon entreprise a subi une violation de données",
+    "I need a free lawyer": "J’ai besoin d’un avocat gratuit",
+    "Do you wish to add it to Haq?": "Voulez-vous qu’on l’ajoute à Haq ?",
+    "Can't find what you need?": "Vous ne trouvez pas ce qu’il vous faut ?",
+    "Ask for it to be added": "Demander qu’on l’ajoute",
+    "Tell us what's missing. Your email app opens with this filled in, and nothing is sent until you send it.": "Dites-nous ce qui manque. Votre app de messagerie s’ouvre avec tout cela déjà rempli, et rien n’est envoyé tant que vous ne l’envoyez pas.",
+    "Your name": "Votre nom",
+    "optional": "facultatif",
+    "What should be added, and why?": "Que faudrait-il ajouter, et pourquoi ?",
+    "For example: add Snapchat, because someone is harassing me there.": "Par exemple : ajouter Snapchat, car quelqu’un m’y harcèle.",
+    "What is it about?": "De quoi s’agit-il ?",
+    "Functionality": "Fonctionnalité",
+    "Something Haq should do": "Quelque chose que Haq devrait faire",
+    "How it works": "Comment ça marche",
+    "How it looks": "À quoi ça ressemble",
+    "Please write a few words about what should be added.": "Écrivez quelques mots sur ce qu’il faudrait ajouter.",
+    "Back": "Retour",
+    "Continue to email": "Continuer vers l’e-mail",
+    "Thank you": "Merci",
+    "Finish in the page that opened: it opens your email app with everything filled in.": "Terminez dans la page qui s’est ouverte : elle ouvre votre messagerie avec tout déjà rempli.",
+    "Back to search": "Retour à la recherche",
     "Search": "Rechercher", "Search Haq": "Rechercher dans Haq", "What happened? Search Haq…": "Que s'est-il passé ? Cherchez dans Haq…",
     "Search: what happened, an app, a law, a scheme…": "Cherchez : ce qui s'est passé, une app, une loi, un programme…",
     "Close": "Fermer", "Try": "Essayez", "Searches stay on this device.": "Vos recherches restent sur cet appareil.",
@@ -156,6 +273,33 @@ const DICT = {
     "Open in Report": "Ouvrir dans Signaler", "Open in Schemes": "Ouvrir dans Programmes", "Open the compliance map": "Ouvrir la carte de conformité", "Report on this app": "Signaler sur cette app",
   },
   de: {
+    "What do you need help with?": "Wobei brauchst du Hilfe?",
+    "Type in your own words, or tap one of these.": "Schreib es in deinen Worten oder tipp auf einen dieser Vorschläge.",
+    "Someone is harassing me": "Jemand belästigt mich",
+    "I lost money online": "Ich habe online Geld verloren",
+    "Something happened on an app": "In einer App ist etwas passiert",
+    "Which government schemes can I get?": "Welche staatlichen Programme kann ich bekommen?",
+    "My company had a data breach": "Meine Firma hatte eine Datenpanne",
+    "I need a free lawyer": "Ich brauche einen kostenlosen Anwalt",
+    "Do you wish to add it to Haq?": "Möchtest du, dass wir es zu Haq hinzufügen?",
+    "Can't find what you need?": "Nicht gefunden, was du brauchst?",
+    "Ask for it to be added": "Darum bitten, es hinzuzufügen",
+    "Tell us what's missing. Your email app opens with this filled in, and nothing is sent until you send it.": "Sag uns, was fehlt. Deine E-Mail-App öffnet sich mit allem ausgefüllt, und nichts wird gesendet, bis du es selbst sendest.",
+    "Your name": "Dein Name",
+    "optional": "optional",
+    "What should be added, and why?": "Was sollte hinzukommen, und warum?",
+    "For example: add Snapchat, because someone is harassing me there.": "Zum Beispiel: Snapchat hinzufügen, weil mich dort jemand belästigt.",
+    "What is it about?": "Worum geht es?",
+    "Functionality": "Funktion",
+    "Something Haq should do": "Etwas, das Haq können sollte",
+    "How it works": "Wie es funktioniert",
+    "How it looks": "Wie es aussieht",
+    "Please write a few words about what should be added.": "Schreib bitte ein paar Worte dazu, was hinzukommen sollte.",
+    "Back": "Zurück",
+    "Continue to email": "Weiter zur E-Mail",
+    "Thank you": "Danke",
+    "Finish in the page that opened: it opens your email app with everything filled in.": "Mach auf der Seite weiter, die sich geöffnet hat: Sie öffnet deine E-Mail-App mit allem ausgefüllt.",
+    "Back to search": "Zurück zur Suche",
     "Search": "Suchen", "Search Haq": "In Haq suchen", "What happened? Search Haq…": "Was ist passiert? Such in Haq…",
     "Search: what happened, an app, a law, a scheme…": "Such nach: was passiert ist, einer App, einem Gesetz, einem Programm…",
     "Close": "Schließen", "Try": "Probier", "Searches stay on this device.": "Deine Suche bleibt auf diesem Gerät.",
@@ -193,7 +337,9 @@ function entry(e) {
   return { ...e, shown, shownSub: e.sub ? tr(e.sub) : "", hay: fold([e.pre, e.title, shown, e.sub, e.sub && tr(e.sub), e.kw].filter(Boolean).join(" ")), head: fold(`${e.pre || ""} ${e.title} ${shown}`) };
 }
 
+let building = null;
 async function buildIndex() {
+  const lang = currentLang();
   const list = [...ACTIONS, ...HELPLINES, ...GUIDES];
   const safe = (p) => loadPack(p).catch(() => null);
   const [report, dir, ben, map, eng] = await Promise.all([
@@ -211,7 +357,7 @@ async function buildIndex() {
   for (const s of ben?.schemes || []) list.push({ g: "schemes", ic: "landmark", title: s.name, sub: s.benefit, href: "benefits.html", kw: `${s.ministry || ""} ${s.id.replace(/-/g, " ")} yojana scheme` });
   for (const i of map?.items || []) list.push({ g: "biz", ic: "globe", title: i.name, sub: "Open the compliance map", href: "compliance.html#map", kw: `${i.kind || ""} ${i.what || ""}` });
   index = list.map(entry);
-  index.lang = currentLang();
+  index.lang = lang;
 }
 
 function search(q) {
@@ -222,7 +368,7 @@ function search(q) {
     let s = 0;
     for (const w of words) {
       if (!e.hay.includes(w)) { s = -1; break; }
-      s += e.head.startsWith(w) ? 6 : e.head.includes(` ${w}`) || e.head.includes(w) ? 4 : 1;
+      s += e.head.startsWith(w) ? 6 : e.head.includes(` ${w}`) ? 4 : e.head.includes(w) ? 2 : 1;
     }
     if (s > 0) scored.push([s + (e.g === "do" ? 2 : e.g === "help" ? 1 : 0), e]);
   }
@@ -252,8 +398,18 @@ function sheet() {
   dlg.querySelector(".srch-x").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   input.addEventListener("input", draw);
+  document.addEventListener("haq:lang", () => {
+    index = null;
+    dlg.setAttribute("aria-label", tr("Search Haq"));
+    input.placeholder = tr("Search: what happened, an app, a law, a scheme…");
+    input.setAttribute("aria-label", tr("Search Haq"));
+    dlg.querySelector(".srch-x").setAttribute("aria-label", tr("Close"));
+    dlg.querySelector(".srch-foot span").textContent = tr("Searches stay on this device.");
+    if (dlg.open) openSearch(input.value);
+  });
   dlg.addEventListener("keydown", keys);
   out.addEventListener("click", (e) => {
+    if (e.target.closest("[data-ask]")) { askView(input.value.trim()); return; }
     const s = e.target.closest("[data-try]");
     if (s) { input.value = s.dataset.try; draw(); input.focus(); return; }
     const a = e.target.closest("a.srch-r");
@@ -267,13 +423,13 @@ function draw() {
   const q = input.value.trim();
   if (!index) { out.innerHTML = `<p class="srch-empty">…</p>`; return; }
   if (!q) {
-    out.innerHTML = `<p class="srch-h">${esc(tr("Try"))}</p><div class="srch-chips">${SUGGEST.map((s) => `<button type="button" class="chip" data-try="${esc(s)}">${esc(s)}</button>`).join("")}</div>` + group("do", index.filter((e) => e.g === "do").slice(0, 6));
+    out.innerHTML = `<h2 class="srch-ask">${esc(tr("What do you need help with?"))}</h2><p class="srch-ask-sub">${esc(tr("Type in your own words, or tap one of these."))}</p><div class="srch-chips">${SUGGEST.map(([label, q]) => `<button type="button" class="chip" data-try="${esc(q)}">${esc(tr(label))}</button>`).join("")}</div>` + group("do", index.filter((e) => e.g === "do").slice(0, 6)) + askRow(false);
     live.textContent = "";
     return;
   }
   const hits = search(q);
-  if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or open Report."))}</p>`; live.textContent = tr("Nothing found. Try another word, or open Report."); return; }
-  out.innerHTML = GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("");
+  if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or open Report."))}</p>` + askRow(true); live.textContent = tr("Nothing found. Try another word, or open Report."); return; }
+  out.innerHTML = GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
 }
 
@@ -286,7 +442,43 @@ function group(g, items) {
     <span class="srch-go" aria-hidden="true">${icon(e.ext ? "external" : "next") || icon("next")}</span></a></li>`).join("")}</ul></section>`;
 }
 
+function askRow(big) {
+  return `<div class="srch-ask-row${big ? " big" : ""}"><p>${esc(tr(big ? "Do you wish to add it to Haq?" : "Can't find what you need?"))}</p><button type="button" class="btn${big ? " primary" : " ghost"} small" data-ask>${icon("bulb")}<span>${esc(tr("Ask for it to be added"))}</span></button></div>`;
+}
+
+// "Ask for it to be added": a short sheet. Sending opens a page on the Haq website that
+// opens the person's own email app with this filled in; nothing is sent until they send it.
+// The words travel after "#" in the link, which browsers never send to a server.
+function askView(q) {
+  out.innerHTML = `<section class="ask" aria-labelledby="ask-h">
+    <h2 id="ask-h" class="srch-ask">${esc(tr("Ask for it to be added"))}</h2>
+    <p class="srch-ask-sub">${esc(tr("Tell us what's missing. Your email app opens with this filled in, and nothing is sent until you send it."))}</p>
+    <div class="ask-group">
+      <label class="ask-field"><span>${esc(tr("Your name"))} <small>${esc(tr("optional"))}</small></span><input id="ask-name" autocomplete="name" maxlength="80" data-nodraft></label>
+      <label class="ask-field"><span>${esc(tr("What should be added, and why?"))}</span><textarea id="ask-what" rows="4" maxlength="1500" data-nodraft placeholder="${esc(tr("For example: add Snapchat, because someone is harassing me there."))}">${esc(q)}</textarea></label>
+    </div>
+    <fieldset class="ask-kind"><legend>${esc(tr("What is it about?"))}</legend>
+      ${[["functionality", "Functionality", "Something Haq should do"], ["ux", "UX", "How it works"], ["ui", "UI", "How it looks"]].map(([v, l, h], i) => `<label><input type="radio" name="ask-kind" value="${v}"${i ? "" : " checked"}><b>${esc(tr(l))}</b><small>${esc(tr(h))}</small></label>`).join("")}
+    </fieldset>
+    <p class="ask-err" id="ask-err" role="alert" hidden>${esc(tr("Please write a few words about what should be added."))}</p>
+    <div class="ask-acts"><button type="button" class="btn ghost" data-ask-back>${icon("back")}<span>${esc(tr("Back"))}</span></button><button type="button" class="btn primary" data-ask-send><span>${esc(tr("Continue to email"))}</span>${icon("next")}</button></div>
+  </section>`;
+  const what = out.querySelector("#ask-what");
+  what.focus();
+  out.querySelector("[data-ask-back]").addEventListener("click", () => { input.focus(); draw(); });
+  out.querySelector("[data-ask-send]").addEventListener("click", () => {
+    const text = what.value.trim();
+    if (text.length < 5) { out.querySelector("#ask-err").hidden = false; what.focus(); return; }
+    const p = new URLSearchParams({ t: out.querySelector('input[name="ask-kind"]:checked').value, w: text, n: out.querySelector("#ask-name").value.trim(), l: currentLang(), p: location.pathname.split("/").pop() || "index.html" });
+    const url = `${REQUEST_PAGE}#${p.toString()}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    out.innerHTML = `<div class="ask-done">${icon("check")}<h2 class="srch-ask">${esc(tr("Thank you"))}</h2><p class="srch-ask-sub">${esc(tr("Finish in the page that opened: it opens your email app with everything filled in."))}</p><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(tr("Continue to email"))}</span>${icon("next")}</a> <button type="button" class="btn ghost" data-ask-back>${esc(tr("Back to search"))}</button></div>`;
+    out.querySelector("[data-ask-back]").addEventListener("click", () => { input.value = ""; input.focus(); draw(); });
+  });
+}
+
 function keys(e) {
+  if (out.querySelector(".ask")) return;
   const links = [...out.querySelectorAll("a.srch-r")];
   const i = links.indexOf(document.activeElement);
   if (e.key === "ArrowDown") { e.preventDefault(); (links[i + 1] || links[0])?.focus(); }
@@ -302,5 +494,5 @@ export async function openSearch(prefill = "") {
   input.value = prefill;
   input.focus();
   draw();
-  if (!index) { await buildIndex(); draw(); }
+  if (!index) { await (building ||= buildIndex().finally(() => { building = null; })); if (index?.lang !== currentLang()) { index = null; return openSearch(input.value); } draw(); }
 }

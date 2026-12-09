@@ -5,6 +5,17 @@
 (function () {
   var root = document.documentElement;
   try { if (localStorage.getItem("haq.theme") === "dark") root.setAttribute("data-theme", "dark"); } catch (e) { /* private mode: stay light */ }
+  // 3. In Hindi, Bengali, Spanish, French or German, starts loading that language at once
+  //    and holds the page back (at most 0.7 s) until it is translated, so English never flashes.
+  var lang = null, files = { hi: "i18n-text.js", bn: "i18n-text.js", es: "i18n-es.js", fr: "i18n-fr.js", de: "i18n-de.js" };
+  try { lang = localStorage.getItem("haq.lang"); } catch (e) { /* ignore */ }
+  if (lang && files[lang]) {
+    var l = document.createElement("link");
+    l.rel = "modulepreload"; l.href = files[lang];
+    document.head.appendChild(l);
+    root.classList.add("lang-pending");
+    setTimeout(function () { root.classList.remove("lang-pending"); }, 700);
+  }
   var path = location.pathname;
   if (!/(\/|\/index\.html)$/.test(path)) return;
   var seen = null, opened = null;

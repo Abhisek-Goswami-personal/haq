@@ -280,6 +280,8 @@ export default {
   "home.compliance.go": "Meine Erklärung prüfen",
   "home.aid.title": "Kostenlose Rechtshilfe",
   "search.open": "Suchen",
+  "flow.sub": "Sag Haq, was passiert ist, sieh, was das Gesetz sagt, und entscheide dann, was du tust. Haq handelt nie für dich.",
+  "community.stand.sub": "Die Versprechen, die Haq hält, egal was noch dazukommt.",
   "search.pill": "In Haq suchen",
   "search.home": "Was ist passiert? Such in Haq…",
   "nav.home": "Start",

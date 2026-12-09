@@ -4,6 +4,8 @@
 import { COUNTRIES, EU_STATES, clockFor, clockIcs, clockItems, homesFor, mapFor, mapMarkdown, noticePacksFor, notesFor, regionOf, regionsFor, whyFor } from "./map-engine.js";
 import { loadPack } from "./common.js";
 import { addDictionary, t } from "./i18n.js";
+import { readBusiness } from "./describe.js";
+import { describePanel, tx } from "./describe-ui.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -87,6 +89,24 @@ async function init() {
   clock();
   fromLink();
   addEventListener("hashchange", fromLink);
+  // "Describe your business in a sentence": Haq picks the industry and regions; the person checks them.
+  const label = (list, id) => t(list.find((x) => x.id === id)?.label || id, pack.i18n);
+  describePanel($("m-describe"), {
+    title: "Describe your business in a sentence",
+    hint: "Optional. For example: “Fintech app in India with EU users.” Haq picks the industry and regions for you to check.",
+    empty: "Nothing recognised yet. Try your industry and where your customers are.",
+    button: "Show the laws for this",
+    read: readBusiness,
+    render: (f) => ({ chips: [
+      ...f.industry.map((id) => `${tx("Industry")}: ${label(pack.industries, id)}`),
+      ...f.home.map((id) => `${tx("Based in")}: ${label(pack.regions, id)}`),
+      ...f.clients.map((id) => `${tx("Customers in")}: ${label(pack.regions, id)}`),
+    ] }),
+    apply: (f) => {
+      const h = `map&industry=${f.industry.join(",")}&home=${f.home.join(",")}&clients=${f.clients.join(",")}`;
+      if (location.hash.slice(1) === h) fromLink(); else location.hash = h;
+    },
+  });
 }
 
 // Where the business is registered (ISO country codes). Asked at the top of

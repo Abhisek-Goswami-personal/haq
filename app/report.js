@@ -146,10 +146,9 @@ async function init() {
     goTo(1, false);
     return true;
   };
-  const fromApp = !fromLink && appLink(location.hash);
   // Answers are kept for this visit, so a reload or an app update loses nothing.
   draft = keepDraft($("form"), "haq.draft.report");
-  if (!fromLink && !fromApp) {
+  if (!fromLink) {
     const d = draft.restore();
     if (d) {
       (d.proof || []).forEach((x) => proofTicks.add(x));
@@ -157,6 +156,7 @@ async function init() {
       goTo(Math.min(Math.max(d.step || 1, 1), STEPS.length));
       keptNote();
     }
+    appLink(location.hash);
   }
   const saveNow = () => draft.save({ step, proof: [...proofTicks] });
   $("form").addEventListener("input", saveNow);
@@ -164,7 +164,7 @@ async function init() {
   addEventListener("hashchange", () => {
     const id = new URLSearchParams(location.hash.slice(1)).get("example");
     if (id && EXAMPLES.some((e) => e.id === id)) { $("example").value = id; loadExample(id); }
-    else appLink(location.hash);
+    else if (new URLSearchParams(location.hash.slice(1)).get("app") !== $("platform").value) appLink(location.hash);
   });
 }
 

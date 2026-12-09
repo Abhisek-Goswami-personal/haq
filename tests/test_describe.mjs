@@ -1,0 +1,51 @@
+// "Describe it in your own words": the sentence readers for Schemes and the compliance map.
+import assert from "node:assert/strict";
+import { readPerson, readBusiness } from "../app/describe.js";
+
+let p = readPerson("I'm a 45-year-old farmer and I have a bank account");
+assert.deepEqual(p, { age: 45, work: "farmer", bank: true });
+p = readPerson("I am a woman, 27 years, pregnant, homemaker, no bank account");
+assert.equal(p.sex, "woman"); assert.equal(p.age, 27); assert.equal(p.mother, true); assert.equal(p.work, "home"); assert.equal(p.bank, false);
+p = readPerson("मैं ५२ साल की महिला हूँ, घरों में काम करती हूँ, मजदूर");
+assert.equal(p.age, 52); assert.equal(p.sex, "woman"); assert.equal(p.work, "unorganised");
+assert.equal(readPerson("delivery driver earning Rs 18,000 a month").income, 18000);
+assert.equal(readPerson("I am a man").sex, "man");
+assert.equal(readPerson("woman").sex, "woman", "'woman' must not read as 'man'");
+assert.equal(readPerson("transgender student, 19 years").sex, "transgender");
+assert.deepEqual(readPerson(""), {});
+assert.equal(readPerson("retired, 72 years old").work, "retired");
+
+let b = readBusiness("Fintech app in India with EU users");
+assert.ok(b.industry.includes("finance") && b.industry.includes("tech"));
+assert.deepEqual(b.home, ["in"]); assert.deepEqual(b.clients, ["eu"]);
+b = readBusiness("Hospital chain based in India, patients from the UK and US");
+assert.deepEqual(b.industry, ["healthcare"]); assert.deepEqual(b.home, ["in"]); assert.deepEqual(b.clients.sort(), ["uk", "us"]);
+b = readBusiness("an online store that sells to customers in Germany");
+assert.ok(b.industry.includes("ecommerce")); assert.deepEqual(b.home, []); assert.deepEqual(b.clients, ["eu"]);
+assert.deepEqual(readBusiness("tell us about it").home, [], "the word 'us' is not the United States");
+// Review fixes, 9 Dec
+assert.equal(readPerson("I do not have a bank account").bank, false);
+assert.equal(readPerson("I don't have a bank account").bank, false);
+assert.equal(readPerson("I am not pregnant").mother, undefined);
+assert.equal(readPerson("farmer for 20 years").age, undefined, "a duration is not an age");
+assert.equal(readPerson("I am 45 years old").age, 45);
+assert.equal(readPerson("45 साल का किसान").age, 45);
+assert.equal(readPerson("20 साल से खेती").age, undefined);
+assert.equal(readPerson("my salary is 9000").age, undefined, "'sal' inside 'salary' is not an age");
+assert.equal(readPerson("worked 5 years 5000 saved").income, undefined, "'rs' inside 'years' is not rupees");
+assert.equal(readPerson("I earn Rs 9000").income, 9000);
+assert.notEqual(readPerson("domestic violence at home").work, "unorganised");
+assert.notEqual(readPerson("I shop online").work, "self_employed");
+assert.notEqual(readPerson("my daughter goes to school").work, "student");
+assert.equal(readPerson("नौकरी नहीं है").work, "none");
+assert.ok(!readBusiness("an oil painting studio").industry.includes("energy"));
+assert.ok(!readBusiness("sells 500 ml bottles").industry.includes("ai"));
+b = readBusiness("We sell cars to people in the US and the EU");
+assert.deepEqual(b.home, []); assert.deepEqual(b.clients.sort(), ["eu", "us"]);
+// The same business in every language (UX review, 9 Dec)
+for (const t of ["Fintech app in India with EU users", "Fintech-App in Indien mit EU-Nutzern", "App fintech en India con usuarios de la UE", "Application fintech en Inde avec des utilisateurs de l’UE", "भारत में फिनटेक ऐप, यूरोप के ग्राहक", "ভারতে ফিনটেক অ্যাপ, ইউরোপের গ্রাহক"]) {
+  const r = readBusiness(t);
+  assert.deepEqual([r.home, r.clients], [["in"], ["eu"]], t); assert.ok(r.industry.includes("finance"), t);
+}
+assert.deepEqual(readBusiness("Fintech app in India with EU and UK users").clients, ["eu", "uk"]);
+console.log("describe: all checks passed");

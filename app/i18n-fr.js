@@ -280,6 +280,8 @@ export default {
   "home.compliance.go": "Vérifier ma politique",
   "home.aid.title": "Aide juridique gratuite",
   "search.open": "Rechercher",
+  "flow.sub": "Dites à Haq ce qui s’est passé, voyez ce que dit la loi, puis décidez quoi faire. Haq n’agit jamais à votre place.",
+  "community.stand.sub": "Les promesses que Haq tient, quoi qu’il ajoute ensuite.",
   "search.pill": "Rechercher dans Haq",
   "search.home": "Que s'est-il passé ? Cherchez dans Haq…",
   "nav.home": "Accueil",
