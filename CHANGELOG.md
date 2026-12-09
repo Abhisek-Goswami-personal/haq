@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Tips sooner, and a switch in Settings.** "Stuck?" tips now show after 5 seconds instead of 9. The gear menu is now **Settings**, with **Show tips when I seem stuck** on top and machine translation below it, in every language.
+- **Breach report: no counting from a future time.** If the "found out" time is in the future, Haq says so instead of showing deadlines, and the date picker offers no time after now. Checked: deadlines (6 h, 24 h, 72 h), "Overdue by", the live countdown, the next-24-hours summary and the calendar file all count correctly from the time you found out.
 - **Tips when you seem stuck.** If nothing happens for a few seconds on a step that still needs an answer, or you press Back twice, a glowing ring points at the real thing to tap, with one line of help, in your language. Tap **Got it**, or **Don't show tips**; **Show tips again** at the bottom of any page turns them back on. Never shown during SOS. Works offline and sends nothing; only the "tips off" choice is remembered in your browser (privacy notice updated).
 - **Calmer red strip on phones.** The emergency numbers and **Open SOS** are back to their normal size, so the strip reads as one calm line; an invisible area around each still makes them easy to tap. The language name ("English") is no longer cut off on small phones.
 - **Search understands a bit more.** "driver shouting at me" finds verbal abuse (new search words: shouting, yelling, चिल्लाया, बदतमीज़ी); two-word searches allow one word to miss; small Hindi words like "लिए" and "पर" no longer cause odd matches. On **Schemes**, "मेरी माँ…" is read as a woman.

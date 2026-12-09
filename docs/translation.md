@@ -37,7 +37,7 @@ Every page has a small **i** button next to the ⚙ settings button. It explains
    - Safari on iPhone: tap **aA** in the address bar, then **Translate** (where the iPhone offers it).
 
    The browser's Translate may send the page's text to the company behind the browser, so the i button suggests using it to read and turning it off before typing personal details.
-3. **Haq's own page translation keeps typed details private.** Open ⚙ **Translation settings**, add a LibreTranslate server and its API key, and press **Translate the whole page**. Anything the person typed, or a file name they picked, is left out of what is sent. A key can be bought from [libretranslate.com](https://libretranslate.com/), or someone technical can run a free LibreTranslate server (it is open source).
+3. **Haq's own page translation keeps typed details private.** Open ⚙ **Settings**, add a LibreTranslate server and its API key, and press **Translate the whole page**. Anything the person typed, or a file name they picked, is left out of what is sent. A key can be bought from [libretranslate.com](https://libretranslate.com/), or someone technical can run a free LibreTranslate server (it is open source).
 
 Whichever way is used, the English text is the reference: if something matters, check the English.
 

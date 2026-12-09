@@ -50,7 +50,7 @@ Clearing site data also removes your saved language, dark mode choice and SOS co
 - Tap **हि** or **বা** at the top of the page. It works offline.
 - A few legal names, like BNS section numbers, stay in English on purpose, so they match official papers.
 - For other languages, see the **i** button next to the language switch. Your browser's own Translate works too.
-- If you added a LibreTranslate server and it fails, check the server address and API key under ⚙ **Translation settings**, or remove them to go back to the built-in languages.
+- If you added a LibreTranslate server and it fails, check the server address and API key under ⚙ **Settings**, or remove them to go back to the built-in languages.
 
 ## Copy, download or share doesn't work
 
