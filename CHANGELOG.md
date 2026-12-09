@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **French spacing in Compliance.** The "Registered in" line now reads *Immatriculée en :*, with the space French puts before a colon. Other languages are unchanged.
 - **File a police complaint online, if your state allows it.** The police step on your route now has a **File online, if your state allows it** button, which opens the Ministry of Home Affairs' Digital Police Portal with each state's police citizen portal. The printable FIR information for any police station stays right next to it.
 - **e-Zero FIR for cyber fraud.** The cyber crime step now explains that in 18 States and Union Territories a fraud complaint on 1930 or cybercrime.gov.in, above a loss amount the State or UT sets, automatically becomes an e-Zero FIR; you then visit the cyber crime police station within three days to make it a regular FIR. In all six languages, from the Ministry of Home Affairs' answer in the Lok Sabha.
 - **GDPR notice check cites the law itself.** Its source is now the official EU text on EUR-Lex instead of a private reference site. All 12 checks were compared with Article 13 there and match.

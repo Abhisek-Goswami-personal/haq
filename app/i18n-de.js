@@ -353,6 +353,7 @@ export default {
   "Ask for it on the roadmap": "Wünsch es dir auf der Roadmap",
   "Continue": "Weiter",
   "Registered in": "Eingetragen in",
+  "Registered in:": "Eingetragen in:",
   "Remove": "Entfernen",
   "Sample business": "Beispielunternehmen",
   "Back to my business": "Zurück zu meinem Unternehmen",
