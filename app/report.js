@@ -132,9 +132,24 @@ async function init() {
   // Links such as report.html#example=uber-driver open a sample case (used by the home page demo).
   const fromLink = new URLSearchParams(location.hash.slice(1)).get("example");
   if (fromLink && EXAMPLES.some((e) => e.id === fromLink)) { $("example").value = fromLink; loadExample(fromLink); }
+  // Links from search such as report.html#app=uber (or #app=other&name=Dunzo) start a report about that app.
+  const appLink = (h) => {
+    const p = new URLSearchParams(h.slice(1)), id = p.get("app");
+    if (!id) return false;
+    const radio = document.querySelector('input[name="place"][value="app"]');
+    if (!radio) return false;
+    radio.checked = true;
+    const known = [...$("platform").options].some((o) => o.value === id);
+    $("platform").value = known ? id : "other";
+    if (!known) $("app-name").value = (p.get("name") || "").slice(0, 80);
+    refresh();
+    goTo(1, false);
+    return true;
+  };
+  const fromApp = !fromLink && appLink(location.hash);
   // Answers are kept for this visit, so a reload or an app update loses nothing.
   draft = keepDraft($("form"), "haq.draft.report");
-  if (!fromLink) {
+  if (!fromLink && !fromApp) {
     const d = draft.restore();
     if (d) {
       (d.proof || []).forEach((x) => proofTicks.add(x));
@@ -149,6 +164,7 @@ async function init() {
   addEventListener("hashchange", () => {
     const id = new URLSearchParams(location.hash.slice(1)).get("example");
     if (id && EXAMPLES.some((e) => e.id === id)) { $("example").value = id; loadExample(id); }
+    else appLink(location.hash);
   });
 }
 
@@ -809,7 +825,7 @@ function actionsFor(r, dr) {
   const btns = [];
   if (r.phone) btns.push(tel(r.phone));
   if (r.action === "email" && r.email && draft) btns.push(`<a class="btn primary small" href="${esc(mailtoLink(r.email, draft))}">${icon("mail")}Open email, complaint filled in</a>`, copyBtn);
-  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>${icon("download")}Download FIR information (PDF)</button>`, r.url ? `<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">File online, if your state allows it</a>` : "", copyBtn);
+  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>${icon("download")}Download FIR information (PDF)</button>`, r.url ? `<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${icon("globe")}<span>File online, if your state allows it</span><span class="vh">(opens in a new tab)</span></a>` : "", copyBtn);
   else if ((r.action === "portal" || r.action === "email") && r.url) btns.push(draft ? `<button type="button" class="btn primary small" data-copy-open="${key}" data-url="${esc(r.url)}">${icon("copy")}Copy complaint and open the portal</button>` : `<a class="btn primary small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the official page</a>`);
   else if (r.action === "info" && draft) btns.push(copyBtn);
   else if (r.action === "steps") { if (r.url) btns.push(`<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the platform</a>`); btns.push(copyBtn); }

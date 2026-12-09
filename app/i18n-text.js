@@ -4,6 +4,8 @@
 
 export const TEXT = {
  "hi": {
+  "(opens in a new tab)": "(नए टैब में खुलता है)",
+  "Search": "खोजें",
   "(added by you)": "(आपने जोड़ा)",
   "Loaded the sample notice for a fictional app": "एक काल्पनिक ऐप का नमूना नोटिस लोड हो गया",
   "Paste a privacy notice or open a file first.": "पहले कोई प्राइवेसी नोटिस चिपकाएँ या फ़ाइल खोलें।",
@@ -267,7 +269,7 @@ export const TEXT = {
   "Call 14490": "14490 पर कॉल करें",
   "Copy complaint and open the portal": "शिकायत कॉपी करें और पोर्टल खोलें",
   "File a police complaint": "पुलिस में शिकायत दर्ज करें",
-  "Complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR), which must be signed within 3 days to be taken on record (BNSS Section 173). Take the printed complaint with you and ask for a copy of what is recorded. Some states also let you file a complaint online on their police citizen portal, listed on the Digital Police Portal (Ministry of Home Affairs).": "किसी भी थाने में शिकायत करें, चाहे घटना उस इलाके के बाहर हुई हो (ज़ीरो FIR), या इसे इलेक्ट्रॉनिक रूप से भेजें (ई-FIR), जिस पर 3 दिन के अंदर हस्ताक्षर करना ज़रूरी है (BNSS धारा 173)। छपी हुई शिकायत साथ ले जाएँ और दर्ज की गई बात की कॉपी माँगें। कुछ राज्य अपने पुलिस नागरिक पोर्टल पर ऑनलाइन शिकायत दर्ज करने की सुविधा भी देते हैं; इनकी सूची डिजिटल पुलिस पोर्टल (गृह मंत्रालय) पर है।",
+  "Complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR), which must be signed within 3 days to be taken on record (BNSS Section 173). Take the printed complaint with you and ask for a copy of what is recorded. Some states also take complaints online.": "किसी भी थाने में शिकायत करें, चाहे घटना उस इलाके के बाहर हुई हो (ज़ीरो FIR), या इसे इलेक्ट्रॉनिक रूप से भेजें (ई-FIR), जिस पर 3 दिन के अंदर हस्ताक्षर करना ज़रूरी है (BNSS धारा 173)। छपी हुई शिकायत साथ ले जाएँ और दर्ज की गई बात की कॉपी माँगें। कुछ राज्य ऑनलाइन शिकायत भी लेते हैं।",
   "Download FIR information (PDF)": "FIR जानकारी डाउनलोड करें (PDF)",
   "File online, if your state allows it": "ऑनलाइन दर्ज करें, अगर आपका राज्य अनुमति देता है",
   "Raise it as a consumer complaint": "उपभोक्ता शिकायत के रूप में उठाएँ",
@@ -336,7 +338,7 @@ export const TEXT = {
   "If the grievance officer does not reply, or you disagree with the decision, appeal online.": "अगर शिकायत अधिकारी जवाब न दे, या आप फ़ैसले से सहमत न हों, तो ऑनलाइन अपील करें।",
   "Appeal within 30 days of the grievance officer's decision or of the date a reply was due.": "शिकायत अधिकारी के फ़ैसले या जवाब की आख़िरी तारीख से 30 दिनों के अंदर अपील करें।",
   "Report on the National Cyber Crime Reporting Portal": "राष्ट्रीय साइबर क्राइम रिपोर्टिंग पोर्टल पर रिपोर्ट करें",
-  "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930. In 18 States and Union Territories, a financial fraud complaint on 1930 or this portal, above a loss amount set by the State or UT, automatically becomes an e-Zero FIR and is sent to the cyber crime police station; visit it within three days to make it a regular FIR.": "ऑनलाइन उत्पीड़न, धमकी, अश्लील सामग्री या फ़ोटो के दुरुपयोग के लिए। महिलाओं और बच्चों के ख़िलाफ़ अपराधों का अलग हिस्सा है, जिसमें नाम बताए बिना भी शिकायत कर सकते हैं। ऑनलाइन पैसों की धोखाधड़ी के लिए 1930 पर कॉल करें। 18 राज्यों और केंद्रशासित प्रदेशों में, 1930 या इस पोर्टल पर की गई वित्तीय धोखाधड़ी की शिकायत, अगर नुकसान राज्य या केंद्रशासित प्रदेश द्वारा तय राशि से अधिक है, अपने आप ई-ज़ीरो FIR बन जाती है और साइबर क्राइम थाने को भेजी जाती है; इसे नियमित FIR बनवाने के लिए तीन दिन के भीतर वहाँ जाएँ।",
+  "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930. In 18 States and Union Territories, a financial fraud complaint on 1930 or this portal becomes an e-Zero FIR by itself. This happens above a loss amount set by the State or UT. Then visit the police station within three days to make it a regular FIR.": "ऑनलाइन उत्पीड़न, धमकी, अश्लील सामग्री या फ़ोटो के दुरुपयोग के लिए। महिलाओं और बच्चों के ख़िलाफ़ अपराधों का अलग हिस्सा है, जिसमें नाम बताए बिना भी शिकायत कर सकते हैं। ऑनलाइन पैसों की धोखाधड़ी के लिए 1930 पर कॉल करें। 18 राज्यों और केंद्रशासित प्रदेशों में, 1930 या इस पोर्टल पर की गई वित्तीय धोखाधड़ी की शिकायत अपने आप ई-ज़ीरो FIR बन जाती है। ऐसा तब होता है जब नुकसान राज्य या केंद्रशासित प्रदेश की तय की गई राशि से ज़्यादा हो। फिर इसे नियमित FIR बनवाने के लिए तीन दिन के भीतर थाने जाएँ।",
   "Call 1930": "1930 पर कॉल करें",
   "Someone is injured. Call 108 for an ambulance.": "किसी को चोट लगी है। एम्बुलेंस के लिए 108 पर कॉल करें।",
   "Call 108": "108 पर कॉल करें",
@@ -996,6 +998,8 @@ export const TEXT = {
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "पक्का नहीं पता, कोई बात नहीं। हक़ सामान्य रास्ता दिखाएगा, और आप कभी भी अपना जवाब बदल सकते हैं।"
  },
  "bn": {
+  "(opens in a new tab)": "(নতুন ট্যাবে খোলে)",
+  "Search": "খুঁজুন",
   "(added by you)": "(আপনি যোগ করেছেন)",
   "Loaded the sample notice for a fictional app": "একটি কাল্পনিক অ্যাপের নমুনা নোটিস লোড হয়েছে",
   "Paste a privacy notice or open a file first.": "আগে একটি প্রাইভেসি নোটিস পেস্ট করুন বা ফাইল খুলুন।",
@@ -1259,7 +1263,7 @@ export const TEXT = {
   "Call 14490": "14490-এ ফোন করুন",
   "Copy complaint and open the portal": "অভিযোগ কপি করে পোর্টাল খুলুন",
   "File a police complaint": "পুলিশে অভিযোগ করুন",
-  "Complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR), which must be signed within 3 days to be taken on record (BNSS Section 173). Take the printed complaint with you and ask for a copy of what is recorded. Some states also let you file a complaint online on their police citizen portal, listed on the Digital Police Portal (Ministry of Home Affairs).": "যে কোনও থানায় অভিযোগ করুন, ঘটনা সেই এলাকার বাইরে ঘটলেও (জিরো FIR), বা ইলেকট্রনিক উপায়ে পাঠান (ই-FIR), যাতে 3 দিনের মধ্যে সই করতে হয় (BNSS ধারা 173)। ছাপা অভিযোগ সঙ্গে নিয়ে যান আর যা লেখা হল তার কপি চান। কিছু রাজ্য তাদের পুলিশ নাগরিক পোর্টালে অনলাইনে অভিযোগ দায়ের করার সুযোগও দেয়; এগুলোর তালিকা ডিজিটাল পুলিশ পোর্টালে (স্বরাষ্ট্র মন্ত্রক) আছে।",
+  "Complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR), which must be signed within 3 days to be taken on record (BNSS Section 173). Take the printed complaint with you and ask for a copy of what is recorded. Some states also take complaints online.": "যে কোনও থানায় অভিযোগ করুন, ঘটনা সেই এলাকার বাইরে ঘটলেও (জিরো FIR), বা ইলেকট্রনিক উপায়ে পাঠান (ই-FIR), যাতে 3 দিনের মধ্যে সই করতে হয় (BNSS ধারা 173)। ছাপা অভিযোগ সঙ্গে নিয়ে যান আর যা লেখা হল তার কপি চান। কিছু রাজ্য অনলাইনেও অভিযোগ নেয়।",
   "Download FIR information (PDF)": "FIR তথ্য ডাউনলোড করুন (PDF)",
   "File online, if your state allows it": "অনলাইনে দায়ের করুন, যদি আপনার রাজ্য অনুমতি দেয়",
   "Raise it as a consumer complaint": "উপভোক্তা অভিযোগ হিসেবে জানান",
@@ -1328,7 +1332,7 @@ export const TEXT = {
   "If the grievance officer does not reply, or you disagree with the decision, appeal online.": "অভিযোগ অফিসার উত্তর না দিলে, বা সিদ্ধান্তে আপনি একমত না হলে, অনলাইনে আপিল করুন।",
   "Appeal within 30 days of the grievance officer's decision or of the date a reply was due.": "অভিযোগ অফিসারের সিদ্ধান্ত বা উত্তরের শেষ তারিখ থেকে 30 দিনের মধ্যে আপিল করুন।",
   "Report on the National Cyber Crime Reporting Portal": "জাতীয় সাইবার ক্রাইম রিপোর্টিং পোর্টালে রিপোর্ট করুন",
-  "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930. In 18 States and Union Territories, a financial fraud complaint on 1930 or this portal, above a loss amount set by the State or UT, automatically becomes an e-Zero FIR and is sent to the cyber crime police station; visit it within three days to make it a regular FIR.": "অনলাইন হয়রানি, হুমকি, যৌন বিষয়বস্তু বা ছবির অপব্যবহারের জন্য। মহিলা ও শিশুদের বিরুদ্ধে অপরাধের আলাদা বিভাগ আছে, যেখানে নাম না দিয়েও অভিযোগ করা যায়। অনলাইনে টাকার প্রতারণার জন্য 1930-এ ফোন করুন। ১৮টি রাজ্য ও কেন্দ্রশাসিত অঞ্চলে, 1930 বা এই পোর্টালে আর্থিক প্রতারণার অভিযোগে ক্ষতি রাজ্য বা কেন্দ্রশাসিত অঞ্চলের ঠিক করা অঙ্কের বেশি হলে, তা নিজে থেকেই ই-জিরো FIR হয়ে সাইবার ক্রাইম থানায় পাঠানো হয়; নিয়মিত FIR করাতে তিন দিনের মধ্যে সেখানে যান।",
+  "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930. In 18 States and Union Territories, a financial fraud complaint on 1930 or this portal becomes an e-Zero FIR by itself. This happens above a loss amount set by the State or UT. Then visit the police station within three days to make it a regular FIR.": "অনলাইন হয়রানি, হুমকি, যৌন বিষয়বস্তু বা ছবির অপব্যবহারের জন্য। মহিলা ও শিশুদের বিরুদ্ধে অপরাধের আলাদা বিভাগ আছে, যেখানে নাম না দিয়েও অভিযোগ করা যায়। অনলাইনে টাকার প্রতারণার জন্য 1930-এ ফোন করুন। 18টি রাজ্য ও কেন্দ্রশাসিত অঞ্চলে, 1930 বা এই পোর্টালে আর্থিক প্রতারণার অভিযোগ নিজে থেকেই ই-জিরো FIR হয়ে যায়। এটা হয় যখন ক্ষতি রাজ্য বা কেন্দ্রশাসিত অঞ্চলের ঠিক করা অঙ্কের বেশি। তারপর নিয়মিত FIR করাতে তিন দিনের মধ্যে থানায় যান।",
   "Call 1930": "1930-এ ফোন করুন",
   "Someone is injured. Call 108 for an ambulance.": "কেউ আঘাত পেয়েছেন। অ্যাম্বুলেন্সের জন্য 108-এ ফোন করুন।",
   "Call 108": "108-এ ফোন করুন",

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Search everything.** A search field sits at the top of every page (a big one on Home; press **/** or **Ctrl/⌘ K** on a computer). Type what happened ("UPI fraud", "harassed on Uber", "pension", "data breach") and Haq shows the right place: what to do now, helplines, apps and websites, sample cases, laws that may apply, government schemes, business laws and guides. Choosing an app starts a report about that app. It works offline in all six languages, also with everyday words like *paisa* or *chhed*. What you type stays on your device and isn't saved.
+- **Icons show straight away.** Haq's icons and the tab bar are now part of each page, instead of being drawn after the scripts and language files load, which on a slow phone took several seconds.
+- **More app-like.** Pages cross-fade into each other, cards and buttons press in when tapped, Report steps slide in, and the search opens as a sheet (full screen on phones). On iPads and computers, the tab bar now sits at the top under the brand instead of halfway down the page. *Reduce motion* turns the movement off.
+- **Shorter police and cyber crime steps.** The police step now ends "Some states also take complaints online." The e-Zero FIR line is three short sentences, checked again against the Lok Sabha answer of 28 July 2026. Bengali uses the same digits throughout, and the German button now reads *Online Anzeige erstatten, falls erlaubt*.
+- **File online button:** now has a globe icon like its neighbours, and tells screen readers that it opens a new tab, in all six languages.
+- **Call buttons on your route:** no longer touch the text above them.
+- **Sample report** cites the official EUR-Lex text of the GDPR.
 - **French spacing in Compliance.** The "Registered in" line now reads *Immatriculée en :*, with the space French puts before a colon. Other languages are unchanged.
 - **File a police complaint online, if your state allows it.** The police step on your route now has a **File online, if your state allows it** button, which opens the Ministry of Home Affairs' Digital Police Portal with each state's police citizen portal. The printable FIR information for any police station stays right next to it.
 - **e-Zero FIR for cyber fraud.** The cyber crime step now explains that in 18 States and Union Territories a fraud complaint on 1930 or cybercrime.gov.in, above a loss amount the State or UT sets, automatically becomes an e-Zero FIR; you then visit the cyber crime police station within three days to make it a regular FIR. In all six languages, from the Ministry of Home Affairs' answer in the Lok Sabha.

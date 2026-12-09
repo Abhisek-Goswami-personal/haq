@@ -1789,3 +1789,100 @@ html{background:var(--bg)}
 .sos[open],.alert-dialog[open]{animation:dlgin .18s ease-out both}
 .appnav,.wizard-nav,.urgent{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ---------- Interactive layer (Dec 2026): search, motion, touch feedback ---------- */
+/* Smooth page-to-page transitions where the browser supports them. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.appnav{view-transition-name:appnav}
+
+/* Search button in the top bar */
+.srch-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.srch-btn .i{width:18px;height:18px}
+.srch-btn kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 6px;border-radius:6px;border:1px solid var(--line);color:var(--soft);background:var(--card)}
+@media (max-width:720px){.srch-btn .srch-l,.srch-btn kbd{display:none}.srch-btn{min-width:44px;min-height:44px;justify-content:center;padding:0}}
+@media (hover:none){.srch-btn kbd{display:none}}
+
+/* Big search field on Home */
+.home-search{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:18px auto 6px;padding:14px 18px;min-height:56px;border-radius:18px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:var(--card);color:var(--soft);font:inherit;font-size:17px;text-align:left;cursor:text;box-shadow:var(--shadow);transition:transform .18s var(--ease),box-shadow .2s}
+.home-search .i{width:22px;height:22px;color:var(--pink);flex:none}
+.home-search:hover{box-shadow:var(--shadow-lift)}
+.home-search:focus-visible{outline:3px solid color-mix(in srgb,var(--pink) 55%,transparent);outline-offset:2px}
+
+/* The search sheet */
+dialog.srch{width:min(680px,100vw - 24px);max-height:min(82vh,760px);margin:8vh auto auto;padding:0;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column}
+dialog.srch:not([open]){display:none}
+dialog.srch::backdrop{background:rgba(6,20,28,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.srch[open]{animation:srchIn .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes srchIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.srch-box{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.srch-ico .i{width:22px;height:22px;color:var(--pink)}
+.srch-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;padding:8px 0}
+.srch-box input::-webkit-search-cancel-button{display:none}
+.srch-x{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.srch-x:hover{background:color-mix(in srgb,var(--line) 40%,transparent)}
+.srch-x .i{width:20px;height:20px}
+.srch-out{overflow-y:auto;padding:6px 8px 10px;overscroll-behavior:contain}
+.srch-h{margin:12px 10px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.srch-g ul{list-style:none;margin:0;padding:0}
+.srch-out a.srch-r{display:flex!important;margin:0!important;align-items:center;gap:12px;min-height:56px;padding:8px 10px;border-radius:14px;color:var(--ink);text-decoration:none;transition:background-color .15s,transform .12s}
+.srch-out a.srch-r:hover,.srch-out a.srch-r:focus-visible{background:color-mix(in srgb,var(--pink) 8%,transparent);outline:0}
+.srch-r:focus-visible{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pink) 60%,transparent)}
+.srch-r:active{transform:scale(.985)}
+.srch-ri{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--pink) 10%,var(--card));color:var(--pink)}
+.srch-ri .i{width:20px;height:20px}
+.srch-rt{flex:1;min-width:0;display:grid;gap:2px}
+.srch-rt b{font-weight:600;font-size:15.5px;line-height:1.3}
+.srch-rt small{font-size:13px;color:var(--soft);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srch-go{flex:none;color:var(--soft)}
+.srch-go .i{width:16px;height:16px}
+.srch-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 10px 6px}
+.srch-chips .chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:transform .12s,background-color .15s}
+.srch-chips .chip:hover{background:color-mix(in srgb,var(--pink) 8%,var(--card))}
+.srch-chips .chip:active{transform:scale(.95)}
+.srch-empty{margin:18px 12px;color:var(--soft)}
+.srch-foot{display:flex;align-items:center;gap:6px;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:12.5px;color:var(--soft)}
+.srch-foot .i{width:14px;height:14px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (max-width:720px){
+  dialog.srch{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0}
+  dialog.srch[open]{animation:srchUp .3s cubic-bezier(.2,.8,.2,1)}
+  .srch-box{padding-top:calc(10px + env(safe-area-inset-top))}
+}
+@keyframes srchUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+html.srch-open{overflow:hidden}
+
+/* Touch feedback: cards and buttons press in, like iOS and One UI. */
+.btn,.tile,.path,.c-card,.sos-card,.appnav a,.home-search,.stepper button{-webkit-tap-highlight-color:transparent}
+.btn:active,.path:active,.c-card:active,.sos-card:active,.home-search:active{transform:scale(.97)}
+.tile:active{transform:scale(.985)}
+.btn,.path,.c-card,.sos-card,.tile{transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s}
+
+/* Steps slide in when you move between them. */
+.wizard .step:not([hidden]){animation:stepIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Large titles shrink once you scroll. */
+.page-title{transition:font-size .25s cubic-bezier(.2,.8,.2,1),margin .25s}
+html.scrolled .appnav{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
+
+/* On tablets and computers the tab bar sits at the top, under the brand. */
+@media (min-width:721px){body.has-appnav header.top .appnav{margin:10px 0 4px}}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  dialog.srch[open],.wizard .step:not([hidden]){animation:none}
+  .btn:active,.path:active,.c-card:active,.sos-card:active,.home-search:active,.tile:active,.srch-r:active,.srch-chips .chip:active{transform:none}
+}
+
+/* Phones: a search pill under the brand row (the top bar is full); Home has its own big field. */
+.srch-pill{display:none}
+@media (max-width:720px){
+  .topright .srch-btn{display:none}
+  .srch-pill{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:10px 0 2px;padding:10px 14px;border-radius:14px;border:0;background:color-mix(in srgb,var(--line) 38%,transparent);color:var(--soft);font:inherit;font-size:16px;text-align:left;cursor:text}
+  .srch-pill .i{width:18px;height:18px}
+  body:has(.home-search) .srch-pill{display:none}
+}
+/* Route steps: keep the call and action buttons apart from the text above them. */
+#route .actions,.route .actions,.r-step .actions{margin-top:8px}
+.actions a.btn[href^="tel:"]{margin:0!important}

@@ -1,18 +1,11 @@
-// The app navigation: a pill bar under the header on wide screens, and a
-// bottom tab bar on phones, like a native app. Imported by common.js before
-// i18n.js, so its labels are translated with the rest of the page.
+// The app navigation: a pill bar at the top on wide screens, and a bottom tab
+// bar on phones, like a native app. The build puts the bar and the search button
+// into each page, so they show with the first paint; this script only fills them
+// in if a page was opened without the build (for example during development).
+// Imported by common.js before i18n.js, so its labels are translated with the page.
 
-import { icon, hydrateIcons } from "./icons.js";
-
-const ICONS = { home: "home", report: "shield", benefits: "landmark", compliance: "doc", community: "chat" };
-
-const ITEMS = [
-  ["home", "./", "nav.home", "Home"],
-  ["report", "report.html", "nav.report", "Report"],
-  ["benefits", "benefits.html", "nav.schemes", "Schemes"],
-  ["compliance", "compliance.html", "nav.check", "Check"],
-  ["community", "community.html", "nav.forum", "Community"],
-];
+import { hydrateIcons } from "./icons.js";
+import { navHtml, SEARCH_BUTTON, SEARCH_PILL } from "./chrome.js";
 
 function currentPage() {
   const last = location.pathname.split("/").pop().replace(/\.html$/, "");
@@ -20,17 +13,39 @@ function currentPage() {
 }
 
 function build() {
-  if (document.querySelector(".appnav")) return;
   const page = currentPage();
-  const nav = document.createElement("nav");
-  nav.className = "appnav";
-  nav.setAttribute("aria-label", "Haq");
-  nav.innerHTML = ITEMS.map(([id, href, key, label]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${icon(ICONS[id])}<span data-i18n="${key}">${label}</span></a>`).join("");
-  const top = document.querySelector("header.top .wrap");
-  if (top) top.appendChild(nav);
-  else document.body.prepend(nav);
+  if (!document.querySelector(".appnav")) {
+    const bar = document.querySelector("header.top .topbar");
+    if (bar) bar.insertAdjacentHTML("afterend", SEARCH_PILL + navHtml(page));
+    else document.body.insertAdjacentHTML("afterbegin", navHtml(page));
+  }
+  const right = document.querySelector("header.top .topright");
+  if (right && !right.querySelector("[data-search]")) right.insertAdjacentHTML("afterbegin", SEARCH_BUTTON);
   document.body.classList.add("has-appnav");
 }
+
+// Search loads only when someone opens it, so pages stay light.
+const open = (q) => import("./search.js").then((m) => m.openSearch(q));
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-search]");
+  if (b) { e.preventDefault(); open(b.dataset.search || ""); }
+});
+document.addEventListener("keydown", (e) => {
+  const el = document.activeElement;
+  const typing = /^(input|textarea|select)$/i.test(el?.tagName || "") || el?.isContentEditable;
+  if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey)) { e.preventDefault(); open(""); }
+});
+
+// Large titles get smaller once you scroll, like iOS.
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { document.documentElement.classList.toggle("scrolled", scrollY > 24); ticking = false; });
+}, { passive: true });
+
+// No page transition while a sheet or dialog is open (browsers refuse it then).
+addEventListener("pageswap", (e) => { if (document.querySelector("dialog[open]")) e.viewTransition?.skipTransition(); });
 
 build();
 hydrateIcons();

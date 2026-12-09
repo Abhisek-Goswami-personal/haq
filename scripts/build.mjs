@@ -35,6 +35,35 @@ cpSync(join(root, "app"), dist, { recursive: true });
 cpSync(join(root, "packs"), join(dist, "packs"), { recursive: true });
 cpSync(join(root, "examples"), join(dist, "examples"), { recursive: true });
 
+// Put the navigation bar, the search button and every icon into the pages, so they
+// show with the first paint instead of waiting for the scripts and language files.
+const { icon } = await import(join(root, "app", "icons.js"));
+const { navHtml, SEARCH_BUTTON, SEARCH_PILL } = await import(join(root, "app", "chrome.js"));
+function closingDiv(html, start) {
+  const re = /<div\b|<\/div>/g;
+  re.lastIndex = start;
+  let depth = 0, m;
+  while ((m = re.exec(html))) {
+    depth += m[0] === "</div>" ? -1 : 1;
+    if (depth === 0) return m.index + m[0].length;
+  }
+  return -1;
+}
+for (const f of readdirSync(dist).filter((n) => n.endsWith(".html"))) {
+  const file = join(dist, f);
+  let html = readFileSync(file, "utf8");
+  const page = f === "index.html" ? "home" : f.replace(/\.html$/, "");
+  const bar = html.indexOf('<div class="topbar">');
+  if (bar !== -1 && !html.includes('class="appnav"')) {
+    const end = closingDiv(html, bar);
+    if (end !== -1) html = html.slice(0, end) + SEARCH_PILL + navHtml(page) + html.slice(end);
+    html = html.replace(/<body(\s[^>]*)?>/, (m, attrs = "") => (/class="/.test(attrs) ? m.replace(/class="/, 'class="has-appnav ') : `<body${attrs} class="has-appnav">`));
+  }
+  if (!html.includes("data-search")) html = html.replace('<div class="topright">', `<div class="topright">${SEARCH_BUTTON}`);
+  html = html.replace(/(<([a-z]+)\b[^>]*\bdata-icon="([a-z]+)"[^>]*>)(<\/\2>)/g, (m, open, tag, name, close) => open + icon(name) + close);
+  writeFileSync(file, html);
+}
+
 // 3. Manifest.
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 const packs = walk(join(dist, "packs")).filter((f) => f.endsWith(".json")).sort().map((file) => {

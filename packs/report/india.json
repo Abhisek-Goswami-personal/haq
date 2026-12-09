@@ -623,7 +623,7 @@
           "q:impersonation"
         ]
       },
-      "text": "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930. In 18 States and Union Territories, a financial fraud complaint on 1930 or this portal, above a loss amount set by the State or UT, automatically becomes an e-Zero FIR and is sent to the cyber crime police station; visit it within three days to make it a regular FIR.",
+      "text": "For online harassment, threats, sexual content or image abuse. Crimes against women and children have their own section, which can be used without giving your name. For online financial fraud, call 1930. In 18 States and Union Territories, a financial fraud complaint on 1930 or this portal becomes an e-Zero FIR by itself. This happens above a loss amount set by the State or UT. Then visit the police station within three days to make it a regular FIR.",
       "url": "https://cybercrime.gov.in/",
       "phone": "1930",
       "action": "portal"
@@ -642,7 +642,7 @@
     },
     "police": {
       "title": "File a police complaint",
-      "text": "Complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR), which must be signed within 3 days to be taken on record (BNSS Section 173). Take the printed complaint with you and ask for a copy of what is recorded. Some states also let you file a complaint online on their police citizen portal, listed on the Digital Police Portal (Ministry of Home Affairs).",
+      "text": "Complain at any police station, even outside the area where it happened (Zero FIR), or send it electronically (e-FIR), which must be signed within 3 days to be taken on record (BNSS Section 173). Take the printed complaint with you and ask for a copy of what is recorded. Some states also take complaints online.",
       "action": "pdf",
       "url": "https://digitalpolice.gov.in/"
     },
