@@ -1,0 +1,116 @@
+// "Stuck?" tips: when someone seems stuck, a glowing ring points at the real thing to tap, with one line of help.
+// Stuck means: no tap, key or scroll for 9 seconds on a page that still needs an answer, or Back pressed twice in a row.
+// Runs on this device only and sends nothing. Never shows during SOS or over any other open dialog.
+// "Don't show tips" is remembered in this browser (haq.tips = "off"); the link at the bottom of every page turns them back on.
+import { t } from "./i18n.js";
+
+const KEY = "haq.tips";
+const IDLE_MS = 9000;
+const off = () => { try { return localStorage.getItem(KEY) === "off"; } catch { return false; } };
+const setOff = (v) => { try { v ? localStorage.setItem(KEY, "off") : localStorage.removeItem(KEY); } catch { /* storage blocked: tips stay on */ } };
+
+// Each line in every language Haq speaks. English is the reference.
+const L = {
+  "Where did it happen? Pick one to begin.": { hi: "यह कहाँ हुआ? शुरू करने के लिए एक चुनें।", bn: "এটা কোথায় হয়েছে? শুরু করতে একটি বেছে নিন।", es: "¿Dónde pasó? Elige una opción para empezar.", fr: "Où cela s'est-il passé ? Choisissez une réponse pour commencer.", de: "Wo ist es passiert? Wähle eine Antwort, um anzufangen." },
+  "What happened? Tick everything that fits. Not sure? Choose Something else.": { hi: "क्या हुआ? जो भी सही लगे, सब पर टिक करें। पक्का नहीं? कुछ और चुनें।", bn: "কী হয়েছে? যা যা মেলে সব টিক দিন। নিশ্চিত নন? অন্য কিছু বেছে নিন।", es: "¿Qué pasó? Marca todo lo que encaje. ¿No estás seguro? Elige Otra cosa.", fr: "Que s'est-il passé ? Cochez tout ce qui correspond. Pas sûr ? Choisissez Autre chose.", de: "Was ist passiert? Kreuze alles an, was passt. Unsicher? Wähle Etwas anderes." },
+  "Who did it happen to? Pick one, or Prefer not to say.": { hi: "यह किसके साथ हुआ? एक चुनें, या “नहीं बताना चाहते”।", bn: "এটা কার সঙ্গে হয়েছে? একটি বেছে নিন, অথবা বলতে চাই না।", es: "¿A quién le pasó? Elige una opción, o Prefiero no decirlo.", fr: "À qui est-ce arrivé ? Choisissez une réponse, ou Je préfère ne pas le dire.", de: "Wem ist es passiert? Wähle eine Antwort oder Möchte ich nicht sagen." },
+  "Last step: tick that the details are true as far as you know.": { hi: "आख़िरी कदम: टिक करें कि आपकी जानकारी के अनुसार ये बातें सही हैं।", bn: "শেষ ধাপ: টিক দিন যে আপনার জানা মতে তথ্যগুলো সত্য।", es: "Último paso: marca que los datos son ciertos, según lo que sabes.", fr: "Dernière étape : cochez que les informations sont vraies, à votre connaissance.", de: "Letzter Schritt: Bestätige, dass die Angaben nach deinem Wissen stimmen." },
+  "Everything here is optional. Add what you know, or tap Next.": { hi: "यहाँ सब कुछ वैकल्पिक है। जो पता है वह जोड़ें, या आगे दबाएँ।", bn: "এখানে সবকিছু ঐচ্ছিক। যা জানেন যোগ করুন, অথবা “এগিয়ে” চাপুন।", es: "Aquí todo es opcional. Añade lo que sepas o toca Siguiente.", fr: "Tout est facultatif ici. Ajoutez ce que vous savez, ou touchez Suivant.", de: "Hier ist alles freiwillig. Ergänze, was du weißt, oder tippe auf Weiter." },
+  "Done here? Tap Next.": { hi: "यहाँ हो गया? आगे दबाएँ।", bn: "এখানে হয়ে গেছে? “এগিয়ে” চাপুন।", es: "¿Listo aquí? Toca Siguiente.", fr: "Terminé ici ? Touchez Suivant.", de: "Fertig hier? Tippe auf Weiter." },
+  "In a hurry? Just tell me where to go shows your route now.": { hi: "जल्दी में हैं? “बस बताइए कहाँ जाना है” दबाएँ, आपका रास्ता अभी दिखेगा।", bn: "তাড়া আছে? “শুধু বলুন কোথায় যাব” চাপুন, আপনার পথ এখনই দেখাবে।", es: "¿Tienes prisa? «Solo dime adónde ir» muestra tu ruta ya.", fr: "Pressé ? « Dites-moi juste où aller » affiche votre parcours tout de suite.", de: "In Eile? „Sag mir einfach, wohin“ zeigt deinen Weg sofort." },
+  "Describe yourself in a sentence, like \"I'm a 45-year-old farmer\". Haq fills in the answers.": { hi: "एक वाक्य में अपने बारे में बताएँ, जैसे \"मैं 45 साल का किसान हूँ\"। Haq जवाब भर देगा।", bn: "এক বাক্যে নিজের কথা লিখুন, যেমন \"আমি ৪৫ বছরের কৃষক\"। Haq উত্তরগুলো পূরণ করে দেবে।", es: "Descríbete en una frase, como \"Soy agricultor y tengo 45 años\". Haq rellena las respuestas.", fr: "Décrivez-vous en une phrase, comme « Je suis agriculteur, 45 ans ». Haq remplit les réponses.", de: "Beschreibe dich in einem Satz, etwa „Ich bin Landwirt, 45 Jahre alt“. Haq füllt die Antworten aus." },
+  "No notice handy? Try the sample to see how the check works.": { hi: "नोटिस पास नहीं है? जाँच कैसे होती है, देखने के लिए नमूना आज़माएँ।", bn: "নোটিস হাতে নেই? পরীক্ষা কীভাবে হয় দেখতে নমুনাটি চেষ্টা করুন।", es: "¿No tienes un aviso a mano? Prueba el ejemplo para ver cómo funciona.", fr: "Pas d'avis sous la main ? Essayez l'exemple pour voir comment fonctionne la vérification.", de: "Keine Datenschutzerklärung zur Hand? Probier das Beispiel, um die Prüfung zu sehen." },
+  "Not sure where to start? Search for what happened, in your own words.": { hi: "समझ नहीं आ रहा कहाँ से शुरू करें? अपने शब्दों में खोजें कि क्या हुआ।", bn: "কোথা থেকে শুরু করবেন বুঝছেন না? নিজের ভাষায় খুঁজুন কী হয়েছে।", es: "¿No sabes por dónde empezar? Busca lo que pasó, con tus propias palabras.", fr: "Vous ne savez pas par où commencer ? Cherchez ce qui s'est passé, avec vos mots.", de: "Weißt du nicht, wo du anfangen sollst? Such mit deinen eigenen Worten, was passiert ist." },
+  "Got it": { hi: "समझ गया", bn: "বুঝেছি", es: "Entendido", fr: "Compris", de: "Verstanden" },
+  "Don't show tips": { hi: "सुझाव न दिखाएँ", bn: "পরামর্শ দেখাবেন না", es: "No mostrar consejos", fr: "Ne plus afficher les conseils", de: "Keine Tipps zeigen" },
+  "Show tips again": { hi: "सुझाव फिर दिखाएँ", bn: "আবার পরামর্শ দেখান", es: "Volver a mostrar consejos", fr: "Réafficher les conseils", de: "Tipps wieder zeigen" },
+  "Tips are on again.": { hi: "सुझाव फिर से चालू हैं।", bn: "পরামর্শ আবার চালু হয়েছে।", es: "Los consejos vuelven a estar activados.", fr: "Les conseils sont de nouveau activés.", de: "Tipps sind wieder an." },
+  "Tip": { hi: "सुझाव", bn: "পরামর্শ", es: "Consejo", fr: "Conseil", de: "Tipp" },
+};
+const tr = (en) => t(en, Object.fromEntries(Object.entries(L[en] || {}).map(([k, v]) => [k, { [en]: v }])));
+
+const shown = (el) => !!(el && el.offsetParent && !el.closest("[hidden]"));
+const answered = (box) => !!box.querySelector("input:checked");
+
+// What to point at on this page right now, and what to say. Null when there is nothing to help with.
+function target() {
+  const page = document.body.dataset.page || location.pathname.split("/").pop().replace(".html", "") || "index";
+  if (/report/.test(page) || document.getElementById("places")) {
+    const step = [...document.querySelectorAll(".step")].find(shown);
+    if (!step) return null;
+    const n = +step.dataset.step;
+    const group = { 1: "#places", 2: "#types", 3: "#victims" }[n];
+    const g = group && step.querySelector(group);
+    if (g && shown(g) && !answered(g)) return { el: g, text: { 1: "Where did it happen? Pick one to begin.", 2: "What happened? Tick everything that fits. Not sure? Choose Something else.", 3: "Who did it happen to? Pick one, or Prefer not to say." }[n] };
+    if (n === 6) { const c = document.getElementById("confirm"); if (c && !c.checked) return { el: c.closest("label") || c, text: "Last step: tick that the details are true as far as you know." }; return null; }
+    const quick = document.getElementById("quick");
+    if (n === 3 && shown(quick)) return { el: quick, text: "In a hurry? Just tell me where to go shows your route now." };
+    const next = document.getElementById("next");
+    if (shown(next)) return { el: next, text: n === 4 || n === 5 ? "Everything here is optional. Add what you know, or tap Next." : "Done here? Tap Next." };
+    return null;
+  }
+  const desc = document.querySelector("#describe-me textarea");
+  if (desc && shown(desc) && !desc.value.trim() && !document.querySelector("#result .scheme, #result article")) return { el: desc, text: "Describe yourself in a sentence, like \"I'm a 45-year-old farmer\". Haq fills in the answers." };
+  const notice = document.getElementById("notice"), sample = document.getElementById("sample");
+  if (notice && sample && !notice.value.trim() && shown(sample) && notice.getBoundingClientRect().top < innerHeight) return { el: sample, text: "No notice handy? Try the sample to see how the check works." };
+  const search = document.querySelector(".home-search");
+  if (search && shown(search) && search.getBoundingClientRect().bottom > 0 && search.getBoundingClientRect().top < innerHeight) return { el: search, text: "Not sure where to start? Search for what happened, in your own words." };
+  return null;
+}
+
+let ring = null, card = null, timer = 0, backs = 0, seen = new Set();
+function close() { ring?.remove(); card?.remove(); ring = card = null; removeEventListener("resize", place); removeEventListener("scroll", place, true); }
+function place() {
+  if (!ring || !ring._el?.isConnected) return close();
+  const r = ring._el.getBoundingClientRect(), pad = 6;
+  Object.assign(ring.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+  const cw = card.offsetWidth, ch = card.offsetHeight, below = r.bottom + 14 + ch < innerHeight - 70;
+  card.classList.toggle("up", !below);
+  card.style.left = Math.max(12, Math.min(innerWidth - cw - 12, r.left + r.width / 2 - cw / 2)) + "px";
+  card.style.top = (below ? r.bottom + 14 : Math.max(12, r.top - 14 - ch)) + "px";
+  card.style.setProperty("--ax", Math.max(16, Math.min(cw - 16, r.left + r.width / 2 - parseFloat(card.style.left))) + "px");
+}
+function show(force) {
+  if (off() || ring || document.querySelector("dialog[open]") || document.activeElement?.matches?.("input,textarea,select")) return;
+  const tg = target(); if (!tg) return;
+  const id = tg.text; if (seen.has(id) && !force) return; seen.add(id);
+  if (tg.el.getBoundingClientRect().bottom < 60 || tg.el.getBoundingClientRect().top > innerHeight - 80) tg.el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  ring = document.createElement("div"); ring.className = "tip-ring"; ring._el = tg.el; ring.setAttribute("aria-hidden", "true");
+  card = document.createElement("div"); card.className = "tip-card notranslate"; card.setAttribute("role", "status");
+  const h = document.createElement("b"); h.textContent = tr("Tip");
+  const p = document.createElement("p"); p.textContent = tr(tg.text);
+  const row = document.createElement("div"); row.className = "tip-row";
+  const ok = document.createElement("button"); ok.type = "button"; ok.className = "btn primary small"; ok.textContent = tr("Got it");
+  const no = document.createElement("button"); no.type = "button"; no.className = "btn ghost small"; no.textContent = tr("Don't show tips");
+  ok.addEventListener("click", close); no.addEventListener("click", () => { setOff(true); close(); syncFoot(); });
+  row.append(no, ok); card.append(h, p, row);
+  document.body.append(ring, card);
+  addEventListener("resize", place); addEventListener("scroll", place, true);
+  setTimeout(place, 320); place();
+}
+function arm() { clearTimeout(timer); if (!off()) timer = setTimeout(show, IDLE_MS); }
+
+// Any tap, key or scroll by the person: they are not stuck; the tip goes away when they act on the page.
+["pointerdown", "keydown", "input", "wheel", "touchmove"].forEach((ev) => addEventListener(ev, (e) => {
+  if (card && card.contains(e.target)) return;
+  if (ring && ev === "pointerdown") close();
+  arm();
+}, { passive: true, capture: true }));
+// Back twice in a row on Report: show the tip for the step they are on right away.
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.("button"); if (!b) return;
+  if (b.id === "back") { if (++backs >= 2) { backs = 0; setTimeout(() => show(true), 450); } } else if (b.id === "next") backs = 0;
+});
+
+// The link at the bottom of every page that turns tips back on.
+function syncFoot() {
+  const nav = document.querySelector(".foot-help"); if (!nav) return;
+  let b = document.getElementById("tips-on");
+  if (!off()) { b?.remove(); return; }
+  if (b) return;
+  b = document.createElement("button"); b.type = "button"; b.id = "tips-on"; b.className = "btn ghost small tips-on notranslate"; b.textContent = tr("Show tips again");
+  b.addEventListener("click", () => { setOff(false); seen = new Set(); b.textContent = tr("Tips are on again."); b.disabled = true; setTimeout(() => b.remove(), 2200); arm(); });
+  nav.after(b);
+}
+syncFoot();
+arm();
