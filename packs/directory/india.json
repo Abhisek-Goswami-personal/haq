@@ -41,7 +41,9 @@
       "name": "Instagram",
       "aliases": [
         "insta",
-        "ig"
+        "ig",
+        "इंस्टाग्राम",
+        "इंस्टा"
       ],
       "kind": "social",
       "category": "Social media",
@@ -53,7 +55,8 @@
       "aliases": [
         "fb",
         "meta",
-        "messenger"
+        "messenger",
+        "फेसबुक"
       ],
       "kind": "social",
       "category": "Social media",
@@ -63,7 +66,8 @@
     {
       "name": "LinkedIn",
       "aliases": [
-        "linked in"
+        "linked in",
+        "लिंक्डइन"
       ],
       "kind": "social",
       "category": "Professional network",
@@ -72,7 +76,10 @@
     },
     {
       "name": "Uber",
-      "aliases": [],
+      "aliases": [
+        "उबर",
+        "ऊबर"
+      ],
       "kind": "ecommerce",
       "category": "Rides",
       "url": "https://www.uber.com/in/",
@@ -83,7 +90,8 @@
       "name": "Ola",
       "aliases": [
         "ola cabs",
-        "olacabs"
+        "olacabs",
+        "ओला"
       ],
       "kind": "ecommerce",
       "category": "Rides",
@@ -93,7 +101,9 @@
     },
     {
       "name": "Rapido",
-      "aliases": [],
+      "aliases": [
+        "रैपिडो"
+      ],
       "kind": "ecommerce",
       "category": "Rides",
       "url": "https://www.rapido.bike/",
@@ -102,7 +112,10 @@
     },
     {
       "name": "Zomato",
-      "aliases": [],
+      "aliases": [
+        "ज़ोमैटो",
+        "जोमैटो"
+      ],
       "kind": "ecommerce",
       "category": "Food delivery",
       "url": "https://www.zomato.com/",
@@ -113,7 +126,8 @@
       "name": "Swiggy",
       "aliases": [
         "instamart",
-        "swiggy instamart"
+        "swiggy instamart",
+        "स्विगी"
       ],
       "kind": "ecommerce",
       "category": "Food and grocery delivery",
@@ -125,7 +139,8 @@
       "name": "Blinkit",
       "aliases": [
         "grofers",
-        "blink it"
+        "blink it",
+        "ब्लिंकिट"
       ],
       "kind": "ecommerce",
       "category": "Quick delivery",
@@ -136,7 +151,9 @@
     {
       "name": "Zepto",
       "aliases": [
-        "zeptonow"
+        "zeptonow",
+        "ज़ेप्टो",
+        "जेप्टो"
       ],
       "kind": "ecommerce",
       "category": "Quick delivery",
@@ -148,7 +165,8 @@
       "name": "Urban Company",
       "aliases": [
         "urbanclap",
-        "uc"
+        "uc",
+        "अर्बन कंपनी"
       ],
       "kind": "ecommerce",
       "category": "Home services",
@@ -160,7 +178,9 @@
       "name": "WhatsApp",
       "aliases": [
         "whats app",
-        "wa"
+        "wa",
+        "व्हाट्सएप",
+        "व्हाट्सऐप"
       ],
       "kind": "social",
       "category": "Messaging",
@@ -175,7 +195,8 @@
       "name": "YouTube",
       "aliases": [
         "yt",
-        "you tube"
+        "you tube",
+        "यूट्यूब"
       ],
       "kind": "social",
       "category": "Video",
@@ -190,7 +211,8 @@
       "name": "X (Twitter)",
       "aliases": [
         "x",
-        "twitter"
+        "twitter",
+        "ट्विटर"
       ],
       "kind": "social",
       "category": "Social media",
@@ -203,7 +225,8 @@
     {
       "name": "Snapchat",
       "aliases": [
-        "snap"
+        "snap",
+        "स्नैपचैट"
       ],
       "kind": "social",
       "category": "Social media",
@@ -217,7 +240,8 @@
     {
       "name": "ShareChat",
       "aliases": [
-        "share chat"
+        "share chat",
+        "शेयरचैट"
       ],
       "kind": "social",
       "category": "Social media",
@@ -230,7 +254,9 @@
     },
     {
       "name": "Quora",
-      "aliases": [],
+      "aliases": [
+        "क्वोरा"
+      ],
       "kind": "social",
       "category": "Questions and answers",
       "url": "https://www.quora.com/",
@@ -243,7 +269,8 @@
     {
       "name": "JioChat",
       "aliases": [
-        "jio chat"
+        "jio chat",
+        "जियोचैट"
       ],
       "kind": "social",
       "category": "Messaging",
@@ -257,7 +284,8 @@
     {
       "name": "Josh",
       "aliases": [
-        "josh app"
+        "josh app",
+        "जोश ऐप"
       ],
       "kind": "social",
       "category": "Short video",
@@ -271,7 +299,8 @@
     {
       "name": "Telegram",
       "aliases": [
-        "tg"
+        "tg",
+        "टेलीग्राम"
       ],
       "kind": "social",
       "category": "Messaging",
@@ -284,70 +313,90 @@
     },
     {
       "name": "Threads",
-      "aliases": [],
+      "aliases": [
+        "थ्रेड्स"
+      ],
       "kind": "social",
       "category": "Social media",
       "url": "https://www.threads.net/"
     },
     {
       "name": "Reddit",
-      "aliases": [],
+      "aliases": [
+        "रेडिट"
+      ],
       "kind": "social",
       "category": "Social media",
       "url": "https://www.reddit.com/"
     },
     {
       "name": "Pinterest",
-      "aliases": [],
+      "aliases": [
+        "पिंटरेस्ट"
+      ],
       "kind": "social",
       "category": "Social media",
       "url": "https://www.pinterest.com/"
     },
     {
       "name": "Discord",
-      "aliases": [],
+      "aliases": [
+        "डिस्कॉर्ड"
+      ],
       "kind": "social",
       "category": "Messaging",
       "url": "https://discord.com/"
     },
     {
       "name": "Signal",
-      "aliases": [],
+      "aliases": [
+        "सिग्नल"
+      ],
       "kind": "social",
       "category": "Messaging",
       "url": "https://signal.org/"
     },
     {
       "name": "Truecaller",
-      "aliases": [],
+      "aliases": [
+        "ट्रूकॉलर"
+      ],
       "kind": "social",
       "category": "Calls and messages",
       "url": "https://www.truecaller.com/"
     },
     {
       "name": "Moj",
-      "aliases": [],
+      "aliases": [
+        "मोज ऐप"
+      ],
       "kind": "social",
       "category": "Short video",
       "url": "https://mojapp.in/"
     },
     {
       "name": "Tinder",
-      "aliases": [],
+      "aliases": [
+        "टिंडर"
+      ],
       "kind": "social",
       "category": "Dating",
       "url": "https://tinder.com/"
     },
     {
       "name": "Bumble",
-      "aliases": [],
+      "aliases": [
+        "बम्बल"
+      ],
       "kind": "social",
       "category": "Dating",
       "url": "https://bumble.com/"
     },
     {
       "name": "Hinge",
-      "aliases": [],
+      "aliases": [
+        "हिंज"
+      ],
       "kind": "social",
       "category": "Dating",
       "url": "https://hinge.co/"
@@ -357,7 +406,9 @@
       "aliases": [
         "bgmi",
         "pubg",
-        "battlegrounds"
+        "battlegrounds",
+        "बीजीएमआई",
+        "पबजी"
       ],
       "kind": "social",
       "category": "Online gaming",
@@ -365,14 +416,18 @@
     },
     {
       "name": "OLX",
-      "aliases": [],
+      "aliases": [
+        "ओएलएक्स"
+      ],
       "kind": "social",
       "category": "Classifieds",
       "url": "https://www.olx.in/"
     },
     {
       "name": "Quikr",
-      "aliases": [],
+      "aliases": [
+        "क्विकर"
+      ],
       "kind": "social",
       "category": "Classifieds",
       "url": "https://www.quikr.com/"
@@ -380,7 +435,8 @@
     {
       "name": "Justdial",
       "aliases": [
-        "just dial"
+        "just dial",
+        "जस्टडायल"
       ],
       "kind": "social",
       "category": "Local search",
@@ -388,7 +444,9 @@
     },
     {
       "name": "Flipkart",
-      "aliases": [],
+      "aliases": [
+        "फ्लिपकार्ट"
+      ],
       "kind": "ecommerce",
       "category": "Shopping",
       "url": "https://www.flipkart.com/",
@@ -404,7 +462,9 @@
       "aliases": [
         "amazon india",
         "amazon.in",
-        "amazon fresh"
+        "amazon fresh",
+        "अमेज़न",
+        "अमेजन"
       ],
       "kind": "ecommerce",
       "category": "Shopping",
@@ -413,7 +473,9 @@
     },
     {
       "name": "Myntra",
-      "aliases": [],
+      "aliases": [
+        "मिंत्रा"
+      ],
       "kind": "ecommerce",
       "category": "Shopping",
       "url": "https://www.myntra.com/",
@@ -421,7 +483,9 @@
     },
     {
       "name": "Meesho",
-      "aliases": [],
+      "aliases": [
+        "मीशो"
+      ],
       "kind": "ecommerce",
       "category": "Shopping",
       "url": "https://www.meesho.com/",
@@ -429,7 +493,9 @@
     },
     {
       "name": "AJIO",
-      "aliases": [],
+      "aliases": [
+        "अजियो"
+      ],
       "kind": "ecommerce",
       "category": "Shopping",
       "url": "https://www.ajio.com/",
@@ -437,7 +503,9 @@
     },
     {
       "name": "Nykaa",
-      "aliases": [],
+      "aliases": [
+        "नायका"
+      ],
       "kind": "ecommerce",
       "category": "Shopping",
       "url": "https://www.nykaa.com/",
@@ -446,7 +514,8 @@
     {
       "name": "JioMart",
       "aliases": [
-        "jio mart"
+        "jio mart",
+        "जियोमार्ट"
       ],
       "kind": "ecommerce",
       "category": "Shopping and grocery",
@@ -457,7 +526,8 @@
       "name": "BigBasket",
       "aliases": [
         "big basket",
-        "bb now"
+        "bb now",
+        "बिगबास्केट"
       ],
       "kind": "ecommerce",
       "category": "Grocery delivery",
@@ -466,7 +536,9 @@
     },
     {
       "name": "Licious",
-      "aliases": [],
+      "aliases": [
+        "लिशियस"
+      ],
       "kind": "ecommerce",
       "category": "Food delivery",
       "url": "https://www.licious.in/",
@@ -475,7 +547,8 @@
     {
       "name": "Domino's",
       "aliases": [
-        "dominos"
+        "dominos",
+        "डोमिनोज़"
       ],
       "kind": "ecommerce",
       "category": "Food delivery",
@@ -484,7 +557,9 @@
     },
     {
       "name": "Porter",
-      "aliases": [],
+      "aliases": [
+        "पोर्टर"
+      ],
       "kind": "ecommerce",
       "category": "Goods transport",
       "url": "https://porter.in/",
@@ -494,7 +569,8 @@
       "name": "inDrive",
       "aliases": [
         "indriver",
-        "in drive"
+        "in drive",
+        "इनड्राइव"
       ],
       "kind": "ecommerce",
       "category": "Rides",
@@ -503,7 +579,9 @@
     },
     {
       "name": "Namma Yatri",
-      "aliases": [],
+      "aliases": [
+        "नम्मा यात्री"
+      ],
       "kind": "ecommerce",
       "category": "Rides",
       "url": "https://nammayatri.in/",
@@ -512,7 +590,8 @@
     {
       "name": "redBus",
       "aliases": [
-        "red bus"
+        "red bus",
+        "रेडबस"
       ],
       "kind": "ecommerce",
       "category": "Bus tickets",
@@ -523,7 +602,8 @@
       "name": "MakeMyTrip",
       "aliases": [
         "make my trip",
-        "mmt"
+        "mmt",
+        "मेकमाईट्रिप"
       ],
       "kind": "ecommerce",
       "category": "Travel",
@@ -532,7 +612,9 @@
     },
     {
       "name": "Goibibo",
-      "aliases": [],
+      "aliases": [
+        "गोइबिबो"
+      ],
       "kind": "ecommerce",
       "category": "Travel",
       "url": "https://www.goibibo.com/",
@@ -541,7 +623,8 @@
     {
       "name": "OYO",
       "aliases": [
-        "oyo rooms"
+        "oyo rooms",
+        "ओयो"
       ],
       "kind": "ecommerce",
       "category": "Hotels",
@@ -550,7 +633,9 @@
     },
     {
       "name": "Airbnb",
-      "aliases": [],
+      "aliases": [
+        "एयरबीएनबी"
+      ],
       "kind": "ecommerce",
       "category": "Stays",
       "url": "https://www.airbnb.co.in/",
@@ -560,7 +645,8 @@
       "name": "BookMyShow",
       "aliases": [
         "book my show",
-        "bms"
+        "bms",
+        "बुकमायशो"
       ],
       "kind": "ecommerce",
       "category": "Tickets",
@@ -569,7 +655,9 @@
     },
     {
       "name": "Practo",
-      "aliases": [],
+      "aliases": [
+        "प्रैक्टो"
+      ],
       "kind": "ecommerce",
       "category": "Health",
       "url": "https://www.practo.com/",
@@ -578,7 +666,8 @@
     {
       "name": "NoBroker",
       "aliases": [
-        "no broker"
+        "no broker",
+        "नोब्रोकर"
       ],
       "kind": "ecommerce",
       "category": "Homes and home services",

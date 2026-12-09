@@ -191,7 +191,14 @@
         "portal": "https://gms.eshram.gov.in/",
         "phone": "14434",
         "source": "https://eshram.gov.in/grievance"
-      }
+      },
+      "aliases": [
+        "ई-श्रम",
+        "ई श्रम कार्ड",
+        "श्रमिक कार्ड",
+        "labour card",
+        "worker card"
+      ]
     },
     {
       "id": "pm-sym",
@@ -254,7 +261,13 @@
         "portal": "https://maandhan.in/",
         "phone": "14434",
         "source": "https://labour.gov.in/pm-sym"
-      }
+      },
+      "aliases": [
+        "प्रधानमंत्री श्रम योगी मानधन",
+        "श्रम योगी",
+        "पेंशन",
+        "worker pension"
+      ]
     },
     {
       "id": "apy",
@@ -301,7 +314,13 @@
         "portal": "https://www.npscra.proteantech.in/nps-grievances-sg.php",
         "phone": "18002100080",
         "source": "https://pfrda.org.in/web/pfrda/compliance/grievance"
-      }
+      },
+      "aliases": [
+        "अटल पेंशन योजना",
+        "अटल पेंशन",
+        "पेंशन",
+        "pension"
+      ]
     },
     {
       "id": "pmjjby",
@@ -340,7 +359,12 @@
       "grievance": {
         "first": "Go to the bank branch where you joined and ask for the officer who handles complaints. If you are making a claim, ask for the claim number in writing.",
         "source": "https://centralbank.bank.in/en/customer_care"
-      }
+      },
+      "aliases": [
+        "प्रधानमंत्री जीवन ज्योति बीमा",
+        "जीवन बीमा",
+        "life insurance"
+      ]
     },
     {
       "id": "pmsby",
@@ -379,7 +403,12 @@
       "grievance": {
         "first": "Go to the bank branch where you joined and ask for the officer who handles complaints. If you are making a claim, ask for the claim number in writing.",
         "source": "https://centralbank.bank.in/en/customer_care"
-      }
+      },
+      "aliases": [
+        "प्रधानमंत्री सुरक्षा बीमा",
+        "दुर्घटना बीमा",
+        "accident insurance"
+      ]
     },
     {
       "id": "vay-vandana",
@@ -407,7 +436,14 @@
         "portal": "https://cgrms.pmjay.gov.in/GRMS/loginnew.htm",
         "phone": "14555",
         "source": "https://nha.gov.in/img/resources/OM-Grievance-Redressal-Guideline-Dec-2021.pdf"
-      }
+      },
+      "aliases": [
+        "आयुष्मान वय वंदना",
+        "बुज़ुर्ग",
+        "70 साल",
+        "senior citizen",
+        "old age health"
+      ]
     },
     {
       "id": "pm-jay",
@@ -437,7 +473,14 @@
         "portal": "https://cgrms.pmjay.gov.in/GRMS/loginnew.htm",
         "phone": "14555",
         "source": "https://nha.gov.in/img/resources/OM-Grievance-Redressal-Guideline-Dec-2021.pdf"
-      }
+      },
+      "aliases": [
+        "आयुष्मान भारत",
+        "आयुष्मान कार्ड",
+        "मुफ़्त इलाज",
+        "free treatment",
+        "health card"
+      ]
     },
     {
       "id": "pm-kisan",
@@ -474,7 +517,13 @@
         "phone": "155261",
         "email": "pmkisan-ict@gov.in",
         "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251120700401.pdf"
-      }
+      },
+      "aliases": [
+        "पीएम किसान",
+        "किसान सम्मान निधि",
+        "किसान",
+        "farmer money"
+      ]
     },
     {
       "id": "pmmvy",
@@ -515,7 +564,14 @@
         "first": "Call the POSHAN and PMMVY helpline 1515 (earlier 14408), or ask your Anganwadi worker.",
         "phone": "1515",
         "source": "https://www.lokmattimes.com/health/centre-announces-new-helpline-number-for-poshan-pmmvy-schemes/amp"
-      }
+      },
+      "aliases": [
+        "प्रधानमंत्री मातृ वंदना",
+        "मातृ वंदना",
+        "गर्भवती",
+        "maternity benefit",
+        "pregnant"
+      ]
     },
     {
       "id": "nsp",
@@ -547,7 +603,12 @@
         "phone": "01206619540",
         "email": "helpdesk@nsp.gov.in",
         "source": "https://scholarships.gov.in/terms-conditions"
-      }
+      },
+      "aliases": [
+        "राष्ट्रीय छात्रवृत्ति पोर्टल",
+        "छात्रवृत्ति",
+        "scholarship"
+      ]
     },
     {
       "id": "tg-certificate",
@@ -576,7 +637,12 @@
         "first": "Use the grievance option on the National Portal for Transgender Persons, for example if your application is delayed.",
         "portal": "https://transgender.dosje.gov.in/",
         "source": "https://devmosje.negd.in/?p=28486"
-      }
+      },
+      "aliases": [
+        "ट्रांसजेंडर प्रमाण पत्र",
+        "किन्नर",
+        "transgender id"
+      ]
     },
     {
       "id": "ab-tg-plus",
@@ -604,7 +670,12 @@
         "first": "Use the grievance option on the National Portal for Transgender Persons, for example if your application is delayed.",
         "portal": "https://transgender.dosje.gov.in/",
         "source": "https://devmosje.negd.in/?p=28486"
-      }
+      },
+      "aliases": [
+        "आयुष्मान टीजी प्लस",
+        "ट्रांसजेंडर इलाज",
+        "transgender health"
+      ]
     },
     {
       "id": "smile-scholarship",
@@ -640,7 +711,12 @@
         "first": "Use the grievance option on the National Portal for Transgender Persons, for example if your application is delayed.",
         "portal": "https://transgender.dosje.gov.in/",
         "source": "https://devmosje.negd.in/?p=28486"
-      }
+      },
+      "aliases": [
+        "स्माइल छात्रवृत्ति",
+        "ट्रांसजेंडर छात्र",
+        "transgender student"
+      ]
     },
     {
       "id": "garima-greh",
@@ -667,7 +743,12 @@
         "first": "Speak to the Garima Greh first. If it isn't solved, complain to the Ministry of Social Justice and Empowerment on CPGRAMS.",
         "portal": "https://pgportal.gov.in/",
         "source": "https://pgportal.gov.in/Home/"
-      }
+      },
+      "aliases": [
+        "गरिमा गृह",
+        "आश्रय गृह",
+        "shelter home"
+      ]
     }
   ],
   "sources": [

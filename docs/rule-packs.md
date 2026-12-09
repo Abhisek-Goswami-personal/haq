@@ -102,6 +102,10 @@ Each region also has a `client_note`: why its laws can reach a company based som
 
 A rule shows when the company is registered in `home` (one of its registered regions) and at least one client region is not `clients_outside`; `item` puts the note on that entry's card. The validator checks that every region has a `client_note` and that each rule names real regions, a real entry and an `https` source. Translations: Hindi and Bengali in `scripts/map_i18n.py`, Spanish, French and German in `scripts/map_i18n_eu.py`.
 
+### Search words (`aliases`)
+
+Apps in `packs/directory/`, kinds of harm and laws in `packs/report/`, schemes in `packs/benefits/` and entries in `packs/map/` can have `aliases`: other words people type when they look for them. Report and Schemes carry Hindi and English words (for example `"उबर"` for Uber, `"गाली"` for verbal abuse, `"आयुष्मान कार्ड"` for PM-JAY). The compliance map carries short names in all six languages (`"DSGVO"`, `"RGPD"`, `"जीडीपीआर"` for the GDPR), written in `scripts/make_map_pack.py`. Haq's search reads them; they never change a result. The validator still checks that no two apps share a name or alias.
+
 ## The review field
 
 Every pack says who reviewed it and when:

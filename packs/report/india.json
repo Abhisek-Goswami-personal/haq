@@ -28,31 +28,67 @@
       "id": "sexual",
       "label": "Sexual harassment or abuse",
       "hint": "Unwanted touching, sexual remarks, gestures, requests, images or messages",
-      "sample": "On the bus, a man pressed against me and touched me without consent. When I moved away he followed me and made sexual remarks."
+      "sample": "On the bus, a man pressed against me and touched me without consent. When I moved away he followed me and made sexual remarks.",
+      "aliases": [
+        "यौन उत्पीड़न",
+        "छेड़छाड़",
+        "eve teasing",
+        "molestation",
+        "groped",
+        "touched me"
+      ]
     },
     {
       "id": "physical",
       "label": "Physical fight or assault",
       "hint": "Hitting, pushing, grabbing, being blocked from leaving",
-      "sample": "After an argument over the fare, the driver got out, pushed me and slapped me. I fell and hurt my wrist."
+      "sample": "After an argument over the fare, the driver got out, pushed me and slapped me. I fell and hurt my wrist.",
+      "aliases": [
+        "मारपीट",
+        "पिटाई",
+        "मारा",
+        "hit",
+        "beaten",
+        "slapped",
+        "attacked"
+      ]
     },
     {
       "id": "verbal",
       "label": "Verbal abuse or threats",
       "hint": "Insults, obscene words, shouting, threats to you or your family",
-      "sample": "The delivery partner shouted obscene words at my mother at our door and threatened to come back and harm us."
+      "sample": "The delivery partner shouted obscene words at my mother at our door and threatened to come back and harm us.",
+      "aliases": [
+        "गाली",
+        "गालियाँ",
+        "धमकी",
+        "abused",
+        "gaali",
+        "threatened",
+        "insulted"
+      ]
     },
     {
       "id": "online",
       "label": "Online bullying or harassment",
       "hint": "Abusive or sexual messages, posts, fake profiles, sharing private images, constant messaging",
-      "sample": "A person I don't know sends me abusive and sexual messages every day from new accounts, after I blocked him twice."
+      "sample": "A person I don't know sends me abusive and sexual messages every day from new accounts, after I blocked him twice.",
+      "aliases": [
+        "ऑनलाइन परेशान",
+        "ट्रोल",
+        "cyberbullying",
+        "trolling",
+        "blackmail"
+      ]
     },
     {
       "id": "other",
       "label": "Something else",
       "hint": "Describe it in your own words",
-      "sample": "My neighbour keeps photographing me and my children over the wall and posts the photos in a local group with mocking captions."
+      "sample": "My neighbour keeps photographing me and my children over the wall and posts the photos in a local group with mocking captions.",
+      "aliases": [
+        "कुछ और"
+      ]
     }
   ],
   "victims": [
@@ -154,7 +190,11 @@
       },
       "note": "Rude or abusive words alone may not be enough: the insult must be likely to provoke a breach of peace.",
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "What was said or done to insult you, and that it was meant to provoke you: the words, who said them, where and when."
+      "needs": "What was said or done to insult you, and that it was meant to provoke you: the words, who said them, where and when.",
+      "aliases": [
+        "अपमान",
+        "insult"
+      ]
     },
     {
       "ref": "BNS 351",
@@ -166,7 +206,13 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "The exact words or messages of the threat, who made it and when. The threat must be to harm you, your reputation or property, or someone you care about."
+      "needs": "The exact words or messages of the threat, who made it and when. The threat must be to harm you, your reputation or property, or someone you care about.",
+      "aliases": [
+        "धमकी",
+        "आपराधिक धमकी",
+        "threat",
+        "threatened"
+      ]
     },
     {
       "ref": "BNS 296",
@@ -182,7 +228,13 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "That it happened in or near a public place, and what was said or done there."
+      "needs": "That it happened in or near a public place, and what was said or done there.",
+      "aliases": [
+        "अश्लील",
+        "सार्वजनिक जगह पर गाली",
+        "obscene",
+        "abuse in public"
+      ]
     },
     {
       "ref": "BNS 115(2)",
@@ -195,7 +247,12 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "Proof of the hurt: a medical report, photos of the injuries with the date, and who caused them."
+      "needs": "Proof of the hurt: a medical report, photos of the injuries with the date, and who caused them.",
+      "aliases": [
+        "चोट",
+        "hurt",
+        "injury"
+      ]
     },
     {
       "ref": "BNS 117(2)",
@@ -207,7 +264,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "A medical report showing a serious injury, such as a fracture, a lost tooth or pain that kept you from normal life for 15 days."
+      "needs": "A medical report showing a serious injury, such as a fracture, a lost tooth or pain that kept you from normal life for 15 days.",
+      "aliases": [
+        "गंभीर चोट",
+        "serious injury"
+      ]
     },
     {
       "ref": "BNS 118",
@@ -223,7 +284,13 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "What the weapon or means was, such as a knife, rod, acid or fire, with a medical report and photos of the injuries."
+      "needs": "What the weapon or means was, such as a knife, rod, acid or fire, with a medical report and photos of the injuries.",
+      "aliases": [
+        "हथियार",
+        "तेज़ाब",
+        "weapon",
+        "acid"
+      ]
     },
     {
       "ref": "BNS 131",
@@ -236,7 +303,12 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "What force was used, such as touching, pushing or grabbing; who did it, when and where; and any witnesses."
+      "needs": "What force was used, such as touching, pushing or grabbing; who did it, when and where; and any witnesses.",
+      "aliases": [
+        "हमला",
+        "assault",
+        "unwanted touching"
+      ]
     },
     {
       "ref": "BNS 126(2)",
@@ -248,7 +320,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "How you were stopped from going where you had a right to go: by whom, when and for how long."
+      "needs": "How you were stopped from going where you had a right to go: by whom, when and for how long.",
+      "aliases": [
+        "रास्ता रोका",
+        "blocked my way"
+      ]
     },
     {
       "ref": "BNS 356",
@@ -260,7 +336,12 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "The false statement itself (a screenshot, recording or post), where it was published, and how it harmed your reputation."
+      "needs": "The false statement itself (a screenshot, recording or post), where it was published, and how it harmed your reputation.",
+      "aliases": [
+        "मानहानि",
+        "बदनामी",
+        "defamation"
+      ]
     },
     {
       "ref": "IT Act 66E",
@@ -271,7 +352,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/1999",
-      "needs": "The images or the link where they were shared, and that they were taken or shared without your consent, with the date."
+      "needs": "The images or the link where they were shared, and that they were taken or shared without your consent, with the date.",
+      "aliases": [
+        "निजी तस्वीरें",
+        "private photos"
+      ]
     },
     {
       "ref": "IT Act 67",
@@ -286,7 +371,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/1999",
-      "needs": "Screenshots or links of the obscene material, who sent or posted it, and when."
+      "needs": "Screenshots or links of the obscene material, who sent or posted it, and when.",
+      "aliases": [
+        "अश्लील सामग्री",
+        "obscene messages"
+      ]
     },
     {
       "ref": "BNS 74",
@@ -303,7 +392,12 @@
       },
       "note": "Applies when force was used with that intent.",
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "What force or assault was used against you, and that it was meant to outrage your modesty: who, when and where."
+      "needs": "What force or assault was used against you, and that it was meant to outrage your modesty: who, when and where.",
+      "aliases": [
+        "लज्जा भंग",
+        "छेड़छाड़",
+        "molestation"
+      ]
     },
     {
       "ref": "BNS 75",
@@ -316,7 +410,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "What was said or done: unwelcome contact, a demand for sexual favours, showing pornography or sexual remarks; who, when and where."
+      "needs": "What was said or done: unwelcome contact, a demand for sexual favours, showing pornography or sexual remarks; who, when and where.",
+      "aliases": [
+        "यौन उत्पीड़न",
+        "sexual harassment"
+      ]
     },
     {
       "ref": "BNS 77",
@@ -329,7 +427,13 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "That you were watched or captured in a private act without consent, and the images or where they were shared."
+      "needs": "That you were watched or captured in a private act without consent, and the images or where they were shared.",
+      "aliases": [
+        "ताक-झाँक",
+        "छिपा कैमरा",
+        "voyeurism",
+        "hidden camera"
+      ]
     },
     {
       "ref": "BNS 78",
@@ -342,7 +446,12 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "The repeated following or contact: dates, messages, calls or sightings, and that you clearly showed you didn't want it."
+      "needs": "The repeated following or contact: dates, messages, calls or sightings, and that you clearly showed you didn't want it.",
+      "aliases": [
+        "पीछा करना",
+        "stalking",
+        "stalker"
+      ]
     },
     {
       "ref": "BNS 79",
@@ -359,7 +468,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "The words, gestures or objects used and that they were meant to insult your modesty: who, when and where."
+      "needs": "The words, gestures or objects used and that they were meant to insult your modesty: who, when and where.",
+      "aliases": [
+        "अश्लील इशारा",
+        "indecent gesture"
+      ]
     },
     {
       "ref": "POCSO 7, 8",
@@ -372,7 +485,11 @@
       },
       "note": "POCSO protects every child under 18, of any gender. Anyone who knows of a sexual offence against a child must report it to the police or the Special Juvenile Police Unit (POCSO Section 19).",
       "source": "https://www.indiacode.nic.in/handle/123456789/2079",
-      "needs": "The child's age (a birth certificate or school record), what happened, who did it and when. A medical examination follows the report."
+      "needs": "The child's age (a birth certificate or school record), what happened, who did it and when. A medical examination follows the report.",
+      "aliases": [
+        "बाल यौन शोषण",
+        "child sexual abuse"
+      ]
     },
     {
       "ref": "POCSO 11, 12",
@@ -387,7 +504,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/2079",
-      "needs": "The child's age, the messages, images or acts, who did it and when."
+      "needs": "The child's age, the messages, images or acts, who did it and when.",
+      "aliases": [
+        "बच्चे का उत्पीड़न",
+        "child harassment"
+      ]
     },
     {
       "ref": "IT Act 66",
@@ -399,7 +520,12 @@
       },
       "note": "Covers the acts listed in section 43 of the IT Act, such as accessing an account or device without the owner's permission or damaging its data.",
       "source": "https://www.indiacode.nic.in/handle/123456789/1999",
-      "needs": "Which account or device was accessed, when you noticed, login alerts or emails from the app, and what was changed."
+      "needs": "Which account or device was accessed, when you noticed, login alerts or emails from the app, and what was changed.",
+      "aliases": [
+        "हैक",
+        "hacked",
+        "hacking"
+      ]
     },
     {
       "ref": "IT Act 66C",
@@ -410,7 +536,12 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/1999",
-      "needs": "Proof that your password, OTP or identity was used: login alerts, messages sent from your account, and notices from your bank or the app."
+      "needs": "Proof that your password, OTP or identity was used: login alerts, messages sent from your account, and notices from your bank or the app.",
+      "aliases": [
+        "पहचान की चोरी",
+        "पासवर्ड",
+        "identity theft"
+      ]
     },
     {
       "ref": "IT Act 66D",
@@ -421,7 +552,15 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/1999",
-      "needs": "The fake profile or number (links and screenshots), what they said to deceive, and any money or data you lost."
+      "needs": "The fake profile or number (links and screenshots), what they said to deceive, and any money or data you lost.",
+      "aliases": [
+        "ठगी",
+        "धोखा",
+        "नकली प्रोफ़ाइल",
+        "fake profile",
+        "online fraud",
+        "scam"
+      ]
     },
     {
       "ref": "BNS 319(2)",
@@ -433,7 +572,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/20062",
-      "needs": "Who was impersonated, what was gained by it (money or data), and screenshots or records of the deception."
+      "needs": "Who was impersonated, what was gained by it (money or data), and screenshots or records of the deception.",
+      "aliases": [
+        "नकली पहचान",
+        "impersonation"
+      ]
     },
     {
       "ref": "IT Act 67A",
@@ -449,7 +592,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/1999",
-      "needs": "The sexually explicit material or links, who sent or posted it, and when."
+      "needs": "The sexually explicit material or links, who sent or posted it, and when.",
+      "aliases": [
+        "अश्लील वीडियो",
+        "sexual video"
+      ]
     },
     {
       "ref": "IT Act 67B",
@@ -461,7 +608,11 @@
         ]
       },
       "source": "https://www.indiacode.nic.in/handle/123456789/1999",
-      "needs": "Report the links to the police or cybercrime.gov.in. Don't download, save or forward the material yourself."
+      "needs": "Report the links to the police or cybercrime.gov.in. Don't download, save or forward the material yourself.",
+      "aliases": [
+        "बाल अश्लील सामग्री",
+        "child sexual abuse material"
+      ]
     },
     {
       "ref": "JJ Act 75",
@@ -477,7 +628,11 @@
       },
       "note": "Applies when the person has charge of the child, such as a parent, guardian, employer or staff of an institution.",
       "source": "https://www.indiacode.nic.in/handle/123456789/2148",
-      "needs": "The child's age, who had charge of the child (a parent, guardian, school or employer), what they did, and any medical or school records."
+      "needs": "The child's age, who had charge of the child (a parent, guardian, school or employer), what they did, and any medical or school records.",
+      "aliases": [
+        "बच्चे से क्रूरता",
+        "cruelty to a child"
+      ]
     },
     {
       "ref": "Transgender Persons Act 18(d)",
@@ -489,7 +644,12 @@
       },
       "note": "Punishable with 6 months to 2 years and a fine. Since 25 May 2026 the Act covers a narrower group of people (amended Section 2(k)), and the amendment is being challenged in the Supreme Court. The general laws listed here also apply.",
       "source": "https://www.indiacode.nic.in/bitstream/123456789/13091/1/A2019-40.pdf",
-      "needs": "That you are a transgender person, what abuse happened (physical, sexual, verbal, emotional or economic), who did it and when."
+      "needs": "That you are a transgender person, what abuse happened (physical, sexual, verbal, emotional or economic), who did it and when.",
+      "aliases": [
+        "ट्रांसजेंडर",
+        "किन्नर",
+        "transgender abuse"
+      ]
     }
   ],
   "notes": [

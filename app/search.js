@@ -337,6 +337,15 @@ function entry(e) {
   return { ...e, shown, shownSub: e.sub ? tr(e.sub) : "", hay: fold([e.pre, e.title, shown, e.sub, e.sub && tr(e.sub), e.kw].filter(Boolean).join(" ")), head: fold(`${e.pre || ""} ${e.title} ${shown}`) };
 }
 
+// Hindi words for the sample cases, so "उबर ड्राइवर ने गाली दी" finds the Uber case.
+const CASE_HI = {
+  "zepto-partner": "ज़ेप्टो जेप्टो डिलीवरी थप्पड़ मारा", "urbancompany-pro": "अर्बन कंपनी ब्यूटीशियन परेशान", "uber-driver": "उबर ऊबर ड्राइवर गाली माँ",
+  "instagram-teen": "इंस्टाग्राम इंस्टा परेशान बच्चा नाबालिग", "street-assault": "सड़क मारपीट झगड़ा चोट", "trans-workplace": "ट्रांसजेंडर किन्नर दफ़्तर गाली",
+  "zomato-delivery": "ज़ोमैटो जोमैटो डिलीवरी धमकी", "linkedin-recruiter": "लिंक्डइन अश्लील मैसेज", "facebook-fake-profile": "फेसबुक नकली प्रोफ़ाइल झूठ बदनामी",
+  "morphed-images": "मॉर्फ फोटो तस्वीरें", "school-bullying": "स्कूल बच्चा मारा परेशान", "man-workplace": "दफ़्तर यौन उत्पीड़न सहकर्मी",
+  "couple-attacked": "गे जोड़ा हमला पार्क", "family-harassed": "माँ बेटियाँ परेशान छेड़छाड़", "elderly-neighbour": "बुज़ुर्ग पड़ोसी धमकी",
+  "uber-eats": "उबर ईट्स", "rapido-touching": "रैपिडो कैप्टन छुआ छेड़छाड़",
+};
 let building = null;
 async function buildIndex() {
   const lang = currentLang();
@@ -346,22 +355,22 @@ async function buildIndex() {
     safe("packs/report/india.json"), safe("packs/directory/india.json"), safe("packs/benefits/india.json"), safe("packs/map/world.json"),
     import("./report-engine.js").catch(() => null),
   ]);
-  for (const x of eng?.EXAMPLES || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Report", href: `report.html#example=${encodeURIComponent(x.id)}`, kw: `${x.platform || ""} ${x.id.replace(/-/g, " ")}` });
+  for (const x of eng?.EXAMPLES || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Report", href: `report.html#example=${encodeURIComponent(x.id)}`, kw: `${x.platform || ""} ${x.id.replace(/-/g, " ")} ${CASE_HI[x.id] || ""}` });
   for (const x of ben?.examples || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Schemes", href: `benefits.html#example=${encodeURIComponent(x.id)}`, kw: x.id.replace(/-/g, " ") });
-  for (const x of report?.types || []) list.push({ g: "do", ic: "shield", title: x.label, sub: x.hint, href: "report.html", kw: "report" });
+  for (const x of report?.types || []) list.push({ g: "do", ic: "shield", title: x.label, sub: x.hint, href: "report.html", kw: `report ${(x.aliases || []).join(" ")}` });
   for (const a of dir?.apps || []) {
     const href = a.pack ? `report.html#app=${encodeURIComponent(a.pack)}` : `report.html#app=other&name=${encodeURIComponent(a.name)}`;
     list.push({ g: "apps", ic: "phone", title: a.name, sub: "Report on this app", href, kw: [...(a.aliases || []), a.kind, a.category].filter(Boolean).join(" ") });
   }
-  for (const l of report?.laws || []) list.push({ g: "laws", ic: "scale", pre: l.ref, title: l.title, sub: "Open in Report", href: "report.html", kw: `${l.old || ""} ${l.when || ""}` });
-  for (const s of ben?.schemes || []) list.push({ g: "schemes", ic: "landmark", title: s.name, sub: s.benefit, href: "benefits.html", kw: `${s.ministry || ""} ${s.id.replace(/-/g, " ")} yojana scheme` });
-  for (const i of map?.items || []) list.push({ g: "biz", ic: "globe", title: i.name, sub: "Open the compliance map", href: "compliance.html#map", kw: `${i.kind || ""} ${i.what || ""}` });
+  for (const l of report?.laws || []) list.push({ g: "laws", ic: "scale", pre: l.ref, title: l.title, sub: "Open in Report", href: "report.html", kw: `${l.old || ""} ${l.when || ""} ${(l.aliases || []).join(" ")}` });
+  for (const s of ben?.schemes || []) list.push({ g: "schemes", ic: "landmark", title: s.name, sub: s.benefit, href: "benefits.html", kw: `${s.ministry || ""} ${s.id.replace(/-/g, " ")} yojana scheme योजना ${(s.aliases || []).join(" ")}` });
+  for (const i of map?.items || []) list.push({ g: "biz", ic: "globe", title: i.name, sub: "Open the compliance map", href: "compliance.html#map", kw: `${i.kind || ""} ${i.what || ""} ${(i.aliases || []).join(" ")} ${Object.values(map.i18n || {}).map((d) => `${d[i.name] || ""} ${d[i.what] || ""}`).join(" ")}` });
   index = list.map(entry);
   index.lang = lang;
 }
 
 // Little words people type ("uber driver abused me") that never decide a match.
-const STOP = new Set("i me my mine we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या আমি আমার আমাকে আমায় এর এবং কি ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
+const STOP = new Set("i me my mine we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या दी दिया दिए किया करना कर रहा रही रहे हुआ हुई गया गई আমি আমার আমাকে আমায় এর এবং কি ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
 
 function search(q) {
   const all = fold(q).split(/[\s,.;:!?()/]+/).filter(Boolean);
@@ -376,7 +385,7 @@ function search(q) {
       if (!e.hay.includes(w)) { if (++missed > misses) { s = -1; break; } continue; }
       s += e.head.startsWith(w) ? 6 : e.head.includes(` ${w}`) ? 4 : e.head.includes(w) ? 2 : 1;
     }
-    s -= missed * 3;
+    s -= missed;
     if (s > 0) scored.push([s + (e.g === "do" ? 2 : e.g === "help" ? 1 : 0), e]);
   }
   return scored.sort((a, b) => b[0] - a[0]).map(([, e]) => e);
