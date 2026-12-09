@@ -42,6 +42,7 @@ async function init() {
         if (fd.id === "age") chips.push(`${tx("Age")}: ${v}`);
         else if (fd.id === "income") chips.push(`${tx("Income")}: ₹${Number(v).toLocaleString("en-IN")}`);
         else if (fd.type === "yesno") chips.push(`${tx(CHIP[fd.id] || fd.label)}: ${tr(v ? "Yes" : "No")}`);
+        else if (fd.id === "work" && WORK_CHIP[v]) chips.push(`${tx("Work")}: ${tx(WORK_CHIP[v])}`);
         else chips.push(tr(fd.options.find((o) => o.id === v)?.label || v).split(/[:：(]/)[0].trim());
       }
       const n = matchSchemes(pack, { ...readProfile(), ...f }).likely.length;
@@ -101,6 +102,7 @@ function redraw() {
 }
 
 // Short chip names, so a chip says only what the person typed, not the whole question.
+const WORK_CHIP = { farmer: "Farmer", govt: "Government job", unorganised: "Daily wage or gig work", self_employed: "Own business or shop", student: "Student", retired: "Retired", home: "Homemaker", none: "No job right now", salaried: "Salaried job" };
 const CHIP = { bank: "Bank account", mother: "Pregnant or new mother", formal_cover: "PF, ESI or NPS", taxpayer: "Pays income tax" };
 
 function setProfile(v) {
@@ -237,7 +239,7 @@ function validateProfile() {
   $("error").hidden = true;
   return true;
 }
-$("go").addEventListener("click", () => validateProfile() && showResults(true));
+$("go").addEventListener("click", () => { $("describe-me")?.applyPending?.(); if (validateProfile()) showResults(true); });
 $("edit-answers")?.addEventListener("click", () => { const f = $("p-age"); f?.scrollIntoView({ behavior: "smooth", block: "center" }); f?.focus({ preventScroll: true }); });
 
 function showResults(scroll = true) {

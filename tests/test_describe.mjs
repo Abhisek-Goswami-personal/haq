@@ -48,4 +48,16 @@ for (const t of ["Fintech app in India with EU users", "Fintech-App in Indien mi
   assert.deepEqual([r.home, r.clients], [["in"], ["eu"]], t); assert.ok(r.industry.includes("finance"), t);
 }
 assert.deepEqual(readBusiness("Fintech app in India with EU and UK users").clients, ["eu", "uk"]);
+// Second pass (9 Dec, merged main)
+assert.equal(readPerson("I am 25 and have 3 years of experience").age, 25);
+assert.equal(readPerson("worked 5 years ago").age, undefined);
+assert.equal(readPerson("I am over 60 years old").age, 60);
+assert.equal(readPerson("mujer de 30 años").age, 30);
+assert.equal(readPerson("femme, 40 ans").age, 40);
+assert.deepEqual(readBusiness("Software vendor in Germany").home, ["eu"]);
+assert.deepEqual(readBusiness("Cloud server hosting in the UK").home, ["uk"]);
+b = readBusiness("SaaS based in the US serving customers in the EU");
+assert.deepEqual([b.home, b.clients], [["us"], ["eu"]]);
+b = readBusiness("Entreprise de santé en France avec des clients aux États-Unis");
+assert.ok(b.industry.includes("healthcare")); assert.deepEqual([b.home, b.clients], [["eu"], ["us"]]);
 console.log("describe: all checks passed");

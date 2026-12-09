@@ -2034,3 +2034,16 @@ footer a{display:inline-block;padding:10px 0}
 .langbar .lang-pick select{min-height:44px;height:44px!important}
 .how-case{min-height:44px}.device-btn{min-width:44px;min-height:44px}
 @media (max-width:420px){.example-bar{grid-template-columns:minmax(0,1fr)!important}.example-bar .eb-select,.example-bar>button,.example-bar>.btn{grid-column:1!important;justify-self:stretch}}
+/* ---------- UX pass on main, 9 Dec ---------- */
+/* Report: the step dots stay visible under the glass title bar. */
+.stepper{top:calc(46px + env(safe-area-inset-top))}
+.stepper button{min-width:44px;min-height:44px;justify-content:center}
+/* Red bar: numbers and Open SOS are easy to tap. */
+.emergency a{min-width:44px;display:inline-flex;justify-content:center;align-items:center}
+.emergency a.sos-link{min-height:44px}
+/* Smallest phones: the logo alone, so the language picker never covers the name. */
+@media (max-width:374px){.brand .home{font-size:0;gap:0}.brand .home .mark{margin:0}}
+/* What's new on phones: close button in the corner, both buttons on one row. */
+@media (max-width:720px){#launch-x{position:absolute!important;top:8px;right:8px;margin:0}.launch-act{display:flex;flex-direction:row!important;flex-wrap:wrap;gap:8px}.launch-act .btn{flex:1 1 0;margin:0!important;min-height:44px}}
+/* Dark glass title bar: neutral, like the rest of dark mode. */
+.minibar{background:light-dark(rgba(255,255,255,.72),rgba(28,28,30,.72))}

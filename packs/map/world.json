@@ -133,6 +133,15 @@
           "do": "Send the detailed report, unless the Board gives more time.",
           "from": "2027-05-13"
         }
+      ],
+      "aliases": [
+        "DPDP",
+        "DPDPA",
+        "डेटा संरक्षण",
+        "ডেটা সুরক্ষা",
+        "protección de datos",
+        "protection des données",
+        "Datenschutz Indien"
       ]
     },
     {
@@ -156,6 +165,16 @@
           "to": "CERT-In",
           "do": "Report the cyber incident, if it is a listed type."
         }
+      ],
+      "aliases": [
+        "CERT-In",
+        "सर्ट-इन",
+        "साइबर घटना",
+        "সাইবার ঘটনা",
+        "incidente cibernético",
+        "incident cyber",
+        "Cybervorfall",
+        "6 hours"
       ]
     },
     {
@@ -178,6 +197,15 @@
           "to": "RBI",
           "do": "Report the cyber incident."
         }
+      ],
+      "aliases": [
+        "RBI",
+        "आरबीआई",
+        "रिज़र्व बैंक",
+        "রিজার্ভ ব্যাংক",
+        "banco de la reserva",
+        "banque de réserve",
+        "Reserve Bank"
       ]
     },
     {
@@ -200,6 +228,12 @@
           "to": "SEBI and CERT-In",
           "do": "Report the cyber incident."
         }
+      ],
+      "aliases": [
+        "SEBI",
+        "सेबी",
+        "সেবি",
+        "CSCRF"
       ]
     },
     {
@@ -215,7 +249,14 @@
       "what": "Information and cyber security rules for insurers and insurance intermediaries.",
       "applies": "You are an insurer or intermediary regulated by IRDAI.",
       "status": "in-force",
-      "source": "https://irdai.gov.in/document-detail?documentId=384901"
+      "source": "https://irdai.gov.in/document-detail?documentId=384901",
+      "aliases": [
+        "IRDAI",
+        "आईआरडीएआई",
+        "बीमा नियामक",
+        "বিমা নিয়ন্ত্রক",
+        "Versicherungsaufsicht"
+      ]
     },
     {
       "id": "in-telecom",
@@ -237,6 +278,13 @@
           "to": "Department of Telecommunications",
           "do": "Report the security incident."
         }
+      ],
+      "aliases": [
+        "दूरसंचार",
+        "টেলিকম",
+        "telecomunicaciones",
+        "télécommunications",
+        "Telekommunikation"
       ]
     },
     {
@@ -256,6 +304,14 @@
       "source": "https://morth.gov.in/en/ais",
       "watch": [
         "https://morth.gov.in/en/Motor-Vehicle-Legislation"
+      ],
+      "aliases": [
+        "AIS-189",
+        "AIS-190",
+        "वाहन साइबर सुरक्षा",
+        "Fahrzeug-Cybersicherheit",
+        "ciberseguridad de vehículos",
+        "cybersécurité des véhicules"
       ]
     },
     {
@@ -275,7 +331,15 @@
       "what": "Yearly sustainability disclosures, with BRSR Core assurance phased in for the largest companies.",
       "applies": "You are among the top 1,000 listed companies in India by market value.",
       "status": "in-force",
-      "source": "https://www.sebi.gov.in/legal/circulars/may-2021/business-responsibility-and-sustainability-reporting-by-listed-entities_50096.html"
+      "source": "https://www.sebi.gov.in/legal/circulars/may-2021/business-responsibility-and-sustainability-reporting-by-listed-entities_50096.html",
+      "aliases": [
+        "BRSR",
+        "स्थिरता रिपोर्ट",
+        "টেকসই প্রতিবেদন",
+        "informe de sostenibilidad",
+        "rapport de durabilité",
+        "Nachhaltigkeitsbericht"
+      ]
     },
     {
       "id": "in-epa",
@@ -293,7 +357,14 @@
       "what": "Pollution limits, consents and Extended Producer Responsibility for e-waste, plastic packaging and batteries.",
       "applies": "You manufacture, import or sell products, or run a site that releases emissions or waste, in India.",
       "status": "in-force",
-      "source": "https://www.indiacode.nic.in/handle/123456789/1876"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1876",
+      "aliases": [
+        "पर्यावरण",
+        "পরিবেশ",
+        "medio ambiente",
+        "environnement",
+        "Umweltschutz"
+      ]
     },
     {
       "id": "in-it-rules-sgi",
@@ -311,7 +382,14 @@
       "applies": "You run an app, website or platform in India where users can make or share AI-generated content.",
       "dates": "In force since 20 February 2026.",
       "status": "in-force",
-      "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+      "source": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "aliases": [
+        "IT Rules",
+        "आईटी नियम",
+        "deepfake",
+        "डीपफेक",
+        "ডিপফেক"
+      ]
     },
     {
       "id": "in-ai-guidelines",
@@ -326,7 +404,14 @@
       "what": "Voluntary principles for safe and trusted AI, published by the Ministry of Electronics and IT in November 2025.",
       "applies": "You build or use AI systems in India. These are guidelines, not a law.",
       "status": "in-force",
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2186639"
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2186639",
+      "aliases": [
+        "AI",
+        "एआई",
+        "এআই",
+        "IA",
+        "KI"
+      ]
     },
     {
       "id": "eu-gdpr",
@@ -354,6 +439,13 @@
           "to": "Affected people",
           "do": "Tell them without undue delay if the risk to them is high."
         }
+      ],
+      "aliases": [
+        "GDPR",
+        "DSGVO",
+        "RGPD",
+        "जीडीपीआर",
+        "জিডিপিআর"
       ]
     },
     {
@@ -381,7 +473,15 @@
       "watch": [
         "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
       ],
-      "evidence": "A list of your AI systems with their risk level, staff AI-literacy training and, for high-risk AI, technical documentation and risk management."
+      "evidence": "A list of your AI systems with their risk level, staff AI-literacy training and, for high-risk AI, technical documentation and risk management.",
+      "aliases": [
+        "AI Act",
+        "एआई अधिनियम",
+        "এআই আইন",
+        "Ley de IA",
+        "règlement sur l'IA",
+        "KI-Verordnung"
+      ]
     },
     {
       "id": "eu-csa",
@@ -407,6 +507,12 @@
       "source": "https://eur-lex.europa.eu/eli/reg/2019/881/oj",
       "watch": [
         "https://digital-strategy.ec.europa.eu/en/policies/cybersecurity-act"
+      ],
+      "aliases": [
+        "EU Cybersecurity Act",
+        "Cybersicherheitsrechtsakt",
+        "ley de ciberseguridad",
+        "acte sur la cybersécurité"
       ]
     },
     {
@@ -448,6 +554,11 @@
           "to": "Your CSIRT or authority",
           "do": "Send the final report."
         }
+      ],
+      "aliases": [
+        "NIS2",
+        "NIS 2",
+        "एनआईएस2"
       ]
     },
     {
@@ -486,6 +597,12 @@
           "to": "ENISA's single reporting platform",
           "do": "Send the final report."
         }
+      ],
+      "aliases": [
+        "CRA",
+        "Cyberresilienzgesetz",
+        "ley de ciberresiliencia",
+        "cyberrésilience"
       ]
     },
     {
@@ -521,6 +638,10 @@
           "to": "Your financial supervisor",
           "do": "Send the final report."
         }
+      ],
+      "aliases": [
+        "DORA",
+        "डोरा"
       ]
     },
     {
@@ -541,7 +662,13 @@
       "what": "Sustainability reporting under European standards. The Omnibus I Directive (EU) 2026/470 narrowed who must report.",
       "applies": "You are a large company in the EU, broadly more than 1,000 employees and more than EUR 450 million turnover, or a large non-EU group selling in the EU.",
       "status": "in-force",
-      "source": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj"
+      "source": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj",
+      "aliases": [
+        "CSRD",
+        "Nachhaltigkeitsberichterstattung",
+        "informes de sostenibilidad",
+        "durabilité"
+      ]
     },
     {
       "id": "eu-mdr",
@@ -556,7 +683,14 @@
       "what": "Safety and performance rules for medical devices, including software that is a medical device.",
       "applies": "You make or sell medical devices or medical software in the EU. A simplification of the MDR, proposed in December 2025, is still being negotiated.",
       "status": "in-force",
-      "source": "https://eur-lex.europa.eu/eli/reg/2017/745/oj"
+      "source": "https://eur-lex.europa.eu/eli/reg/2017/745/oj",
+      "aliases": [
+        "MDR",
+        "Medizinprodukte",
+        "productos sanitarios",
+        "dispositifs médicaux",
+        "चिकित्सा उपकरण"
+      ]
     },
     {
       "id": "un-r155",
@@ -573,7 +707,12 @@
       "what": "A certified Cyber Security Management System and Software Update Management System are needed for vehicle type approval.",
       "applies": "You make vehicles for the EU, UK, Japan, Korea or other countries that apply these UN regulations.",
       "status": "in-force",
-      "source": "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security"
+      "source": "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security",
+      "aliases": [
+        "R155",
+        "R156",
+        "UNECE"
+      ]
     },
     {
       "id": "uk-gdpr",
@@ -599,6 +738,14 @@
           "to": "The ICO",
           "do": "Report the personal data breach, unless it is unlikely to put people at risk."
         }
+      ],
+      "aliases": [
+        "UK GDPR",
+        "DPA 2018",
+        "britische DSGVO",
+        "RGPD del Reino Unido",
+        "RGPD britannique",
+        "यूके जीडीपीआर"
       ]
     },
     {
@@ -628,6 +775,9 @@
           "to": "Your regulator",
           "do": "Report an incident with a significant impact on your service."
         }
+      ],
+      "aliases": [
+        "UK NIS"
       ]
     },
     {
@@ -644,7 +794,15 @@
       "what": "Firms must map important business services, set impact tolerances and stay within them during disruption.",
       "applies": "You are a bank, insurer or other firm regulated by the FCA or PRA.",
       "status": "in-force",
-      "source": "https://www.fca.org.uk/firms/operational-resilience"
+      "source": "https://www.fca.org.uk/firms/operational-resilience",
+      "aliases": [
+        "FCA",
+        "PRA",
+        "operational resilience",
+        "operative Resilienz",
+        "résilience opérationnelle",
+        "resiliencia operativa"
+      ]
     },
     {
       "id": "uk-ce",
@@ -659,7 +817,10 @@
       "what": "A UK government-backed certificate for basic cyber controls. Needed for some UK government contracts.",
       "applies": "You sell to the UK public sector, or customers ask you to show basic cyber hygiene.",
       "status": "in-force",
-      "source": "https://www.ncsc.gov.uk/cyberessentials/overview"
+      "source": "https://www.ncsc.gov.uk/cyberessentials/overview",
+      "aliases": [
+        "Cyber Essentials"
+      ]
     },
     {
       "id": "us-hipaa",
@@ -688,6 +849,10 @@
           "to": "HHS",
           "do": "Report the breach."
         }
+      ],
+      "aliases": [
+        "HIPAA",
+        "हिपा"
       ]
     },
     {
@@ -704,7 +869,11 @@
       "what": "Financial firms must protect customer information with a written security programme.",
       "applies": "You offer financial products or services to consumers in the US, including lenders, brokers and some fintechs.",
       "status": "in-force",
-      "source": "https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know"
+      "source": "https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know",
+      "aliases": [
+        "GLBA",
+        "Safeguards Rule"
+      ]
     },
     {
       "id": "us-state-privacy",
@@ -720,7 +889,13 @@
       "applies": "You do business with consumers in states with privacy laws and meet their size or data thresholds.",
       "status": "in-force",
       "source": "https://oag.ca.gov/privacy/ccpa",
-      "evidence": "Your privacy notice, a working opt-out link, and records of consumer requests and how you answered them."
+      "evidence": "Your privacy notice, a working opt-out link, and records of consumer requests and how you answered them.",
+      "aliases": [
+        "CCPA",
+        "CPRA",
+        "कैलिफ़ोर्निया",
+        "California"
+      ]
     },
     {
       "id": "us-sec-cyber",
@@ -742,6 +917,9 @@
           "to": "The SEC (Form 8-K, Item 1.05)",
           "do": "Disclose the material cyber incident."
         }
+      ],
+      "aliases": [
+        "SEC"
       ]
     },
     {
@@ -762,7 +940,11 @@
       "applies": "You build or use such AI for people in Colorado. Its start date has moved before; check the current status.",
       "dates": "Scheduled to start on 1 January 2027.",
       "status": "phased",
-      "source": "https://leg.colorado.gov/bills/sb26-189"
+      "source": "https://leg.colorado.gov/bills/sb26-189",
+      "aliases": [
+        "Colorado AI",
+        "SB 26-189"
+      ]
     },
     {
       "id": "us-coppa",
@@ -780,7 +962,14 @@
       "what": "Parental consent before collecting personal information from children under 13.",
       "applies": "Your website or app is aimed at children, or you know you collect data from children under 13.",
       "status": "in-force",
-      "source": "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa"
+      "source": "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa",
+      "aliases": [
+        "COPPA",
+        "बच्चों की गोपनीयता",
+        "privacidad infantil",
+        "vie privée des enfants",
+        "Kinderdatenschutz"
+      ]
     },
     {
       "id": "us-ferpa",
@@ -795,7 +984,10 @@
       "what": "Protects student education records.",
       "applies": "You are a school or university receiving US federal funds, or a vendor handling their student records.",
       "status": "in-force",
-      "source": "https://studentprivacy.ed.gov/ferpa"
+      "source": "https://studentprivacy.ed.gov/ferpa",
+      "aliases": [
+        "FERPA"
+      ]
     },
     {
       "id": "us-fda-cyber",
@@ -810,7 +1002,10 @@
       "what": "Cyber devices need a plan for vulnerabilities, an SBOM and updates before FDA clearance.",
       "applies": "You make medical devices with software that connect to networks for the US market.",
       "status": "in-force",
-      "source": "https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity"
+      "source": "https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity",
+      "aliases": [
+        "FDA"
+      ]
     },
     {
       "id": "us-cmmc",
@@ -827,7 +1022,10 @@
       "applies": "You supply the US Department of Defense, directly or as a subcontractor.",
       "dates": "Being added to contracts in phases since 10 November 2025.",
       "status": "phased",
-      "source": "https://dodcio.defense.gov/CMMC/"
+      "source": "https://dodcio.defense.gov/CMMC/",
+      "aliases": [
+        "CMMC"
+      ]
     },
     {
       "id": "us-fedramp",
@@ -844,7 +1042,10 @@
       "what": "Security authorisation for cloud services used by US federal agencies.",
       "applies": "You sell cloud services to US federal agencies.",
       "status": "in-force",
-      "source": "https://www.fedramp.gov/"
+      "source": "https://www.fedramp.gov/",
+      "aliases": [
+        "FedRAMP"
+      ]
     },
     {
       "id": "us-nerc-cip",
@@ -859,7 +1060,10 @@
       "what": "Mandatory cyber security standards for the North American bulk power system.",
       "applies": "You own or operate parts of the bulk electric system in North America.",
       "status": "in-force",
-      "source": "https://www.nerc.com/pa/Stand/Pages/ReliabilityStandards.aspx"
+      "source": "https://www.nerc.com/pa/Stand/Pages/ReliabilityStandards.aspx",
+      "aliases": [
+        "NERC CIP"
+      ]
     },
     {
       "id": "iso-27001",
@@ -879,7 +1083,12 @@
       "applies": "Customers, partners or tenders ask you to prove you manage information security.",
       "status": "in-force",
       "source": "https://www.iso.org/standard/27001",
-      "evidence": "A statement of applicability, a risk assessment and treatment plan, internal audit reports and management review minutes."
+      "evidence": "A statement of applicability, a risk assessment and treatment plan, internal audit reports and management review minutes.",
+      "aliases": [
+        "ISO 27001",
+        "27001",
+        "आईएसओ 27001"
+      ]
     },
     {
       "id": "nist-csf",
@@ -898,7 +1107,11 @@
       "what": "A free framework to organise security: govern, identify, protect, detect, respond and recover.",
       "applies": "You want a clear, free structure for your security programme.",
       "status": "in-force",
-      "source": "https://www.nist.gov/cyberframework"
+      "source": "https://www.nist.gov/cyberframework",
+      "aliases": [
+        "NIST CSF",
+        "NIST"
+      ]
     },
     {
       "id": "iso-27701",
@@ -924,7 +1137,11 @@
       "what": "Extends ISO 27001 to privacy, mapped to laws like GDPR and DPDP.",
       "applies": "You handle a lot of personal data and want to show a managed privacy programme.",
       "status": "in-force",
-      "source": "https://www.iso.org/standard/27701"
+      "source": "https://www.iso.org/standard/27701",
+      "aliases": [
+        "ISO 27701",
+        "27701"
+      ]
     },
     {
       "id": "soc-2",
@@ -950,7 +1167,12 @@
       "applies": "You provide software or services to businesses, especially in the US, and they ask for an assurance report.",
       "status": "in-force",
       "source": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
-      "evidence": "Proof each control worked over the audit period: access reviews, change tickets, logs and incident records."
+      "evidence": "Proof each control worked over the audit period: access reviews, change tickets, logs and incident records.",
+      "aliases": [
+        "SOC2",
+        "SOC 2",
+        "सॉक 2"
+      ]
     },
     {
       "id": "csa-star",
@@ -970,7 +1192,10 @@
       "what": "A public registry and certification of cloud security controls, based on the Cloud Controls Matrix.",
       "applies": "You sell cloud services and customers ask how you secure them.",
       "status": "in-force",
-      "source": "https://cloudsecurityalliance.org/star"
+      "source": "https://cloudsecurityalliance.org/star",
+      "aliases": [
+        "CSA STAR"
+      ]
     },
     {
       "id": "pci-dss",
@@ -990,7 +1215,16 @@
       "applies": "You store, process or send payment card data, or your systems can affect its security.",
       "status": "in-force",
       "source": "https://www.pcisecuritystandards.org/",
-      "evidence": "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report."
+      "evidence": "A network diagram, scan and penetration test reports, access controls, and the right self-assessment questionnaire or report.",
+      "aliases": [
+        "PCI",
+        "PCI DSS",
+        "कार्ड भुगतान",
+        "কার্ড পেমেন্ট",
+        "pagos con tarjeta",
+        "paiement par carte",
+        "Kartenzahlung"
+      ]
     },
     {
       "id": "iso-22301",
@@ -1014,7 +1248,14 @@
       "what": "Plans and tests to keep critical services running during disruption.",
       "applies": "Regulators or customers expect you to stay up during outages and disasters.",
       "status": "in-force",
-      "source": "https://www.iso.org/standard/75106.html"
+      "source": "https://www.iso.org/standard/75106.html",
+      "aliases": [
+        "ISO 22301",
+        "व्यवसाय निरंतरता",
+        "continuidad del negocio",
+        "continuité d'activité",
+        "Betriebskontinuität"
+      ]
     },
     {
       "id": "tisax",
@@ -1033,7 +1274,10 @@
       "what": "The automotive industry's information security assessment, based on VDA ISA; often required by carmakers.",
       "applies": "You supply car makers, especially German ones, and handle their confidential data or prototypes.",
       "status": "in-force",
-      "source": "https://enx.com/en-US/TISAX/"
+      "source": "https://enx.com/en-US/TISAX/",
+      "aliases": [
+        "TISAX"
+      ]
     },
     {
       "id": "iso-21434",
@@ -1052,7 +1296,11 @@
       "what": "Cybersecurity across a vehicle's life, from design to decommissioning; supports UN R155.",
       "applies": "You design vehicles, parts or software for vehicles.",
       "status": "in-force",
-      "source": "https://www.iso.org/standard/70918.html"
+      "source": "https://www.iso.org/standard/70918.html",
+      "aliases": [
+        "ISO 21434",
+        "21434"
+      ]
     },
     {
       "id": "iatf-16949",
@@ -1071,7 +1319,11 @@
       "what": "The quality system most car makers require from parts suppliers.",
       "applies": "You make parts for the automotive supply chain.",
       "status": "in-force",
-      "source": "https://www.iatfglobaloversight.org/iatf-169492016/about/"
+      "source": "https://www.iatfglobaloversight.org/iatf-169492016/about/",
+      "aliases": [
+        "IATF 16949",
+        "16949"
+      ]
     },
     {
       "id": "iso-42001",
@@ -1090,7 +1342,11 @@
       "what": "A managed system for responsible AI: risks, impact, data and oversight. Often used to prepare for the EU AI Act.",
       "applies": "You build or use AI and want to show it is governed.",
       "status": "in-force",
-      "source": "https://www.iso.org/standard/42001"
+      "source": "https://www.iso.org/standard/42001",
+      "aliases": [
+        "ISO 42001",
+        "42001"
+      ]
     },
     {
       "id": "nist-ai-rmf",
@@ -1109,7 +1365,10 @@
       "what": "A free framework to map, measure and manage AI risks.",
       "applies": "You build or use AI and want a free structure for AI risk.",
       "status": "in-force",
-      "source": "https://www.nist.gov/itl/ai-risk-management-framework"
+      "source": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "aliases": [
+        "AI RMF"
+      ]
     },
     {
       "id": "iso-14001",
@@ -1131,7 +1390,11 @@
       "what": "A managed system to control environmental impact and meet environmental laws.",
       "applies": "You have environmental impact to manage, or customers and tenders ask for it.",
       "status": "in-force",
-      "source": "https://www.iso.org/iso-14001-environmental-management.html"
+      "source": "https://www.iso.org/iso-14001-environmental-management.html",
+      "aliases": [
+        "ISO 14001",
+        "14001"
+      ]
     },
     {
       "id": "iso-50001",
@@ -1152,7 +1415,11 @@
       "what": "A managed system to use energy better and cut costs and emissions.",
       "applies": "Energy is a big part of your costs or emissions.",
       "status": "in-force",
-      "source": "https://www.iso.org/iso-50001-energy-management.html"
+      "source": "https://www.iso.org/iso-50001-energy-management.html",
+      "aliases": [
+        "ISO 50001",
+        "50001"
+      ]
     },
     {
       "id": "ghg-protocol",
@@ -1174,7 +1441,15 @@
       "what": "The common method to measure greenhouse gas emissions (Scopes 1, 2 and 3).",
       "applies": "You report emissions, or customers ask for your carbon footprint.",
       "status": "in-force",
-      "source": "https://ghgprotocol.org/"
+      "source": "https://ghgprotocol.org/",
+      "aliases": [
+        "GHG",
+        "ग्रीनहाउस गैस",
+        "গ্রিনহাউস গ্যাস",
+        "gases de efecto invernadero",
+        "gaz à effet de serre",
+        "Treibhausgas"
+      ]
     },
     {
       "id": "iec-62443",
@@ -1195,7 +1470,11 @@
       "what": "Security for factory, plant and control systems (OT), for owners, integrators and product makers.",
       "applies": "You run or build industrial control systems.",
       "status": "in-force",
-      "source": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+      "source": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "aliases": [
+        "IEC 62443",
+        "62443"
+      ]
     },
     {
       "id": "iso-13485",
@@ -1214,7 +1493,11 @@
       "what": "The quality system expected from medical device makers by most regulators.",
       "applies": "You design or make medical devices or medical software.",
       "status": "in-force",
-      "source": "https://www.iso.org/iso-13485-medical-devices.html"
+      "source": "https://www.iso.org/iso-13485-medical-devices.html",
+      "aliases": [
+        "ISO 13485",
+        "13485"
+      ]
     },
     {
       "id": "hitrust",
@@ -1230,7 +1513,10 @@
       "what": "A certifiable security framework widely asked for in US healthcare.",
       "applies": "You handle health data for US healthcare organisations.",
       "status": "in-force",
-      "source": "https://hitrustalliance.net/"
+      "source": "https://hitrustalliance.net/",
+      "aliases": [
+        "HITRUST"
+      ]
     }
   ],
   "checklist": [

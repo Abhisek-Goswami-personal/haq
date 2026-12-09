@@ -156,7 +156,8 @@ async function init() {
       goTo(Math.min(Math.max(d.step || 1, 1), STEPS.length));
       keptNote();
     }
-    appLink(location.hash);
+    const wanted = new URLSearchParams(location.hash.slice(1)).get("app");
+    if (wanted && (!d || wanted !== $("platform").value)) appLink(location.hash);
   }
   const saveNow = () => draft.save({ step, proof: [...proofTicks] });
   $("form").addEventListener("input", saveNow);
