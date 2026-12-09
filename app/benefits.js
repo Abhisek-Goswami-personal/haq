@@ -41,8 +41,8 @@ async function init() {
         if (v === undefined) continue;
         if (fd.id === "age") chips.push(`${tx("Age")}: ${v}`);
         else if (fd.id === "income") chips.push(`${tx("Income")}: ₹${Number(v).toLocaleString("en-IN")}`);
-        else if (fd.type === "yesno") chips.push(`${tr(fd.label)} ${tr(v ? "Yes" : "No")}`);
-        else chips.push(tr(fd.options.find((o) => o.id === v)?.label || v));
+        else if (fd.type === "yesno") chips.push(`${tx(CHIP[fd.id] || fd.label)}: ${tr(v ? "Yes" : "No")}`);
+        else chips.push(tr(fd.options.find((o) => o.id === v)?.label || v).split(/[:：(]/)[0].trim());
       }
       const n = matchSchemes(pack, { ...readProfile(), ...f }).likely.length;
       return { chips, note: chips.length ? tx("With these answers, {n} schemes may fit").replace("{n}", n) : "" };
@@ -99,6 +99,9 @@ function redraw() {
   live();
   if (!$("result").hidden) showResults(false);
 }
+
+// Short chip names, so a chip says only what the person typed, not the whole question.
+const CHIP = { bank: "Bank account", mother: "Pregnant or new mother", formal_cover: "PF, ESI or NPS", taxpayer: "Pays income tax" };
 
 function setProfile(v) {
   for (const f of pack.profile) {

@@ -46,7 +46,7 @@ addEventListener("scroll", () => {
   requestAnimationFrame(() => { document.documentElement.classList.toggle("scrolled", scrollY > 24); ticking = false; });
 }, { passive: true });
 function miniBar() {
-  const title = document.querySelector("h1.page-title, .hero h1");
+  const title = document.querySelector("h1.page-title, .hero h1, main h1");
   if (!title || !("IntersectionObserver" in window)) return;
   const bar = document.createElement("div");
   bar.className = "minibar";
@@ -54,7 +54,8 @@ function miniBar() {
   const label = document.createElement("span");
   bar.append(label);
   document.body.append(bar);
-  const sync = () => { label.textContent = title.textContent.trim(); };
+  // The short page name from the tab bar (Report, Schemes…) fits a phone; the big title may not.
+  const sync = () => { label.textContent = (document.querySelector('.appnav [aria-current="page"] span') || title).textContent.trim(); };
   sync();
   new MutationObserver(sync).observe(title, { childList: true, subtree: true, characterData: true });
   new IntersectionObserver(([e]) => bar.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(title);

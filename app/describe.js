@@ -48,12 +48,12 @@ export function readPerson(text) {
 
 // ---------- Compliance map: a business ----------
 const INDUSTRY = [
-  ["finance", [/\b(fintech|bank\w*|payments?|lending|nbfc|upi|wallet|finance|financial|credit|loans?)\b/]],
+  ["finance", [/\b(fintech|bank\w*|banco|banque|zahlung\w*|pagos?|paiements?|payments?|lending|nbfc|upi|wallet|finance|financial|credit|loans?)\b/, "फिनटेक", "ফিনটেক"]],
   ["insurance", [/\b(insurance|insurer|insurtech)\b/]],
-  ["healthcare", [/\b(health\w*|hospital|clinic|medical|pharma\w*|telemedicine|patients?)\b/]],
+  ["healthcare", [/\b(health\w*|gesundheit\w*|krankenhaus|klinik|salud|santé|hôpital|hospital|clinic|medical|pharma\w*|telemedicine|patients?)\b/]],
   ["ai", [/\b(ai|a\.i\.|machine learning|llm|chatbot|genai|artificial intelligence)\b/]],
-  ["tech", [/\b(saas|software|tech|it services|cloud|platform|app|api|startup)\b/]],
-  ["ecommerce", [/\b(e-?commerce|online (store|shop)|retail|marketplace|d2c)\b/]],
+  ["tech", [/\b(saas|software|tech|it services|cloud|platform|plattform|plataforma|plateforme|app|application|api|startup|logiciel)\b/, "ऐप", "অ্যাপ", "সফটওয়্যার"]],
+  ["ecommerce", [/\b(e-?commerce|online-?shop|tienda online|boutique en ligne|online (store|shop)|retail|marketplace|d2c)\b/]],
   ["telecom", [/\b(telecom\w*|isp|mobile network|internet provider)\b/]],
   ["energy", [/\b(energy|power|electricity|utilit(y|ies)|solar|oil and gas|oil & gas|natural gas)\b/]],
   ["sustainability", [/\b(esg|sustainab\w*|carbon|climate|recycl\w*)\b/]],
@@ -63,12 +63,12 @@ const INDUSTRY = [
   ["government", [/\b(government|public sector|ministry|municipal\w*)\b/]],
 ];
 const REGION = [
-  ["in", /\b(india|indian|bharat)\b/],
-  ["eu", /\b(eu|europe|european|germany|german|france|french|spain|italy|netherlands|ireland)\b/],
-  ["uk", /\b(uk|u\.k\.|united kingdom|britain|british|england)\b/],
-  ["us", /\b(usa|u\.s\.a?\.?|united states|america|american|californi\w*)\b/],
+  ["in", /\b(india|indian|bharat|indien|inde|indischen?|indiens?)\b|भारत|इंडिया|ভারত|ইন্ডিয়া/],
+  ["eu", /\b(eu|ue|europe|european|europa|europ[äe]\w*|germany|german|deutschland|alemania|allemagne|france|french|frankreich|francia|spain|españa|espagne|spanien|italy|italien|italia|netherlands|niederlande|ireland|irland)\b|यूरोप|ইউরোপ/],
+  ["uk", /\b(uk|u\.k\.|united kingdom|britain|british|england|großbritannien|grossbritannien|vereinigte[sn]? königreich|royaume-uni|reino unido|inglaterra|angleterre)\b|ब्रिटेन|यूके|ব্রিটেন/],
+  ["us", /\b(usa|u\.s\.a?\.?|united states|america|american|californi\w*|estados unidos|états-unis|etats-unis|vereinigten? staaten|amerika|eeuu)\b|अमेरिका|আমেরিকা/],
 ];
-const CLIENT_CUE = /\b(customers?|users?|clients?|buyers?|patients?|sell\w*|serv\w*|ship\w*|export\w*|visitors?|subscribers?|markets?)\b/;
+const CLIENT_CUE = /\b(customers?|users?|clients?|buyers?|patients?|sell\w*|serv\w*|ship\w*|export\w*|visitors?|subscribers?|markets?|nutzer\w*|kunden|käufer\w*|patienten|verkauf\w*|liefer\w*|usuari[oa]s|clientes|compradores|pacientes|vend\w*|utilisateurs?|clients?|acheteurs?|patients?)\b|ग्राहक|यूज़र|उपयोगकर्ता|গ্রাহক|ব্যবহারকারী/;
 
 export function readBusiness(text) {
   const raw = ASCII(text || "");
@@ -87,12 +87,12 @@ export function readBusiness(text) {
     const after = s.slice(i, i + 30);
     // "the UK and US", "EU, UK": a list joined by "and" or a comma shares the first one's role.
     const joined = prev && /^[a-z.]*\s*(,|and|or|&|\/)\s*(the\s+)?$/.test(s.slice(prev.i, i).replace(/^\S+/, ""));
-    const client = joined ? prev.client : CLIENT_CUE.test(before.split(/[.;]|\band\b|\bbut\b/).pop()) || CLIENT_CUE.test(after.split(/[.;,]/)[0]);
+    const client = joined ? prev.client : CLIENT_CUE.test(before.split(/[.;]|\band\b|\bbut\b/).pop()) || CLIENT_CUE.test(after.split(/[.;,]|\s(?:with|mit|con|avec|but|aber|pero|mais)\s|के साथ|সাথে/)[0]);
     prev = { i, client };
     const list = client ? out.clients : out.home;
     if (!list.includes(id)) list.push(id);
   }
-  if (!out.home.length && out.clients.includes("in") && /\b(in|from|based in) india\b/.test(s)) out.home.push("in");
+  if (!out.home.length && out.clients.includes("in") && /\b(in|from|based in|aus|en|de|depuis) (india|indien|inde)\b|भारत में|ভারতে/.test(s)) out.home.push("in");
   out.clients = out.clients.filter((c) => !out.home.includes(c));
   return out;
 }

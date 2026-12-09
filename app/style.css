@@ -1981,3 +1981,56 @@ body > *{transition:opacity .15s ease-out}
 .describe-warn{margin:8px 0 0;font-size:12.5px;color:var(--soft)}
 .describe-done{margin:0;font-weight:600;color:var(--good)}
 @media (prefers-reduced-motion:reduce){.describe-out{animation:none}}
+
+/* ---------- UX review, 9 Dec ---------- */
+/* Report on phones: one floating bar only. Back and Next sit in the page, above the tab bar. */
+@media (max-width:720px){
+  .wizard-nav{position:static!important;box-shadow:none!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:12px 0!important;padding:0!important}
+  main{padding-bottom:calc(var(--tabbar,64px) + env(safe-area-inset-bottom) + 24px)}
+  /* Home: the phone picture is decoration; the search and the paths come first. */
+  .hero-art{display:none}
+  /* "Haq is new": four short lines, not four paragraphs. */
+  .beta-list li>span:not(.beta-ico){display:none}
+  .beta-list{gap:8px}
+  /* Sample picker gets its own row, so "Choose a sample case…" isn't cut off. */
+  .example-bar{flex-wrap:wrap}
+  .example-bar .eb-select{flex:1 1 100%;min-width:0}
+  .example-bar .eb-select select{width:100%}
+}
+/* What's new on wider screens: one tidy row. */
+@media (min-width:721px){
+  .launch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .launch-copy{flex:1 1 320px;min-width:0}
+  .launch ul{display:none}
+  .launch-short{display:block;margin:0;color:var(--soft)}
+  .launch h2{margin:0 0 2px}
+  .launch-act{flex-direction:row;align-items:center}
+  .launch-act .btn{margin:0!important;min-height:44px}
+}
+/* Report on iPad: room for the step names. */
+@media (min-width:700px) and (max-width:820px){.stepper .lbl{position:static;width:auto;height:auto;overflow:visible;clip:auto}}
+/* Tap targets: at least 44 px, the icon stays small. */
+.btn.small,.theme-toggle,.mt-settings summary,.info-btn,.launch-x{min-height:44px;min-width:44px}
+#m-home button,#m-clients button,.region-pick button{min-height:44px}
+footer a{display:inline-block;padding:10px 0}
+/* Ask sheet: both buttons the same height. */
+.ask-acts .btn,.ask-done .btn{min-height:48px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ask-done .btn+.btn{margin-left:8px!important}
+/* Search: only the row you're on is highlighted, never a hover left behind by a tap. */
+@media (hover:none){.srch-out a.srch-r:hover{background:transparent}}
+/* Scrolling rows show that there is more to the right. */
+@media (max-width:720px){.trust,.tab-feats,.how-steps{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+/* Language picker: the name never runs into the arrow. */
+.langbar .lang-pick select{padding-right:32px!important}
+/* Compliance results: buttons side by side, space before the next heading. */
+.results-head .row{display:flex;flex-wrap:wrap;gap:8px}
+.results-head .row .btn{margin:0!important}
+#m-list>h3:first-child,#m-list>h2:first-child,.results-head+div h3:first-of-type{margin-top:24px}
+/* The glass title bar stays above the page's glow. */
+.minibar{z-index:45;isolation:isolate}
+.emergency a{display:inline-block;padding:13px 6px;margin:-13px -2px}
+.emergency a.sos-link{padding:8px 12px;margin:-8px 0 -8px 6px}
+.mt-help summary{min-width:44px;min-height:44px;display:grid;place-items:center}
+.langbar .lang-pick select{min-height:44px;height:44px!important}
+.how-case{min-height:44px}.device-btn{min-width:44px;min-height:44px}
+@media (max-width:420px){.example-bar{grid-template-columns:minmax(0,1fr)!important}.example-bar .eb-select,.example-bar>button,.example-bar>.btn{grid-column:1!important;justify-self:stretch}}

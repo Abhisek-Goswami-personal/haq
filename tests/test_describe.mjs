@@ -42,4 +42,10 @@ assert.ok(!readBusiness("an oil painting studio").industry.includes("energy"));
 assert.ok(!readBusiness("sells 500 ml bottles").industry.includes("ai"));
 b = readBusiness("We sell cars to people in the US and the EU");
 assert.deepEqual(b.home, []); assert.deepEqual(b.clients.sort(), ["eu", "us"]);
+// The same business in every language (UX review, 9 Dec)
+for (const t of ["Fintech app in India with EU users", "Fintech-App in Indien mit EU-Nutzern", "App fintech en India con usuarios de la UE", "Application fintech en Inde avec des utilisateurs de l’UE", "भारत में फिनटेक ऐप, यूरोप के ग्राहक", "ভারতে ফিনটেক অ্যাপ, ইউরোপের গ্রাহক"]) {
+  const r = readBusiness(t);
+  assert.deepEqual([r.home, r.clients], [["in"], ["eu"]], t); assert.ok(r.industry.includes("finance"), t);
+}
+assert.deepEqual(readBusiness("Fintech app in India with EU and UK users").clients, ["eu", "uk"]);
 console.log("describe: all checks passed");
