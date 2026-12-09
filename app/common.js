@@ -2,6 +2,7 @@
 // the "rules updated" line, and offline support.
 import "./nav.js";
 import "./i18n.js";
+import "./tips.js";
 
 // Network requests go only to Haq's own files on this same site, plus an
 // optional translation server that the person chooses (see i18n.js).
