@@ -150,8 +150,8 @@ function regRender() {
   $("reg-pick").hidden = !!show;
   $("reg-bar").hidden = !show;
   $("reg-bar").innerHTML = show ? (sample
-    ? `<span>${esc(t("Sample business"))}</span> · <span>${esc(t("Registered in"))}:</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-back">${esc(t("Back to my business"))}</button>`
-    : `<span>${esc(t("Registered in"))}:</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-change">${esc(t("Change", pack.i18n))}</button>`) : "";
+    ? `<span>${esc(t("Sample business"))}</span> · <span>${esc(t("Registered in:"))}</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-back">${esc(t("Back to my business"))}</button>`
+    : `<span>${esc(t("Registered in:"))}</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-change">${esc(t("Change", pack.i18n))}</button>`) : "";
   const hs = homes(), rname = (id) => t((pack.regions.find((r) => r.id === id) || { label: id }).label, pack.i18n);
   $("m-home").innerHTML = hs.length
     ? `${list.map((c) => `<b class="notranslate">${esc(country(c))}</b>${regionOf(c) === "eu" && c !== "EU" ? ` <span class="reg-tag">${esc(rname("eu"))}</span>` : ""}`).join(", ")} · <a href="#reg" data-reg>${esc(t("Change", pack.i18n))}</a>`
