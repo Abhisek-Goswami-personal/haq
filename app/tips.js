@@ -1,11 +1,11 @@
 // "Stuck?" tips: when someone seems stuck, a glowing ring points at the real thing to tap, with one line of help.
-// Stuck means: no tap, key or scroll for 9 seconds on a page that still needs an answer, or Back pressed twice in a row.
+// Stuck means: no tap, key or scroll for 5 seconds on a page that still needs an answer, or Back pressed twice in a row.
 // Runs on this device only and sends nothing. Never shows during SOS or over any other open dialog.
 // "Don't show tips" is remembered in this browser (haq.tips = "off"); the link at the bottom of every page turns them back on.
 import { t } from "./i18n.js";
 
 const KEY = "haq.tips";
-const IDLE_MS = 9000;
+const IDLE_MS = 5000;
 const off = () => { try { return localStorage.getItem(KEY) === "off"; } catch { return false; } };
 const setOff = (v) => { try { v ? localStorage.setItem(KEY, "off") : localStorage.removeItem(KEY); } catch { /* storage blocked: tips stay on */ } };
 
@@ -25,6 +25,7 @@ const L = {
   "Don't show tips": { hi: "सुझाव न दिखाएँ", bn: "পরামর্শ দেখাবেন না", es: "No mostrar consejos", fr: "Ne plus afficher les conseils", de: "Keine Tipps zeigen" },
   "Show tips again": { hi: "सुझाव फिर दिखाएँ", bn: "আবার পরামর্শ দেখান", es: "Volver a mostrar consejos", fr: "Réafficher les conseils", de: "Tipps wieder zeigen" },
   "Tips are on again.": { hi: "सुझाव फिर से चालू हैं।", bn: "পরামর্শ আবার চালু হয়েছে।", es: "Los consejos vuelven a estar activados.", fr: "Les conseils sont de nouveau activés.", de: "Tipps sind wieder an." },
+  "Show tips when I seem stuck": { hi: "अटकने पर सुझाव दिखाएँ", bn: "আটকে গেলে পরামর্শ দেখান", es: "Mostrar consejos cuando parezca atascado", fr: "Afficher des conseils quand je semble bloqué", de: "Tipps zeigen, wenn ich nicht weiterkomme" },
   "Tip": { hi: "सुझाव", bn: "পরামর্শ", es: "Consejo", fr: "Conseil", de: "Tipp" },
 };
 const tr = (en) => t(en, Object.fromEntries(Object.entries(L[en] || {}).map(([k, v]) => [k, { [en]: v }])));
@@ -102,15 +103,32 @@ document.addEventListener("click", (e) => {
   if (b.id === "back") { if (++backs >= 2) { backs = 0; setTimeout(() => show(true), 450); } } else if (b.id === "next") backs = 0;
 });
 
+// Settings (the gear at the top): one switch for tips, kept in step with the link at the bottom.
+function syncSettings() {
+  const box = document.getElementById("tips-set"); if (!box) return;
+  let cb = document.getElementById("tips-switch");
+  if (!cb) {
+    const l = document.createElement("label"); l.className = "check tips-switch notranslate";
+    cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "tips-switch";
+    const sp = document.createElement("span");
+    l.append(cb, sp); box.append(l);
+    cb.addEventListener("change", () => { setOff(!cb.checked); seen = new Set(); if (cb.checked) arm(); else close(); syncFoot(); });
+    document.addEventListener("haq:lang", () => { sp.textContent = tr("Show tips when I seem stuck"); });
+  }
+  cb.checked = !off(); cb.nextSibling.textContent = tr("Show tips when I seem stuck");
+}
 // The link at the bottom of every page that turns tips back on.
 function syncFoot() {
+  syncSettings();
   const nav = document.querySelector(".foot-help"); if (!nav) return;
   let b = document.getElementById("tips-on");
   if (!off()) { b?.remove(); return; }
   if (b) return;
   b = document.createElement("button"); b.type = "button"; b.id = "tips-on"; b.className = "btn ghost small tips-on notranslate"; b.textContent = tr("Show tips again");
-  b.addEventListener("click", () => { setOff(false); seen = new Set(); b.textContent = tr("Tips are on again."); b.disabled = true; setTimeout(() => b.remove(), 2200); arm(); });
+  b.addEventListener("click", () => { setOff(false); seen = new Set(); syncSettings(); b.textContent = tr("Tips are on again."); b.disabled = true; setTimeout(() => b.remove(), 2200); arm(); });
   nav.after(b);
 }
-syncFoot();
+// The settings menu is drawn by i18n.js; wait for it.
+if (document.getElementById("tips-set")) syncFoot(); else addEventListener("DOMContentLoaded", syncFoot);
+setTimeout(syncFoot, 600);
 arm();

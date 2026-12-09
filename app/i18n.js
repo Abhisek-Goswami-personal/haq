@@ -130,7 +130,8 @@ const STRINGS = {
     "home.community.go": "चर्चा खोलें",
     "lang.label": "भाषा",
     "lang.machine": "पूरा पेज अनुवाद करें (मशीन अनुवाद)",
-    "lang.settings": "अनुवाद सेटिंग्स",
+    "lang.settings": "सेटिंग्स",
+    "lang.mt.h": "मशीन अनुवाद",
     "lang.note": "पेज का टेक्स्ट आपके चुने हुए LibreTranslate सर्वर पर भेजा जाता है। आपके भरे हुए विवरण, ड्राफ़्ट और फ़ाइलें नहीं भेजी जातीं। सही अर्थ के लिए अंग्रेज़ी पाठ ही मान्य है।",
     "lang.server": "सर्वर",
     "lang.key": "API कुंजी (यदि ज़रूरी हो)",
@@ -143,7 +144,7 @@ const STRINGS = {
     "lang.help.chromepc": "कंप्यूटर पर Chrome या Edge: पेज पर राइट-क्लिक करें और Translate चुनें।",
     "lang.help.safari": "iPhone पर Safari: एड्रेस बार में aA बटन दबाएँ, फिर Translate (अगर आपका iPhone यह देता हो)।",
     "lang.help.warn": "ध्यान दें: ब्राउज़र का Translate पेज का टेक्स्ट ब्राउज़र की कंपनी को भेज सकता है। इसे पढ़ने के लिए इस्तेमाल करें, और निजी जानकारी भरने से पहले बंद कर दें।",
-    "lang.help.own": "हक़ का अपना पेज अनुवाद आपकी भरी जानकारी को निजी रखता है: अनुवाद सेटिंग्स खोलें, एक LibreTranslate सर्वर और उसकी API कुंजी डालें, फिर पूरा पेज अनुवाद करें दबाएँ। कुंजी libretranslate.com से ख़रीदी जा सकती है, या कोई तकनीकी जानकार आपके लिए मुफ़्त LibreTranslate सर्वर बना सकता है।",
+    "lang.help.own": "हक़ का अपना पेज अनुवाद आपकी भरी जानकारी को निजी रखता है: सेटिंग्स खोलें, एक LibreTranslate सर्वर और उसकी API कुंजी डालें, फिर पूरा पेज अनुवाद करें दबाएँ। कुंजी libretranslate.com से ख़रीदी जा सकती है, या कोई तकनीकी जानकार आपके लिए मुफ़्त LibreTranslate सर्वर बना सकता है।",
     "lang.help.ref": "अगर कोई बात ज़रूरी है, तो अंग्रेज़ी में जाँच लें। वही मूल पाठ है।",
     "privacy.lang": "यह सूचना अंग्रेज़ी में है, क्योंकि इसकी कानूनी शर्तें इसी भाषा में लिखी गई हैं। अपनी भाषा में समझने में मदद चाहिए? आख़िर में दिए गए मदद संपर्क का उपयोग करें।",
     "faq.trouble.title": "कोई दिक़्क़त?",
@@ -465,7 +466,8 @@ const STRINGS = {
     "home.community.go": "আলোচনা খুলুন",
     "lang.label": "ভাষা",
     "lang.machine": "পুরো পাতা অনুবাদ করুন (মেশিন অনুবাদ)",
-    "lang.settings": "অনুবাদের সেটিংস",
+    "lang.settings": "সেটিংস",
+    "lang.mt.h": "মেশিন অনুবাদ",
     "lang.note": "পাতার লেখা আপনার বেছে নেওয়া LibreTranslate সার্ভারে পাঠানো হয়। আপনার লেখা বিবরণ, খসড়া আর ফাইল পাঠানো হয় না। সঠিক অর্থের জন্য ইংরেজি লেখাই গ্রাহ্য।",
     "lang.server": "সার্ভার",
     "lang.key": "API কী (দরকার হলে)",
@@ -478,7 +480,7 @@ const STRINGS = {
     "lang.help.chromepc": "কম্পিউটারে Chrome বা Edge: পাতায় রাইট-ক্লিক করে Translate বাছুন।",
     "lang.help.safari": "iPhone-এ Safari: অ্যাড্রেস বারে aA বোতাম চাপুন, তারপর Translate (আপনার iPhone-এ থাকলে)।",
     "lang.help.warn": "খেয়াল রাখুন: ব্রাউজারের Translate পাতার লেখা ব্রাউজারের সংস্থার কাছে পাঠাতে পারে। পড়ার জন্য ব্যবহার করুন, আর ব্যক্তিগত তথ্য লেখার আগে বন্ধ করে দিন।",
-    "lang.help.own": "হক-এর নিজের পাতা অনুবাদ আপনার লেখা তথ্য গোপন রাখে: অনুবাদের সেটিংস খুলুন, একটি LibreTranslate সার্ভার আর তার API কী দিন, তারপর পুরো পাতা অনুবাদ করুন চাপুন। কী libretranslate.com থেকে কেনা যায়, বা কোনও প্রযুক্তি-জানা মানুষ আপনার জন্য বিনামূল্যে LibreTranslate সার্ভার বানিয়ে দিতে পারেন।",
+    "lang.help.own": "হক-এর নিজের পাতা অনুবাদ আপনার লেখা তথ্য গোপন রাখে: সেটিংস খুলুন, একটি LibreTranslate সার্ভার আর তার API কী দিন, তারপর পুরো পাতা অনুবাদ করুন চাপুন। কী libretranslate.com থেকে কেনা যায়, বা কোনও প্রযুক্তি-জানা মানুষ আপনার জন্য বিনামূল্যে LibreTranslate সার্ভার বানিয়ে দিতে পারেন।",
     "lang.help.ref": "কোনও কথা জরুরি হলে ইংরেজিতে মিলিয়ে নিন। সেটাই মূল লেখা।",
     "privacy.lang": "এই বিজ্ঞপ্তি ইংরেজিতে, কারণ এর আইনি শর্তগুলো এই ভাষাতেই লেখা। নিজের ভাষায় বুঝতে সাহায্য চাই? শেষে দেওয়া সাহায্যের যোগাযোগ ব্যবহার করুন।",
     "faq.trouble.title": "কোনও সমস্যা?",
@@ -942,10 +944,12 @@ function langBar() {
       <p data-i18n="lang.help.other">Another language? The easiest way is your phone's or browser's own Translate:</p>
       <ul><li data-i18n="lang.help.chromephone">Chrome on a phone: tap ⋮ at the top right, then Translate, and pick your language.</li><li data-i18n="lang.help.chromepc">Chrome or Edge on a computer: right-click the page and choose Translate.</li><li data-i18n="lang.help.safari">Safari on iPhone: tap the aA button in the address bar, then Translate (if your iPhone offers it).</li></ul>
       <p class="mt-tip" data-i18n="lang.help.warn">Tip: your browser's Translate may send the page's text to the company behind the browser. Use it to read, and turn it off before you type personal details.</p>
-      <p data-i18n="lang.help.own">Haq's own page translation keeps what you type private: open Translation settings, add a LibreTranslate server and its API key, then tap Translate the whole page. A key can be bought from libretranslate.com, or someone technical can set up a free LibreTranslate server for you.</p>
+      <p data-i18n="lang.help.own">Haq's own page translation keeps what you type private: open Settings, add a LibreTranslate server and its API key, then tap Translate the whole page. A key can be bought from libretranslate.com, or someone technical can set up a free LibreTranslate server for you.</p>
       <p class="muted" data-i18n="lang.help.ref">If something matters, check the English. It is the reference.</p>
     </div></details>
-    <details class="mt-settings"><summary data-i18n="lang.settings">Translation settings</summary><div class="mt-pop">
+    <details class="mt-settings"><summary data-i18n="lang.settings">Settings</summary><div class="mt-pop">
+      <div id="tips-set"></div>
+      <h4 class="mt-h" data-i18n="lang.mt.h">Machine translation</h4>
       <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${lang === "en" ? " hidden" : ""}>Translate the whole page (machine translation)</button>
       <p class="muted" data-i18n="lang.note">The page's text is sent to the LibreTranslate server you choose. Your typed details, drafts and files are not sent. The English text is the reference.</p>
       <label><span data-i18n="lang.server">Server</span><input id="mt-server" type="url"></label>

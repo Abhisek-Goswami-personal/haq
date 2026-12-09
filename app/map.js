@@ -24,6 +24,8 @@ const filed = {
   set(v, done) { try { sessionStorage.setItem(FILED, JSON.stringify({ aware: v, done })); } catch { /* private mode */ } },
 };
 const rowKey = (r) => `${r.id}-${r.order}`;
+const FUTURE = "That time is in the future. Choose when you found out, or tap Just now.";
+const FUTURE_T = { hi: { [FUTURE]: "यह समय भविष्य का है। वह समय चुनें जब आपको पता चला, या अभी-अभी दबाएँ।" }, bn: { [FUTURE]: "এই সময়টি ভবিষ্যতের। কখন জানতে পেরেছেন সেই সময় বেছে নিন, অথবা এইমাত্র চাপুন।" }, es: { [FUTURE]: "Esa hora está en el futuro. Elige cuándo te enteraste o toca Ahora mismo." }, fr: { [FUTURE]: "Cette heure est dans le futur. Choisissez quand vous l'avez appris, ou touchez À l'instant." }, de: { [FUTURE]: "Diese Zeit liegt in der Zukunft. Wähle, wann du davon erfahren hast, oder tippe auf Gerade eben." } };
 const localInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
 const when = (d) => d.toLocaleString(document.documentElement.lang || undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 function left(ms) {
@@ -67,6 +69,8 @@ async function init() {
   // Reporting clock: the time is kept for this visit only.
   try { const a = sessionStorage.getItem(AWARE); if (a) $("m-aware").value = a; } catch { /* private mode */ }
   $("m-aware").addEventListener("input", () => { try { sessionStorage.setItem(AWARE, $("m-aware").value); } catch { /* fine */ } clock(); });
+  // The date picker offers no time after now.
+  $("m-aware").addEventListener("focus", () => { $("m-aware").max = localInput(new Date()); });
   $("m-now").addEventListener("click", () => { $("m-aware").value = localInput(new Date()); $("m-aware").dispatchEvent(new Event("input")); });
   $("m-clock-list").addEventListener("click", (e) => {
     if (e.target.closest("#m-ics")) ics();
@@ -307,6 +311,8 @@ function clock() {
   if (!v) { box.innerHTML = ""; return; }
   const aware = new Date(v), now = Date.now();
   if (isNaN(aware)) { box.innerHTML = ""; return; }
+  // A time in the future can only be a slip: say so instead of counting from it.
+  if (aware - now > 60e3) { box.innerHTML = `<p class="callout red" role="status">${esc(t(FUTURE, FUTURE_T))}</p>`; return; }
   const { timed, later } = clockFor(shown, aware);
   const done = new Set(filed.get(v));
   for (const r of timed) r.filed = done.has(rowKey(r));
