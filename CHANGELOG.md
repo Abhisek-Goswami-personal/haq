@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **GDPR notice check cites the law itself.** Its source is now the official EU text on EUR-Lex instead of a private reference site. All 12 checks were compared with Article 13 there and match.
 - **Smoother on Safari.** Pop-ups fade in without a flash, the dimmed background behind them no longer flickers, the bottom bar stays steady while scrolling, and moving between pages cross-fades instead of blinking blank.
 - **Emergency message in your language.** The message Haq prepares for someone you trust ("I need help…") now follows the language you picked (Hindi, Bengali, Spanish, French, German; English as before). The map link sits on its own line so it always opens.
 - **Three official links updated.** PM-SYM now points to the Ministry of Labour's page, the scholarships grievance list to the National Scholarship Portal's officers page, and Uber support to Uber's rider help centre. The old addresses had stopped working.
