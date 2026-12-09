@@ -5,6 +5,8 @@ import { keepDraft } from "./draft.js";
 import { loadPack } from "./common.js";
 import { reviewLabel } from "./engine.js";
 import { t, addDictionary } from "./i18n.js";
+import { readPerson } from "./describe.js";
+import { describePanel, tx } from "./describe-ui.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -25,6 +27,28 @@ async function init() {
   }
   $("profile").innerHTML = pack.profile.map(field).join("");
   $("total").textContent = pack.profile.length;
+  // "Describe yourself in a sentence": Haq suggests answers from the words; nothing changes until "Use these answers".
+  describePanel($("describe-me"), {
+    title: "Describe yourself in a sentence",
+    hint: "Optional. For example: “I'm a 45-year-old farmer with a bank account.” Haq fills in the answers below for you to check.",
+    empty: "Nothing recognised yet. Try your age, your work or “bank account”.",
+    button: "Use these answers", done: "Answers filled in. Check them below.",
+    read: readPerson,
+    render: (f) => {
+      const chips = [];
+      for (const fd of pack.profile) {
+        const v = f[fd.id];
+        if (v === undefined) continue;
+        if (fd.id === "age") chips.push(`${tx("Age")}: ${v}`);
+        else if (fd.id === "income") chips.push(`${tx("Income")}: ₹${Number(v).toLocaleString("en-IN")}`);
+        else if (fd.type === "yesno") chips.push(`${tr(fd.label)} ${tr(v ? "Yes" : "No")}`);
+        else chips.push(tr(fd.options.find((o) => o.id === v)?.label || v));
+      }
+      const n = matchSchemes(pack, { ...readProfile(), ...f }).likely.length;
+      return { chips, note: chips.length ? tx("With these answers, {n} schemes may fit").replace("{n}", n) : "" };
+    },
+    apply: (f) => { setProfile(f); live(); $("profile").dispatchEvent(new Event("change", { bubbles: true })); },
+  });
   $("example").insertAdjacentHTML("beforeend", (pack.examples || []).map((x) => `<option value="${esc(x.id)}">${esc(tr(x.label))}</option>`).join(""));
   drawAbout();
   document.addEventListener("haq:lang", redraw);

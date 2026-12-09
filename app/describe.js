@@ -1,0 +1,97 @@
+// "Describe it in your own words": reads a sentence typed on this device and suggests
+// answers (Schemes) or the industry and regions (Compliance map). Pure functions; nothing
+// is sent anywhere. Haq only suggests: the person checks the answers and taps to use them.
+
+const ASCII = (s) => String(s || "")
+  .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966))
+  .replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x9e6));
+const norm = (s) => ASCII(s).normalize("NFC").toLowerCase();
+const has = (text, words) => words.find((w) => (w instanceof RegExp ? w.test(text) : text.includes(w)));
+
+// ---------- Schemes: a person ----------
+const SEX = [
+  ["transgender", [/\btrans(gender)?\b/, "kinnar", "hijra", "किन्नर", "ट्रांसजेंडर", "ট্রান্সজেন্ডার", "transgénero", "transgenre"]],
+  ["woman", [/\b(woman|women|female|lady|girl|mother|wife|widow|mahila|aurat)\b/, "महिला", "औरत", "मैं एक लड़की", "মহিলা", "মেয়ে", /\b(mujer|femme|frau)\b/]],
+  ["man", [/\b(man|male|father|husband|aadmi|purush)\b/, "पुरुष", "आदमी", "পুরুষ", /\b(hombre|homme|mann)\b/]],
+];
+const WORK = [
+  ["farmer", [/\b(farmer|farming|kisan|kheti|agricultur\w*)\b/, "किसान", "खेती", "কৃষক", "চাষ", "agricultor", "agriculteur", "landwirt", "bauer"]],
+  ["govt", [/\b(government|govt|psu|sarkari)\b/, "सरकारी", "সরকারি চাকরি", "funcionari", "fonctionnaire", "beamt"]],
+  ["unorganised", [/\b(delivery|gig|driver|domestic|maid|construction|labou?r(er)?|daily wage|mazdoor|rickshaw|helper|cleaner|cook)\b/, "मज़दूर", "मजदूर", "डिलीवरी", "দিনমজুর", "ডেলিভারি", "repartidor", "livreur", "lieferant"]],
+  ["self_employed", [/\b(shop|shopkeeper|own business|small business|vendor|trader|dukan|street vend\w*)\b/, "दुकान", "व्यापार", "দোকান", "ব্যবসা", "tienda", "commerçant", "laden"]],
+  ["student", [/\b(student|studying|college|school)\b/, "छात्र", "पढ़ाई", "ছাত্র", "পড়াশোনা", "estudiante", "étudiant", "student"]],
+  ["retired", [/\b(retired|pensioner)\b/, "रिटायर", "सेवानिवृत्त", "অবসর", "jubilad", "retraité", "rentner"]],
+  ["home", [/\b(homemaker|housewife|home ?maker)\b/, "गृहिणी", "গৃহিণী", "ama de casa", "femme au foyer", "hausfrau", "hausmann"]],
+  ["none", [/\b(unemployed|jobless|looking for (a )?(job|work)|job seeker|berozgar)\b/, "बेरोज़गार", "बेरोजगार", "বেকার", "desemplead", "chômeur", "arbeitslos"]],
+  ["salaried", [/\b(salaried|salary|private job|private company|payslip|office job|naukri|employee)\b/, "नौकरी", "চাকরি", "asalariad", "salarié", "angestellt"]],
+];
+
+export function readPerson(text) {
+  const s = norm(text);
+  const out = {};
+  if (!s.trim()) return out;
+  const age = s.match(/(\d{1,3})\s*(?:-|\s)?(?:years?|yrs?|y\/o|yo|saal|sal|वर्ष|साल|বছর|años|ans|jahre)/) || s.match(/\b(?:age|aged|umar|उम्र|বয়স)\s*(?:is|:)?\s*(\d{1,3})/);
+  if (age && +age[1] > 0 && +age[1] < 120) out.age = +age[1];
+  for (const [id, words] of SEX) if (has(s, words)) { out.sex = id; break; }
+  for (const [id, words] of WORK) if (has(s, words)) { out.work = id; break; }
+  const inc = s.match(/(?:₹|rs\.?|inr|rupees?)\s*([\d,]{3,9})/) || s.match(/([\d,]{3,9})\s*(?:₹|rs\.?|rupees?|रुपये|টাকা)/) || s.match(/\b(?:earn|income|kamai|कमाई|আয়)\D{0,12}([\d,]{3,9})/);
+  if (inc) { const n = Number(inc[1].replace(/,/g, "")); if (n >= 100) out.income = n; }
+  if (has(s, [/\b(pregnant|pregnancy|expecting a baby|gave birth|new mother|new born|newborn)\b/, "गर्भवती", "प्रेग्नेंट", "গর্ভবতী", "embarazada", "enceinte", "schwanger"])) out.mother = true;
+  if (has(s, [/\b(no|without|don'?t have an?) (a )?bank account\b/, "बैंक खाता नहीं", "ব্যাংক অ্যাকাউন্ট নেই"])) out.bank = false;
+  else if (has(s, [/\bbank account\b/, /\bpost office account\b/, "बैंक खाता", "ব্যাংক অ্যাকাউন্ট", "cuenta bancaria", "compte bancaire", "bankkonto"])) out.bank = true;
+  if (has(s, [/\b(pf|epf|esi|esic|nps)\b/])) out.formal_cover = true;
+  if (has(s, [/\b(never paid|don'?t pay|no) (income )?tax\b/])) out.taxpayer = "never";
+  else if (has(s, [/\b(pay|paid) (income )?tax\b/, /\btax ?payer\b/, "टैक्स देता", "ট্যাক্স দিই"])) out.taxpayer = "recent";
+  return out;
+}
+
+// ---------- Compliance map: a business ----------
+const INDUSTRY = [
+  ["finance", [/\b(fintech|bank\w*|payments?|lending|nbfc|upi|wallet|finance|financial|credit|loans?)\b/]],
+  ["insurance", [/\b(insurance|insurer|insurtech)\b/]],
+  ["healthcare", [/\b(health\w*|hospital|clinic|medical|pharma\w*|telemedicine|patients?)\b/]],
+  ["ai", [/\b(ai|a\.i\.|machine learning|ml|llm|chatbot|genai|artificial intelligence)\b/]],
+  ["tech", [/\b(saas|software|tech|it services|cloud|platform|app|api|startup)\b/]],
+  ["ecommerce", [/\b(e-?commerce|online (store|shop)|retail|marketplace|d2c)\b/]],
+  ["telecom", [/\b(telecom\w*|isp|mobile network|internet provider)\b/]],
+  ["energy", [/\b(energy|power|electricity|utilit(y|ies)|solar|oil|gas)\b/]],
+  ["sustainability", [/\b(esg|sustainab\w*|carbon|climate|recycl\w*)\b/]],
+  ["manufacturing", [/\b(manufactur\w*|factory|factories|production plant)\b/]],
+  ["automotive", [/\b(automotive|cars?|vehicles?|ev|auto parts)\b/]],
+  ["education", [/\b(education|edtech|school|college|university|coaching|students?)\b/]],
+  ["government", [/\b(government|public sector|ministry|municipal\w*)\b/]],
+];
+const REGION = [
+  ["in", /\b(india|indian|bharat)\b/],
+  ["eu", /\b(eu|europe|european|germany|german|france|french|spain|italy|netherlands|ireland)\b/],
+  ["uk", /\b(uk|u\.k\.|united kingdom|britain|british|england)\b/],
+  ["us", /\b(usa|u\.s\.a?\.?|united states|america|american|californi\w*)\b/],
+];
+const CLIENT_CUE = /\b(customers?|users?|clients?|buyers?|patients?|sell\w*|serv\w*|ship\w*|export\w*|visitors?|subscribers?|markets?)\b/;
+
+export function readBusiness(text) {
+  const raw = ASCII(text || "");
+  const s = raw.toLowerCase();
+  const out = { industry: [], home: [], clients: [] };
+  if (!s.trim()) return out;
+  for (const [id, words] of INDUSTRY) if (has(s, words)) out.industry.push(id);
+  // "US" in capitals only, so the word "us" never counts as the United States.
+  const regionAt = [];
+  for (const [id, re] of REGION) for (const m of s.matchAll(new RegExp(re, "g"))) regionAt.push([m.index, id]);
+  for (const m of raw.matchAll(/\bUS\b/g)) regionAt.push([m.index, "us"]);
+  regionAt.sort((a, b) => a[0] - b[0]);
+  let prev = null;
+  for (const [i, id] of regionAt) {
+    const before = s.slice(Math.max(0, i - 40), i);
+    const after = s.slice(i, i + 30);
+    // "the UK and US", "EU, UK": a list joined by "and" or a comma shares the first one's role.
+    const joined = prev && /^[a-z.]*\s*(,|and|or|&|\/)\s*(the\s+)?$/.test(s.slice(prev.i, i).replace(/^\S+/, ""));
+    const client = joined ? prev.client : CLIENT_CUE.test(before.split(/[.;]|\band\b|\bbut\b/).pop()) || CLIENT_CUE.test(after.split(/[.;,]/)[0]);
+    prev = { i, client };
+    const list = client ? out.clients : out.home;
+    if (!list.includes(id)) list.push(id);
+  }
+  if (!out.home.length && out.clients.length) out.home.push(out.clients.includes("in") ? "in" : out.clients.shift());
+  out.clients = out.clients.filter((c) => !out.home.includes(c));
+  return out;
+}
