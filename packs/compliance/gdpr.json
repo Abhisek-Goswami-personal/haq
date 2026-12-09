@@ -4,9 +4,9 @@
   "module": "compliance",
   "jurisdiction": "EU and EEA",
   "law": "General Data Protection Regulation (EU) 2016/679",
-  "source": "https://gdpr-info.eu/art-13-gdpr/",
+  "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
   "watch": [
-    "https://gdpr-info.eu/art-13-gdpr/"
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
   ],
   "version": "0.1.0",
   "status": "community-draft",
