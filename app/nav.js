@@ -33,7 +33,9 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   const el = document.activeElement;
   const typing = /^(input|textarea|select)$/i.test(el?.tagName || "") || el?.isContentEditable;
-  if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey)) { e.preventDefault(); open(""); }
+  if (document.querySelector("dialog.srch[open]")) return;
+  const key = (e.key || "").toLowerCase();
+  if ((key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey)) { e.preventDefault(); open(""); }
 });
 
 // Large titles, like iOS: once the big title scrolls away, a small glass bar shows it at the top.

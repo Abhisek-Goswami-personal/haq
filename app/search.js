@@ -337,7 +337,9 @@ function entry(e) {
   return { ...e, shown, shownSub: e.sub ? tr(e.sub) : "", hay: fold([e.pre, e.title, shown, e.sub, e.sub && tr(e.sub), e.kw].filter(Boolean).join(" ")), head: fold(`${e.pre || ""} ${e.title} ${shown}`) };
 }
 
+let building = null;
 async function buildIndex() {
+  const lang = currentLang();
   const list = [...ACTIONS, ...HELPLINES, ...GUIDES];
   const safe = (p) => loadPack(p).catch(() => null);
   const [report, dir, ben, map, eng] = await Promise.all([
@@ -355,7 +357,7 @@ async function buildIndex() {
   for (const s of ben?.schemes || []) list.push({ g: "schemes", ic: "landmark", title: s.name, sub: s.benefit, href: "benefits.html", kw: `${s.ministry || ""} ${s.id.replace(/-/g, " ")} yojana scheme` });
   for (const i of map?.items || []) list.push({ g: "biz", ic: "globe", title: i.name, sub: "Open the compliance map", href: "compliance.html#map", kw: `${i.kind || ""} ${i.what || ""}` });
   index = list.map(entry);
-  index.lang = currentLang();
+  index.lang = lang;
 }
 
 function search(q) {
@@ -366,7 +368,7 @@ function search(q) {
     let s = 0;
     for (const w of words) {
       if (!e.hay.includes(w)) { s = -1; break; }
-      s += e.head.startsWith(w) ? 6 : e.head.includes(` ${w}`) || e.head.includes(w) ? 4 : 1;
+      s += e.head.startsWith(w) ? 6 : e.head.includes(` ${w}`) ? 4 : e.head.includes(w) ? 2 : 1;
     }
     if (s > 0) scored.push([s + (e.g === "do" ? 2 : e.g === "help" ? 1 : 0), e]);
   }
@@ -396,6 +398,15 @@ function sheet() {
   dlg.querySelector(".srch-x").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   input.addEventListener("input", draw);
+  document.addEventListener("haq:lang", () => {
+    index = null;
+    dlg.setAttribute("aria-label", tr("Search Haq"));
+    input.placeholder = tr("Search: what happened, an app, a law, a scheme…");
+    input.setAttribute("aria-label", tr("Search Haq"));
+    dlg.querySelector(".srch-x").setAttribute("aria-label", tr("Close"));
+    dlg.querySelector(".srch-foot span").textContent = tr("Searches stay on this device.");
+    if (dlg.open) openSearch(input.value);
+  });
   dlg.addEventListener("keydown", keys);
   out.addEventListener("click", (e) => {
     if (e.target.closest("[data-ask]")) { askView(input.value.trim()); return; }
@@ -458,9 +469,10 @@ function askView(q) {
   out.querySelector("[data-ask-send]").addEventListener("click", () => {
     const text = what.value.trim();
     if (text.length < 5) { out.querySelector("#ask-err").hidden = false; what.focus(); return; }
-    const p = new URLSearchParams({ t: out.querySelector('input[name="ask-kind"]:checked').value, w: text, n: out.querySelector("#ask-name").value.trim(), q: input.value.trim(), l: currentLang(), p: location.pathname.split("/").pop() || "index.html" });
-    window.open(`${REQUEST_PAGE}#${p.toString()}`, "_blank", "noopener,noreferrer");
-    out.innerHTML = `<div class="ask-done">${icon("check")}<h2 class="srch-ask">${esc(tr("Thank you"))}</h2><p class="srch-ask-sub">${esc(tr("Finish in the page that opened: it opens your email app with everything filled in."))}</p><button type="button" class="btn ghost" data-ask-back>${esc(tr("Back to search"))}</button></div>`;
+    const p = new URLSearchParams({ t: out.querySelector('input[name="ask-kind"]:checked').value, w: text, n: out.querySelector("#ask-name").value.trim(), l: currentLang(), p: location.pathname.split("/").pop() || "index.html" });
+    const url = `${REQUEST_PAGE}#${p.toString()}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    out.innerHTML = `<div class="ask-done">${icon("check")}<h2 class="srch-ask">${esc(tr("Thank you"))}</h2><p class="srch-ask-sub">${esc(tr("Finish in the page that opened: it opens your email app with everything filled in."))}</p><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(tr("Continue to email"))}</span>${icon("next")}</a> <button type="button" class="btn ghost" data-ask-back>${esc(tr("Back to search"))}</button></div>`;
     out.querySelector("[data-ask-back]").addEventListener("click", () => { input.value = ""; input.focus(); draw(); });
   });
 }
@@ -482,5 +494,5 @@ export async function openSearch(prefill = "") {
   input.value = prefill;
   input.focus();
   draw();
-  if (!index) { await buildIndex(); draw(); }
+  if (!index) { await (building ||= buildIndex().finally(() => { building = null; })); if (index?.lang !== currentLang()) { index = null; return openSearch(input.value); } draw(); }
 }

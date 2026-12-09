@@ -15,14 +15,14 @@ const SEX = [
   ["man", [/\b(man|male|father|husband|aadmi|purush)\b/, "पुरुष", "आदमी", "পুরুষ", /\b(hombre|homme|mann)\b/]],
 ];
 const WORK = [
+  ["none", [/\b(unemployed|jobless|looking for (a )?(job|work)|job seeker|berozgar)\b/, "बेरोज़गार", "बेरोजगार", "नौकरी नहीं", "চাকরি নেই", "বেকার", "desemplead", "chômeur", "arbeitslos"]],
   ["farmer", [/\b(farmer|farming|kisan|kheti|agricultur\w*)\b/, "किसान", "खेती", "কৃষক", "চাষ", "agricultor", "agriculteur", "landwirt", "bauer"]],
-  ["govt", [/\b(government|govt|psu|sarkari)\b/, "सरकारी", "সরকারি চাকরি", "funcionari", "fonctionnaire", "beamt"]],
-  ["unorganised", [/\b(delivery|gig|driver|domestic|maid|construction|labou?r(er)?|daily wage|mazdoor|rickshaw|helper|cleaner|cook)\b/, "मज़दूर", "मजदूर", "डिलीवरी", "দিনমজুর", "ডেলিভারি", "repartidor", "livreur", "lieferant"]],
-  ["self_employed", [/\b(shop|shopkeeper|own business|small business|vendor|trader|dukan|street vend\w*)\b/, "दुकान", "व्यापार", "দোকান", "ব্যবসা", "tienda", "commerçant", "laden"]],
-  ["student", [/\b(student|studying|college|school)\b/, "छात्र", "पढ़ाई", "ছাত্র", "পড়াশোনা", "estudiante", "étudiant", "student"]],
+  ["govt", [/\b(government job|government employee|govt job|psu|sarkari naukri)\b/, "सरकारी", "সরকারি চাকরি", "funcionari", "fonctionnaire", "beamt"]],
+  ["unorganised", [/\b(delivery|gig|driver|domestic worker|maid|construction|labou?r(er)?|daily wage|mazdoor|rickshaw|helper|cleaner|cook)\b/, "मज़दूर", "मजदूर", "डिलीवरी", "দিনমজুর", "ডেলিভারি", "repartidor", "livreur", "lieferant"]],
+  ["self_employed", [/\b(shop owner|run a shop|have a shop|shopkeeper|own business|small business|vendor|trader|dukan|street vend\w*)\b/, "दुकान", "व्यापार", "দোকান", "ব্যবসা", "tienda", "commerçant", "laden"]],
+  ["student", [/\b(i'?m a student|i am a student|i study|studying|college student|university student)\b/, "छात्र", "पढ़ाई", "ছাত্র", "পড়াশোনা", "estudiante", "étudiant", "student"]],
   ["retired", [/\b(retired|pensioner)\b/, "रिटायर", "सेवानिवृत्त", "অবসর", "jubilad", "retraité", "rentner"]],
   ["home", [/\b(homemaker|housewife|home ?maker)\b/, "गृहिणी", "গৃহিণী", "ama de casa", "femme au foyer", "hausfrau", "hausmann"]],
-  ["none", [/\b(unemployed|jobless|looking for (a )?(job|work)|job seeker|berozgar)\b/, "बेरोज़गार", "बेरोजगार", "বেকার", "desemplead", "chômeur", "arbeitslos"]],
   ["salaried", [/\b(salaried|salary|private job|private company|payslip|office job|naukri|employee)\b/, "नौकरी", "চাকরি", "asalariad", "salarié", "angestellt"]],
 ];
 
@@ -30,14 +30,15 @@ export function readPerson(text) {
   const s = norm(text);
   const out = {};
   if (!s.trim()) return out;
-  const age = s.match(/(\d{1,3})\s*(?:-|\s)?(?:years?|yrs?|y\/o|yo|saal|sal|वर्ष|साल|বছর|años|ans|jahre)/) || s.match(/\b(?:age|aged|umar|उम्र|বয়স)\s*(?:is|:)?\s*(\d{1,3})/);
-  if (age && +age[1] > 0 && +age[1] < 120) out.age = +age[1];
+  const age = s.match(/(?<!\b(?:for|since|past|last|over|from)\s)\b(\d{1,3})\s*-?\s*(?:years?|yrs?)(?![\s-]*(?:of\b|experience|ago|back|now))/) || s.match(/(?<!\bfor\s)\b(\d{1,3})\s*(?:y\/o|yo|saal|sal)\b/) || s.match(/(\d{1,3})\s*(?:वर्ष|साल)(?!\s*से)|(\d{1,3})\s*বছর বয়স|(\d{1,3}) (?:años|ans|jahre) alt|tengo (\d{1,3}) años|j'ai (\d{1,3}) ans|bin (\d{1,3}) jahre/) || s.match(/\b(?:age|aged|umar|उम्र|বয়স)\s*(?:is|:)?\s*(\d{1,3})/);
+  const ageN = age && +age.slice(1).find(Boolean);
+  if (ageN > 0 && ageN < 120) out.age = ageN;
   for (const [id, words] of SEX) if (has(s, words)) { out.sex = id; break; }
   for (const [id, words] of WORK) if (has(s, words)) { out.work = id; break; }
-  const inc = s.match(/(?:₹|rs\.?|inr|rupees?)\s*([\d,]{3,9})/) || s.match(/([\d,]{3,9})\s*(?:₹|rs\.?|rupees?|रुपये|টাকা)/) || s.match(/\b(?:earn|income|kamai|कमाई|আয়)\D{0,12}([\d,]{3,9})/);
+  const inc = s.match(/(?:₹|\brs\.?|\binr\b|\brupees?\b)\s*([\d,]{3,9})/) || s.match(/([\d,]{3,9})\s*(?:₹|\brs\b\.?|\brupees?\b|रुपये|টাকা)/) || s.match(/\b(?:earn|income|kamai|कमाई|আয়)\D{0,12}([\d,]{3,9})/);
   if (inc) { const n = Number(inc[1].replace(/,/g, "")); if (n >= 100) out.income = n; }
-  if (has(s, [/\b(pregnant|pregnancy|expecting a baby|gave birth|new mother|new born|newborn)\b/, "गर्भवती", "प्रेग्नेंट", "গর্ভবতী", "embarazada", "enceinte", "schwanger"])) out.mother = true;
-  if (has(s, [/\b(no|without|don'?t have an?) (a )?bank account\b/, "बैंक खाता नहीं", "ব্যাংক অ্যাকাউন্ট নেই"])) out.bank = false;
+  if (!/\b(not|never) (pregnant|expecting)\b/.test(s) && has(s, [/\b(pregnant|pregnancy|expecting a baby|gave birth|new mother|new born|newborn)\b/, "गर्भवती", "प्रेग्नेंट", "গর্ভবতী", "embarazada", "enceinte", "schwanger"])) out.mother = true;
+  if (has(s, [/\b(no|without|do not have|don'?t have|doesn'?t have|never had|not have)( an?)? bank account\b/, "बैंक खाता नहीं", "ব্যাংক অ্যাকাউন্ট নেই"])) out.bank = false;
   else if (has(s, [/\bbank account\b/, /\bpost office account\b/, "बैंक खाता", "ব্যাংক অ্যাকাউন্ট", "cuenta bancaria", "compte bancaire", "bankkonto"])) out.bank = true;
   if (has(s, [/\b(pf|epf|esi|esic|nps)\b/])) out.formal_cover = true;
   if (has(s, [/\b(never paid|don'?t pay|no) (income )?tax\b/])) out.taxpayer = "never";
@@ -50,11 +51,11 @@ const INDUSTRY = [
   ["finance", [/\b(fintech|bank\w*|payments?|lending|nbfc|upi|wallet|finance|financial|credit|loans?)\b/]],
   ["insurance", [/\b(insurance|insurer|insurtech)\b/]],
   ["healthcare", [/\b(health\w*|hospital|clinic|medical|pharma\w*|telemedicine|patients?)\b/]],
-  ["ai", [/\b(ai|a\.i\.|machine learning|ml|llm|chatbot|genai|artificial intelligence)\b/]],
+  ["ai", [/\b(ai|a\.i\.|machine learning|llm|chatbot|genai|artificial intelligence)\b/]],
   ["tech", [/\b(saas|software|tech|it services|cloud|platform|app|api|startup)\b/]],
   ["ecommerce", [/\b(e-?commerce|online (store|shop)|retail|marketplace|d2c)\b/]],
   ["telecom", [/\b(telecom\w*|isp|mobile network|internet provider)\b/]],
-  ["energy", [/\b(energy|power|electricity|utilit(y|ies)|solar|oil|gas)\b/]],
+  ["energy", [/\b(energy|power|electricity|utilit(y|ies)|solar|oil and gas|oil & gas|natural gas)\b/]],
   ["sustainability", [/\b(esg|sustainab\w*|carbon|climate|recycl\w*)\b/]],
   ["manufacturing", [/\b(manufactur\w*|factory|factories|production plant)\b/]],
   ["automotive", [/\b(automotive|cars?|vehicles?|ev|auto parts)\b/]],
@@ -91,7 +92,7 @@ export function readBusiness(text) {
     const list = client ? out.clients : out.home;
     if (!list.includes(id)) list.push(id);
   }
-  if (!out.home.length && out.clients.length) out.home.push(out.clients.includes("in") ? "in" : out.clients.shift());
+  if (!out.home.length && out.clients.includes("in") && /\b(in|from|based in) india\b/.test(s)) out.home.push("in");
   out.clients = out.clients.filter((c) => !out.home.includes(c));
   return out;
 }

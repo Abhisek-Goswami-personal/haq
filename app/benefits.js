@@ -47,7 +47,7 @@ async function init() {
       const n = matchSchemes(pack, { ...readProfile(), ...f }).likely.length;
       return { chips, note: chips.length ? tx("With these answers, {n} schemes may fit").replace("{n}", n) : "" };
     },
-    apply: (f) => { setProfile(f); live(); $("profile").dispatchEvent(new Event("change", { bubbles: true })); },
+    apply: (f) => { setProfile({ ...readProfile(), ...f }); live(); $("profile").dispatchEvent(new Event("change", { bubbles: true })); },
   });
   $("example").insertAdjacentHTML("beforeend", (pack.examples || []).map((x) => `<option value="${esc(x.id)}">${esc(tr(x.label))}</option>`).join(""));
   drawAbout();

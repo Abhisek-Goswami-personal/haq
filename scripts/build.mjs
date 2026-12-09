@@ -59,10 +59,11 @@ for (const f of readdirSync(dist).filter((n) => n.endsWith(".html"))) {
     if (end !== -1) html = html.slice(0, end) + SEARCH_PILL + navHtml(page) + html.slice(end);
     html = html.replace(/<body(\s[^>]*)?>/, (m, attrs = "") => (/class="/.test(attrs) ? m.replace(/class="/, 'class="has-appnav ') : `<body${attrs} class="has-appnav">`));
   }
-  if (!html.includes("data-search")) html = html.replace('<div class="topright">', `<div class="topright">${SEARCH_BUTTON}`);
+  if (!/<div class="topright">\s*<button[^>]*data-search/.test(html)) html = html.replace('<div class="topright">', `<div class="topright">${SEARCH_BUTTON}`);
   // Fetch the shared scripts as early as the stylesheet, so the page is ready sooner.
   if (!html.includes('rel="modulepreload"')) html = html.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">' + ["common.js", "nav.js", "chrome.js", "icons.js", "i18n.js"].map((f) => `<link rel="modulepreload" href="${f}">`).join(""));
-  html = html.replace(/(<([a-z]+)\b[^>]*\bdata-icon="([a-z]+)"[^>]*>)(<\/\2>)/g, (m, open, tag, name, close) => open + icon(name) + close);
+  html = html.replace(/(<([a-z]+)\b[^>]*\bdata-icon="([a-z]+)"[^>]*>)\s*(<\/\2>)/g, (m, open, tag, name, close) => open + icon(name) + close);
+  if (bar !== -1 && (!html.includes('class="appnav"') || !html.includes('rel="modulepreload"'))) console.warn(`build: ${f} has a top bar but no baked nav or modulepreload`);
   writeFileSync(file, html);
 }
 
