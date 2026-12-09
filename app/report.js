@@ -809,7 +809,7 @@ function actionsFor(r, dr) {
   const btns = [];
   if (r.phone) btns.push(tel(r.phone));
   if (r.action === "email" && r.email && draft) btns.push(`<a class="btn primary small" href="${esc(mailtoLink(r.email, draft))}">${icon("mail")}Open email, complaint filled in</a>`, copyBtn);
-  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>${icon("download")}Download FIR information (PDF)</button>`, copyBtn);
+  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>${icon("download")}Download FIR information (PDF)</button>`, r.url ? `<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">File online, if your state allows it</a>` : "", copyBtn);
   else if ((r.action === "portal" || r.action === "email") && r.url) btns.push(draft ? `<button type="button" class="btn primary small" data-copy-open="${key}" data-url="${esc(r.url)}">${icon("copy")}Copy complaint and open the portal</button>` : `<a class="btn primary small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the official page</a>`);
   else if (r.action === "info" && draft) btns.push(copyBtn);
   else if (r.action === "steps") { if (r.url) btns.push(`<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the platform</a>`); btns.push(copyBtn); }

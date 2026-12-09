@@ -132,6 +132,17 @@ Every label is in English, with Hindi or Bengali beside it when that language is
 
 Sources: [BNSS 2023, Section 173](https://www.indiacode.nic.in/handle/123456789/20099), [Digital Police Portal](https://digitalpolice.gov.in/), [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/).
 
+## Filing online: digital FIR and e-Zero FIR
+
+The route page shows the online options next to the in-person ones, so nobody thinks online is the only way:
+
+- **File a police complaint** keeps **Download FIR information (PDF)** for any police station (Zero FIR), and adds **File online, if your state allows it**. It opens the Ministry of Home Affairs' [Digital Police Portal](https://digitalpolice.gov.in/), which lists each state police citizen portal. Some states take complaints online there. Information given electronically must still be signed within three days (Section 173(1)(ii), BNSS).
+- **Report on the National Cyber Crime Reporting Portal** now explains the **e-Zero FIR**. In 18 States and Union Territories, a financial fraud complaint on 1930 or cybercrime.gov.in, above a loss amount set by that State or UT, automatically becomes an e-Zero FIR at the State or UT e-Crime Police Station and is sent to the cyber crime police station. The person visits it within three days to make it a regular FIR. Haq doesn't state an amount, because each State or UT sets its own.
+
+The 18 are Delhi, Chandigarh, Madhya Pradesh, Rajasthan, Goa, Uttarakhand, West Bengal, Assam, Odisha, Haryana, Gujarat, Tripura, Maharashtra, Jammu and Kashmir, Tamil Nadu, Telangana, Bihar, and the Andaman and Nicobar Islands (Lok Sabha, 28 July 2026).
+
+Sources: [Lok Sabha Starred Question No. 135, 28 July 2026 (Ministry of Home Affairs)](https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS135_VkkPML.pdf), [PIB, 19 May 2025: e-Zero FIR](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2129715), [Digital Police Portal](https://digitalpolice.gov.in/).
+
 ## Urgent help
 
 Two quick questions trigger an immediate prompt, before anything else:
