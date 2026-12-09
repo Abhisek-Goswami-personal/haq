@@ -405,7 +405,7 @@ function sheet() {
     input.setAttribute("aria-label", tr("Search Haq"));
     dlg.querySelector(".srch-x").setAttribute("aria-label", tr("Close"));
     dlg.querySelector(".srch-foot span").textContent = tr("Searches stay on this device.");
-    if (dlg.open) openSearch(input.value);
+    if (dlg.open && !out.querySelector(".ask")) openSearch(input.value);
   });
   dlg.addEventListener("keydown", keys);
   out.addEventListener("click", (e) => {
@@ -494,5 +494,5 @@ export async function openSearch(prefill = "") {
   input.value = prefill;
   input.focus();
   draw();
-  if (!index) { await (building ||= buildIndex().finally(() => { building = null; })); if (index?.lang !== currentLang()) { index = null; return openSearch(input.value); } draw(); }
+  if (!index) { await (building ||= buildIndex().finally(() => { building = null; })); if (!dlg.open) return; if (index?.lang !== currentLang()) { index = null; return openSearch(input.value); } draw(); }
 }

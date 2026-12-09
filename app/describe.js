@@ -30,7 +30,7 @@ export function readPerson(text) {
   const s = norm(text);
   const out = {};
   if (!s.trim()) return out;
-  const age = s.match(/(?<!\b(?:for|since|past|last|over|from)\s)\b(\d{1,3})\s*-?\s*(?:years?|yrs?)(?![\s-]*(?:of\b|experience|ago|back|now))/) || s.match(/(?<!\bfor\s)\b(\d{1,3})\s*(?:y\/o|yo|saal|sal)\b/) || s.match(/(\d{1,3})\s*(?:वर्ष|साल)(?!\s*से)|(\d{1,3})\s*বছর বয়স|(\d{1,3}) (?:años|ans|jahre) alt|tengo (\d{1,3}) años|j'ai (\d{1,3}) ans|bin (\d{1,3}) jahre/) || s.match(/\b(?:age|aged|umar|उम्र|বয়স)\s*(?:is|:)?\s*(\d{1,3})/);
+  const age = s.match(/\b(?:i am|i'm|im|i’m)\s+(?:a\s+)?(\d{1,3})\b(?!\s*(?:%|years? of|yrs? of|kg|km|rs|₹))/) || s.match(/(?<!\b(?:for|since|past|last|from)\s)\b(\d{1,3})\s*-?\s*(?:years?|yrs?)\b(?![\s-]*(?:of\b|experience|ago|back|now))/) || s.match(/(?<!\bfor\s)\b(\d{1,3})\s*(?:y\/o|yo|saal|sal)\b/) || s.match(/(\d{1,3})\s*(?:वर्ष|साल)(?!\s*से)|(\d{1,3})\s*বছর বয়স|(\d{1,3}) (?:años|ans)(?![\p{L}])|(\d{1,3}) jahre alt|tengo (\d{1,3}) años|j'ai (\d{1,3}) ans|bin (\d{1,3}) jahre/u) || s.match(/\b(?:age|aged|umar|उम्र|বয়স)\s*(?:is|:)?\s*(\d{1,3})/);
   const ageN = age && +age.slice(1).find(Boolean);
   if (ageN > 0 && ageN < 120) out.age = ageN;
   for (const [id, words] of SEX) if (has(s, words)) { out.sex = id; break; }
@@ -50,7 +50,7 @@ export function readPerson(text) {
 const INDUSTRY = [
   ["finance", [/\b(fintech|bank\w*|banco|banque|zahlung\w*|pagos?|paiements?|payments?|lending|nbfc|upi|wallet|finance|financial|credit|loans?)\b/, "फिनटेक", "ফিনটেক"]],
   ["insurance", [/\b(insurance|insurer|insurtech)\b/]],
-  ["healthcare", [/\b(health\w*|gesundheit\w*|krankenhaus|klinik|salud|santé|hôpital|hospital|clinic|medical|pharma\w*|telemedicine|patients?)\b/]],
+  ["healthcare", ["santé", /\b(health\w*|gesundheit\w*|krankenhaus|klinik|salud|hôpital|hospital|clinic|medical|pharma\w*|telemedicine|patients?)\b/]],
   ["ai", [/\b(ai|a\.i\.|machine learning|llm|chatbot|genai|artificial intelligence)\b/]],
   ["tech", [/\b(saas|software|tech|it services|cloud|platform|plattform|plataforma|plateforme|app|application|api|startup|logiciel)\b/, "ऐप", "অ্যাপ", "সফটওয়্যার"]],
   ["ecommerce", [/\b(e-?commerce|online-?shop|tienda online|boutique en ligne|online (store|shop)|retail|marketplace|d2c)\b/]],
@@ -66,9 +66,9 @@ const REGION = [
   ["in", /\b(india|indian|bharat|indien|inde|indischen?|indiens?)\b|भारत|इंडिया|ভারত|ইন্ডিয়া/],
   ["eu", /\b(eu|ue|europe|european|europa|europ[äe]\w*|germany|german|deutschland|alemania|allemagne|france|french|frankreich|francia|spain|españa|espagne|spanien|italy|italien|italia|netherlands|niederlande|ireland|irland)\b|यूरोप|ইউরোপ/],
   ["uk", /\b(uk|u\.k\.|united kingdom|britain|british|england|großbritannien|grossbritannien|vereinigte[sn]? königreich|royaume-uni|reino unido|inglaterra|angleterre)\b|ब्रिटेन|यूके|ব্রিটেন/],
-  ["us", /\b(usa|u\.s\.a?\.?|united states|america|american|californi\w*|estados unidos|états-unis|etats-unis|vereinigten? staaten|amerika|eeuu)\b|अमेरिका|আমেরিকা/],
+  ["us", /\b(usa|u\.s\.a?\.?|united states|america|american|californi\w*|estados unidos|etats-unis|vereinigten? staaten|amerika|eeuu)\b|états-unis|अमेरिका|আমেরিকা/],
 ];
-const CLIENT_CUE = /\b(customers?|users?|clients?|buyers?|patients?|sell\w*|serv\w*|ship\w*|export\w*|visitors?|subscribers?|markets?|nutzer\w*|kunden|käufer\w*|patienten|verkauf\w*|liefer\w*|usuari[oa]s|clientes|compradores|pacientes|vend\w*|utilisateurs?|clients?|acheteurs?|patients?)\b|ग्राहक|यूज़र|उपयोगकर्ता|গ্রাহক|ব্যবহারকারী/;
+const CLIENT_CUE = /\b(customers?|users?|clients?|buyers?|patients?|sell(?:s|ing)?|serv(?:e|es|ing)|ship(?:s|ping)? to|export(?:s|ing)?|visitors?|subscribers?|nutzer\w*|kunden|käufer\w*|patienten|verkauf(?:en|t)|liefern|usuari[oa]s|clientes|compradores|pacientes|vend(?:e|o|emos|ons)|utilisateurs?|clients?|acheteurs?|patients?)\b|ग्राहक|यूज़र|उपयोगकर्ता|গ্রাহক|ব্যবহারকারী/;
 
 export function readBusiness(text) {
   const raw = ASCII(text || "");
@@ -87,7 +87,8 @@ export function readBusiness(text) {
     const after = s.slice(i, i + 30);
     // "the UK and US", "EU, UK": a list joined by "and" or a comma shares the first one's role.
     const joined = prev && /^[a-z.]*\s*(,|and|or|&|\/)\s*(the\s+)?$/.test(s.slice(prev.i, i).replace(/^\S+/, ""));
-    const client = joined ? prev.client : CLIENT_CUE.test(before.split(/[.;]|\band\b|\bbut\b/).pop()) || CLIENT_CUE.test(after.split(/[.;,]|\s(?:with|mit|con|avec|but|aber|pero|mais)\s|के साथ|সাথে/)[0]);
+    const homeCue = /\b(based|headquartered|registered|incorporated|sitz|basée?|con sede)\s+(in|en|aus)\s+(the\s+)?$/.test(before);
+    const client = joined ? prev.client : homeCue ? false : CLIENT_CUE.test(before.split(/[.;]|\band\b|\bbut\b/).pop()) || CLIENT_CUE.test(after.split(/[.;,]|\s(?:with|mit|con|avec|but|aber|pero|mais)\s|के साथ|সাথে/)[0]);
     prev = { i, client };
     const list = client ? out.clients : out.home;
     if (!list.includes(id)) list.push(id);

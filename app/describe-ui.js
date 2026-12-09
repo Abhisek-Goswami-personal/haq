@@ -40,5 +40,5 @@ export function describePanel(el, o) {
     o.apply(found);
     if (o.done) out.innerHTML = `<p class="describe-done">${esc(tx(o.done))}</p>`;
   });
-  document.addEventListener("haq:lang", () => { clearTimeout(timer); const v = box.value; describePanel(el, o); el.querySelector("textarea").value = v; el.querySelector("textarea").dispatchEvent(new Event("input")); }, { once: true });
+  document.addEventListener("haq:lang", () => { clearTimeout(timer); if (!el.isConnected) return; const v = box.value; describePanel(el, o); el.querySelector("textarea").value = v; el.querySelector("textarea").dispatchEvent(new Event("input")); }, { once: true });
 }
