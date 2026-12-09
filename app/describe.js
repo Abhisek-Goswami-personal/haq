@@ -11,7 +11,7 @@ const has = (text, words) => words.find((w) => (w instanceof RegExp ? w.test(tex
 // ---------- Schemes: a person ----------
 const SEX = [
   ["transgender", [/\btrans(gender)?\b/, "kinnar", "hijra", "किन्नर", "ट्रांसजेंडर", "ট্রান্সজেন্ডার", "transgénero", "transgenre"]],
-  ["woman", [/\b(woman|women|female|lady|girl|mother|wife|widow|mahila|aurat)\b/, "महिला", "औरत", "मैं एक लड़की", "মহিলা", "মেয়ে", /\b(mujer|femme|frau)\b/]],
+  ["woman", [/\b(woman|women|female|lady|girl|mother|wife|widow|mahila|aurat)\b/, "महिला", "औरत", "माँ", "मेरी माँ", "मैं एक लड़की", "মহিলা", "মেয়ে", /\b(mujer|femme|frau)\b/]],
   ["man", [/\b(man|male|father|husband|aadmi|purush)\b/, "पुरुष", "आदमी", "পুরুষ", /\b(hombre|homme|mann)\b/]],
 ];
 const WORK = [
