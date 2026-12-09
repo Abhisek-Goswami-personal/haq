@@ -290,6 +290,8 @@ const STRINGS = {
     "home.compliance.go": "मेरा नोटिस जाँचें",
     "home.aid.title": "मुफ़्त कानूनी मदद",
     "search.open": "खोजें",
+    "flow.sub": "Haq को बताएँ कि क्या हुआ, देखें कि क़ानून क्या कहता है, फिर तय करें कि क्या करना है। Haq आपकी ओर से कुछ नहीं करता।",
+    "community.stand.sub": "वे वादे जो Haq निभाता है, आगे चाहे जो भी जुड़े।",
     "search.pill": "Haq में खोजें",
     "search.home": "क्या हुआ? Haq में खोजें…",
     "nav.home": "होम",
@@ -623,6 +625,8 @@ const STRINGS = {
     "home.compliance.go": "আমার নোটিস যাচাই করুন",
     "home.aid.title": "বিনামূল্যে আইনি সাহায্য",
     "search.open": "খুঁজুন",
+    "flow.sub": "Haq-কে জানান কী হয়েছে, দেখুন আইন কী বলে, তারপর ঠিক করুন কী করবেন। Haq আপনার হয়ে কিছু করে না।",
+    "community.stand.sub": "যে প্রতিশ্রুতিগুলো Haq রাখে, পরে যা-ই যোগ হোক।",
     "search.pill": "Haq-এ খুঁজুন",
     "search.home": "কী হয়েছে? Haq-এ খুঁজুন…",
     "nav.home": "হোম",
@@ -854,6 +858,7 @@ function applyBuiltIn(lang) {
   });
   translatePage(document.body, lang);
   watchPage();
+  document.documentElement.classList.remove("lang-pending");
 }
 
 // ----- Machine translation -----

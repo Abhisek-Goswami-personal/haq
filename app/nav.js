@@ -36,16 +36,31 @@ document.addEventListener("keydown", (e) => {
   if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey)) { e.preventDefault(); open(""); }
 });
 
-// Large titles get smaller once you scroll, like iOS.
+// Large titles, like iOS: once the big title scrolls away, a small glass bar shows it at the top.
 let ticking = false;
 addEventListener("scroll", () => {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => { document.documentElement.classList.toggle("scrolled", scrollY > 24); ticking = false; });
 }, { passive: true });
+function miniBar() {
+  const title = document.querySelector("h1.page-title, .hero h1");
+  if (!title || !("IntersectionObserver" in window)) return;
+  const bar = document.createElement("div");
+  bar.className = "minibar";
+  bar.setAttribute("aria-hidden", "true");
+  const label = document.createElement("span");
+  bar.append(label);
+  document.body.append(bar);
+  const sync = () => { label.textContent = title.textContent.trim(); };
+  sync();
+  new MutationObserver(sync).observe(title, { childList: true, subtree: true, characterData: true });
+  new IntersectionObserver(([e]) => bar.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(title);
+}
 
 // No page transition while a sheet or dialog is open (browsers refuse it then).
 addEventListener("pageswap", (e) => { if (document.querySelector("dialog[open]")) e.viewTransition?.skipTransition(); });
 
 build();
 hydrateIcons();
+miniBar();

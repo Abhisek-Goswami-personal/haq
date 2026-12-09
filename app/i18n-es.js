@@ -280,6 +280,8 @@ export default {
   "home.compliance.go": "Revisar mi aviso",
   "home.aid.title": "Ayuda legal gratuita",
   "search.open": "Buscar",
+  "flow.sub": "Cuéntale a Haq qué pasó, mira lo que dice la ley y luego decide qué hacer. Haq nunca actúa por ti.",
+  "community.stand.sub": "Las promesas que Haq cumple, añada lo que añada después.",
   "search.pill": "Buscar en Haq",
   "search.home": "¿Qué pasó? Busca en Haq…",
   "nav.home": "Inicio",
