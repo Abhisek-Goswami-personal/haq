@@ -6,7 +6,7 @@ Checked: **sample-privacy-notice.md**
 
 ## GDPR Article 13: information in a privacy notice
 
-**9 of 12 covered, 0 partly, 1 missing.** Rule pack v0.1.0, community-draft. Reviewed by Abhisek Goswami (self-review), 2026-12-04. Source: https://gdpr-info.eu/art-13-gdpr/
+**9 of 12 covered, 0 partly, 1 missing.** Rule pack v0.1.0, community-draft. Reviewed by Abhisek Goswami (self-review), 2026-12-04. Source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
 
 | Status | Rule | Reference |
 | --- | --- | --- |
