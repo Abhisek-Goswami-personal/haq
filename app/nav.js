@@ -54,11 +54,14 @@ function miniBar() {
   const label = document.createElement("span");
   bar.append(label);
   document.body.append(bar);
+  // It sits just under the red help strip, which stays on screen (--strip is its height).
+  const place = () => { const s = document.querySelector("body > .emergency"); document.documentElement.style.setProperty("--strip", (s ? s.offsetHeight : 0) + "px"); };
+  place();
   // The short page name from the tab bar (Report, Schemes…) fits a phone; the big title may not.
   const sync = () => { label.textContent = (document.querySelector('.appnav [aria-current="page"] span') || title).textContent.trim(); };
   sync();
   new MutationObserver(sync).observe(title, { childList: true, subtree: true, characterData: true });
-  new IntersectionObserver(([e]) => bar.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(title);
+  new IntersectionObserver(([e]) => { place(); bar.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0); }).observe(title);
 }
 
 // No page transition while a sheet or dialog is open (browsers refuse it then).
