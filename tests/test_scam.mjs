@@ -53,7 +53,8 @@ for (const k of ["types", "contacts", "payments", "shared", "evidence"]) for (co
 for (const r of [...pack.general.routes, ...pack.countries.flatMap((c) => c.routes)]) if (/^Your /.test(r.label)) need.add(r.label);
 const page = readFileSync(new URL("../app/scam.html", import.meta.url), "utf8");
 const main = page.slice(page.indexOf("<body>"), page.indexOf("<footer"));
-for (const [, txt] of main.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]*data-i18n="[^"]+"[^>]*>[^<]*</g, "<").matchAll(/>([^<>]*[A-Za-z][^<>]*)</g)) {
+assert.ok(!/<script/i.test(main), "the page body has no scripts before the footer");
+for (const [, txt] of main.replace(/<[^>]*data-i18n="[^"]+"[^>]*>[^<]*</g, "<").matchAll(/>([^<>]*[A-Za-z][^<>]*)</g)) {
   const s = txt.trim();
   if (s && !/^(Haq|econsumer\.gov)$/.test(s)) need.add(s);
 }
