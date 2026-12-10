@@ -4,9 +4,9 @@
 // reloads into it. The update check (no-store) always asks the network.
 const CACHE = "haq-__BUILD_ID__";
 const SHELL = [
-  "./", "./index.html", "./report.html", "./compliance.html", "./style.css",
+  "./", "./report", "./compliance", "./style.css",
   "./common.js", "./engine.js", "./compliance.js", "./map.js", "./map-engine.js", "./report.js", "./report-engine.js",
-  "./benefits.html", "./scam.html", "./scam.js", "./scam-engine.js", "./scam-i18n.js", "./community.html", "./privacy.html", "./benefits.js", "./benefits-engine.js", "./i18n.js", "./how.js", "./draft.js", "./nav.js", "./places-in.js", "./icons.js", "./chrome.js", "./search.js", "./describe.js", "./describe-ui.js", "./i18n-text.js", "./i18n-es.js", "./i18n-fr.js", "./i18n-de.js", "./theme.js", "./home.js", "./tips.js", "./logo.svg",
+  "./benefits", "./scam", "./scam.js", "./scam-engine.js", "./scam-i18n.js", "./community", "./privacy", "./benefits.js", "./benefits-engine.js", "./i18n.js", "./how.js", "./draft.js", "./nav.js", "./places-in.js", "./icons.js", "./chrome.js", "./search.js", "./describe.js", "./describe-ui.js", "./i18n-text.js", "./i18n-es.js", "./i18n-fr.js", "./i18n-de.js", "./theme.js", "./home.js", "./tips.js", "./logo.svg",
   "./icon.svg", "./app.webmanifest", "./examples/sample-privacy-notice.md",
 ];
 
@@ -33,12 +33,11 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin || e.request.cache === "no-store") return;
-  const save = (res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(url.origin + url.pathname, copy)); } return res; };
-  const cached = () => caches.match(e.request, { ignoreSearch: true });
+  // Pages are kept under the address the host serves them at (/report, not /report.html,
+  // which it redirects), so a saved page is never a redirect and always opens.
+  const key = url.origin + url.pathname.replace(/(index)?\.html$/, "");
+  const save = (res) => { if (res.ok && !res.redirected) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); } return res; };
   // Only a page falls back to Home; a missing file stays missing, so it is never read as a web page.
-  // The host redirects /page.html to /page; a page answered with a redirected response fails
-  // to load (ERR_FAILED), so it is handed over as a plain response.
-  const plain = (r) => (r && r.redirected ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers }) : r);
-  e.respondWith(cached().then((hit) => plain(hit) || fetch(e.request).then(save).then(plain))
-    .catch(() => (e.request.mode === "navigate" ? caches.match("./index.html").then(plain) : Response.error())));
+  e.respondWith(caches.match(key).then((hit) => hit || fetch(e.request).then(save))
+    .catch(() => (e.request.mode === "navigate" ? caches.match("./") : Response.error())));
 });
