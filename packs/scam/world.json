@@ -301,7 +301,28 @@
     {
       "code": "IN",
       "name": "India",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ],
+        [
+          "181",
+          [
+            "women"
+          ]
+        ],
+        [
+          "1098",
+          [
+            "children"
+          ]
+        ]
+      ],
       "currency": "INR",
       "routes": [
         {
@@ -376,7 +397,16 @@
     {
       "code": "US",
       "name": "United States",
-      "emergency": "911",
+      "calls": [
+        [
+          "911",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "USD",
       "routes": [
         {
@@ -468,7 +498,16 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "emergency": "999",
+      "calls": [
+        [
+          "999",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "GBP",
       "routes": [
         {
@@ -547,7 +586,16 @@
     {
       "code": "CA",
       "name": "Canada",
-      "emergency": "911",
+      "calls": [
+        [
+          "911",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "CAD",
       "routes": [
         {
@@ -631,7 +679,16 @@
     {
       "code": "AU",
       "name": "Australia",
-      "emergency": "000",
+      "calls": [
+        [
+          "000",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "AUD",
       "routes": [
         {
@@ -694,7 +751,16 @@
     {
       "code": "NZ",
       "name": "New Zealand",
-      "emergency": "111",
+      "calls": [
+        [
+          "111",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "NZD",
       "routes": [
         {
@@ -751,7 +817,16 @@
     {
       "code": "IE",
       "name": "Ireland",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "EUR",
       "routes": [
         {
@@ -803,7 +878,21 @@
     {
       "code": "DE",
       "name": "Germany",
-      "emergency": "110",
+      "calls": [
+        [
+          "110",
+          [
+            "police"
+          ]
+        ],
+        [
+          "112",
+          [
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "EUR",
       "routes": [
         {
@@ -862,7 +951,21 @@
     {
       "code": "FR",
       "name": "France",
-      "emergency": "17",
+      "calls": [
+        [
+          "17",
+          [
+            "police"
+          ]
+        ],
+        [
+          "112",
+          [
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "EUR",
       "routes": [
         {
@@ -918,7 +1021,16 @@
     {
       "code": "ES",
       "name": "Spain",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "EUR",
       "routes": [
         {
@@ -990,7 +1102,16 @@
     {
       "code": "IT",
       "name": "Italy",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "EUR",
       "routes": [
         {
@@ -1048,7 +1169,16 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "EUR",
       "routes": [
         {
@@ -1104,7 +1234,16 @@
     {
       "code": "BE",
       "name": "Belgium",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "EUR",
       "routes": [
         {
@@ -1158,7 +1297,16 @@
     {
       "code": "SE",
       "name": "Sweden",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "SEK",
       "routes": [
         {
@@ -1213,7 +1361,21 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "emergency": "999",
+      "calls": [
+        [
+          "999",
+          [
+            "police"
+          ]
+        ],
+        [
+          "995",
+          [
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "SGD",
       "routes": [
         {
@@ -1279,7 +1441,16 @@
     {
       "code": "MY",
       "name": "Malaysia",
-      "emergency": "999",
+      "calls": [
+        [
+          "999",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "MYR",
       "routes": [
         {
@@ -1341,7 +1512,16 @@
     {
       "code": "PH",
       "name": "Philippines",
-      "emergency": "911",
+      "calls": [
+        [
+          "911",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "PHP",
       "routes": [
         {
@@ -1392,7 +1572,26 @@
     {
       "code": "ID",
       "name": "Indonesia",
-      "emergency": "112",
+      "calls": [
+        [
+          "110",
+          [
+            "police"
+          ]
+        ],
+        [
+          "119",
+          [
+            "ambulance"
+          ]
+        ],
+        [
+          "113",
+          [
+            "fire"
+          ]
+        ]
+      ],
       "currency": "IDR",
       "routes": [
         {
@@ -1426,7 +1625,20 @@
     {
       "code": "TH",
       "name": "Thailand",
-      "emergency": "191",
+      "calls": [
+        [
+          "191",
+          [
+            "police"
+          ]
+        ],
+        [
+          "1669",
+          [
+            "ambulance"
+          ]
+        ]
+      ],
       "currency": "THB",
       "routes": [
         {
@@ -1465,7 +1677,16 @@
     {
       "code": "HK",
       "name": "Hong Kong",
-      "emergency": "999",
+      "calls": [
+        [
+          "999",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "HKD",
       "routes": [
         {
@@ -1520,7 +1741,21 @@
     {
       "code": "TW",
       "name": "Taiwan",
-      "emergency": "110",
+      "calls": [
+        [
+          "110",
+          [
+            "police"
+          ]
+        ],
+        [
+          "119",
+          [
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "TWD",
       "routes": [
         {
@@ -1579,7 +1814,21 @@
     {
       "code": "JP",
       "name": "Japan",
-      "emergency": "110",
+      "calls": [
+        [
+          "110",
+          [
+            "police"
+          ]
+        ],
+        [
+          "119",
+          [
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "JPY",
       "routes": [
         {
@@ -1640,7 +1889,21 @@
     {
       "code": "KR",
       "name": "South Korea",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police"
+          ]
+        ],
+        [
+          "119",
+          [
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "KRW",
       "routes": [
         {
@@ -1696,7 +1959,26 @@
     {
       "code": "AE",
       "name": "United Arab Emirates",
-      "emergency": "999",
+      "calls": [
+        [
+          "999",
+          [
+            "police"
+          ]
+        ],
+        [
+          "998",
+          [
+            "ambulance"
+          ]
+        ],
+        [
+          "997",
+          [
+            "fire"
+          ]
+        ]
+      ],
       "currency": "AED",
       "routes": [
         {
@@ -1747,7 +2029,16 @@
     {
       "code": "NG",
       "name": "Nigeria",
-      "emergency": "112",
+      "calls": [
+        [
+          "112",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "NGN",
       "routes": [
         {
@@ -1795,7 +2086,26 @@
     {
       "code": "BR",
       "name": "Brazil",
-      "emergency": "190",
+      "calls": [
+        [
+          "190",
+          [
+            "police"
+          ]
+        ],
+        [
+          "192",
+          [
+            "ambulance"
+          ]
+        ],
+        [
+          "193",
+          [
+            "fire"
+          ]
+        ]
+      ],
       "currency": "BRL",
       "routes": [
         {
@@ -1852,7 +2162,16 @@
     {
       "code": "MX",
       "name": "Mexico",
-      "emergency": "911",
+      "calls": [
+        [
+          "911",
+          [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        ]
+      ],
       "currency": "MXN",
       "routes": [
         {
@@ -1916,7 +2235,20 @@
     {
       "code": "ZA",
       "name": "South Africa",
-      "emergency": "10111",
+      "calls": [
+        [
+          "10111",
+          [
+            "police"
+          ]
+        ],
+        [
+          "10177",
+          [
+            "ambulance"
+          ]
+        ]
+      ],
       "currency": "ZAR",
       "routes": [
         {
@@ -2176,7 +2508,10 @@
         "enlace",
         "lien",
         "code de vérification",
-        "bestätigungscode"
+        "bestätigungscode",
+        "phishing",
+        "hameçonnage",
+        "লিঙ্ক"
       ]
     },
     {
@@ -2200,7 +2535,12 @@
         "gendarmerie",
         "polizei",
         "zoll",
-        "haftbefehl"
+        "haftbefehl",
+        "चालान",
+        "challan",
+        "chalan",
+        "e-challan",
+        "গ্রেপ্তার"
       ]
     },
     {
@@ -2238,7 +2578,8 @@
         "হ্যাক",
         "hackeado",
         "piraté",
-        "gehackt"
+        "gehackt",
+        "khata hack"
       ]
     },
     {
@@ -2280,7 +2621,8 @@
         "emploi",
         "travail à domicile",
         "nebenjob",
-        "heimarbeit"
+        "heimarbeit",
+        "naukri"
       ]
     },
     {
@@ -2341,7 +2683,10 @@
         "préstamo",
         "prêt",
         "kredit",
-        "darlehen"
+        "darlehen",
+        "karz",
+        "qarz",
+        "कर्ज"
       ]
     },
     {
@@ -2360,7 +2705,8 @@
         "loterie",
         "gagné",
         "gewinn",
-        "lotto"
+        "lotto",
+        "inaam"
       ]
     },
     {
@@ -2428,7 +2774,8 @@
         "reembolso",
         "remboursement",
         "rückerstattung",
-        "überweisung"
+        "überweisung",
+        "paise wapas"
       ]
     },
     {
@@ -2446,14 +2793,17 @@
         "ভাড়া",
         "বাড়িওয়ালা",
         "alquiler",
-        "casero",
         "fianza",
         "loyer",
         "propriétaire",
-        "caution",
         "miete",
         "vermieter",
-        "kaution"
+        "kaution",
+        "किराए",
+        "kiraye",
+        "kirayedar",
+        "token amount",
+        "broker"
       ]
     },
     {
@@ -2476,7 +2826,12 @@
         "association caritative",
         "spende",
         "spendenaufruf",
-        "wohltätig"
+        "wohltätig",
+        "donat",
+        "daan",
+        "zakat",
+        "donar",
+        "faire un don"
       ]
     },
     {
@@ -2487,17 +2842,17 @@
         "new bank account for payment",
         "vendor",
         "supplier",
-        "chalan",
-        "बिल",
-        "चालान",
         "ইনভয়েস",
-        "বিল",
         "factura",
         "proveedor",
         "facture",
         "fournisseur",
         "rechnung",
-        "lieferant"
+        "lieferant",
+        "iban",
+        "nouveau rib",
+        "bankverbindung",
+        "cuenta nueva"
       ]
     }
   ]

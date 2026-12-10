@@ -34,13 +34,13 @@ async function init() {
   const names = new Intl.DisplayNames([lang, "en"], { type: "region" });
   const local = (c) => { try { return names.of(c.code) || c.name; } catch { return c.name; } };
   const countries = [...pack.countries].sort((a, b) => local(a).localeCompare(local(b), lang));
-  $("country").insertAdjacentHTML("beforeend", countries.map((c) => `<option value="${c.code}">${esc(local(c))}</option>`).join("") + `<option value="other">${esc(tr(pack.general.name))}</option>`);
-  $("type").insertAdjacentHTML("beforeend", pack.types.map((x) => `<option value="${x.id}">${esc(tr(x.name))}</option>`).join(""));
-  $("paid_by").insertAdjacentHTML("beforeend", pack.payments.map((x) => `<option value="${x.id}">${esc(tr(x.name))}</option>`).join(""));
+  $("country").insertAdjacentHTML("beforeend", countries.map((c) => `<option value="${esc(c.code)}">${esc(local(c))}</option>`).join("") + `<option value="other">${esc(tr(pack.general.name))}</option>`);
+  $("type").insertAdjacentHTML("beforeend", pack.types.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.name))}</option>`).join(""));
+  $("paid_by").insertAdjacentHTML("beforeend", pack.payments.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.name))}</option>`).join(""));
   $("contacts").innerHTML = pack.contacts.map((x) => checkbox("contact", x)).join("");
   $("shared").innerHTML = pack.shared.map((x) => checkbox("shared", x)).join("");
   $("evidence").innerHTML = `<ul class="proof-list">${pack.evidence.map((x) => `<li><label class="chk"><input type="checkbox" name="evidence" value="${esc(x.id)}"> <span><b>${esc(tr(x.name))}</b><small>${esc(tr(x.how))}</small></span></label></li>`).join("")}</ul>`;
-  $("phone_cc").innerHTML = countries.map((c) => `<option value="${c.code}">${esc(c.dial)} ${esc(local(c))}</option>`).join("") + `<option value="">${esc(tr("Another code"))}</option>`;
+  $("phone_cc").innerHTML = countries.map((c) => `<option value="${esc(c.code)}">${esc(c.dial)} ${esc(local(c))}</option>`).join("") + `<option value="">${esc(tr("Another code"))}</option>`;
   fillExamples();
   $("pack-review").textContent = reviewLabel(pack);
 
@@ -94,7 +94,9 @@ function rememberCountry() {
 
 // A first guess from the phone's language region (en-IN, de-DE…); the person can change it.
 function guessCountry() {
-  const region = (navigator.language || "").split("-")[1]?.toUpperCase();
+  // The phone's time zone first (an en-US phone in India is still in India), then its language region.
+  let zone = ""; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replace("Asia/Calcutta", "Asia/Kolkata"); } catch { /* none */ }
+  const region = pack.countries.find((c) => c.zones?.includes(zone))?.code || (navigator.language || "").split("-")[1]?.toUpperCase();
   if (region && pack.countries.some((c) => c.code === region)) $("country").value = region;
 }
 
@@ -115,7 +117,7 @@ function sync() {
   $("type-hint").textContent = type ? tr(type.id === "other" ? "Describe what happened in your own words below, and Haq suggests laws that may fit." : type.hint) : "";
   const strip = $("em-strip");
   strip.hidden = !c;
-  if (c) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${esc(tr("Call"))} <a href="${telHref(c.emergency)}">${esc(c.emergency)}</a>.`;
+  if (c && window.haqCalls) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${window.haqCalls(c.code, document.documentElement.lang)}`;
 }
 
 const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.value);
@@ -250,10 +252,11 @@ function wire(fields, a) {
 }
 
 $("go").addEventListener("click", render);
-$("edit-answers").addEventListener("click", () => { $("result").hidden = true; $("s1").scrollIntoView({ behavior: "smooth" }); });
+$("edit-answers").addEventListener("click", () => { $("result").hidden = true; $("s1").scrollIntoView({ behavior: "smooth" }); $("country").focus({ preventScroll: true }); });
 $("example").addEventListener("change", () => {
   const ex = pack?.examples.find((x) => x.id === $("example").value);
   if (!ex) return;
+  $("ex-note").hidden = document.documentElement.lang === "en"; // the sample SMS itself stays in English
   fill(ex.answers);
   countryChanged(false);
   draft.save();
@@ -274,6 +277,8 @@ document.addEventListener("haq:lang", () => {
   for (const o of $("country").options) { const c = pack.countries.find((x) => x.code === o.value); if (c) { try { o.textContent = names.of(c.code) || c.name; } catch { /* keep */ } } }
   for (const o of $("phone_cc").options) { const c = pack.countries.find((x) => x.code === o.value); if (c) { try { o.textContent = `${c.dial} ${names.of(c.code) || c.name}`; } catch { /* keep */ } } else o.textContent = tr("Another code"); }
   fillExamples();
+  sync(); // the red strip and hints follow the new language
+  $("ex-note").hidden = document.documentElement.lang === "en" || !$("example").value;
   if (!$("result").hidden) render();
 });
 addEventListener("hashchange", () => { if (pack) { const l = fromLink(pack, new URLSearchParams(location.hash.slice(1))); if (Object.keys(l).length) fill(l); } });

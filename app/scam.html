@@ -39,7 +39,7 @@
     <div class="example-bar">
       <span class="eb-ico" data-icon="sparkle"></span>
       <label for="example" class="eb-label"><b>Try a sample scam</b><small>See a filled-in report in one tap</small></label>
-      <div class="eb-select"><select id="example"><option value="">Choose a sample…</option></select></div>
+      <div class="eb-select"><select id="example"><option value="">Choose a sample…</option></select></div><p class="hint" id="ex-note" hidden>Sample scam messages stay in English, as real ones often are.</p>
       <button type="button" class="btn ghost small eb-reset" id="clear-all"><span data-icon="refresh"></span> <span data-i18n="eb.reset">Start over</span></button>
     </div>
   </div>
@@ -57,7 +57,7 @@
       <label class="wide">Type of scam<select id="type"><option value="">Choose the type of scam…</option></select></label>
       <p class="hint wide" id="type-hint" aria-live="polite"></p>
       <fieldset class="wide"><legend>How did they contact you?</legend><div class="chips" id="contacts"></div></fieldset>
-      <label class="wide" id="other-wrap" hidden>Tell us in your own words<textarea id="other_text" rows="3"></textarea></label>
+      <label class="wide" id="other-wrap" hidden>Describe it in your own words<textarea id="other_text" rows="3"></textarea></label>
       <p class="hint wide" id="other-hint" aria-live="polite"></p>
     </div>
   </section>
@@ -87,7 +87,7 @@
     <p class="muted">Add what you have. Leave the rest empty.</p>
     <div class="grid">
       <label>Name they used<input id="name" autocomplete="off"></label>
-      <label>Their phone number<span class="phone-row"><select id="phone_cc" aria-label="Country code"></select><input id="phone" type="tel" autocomplete="off"></span></label>
+      <label><span id="phone-l">Their phone number</span><span class="phone-row"><select id="phone_cc" aria-label="Country code"></select><input id="phone" type="tel" autocomplete="off" aria-labelledby="phone-l"></span></label>
       <label>Their email<input id="email" type="email" autocomplete="off"></label>
       <label>Website or link<input id="link" type="url" autocomplete="off"></label>
       <label class="wide">Their profile or username<input id="profile" autocomplete="off"></label>

@@ -375,7 +375,10 @@ def validate_pack(pack: dict, name: str) -> list[str]:
         codes = set()
         for c in pack.get("countries", []):
             code = c.get("code", "?")
-            _need(c, ("code", "name", "emergency", "routes", "sources"), f"{name} {code}", errors)
+            _need(c, ("code", "name", "calls", "routes", "sources"), f"{name} {code}", errors)
+            for n, who in c.get("calls") or []:
+                if not re.match(r"^[0-9]{2,6}$", n) or not who or not set(who) <= {"police", "ambulance", "fire", "women", "children"}:
+                    errors.append(f"{name} {code}: bad emergency call {n} {who}")
             if not re.match(r"^[A-Z]{2}$", code):
                 errors.append(f"{name} {code}: code must be two capital letters")
             if code in codes:

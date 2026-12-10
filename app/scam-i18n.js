@@ -12,6 +12,7 @@ export const SCAM_TEXT = {
   "Try a sample scam": "नमूना ठगी आज़माएँ",
   "See a filled-in report in one tap": "एक टैप में भरी हुई रिपोर्ट देखें",
   "Choose a sample…": "नमूना चुनें…",
+  "Sample scam messages stay in English, as real ones often are.": "नमूने के ठगी वाले संदेश अंग्रेज़ी में ही रहते हैं, क्योंकि असली संदेश भी अक्सर अंग्रेज़ी में आते हैं।",
   "What happened": "क्या हुआ",
   "Your country": "आपका देश",
   "Choose your country…": "अपना देश चुनें…",
@@ -265,7 +266,7 @@ export const SCAM_TEXT = {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "नहीं। पैसे वापस दिलाने के लिए फ़ीस माँगने वाले अक्सर ख़ुद ठग होते हैं, भले वे ख़ुद को वकील या पुलिस बताएँ। पैसे वापस पाने का रास्ता आपका बैंक और पुलिस है, और वे इसके लिए पैसे नहीं लेते।",
   "It happened a while ago. Is it too late to report?": "यह कुछ समय पहले हुआ था। क्या अब रिपोर्ट करने में देर हो गई?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "शायद ही कभी देर होती है। फिर भी रिपोर्ट करें: आपकी रिपोर्ट पुलिस को मामलों को जोड़ने में मदद करती है और बाद में बैंक के साथ आपकी मदद कर सकती है। मैसेज और भुगतान के रिकॉर्ड सँभाल कर रखें।",
-  "Tell us in your own words": "अपने शब्दों में बताइए",
+  "Describe it in your own words": "अपने शब्दों में लिखिए",
   "In my own words": "मेरे अपने शब्दों में"
  },
  "bn": {
@@ -279,6 +280,7 @@ export const SCAM_TEXT = {
   "Try a sample scam": "একটি নমুনা প্রতারণা দেখুন",
   "See a filled-in report in one tap": "এক ট্যাপে ভরা রিপোর্ট দেখুন",
   "Choose a sample…": "একটি নমুনা বেছে নিন…",
+  "Sample scam messages stay in English, as real ones often are.": "নমুনা প্রতারণার মেসেজগুলো ইংরেজিতেই থাকে, কারণ আসল মেসেজও প্রায়ই ইংরেজিতে আসে।",
   "What happened": "কী হয়েছে",
   "Your country": "আপনার দেশ",
   "Choose your country…": "আপনার দেশ বেছে নিন…",
@@ -328,7 +330,7 @@ export const SCAM_TEXT = {
   "Can Haq fill in the official form for me?": "Haq কি আমার হয়ে সরকারি ফর্ম পূরণ করতে পারে?",
   "No. Official sites don't let other sites fill in their forms. Haq gives each answer its own Copy button so you can paste it into the matching box.": "না। সরকারি সাইট অন্য সাইটকে তাদের ফর্ম পূরণ করতে দেয় না। Haq প্রতিটি উত্তরের সঙ্গে কপি বোতাম দেয়, যাতে আপনি সঠিক ঘরে পেস্ট করতে পারেন।",
   "I lost money. What should I do first?": "আমার টাকা গেছে। আগে কী করব?",
-  "Call your bank or payment app at once, on the number on your card or in its official app, and ask them to stop the payment. Then report it. The sooner you act, the better the chance to stop the money.": "এখনই আপনার ব্যাংক বা পেমেন্ট অ্যাপে ফোন করুন, কার্ডে লেখা নম্বরে বা তাদের সরকারি অ্যাপে, আর পেমেন্ট আটকাতে বলুন। তারপর রিপোর্ট করুন। যত তাড়াতাড়ি করবেন, টাকা আটকানোর সম্ভাবনা তত বেশি।",
+  "Call your bank or payment app at once, on the number on your card or in its official app, and ask them to stop the payment. Then report it. The sooner you act, the better the chance to stop the money.": "এখনই আপনার ব্যাংক বা পেমেন্ট অ্যাপে ফোন করুন, কার্ডে লেখা নম্বরে বা তাদের অফিসিয়াল অ্যাপে, আর পেমেন্ট আটকাতে বলুন। তারপর রিপোর্ট করুন। যত তাড়াতাড়ি করবেন, টাকা আটকানোর সম্ভাবনা তত বেশি।",
   "My country is not in the list. What can I do?": "আমার দেশ তালিকায় নেই। কী করব?",
   "Choose “Another country”. Haq shows the general route: your bank, your local police, the app or website where it happened, and econsumer.gov for scams across borders. Ask for your country on the roadmap.": "“অন্য দেশ” বেছে নিন। Haq সাধারণ পথ দেখায়: আপনার ব্যাংক, স্থানীয় পুলিশ, যে অ্যাপ বা ওয়েবসাইটে এটা হয়েছে, আর অন্য দেশ থেকে হওয়া প্রতারণার জন্য econsumer.gov। রোডম্যাপে আপনার দেশ চেয়ে নিন।",
   "Covers 28 countries today, with a general route for every other country.": "আজ 28টি দেশ আছে, আর বাকি প্রতিটি দেশের জন্য সাধারণ পথ।",
@@ -532,7 +534,7 @@ export const SCAM_TEXT = {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "না। টাকা ফেরত দেওয়ার জন্য যারা ফি চায়, তারা সাধারণত নিজেরাই প্রতারক, নিজেদের উকিল বা পুলিশ বললেও। টাকা ফেরতের পথ আপনার ব্যাংক আর পুলিশ, আর তারা এর জন্য টাকা নেয় না।",
   "It happened a while ago. Is it too late to report?": "এটা কিছুদিন আগে হয়েছিল। রিপোর্ট করতে কি দেরি হয়ে গেছে?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "খুব কমই দেরি হয়। তবুও রিপোর্ট করুন: আপনার রিপোর্ট পুলিশকে মামলাগুলো মেলাতে সাহায্য করে, আর পরে ব্যাংকের সঙ্গেও কাজে লাগতে পারে। মেসেজ আর পেমেন্টের রেকর্ড রেখে দিন।",
-  "Tell us in your own words": "নিজের ভাষায় বলুন",
+  "Describe it in your own words": "নিজের কথায় লিখুন",
   "In my own words": "আমার নিজের কথায়"
  },
  "es": {
@@ -546,6 +548,7 @@ export const SCAM_TEXT = {
   "Try a sample scam": "Prueba una estafa de ejemplo",
   "See a filled-in report in one tap": "Mira una denuncia ya rellenada con un toque",
   "Choose a sample…": "Elige un ejemplo…",
+  "Sample scam messages stay in English, as real ones often are.": "Los mensajes de estafa de ejemplo siguen en inglés, como suelen llegar los reales.",
   "What happened": "Qué pasó",
   "Your country": "Tu país",
   "Choose your country…": "Elige tu país…",
@@ -799,7 +802,7 @@ export const SCAM_TEXT = {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "No. Quien pide una comisión para recuperar tu dinero suele ser también un estafador, aunque diga que es abogado o policía. La recuperación se hace a través de tu banco y la policía, y no te cobran por ello.",
   "It happened a while ago. Is it too late to report?": "Pasó hace tiempo. ¿Es tarde para denunciar?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "Casi nunca es tarde. Denúncialo igualmente: tu denuncia ayuda a la policía a relacionar casos y puede ayudarte después con tu banco. Guarda los mensajes y los justificantes de pago.",
-  "Tell us in your own words": "Cuéntalo con tus palabras",
+  "Describe it in your own words": "Descríbelo con tus palabras",
   "In my own words": "Con mis propias palabras"
  },
  "fr": {
@@ -813,6 +816,7 @@ export const SCAM_TEXT = {
   "Try a sample scam": "Essayez une arnaque d'exemple",
   "See a filled-in report in one tap": "Voyez un signalement rempli en un geste",
   "Choose a sample…": "Choisissez un exemple…",
+  "Sample scam messages stay in English, as real ones often are.": "Les messages d’arnaque d’exemple restent en anglais, comme souvent les vrais.",
   "What happened": "Ce qui s'est passé",
   "Your country": "Votre pays",
   "Choose your country…": "Choisissez votre pays…",
@@ -1066,7 +1070,7 @@ export const SCAM_TEXT = {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "Non. Ceux qui demandent des frais pour récupérer votre argent sont généralement aussi des arnaqueurs, même s'ils se disent avocats ou policiers. La récupération passe par votre banque et la police, qui ne vous font rien payer.",
   "It happened a while ago. Is it too late to report?": "C'est arrivé il y a un moment. Est-il trop tard pour signaler ?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "Il est rarement trop tard. Signalez-le quand même : votre signalement aide la police à relier les affaires et peut vous aider ensuite avec votre banque. Gardez les messages et les preuves de paiement.",
-  "Tell us in your own words": "Dites-le avec vos mots",
+  "Describe it in your own words": "Décrivez-le avec vos mots",
   "In my own words": "Avec mes propres mots"
  },
  "de": {
@@ -1080,6 +1084,7 @@ export const SCAM_TEXT = {
   "Try a sample scam": "Probier ein Beispiel aus",
   "See a filled-in report in one tap": "Sieh eine ausgefüllte Meldung mit einem Tipp",
   "Choose a sample…": "Beispiel wählen…",
+  "Sample scam messages stay in English, as real ones often are.": "Die Beispiel-Betrugsnachrichten bleiben auf Englisch, wie echte oft auch.",
   "What happened": "Was ist passiert",
   "Your country": "Dein Land",
   "Choose your country…": "Wähle dein Land…",
@@ -1333,7 +1338,7 @@ export const SCAM_TEXT = {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "Nein. Wer eine Gebühr verlangt, um dein Geld zurückzuholen, ist meist selbst ein Betrüger, auch wenn er sich als Anwalt oder Polizei ausgibt. Das Zurückholen läuft über deine Bank und die Polizei, und die verlangen dafür nichts.",
   "It happened a while ago. Is it too late to report?": "Es ist schon eine Weile her. Ist es zu spät für eine Anzeige?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "Es ist selten zu spät. Zeig es trotzdem an: Deine Anzeige hilft der Polizei, Fälle zu verbinden, und kann dir später bei deiner Bank helfen. Behalte die Nachrichten und Zahlungsbelege.",
-  "Tell us in your own words": "Erzähl es in deinen Worten",
+  "Describe it in your own words": "Beschreib es mit eigenen Worten",
   "In my own words": "In meinen eigenen Worten"
  }
 };

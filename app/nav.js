@@ -64,18 +64,6 @@ function miniBar() {
 // No page transition while a sheet or dialog is open (browsers refuse it then).
 addEventListener("pageswap", (e) => { if (document.querySelector("dialog[open]")) e.viewTransition?.skipTransition(); });
 
-// The red strip shows the emergency number of the country picked on the Scam page
-// (kept on this device). India keeps 112, 181, 1098 and SOS. Numbers come from the
-// Scam pack at build time.
-const EMERGENCY = {/*__EMERGENCY__*/};
-function emergencyStrip() {
-  let c = ""; try { c = localStorage.getItem("haq.country") || ""; } catch { /* storage blocked: India */ }
-  const num = EMERGENCY[c], strip = document.querySelector(".emergency");
-  if (!strip || c === "IN" || !/^[0-9]{2,6}$/.test(num || "")) return;
-  strip.innerHTML = `<strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:${num}">${num}</a>.`;
-}
-
 build();
 hydrateIcons();
 miniBar();
-emergencyStrip();

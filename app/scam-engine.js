@@ -5,7 +5,7 @@
 // The country's routes, or the general route for a country Haq doesn't list yet.
 export function countryFor(pack, code) {
   const c = (pack.countries || []).find((x) => x.code === String(code || "").toUpperCase());
-  return c || { code: "", name: pack.general.name, emergency: "", routes: pack.general.routes, sources: pack.general.sources || [], general: true };
+  return c || { code: "", name: pack.general.name, calls: [], routes: pack.general.routes, sources: pack.general.sources || [], general: true };
 }
 
 // Routes in the order someone needs them: urgent calls first when money was lost.
@@ -70,11 +70,13 @@ export function phoneText(number, code) {
   return n.startsWith("+") || !code ? n : `${code} ${n.replace(/^0+/, "")}`;
 }
 
-// Scam types that words in the story point to (for "Other"). Lower-case match, any language in the pack.
+// Scam types that words in the story point to (for "Other"). Lower-case match at the start
+// of a word ("rent" not in "parent"), any language in the pack.
 export function typesFromText(pack, text) {
-  const t = String(text || "").toLowerCase();
+  const t = ` ${String(text || "").toLowerCase()}`;
   if (!t.trim()) return [];
-  return (pack.text_hints || []).filter((h) => h.words.some((w) => t.includes(w.toLowerCase()))).map((h) => h.type);
+  const at = (w) => { for (let i = t.indexOf(w); i > 0; i = t.indexOf(w, i + 1)) if (!/[\p{L}\p{M}\p{N}]/u.test(t[i - 1])) return true; return false; };
+  return (pack.text_hints || []).filter((h) => h.words.some((w) => at(w.toLowerCase()))).map((h) => h.type);
 }
 
 // The country's laws: the ones that fit the answers first ("suggested"), then the rest.

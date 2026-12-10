@@ -27,3 +27,43 @@
   // 12 s, so on a slow phone the welcome isn't removed before the script arrives.
   setTimeout(function () { if (!root.hasAttribute("data-welcome-ready")) root.classList.remove("welcoming", "welcome-full", "welcome-splash"); }, 12000);
 })();
+// 4. The red strip: who to call, with whom each number reaches in brackets, in the
+// person's language and word order. The country is the one picked on the Scam page
+// (kept on this device); Report is for India only. Numbers come from the Scam pack at
+// build time. Runs here, early, so the numbers don't change after the page shows.
+(function () {
+  var CALLS = {/*__EMERGENCY__*/};
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); } // stored text like "toString" is not a country
+  var W = {
+    en: { police: "police", ambulance: "ambulance", fire: "fire", women: "women's helpline", children: "child helpline", or: "or", say: "Call {}." },
+    hi: { police: "पुलिस", ambulance: "एम्बुलेंस", fire: "फ़ायर ब्रिगेड", women: "महिला हेल्पलाइन", children: "चाइल्ड हेल्पलाइन", or: "या", say: "{} पर कॉल करें।" },
+    bn: { police: "পুলিশ", ambulance: "অ্যাম্বুলেন্স", fire: "দমকল", women: "মহিলা হেল্পলাইন", children: "শিশু হেল্পলাইন", or: "বা", say: "{} নম্বরে ফোন করুন।" },
+    es: { police: "policía", ambulance: "ambulancia", fire: "bomberos", women: "línea de ayuda a la mujer", children: "línea de ayuda infantil", or: "o al", say: "Llama al {}." },
+    fr: { police: "police", ambulance: "ambulance", fire: "pompiers", women: "ligne d’aide aux femmes", children: "ligne d’aide à l’enfance", or: "ou le", say: "Appelez le {}." },
+    de: { police: "Polizei", ambulance: "Rettungsdienst", fire: "Feuerwehr", women: "Hilfetelefon für Frauen", children: "Kindernotruf", or: "oder", say: "Ruf {} an." }
+  };
+  // "112 (police, ambulance, fire)" or "110 (police) or 112 (ambulance, fire)", safe HTML.
+  function calls(code, lang) {
+    var w = own(W, lang) ? W[lang] : W.en, list = own(CALLS, code) ? CALLS[code] : CALLS.IN, parts = [];
+    for (var i = 0; i < list.length; i++) {
+      var n = String(list[i][0]), who = [];
+      if (!/^[0-9]{2,6}$/.test(n)) continue;
+      for (var j = 0; j < list[i][1].length; j++) if (w[list[i][1][j]]) who.push(w[list[i][1][j]]);
+      parts.push('<span class="em-n"><a href="tel:' + n + '">' + n + "</a> (" + who.join(", ") + ")</span>");
+    }
+    if (!parts.length) return "";
+    var last = parts.pop();
+    return w.say.replace("{}", parts.length ? parts.join(", ") + " " + w.or + " " + last : last);
+  }
+  window.haqCalls = calls;
+  function lang() { try { return localStorage.getItem("haq.lang") || "en"; } catch (e) { return "en"; } }
+  var c = "";
+  try { c = localStorage.getItem("haq.country") || ""; } catch (e) { /* storage blocked: India */ }
+  if (!own(CALLS, c) || /\/report(\.html)?$/.test(location.pathname)) c = "IN"; // Cloudflare serves /report too
+  function draw(l) {
+    var strip = document.querySelector(".emergency"), head = strip && strip.querySelector("strong"), sos = strip && strip.querySelector(".sos-link");
+    if (head) strip.innerHTML = head.outerHTML + " " + calls(c, l) + (sos ? " " + sos.outerHTML : ""); // keeps the translated heading and SOS link
+  }
+  document.addEventListener("DOMContentLoaded", function () { draw(lang()); });
+  document.addEventListener("haq:lang", function (e) { draw(e.detail); });
+})();

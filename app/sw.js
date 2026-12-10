@@ -1,6 +1,7 @@
-// Haq service worker: lets the app work offline after the first visit.
-// Online: always the latest files from the network (and a fresh copy is cached).
-// Offline: the cached copy of the app and every rule pack.
+// Haq service worker: the app opens from the copy saved on the phone after the first visit.
+// Each build has its own cache, so its pages, code, pack list and packs always match. A new
+// build installs in the background and takes over when the person taps "Update now" or next
+// opens Haq after closing it. The update check (no-store) always asks the network.
 const CACHE = "haq-__BUILD_ID__";
 const SHELL = [
   "./", "./index.html", "./report.html", "./compliance.html", "./style.css",
@@ -12,15 +13,16 @@ const SHELL = [
 self.addEventListener("install", (e) => {
   // App files plus every rule pack listed in the manifest, so all modules work offline.
   e.waitUntil(caches.open(CACHE).then(async (c) => {
-    await c.addAll(SHELL);
+    await c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })));
     try {
-      const res = await fetch("./manifest.json");
+      const res = await fetch("./manifest.json", { cache: "no-store" });
       await c.put("./manifest.json", res.clone());
       const { packs = [] } = await res.json();
-      await c.addAll(packs.map((p) => `./${p.path}`));
+      await c.addAll(packs.map((p) => new Request(`./${p.path}`, { cache: "reload" })));
     } catch { /* packs are cached on first use instead */ }
-  }).then(() => self.skipWaiting()));
+  }));
 });
+self.addEventListener("message", (e) => { if (e.data === "skip") self.skipWaiting(); });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
@@ -30,15 +32,10 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // Network first for everything, so an update never mixes old and new files.
-  // The cache is used only when offline.
-  e.respondWith(fetch(e.request).then((res) => {
-    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
-    return res;
-  }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((hit) => {
-    if (hit) return hit;
-    // Only a page falls back to Home; a missing file stays missing, so it is never read as a web page.
-    return e.request.mode === "navigate" ? caches.match("./index.html") : Response.error();
-  })));
+  if (e.request.method !== "GET" || url.origin !== location.origin || e.request.cache === "no-store") return;
+  const save = (res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return res; };
+  const cached = () => caches.match(e.request, { ignoreSearch: true });
+  // Only a page falls back to Home; a missing file stays missing, so it is never read as a web page.
+  e.respondWith(cached().then((hit) => hit || fetch(e.request).then(save))
+    .catch(() => (e.request.mode === "navigate" ? caches.match("./index.html") : Response.error())));
 });

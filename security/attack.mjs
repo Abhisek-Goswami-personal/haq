@@ -70,11 +70,11 @@ for (const lang of ["en", "hi"]) {
 }
 
 // 2. Hostile links and stored values.
-for (const url of [`/report.html#example=${encodeURIComponent(P)}`, `/report.html#${encodeURIComponent(P)}`, `/benefits.html#example=${encodeURIComponent(P)}`, `/index.html#${encodeURIComponent(P)}`, `/report.html?x=${encodeURIComponent(P)}`, `/compliance.html#${encodeURIComponent(P)}`]) {
+for (const url of [`/report.html#example=${encodeURIComponent(P)}`, `/report.html#${encodeURIComponent(P)}`, `/benefits.html#example=${encodeURIComponent(P)}`, `/index.html#${encodeURIComponent(P)}`, `/report.html?x=${encodeURIComponent(P)}`, `/compliance.html#${encodeURIComponent(P)}`, `/scam.html#country=${encodeURIComponent(P)}&type=${encodeURIComponent(P)}`]) {
   const p = await page(); await p.goto(BASE + url); await p.waitForTimeout(900); await check(p, `link ${url.slice(0, 40)}`); await p.context().close();
 }
-for (const pg of ["report.html", "index.html", "benefits.html"]) {
-  const p = await page(P, { "haq.lt.server": `javascript:alert(1)//${P}`, "haq.lt.key": P, "haq.sos.contact": JSON.stringify({ name: P, phone: P }), "haq.sos": JSON.stringify({ name: P, phone: P }), "haq.banner.101": P });
+for (const pg of ["report.html", "index.html", "benefits.html", "scam.html"]) {
+  const p = await page(P, { "haq.lt.server": `javascript:alert(1)//${P}`, "haq.lt.key": P, "haq.sos.contact": JSON.stringify({ name: P, phone: P }), "haq.sos": JSON.stringify({ name: P, phone: P }), "haq.banner.101": P, "haq.country": P });
   await p.goto(`${BASE}/${pg}`); await p.waitForTimeout(900);
   await p.evaluate(() => { document.getElementById("mt-go")?.click(); }); await p.waitForTimeout(400);
   await check(p, `poisoned storage ${pg}`); await p.context().close();

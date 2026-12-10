@@ -94,7 +94,15 @@ async function watchForUpdate() {
     bar.setAttribute("role", "status");
     bar.innerHTML = `<span>Haq was updated. Your answers are kept.</span><button type="button" class="btn small primary">Update now</button><button type="button" class="btn small ghost">Later</button>`;
     const [now, later] = bar.querySelectorAll("button");
-    now.addEventListener("click", () => location.reload());
+    // Let the new build's worker take over first, so the reload gets the new files.
+    now.addEventListener("click", async () => {
+      const r = await navigator.serviceWorker?.getRegistration().catch(() => null);
+      await r?.update().catch(() => {});
+      const next = r?.waiting || r?.installing;
+      if (!next) return location.reload();
+      navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+      next.postMessage("skip");
+    });
     later.addEventListener("click", () => bar.remove());
     document.body.append(bar);
   };
@@ -105,5 +113,6 @@ watchForUpdate();
 
 // The offline copy downloads the whole app, so it starts only once the page has settled.
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("./sw.js").catch(() => {}), 4000), { once: true });
+  const sw = () => setTimeout(() => navigator.serviceWorker.register("./sw.js").catch(() => {}), 4000);
+  document.readyState === "complete" ? sw() : addEventListener("load", sw, { once: true }); // Hindi/Bengali can finish loading first
 }
