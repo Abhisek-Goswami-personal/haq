@@ -2113,7 +2113,6 @@ footer a{display:inline-block;padding:10px 0}
 @media (max-width:620px){.kv{grid-template-columns:1fr;gap:4px}}
 @media print{body.printing .minibar,body.printing .appnav,body.printing header,body.printing footer,body.printing .soon-foot,body.printing #scam-main>*:not(#result),body.printing #result .results-head .btn,body.printing #result button{display:none!important}body.printing #result>div>section:not(#report-card),body.printing #result details{display:none!important}}
 html{scroll-padding-top:72px}
-.em-n{white-space:nowrap}
 #ex-note{grid-column:1/-1}
 @media (pointer:coarse){#scam-main .chip{min-height:44px}}
 
