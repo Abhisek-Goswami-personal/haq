@@ -114,7 +114,7 @@ A red **Is it happening right now?** card sits at the top of the Report page, an
 1. **Call 112 now** opens the phone's dialler with 112 ready. The screen also mentions that on many smartphones, pressing the power button 3 times quickly starts a 112 panic call.
 2. **Share where you are.** Only after the person taps **Yes, use my location** does Haq read the GPS. It shows the position in large numbers to read out to the 112 operator, updates while the screen is open, and keeps a location record for the report.
 3. **Tell someone you trust.** The person types a name and phone number. **Call**, **Text my location** (SMS), **WhatsApp** and **Share** open the phone's own apps with the message ready, including a Google Maps link to the live location if shared. The person presses send. The contact is remembered on the phone only if they tick **Remember this contact on this phone**.
-4. **Report it at any police station.** The person can add their name, phone and what happened, and **Download FIR information (PDF)**. See *FIR information (PDF)* below.
+4. **Report it at any police station.** The person can add their name, phone and what happened, and **Print FIR details**. See *FIR information (PDF)* below.
 5. **More help:** women 181, children 1098, ambulance 108, and a short safety tip.
 6. **Be ready next time:** a recommendation to install the Government of India's free **112 India** app, which can send automatic alerts with location to the control room and saved contacts (for example after pressing the power button 3 times). Haq is not connected to it.
 
@@ -122,7 +122,7 @@ A red **Is it happening right now?** card sits at the top of the Report page, an
 
 ## FIR information (PDF)
 
-**Download FIR information (PDF)** (on the route page and in SOS step 4) prints the informant's draft on the layout of the police **First Information Report** form (NCRB Integrated Investigation Form-I, "Under Section 173 B.N.S.S."), items 1 to 15. Haq fills what the informant knows: date, day and time, place with GPS and a Maps link, the informant's name and phone, the suggested laws (marked as suggestions; the police decide the sections) and the information itself (item 12). Items only the police fill, such as the FIR number, General Diary reference and action taken, are marked **For police**. It becomes an FIR only when the police register it.
+**Print FIR details** (on the route page and in SOS step 4) prints the informant's draft on the layout of the police **First Information Report** form (NCRB Integrated Investigation Form-I, "Under Section 173 B.N.S.S."), items 1 to 15. Haq fills what the informant knows: date, day and time, place with GPS and a Maps link, the informant's name and phone, the suggested laws (marked as suggestions; the police decide the sections) and the information itself (item 12). Items only the police fill, such as the FIR number, General Diary reference and action taken, are marked **For police**. It becomes an FIR only when the police register it.
 
 Every label is in English, with Hindi or Bengali beside it when that language is chosen. A last page, in the chosen language, holds:
 
@@ -136,7 +136,7 @@ Sources: [BNSS 2023, Section 173](https://www.indiacode.nic.in/handle/123456789/
 
 The route page shows the online options next to the in-person ones, so nobody thinks online is the only way:
 
-- **File a police complaint** keeps **Download FIR information (PDF)** for any police station (Zero FIR), and adds **File online, if your state allows it**. It opens the Ministry of Home Affairs' [Digital Police Portal](https://digitalpolice.gov.in/), which lists each state police citizen portal. Some states take complaints online there. Information given electronically must still be signed within three days (Section 173(1)(ii), BNSS).
+- **File a police complaint** keeps **Print FIR details** for any police station (Zero FIR), and adds **File online, if your state allows it**. It opens the Ministry of Home Affairs' [Digital Police Portal](https://digitalpolice.gov.in/), which lists each state police citizen portal. Some states take complaints online there. Information given electronically must still be signed within three days (Section 173(1)(ii), BNSS).
 - **Report on the National Cyber Crime Reporting Portal** now explains the **e-Zero FIR**. In 18 States and Union Territories, a financial fraud complaint on 1930 or cybercrime.gov.in, above a loss amount set by that State or UT, automatically becomes an e-Zero FIR at the State or UT e-Crime Police Station and is sent to the cyber crime police station. The person visits it within three days to make it a regular FIR. Haq doesn't state an amount, because each State or UT sets its own.
 
 The 18 are Delhi, Chandigarh, Madhya Pradesh, Rajasthan, Goa, Uttarakhand, West Bengal, Assam, Odisha, Haryana, Gujarat, Tripura, Maharashtra, Jammu and Kashmir, Tamil Nadu, Telangana, Bihar, and the Andaman and Nicobar Islands (Lok Sabha, 28 July 2026).
