@@ -147,7 +147,7 @@ Keep the notice from DISCLAIMER.md wherever you show results: they are legal inf
 
 ### Checking packs you load
 
-Every build writes `manifest.json`, which lists each pack's version, review status and SHA-256 fingerprint. Copy the packs you need into your own app, together with `manifest.json`, and compare each pack's fingerprint before you use it, as `common.js` does. The hosted copy can't be loaded from another site: its security headers allow its own pages only. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
+Every build writes `manifest.json`, which lists each pack's version, review status and SHA-256 fingerprint. Packs are included directly: put the packs you need in your own app, together with `manifest.json`, and compare each pack's fingerprint before you use it, as `common.js` does. Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
 
 ## 4. Write a rule pack
 
