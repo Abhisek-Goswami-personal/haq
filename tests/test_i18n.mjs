@@ -60,8 +60,11 @@ for (const [lang, d] of Object.entries(text)) {
 {
   const rjs = readFileSync(app + "report.js", "utf8");
   const used = new Set(readFileSync(app + "report-engine.js", "utf8").match(/<(?:your [a-z ]+|name in the app|vehicle number)>(?: \([a-z ]+\))?/g));
+  // Plain text search (no RegExp built from text): the placeholder's entry, then this language inside it.
   for (const ph of used) for (const lang of Object.keys(text)) {
-    check(new RegExp(`"${ph.replace(/[()]/g, "\\$&")}": \\{[^}]*\\b${lang}: "<`).test(rjs), `report.js: no ${lang} placeholder for ${ph}`);
+    const at = rjs.indexOf(`"${ph}": {`);
+    const entry = at < 0 ? "" : rjs.slice(at, rjs.indexOf("}", at));
+    check(entry.includes(` ${lang}: "<`), `report.js: no ${lang} placeholder for ${ph}`);
   }
 }
 assert.equal(failures, 0, `${failures} translation problem(s)`);
