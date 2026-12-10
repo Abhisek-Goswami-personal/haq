@@ -8,7 +8,7 @@
   "watch": [
     "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
   ],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -135,7 +135,13 @@
             "third part",
             "processor",
             "service provider",
-            "disclose"
+            "disclose",
+            "we share",
+            "share data",
+            "share information",
+            "share personal",
+            "share it with",
+            "shared to"
           ]
         }
       ]

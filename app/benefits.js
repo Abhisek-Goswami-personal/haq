@@ -55,15 +55,30 @@ async function init() {
   document.addEventListener("haq:lang", redraw);
   $("example").addEventListener("change", () => loadExample($("example").value));
   // Links such as benefits.html#example=farmer open a sample person (used by the home page demo).
+  // Portals can also fill in the answers: benefits.html#age=45&work=farmer&bank=yes, or #describe=<a sentence>.
+  // Every value is checked against the questions in the pack; anything else is ignored.
   const fromLink = () => {
-    const id = new URLSearchParams(location.hash.slice(1)).get("example");
-    if (id && (pack.examples || []).some((e) => e.id === id)) { $("example").value = id; loadExample(id); }
+    const h = new URLSearchParams(location.hash.slice(1));
+    const id = h.get("example");
+    if (id && (pack.examples || []).some((e) => e.id === id)) { $("example").value = id; loadExample(id); return; }
+    const got = {};
+    const said = (h.get("describe") || "").slice(0, 300);
+    if (said) Object.assign(got, readPerson(said));
+    for (const f of pack.profile) {
+      const v = (h.get(f.id) || "").trim().toLowerCase();
+      if (!v) continue;
+      if (f.type === "number") { const n = Number(v); if (Number.isFinite(n) && n >= 0 && n <= (f.id === "age" ? 120 : 1e9)) got[f.id] = Math.round(n); }
+      else if (f.type === "yesno") { if (v === "yes" || v === "no") got[f.id] = v === "yes"; }
+      else if ((f.options || []).some((o) => o.id === v)) got[f.id] = v;
+    }
+    if (Object.keys(got).length) { setProfile({ ...readProfile(), ...got }); live(); $("profile").dispatchEvent(new Event("change", { bubbles: true })); }
   };
   addEventListener("hashchange", fromLink);
   setTimeout(fromLink);
   const draft = keepDraft($("profile"), "haq.draft.schemes");
   $("clear-all").addEventListener("click", () => { draft.clear(); try { sessionStorage.removeItem(DOCS_KEY); } catch { /* ignore */ } history.replaceState(null, "", location.pathname); location.reload(); });
-  if (!new URLSearchParams(location.hash.slice(1)).get("example")) {
+  const linked = [...new URLSearchParams(location.hash.slice(1)).keys()].some((k) => k === "example" || k === "describe" || pack.profile.some((f) => f.id === k));
+  if (!linked) {
     const d = draft.restore();
     if (d) { live(); if (d.shown) showResults(false); }
   }

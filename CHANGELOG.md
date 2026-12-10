@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Links that open Haq ready to go, for apps and portals.** `#lang=hi` (or `?lang=hi`) opens any page in one of the six languages. Schemes can be filled in by link (`benefits.html#age=45&work=farmer&bank=yes`) or from a sentence (`#describe=…`); every value is checked and anything else is ignored. The person still checks and taps every step; nothing in a link is sent anywhere.
+- **Fixed:** `report.html#app=other&name=…` now fills in the name of an app Haq doesn't know.
+- **Breach clock engine:** counts nothing from a "found out" time in the future, for apps that use the engine directly.
+- **Privacy notice check (GDPR pack 0.1.1):** "We share data with…" and similar wording now count as naming who receives the data.
+- **Integration guide:** every link Haq understands, the compliance map, breach clock and describe-in-a-sentence engines, where the files are, the current release tag, and copying packs into your own app.
 - **Tips sooner, and a switch in Settings.** "Stuck?" tips now show after 5 seconds instead of 9. The gear menu is now **Settings**, with **Show tips when I seem stuck** on top and machine translation below it, in every language.
 - **Breach report: no counting from a future time.** If the "found out" time is in the future, Haq says so instead of showing deadlines, and the date picker offers no time after now. Checked: deadlines (6 h, 24 h, 72 h), "Overdue by", the live countdown, the next-24-hours summary and the calendar file all count correctly from the time you found out.
 - **Tips when you seem stuck.** If nothing happens for a few seconds on a step that still needs an answer, or you press Back twice, a glowing ring points at the real thing to tap, with one line of help, in your language. Tap **Got it**, or **Don't show tips**; **Show tips again** at the bottom of any page turns them back on. Never shown during SOS. Works offline and sends nothing; only the "tips off" choice is remembered in your browser (privacy notice updated).

@@ -132,6 +132,8 @@ export function mapMarkdown(pack, { industries = [], regions = [], home = "", cl
 // starts in the future ("from") is kept but marked, never counted as due.
 export function clockFor(items, aware) {
   const timed = [], later = [];
+  // A "found out" time in the future can only be a slip: count nothing from it.
+  if (!(aware instanceof Date) || isNaN(aware) || aware - Date.now() > 60e3) return { timed, later, future: aware instanceof Date && !isNaN(aware) };
   for (const it of items) {
     (it.deadlines || []).forEach((d, i) => {
       const row = { law: it.name, id: it.id, source: it.source, to: d.to, do: d.do, order: i, onlyIf: it.onlyIf,
