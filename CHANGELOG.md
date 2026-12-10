@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New Scam page: report a scam in 28 countries, with a general route for every other country. It shows what to do first, the official places to report (each from the body that runs it), a proof checklist with guidance for screenshots and PDFs, and a report ready to copy into the official form field by field, in all six languages. Nothing is sent. New tab in the app bar, card on Home, search entry, links (`scam.html#country=gb&type=phishing`) and the `scam-engine.js` engine for integrators.
+- Privacy notice: covers the Scam page.
+
 - Report: the note shown for an app Haq doesn't know ("Haq will show the general route…") is now translated in all six languages.
 
 - **Links that open Haq ready to go, for apps and portals.** `#lang=hi` (or `?lang=hi`) opens any page in one of the six languages. Schemes can be filled in by link (`benefits.html#age=45&work=farmer&bank=yes`) or from a sentence (`#describe=…`); every value is checked and anything else is ignored. The person still checks and taps every step; nothing in a link is sent anywhere.

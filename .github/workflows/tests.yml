@@ -32,6 +32,8 @@ jobs:
         run: node tests/test_benefits.mjs
       - name: Compliance map and reporting clock
         run: node tests/test_map.mjs
+      - name: Scam engine and translations
+        run: node tests/test_scam.mjs
       - name: Translations are complete (no empty or cut-short dictionaries)
         run: node tests/test_i18n.mjs
       - name: Every app script parses
