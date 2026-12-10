@@ -2385,7 +2385,6 @@
         "hi mom",
         "hi dad",
         "new number",
-        "माँ",
         "बेटा",
         "बेटी",
         "নতুন নম্বর",
@@ -2394,7 +2393,9 @@
         "maman",
         "papa",
         "mama",
-        "neue nummer"
+        "neue nummer",
+        "मम्मी",
+        "पापा"
       ]
     },
     {
@@ -2428,6 +2429,75 @@
         "remboursement",
         "rückerstattung",
         "überweisung"
+      ]
+    },
+    {
+      "type": "rental",
+      "words": [
+        "rent",
+        "landlord",
+        "flat on rent",
+        "room on rent",
+        "security deposit",
+        "pg room",
+        "kiraya",
+        "किराया",
+        "मकान मालिक",
+        "ভাড়া",
+        "বাড়িওয়ালা",
+        "alquiler",
+        "casero",
+        "fianza",
+        "loyer",
+        "propriétaire",
+        "caution",
+        "miete",
+        "vermieter",
+        "kaution"
+      ]
+    },
+    {
+      "type": "charity",
+      "words": [
+        "donation",
+        "charity",
+        "ngo",
+        "fundraiser",
+        "relief fund",
+        "chanda",
+        "दान",
+        "चंदा",
+        "দান",
+        "চাঁদা",
+        "donación",
+        "caridad",
+        "don pour",
+        "cagnotte",
+        "association caritative",
+        "spende",
+        "spendenaufruf",
+        "wohltätig"
+      ]
+    },
+    {
+      "type": "invoice",
+      "words": [
+        "invoice",
+        "bank details changed",
+        "new bank account for payment",
+        "vendor",
+        "supplier",
+        "chalan",
+        "बिल",
+        "चालान",
+        "ইনভয়েস",
+        "বিল",
+        "factura",
+        "proveedor",
+        "facture",
+        "fournisseur",
+        "rechnung",
+        "lieferant"
       ]
     }
   ]

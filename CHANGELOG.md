@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Scam: choosing Other (type or contact) opens a box to describe it in your own words; Haq matches it to scam categories in all six languages and suggests the matching laws. The red emergency strip on every page shows the number of the country picked on the Scam page (911, 999, 110…); India keeps 112, 181, 1098 and SOS.
+
 - **Report: sample placeholders in your language.** Sample cases now fill in <your name>, <your phone number> and the other blanks in the language you use (for example <आपका नाम> in Hindi), and the note under the sample picker matches. Before, these stayed in English in every language. Haq still spots them in any language and reminds you to replace them before you send anything.
 - **Plainer, more careful words.** The welcome screen now says "See the laws that may apply" instead of "which laws protect you", in all six languages. In Hindi and Bengali the footer credit now reads naturally ("बनाने वाले:", "নির্মাতা:").
 - **Report: a calmer, clearer red note.** On your route, the red notes now start with "Without this, your case may be weaker:" (was "This may not help your case:"), in all six languages, so it is clear the note is about what is missing.
