@@ -64,6 +64,9 @@
     var strip = document.querySelector(".emergency"), head = strip && strip.querySelector("strong"), sos = strip && strip.querySelector(".sos-link");
     if (head) strip.innerHTML = head.outerHTML + " " + calls(c, l) + (sos ? " " + sos.outerHTML : ""); // keeps the translated heading and SOS link
   }
-  document.addEventListener("DOMContentLoaded", function () { draw(lang()); });
+  // Drawn as soon as the strip and what follows it exist, so the page doesn't jump when it grows.
+  var mo = new MutationObserver(function () { var s = document.querySelector(".emergency"); if (s && s.nextElementSibling) { mo.disconnect(); draw(lang()); } });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { mo.disconnect(); draw(lang()); });
   document.addEventListener("haq:lang", function (e) { draw(e.detail); });
 })();

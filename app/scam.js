@@ -116,8 +116,9 @@ function sync() {
   $("when-err").hidden = !(isFuture($("when").value, $("tz").value) || isFuture($("paid_when").value, $("tz").value));
   $("type-hint").textContent = type ? tr(type.id === "other" ? "Describe what happened in your own words below, and Haq suggests laws that may fit." : type.hint) : "";
   const strip = $("em-strip");
-  strip.hidden = !c;
-  if (c && window.haqCalls) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${window.haqCalls(c.code, document.documentElement.lang)}`;
+  strip.hidden = false;
+  if (!c) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${esc(tr("Call your local emergency number."))}`;
+  else if (window.haqCalls) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${window.haqCalls(c.code, document.documentElement.lang)}`;
 }
 
 const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.value);

@@ -1,7 +1,7 @@
 // Haq service worker: the app opens from the copy saved on the phone after the first visit.
 // Each build has its own cache, so its pages, code, pack list and packs always match. A new
-// build installs in the background and takes over when the person taps "Update now" or next
-// opens Haq after closing it. The update check (no-store) always asks the network.
+// build installs in the background and takes over as soon as it is ready; "Update now" then
+// reloads into it. The update check (no-store) always asks the network.
 const CACHE = "haq-__BUILD_ID__";
 const SHELL = [
   "./", "./index.html", "./report.html", "./compliance.html", "./style.css",
@@ -16,6 +16,7 @@ self.addEventListener("install", (e) => {
     await c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })));
     try {
       const res = await fetch("./manifest.json", { cache: "no-store" });
+      if (!res.ok) throw 0; // never keep an error page as the pack list (it would switch the pack checks off)
       await c.put("./manifest.json", res.clone());
       const { packs = [] } = await res.json();
       await c.addAll(packs.map((p) => new Request(`./${p.path}`, { cache: "reload" })));
@@ -32,7 +33,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin || e.request.cache === "no-store") return;
-  const save = (res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return res; };
+  const save = (res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(url.origin + url.pathname, copy)); } return res; };
   const cached = () => caches.match(e.request, { ignoreSearch: true });
   // Only a page falls back to Home; a missing file stays missing, so it is never read as a web page.
   // The host redirects /page.html to /page; a page answered with a redirected response fails

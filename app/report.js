@@ -665,6 +665,8 @@ const URGENT = {
 URGENT.serious_injury = URGENT.injury;
 
 function showAlert(kind) {
+  // Once per case in a visit: restoring saved answers must not open it again on every page.
+  try { if (sessionStorage.getItem(`haq.alert.${kind}`)) return; sessionStorage.setItem(`haq.alert.${kind}`, "1"); } catch { /* storage blocked: show it */ }
   const u = URGENT[kind];
   $("alert-body").innerHTML = `<p class="alert-icon" aria-hidden="true">${icon(kind === "in_danger" ? "siren" : "ambulance")}</p>
     <h2 id="alert-title">${u.title}</h2><p>${u.text}</p>

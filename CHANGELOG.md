@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Final check, 10 Dec.**
+  - The compliance map's Print or save as PDF is no longer blank.
+  - On Scam, "Another country" says "Call your local emergency number" instead of keeping the last country's numbers.
+  - A money amount is printed only when it is a positive number.
+  - Report's "Get safe first" and "Get medical help" notes show once per visit, not each time you come back to the page.
+  - The red strip no longer jumps when it loads, and it is calmer on phones.
+  - Offline copy: an error is never kept as the pack list, and links with ?… don't add copies.
+  - "Update now" reloads into the new version.
+  - Reduce Transparency is respected on the title bar, and the dark "worldwide soon" label is easier to read.
 - **Clearer buttons, in every language.** The FIR buttons say what they do: **Print FIR details** and **Print Zero FIR** (they open the print dialog, where you can save a PDF). Home's Compliance tab and button now say **Check**, like the menu. On Report, **Remove** in the proof step is translated, laws have **Select all** and **Select none**, and the answers summary says **Edit answers**, like the other pages. Hindi says "मेरा नोटिस जाँचें", and the not-found page speaks all six languages.
 - **Opens in a moment after the first visit.** The app now opens from the copy saved on your phone and updates in the background, so a weak connection no longer holds it up. In our slow-network test a repeat open went from about 10 s to under half a second. **Update now** switches to the new version straight away.
 - **Red strip: who each number reaches.** It shows each number with whom it reaches, for example "110 (police) or 112 (ambulance, fire)" in Germany, checked against each government's own pages, in your language's natural word order ("… पर कॉल करें।"). Indonesia now shows 110 for the police, because 112 works only in some cities.
