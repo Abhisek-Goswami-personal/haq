@@ -27,6 +27,26 @@ Each module has its own page. Link straight to the one people need:
 | Government schemes | `https://haq.abhisek-goswami.com/benefits.html` |
 | Privacy notice checker | `https://haq.abhisek-goswami.com/compliance.html` |
 
+### Links that open Haq ready to go
+
+Add these to the end of a link (after `#`, joined with `&`). Anything Haq doesn't recognise is ignored.
+
+| You want to | Add | Example |
+| --- | --- | --- |
+| Open Haq in a language | `lang=` `en`, `hi`, `bn`, `es`, `fr` or `de` | `report.html#lang=hi` |
+| Start a report about your app | `app=` an app Haq knows: `uber`, `ola`, `rapido`, `swiggy`, `zomato`, `zepto`, `blinkit`, `urbancompany`, `instagram`, `facebook`, `linkedin` | `report.html#app=uber` |
+| Start a report about an app Haq doesn't know | `app=other&name=` your app's name | `report.html#app=other&name=RideCo` |
+| Fill in the Schemes questions | `age=`, `sex=`, `work=`, `income=`, `taxpayer=`, `formal_cover=`, `bank=`, `mother=` (values below) | `benefits.html#age=45&work=farmer&bank=yes` |
+| Fill in Schemes from a sentence | `describe=` a short sentence (people can check every answer) | `benefits.html#describe=I%27m%20a%2045-year-old%20farmer` |
+| Open a ready compliance map | `map&industry=…&home=…&clients=…` | `compliance.html#map&industry=finance&home=in&clients=eu` |
+| Open the breach report | `clock` | `compliance.html#clock` |
+| Open the privacy notice check | `step1` | `compliance.html#step1` |
+| Open a sample case | `example=` a sample's id | `report.html#example=uber-driver` |
+
+Schemes values: `sex` is `woman`, `man`, `transgender` or `other`; `work` is `salaried`, `govt`, `unorganised`, `self_employed`, `farmer`, `none`, `student`, `home` or `retired`; `taxpayer` is `never`, `past` or `recent`; `bank`, `formal_cover` and `mother` are `yes` or `no`; `age` and `income` are numbers. Map values: `industry` is one or more of `automotive`, `healthcare`, `finance`, `insurance`, `tech`, `ai`, `ecommerce`, `telecom`, `energy`, `sustainability`, `manufacturing`, `education` and `government`; `home` and `clients` from `in`, `eu`, `uk` and `us` (or `clients=all`).
+
+Nothing in a link is sent anywhere: Haq reads it on the person's phone and fills in the form, and the person still checks and taps every step. A language chosen by link is remembered like one chosen in the menu. On a first visit without a link, Haq offers the phone's own language if it is one of the six.
+
 The hosted copy cannot be shown inside an `<iframe>` on another site. Its security headers block framing, so nobody can wrap it in a look-alike page. To embed Haq, [self-host](#5-self-host) it.
 
 ## 2. Check a privacy notice in CI
@@ -64,11 +84,11 @@ jobs:
         run: python -m haq check ../docs/privacy.md --packs gdpr,dpdp --format md >> "$GITHUB_STEP_SUMMARY"
 ```
 
-The report appears on the job's summary page. Pin the second checkout to a release tag (`ref: v1.0.1`) if you don't want rule changes to arrive without review.
+The report appears on the job's summary page. Pin the second checkout to a release tag (`ref: v1.1.3`) if you don't want rule changes to arrive without review.
 
 ## 3. Use the JavaScript engines
 
-The engines are small ES modules with no dependencies. They take a rule pack and some answers and return plain objects, so you can draw the results in your own design.
+The engines are small ES modules with no dependencies, in the `app/` folder of the repository. They take a rule pack and some answers and return plain objects, so you can draw the results in your own design.
 
 ```js
 import { checkText } from "./engine.js";
@@ -101,11 +121,33 @@ The answer values come from the pack: `places`, `types`, `victims` and `question
 
 The Python engine (`haq/engine.py`) gives the same compliance results as `engine.js`. Both are tested against the same cases in `tests/cases.json`.
 
+More engines, used the same way:
+
+```js
+import { mapFor, regionsFor, clockItems, clockFor, clockIcs } from "./map-engine.js";
+import { readPerson, readBusiness } from "./describe.js";
+
+// Compliance map: the laws and standards for an industry, where you are registered and where your clients are
+const world = await load("packs/map/world.json");
+const regions = regionsFor("in", ["eu"]);              // ["in", "eu"]
+const { laws, standards } = mapFor(world, ["finance"], regions);
+
+// Breach report: who to tell and by when, from the time you found out
+const { timed, later, future } = clockFor(clockItems(world, ["finance"], regions), new Date(foundOutAt));
+// timed: { law, to, do, due (Date), span, now, notYet, source } soonest first; later: deadlines with no clock.
+// future is true (and nothing is counted) if the time is in the future.
+const ics = clockIcs(timed);                            // a calendar file, one event per deadline
+
+// Describe in a sentence
+readPerson("I'm a 45-year-old farmer with a bank account");   // { age: 45, work: "farmer", bank: true }
+readBusiness("Fintech app in India with users in the EU");    // { industry: ["finance", "tech"], home: ["in"], clients: ["eu"] }
+```
+
 Keep the notice from DISCLAIMER.md wherever you show results: they are legal information as per law, not legal advice.
 
 ### Checking packs you load
 
-Every build writes `manifest.json`, which lists each pack's version, review status and SHA-256 fingerprint. If you load packs from the hosted copy, compare the fingerprint before you use a pack, as `common.js` does. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
+Every build writes `manifest.json`, which lists each pack's version, review status and SHA-256 fingerprint. Packs are included directly: put the packs you need in your own app, together with `manifest.json`, and compare each pack's fingerprint before you use it, as `common.js` does. Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
 
 ## 4. Write a rule pack
 

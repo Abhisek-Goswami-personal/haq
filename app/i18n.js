@@ -713,6 +713,15 @@ const store = {
   set(k, v) { try { localStorage.setItem(`haq.${k}`, v); } catch { /* private mode */ } },
 };
 
+// A link can choose the language on any page: #lang=hi or ?lang=hi (for apps and portals that send people to Haq).
+// Only the six built-in languages are accepted; the choice is kept like one made in the menu.
+(() => {
+  try {
+    const want = (new URLSearchParams(location.hash.slice(1)).get("lang") || new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+    if (LANGS.some(([id]) => id === want)) store.set("lang", want);
+  } catch { /* no storage: the page stays in its current language */ }
+})();
+
 const safeServer = () => { const s = store.get("lt.server", DEFAULT_SERVER); return /^https?:\/\/[^\s]+$/i.test(s) ? s : DEFAULT_SERVER; };
 
 const english = new WeakMap(); // original English of each translated node

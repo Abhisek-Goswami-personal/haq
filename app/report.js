@@ -139,7 +139,8 @@ async function init() {
     const radio = document.querySelector('input[name="place"][value="app"]');
     if (!radio) return false;
     radio.checked = true;
-    const known = [...$("platform").options].some((o) => o.value === id);
+    // "other" is in the list too, but it means "an app Haq doesn't know", so its name comes from the link.
+    const known = id !== "other" && [...$("platform").options].some((o) => o.value === id);
     $("platform").value = known ? id : "other";
     if (!known) $("app-name").value = (p.get("name") || "").slice(0, 80);
     refresh();
