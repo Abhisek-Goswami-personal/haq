@@ -12,6 +12,6 @@
     { "pattern": "haq.abhisek-goswami.com", "custom_domain": true }
   ],
   // Serve only from the custom domain: no workers.dev address, no preview URLs.
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false
 }
