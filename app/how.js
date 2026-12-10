@@ -269,7 +269,14 @@ function complianceBody(i) {
   return `<ol class="how-clock">${stops.slice(0, 4).map(({ r, to }) => `<li class="${r.now ? "now" : r.due - Date.now() < 6 * 3600e3 ? "soon" : "ok"}"><b>${esc(r.now ? t("Now", mp.i18n) : r.span)}</b><span>${esc([...new Set(to)].slice(0, 3).map((x) => t(x, mp.i18n)).join(", "))}${new Set(to).size > 3 ? ` +${new Set(to).size - 3}` : ""}</span><em>${esc(r.now ? t("Without delay", mp.i18n) : t("{t} left", mp.i18n).replace("{t}", left(r.due - Date.now())))}</em></li>`).join("")}</ol><p class="muted small">${esc(t("Found out 2 hours ago. Add every deadline to your calendar in one tap."))}</p>${meter}`;
 }
 
-init();
+// Its packs are large; load them only when the section comes near the screen.
+{
+  const box = $("how");
+  if (box && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); init(); } }, { rootMargin: "300px" });
+    io.observe(box);
+  } else init();
+}
 
 // "What's new" banner: closing it is remembered on this device only.
 {

@@ -23,6 +23,7 @@
   try { opened = sessionStorage.getItem("haq.opened"); } catch (e) { /* ignore */ }
   if (seen !== "seen" || opened !== "1") root.classList.add("welcoming", "welcome-full");
   else return;
-  // Safety net: if the page's script can't run, never leave the app hidden.
-  setTimeout(function () { if (!root.hasAttribute("data-welcome-ready")) root.classList.remove("welcoming", "welcome-full", "welcome-splash"); }, 4000);
+  // Safety net: if the page's script can't run, never leave the app hidden. It waits
+  // 12 s, so on a slow phone the welcome isn't removed before the script arrives.
+  setTimeout(function () { if (!root.hasAttribute("data-welcome-ready")) root.classList.remove("welcoming", "welcome-full", "welcome-splash"); }, 12000);
 })();

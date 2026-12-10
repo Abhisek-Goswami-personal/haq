@@ -8,14 +8,9 @@ import assert from "node:assert/strict";
 import ES from "../app/i18n-es.js";
 import FR from "../app/i18n-fr.js";
 import DE from "../app/i18n-de.js";
-import { TEXT } from "../app/i18n-text.js";
+import { TEXT, STRINGS } from "../app/i18n-text.js";
 
 const app = fileURLToPath(new URL("../app/", import.meta.url));
-const src = readFileSync(app + "i18n.js", "utf8");
-const start = src.indexOf("const STRINGS = {");
-const end = src.indexOf("\n};", start);
-assert.ok(start > 0 && end > start, "i18n.js: STRINGS block not found");
-const STRINGS = Function(`return ${src.slice(start + "const STRINGS = ".length, end + 2)}`)();
 
 const labels = { hi: STRINGS.hi, bn: STRINGS.bn, es: ES.strings, fr: FR.strings, de: DE.strings };
 const text = { hi: TEXT.hi, bn: TEXT.bn, es: ES.text, fr: FR.text, de: DE.text };
