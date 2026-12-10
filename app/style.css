@@ -1684,17 +1684,19 @@ html,body{overflow-x:clip}
 /* The notice box is shorter on phones, so the next steps stay in reach. */
 @media (max-width:560px){#notice{min-height:9em;height:9em}}
 
-/* Frame (tab bar, menu, Back/Next bar): solid and minimal, a hairline edge, no blur or glass.
-   On phones the tab bar is docked to the bottom edge. The active tab has a light pink tint. */
-:root{--glass:#fbfbfd;--glass-solid:#fbfbfd;--glass-blur:none;--glass-edge:0 0 #0000;--glass-ring:0 0 0 .5px rgba(0,0,0,.14);--glass-drop:0 0 #0000;--glass-ink:#1c1c1e;--tab-on:var(--accent-tint);--tab-on-ink:#c7144e;--spring:cubic-bezier(.32,1.28,.54,1)}
-[data-theme="dark"]{--glass:#1c1c1e;--glass-solid:#1c1c1e;--glass-edge:0 0 #0000;--glass-ring:0 0 0 .5px rgba(255,255,255,.16);--glass-drop:0 0 #0000;--glass-ink:#f5f5f7;--tab-on:var(--accent-tint);--tab-on-ink:#ff8fb3}
+/* Glass layer (portfolio #51), following UX's spec: glass only on the frame (tab bar, menu,
+   Back/Next bar), never on content. On phones the tab bar is docked to the bottom edge. Ink-coloured text on glass, 12px minimum, a solid pill
+   behind the active tab. At most two blurred layers on screen. SOS and dialogs unchanged. */
+:root{--glass:rgba(250,250,252,.66);--glass-solid:#f5f5f7;--glass-blur:saturate(180%) blur(20px);--glass-edge:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.35);--glass-ring:0 0 0 1px rgba(0,0,0,.06);--glass-drop:0 10px 30px -12px rgba(0,0,0,.25);--glass-ink:#1c1c1e;--tab-on:#fff;--tab-on-ink:#c7144e;--spring:cubic-bezier(.32,1.28,.54,1)}
+[data-theme="dark"]{--glass:rgba(30,30,32,.7);--glass-solid:#1c1c1e;--glass-edge:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.06);--glass-ring:0 0 0 1px rgba(255,255,255,.08);--glass-drop:0 10px 30px -12px rgba(0,0,0,.7);--glass-ink:#f5f5f7;--tab-on:#3a3a3c;--tab-on-ink:#ff8fb3}
 /* Tab bar (phones) and menu (larger screens) */
 .appnav,[data-theme="dark"] .appnav{background:var(--glass)!important;-webkit-backdrop-filter:var(--glass-blur)!important;backdrop-filter:var(--glass-blur)!important;border:0!important;box-shadow:var(--glass-edge),var(--glass-ring),var(--glass-drop)!important}
 .appnav a,[data-theme="dark"] .appnav a{color:var(--glass-ink)!important;transition:background-color .2s var(--ease),color .2s,transform .35s var(--spring)}
 .appnav a:hover{background:transparent}
-.appnav a[aria-current="page"],[data-theme="dark"] .appnav a[aria-current="page"]{background:var(--tab-on)!important;color:var(--tab-on-ink)!important;box-shadow:none!important}
+.appnav a[aria-current="page"],[data-theme="dark"] .appnav a[aria-current="page"]{background:var(--tab-on)!important;color:var(--tab-on-ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.12),0 3px 10px rgba(0,0,0,.06)!important}
 .appnav a[aria-current="page"] .i,[data-theme="dark"] .appnav a[aria-current="page"] .i{color:var(--tab-on-ink)!important}
 .appnav a:active{transform:scale(.94)}
+.appnav a[aria-current="page"] .i{animation:bump .45s var(--spring)} /* the tab you open pops */
 @media (max-width:720px){
   .appnav{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;padding:3px 3px calc(3px + env(safe-area-inset-bottom))!important;gap:0!important;display:flex!important;justify-content:space-between}
   .appnav a{flex:1 1 auto;font-size:12px!important;border-radius:20px;padding-left:6px!important;padding-right:6px!important;letter-spacing:-.02em;min-width:0}
@@ -1866,6 +1868,7 @@ html.srch-open{overflow:hidden}
 
 /* Large titles shrink once you scroll. */
 .page-title{transition:font-size .25s cubic-bezier(.2,.8,.2,1),margin .25s}
+html.scrolled .appnav{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
 
 /* On tablets and computers the tab bar sits at the top, under the brand. */
 @media (min-width:721px){body.has-appnav header.top .appnav{margin:10px 0 4px}}
