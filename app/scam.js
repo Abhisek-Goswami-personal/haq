@@ -60,13 +60,13 @@ async function init() {
   });
 }
 
-// Samples follow the chosen country: only that country's samples are offered.
+// Every sample is offered; the chosen country's samples come first.
 function fillExamples() {
   const code = $("country").value;
-  const list = pack.examples.filter((x) => !code || x.answers.country === code);
-  const sel = $("example");
-  sel.innerHTML = `<option value="">${esc(tr(list.length ? "Choose a sample…" : "No sample for this country yet."))}</option>` + list.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.label))}</option>`).join("");
-  sel.disabled = !list.length;
+  const list = [...pack.examples].sort((a, b) => (b.answers.country === code) - (a.answers.country === code));
+  const sel = $("example"), keep = sel.value;
+  sel.innerHTML = `<option value="">${esc(tr("Choose a sample…"))}</option>` + list.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.label))}</option>`).join("");
+  sel.value = keep;
 }
 
 // The device's own time zone, if the browser tells us.
