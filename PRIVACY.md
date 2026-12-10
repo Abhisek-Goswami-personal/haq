@@ -5,12 +5,12 @@ Haq: your right, your data. Last updated: 10 December 2026.
 ## Imprint
 
 - **Operator and person responsible for content:** Abhisek Goswami, an individual based in India.
-- **Contact:** use the help contact at https://abhisek-goswami.com/haq/kb/#help. An email address is also listed in the imprint at https://abhisek-goswami.com/legal/.
+- **Contact:** email help@haq.abhisek-goswami.com, or use the help contact at https://abhisek-goswami.com/haq/kb/#help. An email address is also listed in the imprint at https://abhisek-goswami.com/legal/.
 - **What Haq is:** a free, personal, non-commercial project. It is not a company, not a law firm and not a government service, and it is not affiliated with any employer, platform or authority it mentions. It shows legal information as per law, not legal advice.
 
 ## Who we are and how to contact us
 
-Haq is a free project maintained by Abhisek Goswami, an individual based in India. You can contact us about privacy through the help contact at https://abhisek-goswami.com/haq/kb/#help. Haq is a small project and has not appointed a data protection officer; the maintainer answers all privacy questions.
+Haq is a free project maintained by Abhisek Goswami, an individual based in India. You can contact us about privacy at help@haq.abhisek-goswami.com, or through the help contact at https://abhisek-goswami.com/haq/kb/#help. Email to that address is forwarded to the maintainer's own inbox by Cloudflare Email Routing. Haq is a small project and has not appointed a data protection officer; the maintainer answers all privacy questions.
 
 This notice follows India's Digital Personal Data Protection Act, 2023 (DPDP Act) and the Digital Personal Data Protection Rules, 2025, and also covers visitors from the EU under the GDPR.
 
@@ -39,7 +39,7 @@ Haq can help an adult report abuse of a child, and a young person can use it too
 - **Our hosting provider.** Haq is served by Cloudflare. Like any website host, Cloudflare receives your IP address and basic request details to deliver the pages and protect the site from attacks, under its own privacy policy (https://www.cloudflare.com/privacypolicy/). We do not receive these logs or use them to identify anyone.
 - **A translation server, only if you choose.** If you press "Translate the whole page", the text shown on the page is sent to the LibreTranslate server you pick. Anything you typed or a file you picked is left out, even where the page shows it back to you (for example in the summary or the SOS message), and so are drafts and files.
 - **People you choose to contact.** Complaints you send by email or paste into a portal go only to the recipient you choose, from your own email app or browser. This includes a scam report you paste into an official reporting site. In the SOS screen, calls and messages (with your location, if you shared it) open in your own phone, messaging or WhatsApp app, and go only to the person you choose when you press call or send. Haq never calls or messages anyone by itself.
-- **Requests you email, only if you send them.** They go from your own email app to the maintainer, and to no one else.
+- **Requests you email, only if you send them.** They go from your own email app to help@haq.abhisek-goswami.com, which forwards them to the maintainer, and to no one else.
 - **Feedback answers, only if you send them.** They are stored with Cloudflare, our hosting provider, and only the maintainer can read them. Quotes you allowed may be shown on Haq's pages and the maintainer's website.
 
 We do not sell or share personal data with anyone else.
