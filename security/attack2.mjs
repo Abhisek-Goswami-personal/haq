@@ -13,9 +13,10 @@ const ctxp = async () => { const c = await b.newContext(devices["iPhone 13"]); r
 // C. Poisoned rule packs (fingerprints updated), with and without CSP
 for (const port of [8804, 8805]) {
   const found = [];
-  for (const url of ["/report.html#example=uber-driver", "/report.html#example=zepto-partner", "/benefits.html#example=farmer", "/compliance.html", "/index.html"]) {
+  for (const url of ["/report.html#example=uber-driver", "/report.html#example=zepto-partner", "/benefits.html#example=farmer", "/compliance.html", "/index.html", "/scam.html#country=IN&type=phishing"]) {
     const p = await ctxp(); await p.goto(`http://127.0.0.1:${port}${url}`); await p.waitForTimeout(1300);
     if (url.startsWith("/report")) { await p.evaluate(() => { const g = document.getElementById("go"); if (g) { const c = document.getElementById("confirm"); c.checked = true; g.hidden = false; g.click(); } }); await p.waitForTimeout(800); }
+    if (url.startsWith("/scam")) { await p.evaluate(() => document.getElementById("go")?.click()); await p.waitForTimeout(600); }
     if (url.startsWith("/benefits")) { await p.evaluate(() => document.querySelector("#go,#eb-go,button.primary")?.click()); await p.waitForTimeout(600); }
     if (url.startsWith("/compliance")) { await p.evaluate(() => { const t = document.querySelector("textarea"); t.value = "We collect your name and email and share it with partners."; t.dispatchEvent(new Event("input", { bubbles: true })); document.querySelector("#check,#go,button.primary")?.click(); }); await p.waitForTimeout(600); }
     const r = await p.evaluate(() => ({ pwn: window.__pwn || null, els: [...document.querySelectorAll("#pwn1,#pwn2")].length, shown: document.body.innerText.includes('"><img src=x') }));

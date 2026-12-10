@@ -274,7 +274,7 @@ function complianceBody(i) {
   const box = $("how");
   if (box && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); init(); } }, { rootMargin: "300px" });
-    io.observe(box);
+    io.observe(box.previousElementSibling || box.parentElement); // hidden until init(), so watch its neighbour
   } else init();
 }
 

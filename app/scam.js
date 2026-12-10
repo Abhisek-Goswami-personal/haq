@@ -250,7 +250,7 @@ function wire(fields, a) {
 }
 
 $("go").addEventListener("click", render);
-$("edit-answers").addEventListener("click", () => { $("result").hidden = true; $("s1").scrollIntoView({ behavior: "smooth" }); });
+$("edit-answers").addEventListener("click", () => { $("result").hidden = true; $("s1").scrollIntoView({ behavior: "smooth" }); $("country").focus({ preventScroll: true }); });
 $("example").addEventListener("change", () => {
   const ex = pack?.examples.find((x) => x.id === $("example").value);
   if (!ex) return;
