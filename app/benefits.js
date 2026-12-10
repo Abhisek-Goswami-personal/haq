@@ -21,7 +21,7 @@ async function init() {
     pack = await loadPack("packs/benefits/india.json");
     addDictionary(pack.i18n);
   } catch (e) {
-    $("error").textContent = `${e.message} If you opened this file directly, run it from a local server (see the README).`;
+    $("error").textContent = "No internet right now. In danger, call 112. Lost money, call 1930.";
     $("error").hidden = false;
     return;
   }

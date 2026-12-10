@@ -100,8 +100,7 @@ async function watchForUpdate() {
       await r?.update().catch(() => {});
       const next = r?.waiting || r?.installing;
       if (!next) return location.reload();
-      navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
-      next.postMessage("skip");
+      navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true }); // the new build takes over by itself
     });
     later.addEventListener("click", () => bar.remove());
     document.body.append(bar);

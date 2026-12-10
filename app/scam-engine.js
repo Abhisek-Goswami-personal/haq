@@ -105,7 +105,7 @@ export function reportFields(pack, answers = {}, tr = (s) => s) {
   add("How they contacted me", (a.contact || []).map((id) => tr(nameOf(pack.contacts, id))).filter(Boolean).join(", "));
   add("In my own words", a.other_text);
   if (a.lost === "yes") {
-    add("Money lost", a.amount ? [a.amount, a.currency].filter(Boolean).join(" ") : tr("Yes"));
+    add("Money lost", Number(String(a.amount || "").replace(/,/g, "")) > 0 ? [a.amount, a.currency].filter(Boolean).join(" ") : tr("Yes")); // only a positive number
     add("How I paid", tr(nameOf(pack.payments, a.paid_by)));
     add("When I paid", whenText(a.paid_when, a.tz));
     add("Transaction reference", a.reference);

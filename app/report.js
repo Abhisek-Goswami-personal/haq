@@ -46,6 +46,7 @@ function keptNote() {
 
 // ---------- Setup ----------
 async function init() {
+  initSos(); // first, so SOS works before the packs arrive, or if the network drops
   try {
     // All packs download at the same time (one after another took seconds on a slow phone).
     // The app directory only adds suggestions; Report works without it.
@@ -58,7 +59,7 @@ async function init() {
     PLATFORM_IDS.forEach((id, i) => { platforms[id] = apps[i]; });
     dir = directory;
   } catch (e) {
-    return showError(`${e.message} If you opened this file directly, run it from a local server (see the README).`);
+    return showError(t("No internet right now. In danger, call 112. Lost money, call 1930."));
   }
 
   if (dir) {
@@ -147,7 +148,6 @@ async function init() {
     if (t.name === "q" && t.checked && URGENT[t.value]) showAlert(t.value);
   });
   $("alert-close").addEventListener("click", () => $("alert-dialog").close());
-  initSos();
   $("example").addEventListener("change", () => $("example").value && loadExample($("example").value));
   $("clear-all").addEventListener("click", () => { draft?.clear(); history.replaceState(null, "", location.pathname); location.reload(); });
   $("edit").addEventListener("click", () => { $("result").hidden = true; $("form").hidden = false; goTo(6); });
@@ -665,6 +665,8 @@ const URGENT = {
 URGENT.serious_injury = URGENT.injury;
 
 function showAlert(kind) {
+  // Once per case in a visit: restoring saved answers must not open it again on every page.
+  try { if (sessionStorage.getItem(`haq.alert.${kind}`)) return; sessionStorage.setItem(`haq.alert.${kind}`, "1"); } catch { /* storage blocked: show it */ }
   const u = URGENT[kind];
   $("alert-body").innerHTML = `<p class="alert-icon" aria-hidden="true">${icon(kind === "in_danger" ? "siren" : "ambulance")}</p>
     <h2 id="alert-title">${u.title}</h2><p>${u.text}</p>

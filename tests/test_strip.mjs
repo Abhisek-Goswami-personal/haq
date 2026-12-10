@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const pack = JSON.parse(readFileSync(new URL("../packs/scam/world.json", import.meta.url), "utf8"));
 const calls = JSON.stringify(Object.fromEntries(pack.countries.map((c) => [c.code, c.calls])));
 const src = readFileSync(new URL("../app/theme.js", import.meta.url), "utf8").replace("{/*__EMERGENCY__*/}", calls);
-const box = { window: {}, location: { pathname: "/scam" }, localStorage: { getItem: () => null }, sessionStorage: { getItem: () => null }, setTimeout() {},
+const box = { window: {}, MutationObserver: class { observe() {} disconnect() {} }, location: { pathname: "/scam" }, localStorage: { getItem: () => null }, sessionStorage: { getItem: () => null }, setTimeout() {},
   document: { documentElement: { setAttribute() {}, hasAttribute: () => true, classList: { add() {}, remove() {} } }, head: { appendChild() {} }, createElement: () => ({}), addEventListener() {} } };
 vm.runInNewContext(src, box);
 const strip = box.window.haqCalls;
