@@ -94,7 +94,9 @@ function rememberCountry() {
 
 // A first guess from the phone's language region (en-IN, de-DE…); the person can change it.
 function guessCountry() {
-  const region = (navigator.language || "").split("-")[1]?.toUpperCase();
+  // The phone's time zone first (an en-US phone in India is still in India), then its language region.
+  let zone = ""; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replace("Asia/Calcutta", "Asia/Kolkata"); } catch { /* none */ }
+  const region = pack.countries.find((c) => c.zones?.includes(zone))?.code || (navigator.language || "").split("-")[1]?.toUpperCase();
   if (region && pack.countries.some((c) => c.code === region)) $("country").value = region;
 }
 
@@ -275,6 +277,8 @@ document.addEventListener("haq:lang", () => {
   for (const o of $("country").options) { const c = pack.countries.find((x) => x.code === o.value); if (c) { try { o.textContent = names.of(c.code) || c.name; } catch { /* keep */ } } }
   for (const o of $("phone_cc").options) { const c = pack.countries.find((x) => x.code === o.value); if (c) { try { o.textContent = `${c.dial} ${names.of(c.code) || c.name}`; } catch { /* keep */ } } else o.textContent = tr("Another code"); }
   fillExamples();
+  sync(); // the red strip and hints follow the new language
+  $("ex-note").hidden = document.documentElement.lang === "en" || !$("example").value;
   if (!$("result").hidden) render();
 });
 addEventListener("hashchange", () => { if (pack) { const l = fromLink(pack, new URLSearchParams(location.hash.slice(1))); if (Object.keys(l).length) fill(l); } });

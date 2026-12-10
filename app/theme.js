@@ -48,7 +48,7 @@
       var n = String(list[i][0]), who = [];
       if (!/^[0-9]{2,6}$/.test(n)) continue;
       for (var j = 0; j < list[i][1].length; j++) if (w[list[i][1][j]]) who.push(w[list[i][1][j]]);
-      parts.push('<a href="tel:' + n + '">' + n + "</a> (" + who.join(", ") + ")");
+      parts.push('<span class="em-n"><a href="tel:' + n + '">' + n + "</a> (" + who.join(", ") + ")</span>");
     }
     if (!parts.length) return "";
     var last = parts.pop();
@@ -58,7 +58,7 @@
   function lang() { try { return localStorage.getItem("haq.lang") || "en"; } catch (e) { return "en"; } }
   var c = "";
   try { c = localStorage.getItem("haq.country") || ""; } catch (e) { /* storage blocked: India */ }
-  if (!CALLS[c] || /report\.html/.test(location.pathname)) c = "IN";
+  if (!CALLS[c] || /\/report(\.html)?$/.test(location.pathname)) c = "IN"; // Cloudflare serves /report too
   function draw(l) {
     var strip = document.querySelector(".emergency"), head = strip && strip.querySelector("strong"), sos = strip && strip.querySelector(".sos-link");
     if (head) strip.innerHTML = head.outerHTML + " " + calls(c, l) + (sos ? " " + sos.outerHTML : ""); // keeps the translated heading and SOS link
