@@ -20,9 +20,8 @@ self.addEventListener("install", (e) => {
       const { packs = [] } = await res.json();
       await c.addAll(packs.map((p) => new Request(`./${p.path}`, { cache: "reload" })));
     } catch { /* packs are cached on first use instead */ }
-  }));
+  }).then(() => self.skipWaiting())); // take over at once, so a fixed build reaches everyone
 });
-self.addEventListener("message", (e) => { if (e.data === "skip") self.skipWaiting(); });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
@@ -36,6 +35,9 @@ self.addEventListener("fetch", (e) => {
   const save = (res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return res; };
   const cached = () => caches.match(e.request, { ignoreSearch: true });
   // Only a page falls back to Home; a missing file stays missing, so it is never read as a web page.
-  e.respondWith(cached().then((hit) => hit || fetch(e.request).then(save))
-    .catch(() => (e.request.mode === "navigate" ? caches.match("./index.html") : Response.error())));
+  // The host redirects /page.html to /page; a page answered with a redirected response fails
+  // to load (ERR_FAILED), so it is handed over as a plain response.
+  const plain = (r) => (r && r.redirected ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers }) : r);
+  e.respondWith(cached().then((hit) => plain(hit) || fetch(e.request).then(save).then(plain))
+    .catch(() => (e.request.mode === "navigate" ? caches.match("./index.html").then(plain) : Response.error())));
 });
