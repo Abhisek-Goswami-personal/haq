@@ -2051,7 +2051,7 @@ footer a{display:inline-block;padding:10px 0}
 /* Red strip: keep it one calm line of text. Links stay their normal size; an invisible area around each makes it 44 px to tap. */
 .emergency a{position:relative}
 .emergency a.sos-link{display:inline-block;padding:3px 12px;margin:0 0 0 6px;line-height:1.35}
-.emergency a.sos-link::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px}
+.emergency a.sos-link::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px;transform:none;width:auto;height:auto;min-width:0;min-height:0} /* never over the 112 link */
 
 /* Stuck? tips (tips.js): a glowing ring on the real thing to tap, and a glass card with one line of help. */
 .tip-ring{position:fixed;z-index:9990;pointer-events:none;border-radius:16px;box-shadow:0 0 0 2px rgba(255,45,120,.95),0 0 0 7px rgba(255,45,120,.18);transition:left .35s var(--ease,ease),top .35s var(--ease,ease),width .35s,height .35s}

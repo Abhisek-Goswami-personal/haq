@@ -369,6 +369,7 @@ export default {
   "Continue": "Weiter",
   "Registered in": "Eingetragen in",
   "Registered in:": "Eingetragen in:",
+  "No internet right now. In danger, call 112. Lost money, call 1930.": "Gerade kein Internet. In Gefahr? Ruf 112 an. Geld verloren? Ruf 1930 an.",
   "Remove": "Entfernen",
   "Sample business": "Beispielunternehmen",
   "Back to my business": "Zurück zu meinem Unternehmen",

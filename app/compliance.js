@@ -54,7 +54,7 @@ $("run").addEventListener("click", async () => {
     $("step3").scrollIntoView({ behavior: "smooth", block: "start" });
     $("step3").focus({ preventScroll: true });
   } catch (e) {
-    showError(e.message + " If you opened this file directly, run it from a local server (see the README).");
+    showError("No internet right now. In danger, call 112. Lost money, call 1930.");
   }
   function showError(msg) { err.textContent = msg; err.hidden = false; }
 });
