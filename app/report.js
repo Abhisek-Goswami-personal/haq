@@ -233,10 +233,18 @@ function renderAppMatch() {
 }
 
 // Choosing a platform shows its rules, grievance officer and deadlines at once.
+const OTHER_APP = "Haq will show the general route. Look for the app's report option and its grievance officer for India.";
+const OTHER_APP_T = {
+  hi: { [OTHER_APP]: "Haq सामान्य रास्ता दिखाएगा। ऐप में रिपोर्ट करने का विकल्प और भारत के लिए उसके शिकायत अधिकारी को खोजें।" },
+  bn: { [OTHER_APP]: "Haq সাধারণ পথটি দেখাবে। অ্যাপে রিপোর্ট করার বিকল্প আর ভারতের জন্য তার অভিযোগ অফিসারকে খুঁজুন।" },
+  es: { [OTHER_APP]: "Haq mostrará la ruta general. Busca en la app la opción para denunciar y su responsable de quejas para la India." },
+  fr: { [OTHER_APP]: "Haq montrera le parcours général. Cherchez dans l'appli l'option de signalement et son responsable des réclamations pour l'Inde." },
+  de: { [OTHER_APP]: "Haq zeigt den allgemeinen Weg. Such in der App nach der Meldefunktion und nach ihrem Beschwerdebeauftragten für Indien." },
+};
 function renderPlatformCard(plat) {
   const id = platformId();
   if (!plat) {
-    $("platform-card").innerHTML = id === "other" ? `<p class="muted">Haq will show the general route. Look for the app's report option and its grievance officer for India.</p>` : "";
+    $("platform-card").innerHTML = id === "other" ? `<p class="muted">${esc(t(OTHER_APP, OTHER_APP_T))}</p>` : "";
     $("services-wrap").hidden = true;
     return;
   }

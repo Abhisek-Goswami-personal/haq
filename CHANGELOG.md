@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Report: the note shown for an app Haq doesn't know ("Haq will show the general route…") is now translated in all six languages.
+
 - **Links that open Haq ready to go, for apps and portals.** `#lang=hi` (or `?lang=hi`) opens any page in one of the six languages. Schemes can be filled in by link (`benefits.html#age=45&work=farmer&bank=yes`) or from a sentence (`#describe=…`); every value is checked and anything else is ignored. The person still checks and taps every step; nothing in a link is sent anywhere.
 - **Fixed:** `report.html#app=other&name=…` now fills in the name of an app Haq doesn't know.
 - **Breach clock engine:** counts nothing from a "found out" time in the future, for apps that use the engine directly.
