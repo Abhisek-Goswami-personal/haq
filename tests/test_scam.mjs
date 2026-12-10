@@ -2,7 +2,7 @@
 // piece of English on the page and in the pack has text in all five languages.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, whenText } from "../app/scam-engine.js";
+import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, whenText, lawsFor, typesFromText, isFuture, nowIn, phoneText } from "../app/scam-engine.js";
 import { SCAM_TEXT } from "../app/scam-i18n.js";
 
 const pack = JSON.parse(readFileSync(new URL("../packs/scam/world.json", import.meta.url), "utf8"));
@@ -47,8 +47,38 @@ assert.deepEqual(fromLink(pack, new URLSearchParams("country=gb&type=phishing"))
 assert.deepEqual(fromLink(pack, new URLSearchParams("country=<img>&type=nope")), {});
 assert.deepEqual(fromLink(pack, new URLSearchParams("country=other")), { country: "other" });
 
+// Laws: every country has at least one, the ones that fit come first, ticked ones go in the report
+for (const c of pack.countries) assert.ok((c.laws || []).length, `${c.code} has laws`);
+const phish = lawsFor(pack, { country: "IN", type: "phishing", contact: ["sms"], shared: ["otp"] });
+assert.ok(phish.suggested.some((l) => l.ref.includes("66C")), "OTP shared: IT Act 66C suggested");
+assert.ok(phish.suggested.some((l) => l.ref.includes("section 318")), "fraud always suggested");
+assert.ok(phish.others.some((l) => l.ref.includes("308")), "extortion is not suggested for a phishing text");
+const usLaws = lawsFor(pack, { country: "US", type: "extortion" });
+assert.ok(usLaws.suggested.some((l) => l.ref.includes("875")) && usLaws.note, "US extortion law and the state-law note");
+assert.ok(!lawsFor(pack, { country: "DE", type: "phishing" }).suggested.some((l) => /India|BNS/.test(l.ref)), "no Indian law for another country");
+// "Other": what the person wrote points to laws
+assert.deepEqual(typesFromText(pack, "They said they were police and I was under digital arrest"), ["impersonation-gov"]);
+assert.ok(typesFromText(pack, "उसने मुझे ब्लैकमेल किया").includes("extortion"), "Hindi words work");
+const other = lawsFor(pack, { country: "GB", type: "other", story: "He threatened to leak my photos unless I paid" });
+assert.ok(other.inferred.includes("extortion") && other.suggested.some((l) => l.ref.includes("blackmail")), "other: blackmail suggested from the story");
+assert.equal(lawsFor(pack, { country: "other" }).suggested.length, 0, "another country: no laws listed");
+const ticked = reportFields(pack, { country: "IN", laws: ["in-1", "in-6"] });
+assert.match(ticked.find((f) => f.label === "Laws that may apply").value, /318[\s\S]*66C/);
+// Dates can't be in the future, in the chosen time zone
+const at = new Date("2026-12-10T08:00:00Z"); // 13:30 in India
+assert.equal(nowIn("Asia/Kolkata", at), "2026-12-10T13:30");
+assert.ok(isFuture("2026-12-10T13:31", "Asia/Kolkata", at) && !isFuture("2026-12-10T13:30", "Asia/Kolkata", at), "future check uses the zone");
+assert.ok(!isFuture("2026-12-10T07:30", "Europe/London", at) && isFuture("2026-12-10T08:30", "Europe/London", at));
+assert.equal(whenText("2026-12-08T19:40", "Asia/Kolkata"), "2026-12-08 19:40 (Asia/Kolkata, UTC+05:30)");
+// The scammer's number gets the country code unless it has one
+assert.equal(phoneText("09876 543210", "+91"), "+91 9876 543210");
+assert.equal(phoneText("+44 7700 900000", "+91"), "+44 7700 900000");
+assert.equal(reportFields(pack, { country: "IN", lost: "yes", currency: "INR" }).find((f) => f.label === "Money lost").value, "Yes", "no amount: just Yes, not the currency alone");
+// Samples: every sample names its own country
+for (const x of pack.examples) assert.ok(pack.countries.some((c) => c.code === x.answers.country), `${x.id} has a country`);
+
 // Every English string has text in every language
-const need = new Set([pack.note, pack.general.name, ...Object.values(pack.notes), ...pack.examples.map((x) => x.label)]);
+const need = new Set([pack.note, pack.general.name, ...Object.values(pack.notes), ...Object.values(pack.law_kinds), ...pack.examples.map((x) => x.label)]);
 for (const k of ["types", "contacts", "payments", "shared", "evidence"]) for (const it of pack[k]) for (const f of ["name", "hint", "how"]) if (it[f]) need.add(it[f]);
 for (const r of [...pack.general.routes, ...pack.countries.flatMap((c) => c.routes)]) if (/^Your /.test(r.label)) need.add(r.label);
 const page = readFileSync(new URL("../app/scam.html", import.meta.url), "utf8");

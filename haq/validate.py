@@ -385,6 +385,31 @@ def validate_pack(pack: dict, name: str) -> list[str]:
             for u in c.get("sources", []):
                 if not URL.match(u):
                     errors.append(f"{name} {code}: source must use https: {u}")
+            if c.get("dial") is not None and not re.match(r"^\+[0-9]{1,4}$", c["dial"]):
+                errors.append(f"{name} {code}: dial must look like +91")
+            for z in c.get("zones", []):
+                if not re.match(r"^[A-Za-z]+/[A-Za-z_]+$", z):
+                    errors.append(f"{name} {code}: unknown time zone {z}")
+            # Laws: an official https source, a known kind, a unique id
+            law_ids = set()
+            for law in c.get("laws", []):
+                _need(law, ("id", "kind", "ref", "source"), f"{name} {code} law", errors)
+                if law.get("kind") not in pack.get("law_kinds", {}):
+                    errors.append(f"{name} {code}: unknown law kind {law.get('kind')}")
+                if not URL.match(law.get("source", "")):
+                    errors.append(f"{name} {code}: law {law.get('id')} needs an https source")
+                if law.get("id") in law_ids:
+                    errors.append(f"{name} {code}: duplicate law {law.get('id')}")
+                law_ids.add(law.get("id"))
+            if c.get("laws_note") and c["laws_note"] not in notes:
+                errors.append(f"{name} {code}: unknown laws_note {c['laws_note']}")
+        type_ids = {t.get("id") for t in pack.get("types", [])}
+        for kind in pack.get("law_rules", {}):
+            if kind not in pack.get("law_kinds", {}):
+                errors.append(f"{name}: law_rules has unknown kind {kind}")
+        for h in pack.get("text_hints", []):
+            if h.get("type") not in type_ids or not h.get("words"):
+                errors.append(f"{name}: text_hints entry needs a known type and words")
     else:
         errors.append(f"{name}: unknown module '{module}'")
     return errors

@@ -922,6 +922,7 @@ export default {
   "Apps and websites (India)": "Apps und Websites (Indien)",
   "Ask for full steps for this app": "Alle Schritte für diese App anfragen",
   "Dark mode": "Dunkelmodus",
+  "Country code": "Ländervorwahl",
   "On this page": "Auf dieser Seite",
   "yes": "ja",
   "no": "nein",

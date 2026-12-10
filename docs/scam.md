@@ -4,7 +4,10 @@ Report a scam anywhere. The person picks their country and the type of scam, ans
 
 1. **Do this first**: the steps that protect money and accounts, most urgent first (call the bank, block the card, remove a remote-access app, do not pay a "recovery" fee).
 2. **Where to report** in their country: the official portals, helplines and forwarding numbers, with urgent calls first when money was lost. "Another country" shows the general route: the bank, local police, the app or website, and econsumer.gov for scams across borders.
-3. **Your report, ready to copy**: every answer as its own field with a Copy button, the whole report as one block, a text download and print or save as PDF.
+3. **Laws that may apply** in their country: each law with what it covers in plain words and a link to the official text. Laws that fit the answers come first; the rest are under *More laws in this country*. The person ticks the ones that fit, and the ticked laws go into the report. For **Something else**, Haq reads what the person wrote under *What happened* (in any of the six languages) and suggests laws from that.
+4. **Your report, ready to copy**: every answer as its own field with a Copy button, the whole report as one block, a text download and print or save as PDF.
+
+Dates can't be in the future, checked in the time zone the person picks (the country's zones, the device's zone first). The scammer's number gets the country's calling code unless it already has one. Samples follow the chosen country.
 
 Official sites do not let other sites fill in their forms, so Haq does not pre-fill them. **Copy my report and open** copies the report and opens the official site; the person pastes it in.
 
@@ -12,7 +15,7 @@ Official sites do not let other sites fill in their forms, so Haq does not pre-f
 
 28 countries: India, United States, United Kingdom, Canada, Australia, New Zealand, Ireland, Germany, France, Spain, Italy, Netherlands, Belgium, Sweden, Singapore, Malaysia, Philippines, Indonesia, Thailand, Hong Kong, Taiwan, Japan, South Korea, United Arab Emirates, Nigeria, Brazil, Mexico and South Africa.
 
-Every route comes from the government or police body that runs it, and every country lists its sources. The pack is `packs/scam/world.json` (module `scam`), checked by `python -m haq.validate`.
+Every route comes from the government or police body that runs it, and every law links to the government's own law site; every country lists its sources. Where Haq could not confirm a section on an official site, it is left out and a note tells the person to ask the police which other laws apply. The pack is `packs/scam/world.json` (module `scam`), checked by `python -m haq.validate`.
 
 ## Privacy
 
@@ -20,4 +23,4 @@ Answers stay on the device, kept for the visit only so a reload does not lose th
 
 ## Adding a country
 
-Add an entry to `countries` with `code`, `name`, `emergency`, `routes` and `sources`. Each route has a `kind` (`online`, `call`, `sms`, `email`, `app`, `in-person`), a `label`, a `url`, `tel` or `email` as needed, and a `note` key from `notes`. Mark a route `urgent` when it can stop money. Add any new note text to `app/scam-i18n.js` in every language; `node tests/test_scam.mjs` fails until it is there.
+Add an entry to `countries` with `code`, `name`, `emergency`, `dial` (`+91`), `zones` (IANA names), `routes`, `laws` and `sources`. Each law has an `id`, a `kind` from `law_kinds`, the official `ref` (name and section, not translated) and an https `source` on the government's own law site; `law_rules` says which answers suggest each kind. Each route has a `kind` (`online`, `call`, `sms`, `email`, `app`, `in-person`), a `label`, a `url`, `tel` or `email` as needed, and a `note` key from `notes`. Mark a route `urgent` when it can stop money. Add any new note text to `app/scam-i18n.js` in every language; `node tests/test_scam.mjs` fails until it is there.

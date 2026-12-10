@@ -24,7 +24,7 @@
 <link rel="canonical" href="https://haq.abhisek-goswami.com/scam">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Haq", "item": "https://haq.abhisek-goswami.com/"}, {"@type": "ListItem", "position": 2, "name": "Scam", "item": "https://haq.abhisek-goswami.com/scam"}]}</script>
-<script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Haq send my report anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything stays on this device. Haq prepares the text; you copy it into the official form or read it out on the phone yourself."}}, {"@type": "Question", "name": "Can Haq fill in the official form for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Official sites don't let other sites fill in their forms. Haq gives each answer its own Copy button so you can paste it into the matching box."}}, {"@type": "Question", "name": "I lost money. What should I do first?", "acceptedAnswer": {"@type": "Answer", "text": "Call your bank or payment app at once, on the number on your card or in its official app, and ask them to stop the payment. Then report it. The sooner you act, the better the chance to stop the money."}}, {"@type": "Question", "name": "My country is not in the list. What can I do?", "acceptedAnswer": {"@type": "Answer", "text": "Choose “Another country”. Haq shows the general route: your bank, your local police, the app or website where it happened, and econsumer.gov for scams across borders. Ask for your country on the roadmap."}}]}</script>
+<script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I get my money back?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes, if you act fast. Call your bank or payment app at once: they can sometimes stop or recall a payment before it leaves the scammer’s account. The longer you wait, the harder it gets."}}, {"@type": "Question", "name": "Someone says they are the police and I must pay or stay on a video call. Is that real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real police and government offices don’t arrest people over a video call, keep you on the line, or ask for money, gift cards or crypto to settle a case. Hang up and call the official number yourself."}}, {"@type": "Question", "name": "Someone offers to recover my money for a fee. Should I pay?", "acceptedAnswer": {"@type": "Answer", "text": "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it."}}, {"@type": "Question", "name": "It happened a while ago. Is it too late to report?", "acceptedAnswer": {"@type": "Answer", "text": "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records."}}]}</script>
 </head>
 <body>
 <header class="top">
@@ -52,6 +52,8 @@
     <div class="grid">
       <label>Your country<select id="country"><option value="">Choose your country…</option></select></label>
       <label>When it happened<input id="when" type="datetime-local"></label>
+      <label>Time zone<select id="tz"></select></label>
+      <p class="hint wide warn-text" id="when-err" role="alert" hidden>The date and time can’t be in the future.</p>
       <label class="wide">Type of scam<select id="type"><option value="">Choose the type of scam…</option></select></label>
       <p class="hint wide" id="type-hint" aria-live="polite"></p>
       <fieldset class="wide"><legend>How did they contact you?</legend><div class="chips" id="contacts"></div></fieldset>
@@ -83,7 +85,7 @@
     <p class="muted">Add what you have. Leave the rest empty.</p>
     <div class="grid">
       <label>Name they used<input id="name" autocomplete="off"></label>
-      <label>Their phone number<input id="phone" type="tel" autocomplete="off"></label>
+      <label>Their phone number<span class="phone-row"><select id="phone_cc" aria-label="Country code"></select><input id="phone" type="tel" autocomplete="off"></span></label>
       <label>Their email<input id="email" type="email" autocomplete="off"></label>
       <label>Website or link<input id="link" type="url" autocomplete="off"></label>
       <label class="wide">Their profile or username<input id="profile" autocomplete="off"></label>
@@ -117,10 +119,10 @@
 
   <section class="faq tab-faq" aria-labelledby="tfaq-h">
     <h2 class="section-h" id="tfaq-h" data-i18n="tabfaq.title">Questions about this page</h2>
-    <details class="faq-q"><summary>Does Haq send my report anywhere?</summary><p>No. Everything stays on this device. Haq prepares the text; you copy it into the official form or read it out on the phone yourself.</p></details>
-    <details class="faq-q"><summary>Can Haq fill in the official form for me?</summary><p>No. Official sites don't let other sites fill in their forms. Haq gives each answer its own Copy button so you can paste it into the matching box.</p></details>
-    <details class="faq-q"><summary>I lost money. What should I do first?</summary><p>Call your bank or payment app at once, on the number on your card or in its official app, and ask them to stop the payment. Then report it. The sooner you act, the better the chance to stop the money.</p></details>
-    <details class="faq-q"><summary>My country is not in the list. What can I do?</summary><p>Choose “Another country”. Haq shows the general route: your bank, your local police, the app or website where it happened, and econsumer.gov for scams across borders. Ask for your country on the roadmap.</p></details>
+    <details class="faq-q"><summary>Can I get my money back?</summary><p>Sometimes, if you act fast. Call your bank or payment app at once: they can sometimes stop or recall a payment before it leaves the scammer’s account. The longer you wait, the harder it gets.</p></details>
+    <details class="faq-q"><summary>Someone says they are the police and I must pay or stay on a video call. Is that real?</summary><p>No. Real police and government offices don’t arrest people over a video call, keep you on the line, or ask for money, gift cards or crypto to settle a case. Hang up and call the official number yourself.</p></details>
+    <details class="faq-q"><summary>Someone offers to recover my money for a fee. Should I pay?</summary><p>No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.</p></details>
+    <details class="faq-q"><summary>It happened a while ago. Is it too late to report?</summary><p>It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.</p></details>
     <p class="faq-more"><a href="https://abhisek-goswami.com/haq/guide/scam/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.docs">Read the full documentation</a><span class="sep" aria-hidden="true"> · </span><a href="https://abhisek-goswami.com/haq/troubleshooting/" target="_blank" rel="noopener noreferrer" data-i18n="faq.more.tips">More troubleshooting tips</a></p>
   </section>
 </main>

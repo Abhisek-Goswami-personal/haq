@@ -1,5 +1,5 @@
 // Haq Scam page. Answers stay on this device for this visit only; nothing is sent.
-import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink } from "./scam-engine.js";
+import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, lawsFor, nowIn, isFuture, zoneOffset } from "./scam-engine.js";
 import { icon } from "./icons.js";
 import { keepDraft } from "./draft.js";
 import { loadPack } from "./common.js";
@@ -40,7 +40,8 @@ async function init() {
   $("contacts").innerHTML = pack.contacts.map((x) => checkbox("contact", x)).join("");
   $("shared").innerHTML = pack.shared.map((x) => checkbox("shared", x)).join("");
   $("evidence").innerHTML = `<ul class="proof-list">${pack.evidence.map((x) => `<li><label class="chk"><input type="checkbox" name="evidence" value="${esc(x.id)}"> <span><b>${esc(tr(x.name))}</b><small>${esc(tr(x.how))}</small></span></label></li>`).join("")}</ul>`;
-  $("example").insertAdjacentHTML("beforeend", pack.examples.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.label))}</option>`).join(""));
+  $("phone_cc").innerHTML = countries.map((c) => `<option value="${c.code}">${esc(c.dial)} ${esc(local(c))}</option>`).join("") + `<option value="">${esc(tr("Another code"))}</option>`;
+  fillExamples();
   $("pack-review").textContent = reviewLabel(pack);
 
   draft = keepDraft(main, "haq.scam");
@@ -48,9 +49,40 @@ async function init() {
   if (Object.keys(linked).length) fill(linked);
   else draft.restore();
   if (!$("country").value) guessCountry();
+  countryChanged(true);
   sync();
   main.addEventListener("input", () => { sync(); draft.save(); });
-  main.addEventListener("change", () => { sync(); draft.save(); });
+  main.addEventListener("change", (e) => {
+    if (e.target.id === "country") countryChanged(false);
+    if (e.target.id === "phone_cc") $("phone_cc").dataset.touched = "1";
+    if (e.target.name === "law") updateReport();
+    sync(); draft.save();
+  });
+}
+
+// Samples follow the chosen country: only that country's samples are offered.
+function fillExamples() {
+  const code = $("country").value;
+  const list = pack.examples.filter((x) => !code || x.answers.country === code);
+  const sel = $("example");
+  sel.innerHTML = `<option value="">${esc(tr(list.length ? "Choose a sample…" : "No sample for this country yet."))}</option>` + list.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.label))}</option>`).join("");
+  sel.disabled = !list.length;
+}
+
+// The device's own time zone, if the browser tells us.
+const deviceZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } };
+
+// A new country: its time zones and its calling code (unless the person picked a code).
+function countryChanged(first) {
+  const v = $("country").value;
+  const c = v && v !== "other" ? countryFor(pack, v) : null;
+  const dz = deviceZone();
+  const zones = c ? c.zones : [...new Set([dz, "UTC"].filter(Boolean))];
+  const keep = $("tz").value;
+  $("tz").innerHTML = zones.map((z) => `<option value="${esc(z)}">${esc(z.replace(/_/g, " "))} (${esc(zoneOffset(z))})</option>`).join("");
+  $("tz").value = zones.includes(keep) && first ? keep : zones.includes(dz) ? dz : zones[0];
+  if (c && (!$("phone_cc").dataset.touched || !first)) { $("phone_cc").value = c.code; delete $("phone_cc").dataset.touched; }
+  fillExamples();
 }
 
 // A first guess from the phone's language region (en-IN, de-DE…); the person can change it.
@@ -66,6 +98,10 @@ function sync() {
   $("type-hint").textContent = type ? tr(type.hint) : "";
   const c = $("country").value && $("country").value !== "other" ? countryFor(pack, $("country").value) : null;
   if (c && !$("currency").value && c.currency) $("currency").placeholder = c.currency;
+  const now = nowIn($("tz").value);
+  for (const id of ["when", "paid_when"]) if (now) $(id).max = now;
+  $("when-err").hidden = !(isFuture($("when").value, $("tz").value) || isFuture($("paid_when").value, $("tz").value));
+  $("type-hint").textContent = type ? tr(type.id === "other" ? "Describe what happened in your own words below, and Haq suggests laws that may fit." : type.hint) : "";
   const strip = $("em-strip");
   strip.hidden = !c;
   if (c) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${esc(tr("Call"))} <a href="${telHref(c.emergency)}">${esc(c.emergency)}</a>.`;
@@ -76,7 +112,7 @@ const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]:ch
 function read() {
   const v = (id) => $(id).value.trim();
   return {
-    country: v("country"), type: v("type"), when: v("when"), contact: picked("contact"),
+    country: v("country"), type: v("type"), when: v("when"), tz: v("tz"), contact: picked("contact"), phone_cc: $("phone_cc").value ? countryFor(pack, $("phone_cc").value).dial || "" : "", laws: picked("law"),
     lost: document.querySelector('input[name="lost"]:checked')?.value || "",
     amount: v("amount"), currency: v("currency") || (v("country") && v("country") !== "other" ? countryFor(pack, v("country")).currency : "") || "", paid_by: v("paid_by"), paid_when: v("paid_when"), reference: v("reference"), account: v("account"),
     countryLabel: $("country").value ? $("country").selectedOptions[0]?.textContent || "" : "",
@@ -96,6 +132,38 @@ function fill(a) {
   sync();
 }
 
+function lawItem(l, ticked) {
+  return `<li><label class="chk"><input type="checkbox" name="law" value="${esc(l.id)}"${ticked.has(l.id) ? " checked" : ""}> <span><b>${esc(l.ref)}</b><small>${esc(tr(l.kindText))}</small><a href="${esc(l.source)}" target="_blank" rel="noopener noreferrer">${esc(tr("Official source"))}</a></span></label></li>`;
+}
+
+// Laws that may apply: the ones that fit the answers, then the rest of the country's laws.
+function lawsHtml(a) {
+  const c = countryFor(pack, a.country);
+  if (c.general || !(c.laws || []).length) return `<section class="card"><h3>${esc(tr("Laws that may apply"))}</h3><p class="muted">${esc(tr("Haq doesn’t list this country’s laws yet. Ask the police which laws apply."))}</p></section>`;
+  const { suggested, others, inferred, note } = lawsFor(pack, a);
+  const ticked = new Set(a.laws || []);
+  const seen = inferred.map((id) => tr(pack.types.find((x) => x.id === id)?.name || "")).filter(Boolean);
+  return `<section class="card" id="laws-card"><h3>${esc(tr("Laws that may apply"))}</h3>
+    <p class="muted">${esc(tr("Read each law, then tick the ones that fit what happened. Your report lists the ones you tick."))}</p>
+    ${seen.length ? `<p class="hint">${esc(tr("From what you wrote, this sounds like:"))} <b>${esc(seen.join(", "))}</b></p>` : ""}
+    <ul class="law-list">${suggested.map((l) => lawItem(l, ticked)).join("")}</ul>
+    ${others.length ? `<details class="laws-more"><summary>${esc(tr("More laws in this country"))}</summary><ul class="law-list">${others.map((l) => lawItem(l, ticked)).join("")}</ul></details>` : ""}
+    ${note ? `<p class="muted small">${esc(tr(note))}</p>` : ""}
+    <p class="muted small">${esc(tr("This is legal information, not legal advice. The police, the prosecutor or a lawyer decides which laws apply."))}</p>
+  </section>`;
+}
+
+const rowsHtml = (fields) => fields.map((f, i) => `<div class="kv"><dt>${esc(f.label)}</dt><dd><span class="kv-v">${esc(f.value)}</span><button type="button" class="btn ghost small" data-copy="${i}">${icon("copy")} ${esc(tr("Copy"))}</button></dd></div>`).join("");
+
+// A law ticked or unticked: the report fields change, nothing else moves.
+function updateReport() {
+  if ($("result").hidden) return;
+  const a = read();
+  current = { a, fields: reportFields(pack, a, tr) };
+  const dl = $("out").querySelector(".kvs");
+  if (dl) dl.innerHTML = rowsHtml(current.fields);
+}
+
 function routeHtml(r) {
   const note = r.noteText ? `<p class="muted">${esc(tr(r.noteText))}</p>` : "";
   let action = "";
@@ -110,13 +178,14 @@ function routeHtml(r) {
 function render() {
   const a = read();
   if (!a.country) { $("error").textContent = tr("Choose your country first, or “Another country”."); $("error").hidden = false; $("country").focus(); return; }
+  if (isFuture(a.when, a.tz) || isFuture(a.paid_when, a.tz)) { $("error").textContent = tr("The date and time can’t be in the future."); $("error").hidden = false; $("when").focus(); return; }
   $("error").hidden = true;
   const c = countryFor(pack, a.country);
   const where = c.general ? tr("Where to report") : `${tr("Where to report in")} ${new Intl.DisplayNames([currentLang(), "en"], { type: "region" }).of(c.code) || c.name}`;
   const steps = firstSteps(pack, a).map((s) => `<li>${esc(tr(s.text))}</li>`).join("");
   const routes = routesFor(pack, a.country, a).map(routeHtml).join("");
   const fields = reportFields(pack, a, tr);
-  const rows = fields.map((f, i) => `<div class="kv"><dt>${esc(f.label)}</dt><dd><span class="kv-v">${esc(f.value)}</span><button type="button" class="btn ghost small" data-copy="${i}">${icon("copy")} ${esc(tr("Copy"))}</button></dd></div>`).join("");
+  const rows = rowsHtml(fields);
   const sources = (c.sources || []).map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(new URL(u).hostname)}</a></li>`).join("");
   $("out").innerHTML = `
     <section class="card"><h3>${esc(tr("Do this first"))}</h3><ol class="steps">${steps}</ol></section>
@@ -124,6 +193,7 @@ function render() {
       <p class="muted">${esc(tr("Also report the account or ad on the app or website where it happened. Most apps have a Report button on the profile, message or post."))}</p>
       ${c.general ? "" : `<p class="muted">${esc(tr("Scammer in another country? You can also report at"))} <a href="https://www.econsumer.gov/" target="_blank" rel="noopener noreferrer">econsumer.gov</a>.</p>`}
     </section>
+    ${lawsHtml(a)}
     <section class="card" id="report-card"><h3>${esc(tr("Your report, ready to copy"))}</h3>
       <p class="muted">${esc(tr("Official sites don't let other sites fill in their forms. Copy each answer into the matching box, or copy it all into the description."))}</p>
       ${rows ? `<dl class="kvs">${rows}</dl>` : `<p>${esc(tr("Add a few answers above to build your report."))}</p>`}
@@ -146,9 +216,13 @@ async function copy(text) {
   $("copied").textContent = tr("Copied. Paste it into the official form.");
 }
 
+let current = { a: {}, fields: [] };
+// One listener for the copy buttons, so rows rebuilt after a law tick still work.
+$("out").addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copy(current.fields[Number(b.dataset.copy)]?.value || ""); });
+
 function wire(fields, a) {
-  const text = () => reportText(pack, a, tr);
-  $("out").querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copy(fields[Number(b.dataset.copy)].value)));
+  current = { a, fields };
+  const text = () => reportText(pack, current.a, tr);
   $("out").querySelectorAll("[data-copyopen]").forEach((b) => b.addEventListener("click", async () => { await copy(text()); window.open(b.dataset.copyopen, "_blank", "noopener,noreferrer"); }));
   $("copy-all").addEventListener("click", () => copy(text()));
   $("dl-txt").addEventListener("click", () => {
@@ -170,6 +244,7 @@ $("example").addEventListener("change", () => {
   const ex = pack?.examples.find((x) => x.id === $("example").value);
   if (!ex) return;
   fill(ex.answers);
+  countryChanged(false);
   draft.save();
   render();
 });
@@ -179,12 +254,15 @@ $("clear-all").addEventListener("click", () => {
   $("example").value = "";
   $("result").hidden = true;
   guessCountry();
+  countryChanged(false);
   sync();
 });
 document.addEventListener("haq:lang", () => {
   if (!pack) return;
   const names = new Intl.DisplayNames([currentLang(), "en"], { type: "region" });
   for (const o of $("country").options) { const c = pack.countries.find((x) => x.code === o.value); if (c) { try { o.textContent = names.of(c.code) || c.name; } catch { /* keep */ } } }
+  for (const o of $("phone_cc").options) { const c = pack.countries.find((x) => x.code === o.value); if (c) { try { o.textContent = `${c.dial} ${names.of(c.code) || c.name}`; } catch { /* keep */ } } else o.textContent = tr("Another code"); }
+  fillExamples();
   if (!$("result").hidden) render();
 });
 addEventListener("hashchange", () => { if (pack) { const l = fromLink(pack, new URLSearchParams(location.hash.slice(1))); if (Object.keys(l).length) fill(l); } });
