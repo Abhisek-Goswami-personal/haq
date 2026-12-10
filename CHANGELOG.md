@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Opens in a moment after the first visit.** The app now opens from your phone and updates in the background, so a weak connection no longer holds it up (about 10 s down to under half a second in our slow-network test).
+- **Opens in a moment after the first visit.** The app now opens from the copy saved on your phone and updates in the background, so a weak connection no longer holds it up. In our slow-network test a repeat open went from about 10 s to under half a second. **Update now** switches to the new version straight away.
 - **Red strip: who each number reaches.** It shows each number with whom it reaches, for example "110 (police) or 112 (ambulance, fire)" in Germany, checked against each government's own pages, in your language's natural word order ("… पर कॉल करें।"). Indonesia now shows 110 for the police, because 112 works only in some cities.
 - **Scam samples:** in other languages, a note says the sample scam message stays in English, as real ones often are.
 - **Scam and Home: smoother on phones.** The "Type of scam" box no longer runs off small screens, the urgent card is easier to read in dark mode, the phone number box is named for screen readers, buttons have centred text, headings no longer hide under the title bar after a jump, choices are easier to tap, and "How it works" shows on Home again.

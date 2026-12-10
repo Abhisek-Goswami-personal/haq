@@ -1,8 +1,7 @@
-// Haq service worker: makes the app open from the phone after the first visit.
-// Each build has its own cache, so the app files in it always match each other. They are
-// served from the phone at once; a new build installs in the background and is used from
-// the next open. Only the pack list (manifest.json) is asked from the network first, with
-// a 3-second limit, so a weak connection never holds the app up.
+// Haq service worker: the app opens from the copy saved on the phone after the first visit.
+// Each build has its own cache, so its pages, code, pack list and packs always match. A new
+// build installs in the background and takes over when the person taps "Update now" or next
+// opens Haq after closing it. The update check (no-store) always asks the network.
 const CACHE = "haq-__BUILD_ID__";
 const SHELL = [
   "./", "./index.html", "./report.html", "./compliance.html", "./style.css",
@@ -14,15 +13,16 @@ const SHELL = [
 self.addEventListener("install", (e) => {
   // App files plus every rule pack listed in the manifest, so all modules work offline.
   e.waitUntil(caches.open(CACHE).then(async (c) => {
-    await c.addAll(SHELL);
+    await c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })));
     try {
-      const res = await fetch("./manifest.json");
+      const res = await fetch("./manifest.json", { cache: "no-store" });
       await c.put("./manifest.json", res.clone());
       const { packs = [] } = await res.json();
-      await c.addAll(packs.map((p) => `./${p.path}`));
+      await c.addAll(packs.map((p) => new Request(`./${p.path}`, { cache: "reload" })));
     } catch { /* packs are cached on first use instead */ }
-  }).then(() => self.skipWaiting()));
+  }));
 });
+self.addEventListener("message", (e) => { if (e.data === "skip") self.skipWaiting(); });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
@@ -32,14 +32,9 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (e.request.method !== "GET" || url.origin !== location.origin || e.request.cache === "no-store") return;
   const save = (res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return res; };
   const cached = () => caches.match(e.request, { ignoreSearch: true });
-  if (url.pathname.endsWith("/manifest.json")) {
-    const late = new Promise((ok) => setTimeout(ok, 3000)).then(cached);
-    e.respondWith(Promise.race([fetch(e.request).then(save), late.then((hit) => hit || fetch(e.request))]).catch(cached));
-    return;
-  }
   // Only a page falls back to Home; a missing file stays missing, so it is never read as a web page.
   e.respondWith(cached().then((hit) => hit || fetch(e.request).then(save))
     .catch(() => (e.request.mode === "navigate" ? caches.match("./index.html") : Response.error())));

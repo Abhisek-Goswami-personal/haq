@@ -36,10 +36,10 @@
   var W = {
     en: { police: "police", ambulance: "ambulance", fire: "fire", women: "women's helpline", children: "child helpline", or: "or", say: "Call {}." },
     hi: { police: "पुलिस", ambulance: "एम्बुलेंस", fire: "फ़ायर ब्रिगेड", women: "महिला हेल्पलाइन", children: "चाइल्ड हेल्पलाइन", or: "या", say: "{} पर कॉल करें।" },
-    bn: { police: "পুলিশ", ambulance: "অ্যাম্বুলেন্স", fire: "দমকল", women: "মহিলা হেল্পলাইন", children: "শিশু হেল্পলাইন", or: "অথবা", say: "ফোন করুন: {}।" },
-    es: { police: "policía", ambulance: "ambulancia", fire: "bomberos", women: "línea para mujeres", children: "línea para niños", or: "o", say: "Llama al {}." },
-    fr: { police: "police", ambulance: "ambulance", fire: "pompiers", women: "ligne pour les femmes", children: "ligne pour les enfants", or: "ou", say: "Appelez le {}." },
-    de: { police: "Polizei", ambulance: "Rettungsdienst", fire: "Feuerwehr", women: "Frauen-Hotline", children: "Kinder-Hotline", or: "oder", say: "Ruf {} an." }
+    bn: { police: "পুলিশ", ambulance: "অ্যাম্বুলেন্স", fire: "দমকল", women: "মহিলা হেল্পলাইন", children: "শিশু হেল্পলাইন", or: "বা", say: "{} নম্বরে ফোন করুন।" },
+    es: { police: "policía", ambulance: "ambulancia", fire: "bomberos", women: "línea de ayuda a la mujer", children: "línea de ayuda infantil", or: "o al", say: "Llama al {}." },
+    fr: { police: "police", ambulance: "ambulance", fire: "pompiers", women: "ligne d’aide aux femmes", children: "ligne d’aide à l’enfance", or: "ou le", say: "Appelez le {}." },
+    de: { police: "Polizei", ambulance: "Rettungsdienst", fire: "Feuerwehr", women: "Hilfetelefon für Frauen", children: "Kindernotruf", or: "oder", say: "Ruf {} an." }
   };
   // "112 (police, ambulance, fire)" or "110 (police) or 112 (ambulance, fire)", safe HTML.
   function calls(code, lang) {
@@ -50,6 +50,7 @@
       for (var j = 0; j < list[i][1].length; j++) if (w[list[i][1][j]]) who.push(w[list[i][1][j]]);
       parts.push('<a href="tel:' + n + '">' + n + "</a> (" + who.join(", ") + ")");
     }
+    if (!parts.length) return "";
     var last = parts.pop();
     return w.say.replace("{}", parts.length ? parts.join(", ") + " " + w.or + " " + last : last);
   }

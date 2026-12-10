@@ -280,7 +280,7 @@ export const SCAM_TEXT = {
   "Try a sample scam": "একটি নমুনা প্রতারণা দেখুন",
   "See a filled-in report in one tap": "এক ট্যাপে ভরা রিপোর্ট দেখুন",
   "Choose a sample…": "একটি নমুনা বেছে নিন…",
-  "Sample scam messages stay in English, as real ones often are.": "নমুনার প্রতারণার মেসেজ ইংরেজিতেই থাকে, কারণ আসল মেসেজও প্রায়ই ইংরেজিতে আসে।",
+  "Sample scam messages stay in English, as real ones often are.": "নমুনা প্রতারণার মেসেজগুলো ইংরেজিতেই থাকে, কারণ আসল মেসেজও প্রায়ই ইংরেজিতে আসে।",
   "What happened": "কী হয়েছে",
   "Your country": "আপনার দেশ",
   "Choose your country…": "আপনার দেশ বেছে নিন…",
