@@ -341,6 +341,50 @@ def validate_pack(pack: dict, name: str) -> list[str]:
         for u in pack.get("checklist_sources", []):
             if not URL.match(u):
                 errors.append(f"{name}: checklist source must use https: {u}")
+    elif module == "scam":
+        # Scam reports: every country route names an official https source,
+        # a known kind, and a note that exists. Haq never sends anything itself.
+        _need(pack, ("notes", "types", "contacts", "payments", "shared", "evidence", "general", "countries"), name, errors)
+        notes = pack.get("notes", {})
+        kinds = {"online", "call", "sms", "email", "app", "in-person"}
+        def check_routes(routes, where):
+            if not routes:
+                errors.append(f"{where}: needs at least one route")
+            for r in routes:
+                _need(r, ("kind", "label", "note"), where, errors)
+                if r.get("kind") not in kinds:
+                    errors.append(f"{where}: unknown route kind {r.get('kind')}")
+                if r.get("note") not in notes:
+                    errors.append(f"{where}: unknown note {r.get('note')}")
+                if r.get("kind") in {"online", "app"} and not URL.match(r.get("url", "")):
+                    errors.append(f"{where}: {r.get('label')} needs an https url")
+                if r.get("url") and not URL.match(r["url"]):
+                    errors.append(f"{where}: url must use https: {r['url']}")
+                if r.get("kind") in {"call", "sms"} and not re.match(r"^[+#]?[0-9]{3,15}$", r.get("tel", "")):
+                    errors.append(f"{where}: {r.get('label')} needs a phone number")
+                if r.get("kind") == "email" and not EMAIL.match(r.get("email", "")):
+                    errors.append(f"{where}: {r.get('label')} needs an email address")
+        for key in ("types", "contacts", "payments", "shared", "evidence"):
+            seen = set()
+            for it in pack.get(key, []):
+                _need(it, ("id", "name"), f"{name} {key}", errors)
+                if it.get("id") in seen:
+                    errors.append(f"{name} {key}: duplicate {it.get('id')}")
+                seen.add(it.get("id"))
+        check_routes(pack.get("general", {}).get("routes", []), f"{name} general")
+        codes = set()
+        for c in pack.get("countries", []):
+            code = c.get("code", "?")
+            _need(c, ("code", "name", "emergency", "routes", "sources"), f"{name} {code}", errors)
+            if not re.match(r"^[A-Z]{2}$", code):
+                errors.append(f"{name} {code}: code must be two capital letters")
+            if code in codes:
+                errors.append(f"{name}: duplicate country {code}")
+            codes.add(code)
+            check_routes(c.get("routes", []), f"{name} {code}")
+            for u in c.get("sources", []):
+                if not URL.match(u):
+                    errors.append(f"{name} {code}: source must use https: {u}")
     else:
         errors.append(f"{name}: unknown module '{module}'")
     return errors

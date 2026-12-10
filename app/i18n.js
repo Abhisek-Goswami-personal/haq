@@ -297,6 +297,13 @@ const STRINGS = {
     "search.home": "क्या हुआ? Haq में खोजें…",
     "nav.home": "होम",
     "nav.report": "शिकायत",
+    "nav.scam": "ठगी",
+    "home.scam.title": "मुझे ठगी की रिपोर्ट करनी है",
+    "paths.short.scam": "पहले क्या करें, कहाँ रिपोर्ट करें, कॉपी के लिए तैयार रिपोर्ट",
+    "paths.scam.when": "किसी ने आपको ठगा या ठगने की कोशिश की: नकली मैसेज, कॉल, वेबसाइट, निवेश, नौकरी या दुकान, दुनिया में कहीं भी।",
+    "paths.scam.get": "पैसे बचाने के पहले कदम, आपके देश में रिपोर्ट की आधिकारिक जगह, और कॉपी के लिए तैयार आपकी रिपोर्ट।",
+    "home.scam.go": "ठगी की रिपोर्ट करें",
+    "tag.scam": "ठगी · पूरी दुनिया",
     "nav.schemes": "योजनाएँ",
     "nav.check": "जाँच",
     "nav.forum": "समुदाय",
@@ -633,6 +640,13 @@ const STRINGS = {
     "search.home": "কী হয়েছে? Haq-এ খুঁজুন…",
     "nav.home": "হোম",
     "nav.report": "অভিযোগ",
+    "nav.scam": "প্রতারণা",
+    "home.scam.title": "আমি প্রতারণার রিপোর্ট করতে চাই",
+    "paths.short.scam": "আগে কী করবেন, কোথায় রিপোর্ট করবেন, কপির জন্য তৈরি রিপোর্ট",
+    "paths.scam.when": "কেউ আপনাকে ঠকিয়েছে বা ঠকানোর চেষ্টা করেছে: ভুয়া মেসেজ, কল, ওয়েবসাইট, বিনিয়োগ, চাকরি বা দোকান, পৃথিবীর যেকোনো জায়গায়।",
+    "paths.scam.get": "টাকা বাঁচানোর প্রথম ধাপ, আপনার দেশে রিপোর্টের সরকারি জায়গা, আর কপির জন্য তৈরি আপনার রিপোর্ট।",
+    "home.scam.go": "প্রতারণার রিপোর্ট করুন",
+    "tag.scam": "প্রতারণা · সারা বিশ্ব",
     "nav.schemes": "প্রকল্প",
     "nav.check": "যাচাই",
     "nav.forum": "কমিউনিটি",
@@ -777,6 +791,8 @@ const NAMED = [
 // Other dictionaries (for example a rule pack's own Hindi and Bengali) can join the lookup.
 const EXTRA = [];
 export function addDictionary(dict) { if (dict && !EXTRA.includes(dict)) EXTRA.push(dict); }
+// Translate the page again, for a page whose own dictionary arrives after the first pass.
+export function refreshPage() { if (typeof document !== "undefined" && document.body) applyBuiltIn(currentLang()); }
 const GRIEV = /^Grievance officer: (.*) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/;
 const GRIEV_T = { es: "Responsable de quejas: $1 · Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $2)", fr: "Responsable des réclamations : $1 · Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $2)", de: "Beschwerdebeauftragter: $1 · Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $2)", hi: "शिकायत अधिकारी: $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2)", bn: "অভিযোগ অফিসার: $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2)" };
 function lookup(en, lang) {

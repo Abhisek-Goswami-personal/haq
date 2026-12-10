@@ -38,12 +38,15 @@ Add these to the end of a link (after `#`, joined with `&`). Anything Haq doesn'
 | Start a report about an app Haq doesn't know | `app=other&name=` your app's name | `report.html#app=other&name=RideCo` |
 | Fill in the Schemes questions | `age=`, `sex=`, `work=`, `income=`, `taxpayer=`, `formal_cover=`, `bank=`, `mother=` (values below) | `benefits.html#age=45&work=farmer&bank=yes` |
 | Fill in Schemes from a sentence | `describe=` a short sentence (people can check every answer) | `benefits.html#describe=I%27m%20a%2045-year-old%20farmer` |
+| Start a scam report for a country | `country=` a two-letter code (`IN`, `GB`, `US`…) or `other`, and `type=` (values below) | `scam.html#country=gb&type=phishing` |
 | Open a ready compliance map | `map&industry=…&home=…&clients=…` | `compliance.html#map&industry=finance&home=in&clients=eu` |
 | Open the breach report | `clock` | `compliance.html#clock` |
 | Open the privacy notice check | `step1` | `compliance.html#step1` |
 | Open a sample case | `example=` a sample's id | `report.html#example=uber-driver` |
 
 Schemes values: `sex` is `woman`, `man`, `transgender` or `other`; `work` is `salaried`, `govt`, `unorganised`, `self_employed`, `farmer`, `none`, `student`, `home` or `retired`; `taxpayer` is `never`, `past` or `recent`; `bank`, `formal_cover` and `mother` are `yes` or `no`; `age` and `income` are numbers. Map values: `industry` is one or more of `automotive`, `healthcare`, `finance`, `insurance`, `tech`, `ai`, `ecommerce`, `telecom`, `energy`, `sustainability`, `manufacturing`, `education` and `government`; `home` and `clients` from `in`, `eu`, `uk` and `us` (or `clients=all`).
+
+Scam values: `country` is one of the 28 country codes in `packs/scam/world.json` (`IN`, `US`, `GB`, `CA`, `AU`, `NZ`, `IE`, `DE`, `FR`, `ES`, `IT`, `NL`, `BE`, `SE`, `SG`, `MY`, `PH`, `ID`, `TH`, `HK`, `TW`, `JP`, `KR`, `AE`, `NG`, `BR`, `MX`, `ZA`) or `other`; `type` is one of `phishing`, `impersonation-gov`, `impersonation-company`, `family`, `payment`, `investment`, `romance`, `job`, `shopping`, `tech-support`, `loan`, `prize`, `extortion`, `account`, `rental`, `charity`, `invoice`, `other`.
 
 Nothing in a link is sent anywhere: Haq reads it on the person's phone and fills in the form, and the person still checks and taps every step. A language chosen by link is remembered like one chosen in the menu. On a first visit without a link, Haq offers the phone's own language if it is one of the six.
 
@@ -137,6 +140,15 @@ const { timed, later, future } = clockFor(clockItems(world, ["finance"], regions
 // timed: { law, to, do, due (Date), span, now, notYet, source } soonest first; later: deadlines with no clock.
 // future is true (and nothing is counted) if the time is in the future.
 const ics = clockIcs(timed);                            // a calendar file, one event per deadline
+
+// Scam: where to report in a country, what to do first, and the report as fields to copy
+import { routesFor, firstSteps, reportFields, reportText } from "./scam-engine.js";
+const scam = await load("packs/scam/world.json");
+const answers = { country: "IN", type: "phishing", lost: "yes", amount: "24,500", currency: "INR", shared: ["otp"] };
+routesFor(scam, "IN", answers);      // [{ kind: "call", label, tel: "1930", noteText, urgent }, { kind: "online", url, … }, …]
+firstSteps(scam, answers);           // [{ id: "bank", text }, { id: "secure", text }, …] most urgent first
+reportFields(scam, answers);         // [{ label: "Country", value: "India" }, …] one per answer, to copy into a form
+reportText(scam, answers);           // the same as one block of text
 
 // Describe in a sentence
 readPerson("I'm a 45-year-old farmer with a bank account");   // { age: 45, work: "farmer", bank: true }

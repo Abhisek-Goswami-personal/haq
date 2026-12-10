@@ -1,11 +1,12 @@
 // The navigation bar and search button markup, shared by nav.js and the build.
 import { icon } from "./icons.js";
 
-const ICONS = { home: "home", report: "shield", benefits: "landmark", compliance: "doc", community: "chat" };
+const ICONS = { home: "home", report: "shield", scam: "alert", benefits: "landmark", compliance: "doc", community: "chat" };
 
 export const ITEMS = [
   ["home", "./", "nav.home", "Home"],
   ["report", "report.html", "nav.report", "Report"],
+  ["scam", "scam.html", "nav.scam", "Scam"],
   ["benefits", "benefits.html", "nav.schemes", "Schemes"],
   ["compliance", "compliance.html", "nav.check", "Check"],
   ["community", "community.html", "nav.forum", "Community"],

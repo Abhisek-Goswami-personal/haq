@@ -1,0 +1,1136 @@
+{
+  "id": "scam-world",
+  "name": "Scam reports: where to report, by country",
+  "module": "scam",
+  "version": "0.1.0",
+  "status": "community-draft",
+  "review": {
+    "reviewed_by": "Haq maintainers",
+    "reviewer_type": "community",
+    "credential": "",
+    "date": "2026-12-10"
+  },
+  "note": "A starting point, not a full list. Every route comes from the government or police body that runs it. Official sites do not let other sites fill in their forms, so Haq prepares each answer for you to copy.",
+  "notes": {
+    "lost_money_call": "Lost money? Call now. The sooner you call, the better the chance to stop the money.",
+    "report_online": "Report online.",
+    "report_even_no_loss": "Report it even if you lost nothing.",
+    "report_by_phone": "You can also report by phone.",
+    "messages_30_days": "For suspected fraud calls, SMS or WhatsApp messages from the last 30 days, even if you lost nothing.",
+    "internet_crime": "For crimes that happened online.",
+    "identity_theft": "If someone used your personal details, get a recovery plan here.",
+    "scam_texts": "Forward scam texts here for free.",
+    "scam_emails": "Forward scam emails to this address.",
+    "report_online_ew": "For England, Wales and Northern Ireland.",
+    "scotland_101": "In Scotland, report to Police Scotland on 101.",
+    "anonymous_ok": "You can report anonymously.",
+    "local_police": "Also tell your local police.",
+    "loss_report_here": "If you lost money or personal details, report here.",
+    "no_loss_report_here": "If you lost nothing, report the scam here.",
+    "non_emergency": "Non-emergency police line.",
+    "in_person_only": "Report in person at your nearest police station.",
+    "state_portal": "Each state has its own online police station. Pick your state on this page.",
+    "needs_login": "You may need a national login to use it.",
+    "online_then_station": "Start online, then sign it at a police station within the time limit it gives you.",
+    "confirm_online": "It counts only after you confirm it on the official site.",
+    "advice_only": "Free advice line. It does not take official reports.",
+    "scamshield_1799": "24/7 helpline to check a scam and reach your bank. It cannot file a police report for you.",
+    "hotline_24_7": "24/7 government hotline for scams.",
+    "only_official_site": "Use only this official site. Fake copies exist.",
+    "freeze_accounts": "24-hour hotline. It can ask to suspend the account you paid.",
+    "police_consult": "Police advice line. It connects you to your local police.",
+    "consumer_line": "Consumer hotline. It connects you to your local consumer centre.",
+    "kr_112": "Report voice phishing here. It also starts a stop on the payment.",
+    "online_then_visit": "Start online. You will usually still need to visit the police station.",
+    "stop_payment": "Ask to stop the payment.",
+    "official_guide": "The government's list of every way to report, including apps.",
+    "formal_complaint": "For a formal complaint.",
+    "tip_line": "Anonymous tip line.",
+    "cross_border": "For scams by someone in another country. Shared with consumer protection agencies in many countries.",
+    "se_card_online": "Card fraud can be reported online. For other fraud, call 114 14.",
+    "national_line": "National line to report cybercrime."
+  },
+  "types": [
+    {
+      "id": "phishing",
+      "name": "Fake message or website (phishing)",
+      "hint": "A message, call or site pretending to be a bank, delivery or company to get your details."
+    },
+    {
+      "id": "impersonation-gov",
+      "name": "Someone pretending to be police, a court or the government",
+      "hint": "Includes \"digital arrest\" calls and fake fines or tax demands."
+    },
+    {
+      "id": "impersonation-company",
+      "name": "Someone pretending to be your bank or a company",
+      "hint": "Fake bank, delivery, phone company or customer care."
+    },
+    {
+      "id": "family",
+      "name": "Someone pretending to be family or a friend",
+      "hint": "\"New number\" messages or a hacked account asking for money."
+    },
+    {
+      "id": "payment",
+      "name": "Money taken from my account or card",
+      "hint": "After sharing an OTP or PIN, approving a payment request, or without your knowledge."
+    },
+    {
+      "id": "investment",
+      "name": "Investment, trading or crypto scam",
+      "hint": "Fake trading apps, \"guaranteed\" returns, crypto."
+    },
+    {
+      "id": "romance",
+      "name": "Romance or dating scam",
+      "hint": "Someone you met online asks for money."
+    },
+    {
+      "id": "job",
+      "name": "Job or task scam",
+      "hint": "Pay to work, \"like and earn\" tasks, fake recruiters."
+    },
+    {
+      "id": "shopping",
+      "name": "Online shopping or marketplace scam",
+      "hint": "You paid but nothing came, or a fake buyer."
+    },
+    {
+      "id": "tech-support",
+      "name": "Tech support or remote access scam",
+      "hint": "Asked to install an app or let someone control your device."
+    },
+    {
+      "id": "loan",
+      "name": "Loan or debt scam",
+      "hint": "Fake loan apps, fees before a loan, threats to repay."
+    },
+    {
+      "id": "prize",
+      "name": "Prize, lottery or refund scam",
+      "hint": "Pay a fee to get a prize, refund or inheritance."
+    },
+    {
+      "id": "extortion",
+      "name": "Threats, blackmail or sextortion",
+      "hint": "Threats to share photos or harm you unless you pay."
+    },
+    {
+      "id": "account",
+      "name": "Hacked account or SIM swap",
+      "hint": "Someone took over your account or phone number."
+    },
+    {
+      "id": "rental",
+      "name": "Rental, travel or ticket scam",
+      "hint": "Fake rooms, holidays or tickets."
+    },
+    {
+      "id": "charity",
+      "name": "Fake charity or donation",
+      "hint": "Collecting money for a cause that is not real."
+    },
+    {
+      "id": "invoice",
+      "name": "Fake invoice or business email scam",
+      "hint": "A bill or a change of bank details that looks real."
+    },
+    {
+      "id": "other",
+      "name": "Something else",
+      "hint": "Describe it in your own words below."
+    }
+  ],
+  "contacts": [
+    {
+      "id": "call",
+      "name": "Phone call"
+    },
+    {
+      "id": "sms",
+      "name": "SMS or text message"
+    },
+    {
+      "id": "messaging",
+      "name": "WhatsApp, Telegram or another chat app"
+    },
+    {
+      "id": "email",
+      "name": "Email"
+    },
+    {
+      "id": "social",
+      "name": "Social media"
+    },
+    {
+      "id": "website",
+      "name": "Website or app"
+    },
+    {
+      "id": "dating",
+      "name": "Dating app"
+    },
+    {
+      "id": "in-person",
+      "name": "In person"
+    },
+    {
+      "id": "other",
+      "name": "Other"
+    }
+  ],
+  "payments": [
+    {
+      "id": "bank",
+      "name": "Bank transfer"
+    },
+    {
+      "id": "instant",
+      "name": "Instant payment (UPI, Pix, PayNow or similar)"
+    },
+    {
+      "id": "card",
+      "name": "Debit or credit card"
+    },
+    {
+      "id": "wallet",
+      "name": "Payment app or wallet"
+    },
+    {
+      "id": "crypto",
+      "name": "Cryptocurrency"
+    },
+    {
+      "id": "gift-card",
+      "name": "Gift card or voucher"
+    },
+    {
+      "id": "cash",
+      "name": "Cash or money transfer service"
+    },
+    {
+      "id": "other",
+      "name": "Other"
+    }
+  ],
+  "shared": [
+    {
+      "id": "otp",
+      "name": "A one-time code (OTP), PIN or password"
+    },
+    {
+      "id": "card",
+      "name": "Card details"
+    },
+    {
+      "id": "bank-login",
+      "name": "Bank or app login"
+    },
+    {
+      "id": "id-doc",
+      "name": "An ID document or a photo of it"
+    },
+    {
+      "id": "remote",
+      "name": "I installed an app they asked for, or let them control my device"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "screens",
+      "name": "Screenshots of the messages, profile and number",
+      "how": "Show the sender, the date and time, and the whole conversation. Do not crop or edit them."
+    },
+    {
+      "id": "payment",
+      "name": "Payment proof: receipt, bank statement or transaction PDF",
+      "how": "Download the statement or receipt as a PDF from your bank or app, with the transaction reference visible."
+    },
+    {
+      "id": "links",
+      "name": "Links, website addresses and usernames",
+      "how": "Copy the exact address or username as text, not just a screenshot."
+    },
+    {
+      "id": "email",
+      "name": "The scam email, saved whole",
+      "how": "Keep the email. Save it as a PDF or keep the original with its full header; do not forward it to the scammer."
+    },
+    {
+      "id": "chat",
+      "name": "A chat export or call log",
+      "how": "Most chat apps can export a chat. Take a screenshot of the call log with the number and time."
+    },
+    {
+      "id": "docs",
+      "name": "Any document they sent: invoice, contract, letter, QR code",
+      "how": "Keep the original file as you got it."
+    }
+  ],
+  "general": {
+    "name": "Another country",
+    "routes": [
+      {
+        "kind": "in-person",
+        "label": "Your local police",
+        "note": "local_police"
+      },
+      {
+        "kind": "online",
+        "label": "econsumer.gov",
+        "url": "https://www.econsumer.gov/",
+        "note": "cross_border"
+      }
+    ],
+    "sources": [
+      "https://econsumer.gov/en/Home/About"
+    ]
+  },
+  "countries": [
+    {
+      "code": "IN",
+      "name": "India",
+      "emergency": "112",
+      "currency": "INR",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "National Cyber Crime Helpline",
+          "tel": "1930",
+          "note": "lost_money_call",
+          "urgent": true
+        },
+        {
+          "kind": "online",
+          "label": "National Cyber Crime Reporting Portal",
+          "url": "https://cybercrime.gov.in/",
+          "note": "report_online"
+        },
+        {
+          "kind": "online",
+          "label": "Chakshu on Sanchar Saathi",
+          "url": "https://sancharsaathi.gov.in/sfc/",
+          "note": "messages_30_days"
+        }
+      ],
+      "sources": [
+        "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FraudLoanApps.pdf",
+        "https://services.india.gov.in/service/detail/chakshu-report-suspected-fraud-communication"
+      ]
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "emergency": "911",
+      "currency": "USD",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "ReportFraud.ftc.gov (FTC)",
+          "url": "https://reportfraud.ftc.gov/",
+          "note": "report_even_no_loss"
+        },
+        {
+          "kind": "call",
+          "label": "FTC",
+          "tel": "+18773824357",
+          "display": "1-877-382-4357",
+          "note": "report_by_phone"
+        },
+        {
+          "kind": "online",
+          "label": "FBI Internet Crime Complaint Center (IC3)",
+          "url": "https://www.ic3.gov/",
+          "note": "internet_crime"
+        },
+        {
+          "kind": "online",
+          "label": "IdentityTheft.gov",
+          "url": "https://www.identitytheft.gov/",
+          "note": "identity_theft"
+        },
+        {
+          "kind": "sms",
+          "label": "7726 (SPAM)",
+          "tel": "7726",
+          "note": "scam_texts"
+        }
+      ],
+      "sources": [
+        "https://consumer.ftc.gov/node/80808",
+        "https://www.ftc.gov/node/88093",
+        "https://www.consumerfinance.gov/ask-cfpb/i-think-i-or-someone-i-know-was-the-victim-of-a-scam-or-financial-exploitation-who-can-i-contact-for-help-en-1777/"
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "emergency": "999",
+      "currency": "GBP",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Report Fraud (police)",
+          "url": "https://www.reportfraud.police.uk/",
+          "note": "report_online_ew"
+        },
+        {
+          "kind": "call",
+          "label": "Report Fraud",
+          "tel": "+443001232040",
+          "display": "0300 123 2040",
+          "note": "report_by_phone"
+        },
+        {
+          "kind": "call",
+          "label": "Police Scotland",
+          "tel": "101",
+          "note": "scotland_101"
+        },
+        {
+          "kind": "sms",
+          "label": "7726",
+          "tel": "7726",
+          "note": "scam_texts"
+        },
+        {
+          "kind": "email",
+          "label": "report@phishing.gov.uk",
+          "email": "report@phishing.gov.uk",
+          "note": "scam_emails"
+        }
+      ],
+      "sources": [
+        "https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/",
+        "https://www.gov.uk/report-suspicious-emails-websites-phishing",
+        "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "emergency": "911",
+      "currency": "CAD",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Report Cybercrime and Fraud (CAFC and RCMP)",
+          "url": "https://reportcyberandfraud.canada.ca/",
+          "note": "anonymous_ok"
+        },
+        {
+          "kind": "call",
+          "label": "Canadian Anti-Fraud Centre",
+          "tel": "+18884958501",
+          "display": "1-888-495-8501",
+          "note": "report_by_phone"
+        },
+        {
+          "kind": "in-person",
+          "label": "Your local police",
+          "note": "local_police"
+        }
+      ],
+      "sources": [
+        "https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm",
+        "https://www.rcmp-grc.gc.ca/en/economic-financial-crime/reporting-financial-crime"
+      ]
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "emergency": "000",
+      "currency": "AUD",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "ReportCyber",
+          "url": "https://www.cyber.gov.au/report",
+          "note": "loss_report_here"
+        },
+        {
+          "kind": "online",
+          "label": "Scamwatch",
+          "url": "https://www.scamwatch.gov.au/report-a-scam",
+          "note": "no_loss_report_here"
+        }
+      ],
+      "sources": [
+        "https://www.cyber.gov.au/recover-from-scams",
+        "https://www.accc.gov.au/consumers/stay-protected/scams"
+      ]
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "emergency": "111",
+      "currency": "NZD",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Netsafe",
+          "url": "https://netsafe.org.nz/report",
+          "note": "report_online"
+        },
+        {
+          "kind": "call",
+          "label": "Netsafe",
+          "tel": "+64508638723",
+          "display": "0508 638 723",
+          "note": "report_by_phone"
+        },
+        {
+          "kind": "online",
+          "label": "NZ Police 105",
+          "url": "https://www.police.govt.nz/use-105",
+          "note": "non_emergency"
+        }
+      ],
+      "sources": [
+        "https://www.govt.nz/browse/law-crime-and-justice/scams",
+        "https://www.police.govt.nz/node/77591"
+      ]
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "emergency": "112",
+      "currency": "EUR",
+      "routes": [
+        {
+          "kind": "in-person",
+          "label": "Your local Garda station",
+          "url": "https://www.garda.ie/en/crime/fraud/",
+          "note": "in_person_only"
+        }
+      ],
+      "sources": [
+        "https://www.garda.ie/en/crime/fraud/",
+        "https://www.garda.ie/cybercrime"
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "emergency": "110",
+      "currency": "EUR",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Onlinewachen der Polizei",
+          "url": "https://www.bka.de/DE/KontaktAufnehmen/Onlinewachen/onlinewachen_node.html",
+          "note": "state_portal"
+        }
+      ],
+      "sources": [
+        "https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99089036034002",
+        "https://www.bka.de/DE/KontaktAufnehmen/Onlinewachen/onlinewachen_node.html"
+      ]
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "emergency": "17",
+      "currency": "EUR",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "THESEE (plainte en ligne pour arnaques sur internet)",
+          "url": "https://www.masecurite.interieur.gouv.fr/fr/demarches-en-ligne/plainte-en-ligne-arnaques-internet-thesee",
+          "note": "needs_login"
+        },
+        {
+          "kind": "in-person",
+          "label": "Commissariat ou gendarmerie",
+          "note": "in_person_only"
+        }
+      ],
+      "sources": [
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F47157",
+        "https://justice.gouv.fr/sites/default/files/migrations/portail/bo/2022/20220331/INTC2209461C.pdf"
+      ]
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "emergency": "112",
+      "currency": "EUR",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Guardia Civil: denuncia telemática",
+          "url": "https://www.guardiacivil.es/",
+          "note": "confirm_online"
+        },
+        {
+          "kind": "online",
+          "label": "Policía Nacional: denuncia por internet",
+          "url": "https://www.policia.es/",
+          "note": "online_then_station"
+        },
+        {
+          "kind": "call",
+          "label": "INCIBE",
+          "tel": "017",
+          "note": "advice_only"
+        }
+      ],
+      "sources": [
+        "https://www.interior.gob.es/opencms/es/detalle/articulo/Mas-de-3000-denuncias-recibidas-desde-la-puesta-en-funcionamiento-de-la-denuncia-telematica-en-la-Guardia-Civil/",
+        "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transformacion-digital-y-funcion-publica/Paginas/2026/140726-telefono-017-ayuda-ciberseguridad.aspx"
+      ]
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "emergency": "112",
+      "currency": "EUR",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Commissariato di P.S. online (Polizia Postale)",
+          "url": "https://www.commissariatodips.it/",
+          "note": "online_then_station"
+        }
+      ],
+      "sources": [
+        "https://poliziadistato.it/articolo/pdf/385d66573e97fe4751254032"
+      ]
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "emergency": "112",
+      "currency": "EUR",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Politie: aangifte of melding doen",
+          "url": "https://www.politie.nl/aangifte-of-melding-doen",
+          "note": "report_online"
+        },
+        {
+          "kind": "call",
+          "label": "Politie",
+          "tel": "+319008844",
+          "display": "0900-8844",
+          "note": "report_by_phone"
+        }
+      ],
+      "sources": [
+        "https://www.om.nl/onderwerpen/cybercrime",
+        "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/cybercrime-en-cybersecurity/waar-kan-ik-cybercrime-melden"
+      ]
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "emergency": "112",
+      "currency": "EUR",
+      "routes": [
+        {
+          "kind": "email",
+          "label": "suspicious@safeonweb.be",
+          "email": "suspicious@safeonweb.be",
+          "note": "scam_emails"
+        },
+        {
+          "kind": "in-person",
+          "label": "Your local police",
+          "note": "local_police"
+        }
+      ],
+      "sources": [
+        "https://ccb.belgium.be/news/phishing-messages-surge-safeonweb-receives-nearly-10-million-suspicious-alerts-2025",
+        "https://www.police.be/shape/en/node/13240"
+      ]
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "emergency": "112",
+      "currency": "SEK",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Polisen",
+          "url": "https://polisen.se/utsatt-for-brott/polisanmalan/bedragerier/",
+          "note": "se_card_online"
+        },
+        {
+          "kind": "call",
+          "label": "Polisen",
+          "tel": "11414",
+          "display": "114 14",
+          "note": "report_by_phone"
+        }
+      ],
+      "sources": [
+        "https://polisen.se/utsatt-for-brott/polisanmalan/bedragerier/bedragerier/"
+      ]
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "emergency": "999",
+      "currency": "SGD",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Police report (SPF e-services)",
+          "url": "https://eservices1.police.gov.sg/phub/eservices/landingpage/police-report",
+          "note": "report_online"
+        },
+        {
+          "kind": "call",
+          "label": "ScamShield Helpline",
+          "tel": "1799",
+          "note": "scamshield_1799",
+          "urgent": true
+        }
+      ],
+      "sources": [
+        "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/",
+        "https://www.police.gov.sg/media-room/news/20240927_launch_of_scamshield_suite_at_national_crime_prevention_council_gala_dinner_2024"
+      ]
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "emergency": "999",
+      "currency": "MYR",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "National Scam Response Centre (NSRC)",
+          "tel": "997",
+          "note": "hotline_24_7",
+          "urgent": true
+        },
+        {
+          "kind": "in-person",
+          "label": "Your nearest police station",
+          "note": "local_police"
+        }
+      ],
+      "sources": [
+        "https://www.malaysia.gov.my/en/topics/nsrc-997-hotline",
+        "https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity/nsrc-997-hotline"
+      ]
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "emergency": "911",
+      "currency": "PHP",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "Inter-Agency Response Center (CICC)",
+          "tel": "1326",
+          "note": "hotline_24_7",
+          "urgent": true
+        }
+      ],
+      "sources": [
+        "https://alpha.pna.gov.ph/articles/1234236"
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "emergency": "112",
+      "currency": "IDR",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Indonesia Anti-Scam Centre (IASC)",
+          "url": "https://iasc.ojk.go.id/",
+          "note": "only_official_site",
+          "urgent": true
+        }
+      ],
+      "sources": [
+        "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/Waspada-Penipuan-Website-Mengatasnamakan-Indonesia-Anti-Scam-Centre-IASC.aspx"
+      ]
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "emergency": "191",
+      "currency": "THB",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "Anti Online Scam Operation Center (AOC)",
+          "tel": "1441",
+          "note": "freeze_accounts",
+          "urgent": true
+        },
+        {
+          "kind": "online",
+          "label": "Thai Police Online",
+          "url": "https://www.thaipoliceonline.go.th/",
+          "note": "report_online"
+        }
+      ],
+      "sources": [
+        "https://www.mdes.go.th/AOC1441/En",
+        "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/340595"
+      ]
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "emergency": "999",
+      "currency": "HKD",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "Anti-Scam Helpline (ADCC)",
+          "tel": "18222",
+          "note": "advice_only"
+        },
+        {
+          "kind": "in-person",
+          "label": "Your nearest police station",
+          "note": "in_person_only"
+        }
+      ],
+      "sources": [
+        "https://police.gov.hk/ppp_en/04_crime_matters/adcc",
+        "https://www.adcc.gov.hk/en-hk/contact-us.html"
+      ]
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "emergency": "110",
+      "currency": "TWD",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "165 Anti-Fraud Hotline",
+          "tel": "165",
+          "note": "report_by_phone",
+          "urgent": true
+        },
+        {
+          "kind": "online",
+          "label": "165 Anti-Fraud website",
+          "url": "https://165.npa.gov.tw/",
+          "note": "report_online"
+        }
+      ],
+      "sources": [
+        "https://www.police.ntpc.gov.tw/cp-2884-105932-2.html",
+        "https://www.moi.gov.tw/News_Content.aspx?n=4&s=331426"
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "emergency": "110",
+      "currency": "JPY",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "Police consultation (#9110)",
+          "tel": "#9110",
+          "note": "police_consult"
+        },
+        {
+          "kind": "call",
+          "label": "Consumer Hotline (188)",
+          "tel": "188",
+          "note": "consumer_line"
+        },
+        {
+          "kind": "in-person",
+          "label": "Your nearest police station",
+          "note": "in_person_only"
+        }
+      ],
+      "sources": [
+        "https://www.gov-online.go.jp/kurashinosodan/list/ct_bouhan.html",
+        "https://www.kokusen.go.jp/news/data/n-20250423_2.html"
+      ]
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "emergency": "112",
+      "currency": "KRW",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "Police (112)",
+          "tel": "112",
+          "note": "kr_112",
+          "urgent": true
+        },
+        {
+          "kind": "online",
+          "label": "Cyber crime report system (ECRM)",
+          "url": "https://ecrm.police.go.kr/",
+          "note": "online_then_visit"
+        },
+        {
+          "kind": "call",
+          "label": "Financial Supervisory Service",
+          "tel": "1332",
+          "note": "stop_payment"
+        }
+      ],
+      "sources": [
+        "https://www.korea.kr/news/policyNewsView.do?newsId=148930266",
+        "https://www.korea.kr/multi/visualNewsView.do?newsId=148897221"
+      ]
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "emergency": "999",
+      "currency": "AED",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "eCrime (Dubai Police)",
+          "url": "https://www.ecrime.ae/",
+          "note": "report_online"
+        },
+        {
+          "kind": "online",
+          "label": "Report cybercrimes online (u.ae)",
+          "url": "https://u.ae/en/information-and-services/justice-safety-and-the-law/cyber-safety-and-digital-security/report-cybercrimes-online",
+          "note": "official_guide"
+        }
+      ],
+      "sources": [
+        "https://u.ae/en/information-and-services/justice-safety-and-the-law/cyber-safety-and-digital-security/report-cybercrimes-online",
+        "https://www.wam.ae/en/article/c2mg2hc-dubai-polices-interactive-platform-raises"
+      ]
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "emergency": "112",
+      "currency": "NGN",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "EFCC (Economic and Financial Crimes Commission)",
+          "url": "https://www.efcc.gov.ng/",
+          "note": "report_online"
+        },
+        {
+          "kind": "in-person",
+          "label": "Your nearest police station",
+          "note": "local_police"
+        }
+      ],
+      "sources": [
+        "https://www.efcc.gov.ng/",
+        "https://www.efcc.gov.ng/news-and-information/news-release/9462-at-ncc-forum-efcc-charges-ebonyi-residents-to-report-cybercrime-to-commission"
+      ]
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "emergency": "190",
+      "currency": "BRL",
+      "routes": [
+        {
+          "kind": "online",
+          "label": "Registrar ocorrência policial online (gov.br)",
+          "url": "https://www.gov.br/pt-br/servicos/registrar-ocorrencia-policial-online",
+          "note": "state_portal"
+        }
+      ],
+      "sources": [
+        "https://www.gov.br/pt-br/servicos/registrar-ocorrencia-policial-online"
+      ]
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "emergency": "911",
+      "currency": "MXN",
+      "routes": [
+        {
+          "kind": "call",
+          "label": "Policía Cibernética",
+          "tel": "088",
+          "note": "national_line"
+        },
+        {
+          "kind": "online",
+          "label": "Ciberguía (SSPC)",
+          "url": "https://www.gob.mx/sspc/documentos/ciberguia",
+          "note": "official_guide"
+        },
+        {
+          "kind": "in-person",
+          "label": "Ministerio Público",
+          "note": "formal_complaint"
+        }
+      ],
+      "sources": [
+        "https://www.gob.mx/sspc/documentos/ciberguia"
+      ]
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "emergency": "10111",
+      "currency": "ZAR",
+      "routes": [
+        {
+          "kind": "in-person",
+          "label": "Your nearest SAPS police station",
+          "url": "https://www.gov.za/services/report-crime/how-report-crime",
+          "note": "in_person_only"
+        },
+        {
+          "kind": "call",
+          "label": "SAPS Crime Stop",
+          "tel": "0860010111",
+          "display": "08600 10111",
+          "note": "tip_line"
+        }
+      ],
+      "sources": [
+        "https://www.gov.za/services/report-crime/how-report-crime",
+        "https://www.vukuzenzele.gov.za/report-crime-through-crime-stop-hotline"
+      ]
+    }
+  ],
+  "watch": [
+    "https://www.reportfraud.police.uk/",
+    "https://reportfraud.ftc.gov/",
+    "https://cybercrime.gov.in/",
+    "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/",
+    "https://www.malaysia.gov.my/en/topics/nsrc-997-hotline"
+  ],
+  "examples": [
+    {
+      "id": "kyc-sms-india",
+      "label": "Fake bank KYC text, money taken (India)",
+      "answers": {
+        "country": "IN",
+        "type": "phishing",
+        "when": "2026-12-08T19:40",
+        "contact": [
+          "sms"
+        ],
+        "lost": "yes",
+        "amount": "24,500",
+        "currency": "INR",
+        "paid_by": "instant",
+        "paid_when": "2026-12-08T19:52",
+        "reference": "UPI ref 6342 0198 7710",
+        "shared": [
+          "otp"
+        ],
+        "name": "Bank KYC desk",
+        "phone": "+91 90000 00000",
+        "link": "https://kyc-update-example.invalid",
+        "message": "Dear customer, your account will be blocked today. Update KYC now: https://kyc-update-example.invalid",
+        "story": "I got a text saying my bank account would be blocked. I opened the link, entered my details and the OTP. Two minutes later 24,500 rupees left my account.",
+        "evidence": [
+          "screens",
+          "payment",
+          "links"
+        ]
+      }
+    },
+    {
+      "id": "digital-arrest-india",
+      "label": "\"Digital arrest\" video call, nothing paid (India)",
+      "answers": {
+        "country": "IN",
+        "type": "impersonation-gov",
+        "when": "2026-12-09T11:15",
+        "contact": [
+          "call",
+          "messaging"
+        ],
+        "lost": "asked",
+        "name": "Officer of a central agency",
+        "phone": "+91 80000 00000",
+        "story": "A caller said a parcel in my name had drugs and that I was under digital arrest. He moved to a video call in uniform and asked me to transfer my savings for verification. I hung up.",
+        "evidence": [
+          "screens",
+          "chat"
+        ]
+      }
+    },
+    {
+      "id": "parcel-text-uk",
+      "label": "Fake delivery text (United Kingdom)",
+      "answers": {
+        "country": "GB",
+        "type": "phishing",
+        "when": "2026-12-07T09:05",
+        "contact": [
+          "sms"
+        ],
+        "lost": "no",
+        "link": "https://redelivery-example.invalid",
+        "message": "Your parcel could not be delivered. Pay the 1.45 GBP fee: https://redelivery-example.invalid",
+        "evidence": [
+          "screens",
+          "links"
+        ]
+      }
+    },
+    {
+      "id": "crypto-app-us",
+      "label": "Crypto trading app (United States)",
+      "answers": {
+        "country": "US",
+        "type": "investment",
+        "when": "2026-11-20T20:00",
+        "contact": [
+          "social",
+          "messaging"
+        ],
+        "lost": "yes",
+        "amount": "3,000",
+        "currency": "USD",
+        "paid_by": "crypto",
+        "account": "Wallet address given in chat",
+        "profile": "@trading.mentor.example",
+        "story": "Someone I met on social media showed me a trading app with big profits. I deposited 3,000 dollars in crypto. When I tried to withdraw, they asked for a tax fee first.",
+        "evidence": [
+          "screens",
+          "payment",
+          "chat",
+          "links"
+        ]
+      }
+    },
+    {
+      "id": "hi-mum-de",
+      "label": "\"Hi Mum, new number\" message (Germany)",
+      "answers": {
+        "country": "DE",
+        "type": "family",
+        "when": "2026-12-05T17:30",
+        "contact": [
+          "messaging"
+        ],
+        "lost": "yes",
+        "amount": "1.200",
+        "currency": "EUR",
+        "paid_by": "bank",
+        "story": "A message from an unknown number said it was my daughter with a new phone and an urgent bill. I transferred the money before I called her old number.",
+        "evidence": [
+          "screens",
+          "payment"
+        ]
+      }
+    }
+  ]
+}

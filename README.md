@@ -39,6 +39,7 @@ python3 -m haq check examples/sample-privacy-notice.md
 | [Overview](docs/overview.md) | What Haq is, principles, current coverage |
 | [Install and use](docs/install.md) | Browser, offline, home screen, command line |
 | [Report module](docs/report-module.md) | The incident flow, escalation ladder, laws covered, evidence |
+| [Scam module](docs/scam.md) | Report a scam in 28 countries: first steps, official routes, a report to copy |
 | [Benefits module](docs/benefits.md) | Government schemes, eligibility rules, adding a scheme |
 | [Languages and translation](docs/translation.md) | Hindi, Bengali, Spanish, French and German built in, optional LibreTranslate |
 | [Privacy notice](PRIVACY.md) | Haq collects no personal data; checked 19 of 19 with its own checker |
@@ -54,7 +55,7 @@ python3 -m haq check examples/sample-privacy-notice.md
 
 ```
 haq/
-├── app/                 The web app: hub, Report, Benefits, Compliance (HTML, CSS, JavaScript)
+├── app/                 The web app: hub, Report, Scam, Benefits, Compliance (HTML, CSS, JavaScript)
 ├── haq/                 Python engine, command line and pack validator
 ├── packs/
 │   ├── compliance/      gdpr.json, dpdp.json
@@ -75,6 +76,7 @@ node tests/test_engine.mjs
 node tests/test_report.mjs
 node tests/test_benefits.mjs
 node tests/test_map.mjs
+node tests/test_scam.mjs
 node tests/test_i18n.mjs
 node scripts/build.mjs
 ```

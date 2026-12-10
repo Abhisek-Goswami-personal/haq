@@ -1,0 +1,23 @@
+# Scam module
+
+Report a scam anywhere. The person picks their country and the type of scam, answers what they can, and Haq shows:
+
+1. **Do this first**: the steps that protect money and accounts, most urgent first (call the bank, block the card, remove a remote-access app, do not pay a "recovery" fee).
+2. **Where to report** in their country: the official portals, helplines and forwarding numbers, with urgent calls first when money was lost. "Another country" shows the general route: the bank, local police, the app or website, and econsumer.gov for scams across borders.
+3. **Your report, ready to copy**: every answer as its own field with a Copy button, the whole report as one block, a text download and print or save as PDF.
+
+Official sites do not let other sites fill in their forms, so Haq does not pre-fill them. **Copy my report and open** copies the report and opens the official site; the person pastes it in.
+
+## Countries
+
+28 countries: India, United States, United Kingdom, Canada, Australia, New Zealand, Ireland, Germany, France, Spain, Italy, Netherlands, Belgium, Sweden, Singapore, Malaysia, Philippines, Indonesia, Thailand, Hong Kong, Taiwan, Japan, South Korea, United Arab Emirates, Nigeria, Brazil, Mexico and South Africa.
+
+Every route comes from the government or police body that runs it, and every country lists its sources. The pack is `packs/scam/world.json` (module `scam`), checked by `python -m haq.validate`.
+
+## Privacy
+
+Answers stay on the device, kept for the visit only so a reload does not lose them, and cleared with **Start over**. Haq never asks for screenshots or PDFs; the proof checklist says what to keep and how, and the person uploads files on the official site.
+
+## Adding a country
+
+Add an entry to `countries` with `code`, `name`, `emergency`, `routes` and `sources`. Each route has a `kind` (`online`, `call`, `sms`, `email`, `app`, `in-person`), a `label`, a `url`, `tel` or `email` as needed, and a `note` key from `notes`. Mark a route `urgent` when it can stop money. Add any new note text to `app/scam-i18n.js` in every language; `node tests/test_scam.mjs` fails until it is there.
