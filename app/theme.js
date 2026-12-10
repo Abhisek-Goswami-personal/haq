@@ -33,6 +33,7 @@
 // build time. Runs here, early, so the numbers don't change after the page shows.
 (function () {
   var CALLS = {/*__EMERGENCY__*/};
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); } // stored text like "toString" is not a country
   var W = {
     en: { police: "police", ambulance: "ambulance", fire: "fire", women: "women's helpline", children: "child helpline", or: "or", say: "Call {}." },
     hi: { police: "पुलिस", ambulance: "एम्बुलेंस", fire: "फ़ायर ब्रिगेड", women: "महिला हेल्पलाइन", children: "चाइल्ड हेल्पलाइन", or: "या", say: "{} पर कॉल करें।" },
@@ -43,7 +44,7 @@
   };
   // "112 (police, ambulance, fire)" or "110 (police) or 112 (ambulance, fire)", safe HTML.
   function calls(code, lang) {
-    var w = W[lang] || W.en, list = CALLS[code] || CALLS.IN, parts = [];
+    var w = own(W, lang) ? W[lang] : W.en, list = own(CALLS, code) ? CALLS[code] : CALLS.IN, parts = [];
     for (var i = 0; i < list.length; i++) {
       var n = String(list[i][0]), who = [];
       if (!/^[0-9]{2,6}$/.test(n)) continue;
@@ -58,7 +59,7 @@
   function lang() { try { return localStorage.getItem("haq.lang") || "en"; } catch (e) { return "en"; } }
   var c = "";
   try { c = localStorage.getItem("haq.country") || ""; } catch (e) { /* storage blocked: India */ }
-  if (!CALLS[c] || /\/report(\.html)?$/.test(location.pathname)) c = "IN"; // Cloudflare serves /report too
+  if (!own(CALLS, c) || /\/report(\.html)?$/.test(location.pathname)) c = "IN"; // Cloudflare serves /report too
   function draw(l) {
     var strip = document.querySelector(".emergency"), head = strip && strip.querySelector("strong"), sos = strip && strip.querySelector(".sos-link");
     if (head) strip.innerHTML = head.outerHTML + " " + calls(c, l) + (sos ? " " + sos.outerHTML : ""); // keeps the translated heading and SOS link
