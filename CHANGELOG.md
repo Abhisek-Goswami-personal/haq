@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Plainer, more careful words.** The welcome screen now says "See the laws that may apply" instead of "which laws protect you", in all six languages. In Hindi and Bengali the footer credit now reads naturally ("बनाने वाले:", "নির্মাতা:").
+- **Report: a calmer, clearer red note.** On your route, the red notes now start with "Without this, your case may be weaker:" (was "This may not help your case:"), in all six languages, so it is clear the note is about what is missing.
+- **Report: your route comes first.** After **Show my route**, the questions about the page sit below the route, not between the page title and your route.
 - **Compliance: step numbers make sense per job.** The notice check counts 1, 2, 3 on its own; the breach report and the compliance map are named jobs without numbers, like the three tiles at the top. Old links (#clock, #step1, #map&…, #reg) still work.
 
 - New Scam page: report a scam in 28 countries, with a general route for every other country. It shows what to do first, the official places to report (each from the body that runs it), a proof checklist with guidance for screenshots and PDFs, and a report ready to copy into the official form field by field, in all six languages. Nothing is sent. New tab in the app bar, card on Home, search entry, links (`scam.html#country=gb&type=phishing`) and the `scam-engine.js` engine for integrators.

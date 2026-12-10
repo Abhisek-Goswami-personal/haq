@@ -172,7 +172,7 @@ For the in-app report, Haq asks **Did you already report it in the app?** **Yes*
 
 A **shield** fills from the bottom as proof is added: **Needs more proof**, **Getting stronger**, **Strong**. The result repeats it with three kinds of note:
 
-- **Red**, *This may not help your case*: proof the laws chosen rely on that is still missing.
+- **Red**, *Without this, your case may be weaker*: proof the laws chosen rely on that is still missing.
 - **Green**, *Add this to make it stronger*: the next items to add, with an **Add proof** button back to step 5.
 - **Amber**: keep original files and the phone; don't crop or edit.
 
