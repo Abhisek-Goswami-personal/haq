@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **A help address for Haq:** help@haq.abhisek-goswami.com, for help, requests and privacy questions. The privacy notice says it is forwarded to the maintainer by Cloudflare Email Routing.
 - **Final check, 10 Dec.**
   - The compliance map's Print or save as PDF is no longer blank.
   - On Scam, "Another country" says "Call your local emergency number" instead of keeping the last country's numbers.
