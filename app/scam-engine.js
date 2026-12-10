@@ -100,7 +100,7 @@ export function reportFields(pack, answers = {}, tr = (s) => s) {
   add("When it happened", whenText(a.when, a.tz));
   add("How they contacted me", (a.contact || []).map((id) => tr(nameOf(pack.contacts, id))).filter(Boolean).join(", "));
   if (a.lost === "yes") {
-    add("Money lost", [a.amount, a.currency].filter(Boolean).join(" ") || tr("Yes"));
+    add("Money lost", a.amount ? [a.amount, a.currency].filter(Boolean).join(" ") : tr("Yes"));
     add("How I paid", tr(nameOf(pack.payments, a.paid_by)));
     add("When I paid", whenText(a.paid_when, a.tz));
     add("Transaction reference", a.reference);
