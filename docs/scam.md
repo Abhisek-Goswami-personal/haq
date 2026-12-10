@@ -7,6 +7,8 @@ Report a scam anywhere. The person picks their country and the type of scam, ans
 3. **Laws that may apply** in their country: each law with what it covers in plain words and a link to the official text. Laws that fit the answers come first; the rest are under *More laws in this country*. The person ticks the ones that fit, and the ticked laws go into the report. For **Something else**, Haq reads what the person wrote under *What happened* (in any of the six languages) and suggests laws from that.
 4. **Your report, ready to copy**: every answer as its own field with a Copy button, the whole report as one block, a text download and print or save as PDF.
 
+Choosing **Other**, as the type of scam or as how they contacted you, opens a box to describe it in your own words. Haq matches what's typed against the scam categories, in any of the six languages, shows what it sounds like as you type, and suggests the matching laws; the text also goes into the report as "In my own words". The country picked here is kept on the device, so the red strip at the top of Home, Report and Community shows that country's emergency number (India keeps 112, 181, 1098 and SOS).
+
 Dates can't be in the future, checked in the time zone the person picks (the country's zones, the device's zone first). The scammer's number gets the country's calling code unless it already has one. Samples follow the chosen country.
 
 Official sites do not let other sites fill in their forms, so Haq does not pre-fill them. **Copy my report and open** copies the report and opens the official site; the person pastes it in.

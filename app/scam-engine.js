@@ -81,11 +81,13 @@ export function typesFromText(pack, text) {
 export function lawsFor(pack, answers = {}) {
   const c = countryFor(pack, answers.country);
   const laws = c.laws || [];
-  const types = new Set([answers.type, ...(answers.type === "other" || !answers.type ? typesFromText(pack, `${answers.story || ""} ${answers.message || ""}`) : [])].filter(Boolean));
+  const said = `${answers.other_text || ""} ${answers.type === "other" || !answers.type ? `${answers.story || ""} ${answers.message || ""}` : ""}`;
+  const fromText = typesFromText(pack, said);
+  const types = new Set([answers.type, ...fromText].filter(Boolean));
   const facts = new Set([...[...types].map((x) => `type:${x}`), ...(answers.contact || []).map((x) => `contact:${x}`), ...(answers.shared || []).map((x) => `shared:${x}`)]);
   const fits = (kind) => (pack.law_rules?.[kind] || []).some((r) => r === "*" || facts.has(r));
   const out = laws.map((l) => ({ ...l, kindText: pack.law_kinds?.[l.kind] || "" }));
-  return { suggested: out.filter((l) => fits(l.kind)), others: out.filter((l) => !fits(l.kind)), inferred: answers.type === "other" || !answers.type ? [...types].filter((x) => x !== "other") : [], note: c.laws_note ? pack.notes[c.laws_note] || "" : "" };
+  return { suggested: out.filter((l) => fits(l.kind)), others: out.filter((l) => !fits(l.kind)), inferred: fromText.filter((x) => x !== answers.type && x !== "other"), note: c.laws_note ? pack.notes[c.laws_note] || "" : "" };
 }
 
 // Every answer as a labelled field, in the order most official forms ask for them.
@@ -99,6 +101,7 @@ export function reportFields(pack, answers = {}, tr = (s) => s) {
   add("Type of scam", tr(nameOf(pack.types, a.type)));
   add("When it happened", whenText(a.when, a.tz));
   add("How they contacted me", (a.contact || []).map((id) => tr(nameOf(pack.contacts, id))).filter(Boolean).join(", "));
+  add("In my own words", a.other_text);
   if (a.lost === "yes") {
     add("Money lost", a.amount ? [a.amount, a.currency].filter(Boolean).join(" ") : tr("Yes"));
     add("How I paid", tr(nameOf(pack.payments, a.paid_by)));

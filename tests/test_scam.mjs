@@ -74,6 +74,11 @@ assert.equal(whenText("2026-12-08T19:40", "Asia/Kolkata"), "2026-12-08 19:40 (As
 assert.equal(phoneText("09876 543210", "+91"), "+91 9876 543210");
 assert.equal(phoneText("+44 7700 900000", "+91"), "+44 7700 900000");
 assert.equal(reportFields(pack, { country: "IN", lost: "yes", currency: "INR" }).find((f) => f.label === "Money lost").value, "Yes", "no amount: just Yes, not the currency alone");
+// The Other box: what's typed there always counts, in any language, even with a type chosen
+const box = lawsFor(pack, { country: "IN", type: "shopping", contact: ["other"], other_text: "उसने फ़ोटो लीक करने की धमकी दी" });
+assert.ok(box.inferred.includes("extortion") && box.suggested.some((l) => l.ref.includes("308")), "box text adds extortion laws");
+assert.ok(!typesFromText(pack, "किसी ने पैसे माँगे").includes("family"), "माँगे (asked) is not माँ (mother)");
+assert.equal(reportFields(pack, { country: "IN", other_text: "A fake courier" }).find((f) => f.label === "In my own words").value, "A fake courier");
 // Samples: every sample names its own country
 for (const x of pack.examples) assert.ok(pack.countries.some((c) => c.code === x.answers.country), `${x.id} has a country`);
 

@@ -1,5 +1,5 @@
 // Haq Scam page. Answers stay on this device for this visit only; nothing is sent.
-import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, lawsFor, nowIn, isFuture, zoneOffset } from "./scam-engine.js";
+import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, lawsFor, nowIn, isFuture, zoneOffset, typesFromText } from "./scam-engine.js";
 import { icon } from "./icons.js";
 import { keepDraft } from "./draft.js";
 import { loadPack } from "./common.js";
@@ -53,7 +53,7 @@ async function init() {
   sync();
   main.addEventListener("input", () => { sync(); draft.save(); });
   main.addEventListener("change", (e) => {
-    if (e.target.id === "country") countryChanged(false);
+    if (e.target.id === "country") { countryChanged(false); rememberCountry(); }
     if (e.target.id === "phone_cc") $("phone_cc").dataset.touched = "1";
     if (e.target.name === "law") updateReport();
     sync(); draft.save();
@@ -85,6 +85,13 @@ function countryChanged(first) {
   fillExamples();
 }
 
+// The country the person picks is kept on this device, so the red strip on every page
+// shows its emergency number. "Another country" forgets it.
+function rememberCountry() {
+  const v = $("country").value;
+  try { pack.countries.some((c) => c.code === v) ? localStorage.setItem("haq.country", v) : localStorage.removeItem("haq.country"); } catch { /* storage blocked */ }
+}
+
 // A first guess from the phone's language region (en-IN, de-DE…); the person can change it.
 function guessCountry() {
   const region = (navigator.language || "").split("-")[1]?.toUpperCase();
@@ -98,6 +105,10 @@ function sync() {
   $("type-hint").textContent = type ? tr(type.hint) : "";
   const c = $("country").value && $("country").value !== "other" ? countryFor(pack, $("country").value) : null;
   if (c && !$("currency").value && c.currency) $("currency").placeholder = c.currency;
+  const other = $("type").value === "other" || picked("contact").includes("other");
+  $("other-wrap").hidden = !other;
+  const seen = other ? typesFromText(pack, $("other_text").value).filter((x) => x !== "other").map((id) => tr(pack.types.find((t) => t.id === id)?.name || "")).filter(Boolean) : [];
+  $("other-hint").textContent = seen.length ? `${tr("From what you wrote, this sounds like:")} ${seen.join(", ")}` : "";
   const now = nowIn($("tz").value);
   for (const id of ["when", "paid_when"]) if (now) $(id).max = now;
   $("when-err").hidden = !(isFuture($("when").value, $("tz").value) || isFuture($("paid_when").value, $("tz").value));
@@ -112,7 +123,7 @@ const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]:ch
 function read() {
   const v = (id) => $(id).value.trim();
   return {
-    country: v("country"), type: v("type"), when: v("when"), tz: v("tz"), contact: picked("contact"), phone_cc: $("phone_cc").value ? countryFor(pack, $("phone_cc").value).dial || "" : "", laws: picked("law"),
+    country: v("country"), type: v("type"), other_text: v("other_text"), when: v("when"), tz: v("tz"), contact: picked("contact"), phone_cc: $("phone_cc").value ? countryFor(pack, $("phone_cc").value).dial || "" : "", laws: picked("law"),
     lost: document.querySelector('input[name="lost"]:checked')?.value || "",
     amount: v("amount"), currency: v("currency") || (v("country") && v("country") !== "other" ? countryFor(pack, v("country")).currency : "") || "", paid_by: v("paid_by"), paid_when: v("paid_when"), reference: v("reference"), account: v("account"),
     countryLabel: $("country").value ? $("country").selectedOptions[0]?.textContent || "" : "",
