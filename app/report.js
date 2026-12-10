@@ -47,10 +47,16 @@ function keptNote() {
 // ---------- Setup ----------
 async function init() {
   try {
-    pack = await loadPack("packs/report/india.json");
-    for (const id of PLATFORM_IDS) platforms[id] = await loadPack(`packs/platforms/${id}.json`);
+    // All packs download at the same time (one after another took seconds on a slow phone).
     // The app directory only adds suggestions; Report works without it.
-    dir = await loadPack("packs/directory/india.json").catch(() => null);
+    const [main, apps, directory] = await Promise.all([
+      loadPack("packs/report/india.json"),
+      Promise.all(PLATFORM_IDS.map((id) => loadPack(`packs/platforms/${id}.json`))),
+      loadPack("packs/directory/india.json").catch(() => null),
+    ]);
+    pack = main;
+    PLATFORM_IDS.forEach((id, i) => { platforms[id] = apps[i]; });
+    dir = directory;
   } catch (e) {
     return showError(`${e.message} If you opened this file directly, run it from a local server (see the README).`);
   }
