@@ -27,17 +27,41 @@
   // 12 s, so on a slow phone the welcome isn't removed before the script arrives.
   setTimeout(function () { if (!root.hasAttribute("data-welcome-ready")) root.classList.remove("welcoming", "welcome-full", "welcome-splash"); }, 12000);
 })();
-// 4. The red strip shows the emergency number of the country picked on the Scam page
-// (kept on this device), on Home and Community. Report is for India only, so it keeps
-// 112, 181 and 1098. Numbers come from the Scam pack at build time. Runs here, early,
-// so the number doesn't change after the page shows.
+// 4. The red strip: who to call, with whom each number reaches in brackets, in the
+// person's language and word order. The country is the one picked on the Scam page
+// (kept on this device); Report is for India only. Numbers come from the Scam pack at
+// build time. Runs here, early, so the numbers don't change after the page shows.
 (function () {
-  var EMERGENCY = {/*__EMERGENCY__*/}, c = "";
+  var CALLS = {/*__EMERGENCY__*/};
+  var W = {
+    en: { police: "police", ambulance: "ambulance", fire: "fire", women: "women's helpline", children: "child helpline", or: "or", say: "Call {}." },
+    hi: { police: "पुलिस", ambulance: "एम्बुलेंस", fire: "फ़ायर ब्रिगेड", women: "महिला हेल्पलाइन", children: "चाइल्ड हेल्पलाइन", or: "या", say: "{} पर कॉल करें।" },
+    bn: { police: "পুলিশ", ambulance: "অ্যাম্বুলেন্স", fire: "দমকল", women: "মহিলা হেল্পলাইন", children: "শিশু হেল্পলাইন", or: "অথবা", say: "ফোন করুন: {}।" },
+    es: { police: "policía", ambulance: "ambulancia", fire: "bomberos", women: "línea para mujeres", children: "línea para niños", or: "o", say: "Llama al {}." },
+    fr: { police: "police", ambulance: "ambulance", fire: "pompiers", women: "ligne pour les femmes", children: "ligne pour les enfants", or: "ou", say: "Appelez le {}." },
+    de: { police: "Polizei", ambulance: "Rettungsdienst", fire: "Feuerwehr", women: "Frauen-Hotline", children: "Kinder-Hotline", or: "oder", say: "Ruf {} an." }
+  };
+  // "112 (police, ambulance, fire)" or "110 (police) or 112 (ambulance, fire)", safe HTML.
+  function calls(code, lang) {
+    var w = W[lang] || W.en, list = CALLS[code] || CALLS.IN, parts = [];
+    for (var i = 0; i < list.length; i++) {
+      var n = String(list[i][0]), who = [];
+      if (!/^[0-9]{2,6}$/.test(n)) continue;
+      for (var j = 0; j < list[i][1].length; j++) if (w[list[i][1][j]]) who.push(w[list[i][1][j]]);
+      parts.push('<a href="tel:' + n + '">' + n + "</a> (" + who.join(", ") + ")");
+    }
+    var last = parts.pop();
+    return w.say.replace("{}", parts.length ? parts.join(", ") + " " + w.or + " " + last : last);
+  }
+  window.haqCalls = calls;
+  function lang() { try { return localStorage.getItem("haq.lang") || "en"; } catch (e) { return "en"; } }
+  var c = "";
   try { c = localStorage.getItem("haq.country") || ""; } catch (e) { /* storage blocked: India */ }
-  var num = EMERGENCY[c];
-  if (c === "IN" || !/^[0-9]{2,6}$/.test(num || "") || /report\.html/.test(location.pathname)) return;
-  document.addEventListener("DOMContentLoaded", function () {
-    var strip = document.querySelector(".emergency"), sos = strip && strip.querySelector(".sos-link");
-    if (strip) strip.innerHTML = '<strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:' + num + '">' + num + "</a>." + (sos ? " " + sos.outerHTML : "");
-  });
+  if (!CALLS[c] || /report\.html/.test(location.pathname)) c = "IN";
+  function draw(l) {
+    var strip = document.querySelector(".emergency"), head = strip && strip.querySelector("strong"), sos = strip && strip.querySelector(".sos-link");
+    if (head) strip.innerHTML = head.outerHTML + " " + calls(c, l) + (sos ? " " + sos.outerHTML : ""); // keeps the translated heading and SOS link
+  }
+  document.addEventListener("DOMContentLoaded", function () { draw(lang()); });
+  document.addEventListener("haq:lang", function (e) { draw(e.detail); });
 })();

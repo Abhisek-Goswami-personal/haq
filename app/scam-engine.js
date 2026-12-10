@@ -5,7 +5,7 @@
 // The country's routes, or the general route for a country Haq doesn't list yet.
 export function countryFor(pack, code) {
   const c = (pack.countries || []).find((x) => x.code === String(code || "").toUpperCase());
-  return c || { code: "", name: pack.general.name, emergency: "", routes: pack.general.routes, sources: pack.general.sources || [], general: true };
+  return c || { code: "", name: pack.general.name, calls: [], routes: pack.general.routes, sources: pack.general.sources || [], general: true };
 }
 
 // Routes in the order someone needs them: urgent calls first when money was lost.

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Opens in a moment after the first visit.** The app now opens from your phone and updates in the background, so a weak connection no longer holds it up (about 10 s down to under half a second in our slow-network test).
+- **Red strip: who each number reaches.** It shows each number with whom it reaches, for example "110 (police) or 112 (ambulance, fire)" in Germany, checked against each government's own pages, in your language's natural word order ("… पर कॉल करें।"). Indonesia now shows 110 for the police, because 112 works only in some cities.
+- **Scam samples:** in other languages, a note says the sample scam message stays in English, as real ones often are.
 - **Scam and Home: smoother on phones.** The "Type of scam" box no longer runs off small screens, the urgent card is easier to read in dark mode, the phone number box is named for screen readers, buttons have centred text, headings no longer hide under the title bar after a jump, choices are easier to tap, and "How it works" shows on Home again.
 - Scam: choosing Other (type or contact) opens a box to describe it in your own words; Haq matches it to scam categories in all six languages and suggests the matching laws. The red emergency strip on Home and Community shows the number of the country picked on the Scam page (911, 999, 110…), with Open SOS kept; Report and India keep 112, 181 and 1098.
 - **Report: sample placeholders in your language.** Sample cases now fill in <your name>, <your phone number> and the other blanks in the language you use (for example <आपका नाम> in Hindi), and the note under the sample picker matches. Before, these stayed in English in every language. Haq still spots them in any language and reminds you to replace them before you send anything.

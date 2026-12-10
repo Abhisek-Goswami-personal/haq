@@ -115,7 +115,7 @@ function sync() {
   $("type-hint").textContent = type ? tr(type.id === "other" ? "Describe what happened in your own words below, and Haq suggests laws that may fit." : type.hint) : "";
   const strip = $("em-strip");
   strip.hidden = !c;
-  if (c) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${esc(tr("Call"))} <a href="${telHref(c.emergency)}">${esc(c.emergency)}</a>.`;
+  if (c && window.haqCalls) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${window.haqCalls(c.code, document.documentElement.lang)}`;
 }
 
 const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.value);
@@ -254,6 +254,7 @@ $("edit-answers").addEventListener("click", () => { $("result").hidden = true; $
 $("example").addEventListener("change", () => {
   const ex = pack?.examples.find((x) => x.id === $("example").value);
   if (!ex) return;
+  $("ex-note").hidden = document.documentElement.lang === "en"; // the sample SMS itself stays in English
   fill(ex.answers);
   countryChanged(false);
   draft.save();

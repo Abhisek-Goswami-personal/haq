@@ -34,9 +34,9 @@ mkdirSync(dist, { recursive: true });
 cpSync(join(root, "app"), dist, { recursive: true });
 cpSync(join(root, "packs"), join(dist, "packs"), { recursive: true });
 cpSync(join(root, "examples"), join(dist, "examples"), { recursive: true });
-// Each country's emergency number, from the Scam pack, for the red strip (theme.js).
+// Each country's emergency numbers and who they reach, from the Scam pack, for the red strip (theme.js).
 {
-  const em = Object.fromEntries(JSON.parse(readFileSync(join(root, "packs/scam/world.json"), "utf8")).countries.map((c) => [c.code, c.emergency]));
+  const em = Object.fromEntries(JSON.parse(readFileSync(join(root, "packs/scam/world.json"), "utf8")).countries.map((c) => [c.code, c.calls]));
   const navPath = join(dist, "theme.js");
   writeFileSync(navPath, readFileSync(navPath, "utf8").replace("{/*__EMERGENCY__*/}", JSON.stringify(em)));
 }
