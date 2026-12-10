@@ -49,7 +49,7 @@
       var n = String(list[i][0]), who = [];
       if (!/^[0-9]{2,6}$/.test(n)) continue;
       for (var j = 0; j < list[i][1].length; j++) if (w[list[i][1][j]]) who.push(w[list[i][1][j]]);
-      parts.push('<span class="em-n"><a href="tel:' + n + '">' + n + "</a> (" + who.join(", ") + ")</span>");
+      parts.push('<a href="tel:' + n + '">' + n + "</a>\u00a0(" + who.join(", ") + ")"); // the number never ends a line alone
     }
     if (!parts.length) return "";
     var last = parts.pop();
