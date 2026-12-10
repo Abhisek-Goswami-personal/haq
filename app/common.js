@@ -105,5 +105,6 @@ watchForUpdate();
 
 // The offline copy downloads the whole app, so it starts only once the page has settled.
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("./sw.js").catch(() => {}), 4000), { once: true });
+  const sw = () => setTimeout(() => navigator.serviceWorker.register("./sw.js").catch(() => {}), 4000);
+  document.readyState === "complete" ? sw() : addEventListener("load", sw, { once: true }); // Hindi/Bengali can finish loading first
 }

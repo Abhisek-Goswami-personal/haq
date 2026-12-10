@@ -34,13 +34,13 @@ async function init() {
   const names = new Intl.DisplayNames([lang, "en"], { type: "region" });
   const local = (c) => { try { return names.of(c.code) || c.name; } catch { return c.name; } };
   const countries = [...pack.countries].sort((a, b) => local(a).localeCompare(local(b), lang));
-  $("country").insertAdjacentHTML("beforeend", countries.map((c) => `<option value="${c.code}">${esc(local(c))}</option>`).join("") + `<option value="other">${esc(tr(pack.general.name))}</option>`);
-  $("type").insertAdjacentHTML("beforeend", pack.types.map((x) => `<option value="${x.id}">${esc(tr(x.name))}</option>`).join(""));
-  $("paid_by").insertAdjacentHTML("beforeend", pack.payments.map((x) => `<option value="${x.id}">${esc(tr(x.name))}</option>`).join(""));
+  $("country").insertAdjacentHTML("beforeend", countries.map((c) => `<option value="${esc(c.code)}">${esc(local(c))}</option>`).join("") + `<option value="other">${esc(tr(pack.general.name))}</option>`);
+  $("type").insertAdjacentHTML("beforeend", pack.types.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.name))}</option>`).join(""));
+  $("paid_by").insertAdjacentHTML("beforeend", pack.payments.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.name))}</option>`).join(""));
   $("contacts").innerHTML = pack.contacts.map((x) => checkbox("contact", x)).join("");
   $("shared").innerHTML = pack.shared.map((x) => checkbox("shared", x)).join("");
   $("evidence").innerHTML = `<ul class="proof-list">${pack.evidence.map((x) => `<li><label class="chk"><input type="checkbox" name="evidence" value="${esc(x.id)}"> <span><b>${esc(tr(x.name))}</b><small>${esc(tr(x.how))}</small></span></label></li>`).join("")}</ul>`;
-  $("phone_cc").innerHTML = countries.map((c) => `<option value="${c.code}">${esc(c.dial)} ${esc(local(c))}</option>`).join("") + `<option value="">${esc(tr("Another code"))}</option>`;
+  $("phone_cc").innerHTML = countries.map((c) => `<option value="${esc(c.code)}">${esc(c.dial)} ${esc(local(c))}</option>`).join("") + `<option value="">${esc(tr("Another code"))}</option>`;
   fillExamples();
   $("pack-review").textContent = reviewLabel(pack);
 
