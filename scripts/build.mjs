@@ -60,8 +60,18 @@ for (const f of readdirSync(dist).filter((n) => n.endsWith(".html"))) {
     html = html.replace(/<body(\s[^>]*)?>/, (m, attrs = "") => (/class="/.test(attrs) ? m.replace(/class="/, 'class="has-appnav ') : `<body${attrs} class="has-appnav">`));
   }
   if (!/<div class="topright">\s*<button[^>]*data-search/.test(html)) html = html.replace('<div class="topright">', `<div class="topright">${SEARCH_BUTTON}`);
-  // Fetch the shared scripts as early as the stylesheet, so the page is ready sooner.
-  if (!html.includes('rel="modulepreload"')) html = html.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">' + ["common.js", "nav.js", "chrome.js", "icons.js", "i18n.js"].map((f) => `<link rel="modulepreload" href="${f}">`).join(""));
+  // Fetch every script the page needs as early as the stylesheet, all at once,
+  // instead of the browser finding them one import level at a time.
+  if (!html.includes('rel="modulepreload"')) {
+    const mods = new Set(["common.js", "nav.js", "chrome.js", "icons.js", "i18n.js"]);
+    const walkImports = (name) => {
+      let src = ""; try { src = readFileSync(join(dist, name), "utf8"); } catch { return; }
+      for (const [, dep] of src.matchAll(/(?:^|\n)\s*(?:import\s[^"';]*?from\s*|import\s*)["']\.\/([\w.-]+\.js)["']/g)) if (!mods.has(dep)) { mods.add(dep); walkImports(dep); }
+    };
+    for (const [, src] of html.matchAll(/<script type="module" src="(?:\.\/)?([\w.-]+\.js)"/g)) { mods.add(src); walkImports(src); }
+    [...mods].forEach(walkImports);
+    html = html.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">' + [...mods].map((m) => `<link rel="modulepreload" href="${m}">`).join(""));
+  }
   html = html.replace(/(<([a-z]+)\b[^>]*\bdata-icon="([a-z]+)"[^>]*>)\s*(<\/\2>)/g, (m, open, tag, name, close) => open + icon(name) + close);
   if (bar !== -1 && (!html.includes('class="appnav"') || !html.includes('rel="modulepreload"'))) console.warn(`build: ${f} has a top bar but no baked nav or modulepreload`);
   writeFileSync(file, html);

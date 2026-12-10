@@ -64,12 +64,10 @@ async function init() {
   const box = $("how");
   if (!box) return;
   try {
-    data.report = await loadPack("packs/report/india.json");
-    for (const id of ["uber", "instagram"]) data.platforms[id] = await loadPack(`packs/platforms/${id}.json`);
-    data.benefits = await loadPack("packs/benefits/india.json");
+    // All at once, not one after another.
+    [data.report, data.platforms.uber, data.platforms.instagram, data.benefits, data.dpdp, data.map] = await Promise.all(
+      ["packs/report/india.json", "packs/platforms/uber.json", "packs/platforms/instagram.json", "packs/benefits/india.json", "packs/compliance/dpdp.json", "packs/map/world.json"].map((p) => loadPack(p)));
     addDictionary(data.benefits.i18n);
-    data.dpdp = await loadPack("packs/compliance/dpdp.json");
-    data.map = await loadPack("packs/map/world.json");
     addDictionary(data.map.i18n);
   } catch {
     box.hidden = true;
