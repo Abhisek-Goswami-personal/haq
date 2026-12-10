@@ -180,7 +180,7 @@ export default {
   "faq.general.title": "Allgemeine Fragen",
   "welcome.title": "Willkommen bei Haq",
   "welcome.tag": "Deine Daten, deine Rechte",
-  "welcome.p1": "Sieh, welche Gesetze dich schützen und wo du Hilfe bekommst.",
+  "welcome.p1": "Sieh, welche Gesetze gelten könnten und wo du Hilfe bekommst.",
   "welcome.p2": "Finde staatliche Leistungen, die für dich infrage kommen.",
   "welcome.p3": "Alles bleibt auf deinem Handy. Kostenlos, ohne Anmeldung.",
   "welcome.go": "Los geht's",
