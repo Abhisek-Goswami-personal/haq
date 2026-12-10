@@ -8,6 +8,25 @@ import { loadPack, sha256 } from "./common.js";
 import { t, currentLang } from "./i18n.js";
 import { reviewLabel } from "./engine.js";
 
+// Sample cases use placeholders such as <your name>. They are shown in the
+// language the person uses, and are recognised in every language, so a sample
+// loaded in Hindi and then viewed in English still counts as "not filled in".
+const PLACEHOLDERS = {
+  "<your name> (parent of the child)": { hi: "<आपका नाम> (बच्चे के माता-पिता)", bn: "<আপনার নাম> (শিশুর অভিভাবক)", es: "<tu nombre> (madre o padre del menor)", fr: "<votre nom> (parent de l'enfant)", de: "<dein Name> (Elternteil des Kindes)" },
+  "<your name>": { hi: "<आपका नाम>", bn: "<আপনার নাম>", es: "<tu nombre>", fr: "<votre nom>", de: "<dein Name>" },
+  "<your phone number>": { hi: "<आपका फ़ोन नंबर>", bn: "<আপনার ফোন নম্বর>", es: "<tu número de teléfono>", fr: "<votre numéro de téléphone>", de: "<deine Telefonnummer>" },
+  "<your address>": { hi: "<आपका पता>", bn: "<আপনার ঠিকানা>", es: "<tu dirección>", fr: "<votre adresse>", de: "<deine Adresse>" },
+  "<name in the app>": { hi: "<ऐप में दिखा नाम>", bn: "<অ্যাপে দেখানো নাম>", es: "<nombre en la app>", fr: "<nom dans l'appli>", de: "<Name in der App>" },
+  "<vehicle number>": { hi: "<गाड़ी का नंबर>", bn: "<গাড়ির নম্বর>", es: "<matrícula>", fr: "<numéro d'immatriculation>", de: "<Kennzeichen>" },
+};
+const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const PLACEHOLDER = new RegExp(Object.entries(PLACEHOLDERS).flatMap(([en, tr]) => [en, ...Object.values(tr)]).map(reEsc).join("|"));
+const localPlaceholders = (v) => {
+  const lang = currentLang();
+  if (!v || lang === "en") return v;
+  return Object.entries(PLACEHOLDERS).reduce((s, [en, tr]) => s.split(en).join(tr[lang] || en), v);
+};
+
 const PLATFORM_IDS = ["instagram", "facebook", "linkedin", "uber", "ola", "rapido", "zomato", "swiggy", "blinkit", "zepto", "urbancompany"];
 const STEPS = ["Where", "What", "Who", "Details", "Proof", "Review"];
 const $ = (id) => document.getElementById(id);
@@ -407,7 +426,7 @@ function renderSummary() {
 // don't know them, and the police can't refuse a complaint without them.
 function strongerHtml() {
   const v = (id) => ($(id)?.value || "").trim();
-  const real = (x) => x && !/<your |<name in the app>|<vehicle number>/.test(x);
+  const real = (x) => x && !PLACEHOLDER.test(x);
   const miss = [
     !checked("who").length && ["Who it happened to", "3:victims"],
     !v("d-date") && ["When it happened", "4:d-date"],
@@ -673,7 +692,7 @@ function readMapsLink() {
 const proofTicks = new Set();
 const filled = (id, url) => {
   const v = ($(id)?.value || "").trim();
-  if (!v || /<your |<name in the app>|<vehicle number>/.test(v)) return false;
+  if (!v || PLACEHOLDER.test(v)) return false;
   return url ? /(https?:\/\/|www\.|\.(com|in|me|net|org)\/)/i.test(v) : true;
 };
 function proofItems() {
@@ -784,7 +803,7 @@ function loadExample(id) {
   $("affected").value = x.affected || "";
   $("app-name").value = x.appName || "";
   const set = { "d-date": d.date, "d-time": d.time, "d-place": d.place, "d-reference": d.reference, "d-other": d.otherPerson, "d-what": d.whatHappened, "d-witnesses": d.witnesses, "d-ticket": d.ticket, "d-name": d.yourName, "d-contact": d.contact };
-  Object.entries(set).forEach(([k, v]) => ($(k).value = v || ""));
+  Object.entries(set).forEach(([k, v]) => ($(k).value = localPlaceholders(v || "")));
   $("d-city").value = "";
   setCoords(null);
   document.querySelector('input[name="reviewer"][value="self"]').checked = true;
@@ -900,7 +919,7 @@ function render({ report, drafts: dr }) {
     ${report.emergency ? '<p class="emergency inline"><strong>Someone is in danger: call 112 first.</strong> Everything below can wait.</p>' : ""}
     ${last.quick ? "" : `<p class="pill soft">${reviewed}</p>`}
     ${caseHtml(true)}
-    ${/<your |<name in the app>|<vehicle number>/.test(JSON.stringify(last.details || {})) ? `<p class="check-note placeholder-note">${esc(t("Replace <your name> and <your phone number> with your own details before you send anything."))}</p>` : ""}
+    ${PLACEHOLDER.test(JSON.stringify(last.details || {})) ? `<p class="check-note placeholder-note">${esc(t("Replace <your name> and <your phone number> with your own details before you send anything."))}</p>` : ""}
     <article class="pack"><h3>What the law may say</h3>
       ${lawPicker}
       ${report.notes.map((n) => `<p class="check-note">${esc(n)}</p>`).join("")}
@@ -958,7 +977,7 @@ async function copy(text) {
 // the FIR details that are missing (or still a sample placeholder), in one short
 // sheet. Nothing is forced: "Print with blanks" prints lines to fill in by hand.
 const FIR_FIELDS = [["yourName", "fs-name", "d-name"], ["contact", "fs-contact", "d-contact"], ["date", "fs-date", "d-date"], ["time", "fs-time", "d-time"], ["place", "fs-place", "d-place"], ["whatHappened", "fs-what", "d-what"]];
-const blankish = (v) => !String(v || "").trim() || /<your |<name in the app>|<vehicle number>/.test(v);
+const blankish = (v) => !String(v || "").trim() || PLACEHOLDER.test(v);
 function printComplaint() {
   if (!last) return;
   const d = last.details;
