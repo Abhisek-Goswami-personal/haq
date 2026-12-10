@@ -27,3 +27,17 @@
   // 12 s, so on a slow phone the welcome isn't removed before the script arrives.
   setTimeout(function () { if (!root.hasAttribute("data-welcome-ready")) root.classList.remove("welcoming", "welcome-full", "welcome-splash"); }, 12000);
 })();
+// 4. The red strip shows the emergency number of the country picked on the Scam page
+// (kept on this device), on Home and Community. Report is for India only, so it keeps
+// 112, 181 and 1098. Numbers come from the Scam pack at build time. Runs here, early,
+// so the number doesn't change after the page shows.
+(function () {
+  var EMERGENCY = {/*__EMERGENCY__*/}, c = "";
+  try { c = localStorage.getItem("haq.country") || ""; } catch (e) { /* storage blocked: India */ }
+  var num = EMERGENCY[c];
+  if (c === "IN" || !/^[0-9]{2,6}$/.test(num || "") || /report\.html/.test(location.pathname)) return;
+  document.addEventListener("DOMContentLoaded", function () {
+    var strip = document.querySelector(".emergency"), sos = strip && strip.querySelector(".sos-link");
+    if (strip) strip.innerHTML = '<strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:' + num + '">' + num + "</a>." + (sos ? " " + sos.outerHTML : "");
+  });
+})();

@@ -2176,7 +2176,9 @@
         "enlace",
         "lien",
         "code de vérification",
-        "bestätigungscode"
+        "bestätigungscode",
+        "phishing",
+        "hameçonnage"
       ]
     },
     {
@@ -2200,7 +2202,11 @@
         "gendarmerie",
         "polizei",
         "zoll",
-        "haftbefehl"
+        "haftbefehl",
+        "चालान",
+        "challan",
+        "chalan",
+        "e-challan"
       ]
     },
     {
@@ -2238,7 +2244,8 @@
         "হ্যাক",
         "hackeado",
         "piraté",
-        "gehackt"
+        "gehackt",
+        "khata hack"
       ]
     },
     {
@@ -2280,7 +2287,8 @@
         "emploi",
         "travail à domicile",
         "nebenjob",
-        "heimarbeit"
+        "heimarbeit",
+        "naukri"
       ]
     },
     {
@@ -2341,7 +2349,9 @@
         "préstamo",
         "prêt",
         "kredit",
-        "darlehen"
+        "darlehen",
+        "karz",
+        "qarz"
       ]
     },
     {
@@ -2360,7 +2370,8 @@
         "loterie",
         "gagné",
         "gewinn",
-        "lotto"
+        "lotto",
+        "inaam"
       ]
     },
     {
@@ -2428,7 +2439,8 @@
         "reembolso",
         "remboursement",
         "rückerstattung",
-        "überweisung"
+        "überweisung",
+        "paise wapas"
       ]
     },
     {
@@ -2446,14 +2458,17 @@
         "ভাড়া",
         "বাড়িওয়ালা",
         "alquiler",
-        "casero",
         "fianza",
         "loyer",
         "propriétaire",
-        "caution",
         "miete",
         "vermieter",
-        "kaution"
+        "kaution",
+        "किराए",
+        "kiraye",
+        "kirayedar",
+        "token amount",
+        "broker"
       ]
     },
     {
@@ -2476,7 +2491,12 @@
         "association caritative",
         "spende",
         "spendenaufruf",
-        "wohltätig"
+        "wohltätig",
+        "donat",
+        "daan",
+        "zakat",
+        "donar",
+        "faire un don"
       ]
     },
     {
@@ -2487,17 +2507,17 @@
         "new bank account for payment",
         "vendor",
         "supplier",
-        "chalan",
-        "बिल",
-        "चालान",
         "ইনভয়েস",
-        "বিল",
         "factura",
         "proveedor",
         "facture",
         "fournisseur",
         "rechnung",
-        "lieferant"
+        "lieferant",
+        "iban",
+        "nouveau rib",
+        "bankverbindung",
+        "cuenta nueva"
       ]
     }
   ]
