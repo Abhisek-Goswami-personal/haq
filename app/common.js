@@ -103,6 +103,7 @@ async function watchForUpdate() {
 }
 watchForUpdate();
 
+// The offline copy downloads the whole app, so it starts only once the page has settled.
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("./sw.js").catch(() => {}), 4000), { once: true });
 }

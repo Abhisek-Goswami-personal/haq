@@ -87,7 +87,9 @@ function draw() {
 if (card) {
   // India facts and, mixed in, facts on laws that reach businesses across borders
   // (EU, UK, US). If one pack can't load, the other still shows.
-  Promise.allSettled([loadPack("packs/awareness/india.json"), loadPack("packs/awareness/global.json")])
+  // After the page has loaded, so the first screen isn't waiting on these packs.
+  new Promise((ok) => (document.readyState === "complete" ? ok() : addEventListener("load", ok, { once: true })))
+    .then(() => Promise.allSettled([loadPack("packs/awareness/india.json"), loadPack("packs/awareness/global.json")]))
     .then((rs) => {
       const [india, world] = rs.map((r) => (r.status === "fulfilled" ? r.value.facts : []));
       if (!india.length && !world.length) throw new Error("no facts");
