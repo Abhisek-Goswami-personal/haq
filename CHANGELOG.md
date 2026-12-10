@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **SOS opens every time.** Tapping "Open SOS" in the red strip now opens SOS every time, also after you closed it once or changed the language. Before, it sometimes needed a reload.
 - **More glass, and the help numbers stay on screen.** The tab bar (docked at the bottom on phones), menu, Back and Next bar and the red help strip use a clear, Apple-like glass. The red strip now stays at the top while you scroll, with the page title just under it, and the tab you open pops. Reduce transparency, more contrast or reduce motion still get solid, still bars.
 - **Red strip fits every phone.** With large text on a narrow phone, the numbers in the red strip ran off the screen. They now wrap, and a number always stays next to who it reaches.
 - **A plain tab bar on phones.** The bar at the bottom is now docked to the edge, solid, with no glass or blur, and the active tab has a light pink tint. The Back and Next bar matches.
