@@ -1142,7 +1142,7 @@ export default {
   "pieces of proof": "Beweise",
   "No date yet. Some routes have time limits, so the date matters.": "Noch kein Datum. Manche Wege haben Fristen, deshalb zählt das Datum.",
   "No screenshots yet. Online abuse is hard to prove without them.": "Noch keine Screenshots. Online-Belästigung ist ohne sie schwer zu beweisen.",
-  "This may not help your case:": "Das hilft deinem Fall vielleicht nicht:",
+  "Without this, your case may be weaker:": "Ohne das kann dein Fall schwächer sein:",
   "Add this to make it stronger:": "Füg das hinzu, um ihn zu stärken:",
   "Add proof": "Beweise hinzufügen",
   "Keep the original files and the phone. Don't edit or crop them.": "Bewahre die Originaldateien und das Handy auf. Nicht bearbeiten oder zuschneiden.",

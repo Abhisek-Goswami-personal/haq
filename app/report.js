@@ -720,7 +720,7 @@ function caseHtml(results) {
     if (noScreens) red.push(t("No screenshots yet. Online abuse is hard to prove without them."));
     const green = items.filter((i) => !i.done).slice(0, 3).map((i) => t(i.text));
     return `<div class="case">${head}
-      ${red.map((m) => `<p class="callout red"><b>${esc(t("This may not help your case:"))}</b> ${esc(m)}</p>`).join("")}
+      ${red.map((m) => `<p class="callout red"><b>${esc(t("Without this, your case may be weaker:"))}</b> ${esc(m)}</p>`).join("")}
       ${green.length ? `<div class="callout green"><b>${esc(t("Add this to make it stronger:"))}</b><ul>${green.map((g) => `<li>${esc(g)}</li>`).join("")}</ul><button type="button" class="btn ghost small" data-goto-proof>${esc(t("Add proof"))}</button></div>` : ""}
       <p class="callout amber">${esc(t("Keep the original files and the phone. Don't edit or crop them."))}</p></div>`;
   }
