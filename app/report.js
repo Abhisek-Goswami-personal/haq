@@ -417,7 +417,7 @@ function renderSummary() {
     ${row("The person is", affectedText(t), 3)}
     ${row("Confirmed", yes.join(" · "), 3)}
     ${row("Files", files.length ? `${files.length} added` : "", 5)}
-  </dl><button type="button" class="btn ghost small" data-go-step="1">Change answers</button>
+  </dl><button type="button" class="btn ghost small" data-go-step="1">${t("Edit answers")}</button>
   ${strongerHtml()}`;
   $("summary").querySelector("[data-go-step]").addEventListener("click", () => goTo(1));
   $("summary").querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => goTo(Number(b.dataset.edit))));
@@ -778,10 +778,10 @@ $("files").addEventListener("change", async (e) => {
 function renderFiles() {
   $("file-count").textContent = files.length ? `${files.length} file${files.length > 1 ? "s" : ""} added` : "";
   $("file-list").innerHTML = files.map((f, i) => `
-    <li>${f.url ? `<img src="${f.url}" alt="">` : '<span class="ficon">${icon("file")}</span>'}
+    <li>${f.url ? `<img src="${f.url}" alt="">` : `<span class="ficon">${icon("file")}</span>`}
       <div><strong>${esc(f.name)}</strong> <span class="muted">${(f.size / 1024).toFixed(0)} KB · modified ${f.modified.toLocaleString()}</span>
       <br><code title="SHA-256 fingerprint">${f.sha256}</code></div>
-      <button type="button" class="btn ghost small" data-remove="${i}" aria-label="Remove ${esc(f.name)}">Remove</button></li>`).join("");
+      <button type="button" class="btn ghost small" data-remove="${i}" aria-label="${esc(t("Remove"))} ${esc(f.name)}">${esc(t("Remove"))}</button></li>`).join("");
   $("file-list").querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => {
     const f = files.splice(Number(b.dataset.remove), 1)[0];
     if (f.url) URL.revokeObjectURL(f.url);
@@ -860,7 +860,7 @@ function actionsFor(r, dr) {
   const btns = [];
   if (r.phone) btns.push(tel(r.phone));
   if (r.action === "email" && r.email && draft) btns.push(`<a class="btn primary small" href="${esc(mailtoLink(r.email, draft))}">${icon("mail")}Open email, complaint filled in</a>`, copyBtn);
-  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>${icon("download")}Download FIR information (PDF)</button>`, r.url ? `<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${icon("globe")}<span>File online, if your state allows it</span><span class="vh">(opens in a new tab)</span></a>` : "", copyBtn);
+  else if (r.action === "pdf") btns.push(`<button type="button" class="btn primary small" data-print-complaint>${icon("download")}${t("Print FIR details")}</button>`, r.url ? `<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${icon("globe")}<span>File online, if your state allows it</span><span class="vh">(opens in a new tab)</span></a>` : "", copyBtn);
   else if ((r.action === "portal" || r.action === "email") && r.url) btns.push(draft ? `<button type="button" class="btn primary small" data-copy-open="${key}" data-url="${esc(r.url)}">${icon("copy")}Copy complaint and open the portal</button>` : `<a class="btn primary small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the official page</a>`);
   else if (r.action === "info" && draft) btns.push(copyBtn);
   else if (r.action === "steps") { if (r.url) btns.push(`<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the platform</a>`); btns.push(copyBtn); }
@@ -897,7 +897,7 @@ function render({ report, drafts: dr }) {
   const picked = report.laws.filter((l) => last.chosen.has(l.ref)).length;
   const lawPicker = `
     <div class="lawbar"><p class="small"><strong>${t("Read each law, then tick the ones that fit what happened.")}</strong> ${picked} / ${report.laws.length} ${t("ticked")}</p>
-      ${report.laws.length ? `<span class="lawbar-btns"><button type="button" class="btn ghost small" id="laws-all">${t("Select all")}</button><button type="button" class="btn ghost small" id="laws-none">${t("Clear")}</button></span>` : ""}</div>
+      ${report.laws.length ? `<span class="lawbar-btns"><button type="button" class="btn ghost small" id="laws-all">${t("Select all")}</button><button type="button" class="btn ghost small" id="laws-none">${t("Select none")}</button></span>` : ""}</div>
     ${lawItems ? `<ul class="lawlist">${lawItems}</ul>` : "<p>No specific section matched your answers. You can add one below.</p>"}
     ${last.custom.length ? `<ul class="lawlist">${last.custom.map((t, i) => `<li><label class="lawpick"><input type="checkbox" checked data-custom="${i}"><span>${esc(t)} <span class="muted">(added by you)</span></span></label></li>`).join("")}</ul>` : ""}
     <details class="morelaws"><summary>Add other laws (optional)</summary>

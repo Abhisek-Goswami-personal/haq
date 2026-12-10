@@ -54,7 +54,7 @@ const MODULES = {
     ],
     cases: () => NOTICES.map(({ id, label }) => ({ id, label })),
     try: () => "compliance.html",
-    tryLabel: "Open Compliance",
+    tryLabel: "Open Check",
   },
 };
 
