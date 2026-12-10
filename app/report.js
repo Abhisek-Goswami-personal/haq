@@ -621,7 +621,8 @@ function initSos() {
     window.print();
   });
   $("sos-open").addEventListener("click", openSos);
-  document.querySelectorAll('a[href="#sos"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openSos(); }));
+  // One listener for every "Open SOS" link, also the red strip's, which is redrawn after load.
+  document.addEventListener("click", (e) => { if (e.target.closest('a[href="#sos"]')) { e.preventDefault(); openSos(); } });
   $("sos-close").addEventListener("click", () => $("sos").close());
   $("sos").addEventListener("close", sosStop);
   $("sos-loc-go").addEventListener("click", sosLocate);
