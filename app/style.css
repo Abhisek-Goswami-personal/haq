@@ -103,7 +103,7 @@ a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center
 @media (max-width:640px){.grid,.modules{grid-template-columns:1fr}.files li{grid-template-columns:44px 1fr}.files li .btn{grid-column:2}}
 @media print{
   body{background:#fff}
-  body>*:not(#pack-print){display:none!important}
+  body:not(.printing)>*:not(#pack-print){display:none!important} /* Scam prints its own result (body.printing) */
   #pack-print{display:block;color:#000;font:12pt/1.45 system-ui,sans-serif}
   #pack-print table{border-collapse:collapse;width:100%;margin:6pt 0}
   #pack-print th,#pack-print td{border:1px solid #999;padding:4pt 6pt;text-align:left;vertical-align:top}
@@ -2108,7 +2108,7 @@ footer a{display:inline-block;padding:10px 0}
 #report-card .row{display:flex;flex-wrap:wrap;gap:8px}
 .sources ul{margin:8px 0;padding-left:20px}
 @media (max-width:620px){.kv{grid-template-columns:1fr;gap:4px}}
-@media print{body.printing header,body.printing footer,body.printing .soon-foot,body.printing #scam-main>*:not(#result),body.printing #result .results-head .btn,body.printing #result button{display:none!important}body.printing #result>div>section:not(#report-card),body.printing #result details{display:none!important}}
+@media print{body.printing .minibar,body.printing .appnav,body.printing header,body.printing footer,body.printing .soon-foot,body.printing #scam-main>*:not(#result),body.printing #result .results-head .btn,body.printing #result button{display:none!important}body.printing #result>div>section:not(#report-card),body.printing #result details{display:none!important}}
 html{scroll-padding-top:72px}
 .em-n{white-space:nowrap}
 #ex-note{grid-column:1/-1}
