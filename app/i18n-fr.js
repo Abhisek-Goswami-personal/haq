@@ -922,6 +922,7 @@ export default {
   "Apps and websites (India)": "Applis et sites (Inde)",
   "Ask for full steps for this app": "Demander toutes les étapes pour cette appli",
   "Dark mode": "Mode sombre",
+  "Country code": "Indicatif",
   "On this page": "Sur cette page",
   "yes": "oui",
   "no": "non",

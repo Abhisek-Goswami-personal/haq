@@ -142,13 +142,15 @@ const { timed, later, future } = clockFor(clockItems(world, ["finance"], regions
 const ics = clockIcs(timed);                            // a calendar file, one event per deadline
 
 // Scam: where to report in a country, what to do first, and the report as fields to copy
-import { routesFor, firstSteps, reportFields, reportText } from "./scam-engine.js";
+import { routesFor, firstSteps, reportFields, reportText, lawsFor, isFuture } from "./scam-engine.js";
 const scam = await load("packs/scam/world.json");
 const answers = { country: "IN", type: "phishing", lost: "yes", amount: "24,500", currency: "INR", shared: ["otp"] };
 routesFor(scam, "IN", answers);      // [{ kind: "call", label, tel: "1930", noteText, urgent }, { kind: "online", url, … }, …]
 firstSteps(scam, answers);           // [{ id: "bank", text }, { id: "secure", text }, …] most urgent first
 reportFields(scam, answers);         // [{ label: "Country", value: "India" }, …] one per answer, to copy into a form
 reportText(scam, answers);           // the same as one block of text
+lawsFor(scam, answers);              // { suggested: [{ id, kind, ref, source, kindText }], others: […], inferred, note }
+isFuture("2026-12-10T19:40", "Asia/Kolkata");   // true if that time hasn't come yet in that zone
 
 // Describe in a sentence
 readPerson("I'm a 45-year-old farmer with a bank account");   // { age: 45, work: "farmer", bank: true }

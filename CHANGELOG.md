@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Compliance: step numbers make sense per job.** The notice check counts 1, 2, 3 on its own; the breach report and the compliance map are named jobs without numbers, like the three tiles at the top. Old links (#clock, #step1, #map&…, #reg) still work.
-
+- Scam: laws that may apply in all 28 countries, each linked to the government's own law site, to tick into the report; "Something else" suggests laws from what you write. Dates can't be in the future, with a time zone for the country; the scammer's number takes the country's calling code; samples follow your country; the FAQs now answer real scam questions.
 - New Scam page: report a scam in 28 countries, with a general route for every other country. It shows what to do first, the official places to report (each from the body that runs it), a proof checklist with guidance for screenshots and PDFs, and a report ready to copy into the official form field by field, in all six languages. Nothing is sent. New tab in the app bar, card on Home, search entry, links (`scam.html#country=gb&type=phishing`) and the `scam-engine.js` engine for integrators.
 - Privacy notice: covers the Scam page.
 

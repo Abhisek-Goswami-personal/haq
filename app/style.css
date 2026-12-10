@@ -2086,6 +2086,18 @@ footer a{display:inline-block;padding:10px 0}
 .proof-tips ul{margin:8px 0;padding-left:20px}
 #result .route .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kvs{margin:10px 0;display:grid;gap:0}
+.phone-row{display:flex;gap:6px;min-width:0}
+.phone-row select{flex:0 0 7.5em;width:7.5em;min-width:0;text-overflow:ellipsis}
+.phone-row input{flex:1 1 auto;min-width:0;width:auto}
+#scam-main .grid>label{min-width:0}
+.warn-text{color:var(--bad);font-weight:600}
+.law-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.law-list .chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.law-list .chk input{margin-top:4px;flex:none}
+.law-list .chk span{display:grid;gap:3px}
+.law-list .chk small{color:var(--soft);font-weight:400;font-size:13.5px}
+.law-list .chk a{font-size:13.5px;width:fit-content}
+.laws-more summary{cursor:pointer;font-weight:600;margin-top:6px}
 .kv{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .kv dt{font-weight:700;font-size:14px}
 .kv dd{margin:0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}

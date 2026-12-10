@@ -48,7 +48,17 @@
     "tip_line": "Anonymous tip line.",
     "cross_border": "For scams by someone in another country. Shared with consumer protection agencies in many countries.",
     "se_card_online": "Card fraud can be reported online. For other fraud, call 114 14.",
-    "national_line": "National line to report cybercrime."
+    "national_line": "National line to report cybercrime.",
+    "laws_us": "Most scams are also crimes under your state’s law. Federal law applies when phones, the internet or more than one state are involved.",
+    "laws_gb": "These are the laws for England and Wales. In Scotland, fraud and extortion are common-law crimes; Northern Ireland has its own versions of some of these laws.",
+    "laws_au": "Fraud and blackmail are crimes under the law of each state and territory. The New South Wales sections are shown; other states and territories have similar laws.",
+    "laws_my": "Malaysian Acts are published by the Attorney General’s Chambers. Search there for the Act number to read the section.",
+    "laws_id": "Indonesia’s new Criminal Code (KUHP) took effect on 2 January 2026. Online scams can also fall under the Electronic Information and Transactions Law (UU ITE); ask the police which articles apply.",
+    "laws_th": "This is the Criminal Code’s fraud section, from the Office of the Council of State. Ask the police which other sections apply, such as those for computer crime.",
+    "laws_ae": "Ask the police or the prosecutor which other articles apply, for example for threats or blackmail.",
+    "laws_ng": "Ask the EFCC or the police for the full text of these Acts when you report.",
+    "laws_mx": "Each state also has its own criminal code. The police or prosecutor (Ministerio Público) decides which law applies.",
+    "laws_za": "Fraud is also a common-law crime in South Africa, even without a written section."
   },
   "types": [
     {
@@ -316,7 +326,51 @@
       ],
       "sources": [
         "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FraudLoanApps.pdf",
-        "https://services.india.gov.in/service/detail/chakshu-report-suspected-fraud-communication"
+        "https://services.india.gov.in/service/detail/chakshu-report-suspected-fraud-communication",
+        "https://www.indiacode.nic.in/handle/123456789/20062",
+        "https://www.indiacode.nic.in/handle/123456789/1999"
+      ],
+      "dial": "+91",
+      "zones": [
+        "Asia/Kolkata"
+      ],
+      "laws": [
+        {
+          "id": "in-1",
+          "kind": "fraud",
+          "ref": "Bharatiya Nyaya Sanhita, 2023, section 318 (cheating)",
+          "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+        },
+        {
+          "id": "in-2",
+          "kind": "identity",
+          "ref": "Bharatiya Nyaya Sanhita, 2023, section 319 (cheating by personation)",
+          "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+        },
+        {
+          "id": "in-3",
+          "kind": "official",
+          "ref": "Bharatiya Nyaya Sanhita, 2023, section 204 (personating a public servant)",
+          "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+        },
+        {
+          "id": "in-4",
+          "kind": "extortion",
+          "ref": "Bharatiya Nyaya Sanhita, 2023, section 308 (extortion)",
+          "source": "https://www.indiacode.nic.in/handle/123456789/20062"
+        },
+        {
+          "id": "in-5",
+          "kind": "computer_fraud",
+          "ref": "Information Technology Act, 2000, section 66D (cheating by personation using a computer resource)",
+          "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+        },
+        {
+          "id": "in-6",
+          "kind": "credentials",
+          "ref": "Information Technology Act, 2000, section 66C (identity theft: using someone’s password or other unique identification)",
+          "source": "https://www.indiacode.nic.in/handle/123456789/1999"
+        }
       ]
     },
     {
@@ -360,8 +414,56 @@
       "sources": [
         "https://consumer.ftc.gov/node/80808",
         "https://www.ftc.gov/node/88093",
-        "https://www.consumerfinance.gov/ask-cfpb/i-think-i-or-someone-i-know-was-the-victim-of-a-scam-or-financial-exploitation-who-can-i-contact-for-help-en-1777/"
-      ]
+        "https://www.consumerfinance.gov/ask-cfpb/i-think-i-or-someone-i-know-was-the-victim-of-a-scam-or-financial-exploitation-who-can-i-contact-for-help-en-1777/",
+        "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section1343&num=0&edition=prelim",
+        "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section1028&num=0&edition=prelim",
+        "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section1030&num=0&edition=prelim",
+        "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section875&num=0&edition=prelim",
+        "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section912&num=0&edition=prelim"
+      ],
+      "dial": "+1",
+      "zones": [
+        "America/New_York",
+        "America/Chicago",
+        "America/Denver",
+        "America/Phoenix",
+        "America/Los_Angeles",
+        "America/Anchorage",
+        "Pacific/Honolulu"
+      ],
+      "laws": [
+        {
+          "id": "us-1",
+          "kind": "fraud",
+          "ref": "18 U.S.C. § 1343 (wire fraud: fraud by phone, text, email or internet)",
+          "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section1343&num=0&edition=prelim"
+        },
+        {
+          "id": "us-2",
+          "kind": "identity",
+          "ref": "18 U.S.C. § 1028 (identity fraud)",
+          "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section1028&num=0&edition=prelim"
+        },
+        {
+          "id": "us-3",
+          "kind": "hacking",
+          "ref": "18 U.S.C. § 1030 (computer fraud and abuse)",
+          "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section1030&num=0&edition=prelim"
+        },
+        {
+          "id": "us-4",
+          "kind": "extortion",
+          "ref": "18 U.S.C. § 875 (threats sent across state lines, including to extort money)",
+          "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section875&num=0&edition=prelim"
+        },
+        {
+          "id": "us-5",
+          "kind": "official",
+          "ref": "18 U.S.C. § 912 (impersonating a federal officer or employee)",
+          "source": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section912&num=0&edition=prelim"
+        }
+      ],
+      "laws_note": "laws_us"
     },
     {
       "code": "GB",
@@ -404,8 +506,43 @@
       "sources": [
         "https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/",
         "https://www.gov.uk/report-suspicious-emails-websites-phishing",
-        "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
-      ]
+        "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+        "https://www.legislation.gov.uk/ukpga/2006/35/section/2",
+        "https://www.legislation.gov.uk/ukpga/1990/18/section/1",
+        "https://www.legislation.gov.uk/ukpga/1968/60/section/21",
+        "https://www.legislation.gov.uk/ukpga/1996/16/section/90"
+      ],
+      "dial": "+44",
+      "zones": [
+        "Europe/London"
+      ],
+      "laws": [
+        {
+          "id": "gb-1",
+          "kind": "fraud",
+          "ref": "Fraud Act 2006, section 2 (fraud by false representation)",
+          "source": "https://www.legislation.gov.uk/ukpga/2006/35/section/2"
+        },
+        {
+          "id": "gb-2",
+          "kind": "hacking",
+          "ref": "Computer Misuse Act 1990, section 1 (unauthorised access to computer material)",
+          "source": "https://www.legislation.gov.uk/ukpga/1990/18/section/1"
+        },
+        {
+          "id": "gb-3",
+          "kind": "extortion",
+          "ref": "Theft Act 1968, section 21 (blackmail)",
+          "source": "https://www.legislation.gov.uk/ukpga/1968/60/section/21"
+        },
+        {
+          "id": "gb-4",
+          "kind": "official",
+          "ref": "Police Act 1996, section 90 (impersonating a police officer)",
+          "source": "https://www.legislation.gov.uk/ukpga/1996/16/section/90"
+        }
+      ],
+      "laws_note": "laws_gb"
     },
     {
       "code": "CA",
@@ -434,7 +571,61 @@
       ],
       "sources": [
         "https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm",
-        "https://www.rcmp-grc.gc.ca/en/economic-financial-crime/reporting-financial-crime"
+        "https://www.rcmp-grc.gc.ca/en/economic-financial-crime/reporting-financial-crime",
+        "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-380.html",
+        "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-402.2.html",
+        "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-403.html",
+        "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-342.1.html",
+        "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-346.html",
+        "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-130.html"
+      ],
+      "dial": "+1",
+      "zones": [
+        "America/St_Johns",
+        "America/Halifax",
+        "America/Toronto",
+        "America/Winnipeg",
+        "America/Regina",
+        "America/Edmonton",
+        "America/Vancouver"
+      ],
+      "laws": [
+        {
+          "id": "ca-1",
+          "kind": "fraud",
+          "ref": "Criminal Code, section 380 (fraud)",
+          "source": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-380.html"
+        },
+        {
+          "id": "ca-2",
+          "kind": "identity",
+          "ref": "Criminal Code, section 402.2 (identity theft)",
+          "source": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-402.2.html"
+        },
+        {
+          "id": "ca-3",
+          "kind": "identity",
+          "ref": "Criminal Code, section 403 (identity fraud)",
+          "source": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-403.html"
+        },
+        {
+          "id": "ca-4",
+          "kind": "hacking",
+          "ref": "Criminal Code, section 342.1 (unauthorized use of a computer)",
+          "source": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-342.1.html"
+        },
+        {
+          "id": "ca-5",
+          "kind": "extortion",
+          "ref": "Criminal Code, section 346 (extortion)",
+          "source": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-346.html"
+        },
+        {
+          "id": "ca-6",
+          "kind": "official",
+          "ref": "Criminal Code, section 130 (personating a peace officer)",
+          "source": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-130.html"
+        }
       ]
     },
     {
@@ -458,8 +649,47 @@
       ],
       "sources": [
         "https://www.cyber.gov.au/recover-from-scams",
-        "https://www.accc.gov.au/consumers/stay-protected/scams"
-      ]
+        "https://www.accc.gov.au/consumers/stay-protected/scams",
+        "https://legislation.nsw.gov.au/view/html/inforce/current/act-1900-040#sec.192E",
+        "https://legislation.nsw.gov.au/view/html/inforce/current/act-1900-040#sec.249K",
+        "https://www.legislation.gov.au/C2004A04868/latest/text"
+      ],
+      "dial": "+61",
+      "zones": [
+        "Australia/Perth",
+        "Australia/Darwin",
+        "Australia/Adelaide",
+        "Australia/Brisbane",
+        "Australia/Sydney",
+        "Australia/Hobart"
+      ],
+      "laws": [
+        {
+          "id": "au-1",
+          "kind": "fraud",
+          "ref": "Crimes Act 1900 (NSW), section 192E (fraud)",
+          "source": "https://legislation.nsw.gov.au/view/html/inforce/current/act-1900-040#sec.192E"
+        },
+        {
+          "id": "au-2",
+          "kind": "extortion",
+          "ref": "Crimes Act 1900 (NSW), section 249K (blackmail)",
+          "source": "https://legislation.nsw.gov.au/view/html/inforce/current/act-1900-040#sec.249K"
+        },
+        {
+          "id": "au-3",
+          "kind": "credentials",
+          "ref": "Criminal Code Act 1995 (Cth), section 480.4 (dishonestly obtaining or dealing in personal financial information)",
+          "source": "https://www.legislation.gov.au/C2004A04868/latest/text"
+        },
+        {
+          "id": "au-4",
+          "kind": "official",
+          "ref": "Criminal Code Act 1995 (Cth), section 148.1 (impersonating a Commonwealth public official)",
+          "source": "https://www.legislation.gov.au/C2004A04868/latest/text"
+        }
+      ],
+      "laws_note": "laws_au"
     },
     {
       "code": "NZ",
@@ -489,7 +719,33 @@
       ],
       "sources": [
         "https://www.govt.nz/browse/law-crime-and-justice/scams",
-        "https://www.police.govt.nz/node/77591"
+        "https://www.police.govt.nz/node/77591",
+        "https://www.legislation.govt.nz/act/public/1961/0043/latest/DLM330275.html",
+        "https://www.legislation.govt.nz/act/public/1961/0043/latest/whole.html"
+      ],
+      "dial": "+64",
+      "zones": [
+        "Pacific/Auckland"
+      ],
+      "laws": [
+        {
+          "id": "nz-1",
+          "kind": "fraud",
+          "ref": "Crimes Act 1961, section 240 (obtaining by deception or causing loss by deception)",
+          "source": "https://www.legislation.govt.nz/act/public/1961/0043/latest/DLM330275.html"
+        },
+        {
+          "id": "nz-2",
+          "kind": "hacking",
+          "ref": "Crimes Act 1961, section 249 (accessing a computer system for a dishonest purpose)",
+          "source": "https://www.legislation.govt.nz/act/public/1961/0043/latest/whole.html"
+        },
+        {
+          "id": "nz-3",
+          "kind": "extortion",
+          "ref": "Crimes Act 1961, section 237 (blackmail)",
+          "source": "https://www.legislation.govt.nz/act/public/1961/0043/latest/whole.html"
+        }
       ]
     },
     {
@@ -507,7 +763,41 @@
       ],
       "sources": [
         "https://www.garda.ie/en/crime/fraud/",
-        "https://www.garda.ie/cybercrime"
+        "https://www.garda.ie/cybercrime",
+        "https://www.irishstatutebook.ie/eli/2001/act/50/section/6/enacted/en/html",
+        "https://www.irishstatutebook.ie/eli/2001/act/50/section/9/enacted/en/html",
+        "https://www.irishstatutebook.ie/eli/2017/act/11/section/2/enacted/en/html",
+        "https://www.irishstatutebook.ie/eli/1994/act/2/section/17/enacted/en/html"
+      ],
+      "dial": "+353",
+      "zones": [
+        "Europe/Dublin"
+      ],
+      "laws": [
+        {
+          "id": "ie-1",
+          "kind": "fraud",
+          "ref": "Criminal Justice (Theft and Fraud Offences) Act 2001, section 6 (making gain or causing loss by deception)",
+          "source": "https://www.irishstatutebook.ie/eli/2001/act/50/section/6/enacted/en/html"
+        },
+        {
+          "id": "ie-2",
+          "kind": "computer_fraud",
+          "ref": "Criminal Justice (Theft and Fraud Offences) Act 2001, section 9 (unlawful use of a computer)",
+          "source": "https://www.irishstatutebook.ie/eli/2001/act/50/section/9/enacted/en/html"
+        },
+        {
+          "id": "ie-3",
+          "kind": "hacking",
+          "ref": "Criminal Justice (Offences Relating to Information Systems) Act 2017, section 2 (accessing an information system without lawful authority)",
+          "source": "https://www.irishstatutebook.ie/eli/2017/act/11/section/2/enacted/en/html"
+        },
+        {
+          "id": "ie-4",
+          "kind": "extortion",
+          "ref": "Criminal Justice (Public Order) Act 1994, section 17 (blackmail, extortion and demanding money with menaces)",
+          "source": "https://www.irishstatutebook.ie/eli/1994/act/2/section/17/enacted/en/html"
+        }
       ]
     },
     {
@@ -525,7 +815,48 @@
       ],
       "sources": [
         "https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99089036034002",
-        "https://www.bka.de/DE/KontaktAufnehmen/Onlinewachen/onlinewachen_node.html"
+        "https://www.bka.de/DE/KontaktAufnehmen/Onlinewachen/onlinewachen_node.html",
+        "https://www.gesetze-im-internet.de/stgb/__263.html",
+        "https://www.gesetze-im-internet.de/stgb/__263a.html",
+        "https://www.gesetze-im-internet.de/stgb/__202a.html",
+        "https://www.gesetze-im-internet.de/stgb/__253.html",
+        "https://www.gesetze-im-internet.de/stgb/__132.html"
+      ],
+      "dial": "+49",
+      "zones": [
+        "Europe/Berlin"
+      ],
+      "laws": [
+        {
+          "id": "de-1",
+          "kind": "fraud",
+          "ref": "Strafgesetzbuch (StGB) § 263 Betrug (fraud)",
+          "source": "https://www.gesetze-im-internet.de/stgb/__263.html"
+        },
+        {
+          "id": "de-2",
+          "kind": "computer_fraud",
+          "ref": "Strafgesetzbuch (StGB) § 263a Computerbetrug (computer fraud)",
+          "source": "https://www.gesetze-im-internet.de/stgb/__263a.html"
+        },
+        {
+          "id": "de-3",
+          "kind": "hacking",
+          "ref": "Strafgesetzbuch (StGB) § 202a Ausspähen von Daten (spying on data)",
+          "source": "https://www.gesetze-im-internet.de/stgb/__202a.html"
+        },
+        {
+          "id": "de-4",
+          "kind": "extortion",
+          "ref": "Strafgesetzbuch (StGB) § 253 Erpressung (extortion)",
+          "source": "https://www.gesetze-im-internet.de/stgb/__253.html"
+        },
+        {
+          "id": "de-5",
+          "kind": "official",
+          "ref": "Strafgesetzbuch (StGB) § 132 Amtsanmaßung (pretending to hold public office)",
+          "source": "https://www.gesetze-im-internet.de/stgb/__132.html"
+        }
       ]
     },
     {
@@ -548,7 +879,40 @@
       ],
       "sources": [
         "https://www.service-public.gouv.fr/particuliers/vosdroits/F47157",
-        "https://justice.gouv.fr/sites/default/files/migrations/portail/bo/2022/20220331/INTC2209461C.pdf"
+        "https://justice.gouv.fr/sites/default/files/migrations/portail/bo/2022/20220331/INTC2209461C.pdf",
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418192",
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023709201",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719/"
+      ],
+      "dial": "+33",
+      "zones": [
+        "Europe/Paris"
+      ],
+      "laws": [
+        {
+          "id": "fr-1",
+          "kind": "fraud",
+          "ref": "Code pénal, article 313-1 (escroquerie: fraud)",
+          "source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418192"
+        },
+        {
+          "id": "fr-2",
+          "kind": "identity",
+          "ref": "Code pénal, article 226-4-1 (usurpation d’identité: identity theft)",
+          "source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023709201"
+        },
+        {
+          "id": "fr-3",
+          "kind": "hacking",
+          "ref": "Code pénal, article 323-1 (accès frauduleux à un système informatique: hacking)",
+          "source": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719/"
+        },
+        {
+          "id": "fr-4",
+          "kind": "extortion",
+          "ref": "Code pénal, article 312-10 (chantage: blackmail)",
+          "source": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719/"
+        }
       ]
     },
     {
@@ -578,7 +942,49 @@
       ],
       "sources": [
         "https://www.interior.gob.es/opencms/es/detalle/articulo/Mas-de-3000-denuncias-recibidas-desde-la-puesta-en-funcionamiento-de-la-denuncia-telematica-en-la-Guardia-Civil/",
-        "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transformacion-digital-y-funcion-publica/Paginas/2026/140726-telefono-017-ayuda-ciberseguridad.aspx"
+        "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transformacion-digital-y-funcion-publica/Paginas/2026/140726-telefono-017-ayuda-ciberseguridad.aspx",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a248",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a249",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a243",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a401"
+      ],
+      "dial": "+34",
+      "zones": [
+        "Europe/Madrid",
+        "Atlantic/Canary"
+      ],
+      "laws": [
+        {
+          "id": "es-1",
+          "kind": "fraud",
+          "ref": "Código Penal, artículo 248 (estafa: fraud)",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a248"
+        },
+        {
+          "id": "es-2",
+          "kind": "computer_fraud",
+          "ref": "Código Penal, artículo 249 (estafa informática: computer fraud)",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a249"
+        },
+        {
+          "id": "es-3",
+          "kind": "hacking",
+          "ref": "Código Penal, artículo 197 bis (acceso ilegal a sistemas: hacking)",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444"
+        },
+        {
+          "id": "es-4",
+          "kind": "extortion",
+          "ref": "Código Penal, artículo 243 (extorsión: extortion)",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a243"
+        },
+        {
+          "id": "es-5",
+          "kind": "identity",
+          "ref": "Código Penal, artículo 401 (usurpación del estado civil: posing as another person)",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a401"
+        }
       ]
     },
     {
@@ -595,7 +1001,48 @@
         }
       ],
       "sources": [
-        "https://poliziadistato.it/articolo/pdf/385d66573e97fe4751254032"
+        "https://poliziadistato.it/articolo/pdf/385d66573e97fe4751254032",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art640",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art640ter",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art494",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art615ter",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art629"
+      ],
+      "dial": "+39",
+      "zones": [
+        "Europe/Rome"
+      ],
+      "laws": [
+        {
+          "id": "it-1",
+          "kind": "fraud",
+          "ref": "Codice penale, art. 640 (truffa: fraud)",
+          "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art640"
+        },
+        {
+          "id": "it-2",
+          "kind": "computer_fraud",
+          "ref": "Codice penale, art. 640-ter (frode informatica: computer fraud)",
+          "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art640ter"
+        },
+        {
+          "id": "it-3",
+          "kind": "identity",
+          "ref": "Codice penale, art. 494 (sostituzione di persona: impersonation)",
+          "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art494"
+        },
+        {
+          "id": "it-4",
+          "kind": "hacking",
+          "ref": "Codice penale, art. 615-ter (accesso abusivo a un sistema informatico: hacking)",
+          "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art615ter"
+        },
+        {
+          "id": "it-5",
+          "kind": "extortion",
+          "ref": "Codice penale, art. 629 (estorsione: extortion)",
+          "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art629"
+        }
       ]
     },
     {
@@ -620,7 +1067,38 @@
       ],
       "sources": [
         "https://www.om.nl/onderwerpen/cybercrime",
-        "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/cybercrime-en-cybersecurity/waar-kan-ik-cybercrime-melden"
+        "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/cybercrime-en-cybersecurity/waar-kan-ik-cybercrime-melden",
+        "https://wetten.overheid.nl/BWBR0001854/"
+      ],
+      "dial": "+31",
+      "zones": [
+        "Europe/Amsterdam"
+      ],
+      "laws": [
+        {
+          "id": "nl-1",
+          "kind": "fraud",
+          "ref": "Wetboek van Strafrecht, artikel 326 (oplichting: fraud)",
+          "source": "https://wetten.overheid.nl/BWBR0001854/"
+        },
+        {
+          "id": "nl-2",
+          "kind": "identity",
+          "ref": "Wetboek van Strafrecht, artikel 231b (identiteitsfraude: identity fraud)",
+          "source": "https://wetten.overheid.nl/BWBR0001854/"
+        },
+        {
+          "id": "nl-3",
+          "kind": "hacking",
+          "ref": "Wetboek van Strafrecht, artikel 138ab (computervredebreuk: hacking)",
+          "source": "https://wetten.overheid.nl/BWBR0001854/"
+        },
+        {
+          "id": "nl-4",
+          "kind": "extortion",
+          "ref": "Wetboek van Strafrecht, artikel 317 (afpersing: extortion) and 318 (afdreiging: blackmail)",
+          "source": "https://wetten.overheid.nl/BWBR0001854/"
+        }
       ]
     },
     {
@@ -643,7 +1121,38 @@
       ],
       "sources": [
         "https://ccb.belgium.be/news/phishing-messages-surge-safeonweb-receives-nearly-10-million-suspicious-alerts-2025",
-        "https://www.police.be/shape/en/node/13240"
+        "https://www.police.be/shape/en/node/13240",
+        "https://www.ejustice.just.fgov.be/eli/loi/1867/06/08/1867060850/justel"
+      ],
+      "dial": "+32",
+      "zones": [
+        "Europe/Brussels"
+      ],
+      "laws": [
+        {
+          "id": "be-1",
+          "kind": "fraud",
+          "ref": "Code pénal / Strafwetboek, article 496 (escroquerie / oplichting: fraud)",
+          "source": "https://www.ejustice.just.fgov.be/eli/loi/1867/06/08/1867060850/justel"
+        },
+        {
+          "id": "be-2",
+          "kind": "computer_fraud",
+          "ref": "Code pénal / Strafwetboek, article 504quater (fraude informatique / informaticabedrog: computer fraud)",
+          "source": "https://www.ejustice.just.fgov.be/eli/loi/1867/06/08/1867060850/justel"
+        },
+        {
+          "id": "be-3",
+          "kind": "hacking",
+          "ref": "Code pénal / Strafwetboek, article 550bis (hacking)",
+          "source": "https://www.ejustice.just.fgov.be/eli/loi/1867/06/08/1867060850/justel"
+        },
+        {
+          "id": "be-4",
+          "kind": "extortion",
+          "ref": "Code pénal / Strafwetboek, article 470 (extorsion / afpersing: extortion)",
+          "source": "https://www.ejustice.just.fgov.be/eli/loi/1867/06/08/1867060850/justel"
+        }
       ]
     },
     {
@@ -667,7 +1176,38 @@
         }
       ],
       "sources": [
-        "https://polisen.se/utsatt-for-brott/polisanmalan/bedragerier/bedragerier/"
+        "https://polisen.se/utsatt-for-brott/polisanmalan/bedragerier/bedragerier/",
+        "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/"
+      ],
+      "dial": "+46",
+      "zones": [
+        "Europe/Stockholm"
+      ],
+      "laws": [
+        {
+          "id": "se-1",
+          "kind": "fraud",
+          "ref": "Brottsbalken 9 kap. 1 § (bedrägeri: fraud)",
+          "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/"
+        },
+        {
+          "id": "se-2",
+          "kind": "extortion",
+          "ref": "Brottsbalken 9 kap. 4 § (utpressning: extortion)",
+          "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/"
+        },
+        {
+          "id": "se-3",
+          "kind": "identity",
+          "ref": "Brottsbalken 4 kap. 6 b § (olovlig identitetsanvändning: unlawful use of identity)",
+          "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/"
+        },
+        {
+          "id": "se-4",
+          "kind": "hacking",
+          "ref": "Brottsbalken 4 kap. 9 c § (dataintrång: hacking)",
+          "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/"
+        }
       ]
     },
     {
@@ -692,7 +1232,48 @@
       ],
       "sources": [
         "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/",
-        "https://www.police.gov.sg/media-room/news/20240927_launch_of_scamshield_suite_at_national_crime_prevention_council_gala_dinner_2024"
+        "https://www.police.gov.sg/media-room/news/20240927_launch_of_scamshield_suite_at_national_crime_prevention_council_gala_dinner_2024",
+        "https://sso.agc.gov.sg/Act/PC1871?ProvIds=pr420-",
+        "https://sso.agc.gov.sg/Act/PC1871?ProvIds=pr416-",
+        "https://sso.agc.gov.sg/Act/PC1871?ProvIds=pr170-",
+        "https://sso.agc.gov.sg/Act/PC1871?ProvIds=pr384-",
+        "https://sso.agc.gov.sg/Act/CMA1993?ProvIds=pr3-"
+      ],
+      "dial": "+65",
+      "zones": [
+        "Asia/Singapore"
+      ],
+      "laws": [
+        {
+          "id": "sg-1",
+          "kind": "fraud",
+          "ref": "Penal Code 1871, section 420 (cheating and dishonestly inducing a delivery of property)",
+          "source": "https://sso.agc.gov.sg/Act/PC1871?ProvIds=pr420-"
+        },
+        {
+          "id": "sg-2",
+          "kind": "identity",
+          "ref": "Penal Code 1871, section 416 (cheating by personation)",
+          "source": "https://sso.agc.gov.sg/Act/PC1871?ProvIds=pr416-"
+        },
+        {
+          "id": "sg-3",
+          "kind": "official",
+          "ref": "Penal Code 1871, section 170 (personating a public servant)",
+          "source": "https://sso.agc.gov.sg/Act/PC1871?ProvIds=pr170-"
+        },
+        {
+          "id": "sg-4",
+          "kind": "extortion",
+          "ref": "Penal Code 1871, section 384 (extortion)",
+          "source": "https://sso.agc.gov.sg/Act/PC1871?ProvIds=pr384-"
+        },
+        {
+          "id": "sg-5",
+          "kind": "hacking",
+          "ref": "Computer Misuse Act 1993, section 3 (unauthorised access to computer material)",
+          "source": "https://sso.agc.gov.sg/Act/CMA1993?ProvIds=pr3-"
+        }
       ]
     },
     {
@@ -716,8 +1297,46 @@
       ],
       "sources": [
         "https://www.malaysia.gov.my/en/topics/nsrc-997-hotline",
-        "https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity/nsrc-997-hotline"
-      ]
+        "https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity/nsrc-997-hotline",
+        "https://lom.agc.gov.my/"
+      ],
+      "dial": "+60",
+      "zones": [
+        "Asia/Kuala_Lumpur"
+      ],
+      "laws": [
+        {
+          "id": "my-1",
+          "kind": "fraud",
+          "ref": "Penal Code (Act 574), section 420 (cheating and dishonestly inducing delivery of property)",
+          "source": "https://lom.agc.gov.my/"
+        },
+        {
+          "id": "my-2",
+          "kind": "identity",
+          "ref": "Penal Code (Act 574), section 416 (cheating by personation)",
+          "source": "https://lom.agc.gov.my/"
+        },
+        {
+          "id": "my-3",
+          "kind": "official",
+          "ref": "Penal Code (Act 574), section 170 (personating a public servant)",
+          "source": "https://lom.agc.gov.my/"
+        },
+        {
+          "id": "my-4",
+          "kind": "extortion",
+          "ref": "Penal Code (Act 574), section 384 (extortion)",
+          "source": "https://lom.agc.gov.my/"
+        },
+        {
+          "id": "my-5",
+          "kind": "hacking",
+          "ref": "Computer Crimes Act 1997 (Act 563), section 3 (unauthorised access to computer material)",
+          "source": "https://lom.agc.gov.my/"
+        }
+      ],
+      "laws_note": "laws_my"
     },
     {
       "code": "PH",
@@ -734,7 +1353,40 @@
         }
       ],
       "sources": [
-        "https://alpha.pna.gov.ph/articles/1234236"
+        "https://alpha.pna.gov.ph/articles/1234236",
+        "https://www.officialgazette.gov.ph/1930/12/08/act-no-3815-s-1930/",
+        "https://www.officialgazette.gov.ph/2012/09/12/republic-act-no-10175/",
+        "https://www.officialgazette.gov.ph/2024/07/20/republic-act-no-12010/"
+      ],
+      "dial": "+63",
+      "zones": [
+        "Asia/Manila"
+      ],
+      "laws": [
+        {
+          "id": "ph-1",
+          "kind": "fraud",
+          "ref": "Revised Penal Code (Act No. 3815), article 315 (estafa: swindling)",
+          "source": "https://www.officialgazette.gov.ph/1930/12/08/act-no-3815-s-1930/"
+        },
+        {
+          "id": "ph-2",
+          "kind": "computer_fraud",
+          "ref": "Cybercrime Prevention Act of 2012 (Republic Act No. 10175), section 4(b)(2) (computer-related fraud)",
+          "source": "https://www.officialgazette.gov.ph/2012/09/12/republic-act-no-10175/"
+        },
+        {
+          "id": "ph-3",
+          "kind": "identity",
+          "ref": "Cybercrime Prevention Act of 2012 (Republic Act No. 10175), section 4(b)(3) (computer-related identity theft)",
+          "source": "https://www.officialgazette.gov.ph/2012/09/12/republic-act-no-10175/"
+        },
+        {
+          "id": "ph-4",
+          "kind": "credentials",
+          "ref": "Anti-Financial Account Scamming Act (Republic Act No. 12010), section 4 (financial account scamming)",
+          "source": "https://www.officialgazette.gov.ph/2024/07/20/republic-act-no-12010/"
+        }
       ]
     },
     {
@@ -752,8 +1404,24 @@
         }
       ],
       "sources": [
-        "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/Waspada-Penipuan-Website-Mengatasnamakan-Indonesia-Anti-Scam-Centre-IASC.aspx"
-      ]
+        "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/Waspada-Penipuan-Website-Mengatasnamakan-Indonesia-Anti-Scam-Centre-IASC.aspx",
+        "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023"
+      ],
+      "dial": "+62",
+      "zones": [
+        "Asia/Jakarta",
+        "Asia/Makassar",
+        "Asia/Jayapura"
+      ],
+      "laws": [
+        {
+          "id": "id-1",
+          "kind": "fraud",
+          "ref": "Kitab Undang-Undang Hukum Pidana (UU No. 1 Tahun 2023), Pasal 492 (penipuan: fraud)",
+          "source": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023"
+        }
+      ],
+      "laws_note": "laws_id"
     },
     {
       "code": "TH",
@@ -777,8 +1445,22 @@
       ],
       "sources": [
         "https://www.mdes.go.th/AOC1441/En",
-        "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/340595"
-      ]
+        "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/340595",
+        "https://lawforasean.ocs.go.th/File/files/1474502656.6796f113a42d3e132328a920f73aba5a.pdf"
+      ],
+      "dial": "+66",
+      "zones": [
+        "Asia/Bangkok"
+      ],
+      "laws": [
+        {
+          "id": "th-1",
+          "kind": "fraud",
+          "ref": "Criminal Code, section 341 (fraud)",
+          "source": "https://lawforasean.ocs.go.th/File/files/1474502656.6796f113a42d3e132328a920f73aba5a.pdf"
+        }
+      ],
+      "laws_note": "laws_th"
     },
     {
       "code": "HK",
@@ -800,7 +1482,39 @@
       ],
       "sources": [
         "https://police.gov.hk/ppp_en/04_crime_matters/adcc",
-        "https://www.adcc.gov.hk/en-hk/contact-us.html"
+        "https://www.adcc.gov.hk/en-hk/contact-us.html",
+        "https://www.elegislation.gov.hk/hk/cap210",
+        "https://www.elegislation.gov.hk/hk/cap200"
+      ],
+      "dial": "+852",
+      "zones": [
+        "Asia/Hong_Kong"
+      ],
+      "laws": [
+        {
+          "id": "hk-1",
+          "kind": "fraud",
+          "ref": "Theft Ordinance (Cap. 210), section 16A (fraud)",
+          "source": "https://www.elegislation.gov.hk/hk/cap210"
+        },
+        {
+          "id": "hk-2",
+          "kind": "fraud",
+          "ref": "Theft Ordinance (Cap. 210), section 17 (obtaining property by deception)",
+          "source": "https://www.elegislation.gov.hk/hk/cap210"
+        },
+        {
+          "id": "hk-3",
+          "kind": "extortion",
+          "ref": "Theft Ordinance (Cap. 210), section 23 (blackmail)",
+          "source": "https://www.elegislation.gov.hk/hk/cap210"
+        },
+        {
+          "id": "hk-4",
+          "kind": "hacking",
+          "ref": "Crimes Ordinance (Cap. 200), section 161 (access to a computer with criminal or dishonest intent)",
+          "source": "https://www.elegislation.gov.hk/hk/cap200"
+        }
       ]
     },
     {
@@ -825,7 +1539,41 @@
       ],
       "sources": [
         "https://www.police.ntpc.gov.tw/cp-2884-105932-2.html",
-        "https://www.moi.gov.tw/News_Content.aspx?n=4&s=331426"
+        "https://www.moi.gov.tw/News_Content.aspx?n=4&s=331426",
+        "https://law.moj.gov.tw/ENG/LawClass/LawSingle.aspx?pcode=C0000001&flno=339",
+        "https://law.moj.gov.tw/ENG/LawClass/LawSingle.aspx?pcode=C0000001&flno=339-3",
+        "https://law.moj.gov.tw/ENG/LawClass/LawSingle.aspx?pcode=C0000001&flno=339-4",
+        "https://law.moj.gov.tw/ENG/LawClass/LawSingle.aspx?pcode=C0000001&flno=346"
+      ],
+      "dial": "+886",
+      "zones": [
+        "Asia/Taipei"
+      ],
+      "laws": [
+        {
+          "id": "tw-1",
+          "kind": "fraud",
+          "ref": "Criminal Code, article 339 (fraud)",
+          "source": "https://law.moj.gov.tw/ENG/LawClass/LawSingle.aspx?pcode=C0000001&flno=339"
+        },
+        {
+          "id": "tw-2",
+          "kind": "computer_fraud",
+          "ref": "Criminal Code, article 339-3 (computer fraud)",
+          "source": "https://law.moj.gov.tw/ENG/LawClass/LawSingle.aspx?pcode=C0000001&flno=339-3"
+        },
+        {
+          "id": "tw-3",
+          "kind": "official",
+          "ref": "Criminal Code, article 339-4 (aggravated fraud, including posing as a public official or using the internet)",
+          "source": "https://law.moj.gov.tw/ENG/LawClass/LawSingle.aspx?pcode=C0000001&flno=339-4"
+        },
+        {
+          "id": "tw-4",
+          "kind": "extortion",
+          "ref": "Criminal Code, article 346 (extortion)",
+          "source": "https://law.moj.gov.tw/ENG/LawClass/LawSingle.aspx?pcode=C0000001&flno=346"
+        }
       ]
     },
     {
@@ -854,7 +1602,39 @@
       ],
       "sources": [
         "https://www.gov-online.go.jp/kurashinosodan/list/ct_bouhan.html",
-        "https://www.kokusen.go.jp/news/data/n-20250423_2.html"
+        "https://www.kokusen.go.jp/news/data/n-20250423_2.html",
+        "https://laws.e-gov.go.jp/law/140AC0000000045",
+        "https://laws.e-gov.go.jp/law/411AC0000000128"
+      ],
+      "dial": "+81",
+      "zones": [
+        "Asia/Tokyo"
+      ],
+      "laws": [
+        {
+          "id": "jp-1",
+          "kind": "fraud",
+          "ref": "Penal Code (刑法), article 246 (fraud)",
+          "source": "https://laws.e-gov.go.jp/law/140AC0000000045"
+        },
+        {
+          "id": "jp-2",
+          "kind": "computer_fraud",
+          "ref": "Penal Code (刑法), article 246-2 (computer fraud)",
+          "source": "https://laws.e-gov.go.jp/law/140AC0000000045"
+        },
+        {
+          "id": "jp-3",
+          "kind": "extortion",
+          "ref": "Penal Code (刑法), article 249 (extortion)",
+          "source": "https://laws.e-gov.go.jp/law/140AC0000000045"
+        },
+        {
+          "id": "jp-4",
+          "kind": "hacking",
+          "ref": "Act on Prohibition of Unauthorized Computer Access (不正アクセス禁止法), article 3",
+          "source": "https://laws.e-gov.go.jp/law/411AC0000000128"
+        }
       ]
     },
     {
@@ -885,7 +1665,32 @@
       ],
       "sources": [
         "https://www.korea.kr/news/policyNewsView.do?newsId=148930266",
-        "https://www.korea.kr/multi/visualNewsView.do?newsId=148897221"
+        "https://www.korea.kr/multi/visualNewsView.do?newsId=148897221",
+        "https://www.law.go.kr/법령/형법"
+      ],
+      "dial": "+82",
+      "zones": [
+        "Asia/Seoul"
+      ],
+      "laws": [
+        {
+          "id": "kr-1",
+          "kind": "fraud",
+          "ref": "Criminal Act (형법), article 347 (fraud)",
+          "source": "https://www.law.go.kr/법령/형법"
+        },
+        {
+          "id": "kr-2",
+          "kind": "computer_fraud",
+          "ref": "Criminal Act (형법), article 347-2 (fraud by use of a computer)",
+          "source": "https://www.law.go.kr/법령/형법"
+        },
+        {
+          "id": "kr-3",
+          "kind": "extortion",
+          "ref": "Criminal Act (형법), article 350 (extortion)",
+          "source": "https://www.law.go.kr/법령/형법"
+        }
       ]
     },
     {
@@ -909,8 +1714,35 @@
       ],
       "sources": [
         "https://u.ae/en/information-and-services/justice-safety-and-the-law/cyber-safety-and-digital-security/report-cybercrimes-online",
-        "https://www.wam.ae/en/article/c2mg2hc-dubai-polices-interactive-platform-raises"
-      ]
+        "https://www.wam.ae/en/article/c2mg2hc-dubai-polices-interactive-platform-raises",
+        "https://uaelegislation.gov.ae/en/legislations/1529",
+        "https://uaelegislation.gov.ae/en/legislations/1526"
+      ],
+      "dial": "+971",
+      "zones": [
+        "Asia/Dubai"
+      ],
+      "laws": [
+        {
+          "id": "ae-1",
+          "kind": "fraud",
+          "ref": "Federal Decree-Law No. 31 of 2021 (Crimes and Penalties Law), article 451 (fraud)",
+          "source": "https://uaelegislation.gov.ae/en/legislations/1529"
+        },
+        {
+          "id": "ae-2",
+          "kind": "computer_fraud",
+          "ref": "Federal Decree-Law No. 34 of 2021 on Countering Rumours and Cybercrimes, article 40 (internet fraud)",
+          "source": "https://uaelegislation.gov.ae/en/legislations/1526"
+        },
+        {
+          "id": "ae-3",
+          "kind": "identity",
+          "ref": "Federal Decree-Law No. 34 of 2021 on Countering Rumours and Cybercrimes, article 11 (fake emails, websites and accounts)",
+          "source": "https://uaelegislation.gov.ae/en/legislations/1526"
+        }
+      ],
+      "laws_note": "laws_ae"
     },
     {
       "code": "NG",
@@ -933,7 +1765,32 @@
       "sources": [
         "https://www.efcc.gov.ng/",
         "https://www.efcc.gov.ng/news-and-information/news-release/9462-at-ncc-forum-efcc-charges-ebonyi-residents-to-report-cybercrime-to-commission"
-      ]
+      ],
+      "dial": "+234",
+      "zones": [
+        "Africa/Lagos"
+      ],
+      "laws": [
+        {
+          "id": "ng-1",
+          "kind": "fraud",
+          "ref": "Advance Fee Fraud and Other Fraud Related Offences Act 2006, section 1 (obtaining property by false pretence)",
+          "source": "https://www.efcc.gov.ng/"
+        },
+        {
+          "id": "ng-2",
+          "kind": "computer_fraud",
+          "ref": "Cybercrimes (Prohibition, Prevention, etc.) Act 2015, as amended in 2024, section 14 (computer-related fraud)",
+          "source": "https://www.efcc.gov.ng/"
+        },
+        {
+          "id": "ng-3",
+          "kind": "identity",
+          "ref": "Cybercrimes (Prohibition, Prevention, etc.) Act 2015, as amended in 2024, section 22 (identity theft and impersonation)",
+          "source": "https://www.efcc.gov.ng/"
+        }
+      ],
+      "laws_note": "laws_ng"
     },
     {
       "code": "BR",
@@ -949,7 +1806,47 @@
         }
       ],
       "sources": [
-        "https://www.gov.br/pt-br/servicos/registrar-ocorrencia-policial-online"
+        "https://www.gov.br/pt-br/servicos/registrar-ocorrencia-policial-online",
+        "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+      ],
+      "dial": "+55",
+      "zones": [
+        "America/Sao_Paulo",
+        "America/Manaus",
+        "America/Rio_Branco",
+        "America/Noronha"
+      ],
+      "laws": [
+        {
+          "id": "br-1",
+          "kind": "fraud",
+          "ref": "Código Penal, art. 171 (estelionato: fraud), including § 2º-A (fraude eletrônica: online fraud)",
+          "source": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        },
+        {
+          "id": "br-2",
+          "kind": "extortion",
+          "ref": "Código Penal, art. 158 (extorsão: extortion)",
+          "source": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        },
+        {
+          "id": "br-3",
+          "kind": "identity",
+          "ref": "Código Penal, art. 307 (falsa identidade: false identity)",
+          "source": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        },
+        {
+          "id": "br-4",
+          "kind": "hacking",
+          "ref": "Código Penal, art. 154-A (invasão de dispositivo informático: hacking a device)",
+          "source": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        },
+        {
+          "id": "br-5",
+          "kind": "official",
+          "ref": "Código Penal, art. 328 (usurpação de função pública: posing as a public official)",
+          "source": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        }
       ]
     },
     {
@@ -977,8 +1874,44 @@
         }
       ],
       "sources": [
-        "https://www.gob.mx/sspc/documentos/ciberguia"
-      ]
+        "https://www.gob.mx/sspc/documentos/ciberguia",
+        "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+      ],
+      "dial": "+52",
+      "zones": [
+        "America/Mexico_City",
+        "America/Cancun",
+        "America/Chihuahua",
+        "America/Hermosillo",
+        "America/Tijuana"
+      ],
+      "laws": [
+        {
+          "id": "mx-1",
+          "kind": "fraud",
+          "ref": "Código Penal Federal, artículo 386 (fraude: fraud)",
+          "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+        },
+        {
+          "id": "mx-2",
+          "kind": "extortion",
+          "ref": "Código Penal Federal, artículo 390 (extorsión: extortion)",
+          "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+        },
+        {
+          "id": "mx-3",
+          "kind": "hacking",
+          "ref": "Código Penal Federal, artículo 211 bis 1 (acceso ilícito a sistemas: hacking)",
+          "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+        },
+        {
+          "id": "mx-4",
+          "kind": "official",
+          "ref": "Código Penal Federal, artículo 250 (usurpación de funciones: posing as a public official)",
+          "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+        }
+      ],
+      "laws_note": "laws_mx"
     },
     {
       "code": "ZA",
@@ -1002,8 +1935,34 @@
       ],
       "sources": [
         "https://www.gov.za/services/report-crime/how-report-crime",
-        "https://www.vukuzenzele.gov.za/report-crime-through-crime-stop-hotline"
-      ]
+        "https://www.vukuzenzele.gov.za/report-crime-through-crime-stop-hotline",
+        "https://www.gov.za/documents/cybercrimes-act-19-2020-1-jun-2021-0000"
+      ],
+      "dial": "+27",
+      "zones": [
+        "Africa/Johannesburg"
+      ],
+      "laws": [
+        {
+          "id": "za-1",
+          "kind": "computer_fraud",
+          "ref": "Cybercrimes Act 19 of 2020, section 8 (cyber fraud)",
+          "source": "https://www.gov.za/documents/cybercrimes-act-19-2020-1-jun-2021-0000"
+        },
+        {
+          "id": "za-2",
+          "kind": "extortion",
+          "ref": "Cybercrimes Act 19 of 2020, section 10 (cyber extortion)",
+          "source": "https://www.gov.za/documents/cybercrimes-act-19-2020-1-jun-2021-0000"
+        },
+        {
+          "id": "za-3",
+          "kind": "hacking",
+          "ref": "Cybercrimes Act 19 of 2020, section 2 (unlawful access)",
+          "source": "https://www.gov.za/documents/cybercrimes-act-19-2020-1-jun-2021-0000"
+        }
+      ],
+      "laws_note": "laws_za"
     }
   ],
   "watch": [
@@ -1131,6 +2090,345 @@
           "payment"
         ]
       }
+    }
+  ],
+  "law_kinds": {
+    "fraud": "Fraud or cheating: tricking someone into handing over money, property or details.",
+    "computer_fraud": "Fraud using a phone, computer or the internet, such as fake links, apps, payments or websites.",
+    "identity": "Pretending to be someone else, or using another person’s identity or details.",
+    "official": "Pretending to be a police officer, government official or other public servant.",
+    "extortion": "Extortion or blackmail: demanding money or something else with threats, including threats to share photos or videos.",
+    "hacking": "Getting into a computer, phone or account without permission.",
+    "credentials": "Stealing or using someone’s passwords, OTPs, card or bank details."
+  },
+  "law_rules": {
+    "fraud": [
+      "*"
+    ],
+    "computer_fraud": [
+      "contact:call",
+      "contact:sms",
+      "contact:messaging",
+      "contact:email",
+      "contact:social",
+      "contact:website",
+      "contact:dating",
+      "type:phishing",
+      "type:account",
+      "type:tech-support",
+      "type:shopping",
+      "type:investment",
+      "type:job",
+      "type:prize",
+      "type:invoice",
+      "type:payment",
+      "type:loan",
+      "type:rental",
+      "type:charity",
+      "type:romance",
+      "type:impersonation-company",
+      "type:impersonation-gov",
+      "type:family"
+    ],
+    "identity": [
+      "type:impersonation-company",
+      "type:impersonation-gov",
+      "type:family",
+      "type:account",
+      "type:romance",
+      "shared:id-doc"
+    ],
+    "official": [
+      "type:impersonation-gov"
+    ],
+    "extortion": [
+      "type:extortion",
+      "type:impersonation-gov"
+    ],
+    "hacking": [
+      "type:account",
+      "type:tech-support",
+      "shared:remote",
+      "shared:bank-login"
+    ],
+    "credentials": [
+      "type:phishing",
+      "type:account",
+      "shared:otp",
+      "shared:card",
+      "shared:bank-login"
+    ]
+  },
+  "text_hints": [
+    {
+      "type": "phishing",
+      "words": [
+        "link",
+        "kyc",
+        "otp",
+        "one-time",
+        "click",
+        "लिंक",
+        "ओटीपी",
+        "केवाईसी",
+        "লিংক",
+        "ওটিপি",
+        "enlace",
+        "lien",
+        "code de vérification",
+        "bestätigungscode"
+      ]
+    },
+    {
+      "type": "impersonation-gov",
+      "words": [
+        "police",
+        "cbi",
+        "customs",
+        "arrest",
+        "court",
+        "digital arrest",
+        "पुलिस",
+        "गिरफ्तार",
+        "गिरफ़्तार",
+        "कस्टम",
+        "পুলিশ",
+        "গ্রেফতার",
+        "policía",
+        "arresto",
+        "aduana",
+        "gendarmerie",
+        "polizei",
+        "zoll",
+        "haftbefehl"
+      ]
+    },
+    {
+      "type": "extortion",
+      "words": [
+        "blackmail",
+        "nude",
+        "threat",
+        "leak my",
+        "video call",
+        "sextort",
+        "ब्लैकमेल",
+        "धमकी",
+        "অশ্লীল",
+        "ব্ল্যাকমেল",
+        "হুমকি",
+        "chantaje",
+        "extorsión",
+        "amenaza",
+        "chantage",
+        "menace",
+        "erpress",
+        "drohung",
+        "droht"
+      ]
+    },
+    {
+      "type": "account",
+      "words": [
+        "hacked",
+        "hack",
+        "account taken",
+        "lost access",
+        "हैक",
+        "হ্যাক",
+        "hackeado",
+        "piraté",
+        "gehackt"
+      ]
+    },
+    {
+      "type": "investment",
+      "words": [
+        "invest",
+        "crypto",
+        "trading",
+        "stock",
+        "bitcoin",
+        "निवेश",
+        "क्रिप्टो",
+        "शेयर",
+        "বিনিয়োগ",
+        "ক্রিপ্টো",
+        "inversión",
+        "invertir",
+        "investissement",
+        "cryptomonnaie",
+        "krypto",
+        "anlage",
+        "aktien"
+      ]
+    },
+    {
+      "type": "job",
+      "words": [
+        "job",
+        "task",
+        "part time",
+        "part-time",
+        "work from home",
+        "नौकरी",
+        "टास्क",
+        "চাকরি",
+        "টাস্ক",
+        "trabajo",
+        "empleo",
+        "emploi",
+        "travail à domicile",
+        "nebenjob",
+        "heimarbeit"
+      ]
+    },
+    {
+      "type": "shopping",
+      "words": [
+        "order",
+        "delivery",
+        "parcel",
+        "courier",
+        "seller",
+        "पार्सल",
+        "ऑर्डर",
+        "डिलीवरी",
+        "কুরিয়ার",
+        "পার্সেল",
+        "অর্ডার",
+        "pedido",
+        "paquete",
+        "colis",
+        "commande",
+        "livraison",
+        "paket",
+        "bestellung",
+        "lieferung"
+      ]
+    },
+    {
+      "type": "romance",
+      "words": [
+        "dating",
+        "girlfriend",
+        "boyfriend",
+        "love",
+        "marry",
+        "शादी",
+        "प्यार",
+        "প্রেম",
+        "বিয়ে",
+        "amor",
+        "novio",
+        "novia",
+        "rencontre",
+        "amoureux",
+        "liebe",
+        "partnersuche"
+      ]
+    },
+    {
+      "type": "loan",
+      "words": [
+        "loan",
+        "emi",
+        "लोन",
+        "क़र्ज़",
+        "কর্জ",
+        "ঋণ",
+        "লোন",
+        "préstamo",
+        "prêt",
+        "kredit",
+        "darlehen"
+      ]
+    },
+    {
+      "type": "prize",
+      "words": [
+        "lottery",
+        "prize",
+        "you won",
+        "reward",
+        "लॉटरी",
+        "इनाम",
+        "লটারি",
+        "পুরস্কার",
+        "lotería",
+        "premio",
+        "loterie",
+        "gagné",
+        "gewinn",
+        "lotto"
+      ]
+    },
+    {
+      "type": "tech-support",
+      "words": [
+        "anydesk",
+        "teamviewer",
+        "remote",
+        "tech support",
+        "virus",
+        "रिमोट",
+        "রিমোট",
+        "soporte técnico",
+        "support technique",
+        "fernwartung"
+      ]
+    },
+    {
+      "type": "family",
+      "words": [
+        "hi mum",
+        "hi mom",
+        "hi dad",
+        "new number",
+        "माँ",
+        "बेटा",
+        "बेटी",
+        "নতুন নম্বর",
+        "mamá",
+        "papá",
+        "maman",
+        "papa",
+        "mama",
+        "neue nummer"
+      ]
+    },
+    {
+      "type": "impersonation-company",
+      "words": [
+        "customer care",
+        "amazon",
+        "bank",
+        "courier company",
+        "कस्टमर केयर",
+        "बैंक",
+        "কাস্টমার কেয়ার",
+        "ব্যাংক",
+        "banco",
+        "servicio al cliente",
+        "banque",
+        "service client",
+        "kundenservice"
+      ]
+    },
+    {
+      "type": "payment",
+      "words": [
+        "upi",
+        "qr code",
+        "refund",
+        "यूपीआई",
+        "रिफंड",
+        "রিফান্ড",
+        "reembolso",
+        "remboursement",
+        "rückerstattung",
+        "überweisung"
+      ]
     }
   ]
 }

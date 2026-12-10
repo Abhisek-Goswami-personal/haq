@@ -33,10 +33,59 @@ export function firstSteps(pack, answers = {}) {
 
 const nameOf = (list, id) => (list || []).find((x) => x.id === id)?.name || "";
 
-// "2026-12-10T14:30" -> "2026-12-10 14:30". Anything else is kept as typed.
-export function whenText(v) {
+// The offset of a time zone at a moment, as "UTC+05:30". Empty if the zone is unknown.
+export function zoneOffset(zone, at = new Date()) {
+  try {
+    const p = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longOffset" }).formatToParts(at).find((x) => x.type === "timeZoneName")?.value || "";
+    return p === "GMT" ? "UTC+00:00" : p.replace("GMT", "UTC");
+  } catch { return ""; }
+}
+
+// "Now" in a time zone, as a datetime-local value ("2026-12-10T14:30"), for the field's max.
+export function nowIn(zone, at = new Date()) {
+  try {
+    const f = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: zone || undefined, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(at).map((x) => [x.type, x.value]));
+    return `${f.year}-${f.month}-${f.day}T${f.hour}:${f.minute}`;
+  } catch { return ""; }
+}
+
+// True when a datetime-local value is later than now in that time zone.
+export function isFuture(value, zone, at = new Date()) {
+  const v = String(value || "").slice(0, 16), now = nowIn(zone, at);
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) && now !== "" && v > now;
+}
+
+// "2026-12-10T14:30" -> "2026-12-10 14:30", with the time zone when one is given. Anything else is kept as typed.
+export function whenText(v, zone) {
   const m = String(v || "").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
-  return m ? `${m[1]} ${m[2]}` : String(v || "");
+  if (!m) return String(v || "");
+  const off = zone ? zoneOffset(zone, new Date(`${m[1]}T${m[2]}:00Z`)) : "";
+  return `${m[1]} ${m[2]}${zone ? ` (${zone}${off ? `, ${off}` : ""})` : ""}`;
+}
+
+// The scammer's number with its country code, unless the number already starts with one.
+export function phoneText(number, code) {
+  const n = String(number || "").trim();
+  if (!n) return "";
+  return n.startsWith("+") || !code ? n : `${code} ${n.replace(/^0+/, "")}`;
+}
+
+// Scam types that words in the story point to (for "Other"). Lower-case match, any language in the pack.
+export function typesFromText(pack, text) {
+  const t = String(text || "").toLowerCase();
+  if (!t.trim()) return [];
+  return (pack.text_hints || []).filter((h) => h.words.some((w) => t.includes(w.toLowerCase()))).map((h) => h.type);
+}
+
+// The country's laws: the ones that fit the answers first ("suggested"), then the rest.
+export function lawsFor(pack, answers = {}) {
+  const c = countryFor(pack, answers.country);
+  const laws = c.laws || [];
+  const types = new Set([answers.type, ...(answers.type === "other" || !answers.type ? typesFromText(pack, `${answers.story || ""} ${answers.message || ""}`) : [])].filter(Boolean));
+  const facts = new Set([...[...types].map((x) => `type:${x}`), ...(answers.contact || []).map((x) => `contact:${x}`), ...(answers.shared || []).map((x) => `shared:${x}`)]);
+  const fits = (kind) => (pack.law_rules?.[kind] || []).some((r) => r === "*" || facts.has(r));
+  const out = laws.map((l) => ({ ...l, kindText: pack.law_kinds?.[l.kind] || "" }));
+  return { suggested: out.filter((l) => fits(l.kind)), others: out.filter((l) => !fits(l.kind)), inferred: answers.type === "other" || !answers.type ? [...types].filter((x) => x !== "other") : [], note: c.laws_note ? pack.notes[c.laws_note] || "" : "" };
 }
 
 // Every answer as a labelled field, in the order most official forms ask for them.
@@ -48,24 +97,26 @@ export function reportFields(pack, answers = {}, tr = (s) => s) {
   const add = (label, value) => { if (value != null && String(value).trim()) f.push({ label: tr(label), value: String(value).trim() }); };
   add("Country", a.countryLabel || (c.general ? "" : c.name));
   add("Type of scam", tr(nameOf(pack.types, a.type)));
-  add("When it happened", whenText(a.when));
+  add("When it happened", whenText(a.when, a.tz));
   add("How they contacted me", (a.contact || []).map((id) => tr(nameOf(pack.contacts, id))).filter(Boolean).join(", "));
   if (a.lost === "yes") {
     add("Money lost", [a.amount, a.currency].filter(Boolean).join(" ") || tr("Yes"));
     add("How I paid", tr(nameOf(pack.payments, a.paid_by)));
-    add("When I paid", whenText(a.paid_when));
+    add("When I paid", whenText(a.paid_when, a.tz));
     add("Transaction reference", a.reference);
     add("Account or wallet I paid", a.account);
   } else if (a.lost === "asked") add("Money lost", tr("No. They asked me to pay, but I did not."));
   else if (a.lost === "no") add("Money lost", tr("No"));
   add("What I shared with them", (a.shared || []).map((id) => tr(nameOf(pack.shared, id))).filter(Boolean).join("; "));
   add("Name they used", a.name);
-  add("Their phone number", a.phone);
+  add("Their phone number", phoneText(a.phone, a.phone_cc));
   add("Their email", a.email);
   add("Website or link", a.link);
   add("Their profile or username", a.profile);
   add("Their message", a.message);
   add("What happened", a.story);
+  const lawRefs = (a.laws || []).map((id) => (c.laws || []).find((l) => l.id === id)?.ref).filter(Boolean);
+  add("Laws that may apply", lawRefs.join("\n"));
   add("Proof I have", (a.evidence || []).map((id) => tr(nameOf(pack.evidence, id))).filter(Boolean).join("; "));
   add("My contact for this report", a.me);
   return f;
