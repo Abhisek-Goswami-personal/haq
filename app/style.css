@@ -2096,3 +2096,6 @@ footer a{display:inline-block;padding:10px 0}
 @media (max-width:620px){.kv{grid-template-columns:1fr;gap:4px}}
 @media print{body.printing header,body.printing footer,body.printing .soon-foot,body.printing #scam-main>*:not(#result),body.printing #result .results-head .btn,body.printing #result button{display:none!important}body.printing #result>div>section:not(#report-card),body.printing #result details{display:none!important}}
 #scam-main #result{scroll-margin-top:72px}
+
+/* Headings Haq moves focus to (results): keep the focus ring clear of the text */
+h2[tabindex="-1"]:focus-visible{outline-offset:6px}
