@@ -8,7 +8,7 @@ export const ITEMS = [
   ["report", "report.html", "nav.report", "Report"],
   ["scam", "scam.html", "nav.scam", "Scam"],
   ["benefits", "benefits.html", "nav.schemes", "Schemes"],
-  ["compliance", "compliance.html", "nav.check", "Check"],
+  ["compliance", "compliance.html", "nav.check", "Compliance"],
   ["community", "community.html", "nav.forum", "Community"],
 ];
 

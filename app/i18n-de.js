@@ -63,7 +63,7 @@ export default {
   "faq.q7": "Ist Haq eine Rechtsberatung?",
   "faq.a7": "Nein. Haq erklärt, was das Gesetz sagt und wohin du gehen kannst, aber nur Polizei und Gerichte entscheiden, ob eine Straftat begangen wurde. Kostenlose Rechtsberatung in Indien bekommst du bei der NALSA-Hotline unter 15100.",
   "faq.q8": "In welchen Sprachen gibt es Haq?",
-  "faq.a8": "Englisch, Hindi, Bengalisch, Spanisch, Französisch und Deutsch. Nutze die Sprachauswahl oben auf jeder Seite.",
+  "faq.a8": "Zwölf Sprachen. Öffne oben auf jeder Seite das Sprachmenü, um alle zu sehen.",
   "sos.title": "Du bist nicht allein. Wir holen dir Hilfe.",
   "sos.call": "Jetzt 112 anrufen",
   "sos.callnote": "Öffnet die Telefon-App mit der 112. Haq kann niemanden ohne deinen Tipp anrufen oder anschreiben. Tipp: Bei vielen Handys startet dreimal schnelles Drücken der Ein-Taste einen Notruf an die 112.",
@@ -297,7 +297,7 @@ export default {
   "home.scam.go": "Betrug melden",
   "tag.scam": "Betrug · weltweit",
   "nav.schemes": "Leistungen",
-  "nav.check": "Prüfen",
+  "nav.check": "Compliance",
   "nav.forum": "Community",
   "hero.eyebrow": "Kostenlos · Ohne Anmeldung · Für alle in Indien",
   "hero.title1": "Kenne deine Rechte.",
@@ -1444,7 +1444,7 @@ export default {
   "Got it: a paid service. Haq will show the app's grievance officer first, then the National Consumer Helpline.": "Verstanden: ein bezahlter Dienst. Haq zeigt zuerst den Beschwerdebeauftragten der App, dann die Nationale Verbraucher-Hotline.",
   "Got it: a free app. Haq will show the app's grievance officer, then the Grievance Appellate Committee and cyber crime.": "Verstanden: eine kostenlose App. Haq zeigt den Beschwerdebeauftragten der App, dann den Beschwerde-Berufungsausschuss und Cybercrime.",
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "Nicht sicher ist in Ordnung. Haq zeigt den allgemeinen Weg, und du kannst deine Antwort jederzeit ändern.",
-  "Haq's labels are in English, Hindi, Bengali, Spanish, French and German. Add your language so more people can use it.": "Haqs Beschriftungen gibt es auf Englisch, Hindi, Bengalisch, Spanisch, Französisch und Deutsch. Füge deine Sprache hinzu, damit mehr Menschen es nutzen können.",
+  "Haq is in 12 languages. Add another language so more people can use it.": "Haq gibt es in 12 Sprachen. Füge eine weitere Sprache hinzu, damit mehr Menschen es nutzen können.",
   "GDPR Article 13": "Artikel 13 der DSGVO"
   },
 };

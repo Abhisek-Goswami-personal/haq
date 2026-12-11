@@ -2120,3 +2120,17 @@ h2[tabindex="-1"]:focus-visible{outline-offset:6px}
 #proof{display:none}
 @media print{body.printing-bundle #proof{display:block!important}body.printing-bundle #report-card,body.printing-bundle .results-head{display:none!important}#proof .proof-list,#proof .proof-routes{list-style:none;padding:0}#proof .proof-routes li{margin:6px 0}#proof .proof-list{padding:0}#proof .proof-list li{margin:6px 0;break-inside:avoid}#proof .proof-list li>span{font-size:18px;margin-right:6px}}
 .reg-go{margin:.6rem 0 0}
+/* 1.2.1 polish from the team review */
+[tabindex="-1"]:focus{outline:none}
+.stepper button{min-width:44px;min-height:44px;justify-content:center}
+@media (max-width:720px){.trust{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+/* Urdu (Nastaliq) needs more room between lines, and its dropdown arrow sits on the left */
+:lang(ur) body{line-height:2.1}
+:lang(ur) h1,:lang(ur) h2,:lang(ur) h3,:lang(ur) h4,:lang(ur) .page-title,:lang(ur) .lede{line-height:2}
+:lang(ur) .page-title{margin-block:.3em .4em}
+:lang(ur) li,:lang(ur) p,:lang(ur) label,:lang(ur) summary{line-height:2.1}
+:lang(ur) select,:lang(ur) .eb-select select{padding-inline:14px 40px;line-height:1.9}
+[dir=rtl] .eb-select::after{right:auto;left:14px}
+[dir=rtl] .eb-select select{padding:10px 14px 10px 40px}
+#m-jump{margin:0 0 14px}
+@media (max-width:720px){#m-jump{grid-template-columns:1fr}}

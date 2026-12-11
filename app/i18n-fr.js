@@ -63,7 +63,7 @@ export default {
   "faq.q7": "Haq est-il un conseil juridique ?",
   "faq.a7": "Non. Haq explique ce que dit la loi et où aller, mais seuls la police et les tribunaux décident si une infraction a été commise. Pour un conseil juridique gratuit en Inde, appelez la ligne NALSA au 15100.",
   "faq.q8": "En quelles langues Haq est-il disponible ?",
-  "faq.a8": "Anglais, hindi, bengali, espagnol, français et allemand. Utilisez le sélecteur de langue en haut de chaque page.",
+  "faq.a8": "Douze langues. Ouvrez le menu de langue en haut de chaque page pour les voir toutes.",
   "sos.title": "Vous n'êtes pas seul·e. Trouvons de l'aide.",
   "sos.call": "Appeler le 112 maintenant",
   "sos.callnote": "Ouvre le clavier de votre téléphone avec le 112 prêt. Haq ne peut appeler ni écrire à personne sans votre geste. Astuce : sur de nombreux téléphones, appuyer 3 fois rapidement sur le bouton d'alimentation lance un appel d'urgence au 112.",
@@ -297,7 +297,7 @@ export default {
   "home.scam.go": "Signaler une arnaque",
   "tag.scam": "Arnaque · monde entier",
   "nav.schemes": "Aides",
-  "nav.check": "Vérifier",
+  "nav.check": "Conformité",
   "nav.forum": "Communauté",
   "hero.eyebrow": "Gratuit · Sans inscription · Pour tous en Inde",
   "hero.title1": "Connaissez vos droits.",
@@ -1444,7 +1444,7 @@ export default {
   "Got it: a paid service. Haq will show the app's grievance officer first, then the National Consumer Helpline.": "C'est noté : un service payant. Haq montrera d'abord le responsable des réclamations de l'appli, puis la ligne nationale des consommateurs.",
   "Got it: a free app. Haq will show the app's grievance officer, then the Grievance Appellate Committee and cyber crime.": "C'est noté : une appli gratuite. Haq montrera le responsable des réclamations de l'appli, puis le comité d'appel des réclamations et la cybercriminalité.",
   "Not sure is fine. Haq will show the general route, and you can change your answer at any time.": "Pas grave si vous n'êtes pas sûr·e. Haq montrera le parcours général, et vous pouvez changer votre réponse à tout moment.",
-  "Haq's labels are in English, Hindi, Bengali, Spanish, French and German. Add your language so more people can use it.": "Les libellés de Haq sont en anglais, hindi, bengali, espagnol, français et allemand. Ajoutez votre langue pour que plus de gens puissent l'utiliser.",
+  "Haq is in 12 languages. Add another language so more people can use it.": "Haq existe en 12 langues. Ajoutez une autre langue pour que plus de personnes puissent l'utiliser.",
   "GDPR Article 13": "l'article 13 du RGPD"
   },
 };
