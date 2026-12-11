@@ -46,7 +46,8 @@
     ur: { police: "پولیس", ambulance: "ایمبولینس", fire: "فائر بریگیڈ", women: "خواتین ہیلپ لائن", children: "چائلڈ ہیلپ لائن", or: "یا", say: "{} پر کال کریں۔" },
     te: { police: "పోలీసులు", ambulance: "అంబులెన్స్", fire: "అగ్నిమాపక దళం", women: "మహిళా హెల్ప్‌లైన్", children: "పిల్లల హెల్ప్‌లైన్", or: "లేదా", say: "{} కు కాల్ చేయండి." },
     ta: { police: "காவல்துறை", ambulance: "ஆம்புலன்ஸ்", fire: "தீயணைப்பு", women: "பெண்கள் உதவி எண்", children: "குழந்தைகள் உதவி எண்", or: "அல்லது", say: "{}-ஐ அழையுங்கள்." },
-    ml: { police: "പോലീസ്", ambulance: "ആംബുലൻസ്", fire: "അഗ്നിശമന സേന", women: "വനിതാ ഹെൽപ്‌ലൈൻ", children: "ചൈൽഡ് ഹെൽപ്‌ലൈൻ", or: "അല്ലെങ്കിൽ", say: "വിളിക്കുക: {}." }
+    ml: { police: "പോലീസ്", ambulance: "ആംബുലൻസ്", fire: "അഗ്നിശമന സേന", women: "വനിതാ ഹെൽപ്‌ലൈൻ", children: "ചൈൽഡ് ഹെൽപ്‌ലൈൻ", or: "അല്ലെങ്കിൽ", say: "വിളിക്കുക: {}." },
+    kn: { police: "ಪೊಲೀಸ್", ambulance: "ಆಂಬ್ಯುಲೆನ್ಸ್", fire: "ಅಗ್ನಿಶಾಮಕ", women: "ಮಹಿಳಾ ಸಹಾಯವಾಣಿ", children: "ಮಕ್ಕಳ ಸಹಾಯವಾಣಿ", or: "ಅಥವಾ", say: "{} ಗೆ ಕರೆ ಮಾಡಿ." }
   };
   // "112 (police, ambulance, fire)" or "110 (police) or 112 (ambulance, fire)", safe HTML.
   function calls(code, lang) {

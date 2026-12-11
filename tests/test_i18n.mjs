@@ -20,6 +20,7 @@ const app = fileURLToPath(new URL("../app/", import.meta.url));
 
 const labels = { hi: STRINGS.hi, bn: STRINGS.bn, es: ES.strings, fr: FR.strings, de: DE.strings, mr: MR.strings, ta: TA.strings, te: TE.strings, ml: ML.strings, kn: KN.strings, ur: UR.strings };
 const text = { hi: TEXT.hi, bn: TEXT.bn, es: ES.text, fr: FR.text, de: DE.text, mr: MR.text, ta: TA.text, te: TE.text, ml: ML.text, kn: KN.text, ur: UR.text };
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o || {}, k);
 let failures = 0;
 const check = (ok, msg) => { if (!ok) { failures++; console.error("FAIL", msg); } };
 
@@ -29,10 +30,11 @@ for (const [lang, d] of Object.entries(labels)) {
   check(d && Object.keys(d).length >= ref.length, `${lang} labels: ${d ? Object.keys(d).length : 0} of ${ref.length}`);
   for (const k of ref) check(String(d?.[k] ?? "").trim(), `${lang} label missing or empty: ${k}`);
 }
-const most = Math.max(...Object.values(text).map((d) => Object.keys(d || {}).length));
+// Hindi is the reference: every language needs its text too (some also carry the Scam page's).
+const refText = Object.keys(text.hi);
 for (const [lang, d] of Object.entries(text)) {
-  const n = Object.keys(d || {}).length;
-  check(n > 500 && n >= most * 0.98, `${lang} text: ${n} entries (largest has ${most})`);
+  const miss = refText.filter((k) => !own(d, k));
+  check(refText.length > 500 && miss.length <= refText.length * 0.02, `${lang} text: ${miss.length} of ${refText.length} missing, e.g. ${miss[0]?.slice(0, 60)}`);
   for (const [k, v] of Object.entries(d || {})) check(String(v).trim(), `${lang} text empty: ${k.slice(0, 60)}`);
 }
 for (const f of readdirSync(app).filter((f) => f.endsWith(".html"))) {
@@ -69,4 +71,4 @@ for (const [lang, d] of Object.entries(text)) {
   }
 }
 assert.equal(failures, 0, `${failures} translation problem(s)`);
-console.log(`i18n ok: ${ref.length} labels and ${most} texts in 5 languages`);
+console.log(`i18n ok: ${ref.length} labels and ${refText.length} texts in ${Object.keys(text).length} languages`);
