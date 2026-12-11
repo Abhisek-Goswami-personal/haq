@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Compliance: the "Where is your business registered?" buttons change language at once** (India, European Union, United Kingdom, United States), no refresh needed.
 - **One search bar on the home page.** The small Search button in the top bar is hidden on the home page, where the long search bar already is.
 - **Update now no longer gets stuck.** If a phone or browser kept showing an old version after tapping Update now, Haq now waits for the new version, and if none arrives it clears its saved copy and reloads fresh.
 - **Updates apply by themselves.** When a new version is out, Haq now updates as soon as you come back to the page or leave it, instead of waiting for you to tap Update now. While you are using the page it still never reloads under you; a small banner offers the update. Your answers are kept, and the new version removes the old saved copy.
