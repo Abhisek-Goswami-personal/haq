@@ -78,6 +78,14 @@ export function regionsFor(home, clients = []) {
 
 // The checklist and the matched entries as Markdown, for download.
 // tr translates English text (the page's language); ticks are the done items.
+// The security checklist for the chosen regions: lines tagged with a region (the reporting
+// clocks) show only for those regions; every other line shows for everyone. gi and xi keep
+// the line's place in the pack, so ticks stay on the right line.
+export function checklistFor(pack, regions = []) {
+  const only = pack.checklist_regions || {};
+  return pack.checklist.map((g, gi) => ({ title: g.title, gi, items: g.items.map((x, xi) => ({ x, xi })).filter(({ x }) => !only[x] || only[x].some((r) => regions.includes(r))) })).filter((g) => g.items.length);
+}
+
 export function mapMarkdown(pack, { industries = [], regions = [], home = "", clients = [], registered = "", ticks = [], tr = (x) => x, today = "" } = {}) {
   const label = (list, id) => tr((list.find((x) => x.id === id) || { label: id }).label);
   const homes = many(home);
@@ -117,9 +125,9 @@ export function mapMarkdown(pack, { industries = [], regions = [], home = "", cl
   section("Laws that may apply", r.laws);
   section("Standards customers often ask for", r.standards);
   out.push(`## ${tr("Security checklist for every business")}`, "");
-  pack.checklist.forEach((g, gi) => {
+  checklistFor(pack, regions).forEach((g) => {
     out.push(`### ${tr(g.title)}`, "");
-    g.items.forEach((x, xi) => out.push(`- [${ticks.includes(`${gi}.${xi}`) ? "x" : " "}] ${tr(x)}`));
+    g.items.forEach(({ x, xi }) => out.push(`- [${ticks.includes(`${g.gi}.${xi}`) ? "x" : " "}] ${tr(x)}`));
     out.push("");
   });
   out.push(`${tr("Where to watch for vulnerabilities")}:`, "", ...pack.checklist_sources.map((u) => `- ${u}`), "");

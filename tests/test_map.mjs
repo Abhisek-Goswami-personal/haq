@@ -1,6 +1,6 @@
 // Compliance map: the right laws and standards for an industry and region.
 import { readFileSync } from "node:fs";
-import { COUNTRIES, EU_STATES, clockFor, clockIcs, clockItems, homesFor, mapFor, mapMarkdown, noticePacksFor, notesFor, regionOf, regionsFor, whyFor } from "../app/map-engine.js";
+import { COUNTRIES, EU_STATES, checklistFor, clockFor, clockIcs, clockItems, homesFor, mapFor, mapMarkdown, noticePacksFor, notesFor, regionOf, regionsFor, whyFor } from "../app/map-engine.js";
 
 const pack = JSON.parse(readFileSync(new URL("../packs/map/world.json", import.meta.url), "utf8"));
 let failed = 0;
@@ -52,7 +52,7 @@ test("checklist download: ticks, sources and the disclaimer", () => {
   if (!md.includes("- [ ] Keep a software bill")) throw new Error("open item missing");
   if (!md.includes("https://enx.com/en-US/TISAX/")) throw new Error("source missing");
   if (!/not legal advice/.test(md)) throw new Error("disclaimer missing");
-  if (!md.includes("CERT-In 6 hours")) throw new Error("reporting clocks missing");
+  if (!md.includes("NIS2 24 and 72 hours") || md.includes("CERT-In 6 hours")) throw new Error("reporting clocks should be the EU ones");
 });
 test("every entry and checklist line is in every language", () => {
   const need = new Set([...pack.items.flatMap((x) => [x.name, x.what, x.applies, x.dates, x.evidence].filter(Boolean)),
@@ -153,6 +153,17 @@ test("reporting clock: soonest first, later clocks apart, future duties marked, 
   if (!ics.startsWith("BEGIN:VCALENDAR") || !ics.includes("DTSTART:20261206T160000Z") || ics.includes("in-dpdp")) throw new Error("calendar file wrong");
   const md = mapMarkdown(pack, { industries: ["tech"], home: "in", clients: ["eu"], ticks: [] });
   if (!md.includes("Reporting deadline")) throw new Error("deadlines missing from download");
+});
+
+test("security checklist: the reporting clocks follow the country", () => {
+  const lines = (r) => checklistFor(pack, r).flatMap((g) => g.items.map((i) => i.x)).filter((x) => x.startsWith("Know your reporting clocks"));
+  const one = (r, word, not_) => { const l = lines(r); if (l.length !== 1 || !l[0].includes(word) || l[0].includes(not_)) throw new Error(`${r}: ${l.join(" | ")}`); };
+  one(["in"], "CERT-In", "GDPR"); one(["eu"], "NIS2", "CERT-In"); one(["uk"], "UK GDPR", "NIS2"); one(["us"], "SEC", "CERT-In");
+  if (lines(["in", "us"]).length !== 2) throw new Error("two regions should show two clock lines");
+  const all = (r) => checklistFor(pack, r).reduce((n, g) => n + g.items.length, 0);
+  if (all(["in"]) !== all(["eu"])) throw new Error("other lines should show for every region");
+  const md = mapMarkdown(pack, { industries: ["tech"], home: ["uk"], clients: [] });
+  if (!md.includes("UK GDPR 72 hours") || md.includes("CERT-In 6 hours")) throw new Error("download should match the country");
 });
 
 console.log(failed ? `\n${failed} test(s) failed.` : "\nAll map tests passed.");

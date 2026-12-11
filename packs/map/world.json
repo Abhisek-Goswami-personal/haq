@@ -1595,7 +1595,10 @@
       "title": "Incidents",
       "items": [
         "Have an incident response plan with names, phone numbers and steps.",
-        "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours; NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws; US SEC 4 business days.",
+        "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.",
+        "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.",
+        "Know your reporting clocks: UK GDPR 72 hours.",
+        "Know your reporting clocks: US SEC 4 business days.",
         "Practise the plan at least once a year."
       ]
     },
@@ -1974,7 +1977,11 @@
       "Ticks are kept for this visit only.": "टिक सिर्फ़ इस बार के लिए रहते हैं।",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "आप EU में किसी सूचीबद्ध क्षेत्र के मध्यम या बड़े संगठन हैं, जैसे ऊर्जा, स्वास्थ्य, बैंकिंग, डिजिटल इंफ्रास्ट्रक्चर, क्लाउड, ऑनलाइन मार्केटप्लेस या कुछ उत्पादन। NIS2 में लक्षित संशोधन जनवरी 2026 में प्रस्तावित हुए और अभी उन पर बातचीत चल रही है।",
       "{n} due": "{n} देनी हैं",
-      "nothing else due": "और कुछ बाकी नहीं"
+      "nothing else due": "और कुछ बाकी नहीं",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "अपनी रिपोर्टिंग की समय-सीमा जानें: भारत CERT-In 6 घंटे; RBI, SEBI और DoT 6 घंटे।",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "अपनी रिपोर्टिंग की समय-सीमा जानें: NIS2 24 और 72 घंटे; GDPR 72 घंटे; EU साइबर रेज़िलिएंस अधिनियम में इस्तेमाल हो रही कमज़ोरियों के लिए 24 घंटे।",
+      "Know your reporting clocks: US SEC 4 business days.": "अपनी रिपोर्टिंग की समय-सीमा जानें: अमेरिकी SEC 4 कार्य दिवस।",
+      "Know your reporting clocks: UK GDPR 72 hours.": "अपनी रिपोर्टिंग की समय-सीमा जानें: UK GDPR 72 घंटे।"
     },
     "bn": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ডিজিটাল ব্যক্তিগত তথ্য সুরক্ষা আইন, 2023 আর DPDP নিয়ম, 2025",
@@ -2334,7 +2341,11 @@
       "Ticks are kept for this visit only.": "টিক শুধু এই ভিজিটের জন্য থাকে।",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "আপনি EU-তে কোনও তালিকাভুক্ত ক্ষেত্রের মাঝারি বা বড় প্রতিষ্ঠান, যেমন শক্তি, স্বাস্থ্য, ব্যাঙ্কিং, ডিজিটাল পরিকাঠামো, ক্লাউড, অনলাইন মার্কেটপ্লেস বা কিছু উৎপাদন। NIS2-এ নির্দিষ্ট সংশোধন জানুয়ারি 2026-এ প্রস্তাবিত হয়েছে, এখনও আলোচনা চলছে।",
       "{n} due": "{n}টি জমা দিতে হবে",
-      "nothing else due": "আর কিছু বাকি নেই"
+      "nothing else due": "আর কিছু বাকি নেই",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "আপনার রিপোর্টের সময়সীমা জানুন: ভারত CERT-In 6 ঘণ্টা; RBI, SEBI আর DoT 6 ঘণ্টা।",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "আপনার রিপোর্টের সময়সীমা জানুন: NIS2 24 আর 72 ঘণ্টা; GDPR 72 ঘণ্টা; EU সাইবার রেজিলিয়েন্স আইনে কাজে লাগানো দুর্বলতার জন্য 24 ঘণ্টা।",
+      "Know your reporting clocks: US SEC 4 business days.": "আপনার রিপোর্টের সময়সীমা জানুন: আমেরিকার SEC 4 কাজের দিন।",
+      "Know your reporting clocks: UK GDPR 72 hours.": "আপনার রিপোর্টের সময়সীমা জানুন: UK GDPR 72 ঘণ্টা।"
     },
     "es": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Ley de Protección de Datos Personales Digitales de 2023 y Reglas DPDP de 2025",
@@ -2694,7 +2705,11 @@
       "Ticks are kept for this visit only.": "Las marcas solo se guardan durante esta visita.",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Eres una organización mediana o grande de un sector enumerado en la UE, como energía, salud, banca, infraestructura digital, nube, mercados en línea o cierta fabricación. En enero de 2026 se propusieron modificaciones puntuales de la NIS2, que aún se negocian.",
       "{n} due": "{n} vencen",
-      "nothing else due": "nada más vence"
+      "nothing else due": "nada más vence",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "Conoce tus plazos de notificación: CERT-In en la India 6 horas; RBI, SEBI y DoT 6 horas.",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "Conoce tus plazos de notificación: NIS2 24 y 72 horas; RGPD 72 horas; Ley de Ciberresiliencia de la UE 24 horas para fallos explotados.",
+      "Know your reporting clocks: US SEC 4 business days.": "Conoce tus plazos de notificación: SEC de EE. UU. 4 días hábiles.",
+      "Know your reporting clocks: UK GDPR 72 hours.": "Conoce tus plazos de notificación: UK GDPR 72 horas."
     },
     "fr": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Loi de 2023 sur la protection des données personnelles numériques et Règles DPDP de 2025",
@@ -3054,7 +3069,11 @@
       "Ticks are kept for this visit only.": "Les coches ne sont gardées que pour cette visite.",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Vous êtes une organisation moyenne ou grande d'un secteur listé dans l'UE, comme l'énergie, la santé, la banque, l'infrastructure numérique, le cloud, les places de marché en ligne ou certaines industries. Des modifications ciblées de NIS2 ont été proposées en janvier 2026 et sont encore en négociation.",
       "{n} due": "{n} à faire",
-      "nothing else due": "rien d'autre à faire"
+      "nothing else due": "rien d'autre à faire",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "Connaissez vos délais de notification : CERT-In en Inde 6 heures; RBI, SEBI et DoT 6 heures.",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "Connaissez vos délais de notification : NIS2 24 et 72 heures; RGPD 72 heures; règlement européen sur la cyberrésilience 24 heures pour les failles exploitées.",
+      "Know your reporting clocks: US SEC 4 business days.": "Connaissez vos délais de notification : SEC américaine 4 jours ouvrés.",
+      "Know your reporting clocks: UK GDPR 72 hours.": "Connaissez vos délais de notification : UK GDPR 72 heures."
     },
     "de": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Gesetz zum Schutz digitaler personenbezogener Daten 2023 und DPDP-Regeln 2025",
@@ -3414,7 +3433,11 @@
       "Ticks are kept for this visit only.": "Häkchen bleiben nur für diesen Besuch.",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "Du bist eine mittlere oder große Organisation in einem gelisteten Sektor in der EU, etwa Energie, Gesundheit, Banken, digitale Infrastruktur, Cloud, Online-Marktplätze oder bestimmte Industrie. Gezielte Änderungen an NIS2 wurden im Januar 2026 vorgeschlagen und werden noch verhandelt.",
       "{n} due": "{n} fällig",
-      "nothing else due": "sonst nichts fällig"
+      "nothing else due": "sonst nichts fällig",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "Kenne deine Meldefristen: CERT-In in Indien 6 Stunden; RBI, SEBI und DoT 6 Stunden.",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "Kenne deine Meldefristen: NIS2 24 und 72 Stunden; DSGVO 72 Stunden; EU Cyber Resilience Act 24 Stunden für ausgenutzte Lücken.",
+      "Know your reporting clocks: US SEC 4 business days.": "Kenne deine Meldefristen: US-SEC 4 Geschäftstage.",
+      "Know your reporting clocks: UK GDPR 72 hours.": "Kenne deine Meldefristen: UK GDPR 72 Stunden."
     },
     "mr": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "डिजिटल वैयक्तिक डेटा संरक्षण अधिनियम, 2023 आणि DPDP नियम, 2025 (Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025)",
@@ -3774,7 +3797,11 @@
       "Ticks are kept for this visit only.": "खुणा फक्त या भेटीसाठी ठेवल्या जातात.",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "तुम्ही EU मधील सूचीबद्ध क्षेत्रातील मध्यम किंवा मोठी संस्था आहात, जसे ऊर्जा, आरोग्य, बँकिंग, डिजिटल पायाभूत सुविधा, क्लाउड, ऑनलाइन मार्केटप्लेस किंवा काही उत्पादन क्षेत्र. NIS2 मधील लक्ष्यित सुधारणा January 2026 मध्ये प्रस्तावित झाल्या आणि त्यांवर अजून वाटाघाटी सुरू आहेत.",
       "{n} due": "{n} बाकी",
-      "nothing else due": "इतर काहीही बाकी नाही"
+      "nothing else due": "इतर काहीही बाकी नाही",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: भारत CERT-In 6 तास; RBI, SEBI आणि DoT 6 तास.",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: NIS2 24 आणि 72 तास; GDPR 72 तास; EU Cyber Resilience Act वापरल्या गेलेल्या त्रुटींसाठी 24 तास.",
+      "Know your reporting clocks: US SEC 4 business days.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: US SEC 4 कामकाजाचे दिवस.",
+      "Know your reporting clocks: UK GDPR 72 hours.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: UK GDPR 72 तास."
     },
     "ur": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ڈیجیٹل پرسنل ڈیٹا پروٹیکشن ایکٹ، 2023 (DPDP Act) اور DPDP Rules، 2025",
@@ -4134,7 +4161,11 @@
       "Ticks are kept for this visit only.": "نشان صرف اس وزٹ کے لیے رکھے جاتے ہیں۔",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "آپ EU کے کسی درج شدہ شعبے میں ایک درمیانہ یا بڑا ادارہ ہیں، جیسے توانائی، صحت، بینکنگ، ڈیجیٹل انفراسٹرکچر، کلاؤڈ، آن لائن مارکیٹ پلیس یا کچھ مینوفیکچرنگ۔ NIS2 میں ہدف شدہ ترامیم جنوری 2026 میں تجویز کی گئیں اور ان پر ابھی بات چیت جاری ہے۔",
       "{n} due": "{n} باقی",
-      "nothing else due": "اور کچھ باقی نہیں"
+      "nothing else due": "اور کچھ باقی نہیں",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "اپنی رپورٹنگ کی گھڑیاں جانیں: بھارت CERT-In 6 گھنٹے؛ RBI، SEBI اور DoT 6 گھنٹے۔",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "اپنی رپورٹنگ کی گھڑیاں جانیں: NIS2 24 اور 72 گھنٹے؛ GDPR 72 گھنٹے؛ EU Cyber Resilience Act استعمال ہونے والی خامیوں کے لیے 24 گھنٹے۔",
+      "Know your reporting clocks: US SEC 4 business days.": "اپنی رپورٹنگ کی گھڑیاں جانیں: US SEC 4 کاروباری دن۔",
+      "Know your reporting clocks: UK GDPR 72 hours.": "اپنی رپورٹنگ کی گھڑیاں جانیں: UK GDPR 72 گھنٹے۔"
     },
     "te": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023 (DPDP Act), DPDP Rules, 2025",
@@ -4494,7 +4525,11 @@
       "Ticks are kept for this visit only.": "టిక్‌లు ఈ సందర్శనకు మాత్రమే ఉంచబడతాయి.",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "మీరు EU లో ఇంధనం, ఆరోగ్యం, బ్యాంకింగ్, డిజిటల్ మౌలిక సదుపాయాలు, క్లౌడ్, ఆన్‌లైన్ మార్కెట్‌ప్లేస్‌లు లేదా కొన్ని రకాల తయారీ వంటి జాబితాలోని రంగంలో ఉన్న మధ్యస్థ లేదా పెద్ద సంస్థ. NIS2 కు లక్ష్యిత సవరణలు జనవరి 2026 లో ప్రతిపాదించబడ్డాయి, ఇంకా చర్చల్లో ఉన్నాయి.",
       "{n} due": "{n} గడువు",
-      "nothing else due": "ఇంకేమీ గడువు లేదు"
+      "nothing else due": "ఇంకేమీ గడువు లేదు",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: భారతదేశం CERT-In 6 గంటలు; RBI, SEBI, DoT 6 గంటలు.",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: NIS2 24, 72 గంటలు; GDPR 72 గంటలు; ఉపయోగించుకున్న లోపాలకు EU Cyber Resilience Act 24 గంటలు.",
+      "Know your reporting clocks: US SEC 4 business days.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: US SEC 4 పని దినాలు.",
+      "Know your reporting clocks: UK GDPR 72 hours.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: UK GDPR 72 గంటలు."
     },
     "ta": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "டிஜிட்டல் தனிப்பட்ட தரவுப் பாதுகாப்புச் சட்டம், 2023 (Digital Personal Data Protection Act) மற்றும் DPDP Rules, 2025",
@@ -4854,7 +4889,11 @@
       "Ticks are kept for this visit only.": "டிக்குகள் இந்த வருகைக்கு மட்டுமே வைக்கப்படும்.",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "நீங்கள் EU-வில் எரிசக்தி, சுகாதாரம், வங்கி, டிஜிட்டல் உள்கட்டமைப்பு, cloud, ஆன்லைன் சந்தைகள் அல்லது சில உற்பத்தித் துறைகள் போன்ற பட்டியலிடப்பட்ட துறையில் உள்ள நடுத்தர அல்லது பெரிய அமைப்பு. NIS2-க்கான இலக்கு திருத்தங்கள் January 2026-இல் முன்மொழியப்பட்டன, இன்னும் பேச்சுவார்த்தையில் உள்ளன.",
       "{n} due": "{n} நிலுவையில்",
-      "nothing else due": "வேறு எதுவும் நிலுவையில் இல்லை"
+      "nothing else due": "வேறு எதுவும் நிலுவையில் இல்லை",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: இந்தியா CERT-In 6 மணி நேரம்; RBI, SEBI, DoT 6 மணி நேரம்.",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: NIS2 24 மற்றும் 72 மணி நேரம்; GDPR 72 மணி நேரம்; பயன்படுத்தப்படும் குறைபாடுகளுக்கு EU Cyber Resilience Act 24 மணி நேரம்.",
+      "Know your reporting clocks: US SEC 4 business days.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: US SEC 4 வணிக நாட்கள்.",
+      "Know your reporting clocks: UK GDPR 72 hours.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: UK GDPR 72 மணி நேரம்."
     },
     "ml": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ഡിജിറ്റൽ വ്യക്തിഗത ഡേറ്റാ സംരക്ഷണ നിയമം, 2023, DPDP Rules, 2025",
@@ -5214,7 +5253,11 @@
       "Ticks are kept for this visit only.": "ഈ സന്ദർശനത്തിന് മാത്രമാണ് ടിക്കുകൾ സൂക്ഷിക്കുന്നത്.",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "നിങ്ങൾ EU-വിൽ, ഊർജ്ജം, ആരോഗ്യം, ബാങ്കിംഗ്, ഡിജിറ്റൽ ഇൻഫ്രാസ്ട്രക്ചർ, ക്ലൗഡ്, ഓൺലൈൻ മാർക്കറ്റ്പ്ലേസുകൾ അല്ലെങ്കിൽ ചില നിർമ്മാണ മേഖലകൾ പോലുള്ള പട്ടികപ്പെടുത്തിയ ഒരു മേഖലയിലെ ഇടത്തരം അല്ലെങ്കിൽ വലിയ സ്ഥാപനമാണ്. NIS2-ലെ ലക്ഷ്യമിട്ടുള്ള ഭേദഗതികൾ ജനുവരി 2026-ൽ നിർദ്ദേശിക്കപ്പെട്ടു, ഇപ്പോഴും ചർച്ചയിലാണ്.",
       "{n} due": "{n} എണ്ണം നൽകാനുണ്ട്",
-      "nothing else due": "മറ്റൊന്നും നൽകാനില്ല"
+      "nothing else due": "മറ്റൊന്നും നൽകാനില്ല",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: ഇന്ത്യ CERT-In 6 മണിക്കൂർ; RBI, SEBI, DoT 6 മണിക്കൂർ.",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: NIS2 24, 72 മണിക്കൂർ; GDPR 72 മണിക്കൂർ; EU Cyber Resilience Act ദുരുപയോഗം ചെയ്യപ്പെട്ട പഴുതുകൾക്ക് 24 മണിക്കൂർ.",
+      "Know your reporting clocks: US SEC 4 business days.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: US SEC 4 പ്രവൃത്തി ദിവസം.",
+      "Know your reporting clocks: UK GDPR 72 hours.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: UK GDPR 72 മണിക്കൂർ."
     },
     "kn": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯ್ದೆ, 2023 ಮತ್ತು DPDP ನಿಯಮಗಳು, 2025",
@@ -5574,7 +5617,25 @@
       "Ticks are kept for this visit only.": "ಟಿಕ್‌ಗಳನ್ನು ಈ ಭೇಟಿಗೆ ಮಾತ್ರ ಇಡಲಾಗುತ್ತದೆ.",
       "You are a medium or large organisation in a listed sector in the EU, such as energy, health, banking, digital infrastructure, cloud, online marketplaces or certain manufacturing. Targeted amendments to NIS2 were proposed in January 2026 and are still being negotiated.": "ನೀವು EU ನಲ್ಲಿ ಇಂಧನ, ಆರೋಗ್ಯ, ಬ್ಯಾಂಕಿಂಗ್, ಡಿಜಿಟಲ್ ಮೂಲಸೌಕರ್ಯ, ಕ್ಲೌಡ್, ಆನ್‌ಲೈನ್ ಮಾರುಕಟ್ಟೆಗಳು ಅಥವಾ ಕೆಲವು ಉತ್ಪಾದನೆಯಂತಹ ಪಟ್ಟಿ ಮಾಡಿದ ವಲಯದಲ್ಲಿರುವ ಮಧ್ಯಮ ಅಥವಾ ದೊಡ್ಡ ಸಂಸ್ಥೆ. NIS2 ಗೆ ಗುರಿಯಾಗಿಸಿದ ತಿದ್ದುಪಡಿಗಳನ್ನು ಜನವರಿ 2026 ರಲ್ಲಿ ಪ್ರಸ್ತಾಪಿಸಲಾಗಿದೆ ಮತ್ತು ಇನ್ನೂ ಮಾತುಕತೆ ನಡೆಯುತ್ತಿದೆ.",
       "{n} due": "{n} ಬಾಕಿ",
-      "nothing else due": "ಬೇರೇನೂ ಬಾಕಿ ಇಲ್ಲ"
+      "nothing else due": "ಬೇರೇನೂ ಬಾಕಿ ಇಲ್ಲ",
+      "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: ಭಾರತ CERT-In 6 ಗಂಟೆಗಳು; RBI, SEBI ಮತ್ತು DoT 6 ಗಂಟೆಗಳು.",
+      "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: NIS2 24 ಮತ್ತು 72 ಗಂಟೆಗಳು; GDPR 72 ಗಂಟೆಗಳು; EU Cyber Resilience Act ದುರ್ಬಳಕೆಯಾದ ದೋಷಗಳಿಗೆ 24 ಗಂಟೆಗಳು.",
+      "Know your reporting clocks: US SEC 4 business days.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: US SEC 4 ವ್ಯವಹಾರ ದಿನಗಳು.",
+      "Know your reporting clocks: UK GDPR 72 hours.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: UK GDPR 72 ಗಂಟೆಗಳು."
     }
+  },
+  "checklist_regions": {
+    "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": [
+      "in"
+    ],
+    "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": [
+      "eu"
+    ],
+    "Know your reporting clocks: UK GDPR 72 hours.": [
+      "uk"
+    ],
+    "Know your reporting clocks: US SEC 4 business days.": [
+      "us"
+    ]
   }
 }
