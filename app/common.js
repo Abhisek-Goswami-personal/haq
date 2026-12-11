@@ -82,13 +82,20 @@ async function watchForUpdate() {
   const first = await getManifest();
   if (!first?.build_id) return;
   let pending = false;
-  // Let the new build's worker take over first, so the reload gets the new files.
+  // Let the new build's worker take over first, so the reload gets the new files. If none arrives
+  // (a stuck copy keeps serving the old build), drop the saved copy and start fresh.
   const apply = async () => {
     const r = await navigator.serviceWorker?.getRegistration().catch(() => null);
-    await r?.update().catch(() => {});
-    const next = r?.waiting || r?.installing;
-    if (!next) return location.reload();
-    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true }); // the new build takes over by itself
+    if (!r) return location.reload();
+    const fresh = async () => {
+      await r.unregister().catch(() => {});
+      for (const k of await caches.keys().catch(() => [])) await caches.delete(k).catch(() => {});
+      location.reload();
+    };
+    const t = setTimeout(fresh, 8000);
+    navigator.serviceWorker.addEventListener("controllerchange", () => { clearTimeout(t); location.reload(); }, { once: true });
+    await r.update().catch(() => {});
+    if (!r.waiting && !r.installing) { clearTimeout(t); fresh(); }
   };
   const check = async (returned) => {
     if (pending || document.hidden) return;
