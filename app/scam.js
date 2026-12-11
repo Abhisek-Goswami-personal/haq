@@ -38,6 +38,7 @@ async function init() {
   $("type").insertAdjacentHTML("beforeend", pack.types.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.name))}</option>`).join(""));
   $("paid_by").insertAdjacentHTML("beforeend", pack.payments.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.name))}</option>`).join(""));
   $("contacts").innerHTML = pack.contacts.map((x) => checkbox("contact", x)).join("");
+  $("platform").insertAdjacentHTML("beforeend", (pack.platforms || []).map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(""));
   $("shared").innerHTML = pack.shared.map((x) => checkbox("shared", x)).join("");
   $("evidence").innerHTML = `<ul class="proof-list">${pack.evidence.map((x) => `<li><label class="chk"><input type="checkbox" name="evidence" value="${esc(x.id)}"> <span><b>${esc(tr(x.name))}</b><small>${esc(tr(x.how))}</small></span></label></li>`).join("")}</ul>`;
   $("phone_cc").innerHTML = countries.map((c) => `<option value="${esc(c.code)}">${esc(c.dial)} ${esc(local(c))}</option>`).join("") + `<option value="">${esc(tr("Another code"))}</option>`;
@@ -126,7 +127,7 @@ const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]:ch
 function read() {
   const v = (id) => $(id).value.trim();
   return {
-    country: v("country"), type: v("type"), other_text: v("other_text"), when: v("when"), tz: v("tz"), contact: picked("contact"), phone_cc: $("phone_cc").value ? countryFor(pack, $("phone_cc").value).dial || "" : "", laws: picked("law"),
+    country: v("country"), type: v("type"), other_text: v("other_text"), when: v("when"), tz: v("tz"), contact: picked("contact"), platform: v("platform"), phone_cc: $("phone_cc").value ? countryFor(pack, $("phone_cc").value).dial || "" : "", laws: picked("law"),
     lost: document.querySelector('input[name="lost"]:checked')?.value || "",
     amount: v("amount"), currency: v("currency") || (v("country") && v("country") !== "other" ? countryFor(pack, v("country")).currency : "") || "", paid_by: v("paid_by"), paid_when: v("paid_when"), reference: v("reference"), account: v("account"),
     countryLabel: $("country").value ? $("country").selectedOptions[0]?.textContent || "" : "",
@@ -200,11 +201,13 @@ function render() {
   const routes = routesFor(pack, a.country, a).map(routeHtml).join("");
   const fields = reportFields(pack, a, tr);
   const rows = rowsHtml(fields);
+  const app = (pack.platforms || []).find((x) => x.id === a.platform);
   const sources = (c.sources || []).map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(new URL(u).hostname)}</a></li>`).join("");
   $("out").innerHTML = `
     <section class="card"><h3>${esc(tr("Do this first"))}</h3><ol class="steps">${steps}</ol></section>
     <section class="card"><h3>${esc(where)}</h3><ul class="routes">${routes}</ul>
       <p class="muted">${esc(tr("Also report the account or ad on the app or website where it happened. Most apps have a Report button on the profile, message or post."))}</p>
+      ${app ? `<p><a href="${esc(app.url)}" target="_blank" rel="noopener noreferrer">${esc(tr("How to report it on"))} ${esc(app.name)}</a> <span class="muted small">${esc(tr("(the app's own help page)"))}</span></p>` : ""}
       ${c.general ? "" : `<p class="muted">${esc(tr("Scammer in another country? You can also report at"))} <a href="https://www.econsumer.gov/" target="_blank" rel="noopener noreferrer">econsumer.gov</a>.</p>`}
     </section>
     ${lawsHtml(a)}

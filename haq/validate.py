@@ -364,10 +364,12 @@ def validate_pack(pack: dict, name: str) -> list[str]:
                     errors.append(f"{where}: {r.get('label')} needs a phone number")
                 if r.get("kind") == "email" and not EMAIL.match(r.get("email", "")):
                     errors.append(f"{where}: {r.get('label')} needs an email address")
-        for key in ("types", "contacts", "payments", "shared", "evidence"):
+        for key in ("types", "contacts", "platforms", "payments", "shared", "evidence"):
             seen = set()
             for it in pack.get(key, []):
                 _need(it, ("id", "name"), f"{name} {key}", errors)
+                if key == "platforms" and not URL.match(it.get("url", "")):
+                    errors.append(f"{name} platforms: {it.get('id')} needs its official https report page")
                 if it.get("id") in seen:
                     errors.append(f"{name} {key}: duplicate {it.get('id')}")
                 seen.add(it.get("id"))

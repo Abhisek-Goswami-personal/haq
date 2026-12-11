@@ -190,6 +190,93 @@
       "name": "Other"
     }
   ],
+  "platforms": [
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "url": "https://faq.whatsapp.com/1142481766359885"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "url": "https://telegram.org/faq_spam"
+    },
+    {
+      "id": "apple-messages",
+      "name": "Apple Messages (iMessage)",
+      "url": "https://support.apple.com/guide/iphone/report-spam-and-block-senders-iph3f94d910d/ios"
+    },
+    {
+      "id": "google-messages",
+      "name": "Google Messages",
+      "url": "https://support.google.com/messages/answer/9061432"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook / Messenger",
+      "url": "https://www.facebook.com/help/1380418588640631"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://help.instagram.com/192435014247952"
+    },
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "url": "https://help.x.com/en/safety-and-security/report-abusive-behavior"
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "url": "https://help.snapchat.com/hc/en-us/articles/7012399221652"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "https://support.google.com/youtube/answer/2802027"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/360043479851-How-do-I-report-a-Reddit-user"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "url": "https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord"
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "url": "https://support.google.com/mail/answer/8253"
+    },
+    {
+      "id": "outlook",
+      "name": "Outlook",
+      "url": "https://support.microsoft.com/en-us/outlook/how-do-i-report-phishing-or-junk-email"
+    },
+    {
+      "id": "olx",
+      "name": "OLX",
+      "url": "https://help.olx.in/hc/en-us/articles/10918189616285-How-can-I-report-a-seller-or-Ad"
+    },
+    {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "url": "https://stories.flipkart.com/safety-net-fraudulent-report-form"
+    },
+    {
+      "id": "google-pay",
+      "name": "Google Pay",
+      "url": "https://support.google.com/pay/india/answer/9851787"
+    },
+    {
+      "id": "paytm",
+      "name": "Paytm",
+      "url": "https://paytm.com/support/using-the-paytm-app/avoid-scams-steps-to-secure-your-paytm-account"
+    }
+  ],
   "payments": [
     {
       "id": "bank",
@@ -243,7 +330,7 @@
     },
     {
       "id": "remote",
-      "name": "I installed an app they asked for, or let them control my device"
+      "name": "I installed an app from a link or message, or let someone control my device"
     }
   ],
   "evidence": [
