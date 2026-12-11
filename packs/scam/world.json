@@ -190,6 +190,48 @@
       "name": "Other"
     }
   ],
+  "platforms": [
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "url": "https://faq.whatsapp.com/1142481766359885"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "url": "https://telegram.org/faq_spam"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook / Messenger",
+      "url": "https://www.facebook.com/help/1380418588640631"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://help.instagram.com/192435014247952"
+    },
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "url": "https://help.x.com/en/safety-and-security/report-abusive-behavior"
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "url": "https://help.snapchat.com/hc/en-us/articles/7012399221652"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "https://support.google.com/youtube/answer/2802027"
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "url": "https://support.google.com/mail/answer/8253"
+    }
+  ],
   "payments": [
     {
       "id": "bank",
@@ -243,7 +285,7 @@
     },
     {
       "id": "remote",
-      "name": "I installed an app they asked for, or let them control my device"
+      "name": "I installed an app from a link or message, or let someone control my device"
     }
   ],
   "evidence": [

@@ -22,7 +22,7 @@ export function firstSteps(pack, answers = {}) {
   const shared = new Set(answers.shared || []);
   if (answers.lost === "yes") steps.push({ id: "bank", text: "Call your bank or payment app now, on the number on your card or in its official app. Ask them to stop or recall the payment and to block the account you paid." });
   if (shared.has("otp") || shared.has("bank-login") || shared.has("card")) steps.push({ id: "secure", text: "Block your card, change your passwords and PINs, and turn on two-step login. Start with your email and bank." });
-  if (shared.has("remote")) steps.push({ id: "remote", text: "Remove the app they asked you to install, or turn off the internet on that device, and do not log in to your bank on it until it is checked." });
+  if (shared.has("remote")) steps.push({ id: "remote", text: "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked." });
   if (shared.has("id-doc")) steps.push({ id: "id", text: "Tell the office that issued your ID, and watch for loans, SIMs or accounts opened in your name." });
   if (answers.type === "extortion") steps.push({ id: "extortion", text: "Do not pay and stop replying. Keep the messages, then block and report the account on the app. If the person in the photos is under 18, tell the police." });
   if (answers.type === "job") steps.push({ id: "job", text: "Do not pay anything more: not to get the job, to unlock tasks or to withdraw your earnings. A real employer does not ask you to pay. Report the job post, recruiter or group on the site or app where you found it." });
@@ -104,6 +104,7 @@ export function reportFields(pack, answers = {}, tr = (s) => s) {
   add("Type of scam", tr(nameOf(pack.types, a.type)));
   add("When it happened", whenText(a.when, a.tz));
   add("How they contacted me", (a.contact || []).map((id) => tr(nameOf(pack.contacts, id))).filter(Boolean).join(", "));
+  add("App or site", nameOf(pack.platforms, a.platform));
   add("In my own words", a.other_text);
   if (a.lost === "yes") {
     add("Money lost", Number(String(a.amount || "").replace(/,/g, "")) > 0 ? [a.amount, a.currency].filter(Boolean).join(" ") : tr("Yes")); // only a positive number

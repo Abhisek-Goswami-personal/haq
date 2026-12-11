@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Scam: report it on the app too.** A new, optional question asks which app or site it happened on (WhatsApp, Telegram, Facebook, Messenger, Instagram, X, Snapchat, YouTube or Gmail). The general step stays, and under it Haq links that app's own help page on how to report. The app also goes into your report. Each page was checked on 11 Dec.
+- **Scam: apps from links.** The choice for a harmful app now reads "I installed an app from a link or message, or let someone control my device", because these apps usually arrive as a link, not a request in person. Its first step says "Remove the app you installed". In all six languages.
+
 ## 1.2.0: Report a scam in 28 countries (2026-12-11)
 
 ### New
