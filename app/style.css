@@ -1798,7 +1798,9 @@ html{background:var(--bg)}
 @media (hover:none){.srch-btn kbd{display:none}}
 
 /* Big search field on Home */
-.home-search{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:18px auto 6px;padding:14px 18px;min-height:56px;border-radius:18px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:var(--card);color:var(--soft);font:inherit;font-size:17px;text-align:left;cursor:text;box-shadow:var(--shadow);transition:transform .18s var(--ease),box-shadow .2s}
+.home-search{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:18px auto 6px;padding:14px 22px;min-height:58px;border-radius:999px;border:1px solid color-mix(in srgb,#fff 55%,transparent);background:color-mix(in srgb,var(--card) 38%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);color:var(--soft);font:inherit;font-size:17px;text-align:left;cursor:text;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 70%,transparent),0 8px 28px -12px rgba(0,0,0,.18);transition:transform .18s var(--ease),box-shadow .2s}
+.home-search::after,.srch-pill::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,color-mix(in srgb,#fff 55%,transparent) 50%,transparent 70%);background-size:250% 100%;background-position:130% 0;animation:glass-sheen 7s var(--ease) infinite}
+@keyframes glass-sheen{0%,55%{background-position:130% 0}100%{background-position:-60% 0}}
 .home-search .i{width:22px;height:22px;color:var(--pink);flex:none}
 .home-search:hover{box-shadow:var(--shadow-lift)}
 .home-search:focus-visible{outline:3px solid color-mix(in srgb,var(--pink) 55%,transparent);outline-offset:2px}
@@ -1872,7 +1874,7 @@ html.srch-open{overflow:hidden}
 .srch-pill{display:none}
 @media (max-width:720px){
   .topright .srch-btn{display:none}
-  .srch-pill{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:10px 0 2px;padding:10px 14px;border-radius:14px;border:0;background:color-mix(in srgb,var(--line) 38%,transparent);color:var(--soft);font:inherit;font-size:16px;text-align:left;cursor:text}
+  .srch-pill{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:10px;width:100%;min-height:46px;margin:10px 0 6px;padding:11px 18px;border-radius:999px;border:1px solid color-mix(in srgb,#fff 50%,transparent);background:color-mix(in srgb,var(--card) 38%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 65%,transparent);color:var(--soft);font:inherit;font-size:16px;text-align:left;cursor:text}
   .srch-pill .i{width:18px;height:18px}
   body:has(.home-search) .srch-pill{display:none}
 }
@@ -1893,11 +1895,12 @@ body > *{transition:opacity .15s ease-out}
 /* Calm layout: fewer boxes, more air. */
 .tab-feats{margin:12px 0 2px}
 .tab-feats .tf-h{display:none}
-.tab-feats ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity}
+.tab-feats ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;margin:0;scroll-snap-type:x proximity}
+@media (min-width:721px){.tab-feats ul{flex-wrap:wrap;overflow:visible}}
 .tab-feats ul::-webkit-scrollbar{display:none}
 .tab-feats li{flex:none;scroll-snap-align:start;font-size:13.5px;padding:7px 12px;box-shadow:none;background:color-mix(in srgb,var(--line) 32%,transparent)}
 .tab-feats li::before{width:6px;height:6px}
-.example-bar{border:0;background:transparent;padding:4px 0;margin-top:8px;gap:10px}
+.example-bar{border:0;background:transparent;padding:10px 16px;margin-top:8px;gap:10px}
 .example-bar .eb-ico{display:none}
 .example-bar .eb-label small{display:none}
 .example-bar .eb-label b{font-size:14px;color:var(--soft);font-weight:600}
@@ -1905,7 +1908,7 @@ body > *{transition:opacity .15s ease-out}
 .soon-foot{margin-top:28px;margin-bottom:-6px}
 .soon-foot .soon-note{font-size:13px;color:var(--soft);text-align:center;margin:0}
 /* The "What's new" card: one short line and its buttons; the details are in the release notes. */
-.launch{padding:12px 46px 12px 14px;gap:8px 14px;border-radius:20px}
+.launch{padding:12px 60px 12px 14px;gap:8px 14px;border-radius:20px}
 .launch-copy ul{display:none}
 .launch-copy h2{font-size:16px;margin:0}
 .launch-short{font-size:14px;margin:2px 0 0}

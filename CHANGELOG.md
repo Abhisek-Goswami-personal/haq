@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Scam: your result is its own view.** After "Make my report" the answers give way to the result, with Edit answers to go back. New **Save proof bundle (PDF)**: a printable page for your country with the official places to report (with phone numbers and addresses), your report, and a checklist of proof to attach, in your language, built on your device. Right to left for Urdu.
+- The search bar is now a long, see-through glass bar with a soft moving shine, on phones and computers. Spacing is evened out on the new-version card, the sample bar and the feature chips (which wrap on computers). Home says "12 languages, offline" in every language.
 - Six more languages built in: Marathi, Tamil, Telugu, Kannada, Malayalam and Urdu, across the app, the Scam page, "Did you know?" facts, schemes, the compliance map, tips and SOS. Urdu reads right to left. Each language loads only when chosen.
 - The privacy notice and the privacy-notice check results are now translated in every language. If a translation differs, the English notice applies.
 - The language switch is a menu on every screen size, since 12 languages no longer fit in a row.

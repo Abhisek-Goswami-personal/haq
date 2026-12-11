@@ -18,7 +18,7 @@ export default {
   "sos.efir.title": "Stattdessen online melden (digitale FIR)",
   "eb.cases.text": "Jeder Beispielfall wurde ausgewählt, um einen anderen Teil der Regeln zu zeigen: persönlich oder in einer App (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), die Art des Übergriffs (sexuell, körperlich, verbal, online) und wen es getroffen hat (eine Frau, einen Mann, ein Kind, eine trans Person, ein LGBTQ+-Paar, eine ältere Person, einen Lieferfahrer, eine Fachkraft für Hausdienste). Zusammen decken sie fast alle Gesetze und Beschwerdestellen ab, die Haq kennt. Es sind ausgedachte Fälle, keine echten.",
   "eb.cases.about": "Wie wurden diese Beispielfälle ausgewählt?",
-  "hero.langs": "6 Sprachen, offline",
+  "hero.langs": "12 Sprachen, offline",
     "comp.title": "Compliance für dein Unternehmen",
     "comp.lede": "Prüfe eine Datenschutzerklärung nach DSGVO und Indiens DPDP-Gesetz, finde die Gesetze und Standards, die dort gelten könnten, wo du und deine Kunden seid, und sieh nach einer Datenpanne, wen du bis wann informieren musst. Kostenlos. Läuft in deinem Browser; nichts wird hochgeladen.",
     "jump.map": "Meine Compliance-Karte",

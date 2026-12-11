@@ -12,7 +12,7 @@ Everything Haq says comes from **rule packs**: plain JSON files in the `packs/` 
 | `packs/report/` | Report | `india.json`: incidents, laws, routes, legal aid |
 | `packs/platforms/` | Report | `uber.json`, `linkedin.json`: a platform's rules, report steps, grievance contact |
 | `packs/map/` | Compliance map | `world.json`: laws and standards by industry and region, each with its official source and dates, plus the security checklist. Written by `scripts/make_map_pack.py`, with Hindi and Bengali in `scripts/map_i18n.py` and Spanish, French and German in `scripts/map_i18n_eu.py` |
-| `packs/awareness/` | Did you know? | `india.json`: facts about Indian laws; `global.json`: facts about laws that reach businesses across borders (EU, UK, US, and India's outsourcing carve-out). Each fact has a title, text and example in all six languages, its law and its official source (the law itself, a regulator or a government site, never news or a law firm's note), `checked_on` (the day it was last confirmed against that source) and `recheck_by` (about six months later, or the fact's own start or end date if that comes first), and may carry `from`/`until` dates. Each pack needs at least 14 facts on any day. `python3 -m haq.validate --due` lists the facts whose recheck date has come: confirm each against its source again and move both dates on, or switch it off. |
+| `packs/awareness/` | Did you know? | `india.json`: facts about Indian laws; `global.json`: facts about laws that reach businesses across borders (EU, UK, US, and India's outsourcing carve-out). Each fact has a title, text and example in all 12 languages, its law and its official source (the law itself, a regulator or a government site, never news or a law firm's note), `checked_on` (the day it was last confirmed against that source) and `recheck_by` (about six months later, or the fact's own start or end date if that comes first), and may carry `from`/`until` dates. Each pack needs at least 14 facts on any day. `python3 -m haq.validate --due` lists the facts whose recheck date has come: confirm each against its source again and move both dates on, or switch it off. |
 
 ### Proof and what each law needs (Report)
 
@@ -57,14 +57,14 @@ Map entries may carry **`deadlines`**: who must be told after an incident, and b
 | `hours` or `days` | Counted from when the business found out. |
 | `now` | Without delay; shown first. |
 | `after` | The clock starts at a later step; shown apart, without a time. |
-| `to`, `do` | Who to tell, and what to send. Both need all six languages. |
+| `to`, `do` | Who to tell, and what to send. Both need all 12 languages. |
 | `from` | The duty starts on this date; before it, the row is greyed. |
 
 Write them in `DEADLINES` in `scripts/make_map_pack.py`, translations in `scripts/map_i18n.py` (`UI`) and `scripts/map_i18n_eu.py`. `tests/test_map.mjs` checks the order, the 6-hour CERT-In clock, the DPDP start date and the calendar file.
 
 ### Documents and auditor evidence
 
-Schemes in `packs/benefits/india.json` list `docs`; Schemes shows them as **The office will ask for:** with a tick per document (kept on the device, `haq.draft.docs`). Compliance map entries may carry **`evidence`**: what an auditor or regulator will ask to see. It is shown on the card and in the downloaded checklist, and needs all six languages (`EVIDENCE` in `scripts/map_i18n.py`, `TEXT` in `scripts/map_i18n_eu.py`).
+Schemes in `packs/benefits/india.json` list `docs`; Schemes shows them as **The office will ask for:** with a tick per document (kept on the device, `haq.draft.docs`). Compliance map entries may carry **`evidence`**: what an auditor or regulator will ask to see. It is shown on the card and in the downloaded checklist, and needs all 12 languages (`EVIDENCE` in `scripts/map_i18n.py`, `TEXT` in `scripts/map_i18n_eu.py`).
 
 ### Compliance map entries
 
@@ -104,7 +104,7 @@ A rule shows when the company is registered in `home` (one of its registered reg
 
 ### Search words (`aliases`)
 
-Apps in `packs/directory/`, kinds of harm and laws in `packs/report/`, schemes in `packs/benefits/` and entries in `packs/map/` can have `aliases`: other words people type when they look for them. Report and Schemes carry Hindi and English words (for example `"उबर"` for Uber, `"गाली"` for verbal abuse, `"आयुष्मान कार्ड"` for PM-JAY). The compliance map carries short names in all six languages (`"DSGVO"`, `"RGPD"`, `"जीडीपीआर"` for the GDPR), written in `scripts/make_map_pack.py`. Haq's search reads them; they never change a result. The validator still checks that no two apps share a name or alias.
+Apps in `packs/directory/`, kinds of harm and laws in `packs/report/`, schemes in `packs/benefits/` and entries in `packs/map/` can have `aliases`: other words people type when they look for them. Report and Schemes carry Hindi and English words (for example `"उबर"` for Uber, `"गाली"` for verbal abuse, `"आयुष्मान कार्ड"` for PM-JAY). The compliance map carries short names in all 12 languages (`"DSGVO"`, `"RGPD"`, `"जीडीपीआर"` for the GDPR), written in `scripts/make_map_pack.py`. Haq's search reads them; they never change a result. The validator still checks that no two apps share a name or alias.
 
 ## The review field
 

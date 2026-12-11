@@ -18,7 +18,7 @@ export default {
   "sos.efir.title": "Signalez-le plutôt en ligne (FIR numérique)",
   "eb.cases.text": "Chaque cas d'exemple a été choisi pour montrer une partie différente des règles : en personne ou sur une appli (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), le type d'abus (sexuel, physique, verbal, en ligne) et la personne concernée (une femme, un homme, un enfant, une personne trans, un couple LGBTQ+, une personne âgée, un livreur, une professionnelle de services à domicile). Ensemble, ils couvrent presque toutes les lois et tous les recours que Haq connaît. Ce sont des cas inventés, pas des cas réels.",
   "eb.cases.about": "Comment ces cas d'exemple ont-ils été choisis ?",
-  "hero.langs": "6 langues, hors ligne",
+  "hero.langs": "12 langues, hors ligne",
     "comp.title": "La conformité pour votre entreprise",
     "comp.lede": "Vérifiez un avis de confidentialité au regard du RGPD et de la loi indienne DPDP, cartographiez les lois et normes qui peuvent s'appliquer là où vous et vos clients êtes et, en cas de fuite, voyez qui prévenir et avant quand. Gratuit. Fonctionne dans votre navigateur ; rien n'est envoyé.",
     "jump.map": "Cartographier ma conformité",
