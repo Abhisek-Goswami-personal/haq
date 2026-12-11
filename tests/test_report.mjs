@@ -170,6 +170,9 @@ test("typed words suggest answers and laws, never on their own", () => {
   const all = s.flatMap((h) => h.laws.map((l) => l.ref));
   for (const r of ["BNS 115(2)", "BNS 118", "BNS 351"]) has(all, r, "suggested");
   eq(textSuggestions(pack, base, "my business partner rode past").length, 0, "no false match on bus/rod");
+for (const text of ["அவன் என்னை கத்தியால் மிரட்டினான்", "ఆయన నన్ను కత్తితో బెదిరించాడు", "ಅವನು ಚಾಕು ತೋರಿಸಿ ಬೆದರಿಕೆ ಹಾಕಿದ", "അയാൾ കത്തി കാണിച്ച് ഭീഷണിപ്പെടുത്തി", "اس نے چاقو دکھا کر دھمکی دی", "त्याने चाकू दाखवून धमकी दिली"]) {
+  eq(textSuggestions(pack, base, text).length > 0, true, `newer language text matches: ${text}`);
+}
   eq(textSuggestions(pack, base, "").length, 0, "empty text");
   has(textSuggestions(pack, base, "उसने थप्पड़ मारा").flatMap((h) => h.facts), "type:physical", "Hindi");
   has(textSuggestions(pack, base, "সে আমাকে চড় মেরেছে").flatMap((h) => h.facts), "type:physical", "Bengali");

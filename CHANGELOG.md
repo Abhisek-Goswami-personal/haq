@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **What you type is understood in Marathi, Tamil, Telugu, Kannada, Malayalam and Urdu too.** On Report and Scam, words like knife, threat, OTP, lottery or loan now suggest the type of case and the laws that may apply, in all 12 languages. The word lists are a first draft and still need checking by people who speak each language.
 - **Scam: your result is its own view.** After "Make my report" the answers give way to the result, with Edit answers to go back. New **Save proof bundle (PDF)**: a printable page for your country with the official places to report (with phone numbers and addresses), your report, and a checklist of proof to attach, in your language, built on your device. Right to left for Urdu.
 - The search bar is now a long, see-through glass bar with a soft moving shine, on phones and computers. Spacing is evened out on the new-version card, the sample bar and the feature chips (which wrap on computers). Home says "12 languages, offline" in every language.
 - Six more languages built in: Marathi, Tamil, Telugu, Kannada, Malayalam and Urdu, across the app, the Scam page, "Did you know?" facts, schemes, the compliance map, tips and SOS. Urdu reads right to left. Each language loads only when chosen.

@@ -62,6 +62,10 @@ assert.ok(!lawsFor(pack, { country: "DE", type: "phishing" }).suggested.some((l)
 // "Other": what the person wrote points to laws
 assert.deepEqual(typesFromText(pack, "They said they were police and I was under digital arrest"), ["impersonation-gov"]);
 assert.ok(typesFromText(pack, "उसने मुझे ब्लैकमेल किया").includes("extortion"), "Hindi words work");
+// The newer languages: one typed sentence each (words to be checked by native speakers).
+for (const [text, type] of [["त्यांनी मला ब्लॅकमेल केले", "extortion"], ["எனக்கு ஓடிபி கேட்டு ஒரு லிங்க் வந்தது", "phishing"], ["నాకు ఉద్యోగం పేరుతో టాస్క్ ఇచ్చారు", "job"], ["ನನಗೆ ಕಸ್ಟಮರ್ ಕೇರ್ ಎಂದು ಕರೆ ಬಂತು", "impersonation-company"], ["എനിക്ക് ലോട്ടറി സമ്മാനം എന്ന് സന്ദേശം വന്നു", "prize"], ["انہوں نے مجھے سرمایہ کاری کا کہا", "investment"]]) {
+  assert.ok(typesFromText(pack, text).includes(type), `${type} found in: ${text}`);
+}
 const other = lawsFor(pack, { country: "GB", type: "other", story: "He threatened to leak my photos unless I paid" });
 assert.ok(other.inferred.includes("extortion") && other.suggested.some((l) => l.ref.includes("blackmail")), "other: blackmail suggested from the story");
 assert.equal(lawsFor(pack, { country: "other" }).suggested.length, 0, "another country: no laws listed");
