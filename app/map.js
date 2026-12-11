@@ -65,7 +65,7 @@ async function init() {
     store.set([...ticks]);
     count();
   });
-  addEventListener("haq:lang", () => { regRender(); scope(); if (!$("m-results").hidden) run(false); });
+  addEventListener("haq:lang", () => { regRender(); scope(); clock(); if (!$("m-results").hidden) run(false); });
   // Reporting clock: the time is kept for this visit only.
   try { const a = sessionStorage.getItem(AWARE); if (a) $("m-aware").value = a; } catch { /* private mode */ }
   $("m-aware").addEventListener("input", () => { try { sessionStorage.setItem(AWARE, $("m-aware").value); } catch { /* fine */ } clock(); });
