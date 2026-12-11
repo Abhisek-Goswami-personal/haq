@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Every language, everywhere.** SOS location messages ("Finding you…", "Location was not shared…", "Live, accurate to about 30 m", Open in Google Maps), the tab title of every page, the language switch's name for screen readers, the logo's description, Home's "28 countries · more soon", the Scam page's "Written from official sources…" line and "<app>'s own rules" for every app now show in Hindi, Bengali, Spanish, French and German. Scam samples now fill in "What happened" in your language; the scam message itself stays in English. Checked on every page at 360 px and 1280 px in all six languages.
 - **SOS opens every time.** Tapping "Open SOS" in the red strip now opens SOS every time, also after you closed it once or changed the language. Before, it sometimes needed a reload.
 - **More glass, and the help numbers stay on screen.** The tab bar (docked at the bottom on phones), menu, Back and Next bar and the red help strip use a clear, Apple-like glass. The red strip now stays at the top while you scroll, with the page title just under it, and the tab you open pops. Reduce transparency, more contrast or reduce motion still get solid, still bars.
 - **Red strip fits every phone.** With large text on a narrow phone, the numbers in the red strip ran off the screen. They now wrap, and a number always stays next to who it reaches.

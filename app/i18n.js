@@ -99,6 +99,13 @@ const NAMED = [
   [/^Haq shows official deadlines too, for example: (.+)$/, { hi: "हक़ आधिकारिक समय-सीमा भी दिखाता है, जैसे: $1", bn: "হক সরকারি সময়সীমাও দেখায়, যেমন: $1" , es: "Haq también muestra plazos oficiales, por ejemplo: $1", fr: "Haq montre aussi les délais officiels, par exemple : $1", de: "Haq zeigt auch amtliche Fristen, zum Beispiel: $1" }],
   [/^Matched sentence, as evidence: (.+)$/, { hi: "मिला हुआ वाक्य, सबूत के तौर पर: $1", bn: "মিলে যাওয়া বাক্য, প্রমাণ হিসেবে: $1" , es: "Frase que coincidió, como prueba: $1", fr: "Phrase trouvée, comme preuve : $1", de: "Passender Satz, als Beleg: $1" }],
   [/^Complaints ready for (.+), its grievance officer, the police and free legal aid\.$/, { hi: "$1, उसके शिकायत अधिकारी, पुलिस और मुफ़्त कानूनी मदद के लिए शिकायतें तैयार हैं।", bn: "$1, তার অভিযোগ অফিসার, পুলিশ আর বিনামূল্যে আইনি সাহায্যের জন্য অভিযোগ তৈরি।" , es: "Denuncias listas para $1, su responsable de quejas, la policía y la asistencia jurídica gratuita.", fr: "Plaintes prêtes pour $1, son responsable des réclamations, la police et l'aide juridique gratuite.", de: "Beschwerden fertig für $1, den Beschwerdebeauftragten, die Polizei und die kostenlose Rechtshilfe." }],
+  [/^(.+)'s own rules$/, { hi: "$1 के अपने नियम", bn: "$1-এর নিজের নিয়ম", es: "Las propias normas de $1", fr: "Les règles de $1", de: "Eigene Regeln von $1" }],
+  [/^Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\)$/, { hi: "आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $1)", bn: "সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $1)", es: "Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $1)", fr: "Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $1)", de: "Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $1)" }],
+  [/^Location recorded, accurate to about (\d+) m\.$/, { hi: "लोकेशन दर्ज हो गई, लगभग $1 मीटर तक सही।", bn: "লোকেশন রেকর্ড হয়েছে, প্রায় $1 মিটার পর্যন্ত ঠিক।", es: "Ubicación guardada, con unos $1 m de precisión.", fr: "Position enregistrée, précise à environ $1 m.", de: "Standort erfasst, auf etwa $1 m genau." }],
+  [/^Live: accurate to about (\d+) m$/, { hi: "लाइव: लगभग $1 मीटर तक सही", bn: "লাইভ: প্রায় $1 মিটার পর্যন্ত ঠিক", es: "En vivo: unos $1 m de precisión", fr: "En direct : précise à environ $1 m", de: "Live: auf etwa $1 m genau" }],
+  [/^Live: accurate to about (\d+) m, improving…$/, { hi: "लाइव: लगभग $1 मीटर तक सही, और सटीक हो रही है…", bn: "লাইভ: প্রায় $1 মিটার পর্যন্ত ঠিক, আরও নিখুঁত হচ্ছে…", es: "En vivo: unos $1 m de precisión, mejorando…", fr: "En direct : précise à environ $1 m, en cours d'amélioration…", de: "Live: auf etwa $1 m genau, wird genauer …" }],
+  [/^Live, accurate to about (\d+) m$/, { hi: "लाइव, लगभग $1 मीटर तक सही", bn: "লাইভ, প্রায় $1 মিটার পর্যন্ত ঠিক", es: "En vivo, unos $1 m de precisión", fr: "En direct, précise à environ $1 m", de: "Live, auf etwa $1 m genau" }],
+  [/^Near (.+) ·$/, { hi: "$1 के पास ·", bn: "$1-এর কাছে ·", es: "Cerca de $1 ·", fr: "Près de $1 ·", de: "In der Nähe von $1 ·" }],
   [/^₹([\d,]+) a month$/, { hi: "₹$1 महीना", bn: "মাসে ₹$1" , es: "₹$1 al mes", fr: "₹$1 par mois", de: "₹$1 im Monat" }],
   [/^Haq (\S+) · (\d+) rule packs · rules last reviewed ([\d-]+) · each pack checked against its published fingerprint\.$/, { hi: "हक़ $1 · $2 नियम पैक · नियम आख़िरी बार जाँचे गए $3 · हर पैक उसके प्रकाशित फ़िंगरप्रिंट से जाँचा गया।", bn: "হক $1 · $2টি নিয়ম প্যাক · নিয়ম শেষ যাচাই $3 · প্রতিটি প্যাক তার প্রকাশিত ফিঙ্গারপ্রিন্টের সঙ্গে মিলিয়ে যাচাই করা।" , es: "Haq $1 · $2 paquetes de reglas · reglas revisadas por última vez el $3 · cada paquete comprobado con su huella publicada.", fr: "Haq $1 · $2 paquets de règles · règles relues le $3 · chaque paquet vérifié avec son empreinte publiée.", de: "Haq $1 · $2 Regelpakete · Regeln zuletzt geprüft am $3 · jedes Paket mit seinem veröffentlichten Fingerabdruck geprüft." }],
   [/^Rules version ([\d.]+) · Written from official sources; not yet reviewed by a lawyer \(last checked ([\d-]+)\) ·$/, { hi: "नियम संस्करण $1 · आधिकारिक स्रोतों से लिखा गया; अभी किसी वकील ने नहीं जाँचा (आख़िरी जाँच $2) ·", bn: "নিয়ম সংস্করণ $1 · সরকারি উৎস থেকে লেখা; এখনও কোনও উকিল যাচাই করেননি (শেষ যাচাই $2) ·" , es: "Reglas, versión $1 · Escrito a partir de fuentes oficiales; aún sin revisar por un abogado (última revisión $2) ·", fr: "Règles, version $1 · Rédigé à partir de sources officielles ; pas encore relu par un avocat (dernière vérification $2) ·", de: "Regeln, Version $1 · Aus amtlichen Quellen geschrieben; noch nicht anwaltlich geprüft (zuletzt geprüft $2) ·" }],
@@ -150,7 +157,7 @@ function translatePage(root, lang) {
   const els = root.nodeType === 1 ? [root, ...root.querySelectorAll("*")] : [];
   for (const el of els) {
     if (el.closest(NO) && !el.matches("input,textarea")) continue;
-    for (const attr of ["placeholder", "aria-label", "title"]) {
+    for (const attr of ["placeholder", "aria-label", "title", "alt"]) {
       if (!el.hasAttribute(attr)) continue;
       const cur = el.getAttribute(attr);
       const key = `tr${attr.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`;
@@ -188,7 +195,7 @@ function watchPage() {
       if (!queue) { queue = new Set(); queueMicrotask(flush); }
       for (const n of add) queue.add(n);
     }
-  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title"] });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title", "alt"] });
 }
 
 function applyBuiltIn(lang) {
@@ -199,6 +206,10 @@ function applyBuiltIn(lang) {
     el.textContent = t || english.get(el);
   });
   translatePage(document.body, lang);
+  // The tab title and the language switch's name (kept out of page translation) follow the language too.
+  if (!english.has(document)) english.set(document, document.title);
+  document.title = (lang !== "en" && lookup(english.get(document), lang)) || english.get(document);
+  document.querySelector(".lang-seg")?.setAttribute("aria-label", (lang !== "en" && lookup("Language", lang)) || "Language");
   watchPage();
   document.documentElement.classList.remove("lang-pending");
 }
@@ -276,7 +287,7 @@ function langBar() {
   bar.innerHTML = `
     <label class="lang lang-pick notranslate"><span class="sr" data-i18n="lang.label">Language</span>
       <select id="lang-select">${LANGS.map(([id, name]) => `<option value="${id}"${id === lang ? " selected" : ""}>${name}</option>`).join("")}</select></label>
-    <div class="lang-seg notranslate" role="radiogroup" aria-label="Language">${LANGS.map(([id, name]) => `<button type="button" role="radio" data-lang="${id}" aria-checked="${id === lang}" lang="${id}" title="${name}">${SHORT[id] || name}</button>`).join("")}<span class="lang-glider" aria-hidden="true"></span></div>
+    <div class="lang-seg notranslate" role="radiogroup" aria-label="${t("Language")}">${LANGS.map(([id, name]) => `<button type="button" role="radio" data-lang="${id}" aria-checked="${id === lang}" lang="${id}" title="${name}">${SHORT[id] || name}</button>`).join("")}<span class="lang-glider" aria-hidden="true"></span></div>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" title="Dark mode" aria-label="Dark mode"><span class="tt-sun" aria-hidden="true">${icon("sun")}</span><span class="tt-moon" aria-hidden="true">${icon("moon")}</span></button>
     <details class="mt-help"><summary aria-label="How translation works" title="How translation works"><span aria-hidden="true">i</span></summary><div class="mt-pop">
       <h3 data-i18n="lang.help.title">Read Haq in your language</h3>

@@ -257,8 +257,8 @@ $("edit-answers").addEventListener("click", () => { $("result").hidden = true; $
 $("example").addEventListener("change", () => {
   const ex = pack?.examples.find((x) => x.id === $("example").value);
   if (!ex) return;
-  $("ex-note").hidden = document.documentElement.lang === "en"; // the sample SMS itself stays in English
-  fill(ex.answers);
+  $("ex-note").hidden = document.documentElement.lang === "en"; // the scam message itself stays in English
+  fill({ ...ex.answers, ...Object.fromEntries(["name", "account", "story"].filter((k) => ex.answers[k]).map((k) => [k, tr(ex.answers[k])])) }); // the story in your language
   countryChanged(false);
   draft.save();
   render();
