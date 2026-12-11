@@ -95,7 +95,7 @@ export function mapMarkdown(pack, { industries = [], regions = [], home = "", cl
   const away = clients.filter((c) => !homes.includes(c));
   const out = [
     `# ${tr("Compliance map and security checklist")}`, "",
-    `${tr("Industry")}: ${industries.map((i) => label(pack.industries, i)).join(", ")}  `,
+    ...(industries.length ? [`${tr("Industry")}: ${industries.map((i) => label(pack.industries, i)).join(", ")}  `] : []),
     ...(home
       ? [...(registered ? [`${tr("Registered in")}: ${registered}  `] : []),
         `${tr("Your company is based in")}: ${homes.map((h) => label(pack.regions, h)).join(", ")}  `,

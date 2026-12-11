@@ -56,6 +56,8 @@ async function init() {
     if (location.hash.slice(1) === v) fromLink(); else location.hash = v;
   });
   $("m-dl").addEventListener("click", download);
+  $("go-dl").addEventListener("click", download);
+  $("go-rules").addEventListener("click", () => { if (chosen("m-ind").length) run(true); else { $("map").scrollIntoView({ behavior: "smooth", block: "start" }); $("m-ind").querySelector("input")?.focus({ preventScroll: true }); } });
   $("m-print").addEventListener("click", () => { document.body.classList.add("print-map"); print(); });
   addEventListener("afterprint", () => document.body.classList.remove("print-map"));
   $("m-check").addEventListener("change", (e) => {
@@ -173,6 +175,7 @@ function regRender() {
   const show = !open && list.length;
   $("reg-pick").hidden = !!show;
   $("reg-bar").hidden = !show;
+  $("reg-go").hidden = !show;
   $("reg-bar").innerHTML = show ? (sample
     ? `<span>${esc(t("Sample business"))}</span> · <span>${esc(t("Registered in:"))}</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-back">${esc(t("Back to my business"))}</button>`
     : `<span>${esc(t("Registered in:"))}</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-change">${esc(t("Change", pack.i18n))}</button>`) : "";
