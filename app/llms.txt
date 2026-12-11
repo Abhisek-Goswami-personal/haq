@@ -2,7 +2,7 @@
 
 > Haq (हक़, "right" in Hindi) is a free, private web app for India by Abhisek Goswami. It helps people turn what happened into the laws that may apply and where to complain, get help in an emergency, find government schemes, and check privacy notices. It gives legal information, not legal advice. Everything runs on the user's device: no sign-up, no tracking, no ads, and Haq never sends anything for the user.
 
-Version 1.2.0 (December 2026). Languages: English, Hindi, Bengali, Spanish, French and German. All rights reserved. Documentation: https://abhisek-goswami.com/haq/kb/ (with a video walkthrough: https://abhisek-goswami.com/haq/kb/#explained)
+Version 1.2.1 (December 2026). Languages: English, Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French and German. All rights reserved. Documentation: https://abhisek-goswami.com/haq/kb/ (with a video walkthrough: https://abhisek-goswami.com/haq/kb/#explained)
 
 ## Modules
 

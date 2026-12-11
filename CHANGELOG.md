@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.2.1: Twelve languages and a proof bundle (2026-12-11)
+
 - **Compliance: the "Where is your business registered?" buttons change language at once** (India, European Union, United Kingdom, United States), no refresh needed.
 - **One search bar on the home page.** The small Search button in the top bar is hidden on the home page, where the long search bar already is.
 - **Update now no longer gets stuck.** If a phone or browser kept showing an old version after tapping Update now, Haq now waits for the new version, and if none arrives it clears its saved copy and reloads fresh.

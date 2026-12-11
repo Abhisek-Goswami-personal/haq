@@ -46,7 +46,7 @@ On phones, Haq works like an app: a bottom tab bar for Home, Report, Schemes, Ch
 
 ## Current coverage
 
-India first, worldwide by design. Version 1.2.0 covers:
+India first, worldwide by design. Version 1.2.1 covers:
 
 - **Report:** abuse anywhere, in person or on an app: sexual harassment, physical fights, verbal abuse or threats, online bullying, or something else. 26 laws (BNS, IT Act 2000, POCSO, JJ Act, Transgender Persons Act), 12 routes and platform packs for Instagram, Facebook, LinkedIn, Uber, Ola, Rapido, Zomato, Swiggy, Blinkit, Zepto and Urban Company, for customers and for the people who work on those apps, with 16 sample cases. Any other app can be searched in a built-in list of about 50 apps, with a step-by-step guide and the right route even for apps Haq doesn't know. Suggests laws from the words the person types.
 - **Scam:** report a scam in 28 countries, with a general route for every other country: what to do first, the official places to report, the laws that may apply, proof to keep and a report ready to copy. 18 scam types, including job and task scams, and 6 samples.
