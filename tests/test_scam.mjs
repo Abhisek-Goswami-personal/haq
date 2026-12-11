@@ -4,9 +4,11 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, whenText, lawsFor, typesFromText, isFuture, nowIn, phoneText } from "../app/scam-engine.js";
 import { SCAM_TEXT } from "../app/scam-i18n.js";
+// Hindi to German live in scam-i18n.js; the other languages keep theirs in their own file.
+for (const l of ["mr", "ta", "te", "ml", "kn", "ur"]) SCAM_TEXT[l] = (await import(`../app/i18n-${l}.js`)).default.text;
 
 const pack = JSON.parse(readFileSync(new URL("../packs/scam/world.json", import.meta.url), "utf8"));
-const LANGS = ["hi", "bn", "es", "fr", "de"];
+const LANGS = ["hi", "bn", "es", "fr", "de", "mr", "ta", "te", "ml", "kn", "ur"];
 
 // Countries and routes
 assert.equal(countryFor(pack, "in").name, "India");

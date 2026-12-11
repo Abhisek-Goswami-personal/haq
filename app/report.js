@@ -12,12 +12,12 @@ import { reviewLabel } from "./engine.js";
 // language the person uses, and are recognised in every language, so a sample
 // loaded in Hindi and then viewed in English still counts as "not filled in".
 const PLACEHOLDERS = {
-  "<your name> (parent of the child)": { hi: "<आपका नाम> (बच्चे के माता-पिता)", bn: "<আপনার নাম> (শিশুর অভিভাবক)", es: "<tu nombre> (madre o padre del menor)", fr: "<votre nom> (parent de l'enfant)", de: "<dein Name> (Elternteil des Kindes)" },
-  "<your name>": { hi: "<आपका नाम>", bn: "<আপনার নাম>", es: "<tu nombre>", fr: "<votre nom>", de: "<dein Name>" },
-  "<your phone number>": { hi: "<आपका फ़ोन नंबर>", bn: "<আপনার ফোন নম্বর>", es: "<tu número de teléfono>", fr: "<votre numéro de téléphone>", de: "<deine Telefonnummer>" },
-  "<your address>": { hi: "<आपका पता>", bn: "<আপনার ঠিকানা>", es: "<tu dirección>", fr: "<votre adresse>", de: "<deine Adresse>" },
-  "<name in the app>": { hi: "<ऐप में दिखा नाम>", bn: "<অ্যাপে দেখানো নাম>", es: "<nombre en la app>", fr: "<nom dans l'appli>", de: "<Name in der App>" },
-  "<vehicle number>": { hi: "<गाड़ी का नंबर>", bn: "<গাড়ির নম্বর>", es: "<matrícula>", fr: "<numéro d'immatriculation>", de: "<Kennzeichen>" },
+  "<your name> (parent of the child)": { hi: "<आपका नाम> (बच्चे के माता-पिता)", bn: "<আপনার নাম> (শিশুর অভিভাবক)", es: "<tu nombre> (madre o padre del menor)", fr: "<votre nom> (parent de l'enfant)", de: "<dein Name> (Elternteil des Kindes)", mr: "<तुमचे नाव> (मुलाचे पालक)", ur: "<آپ کا نام> (بچے کے والدین)", te: "<మీ పేరు> (పిల్లల తల్లి/తండ్రి)", ta: "<உங்கள் பெயர்> (குழந்தையின் பெற்றோர்)", ml: "<നിങ്ങളുടെ പേര്> (കുട്ടിയുടെ മാതാപിതാക്കൾ)", kn: "<ನಿಮ್ಮ ಹೆಸರು> (ಮಗುವಿನ ಪೋಷಕರು)" },
+  "<your name>": { hi: "<आपका नाम>", bn: "<আপনার নাম>", es: "<tu nombre>", fr: "<votre nom>", de: "<dein Name>", mr: "<तुमचे नाव>", ur: "<آپ کا نام>", te: "<మీ పేరు>", ta: "<உங்கள் பெயர்>", ml: "<നിങ്ങളുടെ പേര്>", kn: "<ನಿಮ್ಮ ಹೆಸರು>" },
+  "<your phone number>": { hi: "<आपका फ़ोन नंबर>", bn: "<আপনার ফোন নম্বর>", es: "<tu número de teléfono>", fr: "<votre numéro de téléphone>", de: "<deine Telefonnummer>", mr: "<तुमचा फोन नंबर>", ur: "<آپ کا فون نمبر>", te: "<మీ ఫోన్ నంబర్>", ta: "<உங்கள் போன் எண்>", ml: "<നിങ്ങളുടെ ഫോൺ നമ്പർ>", kn: "<ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ>" },
+  "<your address>": { hi: "<आपका पता>", bn: "<আপনার ঠিকানা>", es: "<tu dirección>", fr: "<votre adresse>", de: "<deine Adresse>", mr: "<तुमचा पत्ता>", ur: "<آپ کا پتا>", te: "<మీ అడ్రస్>", ta: "<உங்கள் முகவரி>", ml: "<നിങ്ങളുടെ വിലാസം>", kn: "<ನಿಮ್ಮ ವಿಳಾಸ>" },
+  "<name in the app>": { hi: "<ऐप में दिखा नाम>", bn: "<অ্যাপে দেখানো নাম>", es: "<nombre en la app>", fr: "<nom dans l'appli>", de: "<Name in der App>", mr: "<ॲपमधील नाव>", ur: "<ایپ میں دکھایا گیا نام>", te: "<యాప్‌లో కనిపించే పేరు>", ta: "<ஆப்பில் உள்ள பெயர்>", ml: "<ആപ്പിലെ പേര്>", kn: "<ಆ್ಯಪ್‌ನಲ್ಲಿರುವ ಹೆಸರು>" },
+  "<vehicle number>": { hi: "<गाड़ी का नंबर>", bn: "<গাড়ির নম্বর>", es: "<matrícula>", fr: "<numéro d'immatriculation>", de: "<Kennzeichen>", mr: "<वाहन क्रमांक>", ur: "<گاڑی کا نمبر>", te: "<వాహన నంబర్>", ta: "<வாகன எண்>", ml: "<വാഹന നമ്പർ>", kn: "<ವಾಹನ ಸಂಖ್ಯೆ>" },
 };
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const PLACEHOLDER = new RegExp(Object.entries(PLACEHOLDERS).flatMap(([en, tr]) => [en, ...Object.values(tr)]).map(reEsc).join("|"));
@@ -265,6 +265,12 @@ const OTHER_APP_T = {
   es: { [OTHER_APP]: "Haq mostrará la ruta general. Busca en la app la opción para denunciar y su responsable de quejas para la India." },
   fr: { [OTHER_APP]: "Haq montrera le parcours général. Cherchez dans l'appli l'option de signalement et son responsable des réclamations pour l'Inde." },
   de: { [OTHER_APP]: "Haq zeigt den allgemeinen Weg. Such in der App nach der Meldefunktion und nach ihrem Beschwerdebeauftragten für Indien." },
+  mr: { [OTHER_APP]: "Haq सर्वसाधारण मार्ग दाखवेल. ॲपचा तक्रार पर्याय आणि भारतासाठीचा त्याचा तक्रार अधिकारी शोधा." },
+  ur: { [OTHER_APP]: "Haq عام راستہ دکھائے گا۔ ایپ کا رپورٹ آپشن اور بھارت کے لیے اس کا شکایتی افسر ڈھونڈیں۔" },
+  te: { [OTHER_APP]: "Haq సాధారణ మార్గాన్ని చూపిస్తుంది. యాప్‌లో రిపోర్ట్ ఆప్షన్ కోసం, భారతదేశం కోసం దాని ఫిర్యాదుల అధికారి కోసం చూడండి." },
+  ta: { [OTHER_APP]: "Haq பொதுவான வழியைக் காட்டும். ஆப்பின் புகார் வசதியையும் இந்தியாவுக்கான அதன் குறைதீர்ப்பு அதிகாரியையும் தேடுங்கள்." },
+  ml: { [OTHER_APP]: "Haq പൊതുവായ വഴി കാണിക്കും. ആപ്പിന്റെ റിപ്പോർട്ട് ഓപ്ഷനും ഇന്ത്യയ്ക്കായുള്ള അതിന്റെ പരാതി പരിഹാര ഓഫീസറെയും നോക്കുക." },
+  kn: { [OTHER_APP]: "Haq ಸಾಮಾನ್ಯ ದಾರಿಯನ್ನು ತೋರಿಸುತ್ತದೆ. ಆ್ಯಪ್‌ನ ವರದಿ ಆಯ್ಕೆ ಮತ್ತು ಭಾರತಕ್ಕಾಗಿ ಅದರ ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿಯನ್ನು ಹುಡುಕಿ." },
 };
 function renderPlatformCard(plat) {
   const id = platformId();

@@ -539,10 +539,6 @@ body{background:radial-gradient(1100px 600px at 105% -15%,rgba(255,46,126,.16),t
 @media (max-width:860px){.hero{grid-template-columns:1fr}.hero-art{max-width:380px;margin:-6px auto 0;order:2}}
 
 /* Language switch: segmented pill with a sliding highlight */
-.lang-seg{--i:0;position:relative;display:inline-grid;grid-template-columns:repeat(6,38px);padding:3px;border-radius:999px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:var(--shadow)}
-.lang-seg button{position:relative;z-index:1;font:inherit;font-size:13.5px;font-weight:800;height:30px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;transition:color .25s}
-.lang-seg button[aria-checked="true"]{color:#fff}
-.lang-glider{position:absolute;top:3px;left:3px;width:38px;height:30px;border-radius:999px;background:var(--brand);box-shadow:0 6px 14px -6px rgba(255,46,126,.9);transform:translateX(calc(var(--i) * 38px));transition:transform .3s var(--ease)}
 .langbar{gap:8px;align-items:center}
 .langbar .lang.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mt-settings{flex-basis:auto;position:relative}
@@ -894,10 +890,6 @@ a{color:var(--pinkink);text-decoration-thickness:1px;text-underline-offset:2px}
 .mt-settings summary,.launch-x,.device-btn,.theater-close{background:var(--fill)!important;border:0!important;color:var(--ink)!important}
 
 /* Language: iOS segmented control */
-.lang-seg{background:var(--fill);border:0;box-shadow:none;padding:2px}
-.lang-seg button{color:var(--ink);font-weight:600;height:28px}
-.lang-seg button[aria-checked="true"]{color:var(--ink)}
-.lang-glider{top:2px;left:2px;height:28px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.06)}
 
 /* Navigation */
 .appnav{background:var(--fill-2);border:0;box-shadow:none;padding:3px;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1164,7 +1156,6 @@ a.path .go::after,a.module .go::after,a.c-card::after,a.card::after{content:none
 [data-theme="dark"] input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),[data-theme="dark"] select,[data-theme="dark"] textarea,[data-theme="dark"] .field select,[data-theme="dark"] .field input,[data-theme="dark"] .field textarea,[data-theme="dark"] #profile input,[data-theme="dark"] .example-bar select{background:#3a3a3c!important;color:var(--ink)}
 [data-theme="dark"] input:focus,[data-theme="dark"] select:focus,[data-theme="dark"] textarea:focus{background:#2c2c2e!important}
 [data-theme="dark"] .tile:has(input:checked),[data-theme="dark"] .choice:has(input:checked),[data-theme="dark"] .how .how-steps li.on button,[data-theme="dark"] .text-hints,[data-theme="dark"] .paid-wrap{background:rgba(255,77,141,.12)!important}
-[data-theme="dark"] .lang-glider{background:#636366}
 [data-theme="dark"] .appnav a[aria-current="page"]{background:#3a3a3c;color:var(--ink)}
 @media (max-width:720px){[data-theme="dark"] .appnav{background:rgba(44,44,46,.82)!important;border-color:rgba(255,255,255,.08)!important}
   [data-theme="dark"] .appnav a[aria-current="page"]{background:var(--accent-tint)!important;color:var(--pink)!important}
@@ -1265,7 +1256,7 @@ h2:has(>.num),h3:has(>.num){display:flex;align-items:center;gap:10px}
 }
 
 /* Selected and pressed: a light dim plus a soft shadow */
-.btn,.chip,.tile,.how-case,.how-tab,.seg button,.lang-seg button,.theme-toggle,.appnav a,.fh,.paid-wrap label,button{transition:opacity .15s ease,box-shadow .2s ease,transform .15s var(--ease),background-color .2s ease}
+.btn,.chip,.tile,.how-case,.how-tab,.seg button,.theme-toggle,.appnav a,.fh,.paid-wrap label,button{transition:opacity .15s ease,box-shadow .2s ease,transform .15s var(--ease),background-color .2s ease}
 .btn:active,.chip:active,.tile:active,.how-case:active,.fh:active,.appnav a:active,.theme-toggle:active,button:active{opacity:.78;transform:scale(.97);box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
 [aria-pressed="true"]:not(.theme-toggle),[aria-selected="true"],input:checked+span,.chip.on,label:has(>input:checked){box-shadow:0 6px 16px -8px rgba(232,23,93,.45),0 0 0 1px rgba(232,23,93,.18)}
 [aria-pressed="true"]:not(.theme-toggle):hover,[aria-selected="true"]:hover{opacity:.92}
@@ -1288,7 +1279,6 @@ h2:has(>.num),h3:has(>.num){display:flex;align-items:center;gap:10px}
   .appnav a[aria-current="page"]{box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 18px -10px rgba(232,23,93,.5)}
 }
 #langbar{display:flex;align-items:center;gap:8px}
-#langbar .lang-seg button{height:30px;line-height:30px}
 .hero-anim{width:100%;max-width:420px!important;margin-inline:auto}
 .ha-c1{top:14%;left:0}.ha-c2{top:30%;right:0}.ha-c3{bottom:28%;left:0}.ha-c4{bottom:12%;right:0}
 @media (max-width:720px){.hero-anim{max-width:360px!important}.ha-c1{top:16%;left:2px}.ha-c2{top:34%;right:2px}.ha-c3{bottom:30%;left:2px}.ha-c4{bottom:14%;right:2px}}
@@ -1352,9 +1342,8 @@ html.welcoming body>:not(#welcome):not(.emergency){visibility:hidden}
 }
 
 /* Six languages: segmented switch on wide screens, a compact picker on phones */
-.langbar .lang-pick{display:none}
 .langbar .lang-pick select{appearance:none;line-height:34px;min-height:0;box-shadow:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);height:34px;padding:0 28px 0 12px;border-radius:999px;border:0;background:var(--fill,var(--card)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 10px center/10px 7px;width:auto;max-width:132px;cursor:pointer}
-@media (max-width:900px){.langbar .lang-seg{display:none}.langbar .lang-pick{display:flex;position:static;width:auto;height:auto;overflow:visible;clip:auto}}
+.langbar .lang-pick{display:flex;position:static;width:auto;height:auto;overflow:visible;clip:auto}
 
 /* Compliance map: company and client regions */
 #m-cli .chip.own{opacity:.75}
@@ -1708,7 +1697,6 @@ html,body{overflow-x:clip}
 .live-strip{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 [data-theme="dark"] .live-strip{background:#2c2c2e!important}
 /* Smoother presses: spring on open (350ms), quick settle (200ms) */
-.lang-glider{transition:transform .35s var(--spring)}
 .btn{transition:transform .35s var(--spring),background-color .2s,box-shadow .2s,opacity .2s}
 .btn:active:not(:disabled){transform:scale(.96)}
 .launch{box-shadow:var(--glass-edge),var(--shadow)!important}
@@ -1729,7 +1717,7 @@ html,body{overflow-x:clip}
   [data-theme="dark"] .appnav,[data-theme="dark"] .wizard-nav{background:#000!important;box-shadow:0 0 0 1px #fff!important}
 }
 @media (prefers-reduced-motion:reduce){
-  .appnav a,.btn,.lang-glider{transition:none}
+  .appnav a,.btn{transition:none}
   .appnav a:active,.btn:active:not(:disabled){transform:none}
 }
 
@@ -2119,3 +2107,7 @@ html{scroll-padding-top:72px}
 
 /* Headings Haq moves focus to (results): keep the focus ring clear of the text */
 h2[tabindex="-1"]:focus-visible{outline-offset:6px}
+/* Urdu reads right to left. Web addresses, emails, phone numbers and codes keep their own
+   direction, so a trailing "/" or "+91" never jumps to the other end. */
+[dir=rtl] a,[dir=rtl] code,[dir=rtl] kbd,[dir=rtl] q,[dir=rtl] input,[dir=rtl] textarea{unicode-bidi:plaintext}
+[dir=rtl] input:is([type=email],[type=tel],[type=url],[type=number],[type=date],[type=time],[type=datetime-local]){direction:ltr;text-align:right}

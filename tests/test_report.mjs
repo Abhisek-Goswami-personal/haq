@@ -271,7 +271,7 @@ console.log(failed ? `\n${failed} test(s) failed.` : "\nAll report tests passed.
   const { sosMessage } = await import("../app/report-engine.js");
   const assert = (await import("node:assert/strict")).default;
   const c = { lat: 22.5726, lng: 88.3639, accuracy: 12, capturedAt: "2026-12-08T10:00:00Z" };
-  for (const lang of ["hi", "bn", "es", "fr", "de"]) {
+  for (const lang of ["hi", "bn", "es", "fr", "de", "mr", "ta", "te", "ml", "kn", "ur"]) {
     const m = sosMessage(c, "Asha", lang);
     assert.ok(m.startsWith("Asha, "), lang);
     assert.ok(m.includes("\nhttps://maps.google.com/?q=22.572600,88.363900\n"), lang);

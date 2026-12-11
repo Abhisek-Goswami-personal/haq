@@ -54,13 +54,13 @@ test("checklist download: ticks, sources and the disclaimer", () => {
   if (!/not legal advice/.test(md)) throw new Error("disclaimer missing");
   if (!md.includes("CERT-In 6 hours")) throw new Error("reporting clocks missing");
 });
-test("every entry and checklist line is in all six languages", () => {
+test("every entry and checklist line is in every language", () => {
   const need = new Set([...pack.items.flatMap((x) => [x.name, x.what, x.applies, x.dates, x.evidence].filter(Boolean)),
     ...pack.industries.map((x) => x.label), ...pack.regions.map((x) => x.label), pack.other_note,
     ...pack.regions.map((x) => x.client_note), ...(pack.rules || []).map((x) => x.text),
     ...pack.checklist.flatMap((g) => [g.title, ...g.items]),
     ...pack.items.flatMap((x) => (x.deadlines || []).flatMap((d) => [d.to, d.do, d.after].filter(Boolean)))]);
-  for (const lang of ["hi", "bn", "es", "fr", "de"]) {
+  for (const lang of ["hi", "bn", "es", "fr", "de", "mr", "ta", "te", "ml", "kn", "ur"]) {
     const miss = [...need].filter((s) => !pack.i18n?.[lang]?.[s]);
     if (miss.length) throw new Error(`${lang}: ${miss.length} missing, e.g. ${miss[0]}`);
   }
