@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Scam: apps from links.** The choice for a harmful app now reads "I installed an app from a link or message, or let someone control my device", because these apps usually arrive as a link, not a request in person. Its first step says "Remove the app you installed". In all six languages.
+
 ## 1.2.0: Report a scam in 28 countries (2026-12-11)
 
 ### New
