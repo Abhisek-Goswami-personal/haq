@@ -2107,3 +2107,7 @@ html{scroll-padding-top:72px}
 
 /* Headings Haq moves focus to (results): keep the focus ring clear of the text */
 h2[tabindex="-1"]:focus-visible{outline-offset:6px}
+/* Urdu reads right to left. Web addresses, emails, phone numbers and codes keep their own
+   direction, so a trailing "/" or "+91" never jumps to the other end. */
+[dir=rtl] a,[dir=rtl] code,[dir=rtl] kbd,[dir=rtl] q,[dir=rtl] input,[dir=rtl] textarea{unicode-bidi:plaintext}
+[dir=rtl] input:is([type=email],[type=tel],[type=url],[type=number],[type=date],[type=time],[type=datetime-local]){direction:ltr;text-align:right}
