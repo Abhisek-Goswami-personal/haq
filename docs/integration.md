@@ -98,7 +98,7 @@ jobs:
         run: python -m haq check ../docs/privacy.md --packs gdpr,dpdp --format md >> "$GITHUB_STEP_SUMMARY"
 ```
 
-The report appears on the job's summary page. Pin the second checkout to a release tag if you don't want rule changes to arrive without review: add `ref:` with the newest tag on the repository's [Releases](https://github.com/Abhisek-Goswami-personal/haq/releases) page (for example `ref: v1.1.3`). A tag that isn't listed there makes the checkout fail.
+The report appears on the job's summary page. Pin the second checkout to a release tag if you don't want rule changes to arrive without review: add `ref:` with the newest tag on the repository's [Releases](https://github.com/Abhisek-Goswami-personal/haq/releases) page (for example `ref: 1.2.1`, written exactly as the tag is named there). A tag that isn't listed there makes the checkout fail.
 
 ## 3. Use the JavaScript engines
 
