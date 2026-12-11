@@ -18,7 +18,7 @@ export default {
   "sos.efir.title": "Denúncialo en línea (FIR digital)",
   "eb.cases.text": "Cada caso de ejemplo se eligió para mostrar una parte distinta de las reglas: en persona o en una app (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), el tipo de abuso (sexual, físico, verbal, en línea) y a quién le pasó (una mujer, un hombre, un niño, una persona trans, una pareja LGBTQ+, una persona mayor, un repartidor, una profesional de servicios a domicilio). Juntos cubren casi todas las leyes y lugares de denuncia que Haq conoce. Son casos inventados, no reales.",
   "eb.cases.about": "¿Cómo se eligieron estos casos de ejemplo?",
-  "hero.langs": "6 idiomas, sin conexión",
+  "hero.langs": "12 idiomas, sin conexión",
     "comp.title": "Cumplimiento para tu empresa",
     "comp.lede": "Revisa un aviso de privacidad frente al RGPD y la ley DPDP de India, mapea las leyes y normas que pueden aplicarse donde estás tú y tus clientes y, si has tenido una brecha, ve a quién avisar y hasta cuándo. Gratis. Funciona en tu navegador; no se sube nada.",
     "jump.map": "Mapear mi cumplimiento",

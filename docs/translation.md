@@ -1,6 +1,6 @@
 ---
 title: Languages and translation
-description: Haq's built-in Hindi, Bengali, Spanish, French and German, and optional machine translation through a LibreTranslate server you choose.
+description: Haq's 12 built-in languages, and optional machine translation through a LibreTranslate server you choose.
 order: 5
 ---
 
@@ -30,7 +30,7 @@ The hosted Haq only allows `https://libretranslate.com`, so that every connectio
 
 Every page has a small **i** button next to the ⚙ settings button. It explains, in plain words and in each built-in language, the three ways to read Haq in your language:
 
-1. **Hindi, Bengali, Spanish, French and German are built in.** Tap हि, বা, ES, FR or DE at the top (on a phone, pick from the language menu). They work without internet, and nothing is sent anywhere.
+1. **English, Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French and German are built in.** Pick one from the language menu at the top. They work without internet, and nothing is sent anywhere.
 2. **For any other language, use your phone's or browser's own Translate.** It is the easiest way and needs no setup:
    - Chrome on a phone: tap ⋮ at the top right, then **Translate**, and pick your language.
    - Chrome or Edge on a computer: right-click the page and choose **Translate**.
@@ -57,7 +57,7 @@ Browsers' own "Translate this page?" prompts are often turned off or blocked. So
 
 ## Typing in any language
 
-On Report, words people type are matched in all six languages: English and Hinglish, Hindi, Bengali, Spanish, French and German. Accents are optional ("agresion" matches "agresión"). See [the Report module](report-module.md#suggestions-from-what-the-person-writes).
+On Report, words people type are matched in six of the 12 languages: English and Hinglish, Hindi, Bengali, Spanish, French and German. Accents are optional ("agresion" matches "agresión"). See [the Report module](report-module.md#suggestions-from-what-the-person-writes).
 
 ## Adding a language
 
