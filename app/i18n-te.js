@@ -1702,6 +1702,13 @@ export default {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "వద్దు. మీ డబ్బు తిరిగి ఇప్పించడానికి ఫీజు అడిగేవారు సాధారణంగా మోసగాళ్లే, వారు న్యాయవాదులమని లేదా పోలీసులమని చెప్పినా సరే. డబ్బు తిరిగి పొందడం మీ బ్యాంక్, పోలీసుల ద్వారానే జరుగుతుంది, దానికి వారు మీ నుండి ఫీజు తీసుకోరు.",
   "It happened a while ago. Is it too late to report?": "ఇది కొంత కాలం క్రితం జరిగింది. రిపోర్ట్ చేయడానికి చాలా ఆలస్యమైందా?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "చాలా అరుదుగా ఆలస్యం అవుతుంది. అయినా రిపోర్ట్ చేయండి: మీ రిపోర్ట్ పోలీసులకు కేసులను కలిపి చూడటానికి సహాయపడుతుంది, తర్వాత మీ బ్యాంక్ విషయంలో మీకు సహాయపడవచ్చు. సందేశాలు, చెల్లింపు రికార్డులను ఉంచుకోండి.",
-  "In my own words": "నా సొంత మాటల్లో"
+  "In my own words": "నా సొంత మాటల్లో",
+  "Which app or site?": "ఏ యాప్ లేదా సైట్?",
+  "Another app, or not sure": "వేరే యాప్, లేదా ఖచ్చితంగా తెలియదు",
+  "How to report it on": "ఇక్కడ ఎలా రిపోర్ట్ చేయాలి:",
+  "(the app's own help page)": "(ఆ యాప్ సొంత సహాయ పేజీ)",
+  "App or site": "యాప్ లేదా సైట్",
+  "I installed an app from a link or message, or let someone control my device": "లింక్ లేదా మెసేజ్ ద్వారా ఒక యాప్ ఇన్‌స్టాల్ చేశాను, లేదా నా పరికరాన్ని ఎవరినైనా నియంత్రించనిచ్చాను",
+  "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "మీరు ఇన్‌స్టాల్ చేసిన యాప్‌ను తీసివేయండి, లేదా ఆ పరికరంలో ఇంటర్నెట్ ఆపేయండి, అది తనిఖీ అయ్యే వరకు దానిలో మీ బ్యాంకులో లాగిన్ అవ్వకండి."
   }
 };

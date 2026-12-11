@@ -1702,6 +1702,13 @@ export default {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "نہیں۔ جو لوگ آپ کے پیسے واپس دلانے کے لیے فیس مانگتے ہیں وہ عام طور پر خود بھی دھوکے باز ہوتے ہیں، چاہے وہ خود کو وکیل یا پولیس کہیں۔ پیسے واپس پانا آپ کے بینک اور پولیس کے ذریعے ہوتا ہے، اور وہ اس کے لیے آپ سے پیسے نہیں لیتے۔",
   "It happened a while ago. Is it too late to report?": "یہ کچھ عرصہ پہلے ہوا تھا۔ کیا اب رپورٹ کرنے میں دیر ہو گئی ہے؟",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "شاذ و نادر ہی دیر ہوتی ہے۔ پھر بھی رپورٹ کریں: آپ کی رپورٹ پولیس کو کیسوں کو جوڑنے میں مدد دیتی ہے اور بعد میں آپ کے بینک کے ساتھ آپ کے کام آ سکتی ہے۔ پیغامات اور ادائیگی کے ریکارڈ رکھیں۔",
-  "In my own words": "میرے اپنے لفظوں میں"
+  "In my own words": "میرے اپنے لفظوں میں",
+  "Which app or site?": "کون سی ایپ یا سائٹ؟",
+  "Another app, or not sure": "کوئی اور ایپ، یا یقین نہیں",
+  "How to report it on": "یہاں رپورٹ کرنے کا طریقہ:",
+  "(the app's own help page)": "(اس ایپ کا اپنا مدد کا صفحہ)",
+  "App or site": "ایپ یا سائٹ",
+  "I installed an app from a link or message, or let someone control my device": "میں نے کسی لنک یا میسج سے ایپ انسٹال کی، یا کسی کو اپنا ڈیوائس کنٹرول کرنے دیا",
+  "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "آپ نے جو ایپ انسٹال کی اسے ہٹا دیں، یا اس ڈیوائس کا انٹرنیٹ بند کر دیں، اور جب تک اس کی جانچ نہ ہو اس پر اپنے بینک میں لاگ ان نہ کریں۔"
   }
 };

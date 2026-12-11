@@ -1702,6 +1702,13 @@ export default {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "ಇಲ್ಲ. ನಿಮ್ಮ ಹಣ ಮರಳಿ ಪಡೆಯಲು ಶುಲ್ಕ ಕೇಳುವವರು, ತಾವು ವಕೀಲರು ಅಥವಾ ಪೊಲೀಸ್ ಎಂದು ಹೇಳಿದರೂ, ಸಾಮಾನ್ಯವಾಗಿ ವಂಚಕರೇ. ಹಣ ಮರಳಿ ಪಡೆಯುವುದು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಮತ್ತು ಪೊಲೀಸರ ಮೂಲಕ ನಡೆಯುತ್ತದೆ, ಮತ್ತು ಅವರು ಅದಕ್ಕೆ ನಿಮ್ಮಿಂದ ಶುಲ್ಕ ಪಡೆಯುವುದಿಲ್ಲ.",
   "It happened a while ago. Is it too late to report?": "ಇದು ಸ್ವಲ್ಪ ಸಮಯದ ಹಿಂದೆ ನಡೆಯಿತು. ವರದಿ ಮಾಡಲು ತಡವಾಗಿದೆಯೇ?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "ತಡವಾಗುವುದು ಅಪರೂಪ. ಆದರೂ ವರದಿ ಮಾಡಿ: ನಿಮ್ಮ ವರದಿ ಪ್ರಕರಣಗಳನ್ನು ಜೋಡಿಸಲು ಪೊಲೀಸರಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ ಮತ್ತು ನಂತರ ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ನೊಂದಿಗೆ ನಿಮಗೆ ಸಹಾಯ ಮಾಡಬಹುದು. ಸಂದೇಶಗಳು ಮತ್ತು ಪಾವತಿ ದಾಖಲೆಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ.",
-  "In my own words": "ನನ್ನದೇ ಮಾತುಗಳಲ್ಲಿ"
+  "In my own words": "ನನ್ನದೇ ಮಾತುಗಳಲ್ಲಿ",
+  "Which app or site?": "ಯಾವ ಆ್ಯಪ್ ಅಥವಾ ಸೈಟ್?",
+  "Another app, or not sure": "ಬೇರೆ ಆ್ಯಪ್, ಅಥವಾ ಖಚಿತವಿಲ್ಲ",
+  "How to report it on": "ಇಲ್ಲಿ ವರದಿ ಮಾಡುವುದು ಹೇಗೆ:",
+  "(the app's own help page)": "(ಆ ಆ್ಯಪ್‌ನ ಸ್ವಂತ ಸಹಾಯ ಪುಟ)",
+  "App or site": "ಆ್ಯಪ್ ಅಥವಾ ಸೈಟ್",
+  "I installed an app from a link or message, or let someone control my device": "ಲಿಂಕ್ ಅಥವಾ ಮೆಸೇಜ್‌ನಿಂದ ನಾನು ಒಂದು ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದೆ, ಅಥವಾ ನನ್ನ ಸಾಧನವನ್ನು ಯಾರಿಗಾದರೂ ನಿಯಂತ್ರಿಸಲು ಬಿಟ್ಟೆ",
+  "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "ನೀವು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್ ಅನ್ನು ತೆಗೆದುಹಾಕಿ, ಅಥವಾ ಆ ಸಾಧನದ ಇಂಟರ್ನೆಟ್ ಆಫ್ ಮಾಡಿ; ಅದು ಪರಿಶೀಲನೆ ಆಗುವವರೆಗೆ ಅದರಲ್ಲಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ಗೆ ಲಾಗಿನ್ ಆಗಬೇಡಿ."
   }
 };

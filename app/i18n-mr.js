@@ -1702,6 +1702,13 @@ export default {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "नाही. तुमचे पैसे परत मिळवण्यासाठी फी मागणारे लोक सहसा घोटाळेबाजच असतात, ते वकील किंवा पोलीस असल्याचे सांगत असले तरीही. पैसे परत मिळवणे तुमची बँक आणि पोलिसांमार्फत होते, आणि ते त्यासाठी तुमच्याकडून पैसे घेत नाहीत.",
   "It happened a while ago. Is it too late to report?": "हे काही काळापूर्वी घडले. तक्रार करायला उशीर झाला आहे का?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "क्वचितच उशीर होतो. तरीही तक्रार करा: तुमच्या तक्रारीमुळे पोलिसांना प्रकरणे जोडायला मदत होते आणि नंतर तुमच्या बँकेसोबत तुम्हाला मदत होऊ शकते. मेसेज आणि पेमेंटच्या नोंदी जपून ठेवा.",
-  "In my own words": "माझ्या शब्दांत"
+  "In my own words": "माझ्या शब्दांत",
+  "Which app or site?": "कोणते ॲप किंवा साइट?",
+  "Another app, or not sure": "दुसरे ॲप, किंवा खात्री नाही",
+  "How to report it on": "येथे तक्रार कशी करायची:",
+  "(the app's own help page)": "(त्या ॲपचे स्वतःचे मदत पान)",
+  "App or site": "ॲप किंवा साइट",
+  "I installed an app from a link or message, or let someone control my device": "मी लिंक किंवा मेसेजमधून ॲप इन्स्टॉल केले, किंवा कुणाला माझे डिव्हाइस नियंत्रित करू दिले",
+  "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "तुम्ही इन्स्टॉल केलेले ॲप काढून टाका, किंवा त्या डिव्हाइसचे इंटरनेट बंद करा, आणि ते तपासले जाईपर्यंत त्यावर तुमच्या बँकेत लॉग इन करू नका."
   }
 };

@@ -1702,6 +1702,13 @@ export default {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "വേണ്ട. നിങ്ങളുടെ പണം തിരികെ നേടാൻ ഫീസ് ചോദിക്കുന്നവർ സാധാരണയായി തട്ടിപ്പുകാർ തന്നെയാണ്, അവർ അഭിഭാഷകരോ പോലീസോ ആണെന്ന് പറഞ്ഞാലും. പണം തിരികെ നേടുന്നത് നിങ്ങളുടെ ബാങ്കിലൂടെയും പോലീസിലൂടെയുമാണ്, അതിന് അവർ നിങ്ങളിൽ നിന്ന് പണം ഈടാക്കില്ല.",
   "It happened a while ago. Is it too late to report?": "ഇത് കുറച്ചുകാലം മുമ്പാണ് സംഭവിച്ചത്. റിപ്പോർട്ട് ചെയ്യാൻ വൈകിയോ?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "വൈകുന്നത് അപൂർവമാണ്. എന്തായാലും റിപ്പോർട്ട് ചെയ്യുക: കേസുകൾ ബന്ധിപ്പിക്കാൻ നിങ്ങളുടെ റിപ്പോർട്ട് പോലീസിനെ സഹായിക്കുന്നു, പിന്നീട് നിങ്ങളുടെ ബാങ്കുമായുള്ള കാര്യങ്ങളിലും സഹായിച്ചേക്കാം. സന്ദേശങ്ങളും പേയ്മെന്റ് രേഖകളും സൂക്ഷിക്കുക.",
-  "In my own words": "എന്റെ സ്വന്തം വാക്കുകളിൽ"
+  "In my own words": "എന്റെ സ്വന്തം വാക്കുകളിൽ",
+  "Which app or site?": "ഏത് ആപ്പ് അല്ലെങ്കിൽ സൈറ്റ്?",
+  "Another app, or not sure": "മറ്റൊരു ആപ്പ്, അല്ലെങ്കിൽ ഉറപ്പില്ല",
+  "How to report it on": "ഇവിടെ റിപ്പോർട്ട് ചെയ്യുന്ന വിധം:",
+  "(the app's own help page)": "(ആ ആപ്പിന്റെ സ്വന്തം സഹായ പേജ്)",
+  "App or site": "ആപ്പ് അല്ലെങ്കിൽ സൈറ്റ്",
+  "I installed an app from a link or message, or let someone control my device": "ഒരു ലിങ്കിൽ നിന്നോ മെസേജിൽ നിന്നോ ഞാൻ ഒരു ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തു, അല്ലെങ്കിൽ എന്റെ ഉപകരണം നിയന്ത്രിക്കാൻ ആരെയെങ്കിലും അനുവദിച്ചു",
+  "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "നിങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പ് നീക്കം ചെയ്യുക, അല്ലെങ്കിൽ ആ ഉപകരണത്തിലെ ഇന്റർനെറ്റ് ഓഫാക്കുക; അത് പരിശോധിക്കുന്നതുവരെ അതിൽ നിങ്ങളുടെ ബാങ്കിൽ ലോഗിൻ ചെയ്യരുത്."
   }
 };

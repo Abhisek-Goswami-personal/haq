@@ -1702,6 +1702,13 @@ export default {
   "No. People who ask for a fee to get your money back are usually scammers too, even if they say they are lawyers or police. Getting money back goes through your bank and the police, and they don’t charge you for it.": "இல்லை. உங்கள் பணத்தைத் திரும்பப் பெற்றுத் தர கட்டணம் கேட்பவர்களும் பொதுவாக மோசடிக்காரர்கள்தான், அவர்கள் வழக்கறிஞர்கள் அல்லது காவல்துறை என்று சொன்னாலும். பணத்தைத் திரும்பப் பெறுவது உங்கள் வங்கி மற்றும் காவல்துறை மூலம் நடக்கிறது, அதற்கு அவர்கள் உங்களிடம் கட்டணம் வசூலிப்பதில்லை.",
   "It happened a while ago. Is it too late to report?": "இது சில காலத்திற்கு முன்பு நடந்தது. புகாரளிக்க மிகவும் தாமதமாகிவிட்டதா?",
   "It’s rarely too late. Report it anyway: your report helps the police connect cases and can help you later with your bank. Keep the messages and payment records.": "பெரும்பாலும் தாமதமாவதில்லை. எப்படியும் புகாரளியுங்கள்: உங்கள் புகார் காவல்துறைக்கு வழக்குகளை இணைக்க உதவுகிறது, பின்னர் உங்கள் வங்கியுடனும் உங்களுக்கு உதவலாம். செய்திகளையும் பணப் பரிவர்த்தனைப் பதிவுகளையும் வைத்திருங்கள்.",
-  "In my own words": "என் சொந்த வார்த்தைகளில்"
+  "In my own words": "என் சொந்த வார்த்தைகளில்",
+  "Which app or site?": "எந்த ஆப் அல்லது தளம்?",
+  "Another app, or not sure": "வேறு ஆப், அல்லது உறுதியாகத் தெரியவில்லை",
+  "How to report it on": "இதில் புகாரளிப்பது எப்படி:",
+  "(the app's own help page)": "(அந்த ஆப்பின் சொந்த உதவிப் பக்கம்)",
+  "App or site": "ஆப் அல்லது தளம்",
+  "I installed an app from a link or message, or let someone control my device": "லிங்க் அல்லது மெசேஜ் மூலம் ஒரு ஆப்பை நிறுவினேன், அல்லது என் சாதனத்தைக் கட்டுப்படுத்த ஒருவரை அனுமதித்தேன்",
+  "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "நீங்கள் நிறுவிய ஆப்பை நீக்குங்கள், அல்லது அந்தச் சாதனத்தின் இணையத்தை அணையுங்கள்; அது சரிபார்க்கப்படும் வரை அதில் உங்கள் வங்கியில் லாக் இன் செய்யாதீர்கள்."
   }
 };
