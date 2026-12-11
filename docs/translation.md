@@ -57,7 +57,7 @@ Browsers' own "Translate this page?" prompts are often turned off or blocked. So
 
 ## Typing in any language
 
-On Report, words people type are matched in six of the 12 languages: English and Hinglish, Hindi, Bengali, Spanish, French and German. Accents are optional ("agresion" matches "agresión"). See [the Report module](report-module.md#suggestions-from-what-the-person-writes).
+On Report, words people type are matched in all 12 languages: English and Hinglish, Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French and German. Accents are optional ("agresion" matches "agresión"). See [the Report module](report-module.md#suggestions-from-what-the-person-writes).
 
 ## Adding a language
 

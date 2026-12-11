@@ -65,7 +65,7 @@ Police, the FIR information PDF, helplines, NCW and free legal aid are offered f
 
 While someone types what happened, Haq reads the words on the device and suggests answers they haven't given yet, with the laws each answer would bring in. For example, "slapped", "थप्पड़" or "চড়" points to physical assault (BNS 115(2), BNS 131); "knife" to a weapon (BNS 118); "hacked my account" to IT Act 66 and 66C. The suggestions appear under the text box and in the laws panel. Nothing changes until the person taps **Yes, add this answer**, which ticks the matching answer, so the routes update as well (for example the 108 ambulance prompt for an injury).
 
-The words live in the rule pack (`text_hints` in `packs/report/india.json`), in English, Hinglish, Hindi, Bengali, Spanish, French and German. Latin-script words match the start of a word, with or without accents ("agresion" finds "agresión"). A word ending in `=` must stand alone, so "bus" doesn't match "business". Words like बस and বাস are left out because they usually mean something else ("enough", "live"). Suggestions are hints, not findings: the person decides what is true.
+The words live in the rule pack (`text_hints` in `packs/report/india.json`), in English, Hinglish, Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French and German. Latin-script words match the start of a word, with or without accents ("agresion" finds "agresión"). A word ending in `=` must stand alone, so "bus" doesn't match "business". Words like बस and বাস are left out because they usually mean something else ("enough", "live"). Suggestions are hints, not findings: the person decides what is true.
 
 ## Laws covered
 
