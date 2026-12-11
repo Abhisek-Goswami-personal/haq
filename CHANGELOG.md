@@ -9,7 +9,7 @@ Nothing yet.
 - Compliance: "Show what may apply" and "Download checklist" buttons appear under the registered country, and the checklist downloads without choosing an industry.
 - Fixed: the breach clock, country list and law search on Compliance now redraw at once when you change language.
 - Fixed: the release notes link on the 1.2.1 card opens the 1.2.1 entry.
-- Fixed: Community and the FAQ now say Haq is in 12 languages.
+- Fixed: Community, the FAQ and the search-engine description now say Haq is in 12 languages.
 - The Compliance tab is now named "Compliance" in the tab bar.
 - Urdu: more room between lines, and the dropdown arrow sits on the correct side.
 - Scam: an Indian-language user with no matching time zone starts on India.
