@@ -55,7 +55,7 @@ Nothing in a link is sent anywhere: Haq reads it on the person's phone and fills
 
 On the Scam page, people can say which app or site the scam happened on. Haq keeps the general steps and adds a link to that app's own help page on how to report it there.
 
-The apps are WhatsApp, Telegram, Apple Messages (iMessage), Google Messages, Facebook / Messenger, Instagram, X (Twitter), Snapchat, YouTube, Reddit, Gmail, Outlook, OLX, Flipkart, Google Pay and Paytm.
+The apps are WhatsApp, Telegram, Apple Messages (iMessage), Google Messages, Facebook / Messenger, Instagram, X (Twitter), Snapchat, YouTube, Reddit, Discord, Gmail, Outlook, OLX, Flipkart, Google Pay and Paytm.
 
 Each link goes only to the app's own official help page, never to another site. We opened and read every page on 11 December 2026. Haq never reports anything for you: you report it yourself in the app.
 
