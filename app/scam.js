@@ -98,7 +98,9 @@ function guessCountry() {
   // The phone's time zone first (an en-US phone in India is still in India), then its language region.
   let zone = ""; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replace("Asia/Calcutta", "Asia/Kolkata"); } catch { /* none */ }
   const region = pack.countries.find((c) => c.zones?.includes(zone))?.code || (navigator.language || "").split("-")[1]?.toUpperCase();
-  if (region && pack.countries.some((c) => c.code === region)) $("country").value = region;
+  const byLang = { hi: "IN", bn: "IN", mr: "IN", ta: "IN", te: "IN", kn: "IN", ml: "IN", ur: "IN" }[document.documentElement.lang];
+  const pick = region && pack.countries.some((c) => c.code === region) ? region : byLang;
+  if (pick) $("country").value = pick;
 }
 
 function sync() {

@@ -13,6 +13,9 @@
 /manifest.json
   Cache-Control: no-cache
 
+/app.webmanifest
+  Cache-Control: no-cache
+
 /packs/*
   Cache-Control: no-cache
 

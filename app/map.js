@@ -56,6 +56,8 @@ async function init() {
     if (location.hash.slice(1) === v) fromLink(); else location.hash = v;
   });
   $("m-dl").addEventListener("click", download);
+  $("go-dl").addEventListener("click", download);
+  $("go-rules").addEventListener("click", () => { if (chosen("m-ind").length) run(true); else { $("map").scrollIntoView({ behavior: "smooth", block: "start" }); $("m-ind").querySelector("input")?.focus({ preventScroll: true }); } });
   $("m-print").addEventListener("click", () => { document.body.classList.add("print-map"); print(); });
   addEventListener("afterprint", () => document.body.classList.remove("print-map"));
   $("m-check").addEventListener("change", (e) => {
@@ -65,7 +67,7 @@ async function init() {
     store.set([...ticks]);
     count();
   });
-  addEventListener("haq:lang", () => { regRender(); scope(); clock(); if (!$("m-results").hidden) run(false); });
+  document.addEventListener("haq:lang", () => { regRender(); scope(); clock(); if (!$("m-results").hidden) run(false); });
   // Reporting clock: the time is kept for this visit only.
   try { const a = sessionStorage.getItem(AWARE); if (a) $("m-aware").value = a; } catch { /* private mode */ }
   $("m-aware").addEventListener("input", () => { try { sessionStorage.setItem(AWARE, $("m-aware").value); } catch { /* fine */ } clock(); });
@@ -87,7 +89,7 @@ async function init() {
   setInterval(() => $("m-aware").value && clock(), 30e3);
   laws();
   $("law-q")?.addEventListener("input", laws);
-  addEventListener("haq:lang", laws);
+  document.addEventListener("haq:lang", laws);
   $("m-cli").addEventListener("change", clock);
   $("m-ind").addEventListener("change", clock);
   clock();
@@ -150,7 +152,7 @@ function initReg() {
     if (e.target.closest("#reg-change")) { open = true; regRender(); $("reg-sel").focus(); }
     if (e.target.closest("#reg-back")) { sample = null; open = !countries().length; regRender(); regApplied(false); }
   });
-  $("m-clock-for").addEventListener("click", (e) => { const q = e.target.closest("[data-quick]"); if (!q) return; sample = null; open = false; setReg([q.dataset.quick]); $("m-aware").focus(); });
+  $("m-clock-for").addEventListener("click", (e) => { const q = e.target.closest("[data-quick]"); if (!q) return; sample = null; open = false; setReg([q.dataset.quick]); $("m-now").focus({ preventScroll: true }); });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-reg]")) { e.preventDefault(); open = true; regRender(); $("reg").scrollIntoView({ block: "start" }); $("reg-sel").focus(); } });
   regRender();
   regApplied(true);
@@ -173,6 +175,7 @@ function regRender() {
   const show = !open && list.length;
   $("reg-pick").hidden = !!show;
   $("reg-bar").hidden = !show;
+  $("reg-go").hidden = !show;
   $("reg-bar").innerHTML = show ? (sample
     ? `<span>${esc(t("Sample business"))}</span> · <span>${esc(t("Registered in:"))}</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-back">${esc(t("Back to my business"))}</button>`
     : `<span>${esc(t("Registered in:"))}</span> <span class="notranslate">${esc(countryNames())}</span> · <button type="button" class="linkish" id="reg-change">${esc(t("Change", pack.i18n))}</button>`) : "";
@@ -281,11 +284,12 @@ function run(scroll) {
     ${it.evidence ? `<p class="needs"><b>${esc("An auditor will ask for:")}</b> <span>${esc(it.evidence)}</span></p>` : ""}
     <p class="meta"><a href="${esc(it.source)}" target="_blank" rel="noopener noreferrer">Official source</a></p>
   </article>`;
-  const group = (title, hint, list) => `<div class="map-group"><h3>${esc(title)} <span class="pill">${list.length}</span></h3><p class="muted">${esc(hint)}</p>${list.length ? list.map(card).join("") : `<p class="muted">${esc("Nothing listed for this choice yet.")}</p>`}</div>`;
+  const group = (title, hint, list, id) => `<div class="map-group" id="${id}"><h3>${esc(title)} <span class="pill">${list.length}</span></h3><p class="muted">${esc(hint)}</p>${list.length ? list.map(card).join("") : `<p class="muted">${esc("Nothing listed for this choice yet.")}</p>`}</div>`;
   $("m-list").innerHTML =
     (notes.some((n) => !n.item) ? `<div class="map-notes"><h3>${esc("Why other countries' laws can apply to you")}</h3>${notes.filter((n) => !n.item).map((n) => `<p class="check-note">${esc(n.text)}${n.source ? ` <a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${esc("Read the law")}</a>` : ""}</p>`).join("")}</div>` : "") +
-    group("Laws that may apply", "Rules you may have to follow. Each depends on your size, data and activities.", r.laws) +
-    group("Standards customers often ask for", "Voluntary, but often needed to win deals or tenders.", r.standards);
+    group("Laws that may apply", "Rules you may have to follow. Each depends on your size, data and activities.", r.laws, "m-g-laws") +
+    group("Standards customers often ask for", "Voluntary, but often needed to win deals or tenders.", r.standards, "m-g-std");
+  $("m-jump").innerHTML = [["m-g-laws", "Laws that may apply"], ["m-g-std", "Standards customers often ask for"], ["m-check-h", "Security checklist for every business"]].map(([id, l]) => `<a class="btn ghost small" href="#${id}">${esc(t(l, pack.i18n))}</a>`).join(" ");
   const ticks = new Set(store.get());
   $("m-check").innerHTML = checklistFor(pack, reg).map((g) => `<fieldset class="map-check"><legend>${esc(g.title)}</legend>${g.items.map(({ x, xi }) => `<label class="check"><input type="checkbox" data-tick="${g.gi}.${xi}"${ticks.has(`${g.gi}.${xi}`) ? " checked" : ""}> <span>${esc(x)}</span></label>`).join("")}</fieldset>`).join("") +
     `<p class="small">Where to watch for vulnerabilities: ${pack.checklist_sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="notranslate">${esc(new URL(u).hostname.replace(/^www\./, ""))}</a>`).join(" · ")}</p>`;

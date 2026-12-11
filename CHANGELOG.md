@@ -6,6 +6,16 @@ Nothing yet.
 
 ## 1.2.1: Twelve languages and a proof bundle (2026-12-11)
 
+- Compliance: "Show what may apply" and "Download checklist" buttons appear under the registered country, and the checklist downloads without choosing an industry.
+- Fixed: the breach clock, country list and law search on Compliance now redraw at once when you change language.
+- Fixed: the release notes link on the 1.2.1 card opens the 1.2.1 entry.
+- Fixed: Community and the FAQ now say Haq is in 12 languages.
+- The Compliance tab is now named "Compliance" in the tab bar.
+- Urdu: more room between lines, and the dropdown arrow sits on the correct side.
+- Scam: an Indian-language user with no matching time zone starts on India.
+- Choosing a country on the breach clock no longer jumps into the date field.
+- Home: the top line now says scam help covers 28 countries. German fixes for two sentences.
+- Jump links inside "What may apply"; larger tap area on the Report step dots; no stray focus box on headings.
 - **Compliance: the security checklist follows your country.** The reporting-clocks line now shows only the clocks for the countries you chose (India, the EU, the UK, the US), in the screen, the PDF and the download. "Print or save as PDF" is now the first button; the checklist download stays a Markdown file.
 - **Compliance: the "Where is your business registered?" buttons change language at once** (India, European Union, United Kingdom, United States), no refresh needed.
 - **One search bar on the home page.** The small Search button in the top bar is hidden on the home page, where the long search bar already is.
