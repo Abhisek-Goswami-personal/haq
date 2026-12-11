@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **One search bar on the home page.** The small Search button in the top bar is hidden on the home page, where the long search bar already is.
 - **Updates apply by themselves.** When a new version is out, Haq now updates as soon as you come back to the page or leave it, instead of waiting for you to tap Update now. While you are using the page it still never reloads under you; a small banner offers the update. Your answers are kept, and the new version removes the old saved copy.
 - **What you type is understood in Marathi, Tamil, Telugu, Kannada, Malayalam and Urdu too.** On Report and Scam, words like knife, threat, OTP, lottery or loan now suggest the type of case and the laws that may apply, in all 12 languages. The word lists are a first draft and still need checking by people who speak each language.
 - **Scam: your result is its own view.** After "Make my report" the answers give way to the result, with Edit answers to go back. New **Save proof bundle (PDF)**: a printable page for your country with the official places to report (with phone numbers and addresses), your report, and a checklist of proof to attach, in your language, built on your device. Right to left for Urdu.

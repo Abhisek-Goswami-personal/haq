@@ -1878,6 +1878,7 @@ html.srch-open{overflow:hidden}
   .srch-pill .i{width:18px;height:18px}
   body:has(.home-search) .srch-pill{display:none}
 }
+body:has(.home-search) .topright .srch-btn{display:none}
 /* Route steps: keep the call and action buttons apart from the text above them. */
 #route .actions,.route .actions,.r-step .actions{margin-top:8px}
 .actions a.btn[href^="tel:"]{margin:0!important}
