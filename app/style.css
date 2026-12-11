@@ -2111,3 +2111,7 @@ h2[tabindex="-1"]:focus-visible{outline-offset:6px}
    direction, so a trailing "/" or "+91" never jumps to the other end. */
 [dir=rtl] a,[dir=rtl] code,[dir=rtl] kbd,[dir=rtl] q,[dir=rtl] input,[dir=rtl] textarea{unicode-bidi:plaintext}
 [dir=rtl] input:is([type=email],[type=tel],[type=url],[type=number],[type=date],[type=time],[type=datetime-local]){direction:ltr;text-align:right}
+/* Scam: the result is its own view; the proof bundle is a print-only page per country. */
+#scam-main.has-result>*:not(#result),body:has(#scam-main.has-result) :is(.tab-feats,.example-bar){display:none}
+#proof{display:none}
+@media print{body.printing-bundle #proof{display:block!important}body.printing-bundle #report-card,body.printing-bundle .results-head{display:none!important}#proof .proof-list,#proof .proof-routes{list-style:none;padding:0}#proof .proof-routes li{margin:6px 0}#proof .proof-list{padding:0}#proof .proof-list li{margin:6px 0;break-inside:avoid}#proof .proof-list li>span{font-size:18px;margin-right:6px}}
