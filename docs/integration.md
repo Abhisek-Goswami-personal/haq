@@ -26,6 +26,7 @@ Each module has its own page. Link straight to the one people need:
 | Report abuse or harassment | `https://haq.abhisek-goswami.com/report.html` |
 | Government schemes | `https://haq.abhisek-goswami.com/benefits.html` |
 | Privacy notice checker | `https://haq.abhisek-goswami.com/compliance.html` |
+| Report a scam | `https://haq.abhisek-goswami.com/scam.html` |
 
 ### Links that open Haq ready to go
 
@@ -33,7 +34,7 @@ Add these to the end of a link (after `#`, joined with `&`). Anything Haq doesn'
 
 | You want to | Add | Example |
 | --- | --- | --- |
-| Open Haq in a language | `lang=` `en`, `hi`, `bn`, `es`, `fr` or `de` | `report.html#lang=hi` |
+| Open Haq in a language | `lang=` `en`, `hi`, `bn`, `mr`, `ta`, `te`, `kn`, `ml`, `ur`, `es`, `fr` or `de` | `report.html#lang=hi` |
 | Start a report about your app | `app=` an app Haq knows: `uber`, `ola`, `rapido`, `swiggy`, `zomato`, `zepto`, `blinkit`, `urbancompany`, `instagram`, `facebook`, `linkedin` | `report.html#app=uber` |
 | Start a report about an app Haq doesn't know | `app=other&name=` your app's name | `report.html#app=other&name=RideCo` |
 | Fill in the Schemes questions | `age=`, `sex=`, `work=`, `income=`, `taxpayer=`, `formal_cover=`, `bank=`, `mother=` (values below) | `benefits.html#age=45&work=farmer&bank=yes` |
@@ -48,7 +49,17 @@ Schemes values: `sex` is `woman`, `man`, `transgender` or `other`; `work` is `sa
 
 Scam values: `country` is one of the 28 country codes in `packs/scam/world.json` (`IN`, `US`, `GB`, `CA`, `AU`, `NZ`, `IE`, `DE`, `FR`, `ES`, `IT`, `NL`, `BE`, `SE`, `SG`, `MY`, `PH`, `ID`, `TH`, `HK`, `TW`, `JP`, `KR`, `AE`, `NG`, `BR`, `MX`, `ZA`) or `other`; `type` is one of `phishing`, `impersonation-gov`, `impersonation-company`, `family`, `payment`, `investment`, `romance`, `job`, `shopping`, `tech-support`, `loan`, `prize`, `extortion`, `account`, `rental`, `charity`, `invoice`, `other`.
 
-Nothing in a link is sent anywhere: Haq reads it on the person's phone and fills in the form, and the person still checks and taps every step. A language chosen by link is remembered like one chosen in the menu. On a first visit without a link, Haq offers the phone's own language if it is one of the six.
+Nothing in a link is sent anywhere: Haq reads it on the person's phone and fills in the form, and the person still checks and taps every step. A language chosen by link is remembered like one chosen in the menu. On a first visit without a link, Haq offers the phone's own language if it is one of the twelve.
+
+### Scam page: links to each app's own report page
+
+On the Scam page, people can say which app or site the scam happened on. Haq keeps the general steps and adds a link to that app's own help page on how to report it there.
+
+The apps are WhatsApp, Telegram, Apple Messages (iMessage), Google Messages, Facebook / Messenger, Instagram, X (Twitter), Snapchat, YouTube, Reddit, Gmail, Outlook, OLX, Flipkart, Google Pay and Paytm.
+
+Each link goes only to the app's own official help page, never to another site. We opened and read every page on 11 December 2026. Haq never reports anything for you: you report it yourself in the app.
+
+Want another app on the list? Ask in [GitHub Discussions](https://github.com/Abhisek-Goswami-personal/haq/discussions) or [open an issue](https://github.com/Abhisek-Goswami-personal/haq/issues), with a link to that app's own help page on reporting.
 
 The hosted copy cannot be shown inside an `<iframe>` on another site. Its security headers block framing, so nobody can wrap it in a look-alike page. To embed Haq, [self-host](#5-self-host) it.
 

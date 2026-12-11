@@ -202,6 +202,16 @@
       "url": "https://telegram.org/faq_spam"
     },
     {
+      "id": "apple-messages",
+      "name": "Apple Messages (iMessage)",
+      "url": "https://support.apple.com/guide/iphone/report-spam-and-block-senders-iph3f94d910d/ios"
+    },
+    {
+      "id": "google-messages",
+      "name": "Google Messages",
+      "url": "https://support.google.com/messages/answer/9061432"
+    },
+    {
       "id": "facebook",
       "name": "Facebook / Messenger",
       "url": "https://www.facebook.com/help/1380418588640631"
@@ -227,9 +237,39 @@
       "url": "https://support.google.com/youtube/answer/2802027"
     },
     {
+      "id": "reddit",
+      "name": "Reddit",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/360043479851-How-do-I-report-a-Reddit-user"
+    },
+    {
       "id": "gmail",
       "name": "Gmail",
       "url": "https://support.google.com/mail/answer/8253"
+    },
+    {
+      "id": "outlook",
+      "name": "Outlook",
+      "url": "https://support.microsoft.com/en-us/outlook/how-do-i-report-phishing-or-junk-email"
+    },
+    {
+      "id": "olx",
+      "name": "OLX",
+      "url": "https://help.olx.in/hc/en-us/articles/10918189616285-How-can-I-report-a-seller-or-Ad"
+    },
+    {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "url": "https://stories.flipkart.com/safety-net-fraudulent-report-form"
+    },
+    {
+      "id": "google-pay",
+      "name": "Google Pay",
+      "url": "https://support.google.com/pay/india/answer/9851787"
+    },
+    {
+      "id": "paytm",
+      "name": "Paytm",
+      "url": "https://paytm.com/support/using-the-paytm-app/avoid-scams-steps-to-secure-your-paytm-account"
     }
   ],
   "payments": [
