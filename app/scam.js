@@ -47,7 +47,8 @@ async function init() {
 
   draft = keepDraft(main, "haq.scam");
   const linked = fromLink(pack, new URLSearchParams(location.hash.slice(1)));
-  if (Object.keys(linked).length) fill(linked);
+  // A link fills the form once; then it is kept as the draft, so a reload or update keeps what was typed.
+  if (Object.keys(linked).length) { fill(linked); draft.save(); history.replaceState(null, "", location.pathname + location.search); }
   else draft.restore();
   if (!$("country").value) guessCountry();
   countryChanged(true);

@@ -98,7 +98,7 @@ jobs:
         run: python -m haq check ../docs/privacy.md --packs gdpr,dpdp --format md >> "$GITHUB_STEP_SUMMARY"
 ```
 
-The report appears on the job's summary page. Pin the second checkout to a release tag (`ref: v1.2.1`) if you don't want rule changes to arrive without review.
+The report appears on the job's summary page. Pin the second checkout to a release tag if you don't want rule changes to arrive without review: add `ref:` with the newest tag on the repository's [Releases](https://github.com/Abhisek-Goswami-personal/haq/releases) page (for example `ref: 1.2.1`, written exactly as the tag is named there). A tag that isn't listed there makes the checkout fail.
 
 ## 3. Use the JavaScript engines
 
@@ -161,7 +161,7 @@ firstSteps(scam, answers);           // [{ id: "bank", text }, { id: "secure", t
 reportFields(scam, answers);         // [{ label: "Country", value: "India" }, …] one per answer, to copy into a form
 reportText(scam, answers);           // the same as one block of text
 lawsFor(scam, answers);              // { suggested: [{ id, kind, ref, source, kindText }], others: […], inferred, note }
-isFuture("2026-12-10T19:40", "Asia/Kolkata");   // true if that time hasn't come yet in that zone
+isFuture("2099-12-10T19:40", "Asia/Kolkata");   // true: that time hasn't come yet in that zone
 
 // Describe in a sentence
 readPerson("I'm a 45-year-old farmer with a bank account");   // { age: 45, work: "farmer", bank: true }
