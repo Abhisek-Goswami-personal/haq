@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **One search bar on the home page.** The small Search button in the top bar is hidden on the home page, where the long search bar already is.
 - **Update now no longer gets stuck.** If a phone or browser kept showing an old version after tapping Update now, Haq now waits for the new version, and if none arrives it clears its saved copy and reloads fresh.
 - **Updates apply by themselves.** When a new version is out, Haq now updates as soon as you come back to the page or leave it, instead of waiting for you to tap Update now. While you are using the page it still never reloads under you; a small banner offers the update. Your answers are kept, and the new version removes the old saved copy.
 - **What you type is understood in Marathi, Tamil, Telugu, Kannada, Malayalam and Urdu too.** On Report and Scam, words like knife, threat, OTP, lottery or loan now suggest the type of case and the laws that may apply, in all 12 languages. The word lists are a first draft and still need checking by people who speak each language.
