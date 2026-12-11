@@ -179,6 +179,9 @@ function updateReport() {
   if (dl) dl.innerHTML = rowsHtml(current.fields);
 }
 
+// The same route as plain text, for the printed proof bundle (no buttons).
+const plainRoute = (r) => `<li><b>${esc(tr(r.label))}</b>${r.noteText ? ` — ${esc(tr(r.noteText))}` : ""}<br>${esc(r.display || r.tel || r.url || r.email || "")}</li>`;
+
 function routeHtml(r) {
   const note = r.noteText ? `<p class="muted">${esc(tr(r.noteText))}</p>` : "";
   let action = "";
@@ -214,13 +217,20 @@ function render() {
     <section class="card" id="report-card"><h3>${esc(tr("Your report, ready to copy"))}</h3>
       <p class="muted">${esc(tr("Official sites don't let other sites fill in their forms. Copy each answer into the matching box, or copy it all into the description."))}</p>
       ${rows ? `<dl class="kvs">${rows}</dl>` : `<p>${esc(tr("Add a few answers above to build your report."))}</p>`}
-      <div class="row"><button type="button" class="btn primary small" id="copy-all">${icon("copy")} ${esc(tr("Copy the whole report"))}</button><button type="button" class="btn ghost small" id="dl-txt">${icon("download")} ${esc(tr("Download as text"))}</button><button type="button" class="btn ghost small" id="print">${icon("file")} ${esc(tr("Print or save as PDF"))}</button></div>
+      <div class="row"><button type="button" class="btn primary small" id="copy-all">${icon("copy")} ${esc(tr("Copy the whole report"))}</button><button type="button" class="btn ghost small" id="dl-txt">${icon("download")} ${esc(tr("Download as text"))}</button><button type="button" class="btn ghost small" id="print">${icon("file")} ${esc(tr("Print or save as PDF"))}</button><button type="button" class="btn ghost small" id="print-bundle">${icon("download")} ${esc(tr("Save proof bundle (PDF)"))}</button></div>
       <p class="muted small" id="copied" aria-live="polite"></p>
+      <p class="muted small">${esc(tr("In the print window, choose “Save as PDF”."))}</p>
     </section>
+    <div id="proof" aria-hidden="true"><h1>${esc(tr("Scam report"))}</h1><h2>${esc(where)}</h2><ul class="proof-routes">${routesFor(pack, a.country, a).map(plainRoute).join("")}</ul>
+      ${app ? `<p>${esc(tr("How to report it on"))} ${esc(app.name)}: ${esc(app.url)}</p>` : ""}
+      <h2>${esc(tr("Your report, ready to copy"))}</h2>${rows ? `<dl class="kvs">${rows}</dl>` : ""}
+      <h2>${esc(tr("Proof to attach"))}</h2><ul class="proof-list">${(pack.evidence || []).map((e) => `<li><span>${(a.evidence || []).includes(e.id) ? "☑" : "☐"}</span> <b>${esc(tr(e.name))}</b><br><small>${esc(tr(e.how))}</small></li>`).join("")}</ul>
+      <p class="muted small">${esc(tr("Prepared with Haq on my own device. I checked every detail."))}</p></div>
     ${sources ? `<details class="card sources"><summary>${esc(tr("Official sources for this country"))}</summary><ul>${sources}</ul><p class="muted">${esc(tr(pack.note))}</p></details>` : ""}`;
   $("result").hidden = false;
+  $("scam-main").classList.add("has-result"); // the answers give way to the result, like the next tab
   $("r-title").focus();
-  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollTo({ top: 0, behavior: "smooth" });
   wire(fields, a);
 }
 
@@ -248,15 +258,15 @@ function wire(fields, a) {
     document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  $("print").addEventListener("click", () => {
-    document.body.classList.add("printing");
+  for (const [id, mode] of [["print", "printing"], ["print-bundle", "printing-bundle"]]) $(id).addEventListener("click", () => {
+    document.body.classList.add("printing", mode);
     window.print();
-    setTimeout(() => document.body.classList.remove("printing"), 500);
+    setTimeout(() => document.body.classList.remove("printing", mode), 500);
   });
 }
 
 $("go").addEventListener("click", render);
-$("edit-answers").addEventListener("click", () => { $("result").hidden = true; $("s1").scrollIntoView({ behavior: "smooth" }); $("country").focus({ preventScroll: true }); });
+$("edit-answers").addEventListener("click", () => { $("result").hidden = true; $("scam-main").classList.remove("has-result"); $("s1").scrollIntoView({ behavior: "smooth" }); $("country").focus({ preventScroll: true }); });
 $("example").addEventListener("change", () => {
   const ex = pack?.examples.find((x) => x.id === $("example").value);
   if (!ex) return;
