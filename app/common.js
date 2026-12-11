@@ -73,40 +73,44 @@ async function showStatus() {
 
 showStatus();
 
-// A new version never reloads the page under someone. Haq checks now and then
-// (and when the page comes back to the front) whether a new build is out, and
-// shows a small banner; answers are kept for the visit, so updating loses nothing.
+// A new version never reloads the page under someone who is using it. Haq checks now and then
+// (and when the page comes back to the front) whether a new build is out. If the person has just
+// come back, or leaves the page after the banner showed, it updates by itself; otherwise a small
+// banner offers it. Answers are kept for the visit, so updating loses nothing, and the new build's
+// worker deletes the old build's saved copy.
 async function watchForUpdate() {
   const first = await getManifest();
   if (!first?.build_id) return;
-  let shown = false;
-  const check = async () => {
-    if (shown || document.hidden) return;
+  let pending = false;
+  // Let the new build's worker take over first, so the reload gets the new files.
+  const apply = async () => {
+    const r = await navigator.serviceWorker?.getRegistration().catch(() => null);
+    await r?.update().catch(() => {});
+    const next = r?.waiting || r?.installing;
+    if (!next) return location.reload();
+    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true }); // the new build takes over by itself
+  };
+  const check = async (returned) => {
+    if (pending || document.hidden) return;
     try {
       const m = await (await fetch(MANIFEST_URL, { cache: "no-store" })).json();
-      if (m.build_id && m.build_id !== first.build_id) show();
+      if (!m.build_id || m.build_id === first.build_id) return;
+      pending = true;
+      returned === true ? apply() : show();
     } catch { /* offline: try again later */ }
   };
   const show = () => {
-    shown = true;
     const bar = document.createElement("div");
     bar.className = "update-bar";
     bar.setAttribute("role", "status");
     bar.innerHTML = `<span>Haq was updated. Your answers are kept.</span><button type="button" class="btn small primary">Update now</button><button type="button" class="btn small ghost">Later</button>`;
     const [now, later] = bar.querySelectorAll("button");
-    // Let the new build's worker take over first, so the reload gets the new files.
-    now.addEventListener("click", async () => {
-      const r = await navigator.serviceWorker?.getRegistration().catch(() => null);
-      await r?.update().catch(() => {});
-      const next = r?.waiting || r?.installing;
-      if (!next) return location.reload();
-      navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true }); // the new build takes over by itself
-    });
+    now.addEventListener("click", apply);
     later.addEventListener("click", () => bar.remove());
     document.body.append(bar);
   };
   setInterval(check, 10 * 60 * 1000);
-  document.addEventListener("visibilitychange", check);
+  document.addEventListener("visibilitychange", () => (document.hidden ? pending && apply() : check(true)));
 }
 watchForUpdate();
 
