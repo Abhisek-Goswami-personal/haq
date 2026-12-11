@@ -14,6 +14,7 @@ Nothing yet.
 - Urdu: more room between lines, and the dropdown arrow sits on the correct side.
 - Scam: an Indian-language user with no matching time zone starts on India.
 - Choosing a country on the breach clock no longer jumps into the date field.
+- Home: the top line now says scam help covers 28 countries. German fixes for two sentences.
 - Jump links inside "What may apply"; larger tap area on the Report step dots; no stray focus box on headings.
 - **Compliance: the security checklist follows your country.** The reporting-clocks line now shows only the clocks for the countries you chose (India, the EU, the UK, the US), in the screen, the PDF and the download. "Print or save as PDF" is now the first button; the checklist download stays a Markdown file.
 - **Compliance: the "Where is your business registered?" buttons change language at once** (India, European Union, United Kingdom, United States), no refresh needed.

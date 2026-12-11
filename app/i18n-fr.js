@@ -299,7 +299,7 @@ export default {
   "nav.schemes": "Aides",
   "nav.check": "Conformité",
   "nav.forum": "Communauté",
-  "hero.eyebrow": "Gratuit · Sans inscription · Pour tous en Inde",
+  "hero.eyebrow": "Gratuit · Sans inscription · Conçu pour l'Inde, aide contre les arnaques dans 28 pays",
   "hero.title1": "Connaissez vos droits.",
   "hero.title2": "Gardez vos données.",
   "hero.sub": "Haq est un assistant gratuit. Dites-lui ce qui s'est passé ou ce dont vous avez besoin, et il montre ce que dit la loi et où aller. Vous gardez le contrôle : Haq n'envoie jamais rien à votre place.",
