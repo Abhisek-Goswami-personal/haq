@@ -25,6 +25,7 @@ export function firstSteps(pack, answers = {}) {
   if (shared.has("remote")) steps.push({ id: "remote", text: "Remove the app they asked you to install, or turn off the internet on that device, and do not log in to your bank on it until it is checked." });
   if (shared.has("id-doc")) steps.push({ id: "id", text: "Tell the office that issued your ID, and watch for loans, SIMs or accounts opened in your name." });
   if (answers.type === "extortion") steps.push({ id: "extortion", text: "Do not pay and stop replying. Keep the messages, then block and report the account on the app. If the person in the photos is under 18, tell the police." });
+  if (answers.type === "job") steps.push({ id: "job", text: "Do not pay anything more: not to get the job, to unlock tasks or to withdraw your earnings. A real employer does not ask you to pay. Report the job post, recruiter or group on the site or app where you found it." });
   if (answers.type === "account") steps.push({ id: "account", text: "Use the app's own account recovery, and tell your contacts not to send money to messages from your old account or number." });
   steps.push({ id: "stop", text: "Stop all contact with the scammer. Do not delete the chat; you need it as proof." });
   steps.push({ id: "recovery", text: "Anyone who asks for a fee to get your money back is another scammer, even if they say they are police or a lawyer." });

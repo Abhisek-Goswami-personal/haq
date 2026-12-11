@@ -2,13 +2,13 @@
   "id": "scam-world",
   "name": "Scam reports: where to report, by country",
   "module": "scam",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
     "reviewer_type": "community",
     "credential": "",
-    "date": "2026-12-10"
+    "date": "2026-12-11"
   },
   "note": "A starting point, not a full list. Every route comes from the government or police body that runs it. Official sites do not let other sites fill in their forms, so Haq prepares each answer for you to copy.",
   "notes": {
@@ -99,7 +99,7 @@
     {
       "id": "job",
       "name": "Job or task scam",
-      "hint": "Pay to work, \"like and earn\" tasks, fake recruiters."
+      "hint": "Fake job offers, paid \"like and rate\" tasks, fees to get hired, recruiters on WhatsApp or Telegram."
     },
     {
       "id": "shopping",
@@ -274,7 +274,7 @@
     },
     {
       "id": "docs",
-      "name": "Any document they sent: invoice, contract, letter, QR code",
+      "name": "Any document they sent: job offer, invoice, contract, letter, QR code",
       "how": "Keep the original file as you got it."
     }
   ],
@@ -349,7 +349,8 @@
         "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FraudLoanApps.pdf",
         "https://services.india.gov.in/service/detail/chakshu-report-suspected-fraud-communication",
         "https://www.indiacode.nic.in/handle/123456789/20062",
-        "https://www.indiacode.nic.in/handle/123456789/1999"
+        "https://www.indiacode.nic.in/handle/123456789/1999",
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=1982936"
       ],
       "dial": "+91",
       "zones": [
@@ -2353,6 +2354,34 @@
         "story": "A caller said a parcel in my name had drugs and that I was under digital arrest. He moved to a video call in uniform and asked me to transfer my savings for verification. I hung up.",
         "evidence": [
           "screens",
+          "chat"
+        ]
+      }
+    },
+    {
+      "id": "task-job-india",
+      "label": "Part-time \"like and earn\" job on Telegram (India)",
+      "answers": {
+        "country": "IN",
+        "type": "job",
+        "when": "2026-12-06T21:10",
+        "contact": [
+          "messaging"
+        ],
+        "lost": "yes",
+        "amount": "38,000",
+        "currency": "INR",
+        "paid_by": "instant",
+        "paid_when": "2026-12-07T10:30",
+        "name": "HR team of a marketing agency",
+        "phone": "+91 70000 00000",
+        "profile": "Telegram group: Daily Task Earners",
+        "message": "Hi, part-time job from home: like YouTube videos and earn 50 to 150 rupees per task. Interested? Reply YES.",
+        "story": "A WhatsApp message offered part-time work liking videos. I was paid 150 rupees for the first tasks, then added to a Telegram group for 'prepaid tasks'. I paid 38,000 rupees in steps. When I asked to withdraw, they asked for a fee first.",
+        "evidence": [
+          "screens",
+          "payment",
+          "links",
           "chat"
         ]
       }
