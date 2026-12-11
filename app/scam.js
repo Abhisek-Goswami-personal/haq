@@ -66,7 +66,16 @@ function fillExamples() {
   const code = $("country").value;
   const list = [...pack.examples].sort((a, b) => (b.answers.country === code) - (a.answers.country === code));
   const sel = $("example"), keep = sel.value;
-  sel.innerHTML = `<option value="">${esc(tr("Choose a sample…"))}</option>` + list.map((x) => `<option value="${esc(x.id)}">${esc(tr(x.label))}</option>`).join("");
+  // A sample's title ends in its country; show the country in the chosen language too.
+  const names = new Intl.DisplayNames([currentLang(), "en"], { type: "region" });
+  const title = (l) => {
+    const whole = tr(l); if (whole !== l) return whole;
+    const m = l.match(/^(.*) \(([^)]+)\)$/), c = m && pack.countries.find((x) => x.name === m[2]);
+    if (!c) return l;
+    let n = m[2]; try { n = names.of(c.code) || n; } catch { /* keep English */ }
+    return `${tr(m[1])} (${n})`;
+  };
+  sel.innerHTML = `<option value="">${esc(tr("Choose a sample…"))}</option>` + list.map((x) => `<option value="${esc(x.id)}">${esc(title(x.label))}</option>`).join("");
   sel.value = keep;
 }
 
@@ -222,6 +231,7 @@ function render() {
       <div class="row"><button type="button" class="btn primary small" id="copy-all">${icon("copy")} ${esc(tr("Copy the whole report"))}</button><button type="button" class="btn ghost small" id="dl-txt">${icon("download")} ${esc(tr("Download as text"))}</button><button type="button" class="btn ghost small" id="print">${icon("file")} ${esc(tr("Print or save as PDF"))}</button><button type="button" class="btn ghost small" id="print-bundle">${icon("download")} ${esc(tr("Save proof bundle (PDF)"))}</button></div>
       <p class="muted small" id="copied" aria-live="polite"></p>
       <p class="muted small">${esc(tr("In the print window, choose “Save as PDF”."))}</p>
+      <p class="muted small">${esc(tr("The proof bundle holds your report, the official places to report and your proof checklist."))}</p>
     </section>
     <div id="proof" aria-hidden="true"><h1>${esc(tr("Scam report"))}</h1><h2>${esc(where)}</h2><ul class="proof-routes">${routesFor(pack, a.country, a).map(plainRoute).join("")}</ul>
       ${app ? `<p>${esc(tr("How to report it on"))} ${esc(app.name)}: ${esc(app.url)}</p>` : ""}

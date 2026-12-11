@@ -27,6 +27,7 @@
 <script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is this for?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone who runs a website, app or business and wants to check their privacy notice."}}, {"@type": "Question", "name": "Is my notice uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The check runs on your device, and nothing you paste is sent anywhere."}}, {"@type": "Question", "name": "Does the compliance map tell me exactly which laws apply?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a starting point that shows what may apply to your industry and region. Whether a law applies depends on your size, data and activities. Check each official source, and ask a lawyer or auditor."}}, {"@type": "Question", "name": "My company is in India but my clients are abroad. Which laws apply?", "acceptedAnswer": {"@type": "Answer", "text": "Usually both. Indian laws apply because your company is in India. Your clients' laws may apply too: directly if you offer services to people there, or through your client contract if you only handle data for them. Most of the DPDP Act is switched off for data of people outside India that you handle under a contract with someone outside India, but you must still keep it safe. Say where your business is registered, pick your clients' regions, and Haq shows why each law may apply."}}, {"@type": "Question", "name": "Which tools should I use for the checklist?", "acceptedAnswer": {"@type": "Answer", "text": "Haq names kinds of tools, such as dependency scanners, vulnerability scanners and SIEM, not brands. Free and paid tools exist for each; pick what fits your team."}}, {"@type": "Question", "name": "Does passing mean my company follows the law?", "acceptedAnswer": {"@type": "Answer", "text": "No. It checks what your notice says, not what your company does. Use it as a first check, and ask a lawyer for advice."}}]}</script>
 </head>
 <body>
+<div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:112">112</a>. <a href="report.html#sos" class="sos-link" data-i18n="em.sos">Open SOS</a></div>
 <header class="top">
   <div class="wrap">
     <div class="topbar">
@@ -36,11 +37,11 @@
     <h1 class="page-title" data-i18n="comp.title">Compliance for your business</h1>
     <p class="lede" data-i18n="comp.lede">Check a privacy notice against the GDPR and India's DPDP Act, map the laws and standards that may apply where you and your clients are, and if you've had a breach, see who to tell and by when. Free. Runs in your browser; nothing is uploaded.</p>
     <p class="tf-h jump-h" data-i18n="tabfeat.title">What you can do here</p>
-    <nav class="jump" aria-label="On this page"><a class="btn ghost small urgent" href="#clock"><span class="ji" data-icon="siren"></span><span data-i18n="jump.breach">I've had a cyber breach</span></a> <a class="btn ghost small" href="#step1"><span class="ji" data-icon="doc"></span><span data-i18n="home.compliance.title">Check my privacy notice</span></a> <a class="btn ghost small" href="#map"><span class="ji" data-icon="globe"></span><span data-i18n="jump.map">Map my compliance</span></a></nav>
+    <nav class="jump" id="views" aria-label="On this page"><a class="btn ghost small urgent" href="#clock" data-view="breach"><span class="ji" data-icon="siren"></span><span data-i18n="jump.breach">I've had a cyber breach</span></a> <a class="btn ghost small" href="#step1" data-view="notice"><span class="ji" data-icon="doc"></span><span data-i18n="home.compliance.title">Check my privacy notice</span></a> <a class="btn ghost small" href="#map" data-view="map"><span class="ji" data-icon="globe"></span><span data-i18n="jump.map">Map my compliance</span></a></nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" data-view="breach">
   <section class="card reg" id="reg" aria-labelledby="reg-h">
     <h2 id="reg-h">Where is your business registered?</h2>
     <p class="muted small">Haq uses this for the breach report, the notice check and the compliance map. It stays on this device.</p>
@@ -58,7 +59,7 @@
       <button type="button" class="btn ghost" id="go-dl">Download checklist</button>
     </div>
   </section>
-  <section class="card clock" id="clock" aria-labelledby="m-clock-h">
+  <section class="card clock" id="clock" data-panel="breach" aria-labelledby="m-clock-h">
     <div class="clock-head">
       <span class="clock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg></span>
       <div><h2 id="m-clock-h" data-i18n="jump.breach">I've had a cyber breach</h2>
@@ -71,7 +72,7 @@
     <p id="m-clock-for" class="small ck-for"></p>
     <div id="m-clock-list" aria-live="polite"></div>
   </section>
-  <section class="card" aria-labelledby="step1">
+  <section class="card" aria-labelledby="step1" data-panel="notice">
     <h2 id="step1"><span class="num">1</span> Add your privacy notice</h2>
     <label for="notice" class="sr">Privacy notice text</label>
     <textarea id="notice" rows="12" placeholder="Paste your privacy notice here…" spellcheck="false"></textarea>
@@ -83,7 +84,7 @@
     </div>
   </section>
 
-  <section class="card" aria-labelledby="step2">
+  <section class="card" aria-labelledby="step2" data-panel="notice">
     <h2 id="step2"><span class="num">2</span> Choose the laws</h2>
     <fieldset>
       <legend class="sr">Laws to check against</legend>
@@ -99,7 +100,7 @@
     <p id="error" class="error" role="alert" hidden></p>
   </section>
 
-  <section id="results" aria-labelledby="step3" hidden>
+  <section id="results" aria-labelledby="step3" data-panel="notice" hidden>
     <div class="results-head">
       <h2 id="step3" tabindex="-1"><span class="num">3</span> Your report</h2>
       <div class="row">
@@ -111,7 +112,7 @@
     <div id="report" aria-live="polite"></div>
   </section>
 
-  <section class="card" id="map" aria-labelledby="map-h">
+  <section class="card" id="map" aria-labelledby="map-h" data-panel="map">
     <h2 id="map-h"><span data-i18n="jump.map">Map my compliance</span></h2>
     <p class="muted">Pick your industry, where your company is and where your clients are. Haq lists laws and standards that may apply, each with its official source, and a security checklist you can tick and download.</p>
     <div id="m-describe"></div>
@@ -136,7 +137,7 @@
     <p id="m-error" class="error" role="alert" hidden></p>
   </section>
 
-  <section id="m-results" aria-labelledby="m-res-h" hidden>
+  <section id="m-results" aria-labelledby="m-res-h" data-panel="map" hidden>
     <div class="results-head">
       <h2 id="m-res-h" tabindex="-1">What may apply</h2>
       <div class="row">
@@ -150,6 +151,17 @@
       <h3 id="m-check-h">Security checklist for every business <span class="pill" id="m-count"></span></h3>
       <p class="muted">Steps to find and fix known vulnerabilities (CVEs) and keep systems safe. It names kinds of tools, not brands; pick any tool that fits. Your ticks stay on this device.</p>
       <div id="m-check"></div>
+      <details class="map-gloss"><summary>What do these terms mean?</summary>
+        <dl>
+          <dt>SIEM</dt><dd>A tool that collects logs from all your systems in one place and raises alerts.</dd>
+          <dt>SAST</dt><dd>A scan of your own source code for security mistakes, before it runs.</dd>
+          <dt>DAST</dt><dd>A scan of a running app from the outside, the way an attacker would try it.</dd>
+          <dt>SCA</dt><dd>A scan of the open-source libraries you use, to find ones with known flaws.</dd>
+          <dt>SBOM</dt><dd>A list of every library and component inside your software.</dd>
+          <dt>CVE</dt><dd>The public ID number of a known security flaw.</dd>
+          <dt>EPSS</dt><dd>A score for how likely a known flaw is to be attacked soon.</dd>
+        </dl>
+      </details>
     </div>
   </section>
 
