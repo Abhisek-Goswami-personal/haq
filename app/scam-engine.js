@@ -104,6 +104,7 @@ export function reportFields(pack, answers = {}, tr = (s) => s) {
   add("Type of scam", tr(nameOf(pack.types, a.type)));
   add("When it happened", whenText(a.when, a.tz));
   add("How they contacted me", (a.contact || []).map((id) => tr(nameOf(pack.contacts, id))).filter(Boolean).join(", "));
+  add("App or site", nameOf(pack.platforms, a.platform));
   add("In my own words", a.other_text);
   if (a.lost === "yes") {
     add("Money lost", Number(String(a.amount || "").replace(/,/g, "")) > 0 ? [a.amount, a.currency].filter(Boolean).join(" ") : tr("Yes")); // only a positive number
