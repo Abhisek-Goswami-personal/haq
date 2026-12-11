@@ -6,7 +6,7 @@ import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, 
 import { SCAM_TEXT } from "../app/scam-i18n.js";
 
 const pack = JSON.parse(readFileSync(new URL("../packs/scam/world.json", import.meta.url), "utf8"));
-const LANGS = ["hi", "bn", "es", "fr", "de"];
+const LANGS = ["hi", "bn", "es", "fr", "de", "mr", "ta", "te", "ml", "kn", "ur"];
 
 // Countries and routes
 assert.equal(countryFor(pack, "in").name, "India");

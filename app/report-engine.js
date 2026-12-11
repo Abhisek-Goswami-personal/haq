@@ -282,6 +282,10 @@ const SOS_TEXT = {
   es: { help: "Necesito ayuda.", unsafe: "No me siento a salvo ahora mismo.", loc: "Mi ubicación", at: (t) => `a las ${t}`, acc: (m) => `precisión de unos ${m} m`, call: "Llámame, por favor, o llama al 112." },
   fr: { help: "J'ai besoin d'aide.", unsafe: "Je ne me sens pas en sécurité en ce moment.", loc: "Ma position", at: (t) => `à ${t}`, acc: (m) => `précise à environ ${m} m`, call: "Appelle-moi, s'il te plaît, ou appelle le 112." },
   de: { help: "Ich brauche Hilfe.", unsafe: "Ich fühle mich gerade nicht sicher.", loc: "Mein Standort", at: (t) => `um ${t}`, acc: (m) => `auf etwa ${m} m genau`, call: "Bitte ruf mich an oder wähl die 112." },
+  mr: { help: "मला मदत हवी आहे.", unsafe: "मला आत्ता सुरक्षित वाटत नाही.", loc: "माझे लोकेशन", at: (t) => `${t} वाजता`, acc: (m) => `सुमारे ${m} m पर्यंत अचूक`, call: "कृपया मला कॉल करा, किंवा 112 वर कॉल करा." },
+  ur: { help: "مجھے مدد چاہیے۔", unsafe: "میں ابھی محفوظ محسوس نہیں کر رہا/رہی۔", loc: "میری لوکیشن", at: (t) => `${t} بجے`, acc: (m) => `تقریباً ${m} میٹر تک درست`, call: "براہ کرم مجھے کال کریں، یا 112 پر کال کریں۔" },
+  te: { help: "నాకు సహాయం కావాలి.", unsafe: "ప్రస్తుతం నేను సురక్షితంగా లేను.", loc: "నా లొకేషన్", at: (t) => `${t} కు`, acc: (m) => `సుమారు ${m} మీటర్ల కచ్చితత్వంతో`, call: "దయచేసి నాకు కాల్ చేయండి, లేదా 112 కు కాల్ చేయండి." },
+  ta: { help: "எனக்கு உதவி தேவை.", unsafe: "நான் இப்போது பாதுகாப்பாக உணரவில்லை.", loc: "என் இருப்பிடம்", at: (t) => `நேரம் ${t}`, acc: (m) => `சுமார் ${m} m வரை துல்லியம்`, call: "தயவுசெய்து என்னை அழையுங்கள், அல்லது 112-ஐ அழையுங்கள்." },
 };
 
 export function sosMessage(c, name = "", lang = "en") {

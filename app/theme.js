@@ -5,13 +5,14 @@
 (function () {
   var root = document.documentElement;
   try { if (localStorage.getItem("haq.theme") === "dark") root.setAttribute("data-theme", "dark"); } catch (e) { /* private mode: stay light */ }
-  // 3. In Hindi, Bengali, Spanish, French or German, starts loading that language at once
+  // 3. In a built-in language other than English, starts loading it at once
   //    and holds the page back (at most 0.7 s) until it is translated, so English never flashes.
-  var lang = null, files = { hi: "i18n-text.js", bn: "i18n-text.js", es: "i18n-es.js", fr: "i18n-fr.js", de: "i18n-de.js" };
+  var lang = null, files = { hi: "i18n-text.js", bn: "i18n-text.js", es: 1, fr: 1, de: 1, mr: 1, ta: 1, te: 1, ml: 1, kn: 1, ur: 1 };
   try { lang = localStorage.getItem("haq.lang"); } catch (e) { /* ignore */ }
   if (lang && files[lang]) {
     var l = document.createElement("link");
-    l.rel = "modulepreload"; l.href = files[lang];
+    l.rel = "modulepreload"; l.href = files[lang] === 1 ? "i18n-" + lang + ".js" : files[lang];
+    if (lang === "ur") root.dir = "rtl"; // Urdu reads right to left from the first paint
     document.head.appendChild(l);
     root.classList.add("lang-pending");
     setTimeout(function () { root.classList.remove("lang-pending"); }, 700);
@@ -40,7 +41,11 @@
     bn: { police: "পুলিশ", ambulance: "অ্যাম্বুলেন্স", fire: "দমকল", women: "মহিলা হেল্পলাইন", children: "শিশু হেল্পলাইন", or: "বা", say: "{} নম্বরে ফোন করুন।" },
     es: { police: "policía", ambulance: "ambulancia", fire: "bomberos", women: "línea de ayuda a la mujer", children: "línea de ayuda infantil", or: "o al", say: "Llama al {}." },
     fr: { police: "police", ambulance: "ambulance", fire: "pompiers", women: "ligne d’aide aux femmes", children: "ligne d’aide à l’enfance", or: "ou le", say: "Appelez le {}." },
-    de: { police: "Polizei", ambulance: "Rettungsdienst", fire: "Feuerwehr", women: "Hilfetelefon für Frauen", children: "Kindernotruf", or: "oder", say: "Ruf {} an." }
+    de: { police: "Polizei", ambulance: "Rettungsdienst", fire: "Feuerwehr", women: "Hilfetelefon für Frauen", children: "Kindernotruf", or: "oder", say: "Ruf {} an." },
+    mr: { police: "पोलीस", ambulance: "ॲम्ब्युलन्स", fire: "अग्निशमन", women: "महिला हेल्पलाइन", children: "बाल हेल्पलाइन", or: "किंवा", say: "{} वर कॉल करा." },
+    ur: { police: "پولیس", ambulance: "ایمبولینس", fire: "فائر بریگیڈ", women: "خواتین ہیلپ لائن", children: "چائلڈ ہیلپ لائن", or: "یا", say: "{} پر کال کریں۔" },
+    te: { police: "పోలీసులు", ambulance: "అంబులెన్స్", fire: "అగ్నిమాపక దళం", women: "మహిళా హెల్ప్‌లైన్", children: "పిల్లల హెల్ప్‌లైన్", or: "లేదా", say: "{} కు కాల్ చేయండి." },
+    ta: { police: "காவல்துறை", ambulance: "ஆம்புலன்ஸ்", fire: "தீயணைப்பு", women: "பெண்கள் உதவி எண்", children: "குழந்தைகள் உதவி எண்", or: "அல்லது", say: "{}-ஐ அழையுங்கள்." }
   };
   // "112 (police, ambulance, fire)" or "110 (police) or 112 (ambulance, fire)", safe HTML.
   function calls(code, lang) {

@@ -8,12 +8,18 @@ import assert from "node:assert/strict";
 import ES from "../app/i18n-es.js";
 import FR from "../app/i18n-fr.js";
 import DE from "../app/i18n-de.js";
+import MR from "../app/i18n-mr.js";
+import TA from "../app/i18n-ta.js";
+import TE from "../app/i18n-te.js";
+import ML from "../app/i18n-ml.js";
+import KN from "../app/i18n-kn.js";
+import UR from "../app/i18n-ur.js";
 import { TEXT, STRINGS } from "../app/i18n-text.js";
 
 const app = fileURLToPath(new URL("../app/", import.meta.url));
 
-const labels = { hi: STRINGS.hi, bn: STRINGS.bn, es: ES.strings, fr: FR.strings, de: DE.strings };
-const text = { hi: TEXT.hi, bn: TEXT.bn, es: ES.text, fr: FR.text, de: DE.text };
+const labels = { hi: STRINGS.hi, bn: STRINGS.bn, es: ES.strings, fr: FR.strings, de: DE.strings, mr: MR.strings, ta: TA.strings, te: TE.strings, ml: ML.strings, kn: KN.strings, ur: UR.strings };
+const text = { hi: TEXT.hi, bn: TEXT.bn, es: ES.text, fr: FR.text, de: DE.text, mr: MR.text, ta: TA.text, te: TE.text, ml: ML.text, kn: KN.text, ur: UR.text };
 let failures = 0;
 const check = (ok, msg) => { if (!ok) { failures++; console.error("FAIL", msg); } };
 

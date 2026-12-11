@@ -226,7 +226,7 @@ def validate_pack(pack: dict, name: str) -> list[str]:
         ids = set()
         for fact in pack.get("facts", []):
             where = f"{name} fact {fact.get('id', '?')}"
-            _need(fact, ("id", "law", "source", "checked_on", "recheck_by", "en", "hi", "bn", "es", "fr", "de"), where, errors)
+            _need(fact, ("id", "law", "source", "checked_on", "recheck_by", "en", "hi", "bn", "es", "fr", "de", "mr", "ta", "te", "ml", "kn", "ur"), where, errors)
             if fact.get("source") and not _official(fact["source"]):
                 errors.append(f"{where}: source must be an official site (law, regulator or government), not news or a law firm")
             # When the fact was last confirmed against its source, and when it must be confirmed again:
@@ -249,7 +249,7 @@ def validate_pack(pack: dict, name: str) -> list[str]:
             ids.add(fact.get("id"))
             if fact.get("source") and not URL.match(fact["source"]):
                 errors.append(f"{where}: source must use https")
-            for lang in ("en", "hi", "bn", "es", "fr", "de"):
+            for lang in ("en", "hi", "bn", "es", "fr", "de", "mr", "ta", "te", "ml", "kn", "ur"):
                 for key in ("title", "text", "example"):
                     if not str((fact.get(lang) or {}).get(key, "")).strip():
                         errors.append(f"{where}: missing {lang} {key}")
