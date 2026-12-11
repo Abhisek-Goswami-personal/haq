@@ -1,7 +1,7 @@
 // Check tab: compliance map. Pick industries and regions; Haq lists laws and
 // standards that may apply, each with its official source, and a security
 // checklist to tick and download. Runs on the device; ticks stay on this phone.
-import { COUNTRIES, EU_STATES, clockFor, clockIcs, clockItems, homesFor, mapFor, mapMarkdown, noticePacksFor, notesFor, regionOf, regionsFor, whyFor } from "./map-engine.js";
+import { COUNTRIES, EU_STATES, checklistFor, clockFor, clockIcs, clockItems, homesFor, mapFor, mapMarkdown, noticePacksFor, notesFor, regionOf, regionsFor, whyFor } from "./map-engine.js";
 import { loadPack } from "./common.js";
 import { addDictionary, t } from "./i18n.js";
 import { readBusiness } from "./describe.js";
@@ -287,7 +287,7 @@ function run(scroll) {
     group("Laws that may apply", "Rules you may have to follow. Each depends on your size, data and activities.", r.laws) +
     group("Standards customers often ask for", "Voluntary, but often needed to win deals or tenders.", r.standards);
   const ticks = new Set(store.get());
-  $("m-check").innerHTML = pack.checklist.map((g, gi) => `<fieldset class="map-check"><legend>${esc(g.title)}</legend>${g.items.map((x, xi) => `<label class="check"><input type="checkbox" data-tick="${gi}.${xi}"${ticks.has(`${gi}.${xi}`) ? " checked" : ""}> <span>${esc(x)}</span></label>`).join("")}</fieldset>`).join("") +
+  $("m-check").innerHTML = checklistFor(pack, reg).map((g) => `<fieldset class="map-check"><legend>${esc(g.title)}</legend>${g.items.map(({ x, xi }) => `<label class="check"><input type="checkbox" data-tick="${g.gi}.${xi}"${ticks.has(`${g.gi}.${xi}`) ? " checked" : ""}> <span>${esc(x)}</span></label>`).join("")}</fieldset>`).join("") +
     `<p class="small">Where to watch for vulnerabilities: ${pack.checklist_sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="notranslate">${esc(new URL(u).hostname.replace(/^www\./, ""))}</a>`).join(" · ")}</p>`;
   count();
   clock();
