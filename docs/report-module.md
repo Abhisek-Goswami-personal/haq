@@ -49,7 +49,7 @@ Haq can't have full steps for every app, so "Another app or website" still leads
 
 Police, the FIR information PDF, helplines, NCW and free legal aid are offered for every app, as always. Haq never guesses an app's own rules, so none are shown for apps without a full pack.
 
-**3. Step-by-step guide in the app.** Under the name box, **How to report on any app, step by step** explains, in all six languages:
+**3. Step-by-step guide in the app.** Under the name box, **How to report on any app, step by step** explains, in all twelve languages:
 
 1. Save the proof first: screenshots of the profile, messages or posts, and the order or booking, with date and time; copy the profile link.
 2. Report it inside the app: Report, Help or the ⋯ menu; otherwise Settings → Help or Support. Save the ticket number.
