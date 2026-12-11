@@ -26,6 +26,7 @@ const ids = (a) => firstSteps(pack, a).map((s) => s.id);
 assert.deepEqual(ids({}), ["stop", "recovery"]);
 assert.deepEqual(ids({ lost: "yes", shared: ["otp", "remote"] }).slice(0, 3), ["bank", "secure", "remote"]);
 assert.ok(ids({ type: "extortion" }).includes("extortion"));
+assert.ok(ids({ type: "job" }).includes("job"), "job scams get their own first step");
 
 // Report
 const ex = pack.examples.find((x) => x.id === "kyc-sms-india").answers;
