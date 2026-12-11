@@ -70,3 +70,19 @@ addEventListener("pageswap", (e) => { if (document.querySelector("dialog[open]")
 build();
 hydrateIcons();
 miniBar();
+
+// On a phone the sample picker folds into one line, so the first question is not pushed below the fold.
+// The picker, its handlers and "Start over" stay the same elements; only where they sit changes.
+if (matchMedia("(max-width:720px)").matches) {
+  document.querySelectorAll(".example-bar").forEach((bar) => {
+    const b = bar.querySelector(".eb-label b"), reset = bar.querySelector(".eb-reset");
+    if (!b || bar.closest(".ex-wrap")) return;
+    const wrap = document.createElement("div"), fold = document.createElement("details"), sum = document.createElement("summary");
+    wrap.className = "ex-wrap"; fold.className = "ex-fold";
+    sum.append(b.cloneNode(true));
+    bar.before(wrap);
+    fold.append(sum, bar);
+    wrap.append(fold);
+    if (reset) wrap.append(reset);
+  });
+}

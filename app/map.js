@@ -57,7 +57,7 @@ async function init() {
   });
   $("m-dl").addEventListener("click", download);
   $("go-dl").addEventListener("click", download);
-  $("go-rules").addEventListener("click", () => { if (chosen("m-ind").length) run(true); else { $("map").scrollIntoView({ behavior: "smooth", block: "start" }); $("m-ind").querySelector("input")?.focus({ preventScroll: true }); } });
+  $("go-rules").addEventListener("click", () => { setView("map"); if (chosen("m-ind").length) run(true); else { $("map").scrollIntoView({ behavior: "smooth", block: "start" }); $("m-ind").querySelector("input")?.focus({ preventScroll: true }); } });
   $("m-print").addEventListener("click", () => { document.body.classList.add("print-map"); print(); });
   addEventListener("afterprint", () => document.body.classList.remove("print-map"));
   $("m-check").addEventListener("change", (e) => {
@@ -93,6 +93,7 @@ async function init() {
   $("m-cli").addEventListener("change", clock);
   $("m-ind").addEventListener("change", clock);
   clock();
+  views();
   fromLink();
   addEventListener("hashchange", fromLink);
   // "Describe your business in a sentence": Haq picks the industry and regions; the person checks them.
@@ -264,6 +265,25 @@ function fromLink() {
   syncClients();
   if (chosen("m-ind").length) run(true);
   else $("map").scrollIntoView({ block: "start" });
+}
+
+// One job at a time: breach clock, notice check or map. The links under the title switch between them.
+const VIEW = { clock: "breach", reg: "", step1: "notice", step2: "notice", results: "notice", step3: "notice", map: "map", "m-results": "map" };
+function setView(v, scroll) {
+  const main = document.querySelector("main"); if (!main || !v) return;
+  main.dataset.view = v;
+  document.querySelectorAll("#views [data-view]").forEach((a) => (a.dataset.view === v ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  if (scroll) { const top = { breach: "clock", notice: "step1", map: "map" }[v]; $(top)?.scrollIntoView({ block: "start" }); }
+}
+function views() {
+  const fromHash = () => VIEW[location.hash.slice(1).split("&")[0]];
+  setView(fromHash() || "breach");
+  $("views")?.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-view]"); if (!a) return;
+    e.preventDefault(); setView(a.dataset.view, true);
+    try { history.replaceState(null, "", a.getAttribute("href")); } catch { /* fine */ }
+  });
+  addEventListener("hashchange", () => setView(fromHash()));
 }
 
 function run(scroll) {

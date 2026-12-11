@@ -15,6 +15,12 @@ Nothing yet.
 - Scam: an Indian-language user with no matching time zone starts on India.
 - Choosing a country on the breach clock no longer jumps into the date field.
 - Home: the top line now says scam help covers 28 countries. German fixes for two sentences.
+- Compliance now shows one job at a time: **I've had a cyber breach**, **Check my privacy notice** or **Map my compliance**, chosen with the three buttons under the title. Links such as `compliance.html#map` open the right one.
+- On phones the sample picker on Report, Scam and Schemes folds into one line, so the first question sits higher.
+- The red "In danger right now?" strip now shows on Schemes and Compliance too.
+- Privacy page: a contents list at the top. Compliance: a short "What do these terms mean?" for SIEM, SAST, DAST, SCA, SBOM, CVE and EPSS.
+- Scam: the sample titles show the country in your language, and a note says what the proof bundle holds.
+- The 1.2.1 card now leads with "Haq now speaks 12 languages", and the home line says scam help covers 28 countries.
 - Jump links inside "What may apply"; larger tap area on the Report step dots; no stray focus box on headings.
 - **Compliance: the security checklist follows your country.** The reporting-clocks line now shows only the clocks for the countries you chose (India, the EU, the UK, the US), in the screen, the PDF and the download. "Print or save as PDF" is now the first button; the checklist download stays a Markdown file.
 - **Compliance: the "Where is your business registered?" buttons change language at once** (India, European Union, United Kingdom, United States), no refresh needed.
