@@ -161,7 +161,7 @@ function grievance(g) {
   if (!g) return "";
   const bits = [
     g.portal ? link(g.portal, tr("Complaint portal")) : "",
-    g.phone ? `${tr("Call")} <a href="tel:${esc(g.phone)}">${esc(g.phone)}</a>` : "",
+    g.phone ? `${tr("Call")} <a href="tel:${esc(g.phone)}"><bdi dir="ltr">${esc(g.phone)}</bdi></a>` : "",
     g.email ? `${tr("Email")} <a href="mailto:${esc(g.email)}">${esc(g.email)}</a>` : "",
   ].filter(Boolean).join(" · ");
   return `<div class="sc-block sc-griev"><h4>${icon("megaphone")} ${tr("If something goes wrong")}</h4>
@@ -195,7 +195,7 @@ function card(s, extra = "") {
       <ul class="sc-docs proof">${s.documents.map((d, i) => `<li><label><input type="checkbox" data-doc="${esc(s.id)}:${i}"> <span>${esc(tr(d))}</span></label></li>`).join("")}</ul></div>
     <div class="sc-block"><h4>${icon("pin")} ${tr("How to apply")}</h4>
       <p>${esc(tr(s.how))}</p>
-      <p class="links">${link(s.url, tr("Official page"))}${s.phone ? ` · ${tr("Helpline")} <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>` : ""}</p></div>
+      <p class="links">${link(s.url, tr("Official page"))}${s.phone ? ` · ${tr("Helpline")} <a href="tel:${esc(s.phone)}"><bdi dir="ltr">${esc(s.phone)}</bdi></a>` : ""}</p></div>
     ${grievance(s.grievance)}
     <p class="src">${tr("Scheme details from:")} ${link(s.source, host(s.source))}</p>
   </article>`;

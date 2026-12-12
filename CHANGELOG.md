@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-Nothing yet.
+- Fixed: the Scam page now has the same red help strip as the other tabs. It stays on screen when the result shows and has the SOS button and, for India, the 1930 line.
+- Fixed: in Urdu, phone numbers and addresses in the Scam result, the proof bundle and Schemes no longer print backwards.
+- Fixed: an update no longer reloads the page by itself while SOS or a dialog is open or a Scam result is on screen. After a reload the Scam result comes back. The update banner is now translated.
+- Faster: "How it works" on the home page loads its six packs only when you scroll near it, so a first visit downloads much less.
+- Fixed: the AI assistant file (llms.txt) says 12 languages, not six.
 
 ## 1.2.1: Twelve languages and a proof bundle (2026-12-11)
 

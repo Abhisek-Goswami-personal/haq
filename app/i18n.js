@@ -41,7 +41,7 @@ const store = {
 };
 
 // A link can choose the language on any page: #lang=hi or ?lang=hi (for apps and portals that send people to Haq).
-// Only the six built-in languages are accepted; the choice is kept like one made in the menu.
+// Only the 12 built-in languages are accepted; the choice is kept like one made in the menu.
 (() => {
   try {
     const want = (new URLSearchParams(location.hash.slice(1)).get("lang") || new URLSearchParams(location.search).get("lang") || "").toLowerCase();

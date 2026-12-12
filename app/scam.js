@@ -49,7 +49,7 @@ async function init() {
   const linked = fromLink(pack, new URLSearchParams(location.hash.slice(1)));
   // A link fills the form once; then it is kept as the draft, so a reload or update keeps what was typed.
   if (Object.keys(linked).length) { fill(linked); draft.save(); history.replaceState(null, "", location.pathname + location.search); }
-  else draft.restore();
+  else { const d = draft.restore(); if (d?.view === "result") setTimeout(render, 0); } // an update or reload brings the result back, not just the form
   if (!$("country").value) guessCountry();
   countryChanged(true);
   sync();
@@ -128,10 +128,13 @@ function sync() {
   for (const id of ["when", "paid_when"]) if (now) $(id).max = now;
   $("when-err").hidden = !(isFuture($("when").value, $("tz").value) || isFuture($("paid_when").value, $("tz").value));
   $("type-hint").textContent = type ? tr(type.id === "other" ? "Describe what happened in your own words below, and Haq suggests laws that may fit." : type.hint) : "";
-  const strip = $("em-strip");
+  // The red strip is the same sticky one as on every other page. It stays on screen in the result too.
+  const strip = $("em-strip"), sos = strip.querySelector(".sos-link"), head = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> `;
   strip.hidden = false;
-  if (!c) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${esc(tr("Call your local emergency number."))}`;
-  else if (window.haqCalls) strip.innerHTML = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> ${window.haqCalls(c.code, document.documentElement.lang)}`;
+  let body = esc(tr("Call your local emergency number."));
+  if ((c && c.code === "IN") || !$("country").value) body = esc(tr("Call 112. Lost money? Call 1930.")).replace(/\b(112|1930)\b/g, '<a href="tel:$1">$1</a>');
+  else if (c && window.haqCalls) body = window.haqCalls(c.code, document.documentElement.lang);
+  strip.innerHTML = head + body + (sos ? " " + sos.outerHTML : "");
 }
 
 const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.value);
@@ -180,7 +183,9 @@ function lawsHtml(a) {
   </section>`;
 }
 
-const rowsHtml = (fields) => fields.map((f, i) => `<div class="kv"><dt>${esc(f.label)}</dt><dd><span class="kv-v">${esc(f.value)}</span><button type="button" class="btn ghost small" data-copy="${i}">${icon("copy")} ${esc(tr("Copy"))}</button></dd></div>`).join("");
+// Phone numbers, codes and addresses keep left-to-right order inside right-to-left text (Urdu), so a number never prints backwards.
+const num = (v) => `<bdi dir="ltr">${esc(v)}</bdi>`;
+const rowsHtml = (fields) => fields.map((f, i) => `<div class="kv"><dt>${esc(f.label)}</dt><dd><span class="kv-v" dir="auto">${esc(f.value)}</span><button type="button" class="btn ghost small" data-copy="${i}">${icon("copy")} ${esc(tr("Copy"))}</button></dd></div>`).join("");
 
 // A law ticked or unticked: the report fields change, nothing else moves.
 function updateReport() {
@@ -192,14 +197,14 @@ function updateReport() {
 }
 
 // The same route as plain text, for the printed proof bundle (no buttons).
-const plainRoute = (r) => `<li><b>${esc(tr(r.label))}</b>${r.noteText ? ` — ${esc(tr(r.noteText))}` : ""}<br>${esc(r.display || r.tel || r.url || r.email || "")}</li>`;
+const plainRoute = (r) => `<li><b>${esc(tr(r.label))}</b>${r.noteText ? ` — ${esc(tr(r.noteText))}` : ""}<br>${num(r.display || r.tel || r.url || r.email || "")}</li>`;
 
 function routeHtml(r) {
   const note = r.noteText ? `<p class="muted">${esc(tr(r.noteText))}</p>` : "";
   let action = "";
   if (r.kind === "online" || r.kind === "app") action = `${ext(r.url, r.kind === "app" ? tr("Open") : tr("Open the official site"))} <button type="button" class="btn ghost small" data-copyopen="${esc(r.url)}">${icon("copy")} ${esc(tr("Copy my report and open"))}</button>`;
-  else if (r.kind === "call") action = `<a class="btn primary small" href="${telHref(r.tel)}">${icon("call")} ${esc(tr("Call"))} ${esc(r.display || r.tel)}</a>`;
-  else if (r.kind === "sms") action = `<p>${esc(tr("Forward the scam text to"))} <b>${esc(r.display || r.tel)}</b>.</p>`;
+  else if (r.kind === "call") action = `<a class="btn primary small" href="${telHref(r.tel)}">${icon("call")} ${esc(tr("Call"))} ${num(r.display || r.tel)}</a>`;
+  else if (r.kind === "sms") action = `<p>${esc(tr("Forward the scam text to"))} <b>${num(r.display || r.tel)}</b>.</p>`;
   else if (r.kind === "email") action = `<p>${esc(tr("Forward the scam email to"))} <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>.</p>`;
   else if (r.kind === "in-person") action = r.url ? `<p><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(tr("Official page"))}</a></p>` : "";
   return `<li class="route${r.urgent ? " urgent" : ""}"><h4>${esc(tr(r.label))}</h4>${note}<div class="row">${action}</div></li>`;
@@ -242,6 +247,7 @@ function render() {
     ${sources ? `<details class="card sources"><summary>${esc(tr("Official sources for this country"))}</summary><ul>${sources}</ul><p class="muted">${esc(tr(pack.note))}</p></details>` : ""}`;
   $("result").hidden = false;
   $("scam-main").classList.add("has-result"); // the answers give way to the result, like the next tab
+  draft.save({ view: "result" });
   $("r-title").focus();
   scrollTo({ top: 0, behavior: "smooth" });
   wire(fields, a);
@@ -279,7 +285,7 @@ function wire(fields, a) {
 }
 
 $("go").addEventListener("click", render);
-$("edit-answers").addEventListener("click", () => { $("result").hidden = true; $("scam-main").classList.remove("has-result"); $("s1").scrollIntoView({ behavior: "smooth" }); $("country").focus({ preventScroll: true }); });
+$("edit-answers").addEventListener("click", () => { $("result").hidden = true; $("scam-main").classList.remove("has-result"); draft.save(); $("s1").scrollIntoView({ behavior: "smooth" }); $("country").focus({ preventScroll: true }); });
 $("example").addEventListener("change", () => {
   const ex = pack?.examples.find((x) => x.id === $("example").value);
   if (!ex) return;
