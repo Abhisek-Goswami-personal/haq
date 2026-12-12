@@ -277,7 +277,7 @@ function setView(v, scroll) {
 }
 function views() {
   const fromHash = () => VIEW[location.hash.slice(1).split("&")[0]];
-  setView(fromHash() || "breach");
+  const first = fromHash(); setView(first || "breach", !!first); // a link like compliance.html#step1 opens that view and scrolls to it
   $("views")?.addEventListener("click", (e) => {
     const a = e.target.closest("[data-view]"); if (!a) return;
     e.preventDefault(); setView(a.dataset.view, true);

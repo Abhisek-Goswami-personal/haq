@@ -1,7 +1,7 @@
 // Shared by every Haq page: integrity-checked loading of rule packs,
 // the "rules updated" line, and offline support.
 import "./nav.js";
-import "./i18n.js";
+import { t } from "./i18n.js";
 import "./tips.js";
 
 // Network requests go only to Haq's own files on this same site, plus an
@@ -97,27 +97,33 @@ async function watchForUpdate() {
     await r.update().catch(() => {});
     if (!r.waiting && !r.installing) { clearTimeout(t); fresh(); }
   };
+  // Never reload by itself while SOS or another dialog is open, or while a Scam result is on screen
+  // (for example when the dialer opens from "Call 112" and the page is hidden): the person could lose it.
+  const safeToReload = () => !document.querySelector("dialog[open], #scam-main.has-result");
   const check = async (returned) => {
     if (pending || document.hidden) return;
     try {
       const m = await (await fetch(MANIFEST_URL, { cache: "no-store" })).json();
       if (!m.build_id || m.build_id === first.build_id) return;
       pending = true;
-      returned === true ? apply() : show();
+      returned === true && safeToReload() ? apply() : show();
     } catch { /* offline: try again later */ }
   };
   const show = () => {
     const bar = document.createElement("div");
     bar.className = "update-bar";
     bar.setAttribute("role", "status");
-    bar.innerHTML = `<span>Haq was updated. Your answers are kept.</span><button type="button" class="btn small primary">Update now</button><button type="button" class="btn small ghost">Later</button>`;
-    const [now, later] = bar.querySelectorAll("button");
+    const msg = document.createElement("span"), now = document.createElement("button"), later = document.createElement("button");
+    msg.textContent = t("Haq was updated. Your answers are kept.");
+    now.type = later.type = "button"; now.className = "btn small primary"; later.className = "btn small ghost";
+    now.textContent = t("Update now"); later.textContent = t("Later");
+    bar.append(msg, now, later);
     now.addEventListener("click", apply);
     later.addEventListener("click", () => bar.remove());
     document.body.append(bar);
   };
   setInterval(check, 10 * 60 * 1000);
-  document.addEventListener("visibilitychange", () => (document.hidden ? pending && apply() : check(true)));
+  document.addEventListener("visibilitychange", () => (document.hidden ? pending && safeToReload() && apply() : check(true)));
 }
 watchForUpdate();
 

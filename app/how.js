@@ -269,7 +269,16 @@ function complianceBody(i) {
   return `<ol class="how-clock">${stops.slice(0, 4).map(({ r, to }) => `<li class="${r.now ? "now" : r.due - Date.now() < 6 * 3600e3 ? "soon" : "ok"}"><b>${esc(r.now ? t("Now", mp.i18n) : r.span)}</b><span>${esc([...new Set(to)].slice(0, 3).map((x) => t(x, mp.i18n)).join(", "))}${new Set(to).size > 3 ? ` +${new Set(to).size - 3}` : ""}</span><em>${esc(r.now ? t("Without delay", mp.i18n) : t("{t} left", mp.i18n).replace("{t}", left(r.due - Date.now())))}</em></li>`).join("")}</ol><p class="muted small">${esc(t("Found out 2 hours ago. Add every deadline to your calendar in one tap."))}</p>${meter}`;
 }
 
-init();
+// The six packs behind "How it works" are large. They load only when the page scrolls near this
+// section (the section is hidden until it has loaded, so the element before it is watched).
+// Browsers without IntersectionObserver load it straight away, as before.
+{
+  const anchor = document.getElementById("how")?.previousElementSibling || document.getElementById("how")?.parentElement;
+  if (anchor && "IntersectionObserver" in window) {
+    const watch = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { watch.disconnect(); init(); } }, { rootMargin: "600px" });
+    watch.observe(anchor);
+  } else init();
+}
 
 // "What's new" banner: closing it is remembered on this device only.
 {
