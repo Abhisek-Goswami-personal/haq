@@ -2538,6 +2538,160 @@
           "payment"
         ]
       }
+    },
+    {
+      "id": "upi-collect-india",
+      "label": "UPI \"collect\" request tricked me into paying (India)",
+      "answers": {
+        "country": "IN",
+        "type": "payment",
+        "when": "2026-12-10T18:20",
+        "contact": [
+          "messaging"
+        ],
+        "lost": "yes",
+        "amount": "8,000",
+        "currency": "INR",
+        "paid_by": "instant",
+        "paid_when": "2026-12-10T18:31",
+        "reference": "UPI ref 7100 2288 4410",
+        "name": "Buyer for my old sofa",
+        "phone": "+91 60000 00000",
+        "story": "A buyer said he would send an advance. He sent a request on my payment app and said to enter my PIN to receive it. I entered the PIN and 8,000 rupees left my account.",
+        "evidence": [
+          "screens",
+          "payment",
+          "chat"
+        ]
+      }
+    },
+    {
+      "id": "invest-group-india",
+      "label": "WhatsApp stock-tips group, deposit lost (India)",
+      "answers": {
+        "country": "IN",
+        "type": "investment",
+        "when": "2026-12-02T09:00",
+        "contact": [
+          "messaging"
+        ],
+        "lost": "yes",
+        "amount": "1,50,000",
+        "currency": "INR",
+        "paid_by": "bank",
+        "paid_when": "2026-12-07T11:00",
+        "reference": "Bank transfer ref 55120009",
+        "name": "Group admin of a stock-tips group",
+        "profile": "WhatsApp group: Sure Profit Club",
+        "story": "I was added to a group with screenshots of big profits. An app showed my money growing. When I tried to withdraw, they asked for a tax and a fee first.",
+        "evidence": [
+          "screens",
+          "payment",
+          "chat",
+          "links"
+        ]
+      }
+    },
+    {
+      "id": "electricity-sms-india",
+      "label": "Fake electricity disconnection text, nothing paid (India)",
+      "answers": {
+        "country": "IN",
+        "type": "impersonation-company",
+        "when": "2026-12-11T20:05",
+        "contact": [
+          "sms"
+        ],
+        "lost": "no",
+        "name": "Electricity office",
+        "phone": "+91 95000 00000",
+        "message": "Your power will be cut tonight because the last bill is unpaid. Call this officer now.",
+        "story": "The text gave a mobile number of an 'officer' and said to call at once. I did not call. My bill is paid.",
+        "evidence": [
+          "screens"
+        ]
+      }
+    },
+    {
+      "id": "loan-app-india",
+      "label": "Loan app threatening to message my contacts (India)",
+      "answers": {
+        "country": "IN",
+        "type": "loan",
+        "when": "2026-11-28T14:00",
+        "contact": [
+          "other"
+        ],
+        "lost": "yes",
+        "amount": "12,000",
+        "currency": "INR",
+        "paid_by": "instant",
+        "paid_when": "2026-12-05T10:15",
+        "name": "Instant loan app",
+        "profile": "App installed from a link in a text message",
+        "shared": [
+          "id-doc"
+        ],
+        "story": "I took a small loan and received less than I asked. The app had my contacts. Callers now abuse me and threaten to send my photo to everyone I know.",
+        "evidence": [
+          "screens",
+          "payment",
+          "chat"
+        ]
+      }
+    },
+    {
+      "id": "marketplace-qr-india",
+      "label": "Buyer asked me to scan a QR to \"receive\" money (India)",
+      "answers": {
+        "country": "IN",
+        "type": "shopping",
+        "when": "2026-12-09T16:45",
+        "contact": [
+          "website"
+        ],
+        "lost": "yes",
+        "amount": "5,500",
+        "currency": "INR",
+        "paid_by": "instant",
+        "paid_when": "2026-12-09T17:02",
+        "name": "Buyer on a marketplace app",
+        "profile": "Marketplace listing for my old phone",
+        "story": "A buyer agreed the price and sent a QR code, saying to scan it to get his payment. I scanned it and entered my PIN. Money left my account.",
+        "evidence": [
+          "screens",
+          "payment",
+          "chat"
+        ]
+      }
+    },
+    {
+      "id": "tech-popup-us",
+      "label": "Fake tech support pop-up, remote access given (US)",
+      "answers": {
+        "country": "US",
+        "type": "tech-support",
+        "when": "2026-12-08T10:30",
+        "contact": [
+          "call"
+        ],
+        "lost": "yes",
+        "amount": "900",
+        "currency": "USD",
+        "paid_by": "gift-card",
+        "paid_when": "2026-12-08T12:10",
+        "shared": [
+          "remote",
+          "bank-login"
+        ],
+        "name": "Support agent from a pop-up",
+        "phone": "+1 800 555 0100",
+        "story": "A pop-up said my computer was infected and to call. The agent asked me to install a remote tool, showed fake errors and asked for gift cards. I then saw I had also logged in to my bank on that screen.",
+        "evidence": [
+          "screens",
+          "payment"
+        ]
+      }
     }
   ],
   "law_kinds": {
