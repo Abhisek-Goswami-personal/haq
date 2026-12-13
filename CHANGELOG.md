@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Scam: six more made-up sample cases to try (UPI collect request, stock-tips group, fake electricity-cut text, loan app threats, QR scam on a marketplace, fake tech-support pop-up), each translated into all 12 languages.
 - Scam: when you choose "Someone pretending to be police, a court or the government" (which includes "digital arrest" calls), the first steps now start with one plain line: real police and courts do not arrest anyone over a video call or ask for money; hang up and call the police yourself on the official number. In all 12 languages.
 - Home: the "Check my privacy notice" card now opens the check itself, not the Compliance page with three buttons.
 - Fixed: the Scam page now has the same red help strip as the other tabs. It stays on screen when the result shows and has the SOS button and, for India, the 1930 line.
