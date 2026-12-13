@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: a pending app update no longer reloads the page while a Report or Schemes result is on screen (for example after tapping a call link), so the result is not lost. It already held back for Scam.
+- Fixed: after "Show my route" or a jump to step 1, the heading is no longer hidden under the red help strip and title bar, in any language or screen size.
 - Scam: six more made-up sample cases to try (UPI collect request, stock-tips group, fake electricity-cut text, loan app threats, QR scam on a marketplace, fake tech-support pop-up), each translated into all 12 languages.
 - Scam: when you choose "Someone pretending to be police, a court or the government" (which includes "digital arrest" calls), the first steps now start with one plain line: real police and courts do not arrest anyone over a video call or ask for money; hang up and call the police yourself on the official number. In all 12 languages.
 - Home: the "Check my privacy notice" card now opens the check itself, not the Compliance page with three buttons.

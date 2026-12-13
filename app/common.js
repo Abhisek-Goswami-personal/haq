@@ -97,9 +97,9 @@ async function watchForUpdate() {
     await r.update().catch(() => {});
     if (!r.waiting && !r.installing) { clearTimeout(t); fresh(); }
   };
-  // Never reload by itself while SOS or another dialog is open, or while a Scam result is on screen
-  // (for example when the dialer opens from "Call 112" and the page is hidden): the person could lose it.
-  const safeToReload = () => !document.querySelector("dialog[open], #scam-main.has-result");
+  // Never reload by itself while SOS or another dialog is open, or while a Scam
+  // or a Report or Schemes result (for example when the dialer opens from "Call 112" and the page is hidden): the person could lose it.
+  const safeToReload = () => !document.querySelector("dialog[open], #scam-main.has-result, #result:not([hidden])");
   const check = async (returned) => {
     if (pending || document.hidden) return;
     try {
@@ -126,6 +126,25 @@ async function watchForUpdate() {
   document.addEventListener("visibilitychange", () => (document.hidden ? pending && safeToReload() && apply() : check(true)));
 }
 watchForUpdate();
+
+// The sticky strips at the top differ in height by language and screen. Measure them, so a heading the
+// page scrolls to (the result, step 1) is never hidden under them. CSS uses --sticky-h.
+function trackStickyHeight() {
+  const root = document.documentElement;
+  const em = document.querySelector(".emergency"), mini = document.querySelector(".minibar");
+  const set = () => {
+    // The help strip is always at the top; the title bar under it slides in once the page is scrolled.
+    const h = (em ? em.getBoundingClientRect().height : 0) + (mini ? mini.offsetHeight : 0);
+    root.style.setProperty("--sticky-h", `${Math.round(h)}px`);
+  };
+  set();
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(set);
+    [em, mini].forEach((el) => el && ro.observe(el));
+  }
+  addEventListener("resize", set);
+}
+trackStickyHeight();
 
 // The offline copy downloads the whole app, so it starts only once the page has settled.
 if ("serviceWorker" in navigator && location.protocol === "https:") {
