@@ -1124,6 +1124,7 @@ h1{font-size:clamp(30px,5vw,40px);line-height:1.12;letter-spacing:-.028em}
 .fh .fb-btn{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--card);font-size:14px;font-weight:600}
 .fh:active{transform:scale(.98)}
 .foot-legal{font-size:13.5px;color:var(--soft)}
+.foot-med{display:inline-flex;vertical-align:middle;margin-inline-start:4px;padding:4px}.foot-med svg{width:20px;height:20px}
 
 /* No arrows on links that open another page */
 a.path .go::after,a.module .go::after,a.c-card::after,a.card::after{content:none!important}
