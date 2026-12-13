@@ -108,3 +108,10 @@ let missing = 0;
 for (const s of need) for (const l of LANGS) if (!String(SCAM_TEXT[l]?.[s] || "").trim()) { missing++; console.error(`FAIL ${l} has no text for "${s.slice(0, 70)}"`); }
 assert.equal(missing, 0, `${missing} missing translations`);
 console.log(`scam: ${pack.countries.length} countries, ${need.size} strings in ${LANGS.length + 1} languages, all ok`);
+
+// "Digital arrest": the fake-official type starts with one plain line, translated everywhere.
+{
+  const steps = firstSteps(pack, { type: "impersonation-gov", lost: "no", shared: [] });
+  assert.ok(steps.some((s) => s.id === "official" && /do not arrest anyone over a video call/.test(s.text)), "official step present");
+  assert.ok(!firstSteps(pack, { type: "phishing", lost: "no", shared: [] }).some((s) => s.id === "official"), "only for the fake-official type");
+}
