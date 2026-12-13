@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Scam: when you choose "Someone pretending to be police, a court or the government" (which includes "digital arrest" calls), the first steps now start with one plain line: real police and courts do not arrest anyone over a video call or ask for money; hang up and call the police yourself on the official number. In all 12 languages.
+- Home: the "Check my privacy notice" card now opens the check itself, not the Compliance page with three buttons.
 - Fixed: the Scam page now has the same red help strip as the other tabs. It stays on screen when the result shows and has the SOS button and, for India, the 1930 line.
 - Fixed: in Urdu, phone numbers and addresses in the Scam result, the proof bundle and Schemes no longer print backwards.
 - Fixed: an update no longer reloads the page by itself while SOS or a dialog is open or a Scam result is on screen. After a reload the Scam result comes back. The update banner is now translated.
