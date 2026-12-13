@@ -2136,6 +2136,7 @@ h2[tabindex="-1"]:focus-visible{outline-offset:6px}
 .ptoc a{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
 .ptoc a:hover{border-color:var(--pink)}
 h2[id^="p"]{scroll-margin-top:84px}
+#r-title,#step1{scroll-margin-top:calc(var(--sticky-h,100px) + 12px)}
 .ex-wrap{display:flex;align-items:flex-start;gap:8px;margin-top:10px}
 .ex-fold{flex:1;min-width:0;border:1px solid color-mix(in srgb,var(--pink) 22%,var(--line));border-radius:16px;background:var(--card)}
 .ex-fold>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:600;min-height:44px;display:flex;align-items:center}
