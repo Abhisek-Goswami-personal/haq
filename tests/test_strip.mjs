@@ -14,6 +14,6 @@ const strip = box.window.haqCalls;
 
 assert.equal(strip("DE", "en"), 'Call <a href="tel:110">110</a>\u00a0(police) or <a href="tel:112">112</a>\u00a0(ambulance, fire).');
 assert.match(strip("DE", "hi"), /पर कॉल करें।$/);
-for (const bad of ["toString", "__proto__", "constructor", "XX"]) assert.equal(strip(bad, bad), strip("IN", "en"), `"${bad}" falls back to India in English`);
+for (const bad of ["toString", "__proto__", "constructor", "XX"]) assert.equal(strip(bad, bad), "", `"${bad}" gives no numbers, so a caller never shows India's by accident`);
 for (const c of pack.countries) for (const l of ["en", "hi", "bn", "es", "fr", "de", "mr", "ta", "te", "ml", "kn", "ur"]) assert.match(strip(c.code, l), /tel:[0-9]{2,6}/, `${c.code} ${l} has a number`);
 console.log("strip: ok");

@@ -51,7 +51,7 @@
   };
   // "112 (police, ambulance, fire)" or "110 (police) or 112 (ambulance, fire)", safe HTML.
   function calls(code, lang) {
-    var w = own(W, lang) ? W[lang] : W.en, list = own(CALLS, code) ? CALLS[code] : CALLS.IN, parts = [];
+    var w = own(W, lang) ? W[lang] : W.en, list = own(CALLS, code) ? CALLS[code] : [], parts = [];
     for (var i = 0; i < list.length; i++) {
       var n = String(list[i][0]), who = [];
       if (!/^[0-9]{2,6}$/.test(n)) continue;

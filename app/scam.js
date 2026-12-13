@@ -132,8 +132,8 @@ function sync() {
   const strip = $("em-strip"), sos = strip.querySelector(".sos-link"), head = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> `;
   strip.hidden = false;
   let body = esc(tr("Call your local emergency number."));
-  if ((c && c.code === "IN") || !$("country").value) body = esc(tr("Call 112. Lost money? Call 1930.")).replace(/\b(112|1930)\b/g, '<a href="tel:$1">$1</a>');
-  else if (c && window.haqCalls) body = window.haqCalls(c.code, document.documentElement.lang);
+  if (c && c.code === "IN") body = esc(tr("Call 112. Lost money? Call 1930.")).replace(/\b(112|1930)\b/g, '<a href="tel:$1">$1</a>');
+  else if (c && window.haqCalls) body = window.haqCalls(c.code, document.documentElement.lang) || body;
   strip.innerHTML = head + body + (sos ? " " + sos.outerHTML : "");
 }
 

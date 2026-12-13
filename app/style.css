@@ -1591,7 +1591,7 @@ html,body{overflow-x:clip}
 @media (max-width:600px){.beta{padding:20px 16px}.beta-list{grid-template-columns:1fr}}
 @media (max-width:420px){.brand .tag{display:none}}
 @media (max-width:380px){.brand{gap:6px;font-size:21px}.brand .mark{width:28px;height:28px}}
-@media (max-width:400px){.topright{gap:6px}.langbar .lang-pick select{max-width:116px;padding:0 22px 0 30px!important;background-position:right 8px center!important}.brand .home{flex:none}}
+@media (max-width:400px){.topright{gap:6px}.langbar .lang-pick select{max-width:none;width:auto;padding:0 20px 0 26px!important;background-position:right 6px center!important}.brand .home{flex:none}}
 @media (max-width:340px){.langbar .lang-pick::before{display:none}.langbar .lang-pick select{padding-left:12px!important}.brand .home{font-size:0;gap:0}.brand .home .mark{margin:0}}
 
 /* Compliance page: three jobs, each one tap away. On phones they sit side by side as three
@@ -1785,8 +1785,7 @@ html{background:var(--bg)}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 /* ---------- Interactive layer (Dec 2026): search, motion, touch feedback ---------- */
-/* Smooth page-to-page transitions where the browser supports them. */
-@view-transition{navigation:auto}
+/* Smooth page-to-page transitions where the browser supports them (turned on above, off for reduced motion). */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 .appnav{view-transition-name:appnav}
 

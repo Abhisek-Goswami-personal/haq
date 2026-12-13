@@ -66,6 +66,8 @@ function miniBar() {
 
 // No page transition while a sheet or dialog is open (browsers refuse it then).
 addEventListener("pageswap", (e) => { if (document.querySelector("dialog[open]")) e.viewTransition?.skipTransition(); });
+// A link that jumps to a section (#step1, #map) scrolls while the page loads, which would cancel the animation with an error.
+addEventListener("pagereveal", (e) => { if (location.hash) e.viewTransition?.skipTransition(); });
 
 build();
 hydrateIcons();
