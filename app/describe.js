@@ -31,7 +31,9 @@ export function readPerson(text) {
   const out = {};
   if (!s.trim()) return out;
   const age = s.match(/\b(?:i am|i'm|im|i’m)\s+(?:a\s+)?(\d{1,3})\b(?!\s*(?:%|years? of|yrs? of|kg|km|rs|₹))/) || s.match(/(?<!\b(?:for|since|past|last|from)\s)\b(\d{1,3})\s*-?\s*(?:years?|yrs?)\b(?![\s-]*(?:of\b|experience|ago|back|now))/) || s.match(/(?<!\bfor\s)\b(\d{1,3})\s*(?:y\/o|yo|saal|sal)\b/) || s.match(/(\d{1,3})\s*(?:वर्ष|साल)(?!\s*से)|(\d{1,3})\s*বছর বয়স|(\d{1,3}) (?:años|ans)(?![\p{L}])|(\d{1,3}) jahre alt|tengo (\d{1,3}) años|j'ai (\d{1,3}) ans|bin (\d{1,3}) jahre/u) || s.match(/\b(?:age|aged|umar|उम्र|বয়স)\s*(?:is|:)?\s*(\d{1,3})/);
-  const ageN = age && +age.slice(1).find(Boolean);
+  // "my mother is 70", "father, 68 years": the number belongs to someone else, so it is not the person's own age.
+  const other = !!age && (/\b(?:mother|mom|mum|father|dad|wife|husband|son|daughter|brother|sister|grand\w+|uncle|aunt|friend|neighbou?r|parents?|maa|mummy|papa|pita|bhai|behen)\b[^.!?\n]{0,40}$/iu.test(s.slice(0, age.index)) || /(?:दादा|दादी|माँ|मां|पिता|पापा|मम्मी|पत्नी|पति|बेटा|बेटी|भाई|बहन)[^.!?\n]{0,40}$/u.test(s.slice(0, age.index)));
+  const ageN = !other && age && +age.slice(1).find(Boolean);
   if (ageN > 0 && ageN < 120) out.age = ageN;
   for (const [id, words] of SEX) if (has(s, words)) { out.sex = id; break; }
   for (const [id, words] of WORK) if (has(s, words)) { out.work = id; break; }
