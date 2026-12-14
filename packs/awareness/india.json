@@ -955,8 +955,8 @@
     {
       "id": "ecom-month",
       "law": "Consumer Protection (E-Commerce) Rules 2020, Rule 4(5)",
-      "source": "https://consumerhelpline.gov.in/",
-      "checked_on": "2026-12-05",
+      "source": "https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf",
+      "checked_on": "2026-12-14",
       "recheck_by": "2027-06-03",
       "en": {
         "title": "Shopping and delivery apps: one month to resolve",
@@ -1090,7 +1090,7 @@
       "id": "bank-3days",
       "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
       "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
-      "checked_on": "2026-12-08",
+      "checked_on": "2026-12-14",
       "recheck_by": "2026-12-31",
       "en": {
         "title": "Fraud that wasn't your fault? Tell your bank within 3 days",
@@ -1158,7 +1158,7 @@
       "id": "bank-10days",
       "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
       "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
-      "checked_on": "2026-12-08",
+      "checked_on": "2026-12-14",
       "recheck_by": "2026-12-31",
       "en": {
         "title": "Banks must credit disputed fraud money within 10 days",
@@ -2368,6 +2368,7 @@
   ],
   "watch": [
     "https://consumerhelpline.gov.in/",
+    "https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf",
     "https://cybercrime.gov.in/",
     "https://dopt.gov.in/rtigov/webactrti.htm",
     "https://eparlib.sansad.in/bitstream/123456789/3019393/1/AU1053_iVvXp2.pdf",

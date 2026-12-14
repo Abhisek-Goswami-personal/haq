@@ -190,7 +190,7 @@
         "first": "Call the e-Shram helpdesk (daily, 9 am to 6 pm), or raise a grievance on the e-Shram grievance portal.",
         "portal": "https://gms.eshram.gov.in/",
         "phone": "14434",
-        "source": "https://eshram.gov.in/grievance"
+        "source": "https://eshram.gov.in/helpdesk"
       },
       "aliases": [
         "ई-श्रम",
@@ -599,10 +599,10 @@
       ],
       "grievance": {
         "first": "Call or email the NSP helpdesk (8 am to 8 pm). For verification or payment problems, write to the grievance officer of the ministry that runs your scholarship.",
-        "portal": "https://scholarships.gov.in/public/Officers",
+        "portal": "https://nsp.gov.in/grievanceregistration/",
         "phone": "01206619540",
         "email": "helpdesk@nsp.gov.in",
-        "source": "https://scholarships.gov.in/terms-conditions"
+        "source": "https://scholarships.gov.in/nsphelpdesk"
       },
       "aliases": [
         "राष्ट्रीय छात्रवृत्ति पोर्टल",
@@ -795,7 +795,7 @@
     "https://exlink.pmkisan.gov.in/index.aspx",
     "https://pmkisan.gov.in/Grievance.aspx",
     "https://scholarships.gov.in/",
-    "https://scholarships.gov.in/terms-conditions",
+    "https://scholarships.gov.in/nsphelpdesk",
     "https://devmosje.negd.in/?p=28486",
     "https://www.myscheme.gov.in/schemes/smile-scholarship",
     "https://pgportal.gov.in/Home/",
