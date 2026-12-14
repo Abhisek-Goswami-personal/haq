@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Sources: the e-Shram helpline now points to its helpdesk page; the NSP scholarship helpdesk and grievance links point to the NSP helpdesk and grievance registration pages; the RBI fraud timelines were re-verified; and the e-commerce fact cites the Consumer Protection (E-Commerce) Rules text itself.
 - Fixed: a phone set to Marathi, Tamil, Telugu, Kannada, Malayalam or Urdu now gets the first-visit offer to read Haq in that language, in that language. Before, it showed an English box. The docs now list all 12 languages.
 - Compliance: the breach report asks where your business is registered only once, in its own card. The separate country card shows in the notice check and the map, or when you tap Change. Old links such as compliance.html#reg still open it.
 - Fixed: tapping a Compliance tile, or a link such as compliance.html#clock or #map, no longer hides the card's heading under the title bar.
