@@ -11,8 +11,8 @@ const has = (text, words) => words.find((w) => (w instanceof RegExp ? w.test(tex
 // ---------- Schemes: a person ----------
 const SEX = [
   ["transgender", [/\btrans(gender)?\b/, "kinnar", "hijra", "किन्नर", "ट्रांसजेंडर", "ট্রান্সজেন্ডার", "transgénero", "transgenre"]],
-  ["woman", [/\b(woman|women|female|lady|girl|mother|wife|widow|mahila|aurat)\b/, "महिला", "औरत", "माँ", "मेरी माँ", "मैं एक लड़की", "মহিলা", "মেয়ে", /\b(mujer|femme|frau)\b/]],
-  ["man", [/\b(man|male|father|husband|aadmi|purush)\b/, "पुरुष", "आदमी", "পুরুষ", /\b(hombre|homme|mann)\b/]],
+  ["woman", [/\b(woman|women|female|lady|girl|widow|mahila|aurat)\b|(?<!\b(?:my|our|his|her|their|your)\s)\b(?:mother|wife)\b/, "महिला", "औरत", "माँ", "मेरी माँ", "मैं एक लड़की", "মহিলা", "মেয়ে", /\b(mujer|femme|frau)\b/]],
+  ["man", [/\b(man|male|aadmi|purush)\b|(?<!\b(?:my|our|his|her|their|your)\s)\b(?:father|husband)\b/, "पुरुष", "आदमी", "পুরুষ", /\b(hombre|homme|mann)\b/]],
 ];
 const WORK = [
   ["none", [/\b(unemployed|jobless|looking for (a )?(job|work)|job seeker|berozgar)\b/, "बेरोज़गार", "बेरोजगार", "नौकरी नहीं", "চাকরি নেই", "বেকার", "desemplead", "chômeur", "arbeitslos"]],
