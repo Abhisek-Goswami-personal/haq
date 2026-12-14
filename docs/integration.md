@@ -165,6 +165,7 @@ isFuture("2099-12-10T19:40", "Asia/Kolkata");   // true: that time hasn't come y
 
 // Describe in a sentence
 readPerson("I'm a 45-year-old farmer with a bank account");   // { age: 45, work: "farmer", bank: true }
+readPerson("my neighbour is 70 and a farmer");               // { work: "farmer" }: a number after "mother", "neighbour", "friend" and similar words is not the person's own age (English and Hindi)
 readBusiness("Fintech app in India with users in the EU");    // { industry: ["finance", "tech"], home: ["in"], clients: ["eu"] }
 ```
 
