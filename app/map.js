@@ -154,7 +154,7 @@ function initReg() {
     if (e.target.closest("#reg-back")) { sample = null; open = !countries().length; regRender(); regApplied(false); }
   });
   $("m-clock-for").addEventListener("click", (e) => { const q = e.target.closest("[data-quick]"); if (!q) return; sample = null; open = false; setReg([q.dataset.quick]); $("m-now").focus({ preventScroll: true }); });
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-reg]")) { e.preventDefault(); open = true; regRender(); $("reg").scrollIntoView({ block: "start" }); $("reg-sel").focus(); } });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-reg]")) { e.preventDefault(); open = true; document.querySelector("main").classList.add("reg-open"); regRender(); $("reg").scrollIntoView({ block: "start" }); $("reg-sel").focus(); } });
   regRender();
   regApplied(true);
 }
@@ -276,8 +276,9 @@ function setView(v, scroll) {
   if (scroll) { const top = { breach: "clock", notice: "step1", map: "map" }[v]; $(top)?.scrollIntoView({ block: "start" }); }
 }
 function views() {
-  const fromHash = () => VIEW[location.hash.slice(1).split("&")[0]];
+  const fromHash = () => { const h = location.hash.slice(1).split("&")[0]; if (h === "reg") document.querySelector("main").classList.add("reg-open"); return VIEW[h]; };
   const first = fromHash(); setView(first || "breach", !!first); // a link like compliance.html#step1 opens that view and scrolls to it
+  if (location.hash === "#reg") $("reg").scrollIntoView({ block: "start" }); // #reg was hidden in the breach view until now
   $("views")?.addEventListener("click", (e) => {
     const a = e.target.closest("[data-view]"); if (!a) return;
     e.preventDefault(); setView(a.dataset.view, true);
