@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: in "Describe yourself" on Schemes, a relation word about someone else ("my mother is 70", "my wife", "our father") no longer sets your own sex. "I am a mother" and "I am a father" still do. English only; the Hindi words are unchanged and need a native check.
 - Fixed: the Scam red strip no longer shows India's helplines for another country; the language chip is no longer cut off on small phones; a number about someone else ("my mother is 70") is no longer read as your age in Schemes; jumping to a section no longer logs a page-transition error.
 - Fixed: a pending app update no longer reloads the page while a Report or Schemes result is on screen (for example after tapping a call link), so the result is not lost. It already held back for Scam.
 - Fixed: after "Show my route" or a jump to step 1, the heading is no longer hidden under the red help strip and title bar, in any language or screen size.

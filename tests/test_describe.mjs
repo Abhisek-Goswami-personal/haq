@@ -12,6 +12,9 @@ assert.equal(readPerson("delivery driver earning Rs 18,000 a month").income, 180
 assert.equal(readPerson("I am a man").sex, "man");
 assert.equal(readPerson("woman").sex, "woman", "'woman' must not read as 'man'");
 assert.equal(readPerson("transgender student, 19 years").sex, "transgender");
+// A relation word about someone else ("my mother", "our father") says nothing about the person's own sex; "I am a mother" still does.
+for (const t of ["my mother is 70", "my wife is 60 years", "my husband, 62 years, farmer", "our father is 70"]) assert.equal(readPerson(t).sex, undefined, t);
+assert.equal(readPerson("I am a mother of two").sex, "woman"); assert.equal(readPerson("I am a father").sex, "man");
 assert.deepEqual(readPerson(""), {});
 assert.equal(readPerson("retired, 72 years old").work, "retired");
 
