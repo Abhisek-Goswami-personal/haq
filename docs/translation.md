@@ -6,9 +6,9 @@ order: 5
 
 Haq works in two layers.
 
-**Built in, offline.** Every page comes in English, Hindi (हिन्दी), Bengali (বাংলা), Spanish (Español), French (Français) and German (Deutsch), including Home's "Did you know?" facts, the demo, the privacy check's rules and fix tips, the Community page and screen-reader labels: the labels and buttons, and also the text the rule packs draw, such as the Report routes, platform rules, law titles and notes, scheme details, documents, how to apply and grievance routes. Names, phone numbers and web addresses stay as they are, and what you type is never changed. Pick a language with the switch at the top of any page: the EN · हि · বা · ES · FR · DE buttons on a computer, or the language menu on a phone. Nothing is sent anywhere, and the choice is remembered on that device. Each page downloads only the language you pick, so it opens faster on a phone; after your first visit every language is saved on the device and works offline.
+**Built in, offline.** Every page comes in 12 languages: English, Hindi (हिन्दी), Bengali (বাংলা), Marathi (मराठी), Tamil (தமிழ்), Telugu (తెలుగు), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), Urdu (اردو), Spanish (Español), French (Français) and German (Deutsch), including Home's "Did you know?" facts, the demo, the privacy check's rules and fix tips, the Community page and screen-reader labels: the labels and buttons, and also the text the rule packs draw, such as the Report routes, platform rules, law titles and notes, scheme details, documents, how to apply and grievance routes. Names, phone numbers and web addresses stay as they are, and what you type is never changed. Pick a language from the language menu at the top of any page. Nothing is sent anywhere, and the choice is remembered on that device. Each page downloads only the language you pick, so it opens faster on a phone; after your first visit every language is saved on the device and works offline.
 
-**Machine translation, optional.** For another language, or to check a page with a second translation (see *Reading Haq in any other language* below for the easier option, your browser's own Translate), press **Translate the whole page** (it appears once you pick Hindi or Bengali; the server is set under the ⚙ settings button). Haq sends the page's text to a [LibreTranslate](https://libretranslate.com/) server and shows the result.
+**Machine translation, optional.** For another language, or to check a page with a second translation (see *Reading Haq in any other language* below for the easier option, your browser's own Translate), press **Translate the whole page** (it appears once you pick a language other than English; the server is set under the ⚙ settings button). Haq sends the page's text to a [LibreTranslate](https://libretranslate.com/) server and shows the result.
 
 ## What is and isn't sent
 
@@ -43,8 +43,8 @@ Whichever way is used, the English text is the reference: if something matters, 
 
 ## How the built-in translation works
 
-- Fixed page text uses `data-i18n` keys: Hindi and Bengali in `app/i18n.js`; Spanish, French and German in `app/i18n-es.js`, `app/i18n-fr.js` and `app/i18n-de.js` (`strings`).
-- Text that scripts draw is looked up by its English wording in `app/i18n-text.js` for Hindi and Bengali, the `text` block of `app/i18n-es.js`, `-fr.js` and `-de.js`, and each pack's `i18n` block (schemes, compliance map). Daily facts carry each language in the pack itself. A small observer swaps any text that matches, including text that appears later, and puts the English back when English is chosen. Typed text, `textarea`, `pre` and the printable FIR are never touched.
+- Fixed page text uses `data-i18n` keys: Hindi and Bengali in `app/i18n-text.js` (`STRINGS`); every other language in its own file, such as `app/i18n-mr.js` or `app/i18n-de.js` (`strings`).
+- Text that scripts draw is looked up by its English wording in `app/i18n-text.js` for Hindi and Bengali, the `text` block of each other language's `app/i18n-xx.js` file, and each pack's `i18n` block (schemes, compliance map). Daily facts carry each language in the pack itself. A small observer swaps any text that matches, including text that appears later, and puts the English back when English is chosen. Typed text, `textarea`, `pre` and the printable FIR are never touched.
 - The FIR information PDF is for Indian police, so it stays in English for Spanish, French and German. For Hindi and Bengali it is bilingual: every item label is in English with the chosen language beside it, the request to the officer is in English with a translation, and the rights and digital FIR steps are in the chosen language.
 
 ## Tone
@@ -53,7 +53,7 @@ Haq speaks to one person, plainly. Spanish uses **tú**, German **du** (as Apple
 
 ## Offering the browser's language
 
-Browsers' own "Translate this page?" prompts are often turned off or blocked. So the first time someone opens Haq, it reads the browser's preferred languages on the device (`navigator.languages`) and, if the first one is Hindi, Bengali, Spanish, French or German, shows a small box at the top of the page in that language: "¿Leer Haq en español?" with Yes and No. For any other non-English language it offers the **i** help instead. The box goes away for good once the person picks a language or says no (`haq.langOffer` in local storage). Nothing is sent.
+Browsers' own "Translate this page?" prompts are often turned off or blocked. So the first time someone opens Haq, it reads the browser's preferred languages on the device (`navigator.languages`) and, if the first one is one of Haq's 11 built-in languages other than English, shows a small box at the top of the page in that language: "¿Leer Haq en español?" with Yes and No. For any other non-English language it offers the **i** help instead. The box goes away for good once the person picks a language or says no (`haq.langOffer` in local storage). Nothing is sent.
 
 ## Typing in any language
 

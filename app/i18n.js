@@ -2,7 +2,7 @@ import { icon } from "./icons.js";
 
 // Haq languages.
 //
-// 1. Built in, offline: the app's own labels in English, Hindi, Bengali, Spanish,
+// 1. Built in, offline: the app's own labels in English, Hindi, Bengali,
 //    Marathi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French and German
 //    (elements marked data-i18n, and text looked up by its English in i18n-text.js
 //    and i18n-xx.js). Nothing is sent anywhere.
@@ -358,7 +358,7 @@ function langBar() {
 // An offer to switch language, shown inside the page (browsers' own translate
 // prompts are often turned off or blocked). It appears once, until the person
 // picks a language or says no, and only when the browser's language is not English.
-// Hindi, Bengali, Spanish, French and German switch at once; for any other
+// The 11 built-in languages switch at once; for any other
 // language it points to the "i" help on reading Haq in your language.
 const OFFER = {
   hi: ["हक़ को हिन्दी में पढ़ें?", "हाँ, हिन्दी में", "नहीं, धन्यवाद"],
@@ -366,6 +366,12 @@ const OFFER = {
   es: ["¿Leer Haq en español?", "Sí, en español", "No, gracias"],
   fr: ["Lire Haq en français ?", "Oui, en français", "Non, merci"],
   de: ["Haq auf Deutsch lesen?", "Ja, auf Deutsch", "Nein, danke"],
+  mr: ["Haq मराठीत वाचायचे?", "हो, मराठीत", "नको, धन्यवाद"],
+  ta: ["Haq-ஐ தமிழில் படிக்கவா?", "ஆம், தமிழில்", "வேண்டாம், நன்றி"],
+  te: ["Haq ను తెలుగులో చదవాలా?", "అవును, తెలుగులో", "వద్దు, ధన్యవాదాలు"],
+  kn: ["Haq ಅನ್ನು ಕನ್ನಡದಲ್ಲಿ ಓದುವಿರಾ?", "ಹೌದು, ಕನ್ನಡದಲ್ಲಿ", "ಬೇಡ, ಧನ್ಯವಾದ"],
+  ml: ["Haq മലയാളത്തിൽ വായിക്കണോ?", "അതെ, മലയാളത്തിൽ", "വേണ്ട, നന്ദി"],
+  ur: ["Haq کو اردو میں پڑھیں؟", "ہاں، اردو میں", "نہیں، شکریہ"],
   other: ["Want Haq in another language?", "Show me how", "No, thanks"],
 };
 export function offerFor(langs = [], chosen = null, said = null) {
@@ -385,7 +391,7 @@ function langOffer() {
   box.className = "lang-offer notranslate";
   box.setAttribute("role", "region");
   box.setAttribute("aria-label", ask);
-  if (which !== "other") box.lang = which;
+  if (which !== "other") { box.lang = which; box.dir = which === "ur" ? "rtl" : "ltr"; }
   box.innerHTML = `<p>${ask}</p><div class="row"><button type="button" class="btn primary small" data-yes>${yes}</button><button type="button" class="btn ghost small" data-no>${no}</button></div>`;
   const shut = () => box.remove();
   box.querySelector("[data-no]").addEventListener("click", () => { store.set("langOffer", "no"); shut(); });

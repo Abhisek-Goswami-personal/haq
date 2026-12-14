@@ -70,5 +70,8 @@ for (const [lang, d] of Object.entries(text)) {
     check(entry.includes(` ${lang}: "<`), `report.js: no ${lang} placeholder for ${ph}`);
   }
 }
+// A browser set to any built-in language gets the in-page offer in that language, not the English "other" box.
+const { offerFor } = await import("../app/i18n.js");
+for (const lang of Object.keys(labels)) check(offerFor([`${lang}-IN`]) === lang, `offerFor: ${lang} browsers get "${offerFor([lang])}"`);
 assert.equal(failures, 0, `${failures} translation problem(s)`);
 console.log(`i18n ok: ${ref.length} labels and ${refText.length} texts in ${Object.keys(text).length} languages`);
