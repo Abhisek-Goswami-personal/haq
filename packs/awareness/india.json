@@ -1090,7 +1090,7 @@
       "id": "bank-3days",
       "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
       "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
-      "checked_on": "2026-12-08",
+      "checked_on": "2026-12-14",
       "recheck_by": "2026-12-31",
       "en": {
         "title": "Fraud that wasn't your fault? Tell your bank within 3 days",
@@ -1158,7 +1158,7 @@
       "id": "bank-10days",
       "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
       "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
-      "checked_on": "2026-12-08",
+      "checked_on": "2026-12-14",
       "recheck_by": "2026-12-31",
       "en": {
         "title": "Banks must credit disputed fraud money within 10 days",
