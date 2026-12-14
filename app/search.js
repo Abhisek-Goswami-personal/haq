@@ -859,9 +859,9 @@ function entry(e) {
   return { ...e, shown, shownSub: e.sub ? tr(e.sub) : "", hay: fold([e.pre, e.title, shown, e.sub, e.sub && tr(e.sub), e.kw].filter(Boolean).join(" ")), head: fold(`${e.pre || ""} ${e.title} ${shown}`) };
 }
 
-// Hindi words for the sample cases, so "उबर ड्राइवर ने गाली दी" finds the Uber case.
+// Hindi (and a few Bengali) words for the sample cases, so "उबर ड्राइवर ने गाली दी" finds the Uber case.
 const CASE_HI = {
-  "zepto-partner": "ज़ेप्टो जेप्टो डिलीवरी थप्पड़ मारा", "urbancompany-pro": "अर्बन कंपनी ब्यूटीशियन परेशान", "uber-driver": "उबर ऊबर ड्राइवर गाली माँ कैब टैक्सी cab taxi",
+  "zepto-partner": "ज़ेप्टो जेप्टो डिलीवरी थप्पड़ मारा", "urbancompany-pro": "अर्बन कंपनी ब्यूटीशियन परेशान", "uber-driver": "उबर ऊबर ड्राइवर गाली माँ कैब टैक्सी cab taxi উবার ক্যাব ট্যাক্সি চালক",
   "instagram-teen": "इंस्टाग्राम इंस्टा परेशान बच्चा नाबालिग", "street-assault": "सड़क मारपीट झगड़ा चोट", "trans-workplace": "ट्रांसजेंडर किन्नर दफ़्तर गाली",
   "zomato-delivery": "ज़ोमैटो जोमैटो डिलीवरी धमकी", "linkedin-recruiter": "लिंक्डइन अश्लील मैसेज", "facebook-fake-profile": "फेसबुक नकली प्रोफ़ाइल झूठ बदनामी",
   "morphed-images": "मॉर्फ फोटो तस्वीरें", "school-bullying": "स्कूल बच्चा मारा परेशान", "man-workplace": "दफ़्तर यौन उत्पीड़न सहकर्मी",
@@ -897,7 +897,7 @@ const STOP = new Set("i me my mine we us our you your he she it they them the a 
 function search(q) {
   const all = fold(q).split(/[\s,.;:!?()/]+/).filter(Boolean);
   // "harassed", "cheating", "payments" also find "harassment", "cheat", "payment".
-  const words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => (w.length > 5 ? w.replace(/(ment|ing|ed|es|s)$/, "") : w));
+  const words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => { const s = w.replace(/(ment|ing|ed|es|s)$/, ""); return s.length >= 5 ? s : w; }); // "united" stays whole
   if (!words.length) return [];
   // Most words must match; with two or more, one may miss ("shouting" finds verbal abuse even if "driver" isn't there).
   const misses = words.length >= 2 ? Math.max(1, Math.floor(words.length * 0.4)) : 0;
