@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compliance: the breach report asks where your business is registered only once, in its own card. The separate country card shows in the notice check and the map, or when you tap Change. Old links such as compliance.html#reg still open it.
+- Fixed: tapping a Compliance tile, or a link such as compliance.html#clock or #map, no longer hides the card's heading under the title bar.
 - Fixed: the Scam red strip no longer shows India's helplines for another country; the language chip is no longer cut off on small phones; a number about someone else ("my mother is 70") is no longer read as your age in Schemes; jumping to a section no longer logs a page-transition error.
 - Fixed: a pending app update no longer reloads the page while a Report or Schemes result is on screen (for example after tapping a call link), so the result is not lost. It already held back for Scam.
 - Fixed: after "Show my route" or a jump to step 1, the heading is no longer hidden under the red help strip and title bar, in any language or screen size.
