@@ -861,7 +861,7 @@ function entry(e) {
 
 // Hindi words for the sample cases, so "उबर ड्राइवर ने गाली दी" finds the Uber case.
 const CASE_HI = {
-  "zepto-partner": "ज़ेप्टो जेप्टो डिलीवरी थप्पड़ मारा", "urbancompany-pro": "अर्बन कंपनी ब्यूटीशियन परेशान", "uber-driver": "उबर ऊबर ड्राइवर गाली माँ",
+  "zepto-partner": "ज़ेप्टो जेप्टो डिलीवरी थप्पड़ मारा", "urbancompany-pro": "अर्बन कंपनी ब्यूटीशियन परेशान", "uber-driver": "उबर ऊबर ड्राइवर गाली माँ कैब टैक्सी cab taxi",
   "instagram-teen": "इंस्टाग्राम इंस्टा परेशान बच्चा नाबालिग", "street-assault": "सड़क मारपीट झगड़ा चोट", "trans-workplace": "ट्रांसजेंडर किन्नर दफ़्तर गाली",
   "zomato-delivery": "ज़ोमैटो जोमैटो डिलीवरी धमकी", "linkedin-recruiter": "लिंक्डइन अश्लील मैसेज", "facebook-fake-profile": "फेसबुक नकली प्रोफ़ाइल झूठ बदनामी",
   "morphed-images": "मॉर्फ फोटो तस्वीरें", "school-bullying": "स्कूल बच्चा मारा परेशान", "man-workplace": "दफ़्तर यौन उत्पीड़न सहकर्मी",
@@ -896,7 +896,8 @@ const STOP = new Set("i me my mine we us our you your he she it they them the a 
 
 function search(q) {
   const all = fold(q).split(/[\s,.;:!?()/]+/).filter(Boolean);
-  const words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w)));
+  // "harassed", "cheating", "payments" also find "harassment", "cheat", "payment".
+  const words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => (w.length > 5 ? w.replace(/(ment|ing|ed|es|s)$/, "") : w));
   if (!words.length) return [];
   // Most words must match; with two or more, one may miss ("shouting" finds verbal abuse even if "driver" isn't there).
   const misses = words.length >= 2 ? Math.max(1, Math.floor(words.length * 0.4)) : 0;
@@ -966,8 +967,10 @@ function draw() {
     return;
   }
   const hits = search(q);
-  if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or open Report."))}</p>` + askRow(true); live.textContent = tr("Nothing found. Try another word, or open Report."); return; }
-  out.innerHTML = GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
+  // Nothing to do, no scheme or business result (a sample case is not the person's own case): Report is one tap away.
+  const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty"><a class="btn primary small" href="report.html">${icon("shield")}<span>${esc(tr("Open in Report"))}</span></a></p>`;
+  if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or open Report."))}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or open Report."); return; }
+  out.innerHTML = toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
 }
 
