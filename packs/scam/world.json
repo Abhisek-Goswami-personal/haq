@@ -34,6 +34,7 @@
     "online_then_station": "Start online, then sign it at a police station within the time limit it gives you.",
     "confirm_online": "It counts only after you confirm it on the official site.",
     "advice_only": "Free advice line. It does not take official reports.",
+    "free_help_24_7": "Free official help for victims, day and night. It guides you to the right way to report.",
     "scamshield_1799": "24/7 helpline to check a scam and reach your bank. It cannot file a police report for you.",
     "hotline_24_7": "24/7 government hotline for scams.",
     "only_official_site": "Use only this official site. Fake copies exist.",
@@ -1058,6 +1059,12 @@
       "routes": [
         {
           "kind": "online",
+          "label": "17Cyber (aide aux victimes, 24 h/24)",
+          "url": "https://17cyber.gouv.fr/",
+          "note": "free_help_24_7"
+        },
+        {
+          "kind": "online",
           "label": "THESEE (plainte en ligne pour arnaques sur internet)",
           "url": "https://www.masecurite.interieur.gouv.fr/fr/demarches-en-ligne/plainte-en-ligne-arnaques-internet-thesee",
           "note": "needs_login"
@@ -1069,6 +1076,7 @@
         }
       ],
       "sources": [
+        "https://www.info.gouv.fr/actualite/17cyber-gouv-fr-le-guichet-unique-pour-les-victimes-de-cybermalveillance",
         "https://www.service-public.gouv.fr/particuliers/vosdroits/F47157",
         "https://justice.gouv.fr/sites/default/files/migrations/portail/bo/2022/20220331/INTC2209461C.pdf",
         "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418192",
@@ -2390,7 +2398,8 @@
     "https://reportfraud.ftc.gov/",
     "https://cybercrime.gov.in/",
     "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/",
-    "https://www.malaysia.gov.my/en/topics/nsrc-997-hotline"
+    "https://www.malaysia.gov.my/en/topics/nsrc-997-hotline",
+    "https://17cyber.gouv.fr/"
   ],
   "examples": [
     {

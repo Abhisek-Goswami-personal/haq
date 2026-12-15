@@ -1606,6 +1606,7 @@ export default {
   "Start online, then sign it at a police station within the time limit it gives you.": "ஆன்லைனில் தொடங்குங்கள், பிறகு அது தரும் கால வரம்புக்குள் ஒரு காவல் நிலையத்தில் அதில் கையெழுத்திடுங்கள்.",
   "It counts only after you confirm it on the official site.": "அதிகாரப்பூர்வ தளத்தில் நீங்கள் உறுதிப்படுத்திய பிறகுதான் அது கணக்கில் எடுக்கப்படும்.",
   "Free advice line. It does not take official reports.": "இலவச ஆலோசனை எண். இது அதிகாரப்பூர்வ புகார்களை ஏற்பதில்லை.",
+  "Free official help for victims, day and night. It guides you to the right way to report.": "பாதிக்கப்பட்டவர்களுக்கு இலவச அரசு உதவி, இரவும் பகலும். புகார் செய்யும் சரியான வழியைக் காட்டுகிறது.",
   "24/7 helpline to check a scam and reach your bank. It cannot file a police report for you.": "மோசடியைச் சரிபார்க்கவும் உங்கள் வங்கியைத் தொடர்புகொள்ளவும் 24/7 உதவி எண். இது உங்களுக்காகக் காவல்துறைப் புகாரைப் பதிவு செய்ய முடியாது.",
   "24/7 government hotline for scams.": "மோசடிகளுக்கான 24/7 அரசு ஹாட்லைன்.",
   "Use only this official site. Fake copies exist.": "இந்த அதிகாரப்பூர்வ தளத்தை மட்டுமே பயன்படுத்துங்கள். போலி நகல்கள் உள்ளன.",

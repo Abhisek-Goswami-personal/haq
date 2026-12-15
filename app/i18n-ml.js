@@ -1606,6 +1606,7 @@ export default {
   "Start online, then sign it at a police station within the time limit it gives you.": "ഓൺലൈനായി തുടങ്ങുക, എന്നിട്ട് അത് നൽകുന്ന സമയപരിധിക്കുള്ളിൽ ഒരു പോലീസ് സ്റ്റേഷനിൽ ഒപ്പിടുക.",
   "It counts only after you confirm it on the official site.": "ഔദ്യോഗിക സൈറ്റിൽ നിങ്ങൾ സ്ഥിരീകരിച്ച ശേഷം മാത്രമേ അത് കണക്കാക്കൂ.",
   "Free advice line. It does not take official reports.": "സൗജന്യ ഉപദേശ ലൈൻ. ഇത് ഔദ്യോഗിക റിപ്പോർട്ടുകൾ സ്വീകരിക്കുന്നില്ല.",
+  "Free official help for victims, day and night. It guides you to the right way to report.": "ഇരകൾക്ക് സൗജന്യ സർക്കാർ സഹായം, രാപ്പകൽ. പരാതി നൽകാനുള്ള ശരിയായ വഴി കാണിച്ചുതരുന്നു.",
   "24/7 helpline to check a scam and reach your bank. It cannot file a police report for you.": "ഒരു തട്ടിപ്പ് പരിശോധിക്കാനും നിങ്ങളുടെ ബാങ്കുമായി ബന്ധപ്പെടാനുമുള്ള 24/7 ഹെൽപ്‌ലൈൻ. ഇതിന് നിങ്ങൾക്കുവേണ്ടി പോലീസ് റിപ്പോർട്ട് ഫയൽ ചെയ്യാൻ കഴിയില്ല.",
   "24/7 government hotline for scams.": "തട്ടിപ്പുകൾക്കുള്ള 24/7 സർക്കാർ ഹോട്ട്‌ലൈൻ.",
   "Use only this official site. Fake copies exist.": "ഈ ഔദ്യോഗിക സൈറ്റ് മാത്രം ഉപയോഗിക്കുക. വ്യാജ പകർപ്പുകൾ നിലവിലുണ്ട്.",

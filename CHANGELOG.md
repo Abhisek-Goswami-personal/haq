@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Search: "I got scammed", "apk" or "installed an app from a link" now find Report a scam; "help for my elderly mother" finds government schemes; French words with an apostrophe are read properly; "payments" finds the 1930 line. A typed word must now start a word, so "man" no longer matches "woman", and a law is listed only when every typed word fits it: "digital arrest" no longer shows a child-protection law. When nothing fits, three choices show (Report, Scam, Schemes) with one main button. The law group is now called "Laws in Haq".
+- Fixed: in "Describe yourself" on Schemes, "my wife is pregnant, I am 30" keeps your age and no longer ticks the maternity answer for you; "I am a widow, 62" reads the age.
+- Scam, France: 17Cyber, the official free 24-hour help for victims, is now the first place to report.
+- Fixed: Play and Pause in "How it works" follow the chosen language.
+- Docs: the two integration examples can be pasted into one file; the translation guide names the current files.
 - Sources: the e-Shram helpline now points to its helpdesk page; the NSP scholarship helpdesk and grievance links point to the NSP helpdesk and grievance registration pages; the RBI fraud timelines were re-verified; and the e-commerce fact cites the Consumer Protection (E-Commerce) Rules text itself.
 - Fixed: a phone set to Marathi, Tamil, Telugu, Kannada, Malayalam or Urdu now gets the first-visit offer to read Haq in that language, in that language. Before, it showed an English box. The docs now list all 12 languages.
 - Compliance: the breach report asks where your business is registered only once, in its own card. The separate country card shows in the notice check and the map, or when you tap Change. Old links such as compliance.html#reg still open it.

@@ -1606,6 +1606,7 @@ export default {
   "Start online, then sign it at a police station within the time limit it gives you.": "آن لائن شروع کریں، پھر جو وقت کی حد دی جائے اس کے اندر پولیس اسٹیشن میں اس پر دستخط کریں۔",
   "It counts only after you confirm it on the official site.": "یہ تبھی گنی جاتی ہے جب آپ سرکاری سائٹ پر اس کی تصدیق کریں۔",
   "Free advice line. It does not take official reports.": "مفت مشورے کی لائن۔ یہ سرکاری رپورٹیں نہیں لیتی۔",
+  "Free official help for victims, day and night. It guides you to the right way to report.": "متاثرین کے لیے مفت سرکاری مدد، دن رات۔ یہ رپورٹ کرنے کا صحیح طریقہ بتاتی ہے۔",
   "24/7 helpline to check a scam and reach your bank. It cannot file a police report for you.": "دھوکہ جانچنے اور اپنے بینک تک پہنچنے کے لیے 24/7 ہیلپ لائن۔ یہ آپ کے لیے پولیس رپورٹ درج نہیں کر سکتی۔",
   "24/7 government hotline for scams.": "دھوکوں کے لیے 24/7 سرکاری ہاٹ لائن۔",
   "Use only this official site. Fake copies exist.": "صرف یہی سرکاری سائٹ استعمال کریں۔ جعلی نقلیں موجود ہیں۔",

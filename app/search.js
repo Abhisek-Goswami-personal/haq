@@ -13,10 +13,10 @@ const ACTIONS = [
   { g: "do", ic: "siren", title: "SOS: call 112 and share where you are", sub: "If you are in danger right now", href: "report.html#sos", kw: "sos danger emergency help unsafe follow following stalker police 112 khatra madad bachao bachaao खतरा मदद बचाओ পুলিশ বিপদ সাহায্য peligro urgence notfall gefahr" },
   { g: "do", ic: "shield", title: "Report abuse or harassment", sub: "Laws that may apply, where to complain, FIR ready", href: "report.html", kw: "report harassment abuse complaint shikayat chhed ched chhedchhad eve teasing molest touch threat bully शिकायत छेड़छाड़ উত্যক্ত অভিযোগ hostigamiento acoso harcèlement belästigung" },
   { g: "do", ic: "doc", title: "File an FIR, Zero FIR or e-FIR", sub: "Ready FIR text, and where to file it online", href: "report.html", kw: "fir zero fir efir e-fir digital fir police station thana complaint online एफआईआर थाना এফআইআর থানা denuncia plainte anzeige" },
-  { g: "do", ic: "call", title: "Money lost in an online fraud: call 1930", sub: "National cyber crime helpline, then cybercrime.gov.in", href: "tel:1930", kw: "fraud scam upi otp paisa paise money bank card debit credit refund dhokha thagi cyber 1930 धोखा ठगी पैसे প্রতারণা টাকা estafa fraude betrug" },
+  { g: "do", ic: "call", title: "Money lost in an online fraud: call 1930", sub: "National cyber crime helpline, then cybercrime.gov.in", href: "tel:1930", kw: "fraud scam scammed scammer upi otp paisa paise money lost stolen payment bank card debit credit refund dhokha thagi cyber 1930 vole argent धोखा ठगी पैसे लूटे প্রতারণা টাকা estafa fraude betrug" },
   { g: "do", ic: "landmark", title: "Bank fraud: the RBI 5-day rule from 1 January 2027", sub: "Guide on the Haq website", href: `${KB}answers/bank-fraud-5-day-rule/`, ext: true, kw: "rbi bank fraud 5 day five days unauthorised transaction zero liability upi card net banking refund बैंक ব্যাংক" },
-  { g: "do", ic: "alert", title: "Report a scam", sub: "What to do first, where to report in your country, a report ready to copy", href: "scam.html", kw: "scam fraud phishing otp upi fake call sms whatsapp crypto investment job romance digital arrest cheated ठगी धोखाधड़ी প্রতারণা estafa arnaque betrug" },
-  { g: "do", ic: "landmark", title: "Find government schemes", sub: "Pension, insurance, free treatment, farmers, maternity, scholarships", href: "benefits.html", kw: "scheme schemes yojana sarkari government benefit pension insurance bima health treatment kisan farmer scholarship maternity योजना सरकारी পেনশন প্রকল্প programa programme" },
+  { g: "do", ic: "alert", title: "Report a scam", sub: "What to do first, where to report in your country, a report ready to copy", href: "scam.html", kw: "scam scammed scammer fraud phishing otp upi fake call sms whatsapp crypto investment job romance digital arrest cheated apk install link hacked loan money lost stolen payment vole argent escroquerie ठगी धोखाधड़ी पैसे लूटे প্রতারণা estafa arnaque betrug" },
+  { g: "do", ic: "landmark", title: "Find government schemes", sub: "Pension, insurance, free treatment, farmers, maternity, scholarships", href: "benefits.html", kw: "scheme schemes yojana sarkari government benefit pension insurance bima health treatment kisan farmer scholarship maternity elderly old age senior citizen widow disabled mother father parent agees personnes retraite योजना सरकारी बुज़ुर्ग बुजुर्ग वृद्ध পেনশন প্রকল্প programa programme" },
   { g: "do", ic: "clock", title: "I've had a data breach: who to tell and by when", sub: "Reporting clock for DPDP, GDPR and more", href: "compliance.html#clock", kw: "breach data breach leak hacked hack ransomware cert-in 72 hours dpdp gdpr notify report clock डेटा लीक ডেটা brecha violation datenpanne" },
   { g: "do", ic: "doc", title: "Check my privacy notice", sub: "Against India's DPDP Act and the GDPR", href: "compliance.html#step1", kw: "privacy notice policy check dpdp gdpr consent website app business प्राइवेसी গোপনীয়তা privacidad confidentialité datenschutz" },
   { g: "do", ic: "globe", title: "Map my compliance", sub: "Laws and standards by industry and region", href: "compliance.html#map", kw: "compliance map laws standards iso 27001 soc 2 nis2 dora ai act pci hipaa industry region business company startup अनुपालन সম্মতি cumplimiento conformité" },
@@ -46,7 +46,7 @@ const GROUPS = [
   ["help", "Helplines"],
   ["apps", "Apps and websites"],
   ["cases", "Sample cases"],
-  ["laws", "Laws that may apply"],
+  ["laws", "Laws in Haq"],
   ["schemes", "Government schemes"],
   ["biz", "For businesses"],
   ["guides", "Guides"],
@@ -99,7 +99,7 @@ const DICT = {
     "Nothing found. Try another word, or open Report.": "कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ, या रिपोर्ट खोलें।",
     "results": "नतीजे", "Opens the Haq website": "Haq की वेबसाइट खुलती है",
     "Do this now": "अभी यह करें", "Helplines": "हेल्पलाइन", "Sample cases": "नमूना मामले", "Apps and websites": "ऐप और वेबसाइट",
-    "Laws that may apply": "लागू हो सकने वाले क़ानून", "Government schemes": "सरकारी योजनाएँ", "For businesses": "व्यवसायों के लिए", "Guides": "गाइड",
+    "Laws in Haq": "हक़ में दिए गए क़ानून", "Government schemes": "सरकारी योजनाएँ", "For businesses": "व्यवसायों के लिए", "Guides": "गाइड",
     "SOS: call 112 and share where you are": "SOS: 112 पर कॉल करें और अपनी जगह बताएँ", "If you are in danger right now": "अगर आप अभी ख़तरे में हैं",
     "Report abuse or harassment": "दुर्व्यवहार या उत्पीड़न की रिपोर्ट करें", "Laws that may apply, where to complain, FIR ready": "लागू हो सकने वाले क़ानून, कहाँ शिकायत करें, FIR तैयार",
     "File an FIR, Zero FIR or e-FIR": "FIR, ज़ीरो FIR या ई-FIR दर्ज करें", "Ready FIR text, and where to file it online": "तैयार FIR का पाठ, और उसे ऑनलाइन कहाँ दर्ज करें",
@@ -152,7 +152,7 @@ const DICT = {
     "Nothing found. Try another word, or open Report.": "কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন, বা রিপোর্ট খুলুন।",
     "results": "ফলাফল", "Opens the Haq website": "Haq-এর ওয়েবসাইট খোলে",
     "Do this now": "এখনই এটা করুন", "Helplines": "হেল্পলাইন", "Sample cases": "নমুনা ঘটনা", "Apps and websites": "অ্যাপ ও ওয়েবসাইট",
-    "Laws that may apply": "যে আইন প্রযোজ্য হতে পারে", "Government schemes": "সরকারি প্রকল্প", "For businesses": "ব্যবসার জন্য", "Guides": "গাইড",
+    "Laws in Haq": "হক-এ থাকা আইন", "Government schemes": "সরকারি প্রকল্প", "For businesses": "ব্যবসার জন্য", "Guides": "গাইড",
     "SOS: call 112 and share where you are": "SOS: 112-এ ফোন করুন আর আপনার জায়গা জানান", "If you are in danger right now": "যদি আপনি এখনই বিপদে থাকেন",
     "Report abuse or harassment": "নির্যাতন বা হয়রানির রিপোর্ট করুন", "Laws that may apply, where to complain, FIR ready": "প্রযোজ্য আইন, কোথায় অভিযোগ করবেন, FIR তৈরি",
     "File an FIR, Zero FIR or e-FIR": "FIR, জিরো FIR বা ই-FIR দায়ের করুন", "Ready FIR text, and where to file it online": "তৈরি FIR-এর লেখা, আর অনলাইনে কোথায় দায়ের করবেন",
@@ -205,7 +205,7 @@ const DICT = {
     "Nothing found. Try another word, or open Report.": "No se encontró nada. Prueba otra palabra o abre Denunciar.",
     "results": "resultados", "Opens the Haq website": "Abre el sitio web de Haq",
     "Do this now": "Haz esto ahora", "Helplines": "Líneas de ayuda", "Sample cases": "Casos de ejemplo", "Apps and websites": "Apps y sitios web",
-    "Laws that may apply": "Leyes que pueden aplicarse", "Government schemes": "Programas del Gobierno", "For businesses": "Para empresas", "Guides": "Guías",
+    "Laws in Haq": "Leyes en Haq", "Government schemes": "Programas del Gobierno", "For businesses": "Para empresas", "Guides": "Guías",
     "SOS: call 112 and share where you are": "SOS: llama al 112 y comparte dónde estás", "If you are in danger right now": "Si estás en peligro ahora mismo",
     "Report abuse or harassment": "Denunciar abuso o acoso", "Laws that may apply, where to complain, FIR ready": "Leyes que pueden aplicarse, dónde denunciar, FIR lista",
     "File an FIR, Zero FIR or e-FIR": "Presentar una FIR, Zero FIR o e-FIR", "Ready FIR text, and where to file it online": "Texto de FIR listo y dónde presentarla en línea",
@@ -258,7 +258,7 @@ const DICT = {
     "Nothing found. Try another word, or open Report.": "Aucun résultat. Essayez un autre mot, ou ouvrez Signaler.",
     "results": "résultats", "Opens the Haq website": "Ouvre le site web de Haq",
     "Do this now": "À faire maintenant", "Helplines": "Lignes d'assistance", "Sample cases": "Cas d'exemple", "Apps and websites": "Apps et sites web",
-    "Laws that may apply": "Lois qui peuvent s'appliquer", "Government schemes": "Programmes du gouvernement", "For businesses": "Pour les entreprises", "Guides": "Guides",
+    "Laws in Haq": "Lois dans Haq", "Government schemes": "Programmes du gouvernement", "For businesses": "Pour les entreprises", "Guides": "Guides",
     "SOS: call 112 and share where you are": "SOS : appelez le 112 et partagez où vous êtes", "If you are in danger right now": "Si vous êtes en danger en ce moment",
     "Report abuse or harassment": "Signaler des violences ou du harcèlement", "Laws that may apply, where to complain, FIR ready": "Lois applicables, où porter plainte, FIR prête",
     "File an FIR, Zero FIR or e-FIR": "Déposer une FIR, Zero FIR ou e-FIR", "Ready FIR text, and where to file it online": "Texte de FIR prêt, et où la déposer en ligne",
@@ -311,7 +311,7 @@ const DICT = {
     "Nothing found. Try another word, or open Report.": "Nichts gefunden. Probier ein anderes Wort oder öffne Melden.",
     "results": "Ergebnisse", "Opens the Haq website": "Öffnet die Haq-Website",
     "Do this now": "Jetzt tun", "Helplines": "Notrufnummern", "Sample cases": "Beispielfälle", "Apps and websites": "Apps und Websites",
-    "Laws that may apply": "Gesetze, die gelten können", "Government schemes": "Staatliche Programme", "For businesses": "Für Unternehmen", "Guides": "Anleitungen",
+    "Laws in Haq": "Gesetze in Haq", "Government schemes": "Staatliche Programme", "For businesses": "Für Unternehmen", "Guides": "Anleitungen",
     "SOS: call 112 and share where you are": "SOS: Ruf 112 an und teil deinen Standort", "If you are in danger right now": "Wenn du gerade in Gefahr bist",
     "Report abuse or harassment": "Missbrauch oder Belästigung melden", "Laws that may apply, where to complain, FIR ready": "Gesetze, die gelten können, wo du dich beschwerst, FIR fertig",
     "File an FIR, Zero FIR or e-FIR": "Eine FIR, Zero FIR oder e-FIR erstatten", "Ready FIR text, and where to file it online": "Fertiger FIR-Text und wo du sie online erstattest",
@@ -372,7 +372,7 @@ const DICT = {
     "Helplines": "हेल्पलाइन",
     "Sample cases": "नमुना प्रकरणे",
     "Apps and websites": "ॲप्स आणि वेबसाइट्स",
-    "Laws that may apply": "लागू होऊ शकणारे कायदे",
+    "Laws in Haq": "हक़ मधील कायदे",
     "Government schemes": "सरकारी योजना",
     "For businesses": "व्यवसायांसाठी",
     "Guides": "मार्गदर्शक",
@@ -458,7 +458,7 @@ const DICT = {
     "Helplines": "ہیلپ لائنز",
     "Sample cases": "نمونہ کیس",
     "Apps and websites": "ایپس اور ویب سائٹس",
-    "Laws that may apply": "لاگو ہو سکنے والے قوانین",
+    "Laws in Haq": "حق میں موجود قوانین",
     "Government schemes": "سرکاری اسکیمیں",
     "For businesses": "کاروباروں کے لیے",
     "Guides": "گائیڈز",
@@ -544,7 +544,7 @@ const DICT = {
     "Helplines": "హెల్ప్‌లైన్‌లు",
     "Sample cases": "నమూనా కేసులు",
     "Apps and websites": "యాప్‌లు, వెబ్‌సైట్‌లు",
-    "Laws that may apply": "వర్తించే చట్టాలు",
+    "Laws in Haq": "హక్‌లోని చట్టాలు",
     "Government schemes": "ప్రభుత్వ పథకాలు",
     "For businesses": "వ్యాపారాల కోసం",
     "Guides": "గైడ్‌లు",
@@ -630,7 +630,7 @@ const DICT = {
     "Helplines": "உதவி எண்கள்",
     "Sample cases": "மாதிரி வழக்குகள்",
     "Apps and websites": "ஆப்கள் மற்றும் இணையதளங்கள்",
-    "Laws that may apply": "பொருந்தக்கூடிய சட்டங்கள்",
+    "Laws in Haq": "ஹக்கில் உள்ள சட்டங்கள்",
     "Government schemes": "அரசுத் திட்டங்கள்",
     "For businesses": "வணிகங்களுக்கு",
     "Guides": "வழிகாட்டிகள்",
@@ -716,7 +716,7 @@ const DICT = {
     "Helplines": "ഹെൽപ്‌ലൈനുകൾ",
     "Sample cases": "സാമ്പിൾ കേസുകൾ",
     "Apps and websites": "ആപ്പുകളും വെബ്സൈറ്റുകളും",
-    "Laws that may apply": "ബാധകമായേക്കാവുന്ന നിയമങ്ങൾ",
+    "Laws in Haq": "ഹഖിലെ നിയമങ്ങൾ",
     "Government schemes": "സർക്കാർ പദ്ധതികൾ",
     "For businesses": "ബിസിനസുകൾക്ക്",
     "Guides": "ഗൈഡുകൾ",
@@ -802,7 +802,7 @@ const DICT = {
     "Helplines": "ಸಹಾಯವಾಣಿಗಳು",
     "Sample cases": "ಮಾದರಿ ಪ್ರಕರಣಗಳು",
     "Apps and websites": "ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ವೆಬ್‌ಸೈಟ್‌ಗಳು",
-    "Laws that may apply": "ಅನ್ವಯವಾಗಬಹುದಾದ ಕಾನೂನುಗಳು",
+    "Laws in Haq": "ಹಕ್‌ನಲ್ಲಿರುವ ಕಾನೂನುಗಳು",
     "Government schemes": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
     "For businesses": "ವ್ಯವಹಾರಗಳಿಗಾಗಿ",
     "Guides": "ಮಾರ್ಗದರ್ಶಿಗಳು",
@@ -856,7 +856,7 @@ const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 
 function entry(e) {
   const shown = (e.pre ? `${e.pre}: ` : "") + tr(e.title);
-  return { ...e, shown, shownSub: e.sub ? tr(e.sub) : "", hay: fold([e.pre, e.title, shown, e.sub, e.sub && tr(e.sub), e.kw].filter(Boolean).join(" ")), head: fold(`${e.pre || ""} ${e.title} ${shown}`) };
+  return { ...e, shown, shownSub: e.sub ? tr(e.sub) : "", hay: fold([e.pre, e.title, shown, e.sub, e.sub && tr(e.sub), e.kw].filter(Boolean).join(" ")).replace(/[^\p{L}\p{M}\p{N}]+/gu, " "), head: fold(`${e.pre || ""} ${e.title} ${shown}`) };
 }
 
 // Hindi (and a few Bengali) words for the sample cases, so "उबर ड्राइवर ने गाली दी" finds the Uber case.
@@ -884,7 +884,7 @@ async function buildIndex() {
     const href = a.pack ? `report.html#app=${encodeURIComponent(a.pack)}` : `report.html#app=other&name=${encodeURIComponent(a.name)}`;
     list.push({ g: "apps", ic: "phone", title: a.name, sub: "Report on this app", href, kw: [...(a.aliases || []), a.kind, a.category].filter(Boolean).join(" ") });
   }
-  for (const l of report?.laws || []) list.push({ g: "laws", ic: "scale", pre: l.ref, title: l.title, sub: "Open in Report", href: "report.html", kw: `${l.old || ""} ${l.when || ""} ${(l.aliases || []).join(" ")}` });
+  for (const l of report?.laws || []) list.push({ g: "laws", ic: "scale", pre: l.ref, title: l.title, sub: "Open in Report", href: "report.html", kw: `section ${l.old || ""} ${(l.aliases || []).join(" ")}` });
   for (const s of ben?.schemes || []) list.push({ g: "schemes", ic: "landmark", title: s.name, sub: s.benefit, href: "benefits.html", kw: `${s.ministry || ""} ${s.id.replace(/-/g, " ")} yojana scheme योजना ${(s.aliases || []).join(" ")}` });
   for (const i of map?.items || []) list.push({ g: "biz", ic: "globe", title: i.name, sub: "Open the compliance map", href: "compliance.html#map", kw: `${i.kind || ""} ${i.what || ""} ${(i.aliases || []).join(" ")} ${Object.values(map.i18n || {}).map((d) => `${d[i.name] || ""} ${d[i.what] || ""}`).join(" ")}` });
   index = list.map(entry);
@@ -894,8 +894,8 @@ async function buildIndex() {
 // Little words people type ("uber driver abused me") that never decide a match.
 const STOP = new Set("i me my mine we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई गया गई আমি আমার আমাকে আমায় এর এবং কি ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
 
-function search(q) {
-  const all = fold(q).split(/[\s,.;:!?()/]+/).filter(Boolean);
+export function search(q) {
+  const all = fold(q).split(/[\s,.;:!?()/'’]+/).filter(Boolean);
   // "harassed", "cheating", "payments" also find "harassment", "cheat", "payment".
   const words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => { const s = w.replace(/(ment|ing|ed|es|s)$/, ""); return s.length >= 5 ? s : w; }); // "united" stays whole
   if (!words.length) return [];
@@ -905,7 +905,7 @@ function search(q) {
   for (const e of index) {
     let s = 0, missed = 0;
     for (const w of words) {
-      if (!e.hay.includes(w)) { if (++missed > misses) { s = -1; break; } continue; }
+      if (!(e.hay.startsWith(w) || e.hay.includes(` ${w}`))) { if (++missed > (e.g === "laws" ? 0 : misses)) { s = -1; break; } continue; }
       s += e.head.startsWith(w) ? 6 : e.head.includes(` ${w}`) ? 4 : e.head.includes(w) ? 2 : 1;
     }
     s -= missed * 0.5;
@@ -968,7 +968,8 @@ function draw() {
   }
   const hits = search(q);
   // Nothing to do, no scheme or business result (a sample case is not the person's own case): Report is one tap away.
-  const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty"><a class="btn primary small" href="report.html">${icon("shield")}<span>${esc(tr("Open in Report"))}</span></a></p>`;
+  const pick = (href, ic, label, main) => `<a class="btn ${main ? "primary" : "ghost"} small" href="${href}">${icon(ic)}<span>${esc(tr(label))}</span></a>`;
+  const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick("report.html", "shield", "Report abuse or harassment", true)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
   if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or open Report."))}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or open Report."); return; }
   out.innerHTML = toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
@@ -984,7 +985,7 @@ function group(g, items) {
 }
 
 function askRow(big) {
-  return `<div class="srch-ask-row${big ? " big" : ""}"><p>${esc(tr(big ? "Do you wish to add it to Haq?" : "Can't find what you need?"))}</p><button type="button" class="btn${big ? " primary" : " ghost"} small" data-ask>${icon("bulb")}<span>${esc(tr("Ask for it to be added"))}</span></button></div>`;
+  return `<div class="srch-ask-row${big ? " big" : ""}"><p>${esc(tr(big ? "Do you wish to add it to Haq?" : "Can't find what you need?"))}</p><button type="button" class="btn ghost small" data-ask>${icon("bulb")}<span>${esc(tr("Ask for it to be added"))}</span></button></div>`;
 }
 
 // "Ask for it to be added": a short sheet. Sending opens a page on the Haq website that
