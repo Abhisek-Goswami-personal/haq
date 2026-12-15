@@ -27,10 +27,13 @@ const rowKey = (r) => `${r.id}-${r.order}`;
 const FUTURE = "That time is in the future. Choose when you found out, or tap Just now.";
 const FUTURE_T = { hi: { [FUTURE]: "यह समय भविष्य का है। वह समय चुनें जब आपको पता चला, या अभी-अभी दबाएँ।" }, bn: { [FUTURE]: "এই সময়টি ভবিষ্যতের। কখন জানতে পেরেছেন সেই সময় বেছে নিন, অথবা এইমাত্র চাপুন।" }, es: { [FUTURE]: "Esa hora está en el futuro. Elige cuándo te enteraste o toca Ahora mismo." }, fr: { [FUTURE]: "Cette heure est dans le futur. Choisissez quand vous l'avez appris, ou touchez À l'instant." }, de: { [FUTURE]: "Diese Zeit liegt in der Zukunft. Wähle, wann du davon erfahren hast, oder tippe auf Gerade eben." }, mr: { [FUTURE]: "ती वेळ भविष्यातील आहे. तुम्हाला कधी कळले ते निवडा, किंवा 'आत्ताच' टॅप करा." }, ur: { [FUTURE]: "یہ وقت مستقبل کا ہے۔ چنیں کہ آپ کو کب پتا چلا، یا ابھی ابھی پر ٹیپ کریں۔" }, te: { [FUTURE]: "ఆ సమయం భవిష్యత్తులో ఉంది. మీకు ఎప్పుడు తెలిసిందో ఎంచుకోండి, లేదా ఇప్పుడే ట్యాప్ చేయండి." }, ta: { [FUTURE]: "அந்த நேரம் எதிர்காலத்தில் உள்ளது. உங்களுக்கு எப்போது தெரிந்தது என்று தேர்ந்தெடுங்கள், அல்லது \"இப்போதுதான்\" என்பதைத் தட்டுங்கள்." }, ml: { [FUTURE]: "ആ സമയം ഭാവിയിലാണ്. നിങ്ങൾ എപ്പോഴാണ് അറിഞ്ഞതെന്ന് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഇപ്പോൾ ടാപ്പ് ചെയ്യുക." }, kn: { [FUTURE]: "ಆ ಸಮಯ ಭವಿಷ್ಯದಲ್ಲಿದೆ. ನಿಮಗೆ ಯಾವಾಗ ತಿಳಿಯಿತು ಎಂದು ಆರಿಸಿ, ಅಥವಾ ಈಗಷ್ಟೇ ಟ್ಯಾಪ್ ಮಾಡಿ." } };
 const localInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
-const when = (d) => d.toLocaleString(document.documentElement.lang || undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const when = (d) => d.toLocaleString(document.documentElement.lang || undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", numberingSystem: "latn", hourCycle: "h23" });
+// Time units and the full stop in each language, so "6 h 20 min" is not left in English.
+const UNIT = { hi: { d: "दिन", h: "घंटे", min: "मिनट", ".": "।" }, bn: { d: "দিন", h: "ঘণ্টা", min: "মিনিট", ".": "।" }, mr: { d: "दिवस", h: "तास", min: "मिनिटे" }, ta: { d: "நாள்", h: "மணி நேரம்", min: "நிமிடம்" }, te: { d: "రోజులు", h: "గంటలు", min: "నిమిషాలు" }, kn: { d: "ದಿನ", h: "ಗಂಟೆ", min: "ನಿಮಿಷ" }, ml: { d: "ദിവസം", h: "മണിക്കൂർ", min: "മിനിറ്റ്" }, ur: { d: "دن", h: "گھنٹے", min: "منٹ", ".": "۔" }, fr: { d: "j" }, de: { d: "T.", h: "Std.", min: "Min." } };
+const unit = (s) => { const u = UNIT[document.documentElement.lang] || {}; return String(s).replace(/(\d+) (d|h|min)(?![a-z])/g, (m, n, k) => `${n} ${u[k] || k}`); };
 function left(ms) {
   const m = Math.round(Math.abs(ms) / 60e3), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
-  const span = d ? `${d} d ${h} h` : h ? `${h} h ${mm} min` : `${mm} min`;
+  const span = unit(d ? `${d} d${h ? ` ${h} h` : ""}` : h ? `${h} h${mm ? ` ${mm} min` : ""}` : `${mm} min`); // a zero part is left out
   return ms >= 0 ? t("{t} left", pack.i18n).replace("{t}", span) : t("Overdue by {t}", pack.i18n).replace("{t}", span);
 }
 const STATUS = { "in-force": "In force", phased: "Coming in stages", proposed: "Proposed, not final" };
@@ -332,7 +335,7 @@ function clock() {
   }
   const shown = clockItems(pack, ind, regionsFor(hm, away));
   const name = (id) => t((pack.regions.find((r) => r.id === id) || { label: id }).label, pack.i18n);
-  $("m-clock-for").innerHTML = `${esc(t("For a company in {home}", pack.i18n).replace("{home}", hm.map(name).join(", ")))}${away.length ? esc(t(", with clients in {list}", pack.i18n).replace("{list}", away.map(name).join(", "))) : ""}${ind.length ? "" : esc(t(", any industry", pack.i18n))}. <a href="#reg" data-reg>${esc(t("Change", pack.i18n))}</a>`;
+  $("m-clock-for").innerHTML = `${esc(t("For a company in {home}", pack.i18n).replace("{home}", hm.map(name).join(", ")))}${away.length ? esc(t(", with clients in {list}", pack.i18n).replace("{list}", away.map(name).join(", "))) : ""}${ind.length ? "" : esc(t(", any industry", pack.i18n))}${(UNIT[document.documentElement.lang] || {})["."] || "."} <a href="#reg" data-reg>${esc(t("Change", pack.i18n))}</a>`;
   if (!v) { box.innerHTML = ""; return; }
   const aware = new Date(v), now = Date.now();
   if (isNaN(aware)) { box.innerHTML = ""; return; }
@@ -356,7 +359,7 @@ function clock() {
     const r = st.first, ms = r.due - now, all = st.rows.every((x) => x.filed);
     const chip = all ? t("Filed", pack.i18n) : r.now ? t("Without delay", pack.i18n) : left(ms);
     return `<li class="ck-row ${tone(st)}">
-      <div class="ck-time"><b>${esc(r.now ? t("Now", pack.i18n) : r.span)}</b><span>${esc(when(r.due))}</span><span class="ck-left">${esc(chip)}</span></div>
+      <div class="ck-time"><b>${esc(r.now ? t("Now", pack.i18n) : unit(r.span))}</b><span>${esc(when(r.due))}</span><span class="ck-left">${esc(chip)}</span></div>
       <div class="ck-body">${st.rows.map((x) => `<div class="ck-item${x.filed ? " is-filed" : ""}"><p class="ck-to"><b>${esc(t(x.to, pack.i18n))}</b>${only(x)}</p><p>${esc(t(x.do, pack.i18n))}</p><p class="small muted">${src(x)}</p>${tick(x)}${draft(x, aware)}</div>`).join("")}</div></li>`;
   };
   const open = timed.filter((r) => !r.notYet && !r.filed);

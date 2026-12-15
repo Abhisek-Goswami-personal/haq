@@ -2060,7 +2060,7 @@ export const TEXT = {
   "a Zero FIR or FIR form to print, or report online and sign within 3 days": "প্রিন্টের জন্য জিরো FIR বা FIR ফর্ম, বা অনলাইনে জানিয়ে ৩ দিনের মধ্যে সই",
   "You read and change everything, then send it yourself": "আপনি সব পড়ে বদলে নেন, তারপর নিজেই পাঠান",
   "An Indian SaaS company with clients in the EU, UK and US": "EU, UK আর US-এ ক্লায়েন্ট থাকা একটি ভারতীয় SaaS কোম্পানি",
-  "Found out 2 hours ago. Add every deadline to your calendar in one tap.": "২ ঘণ্টা আগে জানা গেছে। এক ট্যাপে প্রতিটি সময়সীমা ক্যালেন্ডারে যোগ করুন।",
+  "Found out 2 hours ago. Add every deadline to your calendar in one tap.": "2 ঘণ্টা আগে জানা গেছে। এক ট্যাপে প্রতিটি সময়সীমা ক্যালেন্ডারে যোগ করুন।",
   "and {n} more": "আরও {n}টি",
   "Read the knowledge base": "নলেজ বেস পড়ুন",
   "Where you operate": "আপনি কোথায় কাজ করেন",

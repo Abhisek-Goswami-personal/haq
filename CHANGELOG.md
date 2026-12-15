@@ -25,6 +25,7 @@
 - Faster: "How it works" on the home page loads its six packs only when you scroll near it, so a first visit downloads much less.
 - Fixed: a link such as compliance.html#step1 opens that view and scrolls to it.
 - Fixed: the AI assistant file (llms.txt) says 12 languages, not six.
+- Breach clock: hours, minutes and days follow the language, a zero part is left out, and Bengali uses the same digits throughout.
 
 ## 1.2.1: Twelve languages and a proof bundle (2026-12-11)
 
