@@ -128,20 +128,27 @@ export function textSuggestions(pack, input, text = "") {
   const tokens = tokensFor(input);
   const have = new Set(pack.laws.filter((l) => matches(l.when, tokens)).map((l) => l.ref));
   const found = (w) => {
+    if (w.endsWith("~")) w = w.slice(0, -1);
     const exact = w.endsWith("=");
     const word = fold(exact ? w.slice(0, -1) : w);
     if (!/^[a-z0-9ß '()-]+$/.test(word)) return low.includes(word);
     const re = new RegExp(`(^|[^a-z0-9ß])${word.replace(/[\\^$.*+?()[\]{}|-]/g, "\\$&")}${exact ? "(?![a-z0-9ß])" : ""}`);
-    return re.test(low);
+    // "he did not hit me", "nobody touched me": a word right after a "not" is not an answer ("never stops following" still is).
+    const m = re.exec(low);
+    return !!m && !/(?:^|[^a-z])(?:not|never|nobody|no one|didn't|didnt|doesn't|don't|wasn't|isn't|nahi|nahin)\s+(?!stop)(?:[a-z']+\s+){0,2}$/.test(low.slice(0, m.index + m[1].length));
   };
   // Look at every matched word together (a knife and a slap together point to
   // BNS 118), then credit each new law to the words whose answer it relies on.
+  // A loose word (marked "~", such as "online" or "whatsapp") is not enough by itself: it counts only next to a
+  // firm word about what happened, or when two loose words of the same answer appear ("online order" suggests nothing).
+  const loose = (w) => w.endsWith("~");
+  const firm = pack.text_hints.some((h) => h.facts.join() !== "q:public_place" && h.words.some((w) => !loose(w) && found(w))); // a place name says where, not what happened
   const hits = pack.text_hints
     .filter((h) => !h.facts.every((f) => tokens.has(f)))
     .map((h) => ({ facts: h.facts, words: h.words.filter(found) }))
-    .filter((h) => h.words.length);
+    .filter((h) => h.words.length && (firm || h.words.some((w) => !loose(w)) || h.words.length > 1));
   const all = new Set([...tokens, ...hits.flatMap((h) => h.facts)]);
-  const out = hits.map((h) => ({ facts: h.facts, words: h.words.map((w) => w.replace(/=$/, "").trim()), laws: [] }));
+  const out = hits.map((h) => ({ facts: h.facts, words: h.words.map((w) => w.replace(/[=~]+$/, "").trim()), laws: [] }));
   for (const l of pack.laws) {
     if (have.has(l.ref) || !matches(l.when, all)) continue;
     const pick = (list) => out.find((x) => x.facts.some((f) => (list || []).includes(f) && !tokens.has(f)));

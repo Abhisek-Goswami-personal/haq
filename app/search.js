@@ -967,18 +967,21 @@ function draw() {
     return;
   }
   const hits = search(q);
+  saidLink = `report.html#said=${encodeURIComponent(q.slice(0, 300))}`;
   // Nothing to do, no scheme or business result (a sample case is not the person's own case): Report is one tap away.
+  // The typed words ride along after the # (never sent to a server), so Report can show the laws they point to.
   const pick = (href, ic, label, main) => `<a class="btn ${main ? "primary" : "ghost"} small" href="${href}">${icon(ic)}<span>${esc(tr(label))}</span></a>`;
-  const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick("report.html", "shield", "Report abuse or harassment", true)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
+  const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick(saidLink, "shield", "Report abuse or harassment", true)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
   if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or open Report."))}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or open Report."); return; }
   out.innerHTML = toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
 }
 
+let saidLink = "report.html"; // every plain link to Report carries the typed words
 function group(g, items) {
   if (!items.length) return "";
   const title = GROUPS.find(([id]) => id === g)[1];
-  return `<section class="srch-g"><h3 class="srch-h">${esc(tr(title))}</h3><ul role="list">${items.map((e) => `<li><a class="srch-r" href="${esc(e.href)}"${e.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>
+  return `<section class="srch-g"><h3 class="srch-h">${esc(tr(title))}</h3><ul role="list">${items.map((e) => `<li><a class="srch-r" href="${esc(e.href === "report.html" ? saidLink : e.href)}"${e.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>
     <span class="srch-ri" aria-hidden="true">${icon(e.ic) || icon("next")}</span>
     <span class="srch-rt"><b>${esc(e.shown)}</b>${e.shownSub ? `<small>${esc(e.shownSub)}</small>` : ""}${e.ext ? `<span class="vh"> (${esc(tr("Opens the Haq website"))})</span>` : ""}</span>
     <span class="srch-go" aria-hidden="true">${icon(e.ext ? "external" : "next") || icon("next")}</span></a></li>`).join("")}</ul></section>`;
