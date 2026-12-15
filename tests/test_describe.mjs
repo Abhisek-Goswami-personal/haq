@@ -12,8 +12,10 @@ assert.equal(readPerson("delivery driver earning Rs 18,000 a month").income, 180
 assert.equal(readPerson("I am a man").sex, "man");
 assert.equal(readPerson("woman").sex, "woman", "'woman' must not read as 'man'");
 assert.equal(readPerson("transgender student, 19 years").sex, "transgender");
-// A relation word about someone else ("my mother", "our father") says nothing about the person's own sex; "I am a mother" still does.
-for (const t of ["my mother is 70", "my wife is 60 years", "my husband, 62 years, farmer", "our father is 70"]) assert.equal(readPerson(t).sex, undefined, t);
+// Anyone can look for anyone: a sentence only about a relative fills that person's details.
+for (const [t, sex] of [["my mother is 70", "woman"], ["my wife is 60 years", "woman"], ["my husband, 62 years, farmer", "man"], ["our father is 70", "man"]]) assert.equal(readPerson(t).sex, sex, t);
+// Once the writer speaks about themselves, a relative says nothing about the writer.
+for (const t of ["I am a farmer, my mother is 70", "I am 40 and my wife is 35 years"]) assert.equal(readPerson(t).sex, undefined, t);
 assert.equal(readPerson("I am a mother of two").sex, "woman"); assert.equal(readPerson("I am a father").sex, "man");
 assert.deepEqual(readPerson(""), {});
 assert.equal(readPerson("retired, 72 years old").work, "retired");
@@ -68,6 +70,9 @@ assert.deepEqual(readPerson("my wife is pregnant, I am 30"), { age: 30 });
 assert.deepEqual(readPerson("I'm 30, my wife is pregnant"), { age: 30 });
 assert.equal(readPerson("I am a widow, 62").age, 62);
 assert.equal(readPerson("I am a teacher, 10 years experience").age, undefined);
-assert.equal(readPerson("my mother is 70").age, undefined);
+assert.equal(readPerson("my mother is 70").age, 70);
+assert.deepEqual(readPerson("my wife is pregnant"), { sex: "woman", mother: true });
+assert.deepEqual(readPerson("I am a farmer, my mother is 70"), { work: "farmer" });
+assert.equal(readPerson("I am 40 and my wife is 35 years").age, 40);
 assert.equal(readPerson("I am pregnant and 24 years old").mother, true);
 console.log("describe: all checks passed");

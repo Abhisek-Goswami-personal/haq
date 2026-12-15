@@ -6,7 +6,7 @@
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "test": "node tests/test_engine.mjs && node tests/test_report.mjs && node tests/test_benefits.mjs",
+    "test": "node tests/test_engine.mjs && node tests/test_report.mjs && node tests/test_report_words.mjs && node tests/test_benefits.mjs",
     "build": "node scripts/build.mjs"
   },
   "engines": {

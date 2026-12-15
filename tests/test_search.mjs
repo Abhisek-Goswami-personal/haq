@@ -53,7 +53,8 @@ for (const [q, must, mustNot] of cases) {
 // Nothing fits: three clear choices, and only one main button.
 await page.evaluate(async () => { const m = await import("./search.js"); await m.openSearch("qwzx vbnm"); }); await page.waitForTimeout(600);
 const pick = await page.evaluate(() => ({ links: [...document.querySelectorAll("#srch-out .srch-pick a")].map((a) => a.getAttribute("href")), primary: document.querySelectorAll("#srch-out .btn.primary").length }));
-assert.deepEqual(pick.links, ["report.html", "scam.html", "benefits.html"]); assert.equal(pick.primary, 1);
+// The Report button carries the typed words after the # so Report can show the laws they point to.
+assert.deepEqual(pick.links.map((h) => h.split("#")[0]), ["report.html", "scam.html", "benefits.html"]); assert.match(pick.links[0], /^report\.html#said=./); assert.equal(pick.primary, 1);
 assert.deepEqual(errors, []);
 await browser.close(); server.close();
 console.log(`search: ${n + 1} checks passed`);
