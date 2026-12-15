@@ -1606,6 +1606,7 @@ export default {
   "Start online, then sign it at a police station within the time limit it gives you.": "ఆన్‌లైన్‌లో మొదలుపెట్టండి, తర్వాత అది ఇచ్చే గడువులోగా పోలీస్ స్టేషన్‌లో సంతకం చేయండి.",
   "It counts only after you confirm it on the official site.": "మీరు అధికారిక సైట్‌లో నిర్ధారించిన తర్వాతే అది లెక్కలోకి వస్తుంది.",
   "Free advice line. It does not take official reports.": "ఉచిత సలహా లైన్. ఇది అధికారిక రిపోర్ట్‌లను తీసుకోదు.",
+  "Free official help for victims, day and night. It guides you to the right way to report.": "బాధితులకు ఉచిత ప్రభుత్వ సహాయం, రాత్రింబవళ్లు. ఫిర్యాదు చేసే సరైన మార్గాన్ని చూపుతుంది.",
   "24/7 helpline to check a scam and reach your bank. It cannot file a police report for you.": "మోసాన్ని తనిఖీ చేయడానికి, మీ బ్యాంక్‌ను సంప్రదించడానికి 24/7 హెల్ప్‌లైన్. ఇది మీ తరఫున పోలీసు రిపోర్ట్ దాఖలు చేయలేదు.",
   "24/7 government hotline for scams.": "మోసాల కోసం 24/7 ప్రభుత్వ హాట్‌లైన్.",
   "Use only this official site. Fake copies exist.": "ఈ అధికారిక సైట్‌ను మాత్రమే వాడండి. నకిలీ కాపీలు ఉన్నాయి.",

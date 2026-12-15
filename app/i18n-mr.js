@@ -1606,6 +1606,7 @@ export default {
   "Start online, then sign it at a police station within the time limit it gives you.": "ऑनलाइन सुरू करा, मग ते देत असलेल्या कालमर्यादेत पोलीस ठाण्यात सही करा.",
   "It counts only after you confirm it on the official site.": "तुम्ही अधिकृत साइटवर त्याची पुष्टी केल्यानंतरच ते ग्राह्य धरले जाते.",
   "Free advice line. It does not take official reports.": "मोफत सल्ला लाइन. ती अधिकृत तक्रारी घेत नाही.",
+  "Free official help for victims, day and night. It guides you to the right way to report.": "पीडितांसाठी मोफत सरकारी मदत, दिवस-रात्र. तक्रार करण्याचा योग्य मार्ग ती दाखवते.",
   "24/7 helpline to check a scam and reach your bank. It cannot file a police report for you.": "घोटाळा तपासण्यासाठी आणि तुमच्या बँकेपर्यंत पोहोचण्यासाठी 24/7 हेल्पलाइन. ती तुमच्यासाठी पोलीस तक्रार दाखल करू शकत नाही.",
   "24/7 government hotline for scams.": "घोटाळ्यांसाठी 24/7 सरकारी हॉटलाइन.",
   "Use only this official site. Fake copies exist.": "फक्त ही अधिकृत साइट वापरा. बनावट नकला अस्तित्वात आहेत.",

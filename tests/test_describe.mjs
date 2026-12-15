@@ -63,4 +63,11 @@ b = readBusiness("SaaS based in the US serving customers in the EU");
 assert.deepEqual([b.home, b.clients], [["us"], ["eu"]]);
 b = readBusiness("Entreprise de santé en France avec des clients aux États-Unis");
 assert.ok(b.industry.includes("healthcare")); assert.deepEqual([b.home, b.clients], [["eu"], ["us"]]);
+// Team check 15 Dec: your own age survives a relative earlier in the sentence, and a relative's pregnancy is not yours.
+assert.deepEqual(readPerson("my wife is pregnant, I am 30"), { age: 30 });
+assert.deepEqual(readPerson("I'm 30, my wife is pregnant"), { age: 30 });
+assert.equal(readPerson("I am a widow, 62").age, 62);
+assert.equal(readPerson("I am a teacher, 10 years experience").age, undefined);
+assert.equal(readPerson("my mother is 70").age, undefined);
+assert.equal(readPerson("I am pregnant and 24 years old").mother, true);
 console.log("describe: all checks passed");

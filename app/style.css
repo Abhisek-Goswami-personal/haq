@@ -2154,3 +2154,4 @@ main[data-view="breach"] [data-panel]:not([data-panel="breach"]),main[data-view=
 .map-gloss dl{margin:8px 0 0}
 .map-gloss dt{font-weight:700;margin-top:8px}
 .map-gloss dd{margin:2px 0 0;color:var(--soft)}
+.srch-pick{display:flex;flex-wrap:wrap;gap:8px}

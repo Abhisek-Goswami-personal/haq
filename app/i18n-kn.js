@@ -1606,6 +1606,7 @@ export default {
   "Start online, then sign it at a police station within the time limit it gives you.": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಶುರು ಮಾಡಿ, ನಂತರ ಅದು ನೀಡುವ ಸಮಯ ಮಿತಿಯೊಳಗೆ ಪೊಲೀಸ್ ಠಾಣೆಯಲ್ಲಿ ಸಹಿ ಮಾಡಿ.",
   "It counts only after you confirm it on the official site.": "ಅಧಿಕೃತ ಸೈಟ್‌ನಲ್ಲಿ ನೀವು ದೃಢಪಡಿಸಿದ ನಂತರ ಮಾತ್ರ ಅದು ಲೆಕ್ಕಕ್ಕೆ ಬರುತ್ತದೆ.",
   "Free advice line. It does not take official reports.": "ಉಚಿತ ಸಲಹಾ ಲೈನ್. ಇದು ಅಧಿಕೃತ ವರದಿಗಳನ್ನು ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ.",
+  "Free official help for victims, day and night. It guides you to the right way to report.": "ಸಂತ್ರಸ್ತರಿಗೆ ಉಚಿತ ಸರ್ಕಾರಿ ನೆರವು, ಹಗಲು ರಾತ್ರಿ. ದೂರು ನೀಡುವ ಸರಿಯಾದ ಮಾರ್ಗವನ್ನು ತೋರಿಸುತ್ತದೆ.",
   "24/7 helpline to check a scam and reach your bank. It cannot file a police report for you.": "ವಂಚನೆಯನ್ನು ಪರಿಶೀಲಿಸಲು ಮತ್ತು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ತಲುಪಲು 24/7 ಸಹಾಯವಾಣಿ. ಇದು ನಿಮಗಾಗಿ ಪೊಲೀಸ್ ವರದಿ ಸಲ್ಲಿಸಲಾರದು.",
   "24/7 government hotline for scams.": "ವಂಚನೆಗಳಿಗಾಗಿ 24/7 ಸರ್ಕಾರಿ ಹಾಟ್‌ಲೈನ್.",
   "Use only this official site. Fake copies exist.": "ಈ ಅಧಿಕೃತ ಸೈಟ್ ಅನ್ನು ಮಾತ್ರ ಬಳಸಿ. ನಕಲಿ ಪ್ರತಿಗಳಿವೆ.",

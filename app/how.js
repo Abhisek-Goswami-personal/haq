@@ -167,7 +167,7 @@ function nextCase() {
 }
 
 function play() {
-  $("how-play").innerHTML = `${icon("pause")}<span>Pause</span>`;
+  $("how-play").innerHTML = `${icon("pause")}<span>${esc(t("Pause"))}</span>`;
   if (!auto || step === 3) show(0);
   clearInterval(timer);
   timer = setInterval(() => {
@@ -179,7 +179,7 @@ function play() {
 function stop() {
   clearInterval(timer);
   timer = null;
-  $("how-play").innerHTML = `${icon("play")}<span>Play</span>`;
+  $("how-play").innerHTML = `${icon("play")}<span>${esc(t("Play"))}</span>`;
 }
 
 function show(i) {

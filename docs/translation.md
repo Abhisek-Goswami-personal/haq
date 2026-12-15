@@ -53,7 +53,7 @@ Haq speaks to one person, plainly. Spanish uses **tú**, German **du** (as Apple
 
 ## Offering the browser's language
 
-Browsers' own "Translate this page?" prompts are often turned off or blocked. So the first time someone opens Haq, it reads the browser's preferred languages on the device (`navigator.languages`) and, if the first one is one of Haq's 11 built-in languages other than English, shows a small box at the top of the page in that language: "¿Leer Haq en español?" with Yes and No. For any other non-English language it offers the **i** help instead. The box goes away for good once the person picks a language or says no (`haq.langOffer` in local storage). Nothing is sent.
+Browsers' own "Translate this page?" prompts are often turned off or blocked. So the first time someone opens Haq, it reads the browser's preferred languages on the device (`navigator.languages`) and, if the first one is one of Haq's 11 built-in languages other than English, shows a small box at the top of the page in that language: "¿Leer Haq en español?" with Yes and No. For any language Haq does not have, it offers the **i** help instead. The box goes away for good once the person picks a language or says no (`haq.langOffer` in local storage). Nothing is sent.
 
 ## Typing in any language
 
@@ -62,7 +62,7 @@ On Report, words people type are matched in all 12 languages: English and Hingli
 ## Adding a language
 
 1. Copy `app/i18n-de.js` to `app/i18n-xx.js` and translate `strings` (keyed by `data-i18n` key) and `text` (keyed by the English).
-2. Import it in `app/i18n.js` and `app/i18n-text.js`, and add it to `LANGS` and `SHORT` in `app/i18n.js`, and to the service worker's file list in `app/sw.js`.
+2. Add it to `LOADERS`, `LANGS` and `SHORT` in `app/i18n.js`, and to the service worker's file list in `app/sw.js`.
 3. Add the language to each pack's translations: daily facts (`packs/awareness/india.json` and `global.json`), schemes (`packs/benefits/india.json` `i18n`) and the compliance map (`scripts/map_i18n_eu.py` or a new file, then run `scripts/make_map_pack.py`).
 4. Add typed words to `text_hints` in `packs/report/india.json`.
 5. Run the tests; `tests/test_map.mjs` fails until every map line is translated, and `tests/test_i18n.mjs` fails until every fixed label, including the hidden ones screen readers read out (`aria-label`, `title`, `placeholder`), is translated.

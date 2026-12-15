@@ -30,16 +30,18 @@ export function readPerson(text) {
   const s = norm(text);
   const out = {};
   if (!s.trim()) return out;
-  const age = s.match(/\b(?:i am|i'm|im|i’m)\s+(?:a\s+)?(\d{1,3})\b(?!\s*(?:%|years? of|yrs? of|kg|km|rs|₹))/) || s.match(/(?<!\b(?:for|since|past|last|from)\s)\b(\d{1,3})\s*-?\s*(?:years?|yrs?)\b(?![\s-]*(?:of\b|experience|ago|back|now))/) || s.match(/(?<!\bfor\s)\b(\d{1,3})\s*(?:y\/o|yo|saal|sal)\b/) || s.match(/(\d{1,3})\s*(?:वर्ष|साल)(?!\s*से)|(\d{1,3})\s*বছর বয়স|(\d{1,3}) (?:años|ans)(?![\p{L}])|(\d{1,3}) jahre alt|tengo (\d{1,3}) años|j'ai (\d{1,3}) ans|bin (\d{1,3}) jahre/u) || s.match(/\b(?:age|aged|umar|उम्र|বয়স)\s*(?:is|:)?\s*(\d{1,3})/);
+  // "I am 30" or "I am a widow, 62" is the person's own age, even when a relative is named earlier in the sentence.
+  const self = s.match(/\b(?:i am|i'm|im|i’m)\s+(?:a\s+)?(\d{1,3})\b(?!\s*(?:%|years? of|yrs? of|kg|km|rs|₹))/) || s.match(/\b(?:i am|i'm|im|i’m)\s+(?:a|an)\s+(?:\p{L}+\s+){0,2}\p{L}+,\s*(\d{2,3})\b(?!\s*(?:%|kg|km|rs|rupees?|₹|k\b|lakh|(?:years?|yrs?)\s+(?:of|experience)))/u);
+  const age = self || s.match(/(?<!\b(?:for|since|past|last|from)\s)\b(\d{1,3})\s*-?\s*(?:years?|yrs?)\b(?![\s-]*(?:of\b|experience|ago|back|now))/) || s.match(/(?<!\bfor\s)\b(\d{1,3})\s*(?:y\/o|yo|saal|sal)\b/) || s.match(/(\d{1,3})\s*(?:वर्ष|साल)(?!\s*से)|(\d{1,3})\s*বছর বয়স|(\d{1,3}) (?:años|ans)(?![\p{L}])|(\d{1,3}) jahre alt|tengo (\d{1,3}) años|j'ai (\d{1,3}) ans|bin (\d{1,3}) jahre/u) || s.match(/\b(?:age|aged|umar|उम्र|বয়স)\s*(?:is|:)?\s*(\d{1,3})/);
   // "my mother is 70", "father, 68 years": the number belongs to someone else, so it is not the person's own age.
-  const other = !!age && (/\b(?:mother|mom|mum|father|dad|wife|husband|son|daughter|brother|sister|grand\w+|uncle|aunt|friend|neighbou?r|parents?|maa|mummy|papa|pita|bhai|behen)\b[^.!?\n]{0,40}$/iu.test(s.slice(0, age.index)) || /(?:दादा|दादी|माँ|मां|पिता|पापा|मम्मी|पत्नी|पति|बेटा|बेटी|भाई|बहन)[^.!?\n]{0,40}$/u.test(s.slice(0, age.index)));
+  const other = !self && !!age && (/\b(?:mother|mom|mum|father|dad|wife|husband|son|daughter|brother|sister|grand\w+|uncle|aunt|friend|neighbou?r|parents?|maa|mummy|papa|pita|bhai|behen)\b[^.!?\n]{0,40}$/iu.test(s.slice(0, age.index)) || /(?:दादा|दादी|माँ|मां|पिता|पापा|मम्मी|पत्नी|पति|बेटा|बेटी|भाई|बहन)[^.!?\n]{0,40}$/u.test(s.slice(0, age.index)));
   const ageN = !other && age && +age.slice(1).find(Boolean);
   if (ageN > 0 && ageN < 120) out.age = ageN;
   for (const [id, words] of SEX) if (has(s, words)) { out.sex = id; break; }
   for (const [id, words] of WORK) if (has(s, words)) { out.work = id; break; }
   const inc = s.match(/(?:₹|\brs\.?|\binr\b|\brupees?\b)\s*([\d,]{3,9})/) || s.match(/([\d,]{3,9})\s*(?:₹|\brs\b\.?|\brupees?\b|रुपये|টাকা)/) || s.match(/\b(?:earn|income|kamai|कमाई|আয়)\D{0,12}([\d,]{3,9})/);
   if (inc) { const n = Number(inc[1].replace(/,/g, "")); if (n >= 100) out.income = n; }
-  if (!/\b(not|never) (pregnant|expecting)\b/.test(s) && has(s, [/\b(pregnant|pregnancy|expecting a baby|gave birth|new mother|new born|newborn)\b/, "गर्भवती", "प्रेग्नेंट", "গর্ভবতী", "embarazada", "enceinte", "schwanger"])) out.mother = true;
+  if (!/\b(not|never) (pregnant|expecting)\b/.test(s) && !/\b(?:my|our|his|her)\s+(?:wife|daughter|sister|daughter-in-law|bahu|behen|friend)\b[^.!?,]{0,20}\b(?:is |was )?(?:pregnant|expecting)\b/.test(s) && has(s, [/\b(pregnant|pregnancy|expecting a baby|gave birth|new mother|new born|newborn)\b/, "गर्भवती", "प्रेग्नेंट", "গর্ভবতী", "embarazada", "enceinte", "schwanger"])) out.mother = true;
   if (has(s, [/\b(no|without|do not have|don'?t have|doesn'?t have|never had|not have)( an?)? bank account\b/, "बैंक खाता नहीं", "ব্যাংক অ্যাকাউন্ট নেই"])) out.bank = false;
   else if (has(s, [/\bbank account\b/, /\bpost office account\b/, "बैंक खाता", "ব্যাংক অ্যাকাউন্ট", "cuenta bancaria", "compte bancaire", "bankkonto"])) out.bank = true;
   if (has(s, [/\b(pf|epf|esi|esic|nps)\b/])) out.formal_cover = true;
