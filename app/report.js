@@ -157,6 +157,15 @@ async function init() {
   // Links such as report.html#example=uber-driver open a sample case (used by the home page demo).
   const fromLink = new URLSearchParams(location.hash.slice(1)).get("example");
   if (fromLink && EXAMPLES.some((e) => e.id === fromLink)) { $("example").value = fromLink; loadExample(fromLink); }
+  // A link from search such as report.html#said=he%20slapped%20me carries the person's own words. They go into
+  // "What happened, in your own words", and the laws they point to show at once. The words stay on the phone.
+  const said = new URLSearchParams(location.hash.slice(1)).get("said");
+  if (said && !$("d-what").value) {
+    $("d-what").value = said.slice(0, 300);
+    history.replaceState(null, "", location.pathname + location.search);
+    renderHints();
+    if (!$("live-hints").hidden) $("live-box").open = true;
+  }
   // Links from search such as report.html#app=uber (or #app=other&name=Dunzo) start a report about that app.
   const appLink = (h) => {
     const p = new URLSearchParams(h.slice(1)), id = p.get("app");
