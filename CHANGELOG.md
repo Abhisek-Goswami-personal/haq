@@ -29,6 +29,8 @@
 - Schemes, Describe yourself: anyone can look for anyone. "My mother is 70" fills her details; once you also speak about yourself, only your own are used.
 - Search to Report: every Report link in search carries the words you typed, and Report shows the laws they point to. The words stay on the phone.
 - Report: words-to-laws matching is tighter. Loose words became specific phrases, one loose word is no longer enough, and a word after "not" is skipped. New test with 221 typed lines; the build fails under 95% right.
+- Integration guide: section 3 is now "Add one module to your app". It lists, for each module, the one file and the packs to copy, with a four-step recipe and code to check a pack's fingerprint.
+- New sample app, `examples/module-in-your-app/`, and a live test, `tests/test_integration.mjs`: it copies only the listed files, runs the guide's code, and opens the sample app in a browser under a strict policy.
 
 ## 1.2.1: Twelve languages and a proof bundle (2026-12-11)
 
