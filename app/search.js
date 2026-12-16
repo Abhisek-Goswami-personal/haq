@@ -11,12 +11,12 @@ const KB = "https://abhisek-goswami.com/haq/";
 // Words people use, including Hinglish and Hindi or Bengali script, that point to the same place.
 const ACTIONS = [
   { g: "do", ic: "siren", title: "SOS: call 112 and share where you are", sub: "If you are in danger right now", href: "report.html#sos", kw: "sos danger emergency help unsafe follow following stalker police 112 khatra madad bachao bachaao खतरा मदद बचाओ পুলিশ বিপদ সাহায্য peligro urgence notfall gefahr" },
-  { g: "do", ic: "shield", title: "Report abuse or harassment", sub: "Laws that may apply, where to complain, FIR ready", href: "report.html", kw: "report harassment abuse complaint shikayat chhed ched chhedchhad eve teasing molest touch threat bully शिकायत छेड़छाड़ উত্যক্ত অভিযোগ hostigamiento acoso harcèlement belästigung" },
+  { g: "do", ic: "shield", title: "Report abuse or harassment", sub: "Laws that may apply, where to complain, FIR ready", href: "report.html", said: true, kw: "report harassment abuse complaint shikayat chhed ched chhedchhad eve teasing molest touch threat bully शिकायत छेड़छाड़ উত্যক্ত অভিযোগ hostigamiento acoso harcèlement belästigung" },
   { g: "do", ic: "doc", title: "File an FIR, Zero FIR or e-FIR", sub: "Ready FIR text, and where to file it online", href: "report.html", kw: "fir zero fir efir e-fir digital fir police station thana complaint online एफआईआर थाना এফআইআর থানা denuncia plainte anzeige" },
   { g: "do", ic: "call", title: "Money lost in an online fraud: call 1930", sub: "National cyber crime helpline, then cybercrime.gov.in", href: "tel:1930", kw: "fraud scam scammed scammer upi otp paisa paise money lost stolen payment bank card debit credit refund dhokha thagi cyber 1930 vole argent धोखा ठगी पैसे लूटे প্রতারণা টাকা estafa fraude betrug" },
   { g: "do", ic: "landmark", title: "Bank fraud: the RBI 5-day rule from 1 January 2027", sub: "Guide on the Haq website", href: `${KB}answers/bank-fraud-5-day-rule/`, ext: true, kw: "rbi bank fraud 5 day five days unauthorised transaction zero liability upi card net banking refund बैंक ব্যাংক" },
-  { g: "do", ic: "alert", title: "Report a scam", sub: "What to do first, where to report in your country, a report ready to copy", href: "scam.html", kw: "scam scammed scammer fraud phishing otp upi fake call sms whatsapp crypto investment job romance digital arrest cheated apk install link hacked loan money lost stolen payment vole argent escroquerie ठगी धोखाधड़ी पैसे लूटे প্রতারণা estafa arnaque betrug" },
-  { g: "do", ic: "landmark", title: "Find government schemes", sub: "Pension, insurance, free treatment, farmers, maternity, scholarships", href: "benefits.html", kw: "scheme schemes yojana sarkari government benefit pension insurance bima health treatment kisan farmer scholarship maternity elderly old age senior citizen widow disabled mother father parent agees personnes retraite योजना सरकारी बुज़ुर्ग बुजुर्ग वृद्ध পেনশন প্রকল্প programa programme" },
+  { g: "do", ic: "alert", title: "Report a scam", sub: "What to do first, where to report in your country, a report ready to copy", href: "scam.html", kw: "betrogen betrüger abzocke প্রতারিত scam scammed scammer fraud phishing otp upi fake call sms whatsapp crypto investment job romance digital arrest cheated apk install link hacked loan money lost stolen payment vole argent escroquerie ठगी धोखाधड़ी पैसे लूटे প্রতারণা estafa arnaque betrug" },
+  { g: "do", ic: "landmark", title: "Find government schemes", sub: "Pension, insurance, free treatment, farmers, maternity, scholarships", href: "benefits.html", kw: "ভাতা বয়স্ক বৃদ্ধ rente senioren witwe scheme schemes yojana sarkari government benefit pension insurance bima health treatment kisan farmer scholarship maternity elderly old age senior citizen widow disabled mother father parent agees personnes retraite योजना सरकारी बुज़ुर्ग बुजुर्ग वृद्ध পেনশন প্রকল্প programa programme" },
   { g: "do", ic: "clock", title: "I've had a data breach: who to tell and by when", sub: "Reporting clock for DPDP, GDPR and more", href: "compliance.html#clock", kw: "breach data breach leak hacked hack ransomware cert-in 72 hours dpdp gdpr notify report clock डेटा लीक ডেটা brecha violation datenpanne" },
   { g: "do", ic: "doc", title: "Check my privacy notice", sub: "Against India's DPDP Act and the GDPR", href: "compliance.html#step1", kw: "privacy notice policy check dpdp gdpr consent website app business प्राइवेसी গোপনীয়তা privacidad confidentialité datenschutz" },
   { g: "do", ic: "globe", title: "Map my compliance", sub: "Laws and standards by industry and region", href: "compliance.html#map", kw: "compliance map laws standards iso 27001 soc 2 nis2 dora ai act pci hipaa industry region business company startup अनुपालन সম্মতি cumplimiento conformité" },
@@ -96,7 +96,7 @@ const DICT = {
     "Search": "खोजें", "Search Haq": "Haq में खोजें", "What happened? Search Haq…": "क्या हुआ? Haq में खोजें…",
     "Search: what happened, an app, a law, a scheme…": "खोजें: क्या हुआ, कोई ऐप, क़ानून, योजना…",
     "Close": "बंद करें", "Try": "आज़माएँ", "Searches stay on this device.": "खोज इसी डिवाइस पर रहती है।",
-    "Nothing found. Try another word, or open Report.": "कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ, या रिपोर्ट खोलें।",
+    "Nothing found. Try another word, or pick one below.": "कुछ नहीं मिला। कोई और शब्द आज़माएँ, या नीचे से एक चुनें।",
     "results": "नतीजे", "Opens the Haq website": "Haq की वेबसाइट खुलती है",
     "Do this now": "अभी यह करें", "Helplines": "हेल्पलाइन", "Sample cases": "नमूना मामले", "Apps and websites": "ऐप और वेबसाइट",
     "Laws in Haq": "हक़ में दिए गए क़ानून", "Government schemes": "सरकारी योजनाएँ", "For businesses": "व्यवसायों के लिए", "Guides": "गाइड",
@@ -149,7 +149,7 @@ const DICT = {
     "Search": "খুঁজুন", "Search Haq": "Haq-এ খুঁজুন", "What happened? Search Haq…": "কী হয়েছে? Haq-এ খুঁজুন…",
     "Search: what happened, an app, a law, a scheme…": "খুঁজুন: কী হয়েছে, কোনও অ্যাপ, আইন, প্রকল্প…",
     "Close": "বন্ধ করুন", "Try": "চেষ্টা করুন", "Searches stay on this device.": "খোঁজা এই ডিভাইসেই থাকে।",
-    "Nothing found. Try another word, or open Report.": "কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন, বা রিপোর্ট খুলুন।",
+    "Nothing found. Try another word, or pick one below.": "কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন, অথবা নিচের একটি বেছে নিন।",
     "results": "ফলাফল", "Opens the Haq website": "Haq-এর ওয়েবসাইট খোলে",
     "Do this now": "এখনই এটা করুন", "Helplines": "হেল্পলাইন", "Sample cases": "নমুনা ঘটনা", "Apps and websites": "অ্যাপ ও ওয়েবসাইট",
     "Laws in Haq": "হক-এ থাকা আইন", "Government schemes": "সরকারি প্রকল্প", "For businesses": "ব্যবসার জন্য", "Guides": "গাইড",
@@ -202,7 +202,7 @@ const DICT = {
     "Search": "Buscar", "Search Haq": "Buscar en Haq", "What happened? Search Haq…": "¿Qué pasó? Busca en Haq…",
     "Search: what happened, an app, a law, a scheme…": "Busca: qué pasó, una app, una ley, un programa…",
     "Close": "Cerrar", "Try": "Prueba", "Searches stay on this device.": "Las búsquedas se quedan en este dispositivo.",
-    "Nothing found. Try another word, or open Report.": "No se encontró nada. Prueba otra palabra o abre Denunciar.",
+    "Nothing found. Try another word, or pick one below.": "No se encontró nada. Prueba otra palabra o elige una opción abajo.",
     "results": "resultados", "Opens the Haq website": "Abre el sitio web de Haq",
     "Do this now": "Haz esto ahora", "Helplines": "Líneas de ayuda", "Sample cases": "Casos de ejemplo", "Apps and websites": "Apps y sitios web",
     "Laws in Haq": "Leyes en Haq", "Government schemes": "Programas del Gobierno", "For businesses": "Para empresas", "Guides": "Guías",
@@ -255,7 +255,7 @@ const DICT = {
     "Search": "Rechercher", "Search Haq": "Rechercher dans Haq", "What happened? Search Haq…": "Que s'est-il passé ? Cherchez dans Haq…",
     "Search: what happened, an app, a law, a scheme…": "Cherchez : ce qui s'est passé, une app, une loi, un programme…",
     "Close": "Fermer", "Try": "Essayez", "Searches stay on this device.": "Vos recherches restent sur cet appareil.",
-    "Nothing found. Try another word, or open Report.": "Aucun résultat. Essayez un autre mot, ou ouvrez Signaler.",
+    "Nothing found. Try another word, or pick one below.": "Rien trouvé. Essayez un autre mot, ou choisissez ci-dessous.",
     "results": "résultats", "Opens the Haq website": "Ouvre le site web de Haq",
     "Do this now": "À faire maintenant", "Helplines": "Lignes d'assistance", "Sample cases": "Cas d'exemple", "Apps and websites": "Apps et sites web",
     "Laws in Haq": "Lois dans Haq", "Government schemes": "Programmes du gouvernement", "For businesses": "Pour les entreprises", "Guides": "Guides",
@@ -308,7 +308,7 @@ const DICT = {
     "Search": "Suchen", "Search Haq": "In Haq suchen", "What happened? Search Haq…": "Was ist passiert? Such in Haq…",
     "Search: what happened, an app, a law, a scheme…": "Such nach: was passiert ist, einer App, einem Gesetz, einem Programm…",
     "Close": "Schließen", "Try": "Probier", "Searches stay on this device.": "Deine Suche bleibt auf diesem Gerät.",
-    "Nothing found. Try another word, or open Report.": "Nichts gefunden. Probier ein anderes Wort oder öffne Melden.",
+    "Nothing found. Try another word, or pick one below.": "Nichts gefunden. Versuche ein anderes Wort oder wähle unten etwas aus.",
     "results": "Ergebnisse", "Opens the Haq website": "Öffnet die Haq-Website",
     "Do this now": "Jetzt tun", "Helplines": "Notrufnummern", "Sample cases": "Beispielfälle", "Apps and websites": "Apps und Websites",
     "Laws in Haq": "Gesetze in Haq", "Government schemes": "Staatliche Programme", "For businesses": "Für Unternehmen", "Guides": "Anleitungen",
@@ -365,7 +365,7 @@ const DICT = {
     "Close": "बंद करा",
     "Try": "वापरून पाहा",
     "Searches stay on this device.": "शोध याच डिव्हाइसवर राहतात.",
-    "Nothing found. Try another word, or open Report.": "काहीही सापडले नाही. दुसरा शब्द वापरून पाहा, किंवा 'तक्रार' उघडा.",
+    "Nothing found. Try another word, or pick one below.": "काही सापडले नाही. दुसरा शब्द वापरून पाहा, किंवा खालीलपैकी एक निवडा.",
     "results": "निकाल",
     "Opens the Haq website": "Haq ची वेबसाइट उघडते",
     "Do this now": "हे आत्ता करा",
@@ -451,7 +451,7 @@ const DICT = {
     "Close": "بند کریں",
     "Try": "آزمائیں",
     "Searches stay on this device.": "تلاشیں اسی ڈیوائس پر رہتی ہیں۔",
-    "Nothing found. Try another word, or open Report.": "کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں، یا رپورٹ کھولیں۔",
+    "Nothing found. Try another word, or pick one below.": "کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں، یا نیچے سے ایک چنیں۔",
     "results": "نتائج",
     "Opens the Haq website": "Haq کی ویب سائٹ کھلتی ہے",
     "Do this now": "ابھی یہ کریں",
@@ -537,7 +537,7 @@ const DICT = {
     "Close": "మూసివేయండి",
     "Try": "ప్రయత్నించండి",
     "Searches stay on this device.": "శోధనలు ఈ పరికరంలోనే ఉంటాయి.",
-    "Nothing found. Try another word, or open Report.": "ఏమీ దొరకలేదు. వేరే పదం ప్రయత్నించండి, లేదా రిపోర్ట్ తెరవండి.",
+    "Nothing found. Try another word, or pick one below.": "ఏదీ దొరకలేదు. మరో పదంతో ప్రయత్నించండి, లేదా కింద ఒకటి ఎంచుకోండి.",
     "results": "ఫలితాలు",
     "Opens the Haq website": "Haq వెబ్‌సైట్‌ను తెరుస్తుంది",
     "Do this now": "ఇప్పుడే ఇది చేయండి",
@@ -623,7 +623,7 @@ const DICT = {
     "Close": "மூடு",
     "Try": "முயற்சியுங்கள்",
     "Searches stay on this device.": "தேடல்கள் இந்தச் சாதனத்திலேயே இருக்கும்.",
-    "Nothing found. Try another word, or open Report.": "எதுவும் கிடைக்கவில்லை. வேறொரு சொல்லை முயற்சியுங்கள், அல்லது Report-ஐத் திறங்கள்.",
+    "Nothing found. Try another word, or pick one below.": "எதுவும் கிடைக்கவில்லை. வேறு சொல்லை முயலுங்கள், அல்லது கீழே ஒன்றைத் தேர்ந்தெடுங்கள்.",
     "results": "முடிவுகள்",
     "Opens the Haq website": "Haq இணையதளத்தைத் திறக்கும்",
     "Do this now": "இப்போதே இதைச் செய்யுங்கள்",
@@ -709,7 +709,7 @@ const DICT = {
     "Close": "അടയ്ക്കുക",
     "Try": "പരീക്ഷിക്കുക",
     "Searches stay on this device.": "തിരയലുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.",
-    "Nothing found. Try another word, or open Report.": "ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കുക, അല്ലെങ്കിൽ റിപ്പോർട്ട് തുറക്കുക.",
+    "Nothing found. Try another word, or pick one below.": "ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കൂ, അല്ലെങ്കിൽ താഴെ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കൂ.",
     "results": "ഫലങ്ങൾ",
     "Opens the Haq website": "Haq വെബ്സൈറ്റ് തുറക്കുന്നു",
     "Do this now": "ഇപ്പോൾ ഇത് ചെയ്യുക",
@@ -795,7 +795,7 @@ const DICT = {
     "Close": "ಮುಚ್ಚಿ",
     "Try": "ಪ್ರಯತ್ನಿಸಿ",
     "Searches stay on this device.": "ಹುಡುಕಾಟಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.",
-    "Nothing found. Try another word, or open Report.": "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ವರದಿ ತೆರೆಯಿರಿ.",
+    "Nothing found. Try another word, or pick one below.": "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಕೆಳಗಿನ ಒಂದನ್ನು ಆರಿಸಿ.",
     "results": "ಫಲಿತಾಂಶಗಳು",
     "Opens the Haq website": "Haq ವೆಬ್‌ಸೈಟ್ ತೆರೆಯುತ್ತದೆ",
     "Do this now": "ಈಗಲೇ ಇದನ್ನು ಮಾಡಿ",
@@ -879,7 +879,7 @@ async function buildIndex() {
   ]);
   for (const x of eng?.EXAMPLES || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Report", href: `report.html#example=${encodeURIComponent(x.id)}`, kw: `${x.platform || ""} ${x.id.replace(/-/g, " ")} ${CASE_HI[x.id] || ""}` });
   for (const x of ben?.examples || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Schemes", href: `benefits.html#example=${encodeURIComponent(x.id)}`, kw: x.id.replace(/-/g, " ") });
-  for (const x of report?.types || []) list.push({ g: "do", ic: "shield", title: x.label, sub: x.hint, href: "report.html", kw: `report ${(x.aliases || []).join(" ")}` });
+  for (const x of report?.types || []) list.push({ g: "do", ic: "shield", title: x.label, sub: x.hint, href: "report.html", said: true, kw: `report ${(x.aliases || []).join(" ")}` });
   for (const a of dir?.apps || []) {
     const href = a.pack ? `report.html#app=${encodeURIComponent(a.pack)}` : `report.html#app=other&name=${encodeURIComponent(a.name)}`;
     list.push({ g: "apps", ic: "phone", title: a.name, sub: "Report on this app", href, kw: [...(a.aliases || []), a.kind, a.category].filter(Boolean).join(" ") });
@@ -892,7 +892,7 @@ async function buildIndex() {
 }
 
 // Little words people type ("uber driver abused me") that never decide a match.
-const STOP = new Set("i me my mine we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई गया गई আমি আমার আমাকে আমায় এর এবং কি ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
+const STOP = new Set("meinen meiner wurde wurden worden hat habe fur জন্য i me my mine we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई गया गई আমি আমার আমাকে আমায় এর এবং কি ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
 
 export function search(q) {
   const all = fold(q).split(/[\s,.;:!?()/'’]+/).filter(Boolean);
@@ -969,19 +969,20 @@ function draw() {
   const hits = search(q);
   saidLink = `report.html#said=${encodeURIComponent(q.slice(0, 300))}`;
   // Nothing to do, no scheme or business result (a sample case is not the person's own case): Report is one tap away.
+  // With no result at all Haq cannot tell which of the three fits, so none is marked as the main one.
   // The typed words ride along after the # (never sent to a server), so Report can show the laws they point to.
   const pick = (href, ic, label, main) => `<a class="btn ${main ? "primary" : "ghost"} small" href="${href}">${icon(ic)}<span>${esc(tr(label))}</span></a>`;
-  const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick(saidLink, "shield", "Report abuse or harassment", true)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
-  if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or open Report."))}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or open Report."); return; }
+  const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick(saidLink, "shield", "Report abuse or harassment", hits.length > 0)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
+  if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or pick one below."))}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or pick one below."); return; }
   out.innerHTML = toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
 }
 
-let saidLink = "report.html"; // every plain link to Report carries the typed words
+let saidLink = "report.html"; // the Report results (marked said) carry the typed words; "File an FIR" and others do not
 function group(g, items) {
   if (!items.length) return "";
   const title = GROUPS.find(([id]) => id === g)[1];
-  return `<section class="srch-g"><h3 class="srch-h">${esc(tr(title))}</h3><ul role="list">${items.map((e) => `<li><a class="srch-r" href="${esc(e.href === "report.html" ? saidLink : e.href)}"${e.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>
+  return `<section class="srch-g"><h3 class="srch-h">${esc(tr(title))}</h3><ul role="list">${items.map((e) => `<li><a class="srch-r" href="${esc(e.said ? saidLink : e.href)}"${e.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>
     <span class="srch-ri" aria-hidden="true">${icon(e.ic) || icon("next")}</span>
     <span class="srch-rt"><b>${esc(e.shown)}</b>${e.shownSub ? `<small>${esc(e.shownSub)}</small>` : ""}${e.ext ? `<span class="vh"> (${esc(tr("Opens the Haq website"))})</span>` : ""}</span>
     <span class="srch-go" aria-hidden="true">${icon(e.ext ? "external" : "next") || icon("next")}</span></a></li>`).join("")}</ul></section>`;

@@ -1170,6 +1170,9 @@ export default {
   "Then add the ticket number in step 4. It shows you gave the app a chance to act.": "அப்படியானால் படி 4-இல் டிக்கெட் எண்ணைச் சேருங்கள். நடவடிக்கை எடுக்க ஆப்பிற்கு நீங்கள் வாய்ப்பு கொடுத்தீர்கள் என்பதை அது காட்டும்.",
   "e.g. Security guard at the gate, and their phone number": "எ.கா. வாசலில் இருந்த செக்யூரிட்டி, அவரது போன் எண்",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "இந்த வருகையில் நீங்கள் அளித்த பதில்கள் திரும்ப வந்துவிட்டன. கோப்புகளை மீண்டும் சேர்க்க வேண்டும். அவற்றை அழிக்க \"மீண்டும் தொடங்கு\" என்பதைத் தட்டுங்கள்.",
+  "Your words are kept in What happened:": "உங்கள் சொற்கள் \"என்ன நடந்தது\" பெட்டியில் வைக்கப்பட்டுள்ளன:",
+  "Answer the questions to see the laws.": "சட்டங்களைக் காண கேள்விகளுக்குப் பதிலளியுங்கள்.",
+  "{n} possible": "{n} சாத்தியம்",
   "Haq was updated. Your answers are kept.": "Haq புதுப்பிக்கப்பட்டது. உங்கள் பதில்கள் வைக்கப்பட்டுள்ளன.",
   "Update now": "இப்போதே புதுப்பி",
   "Later": "பிறகு",
@@ -1728,7 +1731,7 @@ export default {
   "How to report it on": "இதில் புகாரளிப்பது எப்படி:",
   "(the app's own help page)": "(அந்த ஆப்பின் சொந்த உதவிப் பக்கம்)",
   "App or site": "ஆப் அல்லது தளம்",
-  "I installed an app from a link or message, or let someone control my device": "லிங்க் அல்லது மெசேஜ் மூலம் ஒரு ஆப்பை நிறுவினேன், அல்லது என் சாதனத்தைக் கட்டுப்படுத்த ஒருவரை அனுமதித்தேன்",
+  "I installed an app or APK from a link or message, or let someone control my device": "லிங்க் அல்லது மெசேஜ் மூலம் ஒரு ஆப் அல்லது APK-ஐ நிறுவினேன், அல்லது என் சாதனத்தைக் கட்டுப்படுத்த ஒருவரை அனுமதித்தேன்",
   "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "நீங்கள் நிறுவிய ஆப்பை நீக்குங்கள், அல்லது அந்தச் சாதனத்தின் இணையத்தை அணையுங்கள்; அது சரிபார்க்கப்படும் வரை அதில் உங்கள் வங்கியில் லாக் இன் செய்யாதீர்கள்."
   }
 };

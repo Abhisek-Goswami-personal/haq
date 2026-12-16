@@ -122,7 +122,7 @@ Add a module in four steps:
 
 **What a module needs from your app: nothing.** It runs in a browser, a web worker or Node. It works under a strict Content Security Policy (`script-src 'self'`) and asks for no permission. Haq's own pages are a thin interface over the same modules. They cannot be shown in a frame on another site, so link to them ([option 1](#1-link-to-a-module)) or add the module.
 
-**This is tested, not promised.** `examples/module-in-your-app/` is a small sample app (a ride app's help page) that adds the Report and Scam modules. `tests/test_integration.mjs` copies only the files in the table above, runs the code on this page, and opens the sample app in a browser under a strict policy. If a module ever needs a file that is not in the table, the test fails.
+**This is tested, not promised.** `examples/module-in-your-app/` is a small sample app (a ride app's help page) that adds the Report and Scam modules. `tests/test_integration.mjs` copies only the files in the table above, runs the code on this page, and opens the sample app in a browser under a strict policy. If a module ever needs a file that is not in the table, the test fails. To run the sample app yourself, copy the files from the table into `examples/module-in-your-app/haq/` together with `manifest.json`, and serve the folder.
 
 The modules take a rule pack and some answers and return plain objects:
 
@@ -208,7 +208,9 @@ async function loadChecked(path) {
 }
 const checked = await loadChecked("packs/scam/world.json");   // throws if the pack was changed
 ```
- Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
+
+In Node, read the file with `fs.readFile` instead of `fetch`; the global `crypto` needs Node 19 or later.
+Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
 
 ## 4. Write a rule pack
 

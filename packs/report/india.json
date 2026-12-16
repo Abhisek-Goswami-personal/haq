@@ -976,7 +976,21 @@
         "attacking",
         "attack me",
         "attack us",
-        "hit my",
+        "hit my face",
+        "hit my head",
+        "hit my back",
+        "hit my mother",
+        "hit my father",
+        "hit my wife",
+        "hit my husband",
+        "hit my son",
+        "hit my daughter",
+        "hit my child",
+        "hit my sister",
+        "hit my brother",
+        "hit my friend",
+        "spat on",
+        "spit on",
         "hits me",
         "hitting",
         "shov",
@@ -1397,7 +1411,9 @@
         "കൊന്നുകളയും",
         "دھمکی",
         "جان سے مار",
-        "قتل کی دھمکی"
+        "قتل کی دھمکی",
+        "blackmail",
+        "erpress"
       ]
     },
     {
@@ -1899,7 +1915,9 @@
         "rubbing against",
         "exposed himself",
         "exposing himself",
-        "showed his private"
+        "showed his private",
+        "touching my",
+        "keeps touching"
       ]
     },
     {

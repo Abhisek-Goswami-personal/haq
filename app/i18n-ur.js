@@ -1170,6 +1170,9 @@ export default {
   "Then add the ticket number in step 4. It shows you gave the app a chance to act.": "پھر قدم 4 میں ٹکٹ نمبر شامل کریں۔ اس سے پتا چلتا ہے کہ آپ نے ایپ کو کارروائی کا موقع دیا۔",
   "e.g. Security guard at the gate, and their phone number": "جیسے گیٹ پر سیکیورٹی گارڈ، اور اس کا فون نمبر",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "اس بار کے آپ کے جواب واپس آ گئے ہیں۔ فائلیں دوبارہ شامل کرنی ہوں گی۔ انہیں مٹانے کے لیے دوبارہ شروع کریں پر ٹیپ کریں۔",
+  "Your words are kept in What happened:": "آپ کے الفاظ \"کیا ہوا\" والے خانے میں رکھے گئے ہیں:",
+  "Answer the questions to see the laws.": "قوانین دیکھنے کے لیے سوالوں کے جواب دیں۔",
+  "{n} possible": "{n} ممکنہ",
   "Haq was updated. Your answers are kept.": "Haq اپ ڈیٹ ہو گیا۔ آپ کے جواب محفوظ ہیں۔",
   "Update now": "ابھی اپ ڈیٹ کریں",
   "Later": "بعد میں",
@@ -1728,7 +1731,7 @@ export default {
   "How to report it on": "یہاں رپورٹ کرنے کا طریقہ:",
   "(the app's own help page)": "(اس ایپ کا اپنا مدد کا صفحہ)",
   "App or site": "ایپ یا سائٹ",
-  "I installed an app from a link or message, or let someone control my device": "میں نے کسی لنک یا میسج سے ایپ انسٹال کی، یا کسی کو اپنا ڈیوائس کنٹرول کرنے دیا",
+  "I installed an app or APK from a link or message, or let someone control my device": "میں نے کسی لنک یا میسج سے ایپ یا APK انسٹال کی، یا کسی کو اپنا ڈیوائس کنٹرول کرنے دیا",
   "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "آپ نے جو ایپ انسٹال کی اسے ہٹا دیں، یا اس ڈیوائس کا انٹرنیٹ بند کر دیں، اور جب تک اس کی جانچ نہ ہو اس پر اپنے بینک میں لاگ ان نہ کریں۔"
   }
 };

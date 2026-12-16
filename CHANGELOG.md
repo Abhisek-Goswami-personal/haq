@@ -27,10 +27,18 @@
 - Fixed: the AI assistant file (llms.txt) says 12 languages, not six.
 - Breach clock: hours, minutes and days follow the language, a zero part is left out, and Bengali uses the same digits throughout.
 - Schemes, Describe yourself: anyone can look for anyone. "My mother is 70" fills her details; once you also speak about yourself, only your own are used.
-- Search to Report: every Report link in search carries the words you typed, and Report shows the laws they point to. The words stay on the phone.
+- Search to Report: "Report abuse or harassment" and the Report results in search carry the words you typed, and Report shows the laws they point to. Other results, such as "File an FIR", do not. The words stay on the phone.
 - Report: words-to-laws matching is tighter. Loose words became specific phrases, one loose word is no longer enough, and a word after "not" is skipped. New test with 221 typed lines; the build fails under 95% right.
 - Integration guide: section 3 is now "Add one module to your app". It lists, for each module, the one file and the packs to copy, with a four-step recipe and code to check a pack's fingerprint.
 - New sample app, `examples/module-in-your-app/`, and a live test, `tests/test_integration.mjs`: it copies only the listed files, runs the guide's code, and opens the sample app in a browser under a strict policy.
+- The sample app is for developers to run themselves, so the build no longer publishes it; the guide says how to run it and how to read a pack in Node.
+- Search to Report: Report now says your words were kept in "What happened", opens the box of possible laws and scrolls to it, and shows "2 possible" instead of "0" until you answer. A second search adds its words even when earlier answers come back.
+- Report: after "Yes, add this answer" the keyboard focus moves to the next suggestion, and after a sample case loads it moves to the result heading.
+- Report words to laws: "blackmail" now points to a threat (BNS 351 covers a threat to reputation), "spat on" and "keeps touching my" are read, and "he hit my car" no longer suggests an assault. The test now has 226 lines.
+- Search: German and Bengali words such as "ich wurde betrogen" and "বয়স্ক মায়ের জন্য ভাতা" find Report a scam and schemes. When nothing matches at all, the three choices are shown with none marked as the main one, and the message reads "Nothing found. Try another word, or pick one below."
+- Schemes, Describe yourself: reads a relative in German and Bengali ("Meine Mutter ist 70"), "she is 19", age words in Hindi and Bengali, and widow words.
+- Scam: the harmful-app answer now names APK files: "I installed an app or APK from a link or message, or let someone control my device".
+- Scam, Spanish: the 17Cyber line uses the same form of address as the rest of the page.
 
 ## 1.2.1: Twelve languages and a proof bundle (2026-12-11)
 

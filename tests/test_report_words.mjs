@@ -123,7 +123,7 @@ const CASES = [
   ["a neighbour abuses us daily with filthy words", [V]],
   ["he called me by a caste slur in front of everyone", [V]],
   ["someone leaked my private video", q("images")],
-  ["a stranger is blackmailing me with my nude photos", q("images")],
+  ["a stranger is blackmailing me with my nude photos", q("images", "threat")],
   ["my instagram was hacked and they are messaging my friends", [O, ...q("account")]],
   ["someone is posing as me and chatting with my contacts", q("impersonation")],
   ["he posted about me calling me a thief", [O]],
@@ -242,6 +242,12 @@ const CASES = [
   ["bus was late", []],
   ["how to complain about a pothole on my street", []],
   ["telegram channel for government jobs", []],
+  // ---- Lines the 16 Dec team check found (BNS 351 covers a threat to reputation: India Code, opened 16 Dec) ----
+  ["a guy is blackmailing me with my video", q("threat")],
+  ["my colleague keeps touching my shoulder even after I said no", [S]],
+  ["he spat on me", [P]],
+  ["he hit my car", []],
+  ["a drunk man hit my wife", [P]],
 ];
 
 const CONTEXTS = [{ place: "in_person", victims: ["woman", "child"] }, { place: "app", victims: ["woman", "child"] }];
