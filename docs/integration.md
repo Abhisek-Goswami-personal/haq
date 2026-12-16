@@ -210,6 +210,7 @@ const checked = await loadChecked("packs/scam/world.json");   // throws if the p
 ```
 
 In Node, read the file with `fs.readFile` instead of `fetch`; the global `crypto` needs Node 19 or later.
+
 Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
 
 ## 4. Write a rule pack
