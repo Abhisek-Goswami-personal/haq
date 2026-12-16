@@ -39,6 +39,8 @@
 - Schemes, Describe yourself: reads a relative in German and Bengali ("Meine Mutter ist 70"), "she is 19", age words in Hindi and Bengali, and widow words.
 - Scam: the harmful-app answer now names APK files: "I installed an app or APK from a link or message, or let someone control my device".
 - Scam, Spanish: the 17Cyber line uses the same form of address as the rest of the page.
+- Compliance map and breach clock: India's DPDP breach deadlines now link to the official Gazette notification of the DPDP Rules, 2025 (published 13 November 2025; rule 7 starts eighteen months later, on 13 May 2027). The date is unchanged.
+- Numbers: Bengali and Marathi text now use the same digits (0 to 9) as every other language, including the "Starts" date on the breach clock.
 
 ## 1.2.1: Twelve languages and a proof bundle (2026-12-11)
 

@@ -59,6 +59,7 @@ Map entries may carry **`deadlines`**: who must be told after an incident, and b
 | `after` | The clock starts at a later step; shown apart, without a time. |
 | `to`, `do` | Who to tell, and what to send. Both need all 12 languages. |
 | `from` | The duty starts on this date; before it, the row is greyed. |
+| `source` | Optional. The official page for this deadline, when it is not the item's own `source` (for example a start date set by separate rules). |
 
 Write them in `DEADLINES` in `scripts/make_map_pack.py`, translations in `scripts/map_i18n.py` (`UI`) and `scripts/map_i18n_eu.py`. `tests/test_map.mjs` checks the order, the 6-hour CERT-In clock, the DPDP start date and the calendar file.
 
