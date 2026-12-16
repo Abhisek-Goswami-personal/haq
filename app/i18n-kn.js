@@ -1170,7 +1170,7 @@ export default {
   "Then add the ticket number in step 4. It shows you gave the app a chance to act.": "ಹಾಗಾದರೆ ಹಂತ 4 ರಲ್ಲಿ ಟಿಕೆಟ್ ಸಂಖ್ಯೆ ಸೇರಿಸಿ. ನೀವು ಆ್ಯಪ್‌ಗೆ ಕ್ರಮ ಕೈಗೊಳ್ಳಲು ಅವಕಾಶ ನೀಡಿದ್ದೀರಿ ಎಂದು ಅದು ತೋರಿಸುತ್ತದೆ.",
   "e.g. Security guard at the gate, and their phone number": "ಉದಾ. ಗೇಟ್‌ನಲ್ಲಿರುವ ಸೆಕ್ಯುರಿಟಿ ಗಾರ್ಡ್, ಮತ್ತು ಅವರ ಫೋನ್ ಸಂಖ್ಯೆ",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "ಈ ಭೇಟಿಯ ನಿಮ್ಮ ಉತ್ತರಗಳು ಮರಳಿ ಬಂದಿವೆ. ಫೈಲ್‌ಗಳನ್ನು ಮತ್ತೆ ಸೇರಿಸಬೇಕು. ಅವುಗಳನ್ನು ಅಳಿಸಲು ಮತ್ತೆ ಶುರು ಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
-  "Your words are kept in What happened:": "ನಿಮ್ಮ ಮಾತುಗಳನ್ನು \"ಏನಾಯಿತು\" ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಇಡಲಾಗಿದೆ:",
+  "Your words are kept in What happened:": "ನಿಮ್ಮ ಮಾತುಗಳನ್ನು \"ಏನು ನಡೆಯಿತು\" ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಇಡಲಾಗಿದೆ:",
   "Answer the questions to see the laws.": "ಕಾನೂನುಗಳನ್ನು ನೋಡಲು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.",
   "{n} possible": "{n} ಸಾಧ್ಯ",
   "Haq was updated. Your answers are kept.": "Haq ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ. ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
