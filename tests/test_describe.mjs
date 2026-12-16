@@ -73,6 +73,10 @@ assert.equal(readPerson("I am a teacher, 10 years experience").age, undefined);
 assert.equal(readPerson("my mother is 70").age, 70);
 assert.deepEqual(readPerson("my wife is pregnant"), { sex: "woman", mother: true });
 assert.deepEqual(readPerson("I am a farmer, my mother is 70"), { work: "farmer" });
+// The same in German and Bengali, "she is 19", and age and widow words in Indian scripts (16 Dec team check).
+for (const [t, want] of [["Meine Mutter ist 70 und Witwe", { age: 70, sex: "woman" }], ["mein Vater ist 72", { age: 72, sex: "man" }], ["আমার বাবার বয়স ৬৮", { age: 68, sex: "man" }], ["আমার মাসি 60", { age: 60, sex: "woman" }], ["আমার মামা 55", { age: 55, sex: "man" }],
+  ["for my daughter, she is 19", { age: 19, sex: "woman" }], ["उम्र 65", { age: 65 }], ["বয়স ৬৫", { age: 65 }], ["বিধবা, বয়স ৬২", { age: 62, sex: "woman" }],
+  ["I am a farmer, she is 19", { work: "farmer" }], ["she is 2 km away", {}], ["she is 5 years of experience", {}]]) assert.deepEqual(readPerson(t), want, t);
 assert.equal(readPerson("I am 40 and my wife is 35 years").age, 40);
 assert.equal(readPerson("I am pregnant and 24 years old").mother, true);
 console.log("describe: all checks passed");

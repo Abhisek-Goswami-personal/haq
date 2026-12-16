@@ -43,6 +43,15 @@ function keptNote() {
   $("form").prepend(n);
   setTimeout(() => n.remove(), 9000);
 }
+// Words carried in from search: say plainly that they were kept, since the first screen shows no law yet.
+// Built with textContent only: the words are the person's own and are never treated as markup.
+function saidNote(said) {
+  const n = document.createElement("p");
+  n.className = "callout amber kept";
+  n.textContent = `${t("Your words are kept in What happened:")} “${said.slice(0, 80)}${said.length > 80 ? "…" : ""}”. ${t("Answer the questions to see the laws.")}`;
+  $("form").prepend(n);
+  $("form").addEventListener("change", () => n.remove(), { once: true });
+}
 
 // ---------- Setup ----------
 async function init() {
@@ -159,13 +168,10 @@ async function init() {
   if (fromLink && EXAMPLES.some((e) => e.id === fromLink)) { $("example").value = fromLink; loadExample(fromLink); }
   // A link from search such as report.html#said=he%20slapped%20me carries the person's own words. They go into
   // "What happened, in your own words", and the laws they point to show at once. The words stay on the phone.
-  const said = new URLSearchParams(location.hash.slice(1)).get("said");
-  if (said && !$("d-what").value) {
-    $("d-what").value = said.slice(0, 300);
-    history.replaceState(null, "", location.pathname + location.search);
-    renderHints();
-    if (!$("live-hints").hidden) $("live-box").open = true;
-  }
+  // They are read and cleared from the address here, and added below, after this visit's answers are back,
+  // so a second search never loses its words to the first one.
+  const said = (new URLSearchParams(location.hash.slice(1)).get("said") || "").slice(0, 300).trim();
+  if (said) history.replaceState(null, "", location.pathname + location.search);
   // Links from search such as report.html#app=uber (or #app=other&name=Dunzo) start a report about that app.
   const appLink = (h) => {
     const p = new URLSearchParams(h.slice(1)), id = p.get("app");
@@ -195,6 +201,12 @@ async function init() {
     if (wanted && (!d || wanted !== $("platform").value)) appLink(location.hash);
   }
   const saveNow = () => draft.save({ step, proof: [...proofTicks] });
+  if (said) {
+    const cur = $("d-what").value.trim();
+    if (!cur.includes(said)) $("d-what").value = cur ? `${cur}\n${said}` : said;
+    saveNow(); renderHints(); saidNote(said);
+    if (!$("live-hints").hidden) { $("live-box").open = true; $("live-box").scrollIntoView({ block: "nearest" }); }
+  }
   $("form").addEventListener("input", saveNow);
   $("form").addEventListener("change", saveNow);
   addEventListener("hashchange", () => {
@@ -313,7 +325,8 @@ function renderPlatformCard(plat) {
 
 function renderLive() {
   if (!pack) return;
-  const laws = checked("type").length ? lawsFor(pack, input()) : [];
+  // An answer added from the person's own words counts too, even before a kind of abuse is ticked.
+  const laws = checked("type").length || Object.values(answers()).some(Boolean) ? lawsFor(pack, input()) : [];
   $("live-count").textContent = laws.length;
   $("live-laws").innerHTML = laws.length
     ? laws.map((l) => `<li class="pop"><strong>${esc(l.ref)}</strong>${l.old ? ` <span class="muted">(${esc(l.old)})</span>` : ""}<br>${esc(l.title)}</li>`).join("")
@@ -336,6 +349,9 @@ function renderHints() {
     <ul>${list.map((h) => `<li><p><span class="notranslate said">“${h.words.slice(0, 2).map(esc).join("”, “")}”</span> → <span>${esc(factLabel(h.facts[h.facts.length - 1]))}</span></p>
       <p class="small">${h.laws.map((l) => `<strong>${esc(l.ref)}</strong> <span>${esc(l.title)}</span>`).join("<br>")}</p>
       <button type="button" class="btn ghost small" data-facts="${esc(h.facts.join(" "))}">${t("Yes, add this answer")}</button></li>`).join("")}</ul>` : "";
+  // No law is certain yet, but the person's words point to some: say "2 possible", not "0".
+  const possible = new Set(list.flatMap((h) => h.laws.map((l) => l.ref))).size;
+  if (possible && $("live-count").textContent === "0") $("live-count").textContent = t("{n} possible").replace("{n}", possible);
   // Redraw only when something changed, so a tap on Add is not lost when the
   // text box loses focus and the form refreshes.
   if (html === lastHints) return;
@@ -351,7 +367,9 @@ function addFacts(facts) {
       if (kind === "q" && URGENT[id]) showAlert(id);
     }
   }
-  refresh();
+  $("form").dispatchEvent(new Event("change")); // same as a tap on the box: refreshes, and keeps the answer in this visit's draft
+  // The tapped button is gone now: keep keyboard and screen-reader focus in the box, on the next answer or its title.
+  ($("live-box").open && $("live-hints").querySelector("button[data-facts]") || $("text-hints").querySelector("button[data-facts]") || $("live-box").querySelector("summary")).focus();
 }
 
 // ---------- Steps ----------
@@ -834,6 +852,8 @@ function loadExample(id) {
   $("confirm").checked = true;
   refresh();
   goTo(6);
+  // Keyboard and screen-reader users land on the step they were taken to, not at the top of the page.
+  const h = document.querySelector('.step[data-step="6"] h2, .step[data-step="6"] legend'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
 }
 
 // ---------- Build the route ----------

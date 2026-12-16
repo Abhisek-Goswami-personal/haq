@@ -331,7 +331,7 @@
     },
     {
       "id": "remote",
-      "name": "I installed an app from a link or message, or let someone control my device"
+      "name": "I installed an app or APK from a link or message, or let someone control my device"
     }
   ],
   "evidence": [

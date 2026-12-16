@@ -1170,6 +1170,9 @@ export default {
   "Then add the ticket number in step 4. It shows you gave the app a chance to act.": "అయితే 4వ దశలో టికెట్ నంబర్ జోడించండి. చర్య తీసుకోవడానికి మీరు యాప్‌కు అవకాశం ఇచ్చారని అది చూపిస్తుంది.",
   "e.g. Security guard at the gate, and their phone number": "ఉదా. గేట్ దగ్గర సెక్యూరిటీ గార్డు, వారి ఫోన్ నంబర్",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "ఈ సందర్శనలోని మీ జవాబులు తిరిగి వచ్చాయి. ఫైళ్లను మళ్ళీ జోడించాలి. వాటిని తొలగించడానికి మళ్ళీ మొదలుపెట్టండి ట్యాప్ చేయండి.",
+  "Your words are kept in What happened:": "మీ మాటలు \"ఏమి జరిగింది\" పెట్టెలో ఉంచబడ్డాయి:",
+  "Answer the questions to see the laws.": "చట్టాలను చూడటానికి ప్రశ్నలకు సమాధానం ఇవ్వండి.",
+  "{n} possible": "{n} సాధ్యం",
   "Haq was updated. Your answers are kept.": "Haq అప్‌డేట్ అయింది. మీ జవాబులు అలాగే ఉన్నాయి.",
   "Update now": "ఇప్పుడే అప్‌డేట్ చేయండి",
   "Later": "తర్వాత",
@@ -1728,7 +1731,7 @@ export default {
   "How to report it on": "ఇక్కడ ఎలా రిపోర్ట్ చేయాలి:",
   "(the app's own help page)": "(ఆ యాప్ సొంత సహాయ పేజీ)",
   "App or site": "యాప్ లేదా సైట్",
-  "I installed an app from a link or message, or let someone control my device": "లింక్ లేదా మెసేజ్ ద్వారా ఒక యాప్ ఇన్‌స్టాల్ చేశాను, లేదా నా పరికరాన్ని ఎవరినైనా నియంత్రించనిచ్చాను",
+  "I installed an app or APK from a link or message, or let someone control my device": "లింక్ లేదా మెసేజ్ ద్వారా ఒక యాప్ లేదా APK ఇన్‌స్టాల్ చేశాను, లేదా నా పరికరాన్ని ఎవరినైనా నియంత్రించనిచ్చాను",
   "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "మీరు ఇన్‌స్టాల్ చేసిన యాప్‌ను తీసివేయండి, లేదా ఆ పరికరంలో ఇంటర్నెట్ ఆపేయండి, అది తనిఖీ అయ్యే వరకు దానిలో మీ బ్యాంకులో లాగిన్ అవ్వకండి."
   }
 };

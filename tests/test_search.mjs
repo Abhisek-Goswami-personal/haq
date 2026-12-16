@@ -42,6 +42,9 @@ const cases = [
   ["section 66", [/IT Act 66/], []],
   ["gdpr", [/GDPR/], []],
   ["cab driver harassed me", [/Report/], []],
+  ["ich wurde betrogen", [/Report a scam/], [/AIS-189/]],
+  ["বয়স্ক মায়ের জন্য ভাতা", [/Find government schemes/], []],
+  ["rente für meine mutter", [/Find government schemes/], []],
 ];
 let n = 0;
 for (const [q, must, mustNot] of cases) {
@@ -50,11 +53,18 @@ for (const [q, must, mustNot] of cases) {
   for (const re of mustNot) assert.doesNotMatch(t, re, `"${q}" should not show ${re}; got: ${t.slice(0, 200)}`);
   n++;
 }
-// Nothing fits: three clear choices, and only one main button.
+// Nothing fits at all: three clear choices, none marked as the main one (Haq cannot tell which fits).
 await page.evaluate(async () => { const m = await import("./search.js"); await m.openSearch("qwzx vbnm"); }); await page.waitForTimeout(600);
 const pick = await page.evaluate(() => ({ links: [...document.querySelectorAll("#srch-out .srch-pick a")].map((a) => a.getAttribute("href")), primary: document.querySelectorAll("#srch-out .btn.primary").length }));
 // The Report button carries the typed words after the # so Report can show the laws they point to.
-assert.deepEqual(pick.links.map((h) => h.split("#")[0]), ["report.html", "scam.html", "benefits.html"]); assert.match(pick.links[0], /^report\.html#said=./); assert.equal(pick.primary, 1);
+assert.deepEqual(pick.links.map((h) => h.split("#")[0]), ["report.html", "scam.html", "benefits.html"]); assert.match(pick.links[0], /^report\.html#said=./); assert.equal(pick.primary, 0);
+// The typed words go only with the Report results, not with "File an FIR" (a scam search must not land in the harassment Report with its words).
+await page.evaluate(async () => { const m = await import("./search.js"); await m.openSearch("digital arrest"); }); await page.waitForTimeout(600);
+const fir = await page.evaluate(() => [...document.querySelectorAll("#srch-out a.srch-r")].filter((a) => /FIR/.test(a.textContent)).map((a) => a.getAttribute("href")));
+assert.ok(fir.length && fir.every((h) => h === "report.html"), `File an FIR carries no words: ${fir}`);
+await page.evaluate(async () => { const m = await import("./search.js"); await m.openSearch("harassment"); }); await page.waitForTimeout(600);
+const rep = await page.evaluate(() => [...document.querySelectorAll("#srch-out a.srch-r")].filter((a) => /Report abuse or harassment/.test(a.textContent)).map((a) => a.getAttribute("href")));
+assert.ok(rep.length && rep.every((h) => h.startsWith("report.html#said=harassment")), `Report carries the words: ${rep}`);
 assert.deepEqual(errors, []);
 await browser.close(); server.close();
 console.log(`search: ${n + 1} checks passed`);

@@ -299,7 +299,7 @@ export default {
   "nav.schemes": "योजना",
   "nav.check": "अनुपालन",
   "nav.forum": "समुदाय",
-  "hero.eyebrow": "मोफत · साइन-अप नाही · भारतासाठी, फसवणुकीसाठी मदत २८ देशांत",
+  "hero.eyebrow": "मोफत · साइन-अप नाही · भारतासाठी, फसवणुकीसाठी मदत 28 देशांत",
   "hero.title1": "तुमचे हक्क जाणून घ्या.",
   "hero.title2": "तुमचा डेटा तुमच्याकडे ठेवा.",
   "hero.sub": "Haq हा एक मोफत मदतनीस आहे. काय घडले किंवा तुम्हाला काय हवे ते त्याला सांगा, आणि कायदा काय सांगतो आणि कुठे जायचे ते तो दाखवतो. नियंत्रण तुमच्याकडे राहते: Haq तुमच्यासाठी कधीही काहीही पाठवत नाही.",
@@ -1170,6 +1170,9 @@ export default {
   "Then add the ticket number in step 4. It shows you gave the app a chance to act.": "मग टप्पा 4 मध्ये तिकीट क्रमांक जोडा. तुम्ही ॲपला कारवाईची संधी दिली हे त्यातून दिसते.",
   "e.g. Security guard at the gate, and their phone number": "उदा. गेटवरील सुरक्षा रक्षक, आणि त्यांचा फोन नंबर",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "या भेटीतील तुमची उत्तरे परत आली आहेत. फाइल्स पुन्हा जोडाव्या लागतील. त्या पुसण्यासाठी 'पुन्हा सुरू करा' टॅप करा.",
+  "Your words are kept in What happened:": "तुमचे शब्द \"काय घडले\" या चौकटीत ठेवले आहेत:",
+  "Answer the questions to see the laws.": "कायदे पाहण्यासाठी प्रश्नांची उत्तरे द्या.",
+  "{n} possible": "{n} संभाव्य",
   "Haq was updated. Your answers are kept.": "Haq अपडेट झाले. तुमची उत्तरे जपली आहेत.",
   "Update now": "आत्ता अपडेट करा",
   "Later": "नंतर",
@@ -1325,7 +1328,7 @@ export default {
   "Lawyers, law students and legal aid volunteers: check a pack against the official text. A lawyer's review marks it as verified.": "वकील, कायद्याचे विद्यार्थी आणि कायदेशीर मदत स्वयंसेवक: संच अधिकृत मजकुराशी तपासा. वकिलाच्या पुनरावलोकनानंतर तो 'पडताळलेला' ठरतो.",
   "How to review": "पुनरावलोकन कसे करायचे",
   "Translate": "भाषांतर करा",
-  "Haq is in 12 languages. Add another language so more people can use it.": "हक़ १२ भाषांमध्ये आहे. आणखी एक भाषा जोडा, म्हणजे जास्त लोक ते वापरू शकतील.",
+  "Haq is in 12 languages. Add another language so more people can use it.": "हक़ 12 भाषांमध्ये आहे. आणखी एक भाषा जोडा, म्हणजे जास्त लोक ते वापरू शकतील.",
   "Add a language": "भाषा जोडा",
   "Say hello": "नमस्कार म्हणा",
   "Tell us how you use Haq, share it with an organisation that helps people, or just say hi.": "तुम्ही Haq कसे वापरता ते सांगा, लोकांना मदत करणाऱ्या संस्थेसोबत ते शेअर करा, किंवा फक्त नमस्कार म्हणा.",
@@ -1728,7 +1731,7 @@ export default {
   "How to report it on": "येथे तक्रार कशी करायची:",
   "(the app's own help page)": "(त्या ॲपचे स्वतःचे मदत पान)",
   "App or site": "ॲप किंवा साइट",
-  "I installed an app from a link or message, or let someone control my device": "मी लिंक किंवा मेसेजमधून ॲप इन्स्टॉल केले, किंवा कुणाला माझे डिव्हाइस नियंत्रित करू दिले",
+  "I installed an app or APK from a link or message, or let someone control my device": "मी लिंक किंवा मेसेजमधून ॲप किंवा APK इन्स्टॉल केले, किंवा कुणाला माझे डिव्हाइस नियंत्रित करू दिले",
   "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "तुम्ही इन्स्टॉल केलेले ॲप काढून टाका, किंवा त्या डिव्हाइसचे इंटरनेट बंद करा, आणि ते तपासले जाईपर्यंत त्यावर तुमच्या बँकेत लॉग इन करू नका."
   }
 };

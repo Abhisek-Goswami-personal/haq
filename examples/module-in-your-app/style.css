@@ -1,0 +1,8 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #1d1d1f; background: #fff; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+section { border: 1px solid #d2d2d7; border-radius: 12px; padding: 14px; margin: 14px 0; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+textarea, select { width: 100%; font: inherit; padding: 8px; box-sizing: border-box; }
+button { font: inherit; font-weight: 600; margin-top: 8px; padding: 10px 14px; border: 0; border-radius: 10px; background: #e3165b; color: #fff; }
+.muted { color: #6e6e73; font-size: 14px; }
+li { margin: 6px 0; }

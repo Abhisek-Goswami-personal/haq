@@ -395,14 +395,17 @@ for _it in I:
 # "days" count from when the business found out; "after" is a step whose
 # clock starts later (a classification, a decision, an earlier report), shown
 # without a time. "now" means without delay. "from" is when the duty starts.
+# DPDP Rules, 2025: Gazette of India No. 760, G.S.R. 846(E), published 13 November 2025 (MeitY copy, opened 16 Dec 2026).
+# Rule 1(4): rule 7 (breach intimation) starts eighteen months after publication, so 13 May 2027.
+DPDP_RULES = "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
 DEADLINES = {
     "in-certin": [{"hours": 6, "to": "CERT-In", "do": "Report the cyber incident, if it is a listed type."}],
     "in-rbi-it": [{"hours": 6, "to": "RBI", "do": "Report the cyber incident."}],
     "in-sebi-cscrf": [{"hours": 6, "to": "SEBI and CERT-In", "do": "Report the cyber incident."}],
     "in-telecom": [{"hours": 6, "to": "Department of Telecommunications", "do": "Report the security incident."}],
     "in-dpdp": [
-        {"now": True, "to": "Affected people and the Data Protection Board", "do": "Tell them about the personal data breach, without delay.", "from": "2027-05-13"},
-        {"hours": 72, "to": "Data Protection Board", "do": "Send the detailed report, unless the Board gives more time.", "from": "2027-05-13"}],
+        {"now": True, "to": "Affected people and the Data Protection Board", "do": "Tell them about the personal data breach, without delay.", "from": "2027-05-13", "source": DPDP_RULES},
+        {"hours": 72, "to": "Data Protection Board", "do": "Send the detailed report, unless the Board gives more time.", "from": "2027-05-13", "source": DPDP_RULES}],
     "eu-gdpr": [
         {"hours": 72, "to": "Your data protection authority", "do": "Report the personal data breach, unless it is unlikely to put people at risk."},
         {"now": True, "to": "Affected people", "do": "Tell them without undue delay if the risk to them is high."}],

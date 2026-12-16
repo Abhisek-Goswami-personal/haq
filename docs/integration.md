@@ -12,7 +12,7 @@ Haq is a set of plain files: HTML, JavaScript, Python and JSON rule packs. There
 | --- | --- |
 | Point people to Haq from your site, app or helpdesk | [A link](#1-link-to-a-module) |
 | Fail a build when your privacy notice misses a rule | [The CLI in CI](#2-check-a-privacy-notice-in-ci) |
-| Show Haq's results inside your own app | [The JavaScript engines](#3-use-the-javascript-engines) |
+| Add one Haq module to your own app | [A module](#3-add-one-module-to-your-app) |
 | Publish your company's rules, or add laws for your country | [Your own rule pack](#4-write-a-rule-pack) |
 | Embed Haq, change it, or run it on your own domain | [A self-hosted copy](#5-self-host) |
 
@@ -100,9 +100,31 @@ jobs:
 
 The report appears on the job's summary page. Pin the second checkout to a release tag if you don't want rule changes to arrive without review: add `ref:` with the newest tag on the repository's [Releases](https://github.com/Abhisek-Goswami-personal/haq/releases) page (for example `ref: 1.2.1`, written exactly as the tag is named there). A tag that isn't listed there makes the checkout fail.
 
-## 3. Use the JavaScript engines
+## 3. Add one module to your app
 
-The engines are small ES modules with no dependencies, in the `app/` folder of the repository. They take a rule pack and some answers and return plain objects, so you can draw the results in your own design.
+Haq is built as modules. Each module is one JavaScript file plus its rule packs. A module imports no other file, touches no page, stores nothing and sends nothing. So you can add one module to an existing app without the others, and without changing how your app works.
+
+| Module | Copy this file | And these packs | It gives you |
+| --- | --- | --- | --- |
+| Report abuse or harassment | `app/report-engine.js` | `packs/report/india.json`, and `packs/platforms/<app>.json` for an app | Laws that may apply, where to report, ready drafts, and answers suggested from the person's own words |
+| Report a scam | `app/scam-engine.js` | `packs/scam/world.json` | Where to report in 28 countries, what to do first, and the report as text |
+| Government schemes | `app/benefits-engine.js` | `packs/benefits/india.json` | Schemes sorted into likely, check and no |
+| Privacy notice check | `app/engine.js` | `packs/compliance/*.json` | Each rule as covered, partly or missing |
+| Compliance map and breach clock | `app/map-engine.js` | `packs/map/world.json` | Laws and standards for a business, reporting deadlines and a calendar file |
+| Describe in a sentence | `app/describe.js` | none | Answers read from one sentence, for Schemes and the map |
+
+Add a module in four steps:
+
+1. Copy the module's file and its packs into your app, next to `manifest.json` from the same build.
+2. Check each pack's fingerprint against `manifest.json` before you use it ([below](#checking-packs-you-load)).
+3. Import the functions and pass in the pack and the answers. You get plain objects back.
+4. Draw the results in your own design, and keep the notice from DISCLAIMER.md beside them.
+
+**What a module needs from your app: nothing.** It runs in a browser, a web worker or Node. It works under a strict Content Security Policy (`script-src 'self'`) and asks for no permission. Haq's own pages are a thin interface over the same modules. They cannot be shown in a frame on another site, so link to them ([option 1](#1-link-to-a-module)) or add the module.
+
+**This is tested, not promised.** `examples/module-in-your-app/` is a small sample app (a ride app's help page) that adds the Report and Scam modules. `tests/test_integration.mjs` copies only the files in the table above, runs the code on this page, and opens the sample app in a browser under a strict policy. If a module ever needs a file that is not in the table, the test fails. To run the sample app yourself, copy the files from the table into `examples/module-in-your-app/haq/` together with `manifest.json`, and serve the folder.
+
+The modules take a rule pack and some answers and return plain objects:
 
 ```js
 import { checkText } from "./engine.js";
@@ -165,7 +187,8 @@ isFuture("2099-12-10T19:40", "Asia/Kolkata");   // true: that time hasn't come y
 
 // Describe in a sentence
 readPerson("I'm a 45-year-old farmer with a bank account");   // { age: 45, work: "farmer", bank: true }
-readPerson("my neighbour is 70 and a farmer");               // { work: "farmer" }: a number after "mother", "neighbour", "friend" and similar words is not the person's own age (English and Hindi)
+readPerson("my mother is 70 and a widow");                   // { age: 70, sex: "woman" }: anyone can look for anyone, so a sentence about a relative fills that person's details
+readPerson("I am a farmer, my mother is 70");                // { work: "farmer" }: once you speak about yourself, only your own details are used
 readBusiness("Fintech app in India with users in the EU");    // { industry: ["finance", "tech"], home: ["in"], clients: ["eu"] }
 ```
 
@@ -173,7 +196,22 @@ Keep the notice from DISCLAIMER.md wherever you show results: they are legal inf
 
 ### Checking packs you load
 
-Every build writes `manifest.json`, which lists each pack's version, review status and SHA-256 fingerprint. Packs are included directly: put the packs you need in your own app, together with `manifest.json`, and compare each pack's fingerprint before you use it, as `common.js` does. Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
+Every build writes `manifest.json`, which lists each pack's module, version, review status and SHA-256 fingerprint. Packs are included directly: put the packs you need in your own app, together with `manifest.json`, and compare each pack's fingerprint before you use it:
+
+```js
+const manifest = await load("manifest.json");
+async function loadChecked(path) {
+  const bytes = await fetch(path).then((r) => r.arrayBuffer());
+  const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (hash !== manifest.packs.find((p) => p.path === path)?.sha256) throw new Error(`${path} does not match manifest.json`);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+const checked = await loadChecked("packs/scam/world.json");   // throws if the pack was changed
+```
+
+In Node, read the file with `fs.readFile` instead of `fetch`; the global `crypto` needs Node 19 or later.
+
+Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds can also be signed with Ed25519; the public key is in `public-key.txt`.
 
 ## 4. Write a rule pack
 

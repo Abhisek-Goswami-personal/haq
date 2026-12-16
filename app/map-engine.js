@@ -144,7 +144,7 @@ export function clockFor(items, aware) {
   if (!(aware instanceof Date) || isNaN(aware) || aware - Date.now() > 60e3) return { timed, later, future: aware instanceof Date && !isNaN(aware) };
   for (const it of items) {
     (it.deadlines || []).forEach((d, i) => {
-      const row = { law: it.name, id: it.id, source: it.source, to: d.to, do: d.do, order: i, onlyIf: it.onlyIf,
+      const row = { law: it.name, id: it.id, source: d.source || it.source, to: d.to, do: d.do, order: i, onlyIf: it.onlyIf,
         notYet: d.from && aware < new Date(`${d.from}T00:00:00`) ? d.from : null };
       if (d.now) timed.push({ ...row, due: aware, now: true });
       else if (d.hours || d.days) timed.push({ ...row, due: new Date(aware.getTime() + (d.hours || d.days * 24) * 3600e3), span: d.hours ? `${d.hours} h` : `${d.days} d` });

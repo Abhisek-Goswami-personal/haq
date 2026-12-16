@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The same strict policy an existing app may already have: no outside scripts, no inline code. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+<title>Acme Rides help (sample app with Haq modules)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Acme Rides help</h1>
+  <p class="muted">A sample of an existing app that adds two Haq modules: Report and Scam. Only the files listed in the integration guide are copied into <code>haq/</code>.</p>
+
+  <section>
+    <h2>Something went wrong on a ride?</h2>
+    <label for="what">Tell us what happened</label>
+    <textarea id="what" rows="3">The driver threatened to kill me and touched me.</textarea>
+    <button type="button" id="go">Show the laws that may apply</button>
+    <div id="hints" aria-live="polite"></div>
+    <ul id="laws"></ul>
+  </section>
+
+  <section>
+    <h2>Lost money to a fake Acme message?</h2>
+    <label for="country">Your country</label>
+    <select id="country"><option value="IN">India</option><option value="FR">France</option><option value="US">United States</option></select>
+    <ul id="routes"></ul>
+  </section>
+
+  <p id="notice" class="muted">Legal information as per law, not legal advice. From Haq's rule packs.</p>
+  <p id="status" class="muted" role="status"></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

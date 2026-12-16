@@ -1170,6 +1170,9 @@ export default {
   "Then add the ticket number in step 4. It shows you gave the app a chance to act.": "എങ്കിൽ ഘട്ടം 4-ൽ ടിക്കറ്റ് നമ്പർ ചേർക്കുക. നടപടിയെടുക്കാൻ നിങ്ങൾ ആപ്പിന് അവസരം നൽകിയെന്ന് അത് കാണിക്കുന്നു.",
   "e.g. Security guard at the gate, and their phone number": "ഉദാ. ഗേറ്റിലെ സെക്യൂരിറ്റി ഗാർഡ്, അവരുടെ ഫോൺ നമ്പറും",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "ഈ സന്ദർശനത്തിലെ നിങ്ങളുടെ ഉത്തരങ്ങൾ തിരിച്ചെത്തി. ഫയലുകൾ വീണ്ടും ചേർക്കണം. അവ മായ്ക്കാൻ വീണ്ടും തുടങ്ങുക ടാപ്പ് ചെയ്യുക.",
+  "Your words are kept in What happened:": "നിങ്ങളുടെ വാക്കുകൾ \"എന്താണ് സംഭവിച്ചത്\" എന്ന ബോക്സിൽ വച്ചിട്ടുണ്ട്:",
+  "Answer the questions to see the laws.": "നിയമങ്ങൾ കാണാൻ ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക.",
+  "{n} possible": "{n} സാധ്യം",
   "Haq was updated. Your answers are kept.": "Haq അപ്ഡേറ്റ് ചെയ്തു. നിങ്ങളുടെ ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്.",
   "Update now": "ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക",
   "Later": "പിന്നീട്",
@@ -1728,7 +1731,7 @@ export default {
   "How to report it on": "ഇവിടെ റിപ്പോർട്ട് ചെയ്യുന്ന വിധം:",
   "(the app's own help page)": "(ആ ആപ്പിന്റെ സ്വന്തം സഹായ പേജ്)",
   "App or site": "ആപ്പ് അല്ലെങ്കിൽ സൈറ്റ്",
-  "I installed an app from a link or message, or let someone control my device": "ഒരു ലിങ്കിൽ നിന്നോ മെസേജിൽ നിന്നോ ഞാൻ ഒരു ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തു, അല്ലെങ്കിൽ എന്റെ ഉപകരണം നിയന്ത്രിക്കാൻ ആരെയെങ്കിലും അനുവദിച്ചു",
+  "I installed an app or APK from a link or message, or let someone control my device": "ഒരു ലിങ്കിൽ നിന്നോ മെസേജിൽ നിന്നോ ഞാൻ ഒരു ആപ്പ് അല്ലെങ്കിൽ APK ഇൻസ്റ്റാൾ ചെയ്തു, അല്ലെങ്കിൽ എന്റെ ഉപകരണം നിയന്ത്രിക്കാൻ ആരെയെങ്കിലും അനുവദിച്ചു",
   "Remove the app you installed, or turn off the internet on that device, and do not log in to your bank on it until it is checked.": "നിങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പ് നീക്കം ചെയ്യുക, അല്ലെങ്കിൽ ആ ഉപകരണത്തിലെ ഇന്റർനെറ്റ് ഓഫാക്കുക; അത് പരിശോധിക്കുന്നതുവരെ അതിൽ നിങ്ങളുടെ ബാങ്കിൽ ലോഗിൻ ചെയ്യരുത്."
   }
 };

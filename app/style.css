@@ -1385,8 +1385,8 @@ html.welcoming body>:not(#welcome):not(.emergency){visibility:hidden}
 /* Touch screens: every control gets at least a 44 pt tap area (Apple's guideline),
    without changing how it looks, by extending an invisible hit area around it. */
 @media (pointer:coarse){
-  .btn.small,.theme-toggle,.mt-help summary,.mt-settings summary,.sos-link,.how-case,.how-back,.how-next,.how-play,.eb-reset{position:relative}
-  .btn.small::after,.theme-toggle::after,.mt-help summary::after,.mt-settings summary::after,.sos-link::after,.how-case::after,.how-back::after,.how-next::after,.how-play::after,.eb-reset::after{content:"";position:absolute;inset:-6px;min-width:44px;min-height:44px;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% + 12px);height:calc(100% + 12px)}
+  .btn.small,.theme-toggle,.mt-help summary,.mt-settings summary,.sos-link,.how-case,.how-back,.how-next,.how-play,.eb-reset,a.home{position:relative}
+  .btn.small::after,.theme-toggle::after,.mt-help summary::after,.mt-settings summary::after,.sos-link::after,.how-case::after,.how-back::after,.how-next::after,.how-play::after,.eb-reset::after,a.home::after{content:"";position:absolute;inset:-6px;min-width:44px;min-height:44px;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% + 12px);height:calc(100% + 12px)}
 }
 
 /* A required answer that is missing: outlined in place, never a pop-up */
@@ -1761,7 +1761,7 @@ details.rule[open] summary::before{content:"";transform:rotate(90deg)}
   .stepper button,.stepper .dot{position:relative}
   .stepper button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
   /* phone numbers inside sentences: a bigger hit area, same look */
-  p a[href^="tel:"],li a[href^="tel:"],.emergency a[href^="tel:"],span a[href^="tel:"]{display:inline-block;padding:12px 4px;margin:-12px -4px}
+  p a[href^="tel:"],li a[href^="tel:"],.emergency a[href^="tel:"],span a[href^="tel:"],aside a[href^="tel:"],.faq-more a,.soon-note a{display:inline-block;padding:14px 4px;margin:-14px -4px}
 }
 /* Welcome: never slides under the red SOS bar. The card is centred when it fits and starts
    below the bar (and scrolls) when the phone is short, so the logo is never cut. */
@@ -2008,7 +2008,7 @@ body > *{transition:opacity .15s ease-out}
 /* Tap targets: at least 44 px, the icon stays small. */
 .btn.small,.theme-toggle,.mt-settings summary,.info-btn,.launch-x{min-height:44px;min-width:44px}
 #m-home button,#m-clients button,.region-pick button{min-height:44px}
-footer a{display:inline-block;padding:10px 0}
+footer a{display:inline-block;padding:12px 0}
 /* Ask sheet: both buttons the same height. */
 .ask-acts .btn,.ask-done .btn{min-height:48px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .ask-done .btn+.btn{margin-left:8px!important}
