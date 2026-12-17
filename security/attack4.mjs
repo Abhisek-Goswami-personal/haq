@@ -21,7 +21,7 @@ for (const pg of pages) {
           for (const s of document.querySelectorAll("select")) { try { s.selectedIndex = s.options.length - 1; s.dispatchEvent(new Event("change", { bubbles: true })); } catch {} }
           for (const c of document.querySelectorAll("input[type=checkbox]")) { try { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); } catch {} } }, PAY);
         const btns = await p.$$("button:not([disabled]), summary, [role=tab]");
-        for (const bt of btns.slice(0, 60)) { const t = (await bt.innerText().catch(() => "")).toLowerCase(); if (/delete|clear all|translate|download|print|share|call|copy and open|open the official|send/.test(t)) continue; await bt.click({ timeout: 800, trial: false }).catch(() => {}); await p.waitForTimeout(40); }
+        for (const bt of btns.slice(0, 60)) { const t = (await bt.innerText().catch(() => "")).toLowerCase(); if ((await bt.getAttribute("id").catch(() => "")) === "mt-go") continue; if (/delete|clear all|translate|download|print|share|call|copy and open|open the official|send/.test(t)) continue; await bt.click({ timeout: 800, trial: false }).catch(() => {}); await p.waitForTimeout(40); }
       }
     }
     await p.waitForTimeout(500);
@@ -30,4 +30,15 @@ for (const pg of pages) {
     await ctx.close();
   }
 }
+// Words carried in from search must never reach page translation, even when Report shows them cut short.
+{ const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const bodies = [];
+  await ctx.addInitScript(() => { try { localStorage.setItem("haq.lang", "de"); localStorage.setItem("haq.lt.server", "https://libretranslate.com"); localStorage.setItem("lt.server", "https://libretranslate.com"); } catch {} });
+  await p.route("https://libretranslate.com/**", (r) => { const q = JSON.parse(r.request().postData() || "{}").q || []; bodies.push(r.request().postData() || ""); r.fulfill({ contentType: "application/json", body: JSON.stringify({ translatedText: q }) }); });
+  const SAID = "zzsecretmark the driver locked the doors and would not let me out of the cab near the old market road last night";
+  await p.goto(`${base}/report.html#said=${encodeURIComponent(SAID)}`, { waitUntil: "load" }).catch(() => {}); await p.waitForTimeout(900);
+  await p.evaluate(() => document.getElementById("mt-go")?.click()); await p.waitForTimeout(1500);
+  const leak = bodies.some((x) => x.includes("zzsecretmark") || x.includes("locked the doors"));
+  out.push(`report.html said: translate requests=${bodies.length} ${leak ? "TYPED TEXT SENT to translation" : "typed words kept out"}`); await ctx.close(); }
 console.log(out.join("\n")); await b.close();
+// Any call to another site, or any typed text in a translation request, fails the run.
+if (out.some((l) => /TYPED TEXT SENT|DIALOG|offsite=(?!none)/.test(l) || /ran=[1-9]|injectedEls=[1-9]/.test(l))) process.exit(1);

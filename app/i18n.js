@@ -32,7 +32,8 @@ export function loadLang(lang) {
 
 const LANGS = [["en", "English"], ["hi", "हिन्दी"], ["bn", "বাংলা"], ["mr", "मराठी"], ["ta", "தமிழ்"], ["te", "తెలుగు"], ["kn", "ಕನ್ನಡ"], ["ml", "മലയാളം"], ["ur", "اردو"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"]];
 export const LANG_CODES = LANGS.map(([id]) => id);
-const DEFAULT_SERVER = "https://libretranslate.com";
+// No default server: page translation stays off until the person saves a server themselves.
+const SERVER_HINT = "https://libretranslate.com";
 
 // Light, optional per-browser memory; the app works the same without it.
 const store = {
@@ -49,7 +50,8 @@ const store = {
   } catch { /* no storage: the page stays in its current language */ }
 })();
 
-const safeServer = () => { const s = store.get("lt.server", DEFAULT_SERVER); return /^https?:\/\/[^\s]+$/i.test(s) ? s : DEFAULT_SERVER; };
+const safeServer = () => { const s = store.get("lt.server", ""); return /^https?:\/\/[^\s]+$/i.test(s) ? s : ""; };
+export const canMachine = (lang) => lang !== "en" && !!safeServer();
 
 const english = new WeakMap(); // original English of each translated node
 
@@ -234,7 +236,7 @@ function textNodes(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(n) {
       if (!/\p{L}/u.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-      if (typed.some((v) => n.nodeValue.includes(v))) return NodeFilter.FILTER_REJECT;
+      if (typed.some((v) => n.nodeValue.includes(v) || (v.length >= 20 && n.nodeValue.includes(v.slice(0, 20))))) return NodeFilter.FILTER_REJECT; // also a typed line that the page shows cut short
       for (let el = n.parentElement; el && el !== root.parentElement; el = el.parentElement) {
         if (SKIP.has(el.tagName) || el.closest("[data-i18n],.notranslate,#langbar,#pack-print")) return NodeFilter.FILTER_REJECT;
       }
@@ -254,7 +256,7 @@ function restoreMachine() {
 
 export async function machineTranslate(lang, { server = safeServer(), key = store.get("lt.key", ""), fetchImpl = fetch } = {}) {
   restoreMachine();
-  if (lang === "en") return 0;
+  if (lang === "en" || !server) return 0; // nothing is sent anywhere until a server was saved
   const nodes = textNodes(document.body);
   let done = 0;
   for (let i = 0; i < nodes.length; i += 40) {
@@ -299,7 +301,7 @@ function langBar() {
     <details class="mt-settings"><summary data-i18n="lang.settings">Settings</summary><div class="mt-pop">
       <div id="tips-set"></div>
       <h4 class="mt-h" data-i18n="lang.mt.h">Machine translation</h4>
-      <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${lang === "en" ? " hidden" : ""}>Translate the whole page (machine translation)</button>
+      <button type="button" class="btn ghost small" id="mt-go" data-i18n="lang.machine"${canMachine(lang) ? "" : " hidden"}>Translate the whole page (machine translation)</button>
       <p class="muted" data-i18n="lang.note">The page's text is sent to the LibreTranslate server you choose. Your typed details, drafts and files are not sent. The English text is the reference.</p>
       <label><span data-i18n="lang.server">Server</span><input id="mt-server" type="url"></label>
       <label><span data-i18n="lang.key">API key (if needed)</span><input id="mt-key" type="password" autocomplete="off" value=""></label>
@@ -325,22 +327,22 @@ function langBar() {
   const pops = [...bar.querySelectorAll("details")];
   pops.forEach((d) => d.addEventListener("toggle", () => { if (d.open) pops.forEach((o) => { if (o !== d) o.open = false; }); }));
   document.getElementById("mt-key").value = store.get("lt.key", "");
-  document.getElementById("mt-server").value = store.get("lt.server", DEFAULT_SERVER);
+  document.getElementById("mt-server").value = store.get("lt.server", ""); document.getElementById("mt-server").placeholder = SERVER_HINT;
   const select = document.getElementById("lang-select");
   select.addEventListener("change", async () => {
     try { await loadLang(select.value); } catch { /* not reachable: labels stay as they are */ }
     store.set("lang", select.value);
     restoreMachine();
     applyBuiltIn(select.value);
-    document.getElementById("mt-go").hidden = select.value === "en";
+    document.getElementById("mt-go").hidden = !canMachine(select.value);
     document.dispatchEvent(new CustomEvent("haq:lang", { detail: select.value }));
   });
   document.getElementById("mt-save").addEventListener("click", () => {
-    const server = document.getElementById("mt-server").value.trim() || DEFAULT_SERVER;
+    const server = document.getElementById("mt-server").value.trim();
     if (!/^https?:\/\/[^\s]+$/i.test(server)) { document.getElementById("mt-msg").textContent = "Enter a server address starting with https://"; return; }
     store.set("lt.server", server);
     store.set("lt.key", document.getElementById("mt-key").value.trim());
-    document.getElementById("mt-msg").textContent = "Saved on this device.";
+    document.getElementById("mt-msg").textContent = "Saved on this device."; document.getElementById("mt-go").hidden = !canMachine(select.value);
   });
   document.getElementById("mt-go").addEventListener("click", async () => {
     const msg = document.getElementById("mt-msg");

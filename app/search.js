@@ -951,7 +951,7 @@ function sheet() {
     if (e.target.closest("[data-ask]")) { askView(input.value.trim()); return; }
     const s = e.target.closest("[data-try]");
     if (s) { input.value = s.dataset.try; draw(); input.focus(); return; }
-    const a = e.target.closest("a.srch-r");
+    const a = e.target.closest("a[href]");
     if (a && !a.target) dlg.close();
   });
   dlg.addEventListener("close", () => { input.value = ""; document.documentElement.classList.remove("srch-open"); });
