@@ -1171,6 +1171,7 @@ export default {
   "e.g. Security guard at the gate, and their phone number": "ഉദാ. ഗേറ്റിലെ സെക്യൂരിറ്റി ഗാർഡ്, അവരുടെ ഫോൺ നമ്പറും",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "ഈ സന്ദർശനത്തിലെ നിങ്ങളുടെ ഉത്തരങ്ങൾ തിരിച്ചെത്തി. ഫയലുകൾ വീണ്ടും ചേർക്കണം. അവ മായ്ക്കാൻ വീണ്ടും തുടങ്ങുക ടാപ്പ് ചെയ്യുക.",
   "Your words are kept in What happened:": "നിങ്ങളുടെ വാക്കുകൾ \"എന്താണ് സംഭവിച്ചത്\" എന്ന ബോക്സിൽ വച്ചിട്ടുണ്ട്:",
+  "Added below what you wrote before. Remove anything that is not part of this case.": "നിങ്ങൾ മുമ്പ് എഴുതിയതിന് താഴെ ഇത് ചേർത്തു. ഈ കേസിന്റെ ഭാഗമല്ലാത്തത് നീക്കം ചെയ്യുക.",
   "Answer the questions to see the laws.": "നിയമങ്ങൾ കാണാൻ ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക.",
   "{n} possible": "{n} സാധ്യം",
   "Haq was updated. Your answers are kept.": "Haq അപ്ഡേറ്റ് ചെയ്തു. നിങ്ങളുടെ ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്.",

@@ -1171,6 +1171,7 @@ export default {
   "e.g. Security guard at the gate, and their phone number": "جیسے گیٹ پر سیکیورٹی گارڈ، اور اس کا فون نمبر",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "اس بار کے آپ کے جواب واپس آ گئے ہیں۔ فائلیں دوبارہ شامل کرنی ہوں گی۔ انہیں مٹانے کے لیے دوبارہ شروع کریں پر ٹیپ کریں۔",
   "Your words are kept in What happened:": "آپ کے الفاظ \"کیا ہوا\" والے خانے میں رکھے گئے ہیں:",
+  "Added below what you wrote before. Remove anything that is not part of this case.": "یہ آپ کے پہلے لکھے کے نیچے شامل کیا گیا ہے۔ جو اس معاملے کا حصہ نہیں، اسے ہٹا دیں۔",
   "Answer the questions to see the laws.": "قوانین دیکھنے کے لیے سوالوں کے جواب دیں۔",
   "{n} possible": "{n} ممکنہ",
   "Haq was updated. Your answers are kept.": "Haq اپ ڈیٹ ہو گیا۔ آپ کے جواب محفوظ ہیں۔",

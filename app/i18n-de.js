@@ -1261,6 +1261,7 @@ export default {
   "e.g. Security guard at the gate, and their phone number": "z. B. der Wachmann am Tor und seine Telefonnummer",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "Deine Antworten aus diesem Besuch sind wieder da. Dateien müssen neu hinzugefügt werden. Tippe auf Neu beginnen, um sie zu löschen.",
   "Your words are kept in What happened:": "Deine Worte stehen unter „Was passiert ist“:",
+  "Added below what you wrote before. Remove anything that is not part of this case.": "Unter deinem früheren Text hinzugefügt. Entferne alles, was nicht zu diesem Fall gehört.",
   "Answer the questions to see the laws.": "Beantworte die Fragen, um die Gesetze zu sehen.",
   "{n} possible": "{n} möglich",
   "Haq was updated. Your answers are kept.": "Haq wurde aktualisiert. Deine Antworten bleiben erhalten.",

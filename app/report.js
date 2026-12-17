@@ -45,10 +45,11 @@ function keptNote() {
 }
 // Words carried in from search: say plainly that they were kept, since the first screen shows no law yet.
 // Built with textContent only: the words are the person's own and are never treated as markup.
-function saidNote(said) {
+function saidNote(said, added) {
   const n = document.createElement("p");
   n.className = "callout amber kept";
-  n.textContent = `${t("Your words are kept in What happened:")} “${said.slice(0, 80)}${said.length > 80 ? "…" : ""}”. ${t("Answer the questions to see the laws.")}`;
+  const q = document.createElement("q"); q.className = "notranslate"; q.textContent = said.slice(0, 80) + (said.length > 80 ? "…" : ""); // the person's words never go to page translation
+  n.append(`${t("Your words are kept in What happened:")} `, q, `. ${added ? t("Added below what you wrote before. Remove anything that is not part of this case.") + " " : ""}${t("Answer the questions to see the laws.")}`);
   $("form").prepend(n);
   $("form").addEventListener("change", () => n.remove(), { once: true });
 }
@@ -170,8 +171,8 @@ async function init() {
   // "What happened, in your own words", and the laws they point to show at once. The words stay on the phone.
   // They are read and cleared from the address here, and added below, after this visit's answers are back,
   // so a second search never loses its words to the first one.
-  const said = (new URLSearchParams(location.hash.slice(1)).get("said") || "").slice(0, 300).trim();
-  if (said) history.replaceState(null, "", location.pathname + location.search);
+  const readSaid = () => { const w = (new URLSearchParams(location.hash.slice(1)).get("said") || "").slice(0, 300).trim(); if (w) history.replaceState(null, "", location.pathname + location.search); return w; };
+  const said = readSaid();
   // Links from search such as report.html#app=uber (or #app=other&name=Dunzo) start a report about that app.
   const appLink = (h) => {
     const p = new URLSearchParams(h.slice(1)), id = p.get("app");
@@ -201,15 +202,18 @@ async function init() {
     if (wanted && (!d || wanted !== $("platform").value)) appLink(location.hash);
   }
   const saveNow = () => draft.save({ step, proof: [...proofTicks] });
-  if (said) {
+  const takeSaid = (said) => {
+    if (!said) return;
     const cur = $("d-what").value.trim();
     if (!cur.includes(said)) $("d-what").value = cur ? `${cur}\n${said}` : said;
-    saveNow(); renderHints(); saidNote(said);
+    saveNow(); renderHints(); document.querySelector("p.kept")?.remove(); saidNote(said, !!cur && !cur.includes(said));
     if (!$("live-hints").hidden) { $("live-box").open = true; $("live-box").scrollIntoView({ block: "nearest" }); }
-  }
+  };
+  takeSaid(said);
   $("form").addEventListener("input", saveNow);
   $("form").addEventListener("change", saveNow);
   addEventListener("hashchange", () => {
+    const w = readSaid(); if (w) { takeSaid(w); return; } // search used while already on Report
     const id = new URLSearchParams(location.hash.slice(1)).get("example");
     if (id && EXAMPLES.some((e) => e.id === id)) { $("example").value = id; loadExample(id); }
     else if (new URLSearchParams(location.hash.slice(1)).get("app") !== $("platform").value) appLink(location.hash);

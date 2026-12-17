@@ -1171,6 +1171,7 @@ export default {
   "e.g. Security guard at the gate, and their phone number": "ಉದಾ. ಗೇಟ್‌ನಲ್ಲಿರುವ ಸೆಕ್ಯುರಿಟಿ ಗಾರ್ಡ್, ಮತ್ತು ಅವರ ಫೋನ್ ಸಂಖ್ಯೆ",
   "Your answers from this visit are back. Files need adding again. Tap Start over to clear them.": "ಈ ಭೇಟಿಯ ನಿಮ್ಮ ಉತ್ತರಗಳು ಮರಳಿ ಬಂದಿವೆ. ಫೈಲ್‌ಗಳನ್ನು ಮತ್ತೆ ಸೇರಿಸಬೇಕು. ಅವುಗಳನ್ನು ಅಳಿಸಲು ಮತ್ತೆ ಶುರು ಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
   "Your words are kept in What happened:": "ನಿಮ್ಮ ಮಾತುಗಳನ್ನು \"ಏನು ನಡೆಯಿತು\" ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಇಡಲಾಗಿದೆ:",
+  "Added below what you wrote before. Remove anything that is not part of this case.": "ನೀವು ಮೊದಲು ಬರೆದದ್ದರ ಕೆಳಗೆ ಇದನ್ನು ಸೇರಿಸಲಾಗಿದೆ. ಈ ಪ್ರಕರಣಕ್ಕೆ ಸಂಬಂಧಿಸದ್ದನ್ನು ತೆಗೆದುಹಾಕಿ.",
   "Answer the questions to see the laws.": "ಕಾನೂನುಗಳನ್ನು ನೋಡಲು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.",
   "{n} possible": "{n} ಸಾಧ್ಯ",
   "Haq was updated. Your answers are kept.": "Haq ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ. ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
