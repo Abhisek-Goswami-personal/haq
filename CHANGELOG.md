@@ -9,13 +9,15 @@
 - **Intelligent SOS (patent pending).** Hold the SOS button to get help: a ready message, your live location if you choose to share it, the emergency number where you are, and a Zero FIR draft you can save.
 - **Know your data.** Answer a few questions from your own device's Settings and see a score, what to fix first, and a ready letter asking a company what it holds about you. In all 12 languages.
 - **Check a Zero FIR from SOS.** In Report, add the PDF you saved from SOS. Haq reads it on your device, and you confirm the laws and print the FIR form.
+- **A bottom bar that follows you.** On Home it has Home, Settings and About Haq; the menu at the top opens every feature. Inside a feature it shows that feature's steps.
 
 ### Better
 - Report: proof you add (a screenshot or PDF) is read on your device and makes the suggested laws more exact. Words you type in search carry into Report.
 - Scam: a screenshot or PDF of the scam message can be read on your device.
 - Schemes: describing someone else ("my mother is 70") no longer changes your own answers.
 - Every download button gives a PDF.
-- Search finds more everyday sentences.
+- Search finds more everyday sentences, and Hindi searches such as "डिजिटल अरेस्ट" find the Scam page.
+- Icons come only from the Haq icon pack; no symbol characters.
 
 ### Fixed
 - Haq could stay on an old copy on a phone. Home, SOS and Know your data now update themselves with each release.

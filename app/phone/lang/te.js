@@ -692,7 +692,7 @@ export default {
 "It only reads. Nothing is changed, installed, deleted or sent.": "ఇది చదవడం మాత్రమే చేస్తుంది. ఏదీ మార్చబడదు, ఇన్‌స్టాల్ కాదు, తొలగించబడదు, పంపబడదు.",
 "You then copy what appeared and paste it back here, and Haq explains it in plain words. If you would rather not, tap Back: the check works without it.": "ఆ తర్వాత అక్కడ కనిపించినదాన్ని కాపీ చేసి ఇక్కడ పేస్ట్ చేస్తారు, Haq దాన్ని సులభమైన మాటల్లో వివరిస్తుంది. మీకు ఇష్టం లేకపోతే, వెనక్కి నొక్కండి: ఇది లేకుండా కూడా తనిఖీ పనిచేస్తుంది.",
 "It is open": "అది తెరుచుకుంది",
-"Copied ✓ (tap to copy again)": "కాపీ అయింది ✓ (మళ్లీ కాపీ చేయడానికి నొక్కండి)",
+"Copied (tap to copy again)": "కాపీ అయింది (మళ్లీ కాపీ చేయడానికి నొక్కండి)",
 "1. Copy the command": "1. కమాండ్ కాపీ చేయండి",
 "Select the grey box and copy it yourself.": "బూడిద రంగు పెట్టెను ఎంచుకుని మీరే కాపీ చేయండి.",
 "Copied. Now go to the other window.": "కాపీ అయింది. ఇప్పుడు ఆ ఇంకో విండోకు వెళ్లండి.",

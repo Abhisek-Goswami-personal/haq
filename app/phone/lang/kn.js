@@ -692,7 +692,7 @@ export default {
 "It only reads. Nothing is changed, installed, deleted or sent.": "ಅದು ಓದುತ್ತದೆ ಅಷ್ಟೇ. ಏನನ್ನೂ ಬದಲಾಯಿಸುವುದಿಲ್ಲ, ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವುದಿಲ್ಲ, ಅಳಿಸುವುದಿಲ್ಲ, ಕಳುಹಿಸುವುದಿಲ್ಲ.",
 "You then copy what appeared and paste it back here, and Haq explains it in plain words. If you would rather not, tap Back: the check works without it.": "ನಂತರ ಅಲ್ಲಿ ಕಾಣಿಸಿದ್ದನ್ನು ಕಾಪಿ ಮಾಡಿ ಇಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡುತ್ತೀರಿ, Haq ಅದನ್ನು ಸರಳ ಪದಗಳಲ್ಲಿ ವಿವರಿಸುತ್ತದೆ. ನಿಮಗೆ ಬೇಡವೆನಿಸಿದರೆ ಹಿಂದೆ ಟ್ಯಾಪ್ ಮಾಡಿ: ಇದಿಲ್ಲದೆಯೂ ಪರಿಶೀಲನೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
 "It is open": "ಅದು ತೆರೆದಿದೆ",
-"Copied ✓ (tap to copy again)": "ಕಾಪಿ ಆಗಿದೆ ✓ (ಮತ್ತೆ ಕಾಪಿ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ)",
+"Copied (tap to copy again)": "ಕಾಪಿ ಆಗಿದೆ (ಮತ್ತೆ ಕಾಪಿ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ)",
 "1. Copy the command": "1. ಕಮಾಂಡ್ ಕಾಪಿ ಮಾಡಿ",
 "Select the grey box and copy it yourself.": "ಬೂದು ಬಾಕ್ಸ್ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ನೀವೇ ಕಾಪಿ ಮಾಡಿ.",
 "Copied. Now go to the other window.": "ಕಾಪಿ ಆಗಿದೆ. ಈಗ ಇನ್ನೊಂದು ವಿಂಡೋಗೆ ಹೋಗಿ.",

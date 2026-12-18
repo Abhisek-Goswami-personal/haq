@@ -25,14 +25,11 @@ for (const width of [390, 1280]) {
       const page = await ctx.newPage();
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       page.on("pageerror", (e) => errors.push(String(e)));
-      await page.goto(`${origin}/sos.html`); await page.locator("#practice").check();
+      await page.goto(`${origin}/sos.html`);
       await page.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready);
       await page.waitForTimeout(500);
       const atLoad = requests.length;
 
-      // Practice banner and practice colour from the first second.
-      assert.equal(await page.locator(".pbanner").first().isVisible(), true);
-      assert.match(await page.locator(".pbanner").first().innerText(), /PRACTICE: nothing is sent/);
 
       // A short tap does nothing; a 1-second hold starts SOS.
       const sos = page.locator("#sos");
@@ -42,12 +39,11 @@ for (const width of [390, 1280]) {
       await page.locator("#active").waitFor();
       await page.waitForFunction(() => /28\.61390,77\.20900/.test(document.getElementById("preview").textContent));
 
-      // Practice: Call 112 never dials, Send goes to the private tracker without numbers.
+      // Live: Call dials the emergency number, Send opens the phone's own text app. Neither is tapped here.
       const call = page.locator("#call");
-      assert.equal(await call.getAttribute("href"), null);
-      assert.match(await call.innerText(), /Practice: would call \d{3,5}/);
+      assert.match(await call.getAttribute("href"), /^tel:\d{3,5}$/);
       const href = await page.locator("#send").getAttribute("href");
-      assert.equal(href, "#preview", "practice: Send stays on this page, nothing leaves");
+      assert.match(href, /^sms:/, "Send opens the phone's own text app");
       assert.equal(await page.locator("#send").getAttribute("target"), null);
       const preview = await page.locator("#preview").innerText();
       assert.ok(preview.split("\n")[0].length <= 160);
@@ -64,11 +60,10 @@ for (const width of [390, 1280]) {
       // Silent: black screen with a small send button.
       await page.click("#silent");
       assert.equal(await page.locator("#silentScreen").isVisible(), true);
-      assert.equal(await page.locator("#silentScreen .pbanner").isVisible(), true);
       await page.click("#unsilent");
       // Hindi.
       await page.selectOption("#lang", "hi");
-      assert.match(await page.locator("#call").innerText(), /अभ्यास/);
+      assert.match(await page.locator("#call").innerText(), /112 पर कॉल करें/);
       // Every language is offered; Urdu reads right to left; the choice changes the whole screen.
       assert.equal(await page.locator("#lang option").count(), 12);
       await page.selectOption("#lang", "ur");
@@ -108,7 +103,7 @@ test("trip watch: starts from the first fix, counts down, gets the message ready
   try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 28.6139, longitude: 77.209, accuracy: 15 }, permissions: ["geolocation"] });
     const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
-    await page.clock.install(); await page.goto(`${origin}/sos.html`); await page.locator("#practice").check();
+    await page.clock.install(); await page.goto(`${origin}/sos.html`);
     await page.locator("#tripmin").selectOption("15"); await page.locator("#tripgo").click();
     await page.clock.runFor(3000);
     assert.equal(await page.locator("#active").isVisible(), true);
@@ -119,7 +114,7 @@ test("trip watch: starts from the first fix, counts down, gets the message ready
     assert.doesNotMatch(await page.locator("#preview").innerText(), /No check in/);
     await page.clock.runFor(3 * 60 * 1000);
     assert.match(await page.locator("#preview").innerText(), /No check in\./); assert.match(await page.locator("#why").innerText(), /check in/i);
-    assert.match(await page.locator("#send").getAttribute("href"), /^#preview$/, "practice mode: nothing is sent to anyone");
+    assert.match(await page.locator("#send").getAttribute("href"), /^sms:/, "the message is ready; nothing is sent until Send is tapped");
     await page.locator("#tripsafe").click(); assert.equal(await page.locator("#tripline").isHidden(), true);
     assert.doesNotMatch(await page.locator("#preview").innerText(), /No check in/);
     assert.deepEqual(errors, []);
@@ -133,11 +128,9 @@ test("live by default: Send opens a text to the saved number, Call dials the eme
     const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
     await page.clock.install(); await page.goto(`${origin}/sos.html`);
     await page.locator("#contacts").fill("+910000000000"); await page.locator("#contacts").dispatchEvent("change");
-    assert.equal(await page.locator("#practice").isChecked(), false, "live by default");
     await page.locator("#sos").dispatchEvent("pointerdown"); await page.clock.runFor(1500); await page.locator("#sos").dispatchEvent("pointerup");
     await page.clock.runFor(3000);
     assert.equal(await page.locator("#active").isVisible(), true);
-    assert.equal(await page.locator(".pbanner").first().isVisible(), false, "no practice banner when live");
     assert.equal(await page.locator("#call").getAttribute("href"), "tel:112", "Call dials the emergency number");
     assert.equal(await page.locator("#call").evaluate((a) => new Promise((done) => { document.addEventListener("click", (e) => { done(e.defaultPrevented); e.preventDefault(); }, { once: true }); a.click(); })), false, "live: the tap really dials; the emergency number is never dialled");
     assert.match(await page.locator("#callc").getAttribute("href"), /^tel:\+?\d+$/, "Call your own saved number");
@@ -153,28 +146,12 @@ test("live by default: Send opens a text to the saved number, Call dials the eme
   } finally { await browser.close(); server.close(); }
 });
 
-test("replay: a simulated fall opens the Are you OK prompt, a dropped phone does not, I'm OK closes it, nothing is sent", async () => {
+test("no practice mode: the page has no practice switch, banner or test replay", async () => {
   const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
   try {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 28.6139, longitude: 77.209, accuracy: 15 }, permissions: ["geolocation"] });
-    const page = await ctx.newPage(); const errors = [], reqs = []; page.on("pageerror", (e) => errors.push(String(e))); page.on("request", (r) => reqs.push(r.url()));
-    await page.clock.install(); await page.goto(`${origin}/sos.html`);
-    assert.equal(await page.locator("#replaybox").isHidden(), true, "hidden until Practice is on");
-    await page.locator("#practice").check();
-    await page.locator("#replaywhat").selectOption("phoneDropped"); await page.locator("#replaygo").click(); await page.waitForFunction(() => document.getElementById("replayout").textContent); await page.clock.runFor(500);
-    assert.match(await page.locator("#replayout").innerText(), /No guess\. As expected/); assert.equal(await page.locator("#ask").isHidden(), true);
-    await page.evaluate(() => { document.getElementById("replayout").textContent = ""; }); await page.locator("#replaywhat").selectOption("personFalls"); await page.locator("#replaygo").click(); await page.waitForFunction(() => document.getElementById("replayout").textContent); await page.clock.runFor(1500);
-    assert.equal(await page.locator("#ask").isVisible(), true); assert.match(await page.locator("#askq").innerText(), /Are you OK/); assert.match(await page.locator("#askleft").innerText(), /fall/i);
-    assert.equal(await page.locator("#askcall").getAttribute("href"), null, "no 112 link in test mode");
-    await page.locator("#stop").dispatchEvent("click"); await page.clock.runFor(300); // the prompt covers the screen; Stop still works
-    assert.equal(await page.locator("#ask").isHidden(), true); assert.equal(await page.locator("#replayout").innerText(), "", "Stop clears the replay result");
-    await page.locator("#replaywhat").selectOption("personFalls"); await page.locator("#replaygo").click(); await page.waitForFunction(() => document.getElementById("replayout").textContent); await page.clock.runFor(500);
-    await page.locator("#askok").click(); await page.clock.runFor(500);
-    assert.equal(await page.locator("#ask").isHidden(), true);
-    await page.evaluate(() => { document.getElementById("replayout").textContent = ""; }); await page.locator("#replaygo").click(); await page.waitForFunction(() => document.getElementById("replayout").textContent); await page.clock.runFor(21000);
-    assert.match(await page.locator("#why").innerText(), /guessed a fall and nobody answered/);
-    assert.deepEqual(reqs.filter((u) => !u.startsWith(origin)), [], "nothing leaves the page");
-    assert.deepEqual(errors, []);
+    const page = await browser.newPage(); await page.goto(`${origin}/sos.html`);
+    assert.equal(await page.locator("#practice, .pbanner, #replaybox, #debug").count(), 0);
+    assert.doesNotMatch(await page.locator("body").innerText(), /practice|practise/i);
   } finally { await browser.close(); server.close(); }
 });
 

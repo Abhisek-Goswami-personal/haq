@@ -1183,8 +1183,8 @@ function renderTerm() {
     st.done = st.done || new Set();
     const total = 4, bar = h("div", { class: "progress" }, h("i", {})), cnt = h("span", { class: "small" }, "");
     const upd = () => { bar.firstChild.style.setProperty("--w", (st.done.size / total) * 100 + "%"); cnt.textContent = `${st.done.size} of ${total} done`; goBtn.className = "btn" + (st.done.size >= 3 ? " pop" : " alt"); };
-    const copyBtn = h("button", { class: "btn", type: "button" }, st.copied ? "Copied ✓ (tap to copy again)" : "1. Copy the command");
-    const copy = async () => { try { await navigator.clipboard.writeText(c.cmd); } catch { toast("Select the grey box and copy it yourself."); } st.copied = true; st.done.add(0); copyBtn.textContent = "Copied ✓ (tap to copy again)"; chk[0].checked = true; upd(); toast("Copied. Now go to the other window."); };
+    const copyBtn = h("button", { class: "btn", type: "button" }, st.copied ? "Copied (tap to copy again)" : "1. Copy the command");
+    const copy = async () => { try { await navigator.clipboard.writeText(c.cmd); } catch { toast("Select the grey box and copy it yourself."); } st.copied = true; st.done.add(0); copyBtn.textContent = "Copied (tap to copy again)"; chk[0].checked = true; upd(); toast("Copied. Now go to the other window."); };
     copyBtn.addEventListener("click", copy);
     const labels = ["Copied the command", "Pasted it in the window I opened", "Pressed Enter and waited a few seconds", "Selected everything that appeared and copied it"];
     const chk = labels.map((t, i) => h("input", { type: "checkbox", checked: st.done.has(i), on: { change: (e) => { e.target.checked ? st.done.add(i) : st.done.delete(i); upd(); } } }));

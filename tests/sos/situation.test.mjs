@@ -107,7 +107,7 @@ test("languages: every SOS language keeps the same placeholders as English, and 
       assert.equal(holes(v), holes(LANGS.en[k]), `${code}: ${k}`);
       assert.ok(String(v).trim().length > 0, `${code}: ${k} is empty`);
     }
-    if (code !== "en") assert.ok(Object.keys(words).length >= 151, `${code} has ${Object.keys(words).length} texts`);
+    if (code !== "en") assert.ok(Object.keys(words).length >= 136, `${code} has ${Object.keys(words).length} texts`);
   }
   for (const code of ["bn", "de", "es", "fr", "kn", "ml", "mr", "ta", "te", "ur"]) {
     const live = (await import(`../../app/sos/livelang/${code}.js`)).default;
@@ -116,5 +116,5 @@ test("languages: every SOS language keeps the same placeholders as English, and 
     assert.equal(holes(live.far), holes("{d}{dir}{drive}{walk}"), code);
   }
   assert.equal(pickLang("ta", "de", "fr-FR"), "ta"); assert.equal(pickLang(null, "de", "fr-FR"), "de"); assert.equal(pickLang(null, null, "fr-FR"), "fr"); assert.equal(pickLang(null, "xx", "zz"), "en");
-  assert.equal(t("de", "call", { n: "112" }), "112 anrufen"); assert.match(t("ur", "debug", { a: 1, h: 2, s: 3 }), /GPS/, "test-only lines fall back to English");
+  assert.equal(t("de", "call", { n: "112" }), "112 anrufen");
 });

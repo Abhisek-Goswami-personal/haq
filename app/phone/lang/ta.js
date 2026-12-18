@@ -692,7 +692,7 @@ export default {
 "It only reads. Nothing is changed, installed, deleted or sent.": "அது படிக்க மட்டுமே செய்யும். எதுவும் மாற்றப்படாது, நிறுவப்படாது, நீக்கப்படாது, அனுப்பப்படாது.",
 "You then copy what appeared and paste it back here, and Haq explains it in plain words. If you would rather not, tap Back: the check works without it.": "பிறகு அங்கே தோன்றியதை நகலெடுத்து இங்கே திரும்ப ஒட்டுவீர்கள், Haq அதை எளிய சொற்களில் விளக்கும். உங்களுக்கு விருப்பம் இல்லையென்றால், \"பின்செல்\" என்பதைத் தட்டுங்கள்: இது இல்லாமலும் சரிபார்ப்பு வேலை செய்யும்.",
 "It is open": "அது திறந்துள்ளது",
-"Copied ✓ (tap to copy again)": "நகலெடுக்கப்பட்டது ✓ (மீண்டும் நகலெடுக்கத் தட்டுங்கள்)",
+"Copied (tap to copy again)": "நகலெடுக்கப்பட்டது (மீண்டும் நகலெடுக்கத் தட்டுங்கள்)",
 "1. Copy the command": "1. கட்டளையை நகலெடுங்கள்",
 "Select the grey box and copy it yourself.": "சாம்பல் நிறப் பெட்டியைத் தேர்ந்தெடுத்து நீங்களே நகலெடுங்கள்.",
 "Copied. Now go to the other window.": "நகலெடுக்கப்பட்டது. இப்போது மற்ற சாளரத்துக்குச் செல்லுங்கள்.",

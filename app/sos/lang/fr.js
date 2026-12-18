@@ -2,10 +2,9 @@
 export default {
   sos: {
     name: "Français", title: "Haq SOS",
-    "practice.banner": "ENTRAÎNEMENT : rien n'est envoyé", "practice.toggle": "Mode entraînement",
-    hold: "Maintenez pour le SOS", "hold.hint": "Maintenez appuyé 1 seconde", "hold.practice": "Maintenez pour vous entraîner",
-    min: "min", call: "Appeler le {n}", "call.practice": "Entraînement : appellerait le {n}",
-    send: "Envoyer ma position", "send.update": "Envoyer une mise à jour", "send.practice": "Envoyer un message d'entraînement",
+    hold: "Maintenez pour le SOS", "hold.hint": "Maintenez appuyé 1 seconde",
+    min: "min", call: "Appeler le {n}",
+    send: "Envoyer ma position", "send.update": "Envoyer une mise à jour",
     "kind.q": "Dans quoi êtes-vous ? Un seul appui (facultatif)", "kind.car": "Voiture", "kind.bike": "Moto", "kind.auto": "Autorickshaw", "kind.bus": "Bus", "kind.train": "Train", "kind.truck": "Camion",
     "contacts.label": "Numéro à qui écrire (gardé uniquement sur ce téléphone)",
     "style.label": "Ton du message", "style.a": "A : urgent", "style.b": "B : faits neutres (recommandé)", "style.c": "C : prise de nouvelles calme",
@@ -63,8 +62,7 @@ export default {
     "people.low": "Faible lumière : une image éclaircie est analysée.",
     "people.dark": "Trop sombre pour que la caméra compte les personnes. Les ombres et le son fonctionnent toujours. Touchez Allumer la lumière.",
     "people.net": "Le compteur de personnes n'a pas pu se charger. Il réessaiera quand le téléphone sera en ligne.",
-    "replay.label": "Rejouer un événement simulé (test)", "replay.go": "Rejouer", "replay.same": "Le téléphone a estimé : {g}. Comme prévu.", "replay.none": "Aucune estimation. Comme prévu.", "replay.off": "Attendu {e}, obtenu {g}.", "replay.walk": "Message prêt : arrêt loin du départ. Comme prévu.", "replay.walkoff": "Attendu : arrêt loin du départ, rien obtenu.", "debug": "Test : GPS à {a} m près, changement de hauteur {h}, vitesse {s} m/s.",
-    "practice.gotest": ". Touchez ici pour désactiver l'entraînement.", "practice.sent": "Entraînement : rien n'a été envoyé. Désactivez le mode entraînement pour envoyer réellement.",
+
     "sound.level": "Niveau sonore : {l} (relatif au micro, pas le volume réel).", "sound.alarm": "Un bip ressemblant à une alarme a été entendu. Ce n'est pas une vérification d'incendie.",
     "rec.start": "Démarrer l'enregistrement", "rec.stop": "Arrêter l'enregistrement", "rec.on": "Enregistrement… {s} s. Gardez cet écran ouvert.", "rec.done": "{s} s enregistrées. Empreinte {h}.", "rec.max": "Arrêté à 5 minutes.",
     "rec.save": "Sauvegarder l'enregistrement", "rec.note": "Sauvegarder la note de preuves", "rec.clear": "Tout effacer",

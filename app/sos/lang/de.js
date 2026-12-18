@@ -2,10 +2,9 @@
 export default {
   sos: {
     name: "Deutsch", title: "Haq SOS",
-    "practice.banner": "ÜBUNG: Es wird nichts gesendet", "practice.toggle": "Übungsmodus",
-    hold: "Für SOS gedrückt halten", "hold.hint": "1 Sekunde gedrückt halten", "hold.practice": "Zum Üben gedrückt halten",
-    min: "Min.", call: "{n} anrufen", "call.practice": "Übung: würde {n} anrufen",
-    send: "Meinen Standort senden", "send.update": "Jetzt Update senden", "send.practice": "Übungsnachricht senden",
+    hold: "Für SOS gedrückt halten", "hold.hint": "1 Sekunde gedrückt halten",
+    min: "Min.", call: "{n} anrufen",
+    send: "Meinen Standort senden", "send.update": "Jetzt Update senden",
     "kind.q": "Worin bist du unterwegs? Ein Tipp (optional)", "kind.car": "Auto", "kind.bike": "Motorrad", "kind.auto": "Autorikscha", "kind.bus": "Bus", "kind.train": "Zug", "kind.truck": "Lkw",
     "contacts.label": "Nummer für die SMS (bleibt nur auf diesem Telefon)",
     "style.label": "Wortlaut der Nachricht", "style.a": "A: dringend", "style.b": "B: neutrale Fakten (empfohlen)", "style.c": "C: ruhige Nachfrage",
@@ -63,8 +62,7 @@ export default {
     "people.low": "Wenig Licht: Es wird ein aufgehelltes Bild geprüft.",
     "people.dark": "Zu dunkel, die Kamera kann keine Personen zählen. Schatten und Ton funktionieren weiter. Tippe auf Licht einschalten.",
     "people.net": "Der Personenzähler konnte nicht geladen werden. Er versucht es erneut, sobald das Telefon online ist.",
-    "replay.label": "Simuliertes Ereignis abspielen (Test)", "replay.go": "Abspielen", "replay.same": "Das Handy hat geschätzt: {g}. Wie erwartet.", "replay.none": "Keine Schätzung. Wie erwartet.", "replay.off": "Erwartet {e}, erhalten {g}.", "replay.walk": "Nachricht bereit: weit weg angehalten. Wie erwartet.", "replay.walkoff": "Erwartet: weit weg angehalten, nichts erhalten.", "debug": "Test: GPS auf {a} m genau, Höhenänderung {h}, Tempo {s} m/s.",
-    "practice.gotest": ". Tippe hier, um die Übung auszuschalten.", "practice.sent": "Übung: Es wurde nichts gesendet. Schalte den Übungsmodus aus, um wirklich zu senden.",
+
     "sound.level": "Lautstärke: {l} (relativ zum Mikrofon, keine echte Lautstärke).", "sound.alarm": "Ein alarmähnliches Piepen war zu hören. Das ist keine Brandprüfung.",
     "rec.start": "Aufnahme starten", "rec.stop": "Aufnahme stoppen", "rec.on": "Aufnahme läuft… {s} s. Lass diesen Bildschirm offen.", "rec.done": "{s} s aufgenommen. Fingerabdruck {h}.", "rec.max": "Nach 5 Minuten gestoppt.",
     "rec.save": "Aufnahme speichern", "rec.note": "Beweisnotiz speichern", "rec.clear": "Alles löschen",

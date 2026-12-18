@@ -12,11 +12,9 @@
 <script type="module" src="sos.js"></script>
 </head>
 <body>
-<p class="pbanner" id="gotest" role="note" data-t="practice.banner">PRACTICE: nothing is sent</p>
 <header class="bar">
-  <span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><linearGradient id="sos-haq-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#d4114f"/></linearGradient><linearGradient id="sos-haq-ink" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="336"><stop offset="0" stop-color="#ff3d7f"/><stop offset="1" stop-color="#c7144e"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#sos-haq-bg)"/><path d="M256 92 L392 140 Q400 143 400 152 V246 C400 336 342 398 262 424 Q256 426 250 424 C170 398 112 336 112 246 V152 Q112 143 120 140 Z" fill="#fff"/><g fill="none" stroke="url(#sos-haq-ink)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M198 186 V330"/><path d="M314 186 V330"/><path d="M198 262 L240 300 L314 226"/></g></svg><span>Haq SOS</span></span>
+  <span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><linearGradient id="sos-haq-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#d4114f"/></linearGradient><linearGradient id="sos-haq-ink" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="336"><stop offset="0" stop-color="#ff3d7f"/><stop offset="1" stop-color="#c7144e"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#sos-haq-bg)"/><path d="M256 92 L392 140 Q400 143 400 152 V246 C400 336 342 398 262 424 Q256 426 250 424 C170 398 112 336 112 246 V152 Q112 143 120 140 Z" fill="#fff"/><g fill="none" stroke="url(#sos-haq-ink)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M198 186 V330"/><path d="M314 186 V330"/><path d="M198 262 L240 300 L314 226"/></g></svg><span>Haq Intelligent SOS</span></span>
   <span class="bar-end">
-    <label class="switch"><input type="checkbox" id="practice"> <span data-t="practice.toggle">Practice mode</span></label>
     <select id="lang" class="chip" aria-label="Language"></select>
   </span>
 </header>
@@ -114,7 +112,6 @@
   </div>
   <p id="tripline" class="line" role="status" hidden></p>
   <button type="button" id="tripsafe" class="second" data-t="trip.safe" hidden>I'm safe</button>
-  <p id="debug" class="note" hidden></p>
   <p id="guess" class="line guess" hidden></p>
   <div id="kinds" class="card" hidden>
     <p class="note" data-t="kind.q">What are you in? One tap (optional)</p>
@@ -135,22 +132,14 @@
   <p class="note" data-t="notperson">Haq never sends by itself. You tap Send.</p>
 </main>
 
-  <div id="replaybox" class="replay" hidden>
-    <label for="replaywhat" data-t="replay.label">Replay a simulated event (test)</label>
-    <select id="replaywhat"><option value="personFalls">Person falls (should guess FALL)</option><option value="carCrash">Car crash (should guess ACCIDENT)</option><option value="phoneDropped">Phone dropped (no guess)</option><option value="hardBraking">Hard braking (no guess)</option><option value="sitDownHard">Sitting down hard (no guess)</option><option value="walkAway">Walk away and stop (trip: stopped away)</option></select>
-    <button type="button" id="replaygo" class="second" data-t="replay.go">Replay</button>
-    <p id="replayout" class="note" role="status"></p>
-  </div>
 
 
 <div id="silentScreen" class="silent" hidden>
-  <p class="pbanner" data-t="practice.banner">PRACTICE: nothing is sent</p>
   <a id="send2" class="small-send" href="#" data-t="send">Send my location</a>
   <button type="button" id="unsilent" class="tiny" data-t="silent.exit">Exit silent</button>
 </div>
 
 <div id="ask" class="alarm" hidden role="alertdialog" aria-labelledby="askq">
-  <p class="pbanner" data-t="practice.banner">PRACTICE: nothing is sent</p>
   <p id="askq" class="count" aria-live="assertive" tabindex="-1"></p>
   <p id="askleft" class="line"></p>
   <button type="button" id="askok" class="big stopalarm" data-t="alert.ok">I'm OK</button>
@@ -158,7 +147,6 @@
 </div>
 
 <div id="alarm" class="alarm" hidden role="alertdialog" aria-labelledby="count">
-  <p class="pbanner" data-t="practice.banner">PRACTICE: nothing is sent</p>
   <p id="count" class="count" aria-live="assertive"></p>
   <button type="button" id="alarmStop" class="big stopalarm" data-t="cancel">Cancel</button>
 </div>

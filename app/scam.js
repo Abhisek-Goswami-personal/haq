@@ -242,7 +242,7 @@ function render() {
     <div id="proof" aria-hidden="true"><h1>${esc(tr("Scam report"))}</h1><h2>${esc(where)}</h2><ul class="proof-routes">${routesFor(pack, a.country, a).map(plainRoute).join("")}</ul>
       ${app ? `<p>${esc(tr("How to report it on"))} ${esc(app.name)}: ${esc(app.url)}</p>` : ""}
       <h2>${esc(tr("Your report, ready to copy"))}</h2>${rows ? `<dl class="kvs">${rows}</dl>` : ""}
-      <h2>${esc(tr("Proof to attach"))}</h2><ul class="proof-list">${(pack.evidence || []).map((e) => `<li><span>${(a.evidence || []).includes(e.id) ? "☑" : "☐"}</span> <b>${esc(tr(e.name))}</b><br><small>${esc(tr(e.how))}</small></li>`).join("")}</ul>
+      <h2>${esc(tr("Proof to attach"))}</h2><ul class="proof-list">${(pack.evidence || []).map((e) => `<li><span class="tick">${(a.evidence || []).includes(e.id) ? icon("check") : ""}</span> <b>${esc(tr(e.name))}</b><br><small>${esc(tr(e.how))}</small></li>`).join("")}</ul>
       <p class="muted small">${esc(tr("Prepared with Haq on my own device. I checked every detail."))}</p></div>
     ${sources ? `<details class="card sources"><summary>${esc(tr("Official sources for this country"))}</summary><ul>${sources}</ul><p class="muted">${esc(tr(pack.note))}</p></details>` : ""}`;
   $("result").hidden = false;

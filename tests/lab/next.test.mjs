@@ -59,10 +59,30 @@ test("inside the new look a tool keeps its own controls: only the page's bars, t
   assert.ok(!/ResizeObserver/.test(read("next.js")), "the tool scrolls itself, so sticky bars and pop-ups work");
 });
 
-test("the dock shows the features, and every feature opens its tool first", () => {
-  const html = read("index.html");
-  for (const f of ["report", "scam", "schemes", "compliance"]) assert.match(html, new RegExp(`href="#/f/${f}" data-dk="${f}"`));
-  assert.match(read("next.js"), /function feature\(id, mode = "use"/);
+test("the bottom bar has Home, Settings and About Haq only; the menu opens the features; a feature's steps go in the same bar", () => {
+  const html = read("index.html"), js = read("next.js");
+  const dock = html.slice(html.indexOf('<nav class="nx-dock"'), html.indexOf("</nav>", html.indexOf('<nav class="nx-dock"')));
+  assert.deepEqual([...dock.matchAll(/data-dk="(\w+)"/g)].map((m) => m[1]), ["home", "settings", "about"]);
+  assert.ok(!/More|dk-more|#\/f\//.test(dock), "no More button and no feature links in the bar");
+  assert.match(dock, /id="dk-steps"/, "the steps of a feature are drawn into this bar");
+  assert.ok(!/subdock|nx-sub/.test(html + js + read("next.css")), "one bar, no second bar above it");
+  assert.match(js, /FEATURES\.map\(\(f\) => item\(f, `#\/f\/\$\{f\.id\}`\)\)/, "the menu lists every feature");
+  assert.match(js, /report: \{ items: "#step-nav \[data-go\]", steps: \[\["Where", "pin"\], \["What", "alert"\], \["Who", "person"\], \["Details", "doc"\], \["Proof", "file"\], \["Review", "check"\]\] \}/, "Report shows its own six steps and presses the tool's own step buttons");
+  assert.match(js, /function feature\(id, mode = "use"/);
+});
+
+test("every step name in the bottom bar, long and short, is translated in all 11 other languages, and matches its tour", async () => {
+  const js = read("next.js"), grab = (name) => Function(`return (${js.slice(js.indexOf("{", js.indexOf(`const ${name} = `)), js.indexOf("\n};", js.indexOf(`const ${name} = `)) + 2)})`)();
+  const names = grab("STEP_NAMES"), short = grab("STEP_SHORT"), icons = grab("STEP_ICON");
+  const { TEXT } = await import("../../app/i18n-text.js"); const dict = { hi: TEXT.hi, bn: TEXT.bn };
+  for (const l of ["mr", "ta", "te", "kn", "ml", "ur", "es", "fr", "de"]) dict[l] = (await import(`../../app/i18n-${l}.js`)).default.text;
+  const words = new Set(["Home", "Settings", "About Haq", "Where", "What", "Who", "Details", "Proof", "Review", "Cyber breach", "Privacy notice", "Compliance map", ...Object.values(names).flat(), ...Object.values(short).flat()]);
+  words.delete("SOS"); // SOS is the same word in every language
+  for (const w of words) for (const [l, d] of Object.entries(dict)) assert.ok(Object.hasOwn(d, w), `"${w}" has no ${l} translation`);
+  for (const [shot, list] of Object.entries(names)) {
+    assert.equal(JSON.parse(read(`tours/${shot}-phone.json`)).steps.length, list.length, shot); assert.equal(icons[shot].length, list.length, shot);
+    if (short[shot]) assert.equal(short[shot].length, list.length, shot);
+  }
 });
 
 test("a law about children never matches unless the person chose a child, for every kind of event and person", async () => {

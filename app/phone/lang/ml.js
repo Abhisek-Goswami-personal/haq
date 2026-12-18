@@ -692,7 +692,7 @@ export default {
 "It only reads. Nothing is changed, installed, deleted or sent.": "അത് വായിക്കുക മാത്രമേ ചെയ്യൂ. ഒന്നും മാറ്റുകയോ ഇൻസ്റ്റാൾ ചെയ്യുകയോ മായ്ക്കുകയോ അയയ്ക്കുകയോ ഇല്ല.",
 "You then copy what appeared and paste it back here, and Haq explains it in plain words. If you would rather not, tap Back: the check works without it.": "എന്നിട്ട് അവിടെ വന്നത് കോപ്പി ചെയ്ത് ഇവിടെ തിരികെ പേസ്റ്റ് ചെയ്യുക, Haq അത് ലളിതമായ വാക്കുകളിൽ വിശദീകരിക്കും. താൽപ്പര്യമില്ലെങ്കിൽ പിന്നോട്ട് ടാപ്പ് ചെയ്യൂ: ഇതില്ലാതെയും പരിശോധന നടക്കും.",
 "It is open": "അത് തുറന്നു",
-"Copied ✓ (tap to copy again)": "കോപ്പി ചെയ്തു ✓ (വീണ്ടും കോപ്പി ചെയ്യാൻ ടാപ്പ് ചെയ്യൂ)",
+"Copied (tap to copy again)": "കോപ്പി ചെയ്തു (വീണ്ടും കോപ്പി ചെയ്യാൻ ടാപ്പ് ചെയ്യൂ)",
 "1. Copy the command": "1. കമാൻഡ് കോപ്പി ചെയ്യൂ",
 "Select the grey box and copy it yourself.": "ചാരനിറത്തിലുള്ള ബോക്സ് തിരഞ്ഞെടുത്ത് സ്വയം കോപ്പി ചെയ്യൂ.",
 "Copied. Now go to the other window.": "കോപ്പി ചെയ്തു. ഇനി മറ്റേ വിൻഡോയിലേക്ക് പോകൂ.",

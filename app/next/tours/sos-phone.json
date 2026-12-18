@@ -5,7 +5,7 @@
   {
    "img": "sos-phone-1.jpg",
    "x": 14.1,
-   "y": 21.74,
+   "y": 16.88,
    "w": 71.79,
    "h": 33.18,
    "tip": "In danger? Hold the SOS button for a moment."
@@ -13,7 +13,7 @@
   {
    "img": "sos-phone-2.jpg",
    "x": 8.97,
-   "y": 40.17,
+   "y": 35.31,
    "w": 82.05,
    "h": 6.64,
    "tip": "Optional: tap what is happening. It goes in your message."

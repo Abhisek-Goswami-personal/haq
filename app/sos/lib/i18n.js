@@ -3,26 +3,20 @@
 // Native speakers check every line before release.
 import bn from "../lang/bn.js"; import de from "../lang/de.js"; import es from "../lang/es.js"; import fr from "../lang/fr.js"; import kn from "../lang/kn.js";
 import ml from "../lang/ml.js"; import mr from "../lang/mr.js"; import ta from "../lang/ta.js"; import te from "../lang/te.js"; import ur from "../lang/ur.js";
-
 export const LANGS = {
   en: {
     name: "English",
-    title: "Haq SOS",
-    "practice.banner": "PRACTICE: nothing is sent",
-    "practice.toggle": "Practice mode",
+    title: "Haq Intelligent SOS",
+
     hold: "Hold for SOS",
     "hold.hint": "Press and hold for 1 second",
-    "hold": "Hold for SOS", "hold.practice": "Hold to practise", "min": "min",
+    "hold": "Hold for SOS","min": "min",
     call: "Call {n}",
-    "call.practice": "Practice: would call {n}",
     send: "Send my location",
     "send.update": "Send update now",
-    "send.practice": "Send practice message",
-    "replay.label": "Replay a simulated event (test)",
-    "replay.go": "Replay",
-    "replay.same": "Phone guessed: {g}. As expected.",
-    "replay.none": "No guess. As expected.",
-    "replay.off": "Expected {e}, got {g}.",
+
+
+
     "kind.q": "What are you in? One tap (optional)",
     "kind.car": "Car", "kind.bike": "Bike", "kind.auto": "Auto", "kind.bus": "Bus", "kind.train": "Train", "kind.truck": "Truck",
     "contacts.label": "Number to text (kept on this phone only)",
@@ -80,9 +74,7 @@ export const LANGS = {
     "contacts.ok": "Texts go to: {n}. Is this right?",
     "contacts.bad": "This does not look like a phone number. Check it.",
     "contacts.testmsg": "Haq test: this number will get my SOS texts. No action needed.",
-    "replay.walk": "Message ready: stopped away. As expected.",
-    "replay.walkoff": "Expected stopped away, got nothing.",
-    "debug": "Test: GPS within {a} m, height change {h}, speed {s} m/s.",
+
     "trip.safe": "I'm safe",
     "alert.q": "Are you OK?",
     "alert.left": "The phone sensed: {g}. A message is made ready in {n} s. You still tap Send.",
@@ -114,7 +106,7 @@ export const LANGS = {
     "light.shadow": "A shadow passed the camera ({n}, last at {at}). Not confirmed.",
     "people.seenfront": "People behind you: {n} (most at once: {m}). You are not counted. Counted on this phone. Not confirmed.",
     "people.seen": "People in view: {n} (most at once: {m}). Counted on this phone. Not confirmed.",
-    "people.off": "This phone cannot count people. Everything else still works.", "net.off": "No internet. Your text still goes by SMS if the phone has signal. If your messages app says it is waiting to connect, tap the message and choose to send it as SMS. In airplane mode nothing can leave the phone: turn it off.", "cam.light": "Turn on the light", "cam.lamp": "Screen light is on. Turn the phone brightness up. Tap to turn off.", "cam.lightoff": "Turn off the light", "people.low": "Low light: looking at a brightened picture.", "people.dark": "Too dark for the camera to count people. Shadows and sound still work. Tap Turn on the light.", "people.net": "The people counter could not load. It tries again when the phone is online.", "practice.gotest": ". Tap here to turn Practice off.", "practice.sent": "Practice: nothing was sent. Turn Practice mode off to send for real.",
+    "people.off": "This phone cannot count people. Everything else still works.", "net.off": "No internet. Your text still goes by SMS if the phone has signal. If your messages app says it is waiting to connect, tap the message and choose to send it as SMS. In airplane mode nothing can leave the phone: turn it off.", "cam.light": "Turn on the light", "cam.lamp": "Screen light is on. Turn the phone brightness up. Tap to turn off.", "cam.lightoff": "Turn off the light", "people.low": "Low light: looking at a brightened picture.", "people.dark": "Too dark for the camera to count people. Shadows and sound still work. Tap Turn on the light.", "people.net": "The people counter could not load. It tries again when the phone is online.",
     "sound.level": "Sound level: {l} (relative to the microphone, not real loudness).",
     "sound.alarm": "An alarm-like beeping was heard. This is not a fire check.",
     "rec.start": "Start recording", "rec.stop": "Stop recording",
@@ -133,22 +125,17 @@ export const LANGS = {
   },
   hi: {
     name: "हिन्दी",
-    title: "हक़ SOS",
-    "practice.banner": "अभ्यास: कुछ भी भेजा नहीं जाता",
-    "practice.toggle": "अभ्यास मोड",
+    title: "हक़ Intelligent SOS",
+
     hold: "SOS के लिए दबाकर रखें",
     "hold.hint": "1 सेकंड दबाकर रखें",
-    "hold": "SOS के लिए दबाकर रखें", "hold.practice": "अभ्यास के लिए दबाकर रखें", "min": "मिनट",
+    "hold": "SOS के लिए दबाकर रखें","min": "मिनट",
     call: "{n} पर कॉल करें",
-    "call.practice": "अभ्यास: यहाँ {n} पर कॉल होती",
     send: "मेरी लोकेशन भेजें",
     "send.update": "अभी अपडेट भेजें",
-    "send.practice": "अभ्यास संदेश भेजें",
-    "replay.label": "नकली घटना दोहराएँ (परीक्षण)",
-    "replay.go": "दोहराएँ",
-    "replay.same": "फ़ोन का अंदाज़ा: {g}। उम्मीद के मुताबिक।",
-    "replay.none": "कोई अंदाज़ा नहीं। उम्मीद के मुताबिक।",
-    "replay.off": "उम्मीद {e} थी, मिला {g}।",
+
+
+
     "kind.q": "आप किसमें हैं? एक टैप (वैकल्पिक)",
     "kind.car": "कार", "kind.bike": "बाइक", "kind.auto": "ऑटो", "kind.bus": "बस", "kind.train": "ट्रेन", "kind.truck": "ट्रक",
     "contacts.label": "संदेश भेजने का नंबर (सिर्फ़ इसी फ़ोन में रहता है)",
@@ -206,9 +193,7 @@ export const LANGS = {
     "contacts.ok": "संदेश इस नंबर पर जाएँगे: {n}। क्या यह सही है?",
     "contacts.bad": "यह फ़ोन नंबर जैसा नहीं लगता। जाँच लें।",
     "contacts.testmsg": "Haq परीक्षण: इस नंबर पर मेरे SOS संदेश आएँगे। कुछ करने की ज़रूरत नहीं।",
-    "replay.walk": "संदेश तैयार: शुरुआत से दूर रुके। उम्मीद के मुताबिक।",
-    "replay.walkoff": "उम्मीद थी: दूर रुके, मिला कुछ नहीं।",
-    "debug": "परीक्षण: GPS {a} मी तक सही, ऊँचाई में बदलाव {h}, गति {s} मी/से।",
+
     "trip.safe": "मैं सुरक्षित हूँ",
     "alert.q": "क्या आप ठीक हैं?",
     "alert.left": "फ़ोन का अंदाज़ा: {g}। {n} सेकंड में संदेश तैयार हो जाएगा। भेजने के लिए आपको ही टैप करना है।",
@@ -240,7 +225,7 @@ export const LANGS = {
     "light.shadow": "कैमरे के सामने से एक परछाईं गुज़री ({n}, आख़िरी {at} पर)। पक्का नहीं।",
     "people.seenfront": "आपके पीछे लोग: {n} (एक साथ सबसे ज़्यादा: {m})। आपको नहीं गिना गया। इसी फ़ोन पर गिने गए। पक्का नहीं।",
     "people.seen": "दिख रहे लोग: {n} (एक साथ सबसे ज़्यादा: {m})। इसी फ़ोन पर गिने गए। पक्का नहीं।",
-    "people.off": "यह फ़ोन लोगों को नहीं गिन सकता। बाकी सब काम करता है।", "net.off": "इंटरनेट नहीं है। फ़ोन में सिग्नल हो तो संदेश SMS से जाएगा। अगर मैसेज ऐप कनेक्ट होने का इंतज़ार दिखाए, तो संदेश पर टैप करके SMS से भेजें चुनें। एयरप्लेन मोड में फ़ोन से कुछ नहीं जा सकता: उसे बंद करें।", "cam.light": "लाइट चालू करें", "cam.lamp": "स्क्रीन की रोशनी चालू है। फ़ोन की ब्राइटनेस बढ़ाएँ। बंद करने के लिए टैप करें।", "cam.lightoff": "लाइट बंद करें", "people.low": "कम रोशनी: तस्वीर को उजला करके देखा जा रहा है।", "people.dark": "इतना अँधेरा है कि कैमरा लोगों को गिन नहीं सकता। परछाईं और आवाज़ अब भी काम करती हैं। लाइट चालू करें दबाएँ।", "people.net": "लोगों की गिनती लोड नहीं हो सकी। फ़ोन ऑनलाइन होते ही फिर कोशिश होगी।", "practice.gotest": "। अभ्यास बंद करने के लिए यहाँ टैप करें।", "practice.sent": "अभ्यास: कुछ नहीं भेजा गया। सच में भेजने के लिए अभ्यास मोड बंद करें।",
+    "people.off": "यह फ़ोन लोगों को नहीं गिन सकता। बाकी सब काम करता है।", "net.off": "इंटरनेट नहीं है। फ़ोन में सिग्नल हो तो संदेश SMS से जाएगा। अगर मैसेज ऐप कनेक्ट होने का इंतज़ार दिखाए, तो संदेश पर टैप करके SMS से भेजें चुनें। एयरप्लेन मोड में फ़ोन से कुछ नहीं जा सकता: उसे बंद करें।", "cam.light": "लाइट चालू करें", "cam.lamp": "स्क्रीन की रोशनी चालू है। फ़ोन की ब्राइटनेस बढ़ाएँ। बंद करने के लिए टैप करें।", "cam.lightoff": "लाइट बंद करें", "people.low": "कम रोशनी: तस्वीर को उजला करके देखा जा रहा है।", "people.dark": "इतना अँधेरा है कि कैमरा लोगों को गिन नहीं सकता। परछाईं और आवाज़ अब भी काम करती हैं। लाइट चालू करें दबाएँ।", "people.net": "लोगों की गिनती लोड नहीं हो सकी। फ़ोन ऑनलाइन होते ही फिर कोशिश होगी।",
     "sound.level": "आवाज़ का स्तर: {l} (माइक्रोफ़ोन के मुक़ाबले, असली तेज़ी नहीं)।",
     "sound.alarm": "अलार्म जैसी बीप सुनाई दी। यह आग की जाँच नहीं है।",
     "rec.start": "रिकॉर्डिंग शुरू करें", "rec.stop": "रिकॉर्डिंग रोकें",
@@ -261,7 +246,6 @@ export const LANGS = {
 };
 // The language to start in: the one picked here before, else the one picked in Haq, else the phone's own.
 export const pickLang = (saved, haq, nav) => [saved, haq, (nav || "").slice(0, 2).toLowerCase()].find((c) => c && LANGS[c]) || "en";
-
 export function t(lang, key, vars = {}) {
   const s = LANGS[lang]?.[key] ?? LANGS.en[key] ?? key;
   return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");

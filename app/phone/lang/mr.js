@@ -692,7 +692,7 @@ export default {
 "It only reads. Nothing is changed, installed, deleted or sent.": "ते फक्त वाचते. काहीही बदलले, इन्स्टॉल केले, हटवले किंवा पाठवले जात नाही.",
 "You then copy what appeared and paste it back here, and Haq explains it in plain words. If you would rather not, tap Back: the check works without it.": "मग जे दिसले ते तुम्ही कॉपी करून इथे परत पेस्ट करता, आणि Haq ते सोप्या शब्दांत समजावते. तुम्हाला नको असेल तर मागे वर टॅप करा: तपासणी त्याशिवायही चालते.",
 "It is open": "ती उघडी आहे",
-"Copied ✓ (tap to copy again)": "कॉपी झाले ✓ (पुन्हा कॉपी करण्यासाठी टॅप करा)",
+"Copied (tap to copy again)": "कॉपी झाले (पुन्हा कॉपी करण्यासाठी टॅप करा)",
 "1. Copy the command": "1. कमांड कॉपी करा",
 "Select the grey box and copy it yourself.": "राखाडी चौकट निवडा आणि स्वतः कॉपी करा.",
 "Copied. Now go to the other window.": "कॉपी झाले. आता दुसऱ्या विंडोकडे जा.",

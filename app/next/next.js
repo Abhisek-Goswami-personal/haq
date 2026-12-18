@@ -70,6 +70,12 @@ const STEP_ICON = {
   scam: ["globe", "alert", "file", "shieldcheck"], schemes: ["person", "check", "doc", "landmark", "badge"],
   community: ["chat", "users"], sos: ["siren", "alert", "pin", "chat", "call", "users"], data: ["globe", "check", "shieldcheck", "doc", "file", "lock"],
 };
+// Short names for the bottom bar on phones, so a feature's steps fit side by side. The full name stays as the button's label for screen readers and on wide screens.
+const STEP_SHORT = {
+  report: ["Where", "App", "What", "Who", "Shortcut", "Laws", "Route"], clock: ["When", "Where", "Who", "Checklist"],
+  scam: ["Country", "What", "Report", "Steps"], schemes: ["About you", "Check", "Answers", "Schemes", "Results"],
+  sos: ["SOS", "What", "Location", "Send", "Call", "Helper"], data: ["Country", "Questions", "Score", "Letter", "Copy", "Full check"],
+};
 const stepIcon = (s, i) => (STEP_ICON[s.shot] || [])[i] || "dots";
 const stepName = (s, i) => (STEP_NAMES[s.shot] || [])[i] || `Step ${i + 1}`;
 const LANDING = "#/";
@@ -98,25 +104,39 @@ function setDrawer(open) {
   if (open) $("a", drawer)?.focus();
 }
 menuBtn.addEventListener("click", () => setDrawer(drawer.hidden));
-$("#dk-more").addEventListener("click", () => setDrawer(drawer.hidden));
 $("#drawer-x").addEventListener("click", () => setDrawer(false));
 scrim.addEventListener("click", () => setDrawer(false));
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !drawer.hidden) { setDrawer(false); menuBtn.focus(); } });
-drawer.addEventListener("click", (e) => { const a = e.target.closest("[data-act]"); if (a) { setDrawer(false); document.getElementById("dk-" + a.dataset.act)?.click(); return; } if (e.target.closest("a")) setDrawer(false); });
+drawer.addEventListener("click", (e) => { const a = e.target.closest("[data-act]"); if (a) { setDrawer(false); sheet[a.dataset.act](); return; } if (e.target.closest("a")) setDrawer(false); });
 
-// ----- Docked sub-menu for a feature's steps -----
-const sub = $("#subdock");
-let tourState = null;
-function renderSub() {
-  const s = tourState;
-  if (!s || !s.steps?.length) { sub.hidden = true; document.body.classList.remove("has-sub"); return; }
-  sub.hidden = false; document.body.classList.add("has-sub");
-  const few = s.steps.length <= 5;
-  sub.innerHTML = `<div class="sub-in"><a class="sub-home" href="#/">${icon("home")}<span>Home</span></a><div class="sub-steps${few ? " few" : ""}" role="tablist" aria-label="Steps">${s.steps.map((_, i) => `<button type="button" role="tab" data-step="${i}" aria-selected="${i === s.i}">${icon(stepIcon(s, i))}<span>${esc(stepName(s, i))}</span></button>`).join("")}</div></div>`;
-  hydrateIcons(sub);
-  sub.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
+// ----- Bottom bar: Home, Settings and About Haq. Inside a feature: Home, then that feature's steps -----
+const dock = $(".nx-dock"), dkSteps = $("#dk-steps");
+let tourState = null, dockTap = null, wantStep = -1;
+function markStep(cur, off = false) {
+  dkSteps.querySelectorAll("button").forEach((b, i) => { b.toggleAttribute("aria-current", i === cur); b.disabled = off; });
+  const b = dkSteps.querySelector("[aria-current]");
+  if (b) { const r = b.getBoundingClientRect(), c = dkSteps.getBoundingClientRect(); dkSteps.scrollBy({ left: r.left + r.width / 2 - c.left - c.width / 2 }); }
+  dockFade();
 }
-sub.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b && tourState) { stopAuto(); go(+b.dataset.step); } });
+// When the steps do not fit and more lie beyond the far edge, that edge fades.
+const dockFade = () => dkSteps.classList.toggle("more", Math.abs(dkSteps.scrollLeft) + dkSteps.clientWidth < dkSteps.scrollWidth - 2);
+dkSteps.addEventListener("scroll", dockFade, { passive: true }); addEventListener("resize", dockFade);
+function setSteps(steps = [], cur = -1, tap = null) {
+  const on = steps.length > 0;
+  dock.classList.toggle("has-steps", on); dkSteps.hidden = !on; dockTap = tap;
+  dock.querySelectorAll('[data-dk="settings"],[data-dk="about"]').forEach((e) => { e.hidden = on; });
+  dkSteps.innerHTML = steps.map(([name, ic, short], i) => `<button type="button" data-step="${i}"${short ? ` aria-label="${esc(name)}"` : ""}>${icon(ic)}${short ? `<span class="dk-short">${esc(short)}</span>` : ""}<span>${esc(name)}</span></button>`).join("");
+  markStep(cur);
+}
+dkSteps.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) dockTap?.(+b.dataset.step); });
+const tourSteps = (shot) => (STEP_NAMES[shot] || []).map((n, i) => [n, STEP_ICON[shot][i] || "dots", STEP_SHORT[shot]?.[i] !== n && STEP_SHORT[shot]?.[i]]);
+// Report and Compliance have their own steps: the bar shows those and presses the tool's own buttons, so the tool's own checks still apply.
+const OWN = {
+  report: { items: "#step-nav [data-go]", steps: [["Where", "pin"], ["What", "alert"], ["Who", "person"], ["Details", "doc"], ["Proof", "file"], ["Review", "check"]] },
+  compliance: { items: "#views [data-view]", steps: [["Cyber breach", "siren"], ["Privacy notice", "doc"], ["Compliance map", "globe"]] },
+};
+const ownItems = (o) => [...(realDoc()?.querySelectorAll(o.items) || [])];
+const ownMark = (o) => { const it = ownItems(o); markStep(it.findIndex((e) => e.hasAttribute("aria-current")), !it[0]?.getClientRects().length); };
 
 // ----- Hotspot tour in a phone or laptop frame -----
 let timer = null;
@@ -137,11 +157,11 @@ function go(i) {
   hs.classList.remove("on"); void hs.offsetWidth; hs.classList.add("on");
   tip.textContent = st.tip; $("#step-name").textContent = stepName(s, i); tip.classList.remove("swap"); void tip.offsetWidth; tip.classList.add("swap");
   document.querySelectorAll(".tour-dots i").forEach((d, k) => d.classList.toggle("on", k === i));
-  renderSub();
+  markStep(i);
 }
 async function loadTour(f, ti) {
   const host = $("#tour-host"), bar = $("#tour-bar");
-  if (!f.tours.length) { host.remove(); bar.innerHTML = ""; tourState = null; renderSub(); return; }
+  if (!f.tours.length) { host.remove(); bar.innerHTML = ""; tourState = null; return; }
   const shot = f.tours[ti][0];
   try {
     const r = await fetch(`next/tours/${shot}-${kind()}.json`);
@@ -156,8 +176,9 @@ async function loadTour(f, ti) {
     $("#tour-prev").onclick = () => { stopAuto(); go((tourState.i + tourState.steps.length - 1) % tourState.steps.length); };
     $("#tour-next").onclick = () => { stopAuto(); go((tourState.i + 1) % tourState.steps.length); };
     $("#tour-play").onclick = () => (timer ? stopAuto() : startAuto());
-    go(0); startAuto();
-  } catch { host.innerHTML = '<p class="muted">The step-by-step preview could not load. The feature itself still works.</p>'; bar.innerHTML = ""; tourState = null; renderSub(); }
+    if (wantStep >= 0) go(Math.min(wantStep, j.steps.length - 1)); else { go(0); startAuto(); }
+  } catch { host.innerHTML = '<p class="muted">The step-by-step preview could not load. The feature itself still works.</p>'; bar.innerHTML = ""; tourState = null; }
+  wantStep = -1;
 }
 
 // ----- Views -----
@@ -168,12 +189,12 @@ const finish = (active, title) => {
   document.title = `${title} · Haq`;
   $("#drawer-nav").innerHTML = drawerHtml(active);
   hydrateIcons(document); refreshPage();
-  document.querySelectorAll(".nx-dock [data-dk]").forEach((e) => e.toggleAttribute("aria-current", e.dataset.dk === active));
+  document.querySelectorAll(".nx-dock [data-dk]").forEach((e) => e.toggleAttribute("aria-current", e.dataset.dk === (location.hash === "#/about" ? "about" : active)));
   scrollTo(0, 0);
 };
 
 function home() {
-  stopAuto(); tourState = null; renderSub();
+  stopAuto(); tourState = null; setSteps();
   view.innerHTML = `<section class="nx-hero">
       <img class="hero-logo" src="logo.svg" alt="Haq logo" width="104" height="104">
       <h1><span data-i18n="hero.title1">Know your rights.</span> <em data-i18n="hero.title2">Keep your data.</em></h1>
@@ -190,7 +211,9 @@ function home() {
       <p>Haq is a free helper for people in India. Tell it what happened or what you need, and it shows what the law says and where to go: harassment, scams, government schemes, and privacy rules for your business. Nothing you type is sent to Haq. Every rule links to an official source.</p>
       <p>Haq gives legal information, not legal advice. Made by Abhisek Goswami.</p>
       <div class="about-act"><a class="btn" href="#/how">How Haq works</a><a class="btn ghost" href="#/faq">FAQ</a></div></section>`;
-  finish("home", "Home"); facts();
+  finish("home", "Home");
+  const about = () => { if (location.hash === "#/about") $(".about")?.scrollIntoView(); }; // "About Haq" in the bar is the About section of Home
+  about(); facts().then(about);
 }
 
 const realDoc = () => { try { return $("#real")?.contentDocument || null; } catch { return null; } };
@@ -205,6 +228,9 @@ function wireReal() {
     const l = d.createElement("link"); l.rel = "stylesheet"; l.href = new URL("next/embed.css", location.href).href; l.onload = () => { try { d.location.hash.length > 1 && d.querySelector(d.location.hash)?.scrollIntoView(); } catch { /* not a valid anchor */ } }; d.head.append(l);
     const sync = () => { d.documentElement.dataset.theme = document.documentElement.dataset.theme || ""; d.documentElement.dir = document.documentElement.dir; };
     const mo = new MutationObserver(sync); sync(); mo.observe(document.documentElement, { attributes: true }); watchers.push(mo);
+    const own = OWN[boxFor]; if (!own) return;
+    const follow = () => { if (document.body.classList.contains("tool-mode")) ownMark(own); };
+    const so = new MutationObserver(follow); follow(); so.observe(d.body, { subtree: true, attributes: true, attributeFilter: ["aria-current", "hidden"] }); watchers.push(so);
   });
 }
 
@@ -218,9 +244,13 @@ function feature(id, mode = "use", ti = 0) {
   const tabs = [!f.noEmbed && ["use", "Use it", base], f.noEmbed && ["about", f.label, base], n && ["how", "How it works", base + "/how"], qs && ["faq", "Questions", base + "/faq"]].filter(Boolean);
   const head = `<div class="tool-head"><a class="th-back" href="#/" aria-label="Back to Home">${icon("back")}</a><h1>${esc(f.title || f.label)}</h1></div>
     <div class="seg tool-seg" role="tablist" aria-label="${esc(f.label)}">${tabs.map(([m, t, h]) => `<a role="tab" href="${h}" aria-selected="${m === mode}">${esc(t)}</a>`).join("")}</div>`;
-  tourState = null; renderSub();
+  tourState = null;
+  const own = mode === "use" && OWN[f.id];
+  if (own) { setSteps(own.steps, -1, (i) => ownItems(own)[i]?.click()); ownMark(own); }
+  else if (mode === "how") setSteps(tourSteps(f.tours[ti][0]), 0, (i) => { stopAuto(); go(i); });
+  else setSteps(tourSteps(f.tours[0]?.[0]), -1, (i) => { wantStep = i; location.hash = base + "/how"; });
   document.body.classList.toggle("tool-mode", mode === "use");
-  if (mode === "use") document.documentElement.style.setProperty("--dock-h", (matchMedia("(min-width: 900px)").matches ? 0 : $(".nx-dock").offsetHeight) + "px");
+  if (mode === "use") document.documentElement.style.setProperty("--dock-h", (matchMedia("(min-width: 900px)").matches ? 0 : dock.offsetHeight) + "px");
   if (boxFor !== f.id || pendingHash) {
     box.innerHTML = f.noEmbed ? "" : `<iframe id="real" class="real" title="${esc(f.label)}" src="${esc(f.href.split("#")[0] + (pendingHash || (f.href.includes("#") ? "#" + f.href.split("#")[1] : "")))}"></iframe>`;
     boxFor = f.id; pendingHash = ""; wireReal();
@@ -237,7 +267,7 @@ function feature(id, mode = "use", ti = 0) {
 }
 
 function faqPage() {
-  stopAuto(); tourState = null; renderSub();
+  stopAuto(); tourState = null; setSteps();
   const groups = [...FEATURES, ...EMERGENCY, { id: "general", label: "Using Haq", faq: "general" }];
   view.innerHTML = `<h1 class="page-h">FAQ</h1><p class="lede">Questions about each part of Haq.</p>
     <div class="seg scroll" role="navigation" aria-label="Jump to">${groups.filter((g) => faqFor(g.faq).length).map((g) => `<a href="#/faq/${g.id}">${esc(g.label)}</a>`).join("")}</div>
@@ -246,7 +276,7 @@ function faqPage() {
 }
 
 function how() {
-  stopAuto(); tourState = null; renderSub();
+  stopAuto(); tourState = null; setSteps();
   const steps = [["Tell Haq what happened or what you need", "Pick a feature, or search in your own words. Haq works in twelve languages."],
     ["Haq works it out on your phone", "The rules are built into the app. Your answers stay on your phone. Haq has no account and keeps no copy of what you type."],
     ["You get laws, places and next steps", "Which laws may apply, where to go first and next, and a report or checklist you can copy or save."],
@@ -294,16 +324,19 @@ async function facts() {
 }
 document.addEventListener("haq:lang", () => { drawFact(); $("#drawer-nav").innerHTML = drawerHtml(location.hash.split("/")[1] || "home"); hydrateIcons(document); refreshPage(); });
 
-// ----- Dock: translation settings and clear data -----
+// ----- Settings and Clear data sheets (opened from the bottom bar and the menu) -----
 const store = { get: (k, d) => { try { return localStorage.getItem(`haq.${k}`) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(`haq.${k}`, v); } catch { /* ignore */ } } };
-$("#dk-settings").addEventListener("click", () => { $("#s-server").value = store.get("lt.server", ""); $("#s-server").placeholder = "https://libretranslate.com"; $("#s-key").value = store.get("lt.key", ""); $("#s-go").hidden = !canMachine(currentLang()); $("#s-msg").textContent = ""; $("#sheet-settings").showModal(); });
+const sheet = {
+  settings() { $("#s-server").value = store.get("lt.server", ""); $("#s-server").placeholder = "https://libretranslate.com"; $("#s-key").value = store.get("lt.key", ""); $("#s-go").hidden = !canMachine(currentLang()); $("#s-msg").textContent = ""; $("#sheet-settings").showModal(); },
+  clear() { $("#sc-msg").textContent = ""; $("#sheet-clear").showModal(); },
+};
+$("#dk-settings").addEventListener("click", sheet.settings);
 $("#s-save").addEventListener("click", () => {
   const v = $("#s-server").value.trim();
   if (!/^(https:\/\/[^\s]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/[^\s]*)?)$/i.test(v)) { $("#s-msg").textContent = "Enter a server address starting with https://"; return; }
   store.set("lt.server", v); store.set("lt.key", $("#s-key").value.trim()); $("#s-msg").textContent = "Saved on this device."; $("#s-go").hidden = !canMachine(currentLang());
 });
 $("#s-go").addEventListener("click", () => { $("#sheet-settings").close(); document.getElementById("mt-go")?.click(); });
-$("#dk-clear").addEventListener("click", () => { $("#sc-msg").textContent = ""; $("#sheet-clear").showModal(); });
 $("#sc-go").addEventListener("click", async () => {
   const mine = (k) => /^haq[.-]/.test(k);
   try { Object.keys(localStorage).filter(mine).forEach((k) => localStorage.removeItem(k)); } catch { /* ignore */ }
@@ -324,7 +357,7 @@ function route() {
   document.body.classList.remove("tool-mode");
   if (a !== "f" && a !== "sos" && a !== "breach") closeTool();
   if (a === "f" && !ALL.some((x) => x.id === b)) { location.replace("#/"); return; }
-  if (!a) return home();
+  if (!a || a === "about") return home();
   const [, , , , d] = location.hash.split("/");
   const open = (id, m, k) => (/^\d+$/.test(m || "") ? feature(id, "how", +m) : feature(id, ["how", "faq"].includes(m) ? m : "use", +k || 0));
   if (a === "f") return open(b, c, d);

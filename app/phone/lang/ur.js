@@ -693,7 +693,7 @@ export default {
 "It only reads. Nothing is changed, installed, deleted or sent.": "یہ صرف پڑھتا ہے۔ کچھ بدلا، انسٹال، مٹایا یا بھیجا نہیں جاتا۔",
 "You then copy what appeared and paste it back here, and Haq explains it in plain words. If you would rather not, tap Back: the check works without it.": "پھر جو سامنے آیا اسے کاپی کر کے یہاں واپس پیسٹ کرتے ہیں، اور Haq اسے سادہ لفظوں میں سمجھاتا ہے۔ اگر آپ یہ نہ کرنا چاہیں تو \"پیچھے\" دبائیں: جانچ اس کے بغیر بھی چلتی ہے۔",
 "It is open": "یہ کھلی ہے",
-"Copied ✓ (tap to copy again)": "کاپی ہو گیا ✓ (دوبارہ کاپی کرنے کے لیے دبائیں)",
+"Copied (tap to copy again)": "کاپی ہو گیا (دوبارہ کاپی کرنے کے لیے دبائیں)",
 "1. Copy the command": "1. کمانڈ کاپی کریں",
 "Select the grey box and copy it yourself.": "سرمئی خانہ چن کر خود کاپی کریں۔",
 "Copied. Now go to the other window.": "کاپی ہو گیا۔ اب دوسری ونڈو میں جائیں۔",

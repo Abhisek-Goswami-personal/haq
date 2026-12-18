@@ -5,7 +5,7 @@
   {
    "img": "report-phone-1.jpg",
    "x": 10,
-   "y": 47.7,
+   "y": 46.95,
    "w": 80,
    "h": 17.37,
    "tip": "Where did it happen? On an app, for example."
@@ -13,7 +13,7 @@
   {
    "img": "report-phone-2.jpg",
    "x": 10,
-   "y": 53.67,
+   "y": 52.91,
    "w": 80,
    "h": 5.45,
    "tip": "Pick the app. Uber here."
@@ -21,7 +21,7 @@
   {
    "img": "report-phone-3.jpg",
    "x": 10,
-   "y": 46.8,
+   "y": 46.28,
    "w": 80,
    "h": 17.37,
    "tip": "What happened? Pick the closest one."
@@ -29,7 +29,7 @@
   {
    "img": "report-phone-4.jpg",
    "x": 39.52,
-   "y": 52.67,
+   "y": 51.91,
    "w": 33.12,
    "h": 5.07,
    "tip": "Who did it happen to?"
@@ -37,7 +37,7 @@
   {
    "img": "report-phone-5.jpg",
    "x": 20.51,
-   "y": 85.24,
+   "y": 83.77,
    "w": 45.06,
    "h": 5.45,
    "tip": "In a hurry? Tap Just tell me where to go to skip the questions."
@@ -45,7 +45,7 @@
   {
    "img": "report-phone-6.jpg",
    "x": 8.46,
-   "y": 54.84,
+   "y": 54.08,
    "w": 83.08,
    "h": 3.3,
    "tip": "The laws that may apply, each with its official source."
@@ -53,7 +53,7 @@
   {
    "img": "report-phone-7.jpg",
    "x": 8.46,
-   "y": 54.8,
+   "y": 54.04,
    "w": 83.08,
    "h": 3.3,
    "tip": "Your route, step by step. Copy each complaint and send it yourself."

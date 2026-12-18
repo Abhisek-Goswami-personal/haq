@@ -26,8 +26,22 @@ let fails = 0; const ok = (c, name, extra = "") => { if (!c) fails++; console.lo
   }
   ok(!(await p.locator("dialog.srch[open]").count()), "search closes with its close button");
   // Dock and drawer
-  for (const f of ["report", "scam", "schemes", "compliance"]) { await p.click(`.nx-dock [data-dk="${f}"]`); await p.waitForTimeout(700); ok(location = (await p.evaluate(() => location.hash)) === `#/f/${f}`, `dock opens ${f}`); }
-  await p.click("#dk-more"); await p.waitForTimeout(400); const dr = await p.$$eval("#drawer-nav a, #drawer-nav button", (a) => a.map((x) => x.textContent.trim())); ok(dr.length >= 10, "More opens the menu", dr.join(" | ").slice(0, 160)); await p.keyboard.press("Escape");
+  // Bottom bar and menu: Home, Settings, About Haq; the three-line menu opens the features; inside a feature the bar is Home plus its steps
+  const bar = () => p.$$eval(".nx-dock a, .nx-dock button", (a) => a.filter((x) => x.getClientRects().length).map((x) => [...x.querySelectorAll("span")].filter((e) => e.getClientRects().length).pop().textContent.trim()));
+  let items = await bar(); ok(items.join("|") === "Home|Settings|About Haq", "bottom bar on Home is Home, Settings, About Haq", items.join(" | "));
+  await p.click('.nx-dock [data-dk="settings"]'); await p.waitForTimeout(300); ok(await p.locator("#sheet-settings[open]").count() === 1, "Settings in the bar opens the settings sheet"); await p.keyboard.press("Escape");
+  await p.click('.nx-dock [data-dk="about"]'); await p.waitForTimeout(900); ok(await p.evaluate(() => { const r = document.querySelector(".about").getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight - 100; }), "About Haq in the bar shows the About Haq section of Home");
+  await p.click("#menu-btn"); await p.waitForTimeout(400); const dr = await p.$$eval("#drawer-nav a, #drawer-nav button", (a) => a.map((x) => x.textContent.trim())); ok(dr.length >= 10 && ["Report", "Scam", "Schemes", "Compliance", "Community", "Know your data", "Intelligent SOS", "Data breach", "FAQ", "How Haq works"].every((n) => dr.includes(n)), "the three-line menu lists every feature", dr.join(" | ").slice(0, 160));
+  for (const f of ["report", "scam", "schemes", "compliance"]) { if (!(await p.locator("#drawer.open").count())) { await p.click("#menu-btn"); await p.waitForTimeout(400); } await p.click(`#drawer-nav a[href="#/f/${f}"]`); await p.waitForTimeout(700); ok((await p.evaluate(() => location.hash)) === `#/f/${f}`, `menu opens ${f}`); }
+  await p.goto(B + "#/f/report"); let rf = await frame("report.html"); await rf.waitForSelector("#step-nav [data-go]", { state: "attached" }); await p.waitForTimeout(600);
+  items = await bar(); ok(items.join("|") === "Home|Where|What|Who|Details|Proof|Review" && !items.includes("More") && (await p.$$(".nx-sub, #subdock")).length === 0, "inside Report the one bar is Home plus the six steps, no More", items.join(" | "));
+  ok((await p.$eval("#dk-steps [aria-current]", (e) => e.textContent.trim())).includes("Where"), "the bar marks the current step");
+  await p.click('#dk-steps [data-step="2"]'); await p.waitForTimeout(500); ok(await rf.evaluate(() => !document.querySelector('.step[data-step="1"]').hidden && !document.getElementById("error").hidden), "a tap on a later step cannot skip a required answer (the tool's own check stops it)");
+  await rf.check('input[name="place"][value="in_person"]', { force: true }); await p.click('#dk-steps [data-step="1"]'); await p.waitForTimeout(500); ok(await rf.evaluate(() => !document.querySelector('.step[data-step="2"]').hidden) && (await p.$eval("#dk-steps [aria-current]", (e) => e.textContent.trim())).includes("What"), "with the answer given, the bar moves the tool to the next step and follows it");
+  await p.goto(B + "#/f/report/how"); await p.waitForTimeout(1500); await p.click('#dk-steps [data-step="3"]'); await p.waitForTimeout(400); ok((await p.textContent("#step-name")).trim() === "Who", "in How it works a step in the bar moves the walkthrough");
+  await p.goto(B + "#/f/scam"); await p.waitForTimeout(1500); await p.click('#dk-steps [data-step="2"]'); await p.waitForTimeout(1500); ok((await p.evaluate(() => location.hash)) === "#/f/scam/how" && (await p.textContent("#step-name")).trim() === "Make my report", "in a tool without numbered steps, a step in the bar opens How it works at that step");
+  await p.goto(B + "#/f/compliance"); rf = await frame("compliance.html"); await p.click('#dk-steps [data-step="2"]'); await p.waitForTimeout(500); ok(await rf.evaluate(() => document.querySelector("main").dataset.view === "map"), "Compliance: the bar switches between the tool's three sections");
+  await p.goto(B + "#/"); await p.waitForTimeout(600);
 
   // Report: three cases
   const report = async (place, type, who, expectChild) => {
@@ -101,7 +115,7 @@ let fails = 0; const ok = (c, name, extra = "") => { if (!c) fails++; console.lo
   await p.click(".theme-toggle, #theme-toggle").catch(() => {}); await p.waitForTimeout(600); f = p.frames().find((x) => x.url().includes("report.html")); ok((await f.evaluate(() => document.documentElement.dataset.theme)) === "dark", "dark mode reaches the tool");
   });
   await section('Clear data', async () => {
-  await p.evaluate(() => { localStorage.setItem("haq-sos-contacts", "x"); localStorage.setItem("haq.lang", "en"); }); await p.click("#dk-more"); await p.waitForTimeout(300); await p.click('#drawer-nav [data-act="clear"]'); await p.waitForTimeout(400); await p.click("#sc-go"); await p.waitForTimeout(1500);
+  await p.evaluate(() => { localStorage.setItem("haq-sos-contacts", "x"); localStorage.setItem("haq.lang", "en"); }); await p.click("#menu-btn"); await p.waitForTimeout(300); await p.click('#drawer-nav [data-act="clear"]'); await p.waitForTimeout(400); await p.click("#sc-go"); await p.waitForTimeout(1500);
   ok((await p.evaluate(() => Object.keys(localStorage).filter((k) => /^haq[.-]/.test(k)).length)) === 0, "Clear data removes Haq's saved items");
   });
   ok(errs.length === 0, "no page errors", errs.slice(0, 4).join(" || ")); ok(ext.length === 0, "no request left the site", ext.slice(0, 3).join(" "));

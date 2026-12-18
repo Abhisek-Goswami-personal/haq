@@ -693,7 +693,7 @@ export default {
 "It only reads. Nothing is changed, installed, deleted or sent.": "এটি শুধু পড়ে। কিছুই বদলানো, ইনস্টল করা, মোছা বা পাঠানো হয় না।",
 "You then copy what appeared and paste it back here, and Haq explains it in plain words. If you would rather not, tap Back: the check works without it.": "তারপর যা দেখা গেল তা কপি করে আপনি এখানে পেস্ট করেন, আর Haq সহজ কথায় বুঝিয়ে দেয়। না চাইলে পিছনে ট্যাপ করুন: এটি ছাড়াও যাচাই চলে।",
 "It is open": "এটি খোলা আছে",
-"Copied ✓ (tap to copy again)": "কপি হয়েছে ✓ (আবার কপি করতে ট্যাপ করুন)",
+"Copied (tap to copy again)": "কপি হয়েছে (আবার কপি করতে ট্যাপ করুন)",
 "1. Copy the command": "1. কমান্ডটি কপি করুন",
 "Select the grey box and copy it yourself.": "ধূসর বাক্সটি সিলেক্ট করে নিজে কপি করুন।",
 "Copied. Now go to the other window.": "কপি হয়েছে। এবার অন্য উইন্ডোতে যান।",

@@ -2,7 +2,7 @@
 // to trusted contacts is prepared, and the big Call 112 button comes up.
 // Nothing is collected: no analytics, no network calls. Sensor readings stay in memory
 // (the last 40 s only). The only things that leave the phone are the person's own taps on
-// tel: or sms: (practice stays on this page).
+// tel: or sms:.
 
 import { t, LANGS, pickLang } from "./lib/i18n.js";
 import { classify } from "./lib/classify.js";
@@ -23,7 +23,6 @@ if (store.get("haq.theme") === "dark") document.documentElement.setAttribute("da
 const isAndroid = /Android/i.test(navigator.userAgent);
 
 let lang = pickLang(store.get("haq-sos-lang"), store.get("haq.lang"), navigator.language);
-let practice = false; // live by default; Practice is a switch for trying it without sending anything
 const S = { loc: ["loc.wait"], on: false, fix: null, state: "still", last: null, opened: 0, lastOpenedAt: null, guess: null, battery: null, reason: "first", watch: null, wake: null };
 const motion = { hz: 60, acc: [], t: [], touches: [], gps: [] }; // in memory only, trimmed to 40 s
 
@@ -41,12 +40,6 @@ function paint() {
 for (const [c, l] of Object.entries(LANGS)) $("lang").add(new Option(l.name, c));
 $("lang").onchange = (e) => { lang = e.target.value; store.set("haq-sos-lang", lang); paint(); render(); };
 
-$("practice").onchange = (e) => {
-  practice = e.target.checked;
-  document.body.classList.toggle("practice", practice);
-  render();
-};
-$("gotest").onclick = () => { if (!practice) return; $("practice").checked = false; $("practice").dispatchEvent(new Event("change")); };
 $("style").value = store.get("haq-sos-style") || "b";
 $("style").onchange = (e) => { store.set("haq-sos-style", e.target.value); render(); };
 $("contacts").value = store.get("haq-sos-contacts") || "";
@@ -129,7 +122,7 @@ function stop() {
   Object.assign(S, { trip: null, tripMinutes: 0, note: null, loc: ["loc.wait"], fix: null, last: null, opened: 0, lastOpenedAt: null, guess: null, guessAt: null, alert: null, alertDue: false, due: false, kind: null, use: null, phase: null, elev: null, reason: "first", state: "still" });
   Object.assign(motion, { acc: [], t: [], touches: [], gps: [] });
   $("active").hidden = true; $("start").hidden = false;
-  $("guess").hidden = true; $("ask").hidden = true; $("why").textContent = ""; $("replayout").textContent = "";
+  $("guess").hidden = true; $("ask").hidden = true; $("why").textContent = "";
   render();
 }
 $("tripgo").onclick = () => { S.tripMinutes = Number($("tripmin").value) || 30; S.note = null; if (!S.on) start(); };
@@ -145,31 +138,6 @@ for (const b of document.querySelectorAll("[data-use]")) b.onclick = () => {
   render();
 };
 for (const b of document.querySelectorAll("[data-kind]")) b.onclick = () => { S.kind = S.kind === b.dataset.kind ? null : b.dataset.kind; render(); };
-// Test only: run a recorded simulated trace through the same detector and prompt, so the screens can be seen without a real fall.
-$("replaygo").onclick = async () => {
-  const sel = $("replaywhat"), name = sel.options[sel.selectedIndex].text.replace(/ \(.*\)$/, ""), d = new Date(), stamp = ` (${hhmm(d)}:${String(d.getSeconds()).padStart(2, "0")})`;
-  if (sel.value === "walkAway") { $("replayout").textContent = `${name}: ${t(lang, walkAway() ? "replay.walk" : "replay.walkoff")}${stamp}`; return; }
-  const { scenarios } = await import("./sim/sim.js"), sc = scenarios[sel.value];
-  const r = classify(sc.make(1 + Math.floor(Math.random() * 1e6))), now = performance.now() / 1000, g = r.label || "none", e = sc.expect || "none";
-  const G = (x) => (x === "none" ? "none" : t(lang, `g.${x}`));
-  $("replayout").textContent = `${name}: ${g === e ? t(lang, r.label ? "replay.same" : "replay.none", { g: G(g) }) : t(lang, "replay.off", { e: G(e), g: G(g) })}${stamp}`;
-  if (!r.label) return;
-  if (!S.on) start();
-  S.guess = r.label; S.guessAt = now; S.alert = openAlert(null, r.label, now); S.alertDue = false; nudge(); render(); // a replay always asks again
-};
-// Test only: walk 300 m in a minute, then stand still, through the same trip rules, without leaving the room.
-function walkAway() {
-  if (!S.on) start();
-  const f = S.fix || { lat: 23.8357, lon: 91.2712 }, t0 = performance.now() / 1000;
-  let trip = startTrip({ t: t0, lat: f.lat, lon: f.lon, minutes: 30 }), r = { trigger: null };
-  for (let s = 1; s <= 60; s++) { r = stepTrip(trip, { t: t0 + s, lat: f.lat, lon: f.lon, state: "moving", metresFromStart: s * 5 }); trip = r.trip; }
-  for (let s = 61; s <= 420 && !r.trigger; s++) { r = stepTrip(trip, { t: t0 + s, lat: f.lat, lon: f.lon, state: "still", metresFromStart: 300 }); trip = r.trip; }
-  if (!r.trigger) return false;
-  const now = performance.now() / 1000; // keep it standing, so the real loop keeps the message ready
-  S.trip = { ...trip, t0: now - 420, deadline: now + 30 * 60, movedAt: now - 361, stoppedSince: now - 360, away: true }; S.tripMinutes = 30;
-  S.note = r.trigger.note; S.reason = `t.${r.trigger.reason}`; S.due = true; render();
-  return true;
-}
 // Evidence bundle: the message, the evidence note and, if ticked, the FIR information form (Report page's own
 // builder, Section 173 BNSS, with the Zero FIR request). Printed on the phone as a PDF; nothing is sent or kept.
 $("bundleGo").onclick = async () => {
@@ -299,7 +267,6 @@ function message() {
   return buildMessage(f && { lat: f.lat, lon: f.lon, acc: f.acc, time: f.time, kmh: f.speed * 3.6, heading: f.heading, state: S.state, kind: S.kind, use: S.use, phase: S.phase, guess: g && g.label, guessAge: g && g.ageS, floors: floorChange(S.base, f.alt, f.altAcc), people: senses?.peopleMost(), rec: senses?.recCount() > 0, live: S.live?.url, floor: $("floor").value.trim(), note: S.note, battery: isAndroid ? S.battery : null }, lang, $("style").value);
 }
 function sendHref(msg) {
-  if (practice) return "#preview"; // practice stays on this page: the message shows below, nothing leaves
   const to = (store.get("haq-sos-contacts") || "").split(/[,;\s]+/).filter(Boolean).join(",");
   return `sms:${to}?&body=${encodeURIComponent(msg)}`;
 }
@@ -307,28 +274,20 @@ const ago = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(
 
 function render() {
   const call = $("call");
-  $("replaybox").hidden = !practice;
-  for (const b of document.querySelectorAll(".pbanner")) b.textContent = t(lang, "practice.banner");
-  if (practice) $("gotest").textContent += t(lang, "practice.gotest");
   const cc = country(), h = helpFor(cc), num = callFor(cc, S.use), cn = cc ? countryName(cc) : ""; // help numbers follow the country the phone is in
   $("helpline").textContent = !cc || !h.known ? t(lang, "help.unknown") : h.police === h.ambulance && h.police === h.fire ? t(lang, "help.one", { c: cn, n: h.police }) : t(lang, "help.three", { c: cn, p: h.police, a: h.ambulance, f: h.fire });
   if (S.use === "self" && h.mind !== h.ambulance) $("helpline").textContent += " " + t(lang, "help.mind", { n: h.mind });
-  for (const c of [call, $("askcall")]) { // the emergency number: dials only in real mode
-    if (practice) { c.removeAttribute("href"); c.setAttribute("role", "button"); c.setAttribute("aria-disabled", "true"); c.textContent = t(lang, "call.practice", { n: num }); }
-    else { c.href = `tel:${num}`; c.removeAttribute("role"); c.removeAttribute("aria-disabled"); c.textContent = t(lang, "call", { n: num }); }
-  }
+  for (const c of [call, $("askcall")]) { c.href = `tel:${num}`; c.textContent = t(lang, "call", { n: num }); } // the emergency number
   const mine = (store.get("haq-sos-contacts") || "").split(",")[0], cc1 = $("callc"); // your first saved contact: dials in real mode and in Test (it is your own number there)
-  cc1.hidden = !mine || practice;
+  cc1.hidden = !mine;
   if (!cc1.hidden) { cc1.href = `tel:${mine}`; cc1.textContent = t(lang, "call", { n: showNumber(mine) }); }
   document.body.classList.toggle("quiet", isQuiet(S.use));
   $("senses").hidden = !S.on; // camera and sound belong to a running SOS
   document.body.classList.toggle("on", S.on); // room for the Call/Send bar
-  $("livebox").hidden = practice; // practice sends nothing anywhere
   if (S.on) { const L = S.live, ago = L?.at ? Math.round(performance.now() / 1000 - L.at) : null;
     $("liveGo").textContent = t(lang, L ? "live.stop" : "live.go");
     $("liveLine").textContent = !L ? t(lang, "live.hint") : L.fail > 1 ? t(lang, "live.wait") : ago == null ? t(lang, "live.starting") : t(lang, "live.on", { s: ago }); }
-  document.body.classList.toggle("testing", practice); // sensor detail lines only while testing
-  document.querySelector("#sos .sos-sub").textContent = t(lang, practice ? "hold.practice" : "hold"); // practice never looks real
+  document.querySelector("#sos .sos-sub").textContent = t(lang, "hold");
   if (!S.on) return;
   if (S.fix) { S.elev = sunElevation(S.fix.lat, S.fix.lon, new Date()); S.phase = dayPhase(S.elev); } else { S.elev = null; S.phase = null; }
   $("sky").hidden = !S.phase; if (S.phase) $("sky").textContent = t(lang, `sky.${S.phase}`);
@@ -340,10 +299,10 @@ function render() {
   $("loc").textContent = t(lang, ...S.loc);
   const href = sendHref(msg);
   $("send").href = href; $("send2").href = href;
-  $("sendlabel").textContent = t(lang, practice ? "send.practice" : S.last ? "send.update" : "send");
+  $("sendlabel").textContent = t(lang, S.last ? "send.update" : "send");
   $("send").classList.toggle("due", !!S.due);
   $("last").textContent = S.lastOpenedAt ? t(lang, "last", { t: ago(performance.now() / 1000 - S.lastOpenedAt) }) : t(lang, "never");
-  const noOne = !S.opened && !practice && !store.get("haq-sos-contacts");
+  const noOne = !S.opened && !store.get("haq-sos-contacts");
   $("log").textContent = S.opened ? t(lang, "opened", { n: S.opened, time: S.lastClock }) : noOne ? t(lang, "contacts.none") : "";
   if (S.on && !navigator.onLine) $("log").textContent += " " + t(lang, "net.off");
   $("why").textContent = S.due && !(noOne && S.reason === "first") ? t(lang, `r.${S.reason}`) : ""; // never "Ready to send" next to "No one to send to"
@@ -351,9 +310,7 @@ function render() {
   $("tripline").hidden = $("tripsafe").hidden = !S.trip || S.trip.safe;
   if (S.trip && !S.trip.safe) $("tripline").textContent = S.note ? t(lang, "trip.over") : left === 0 ? t(lang, "trip.zero") : t(lang, "trip.left", { n: left });
   $("tripnow").hidden = !!S.trip && !S.trip.safe;
-  const f = S.fix, dbg = practice && f;
-  $("debug").hidden = !dbg;
-  if (dbg) $("debug").textContent = t(lang, "debug", { a: Math.round(f.acc), h: S.base && Number.isFinite(f.alt) ? `${f.alt - S.base.alt >= 0 ? "+" : ""}${Math.round(f.alt - S.base.alt)} m (within ${Number.isFinite(f.altAcc) ? Math.round(f.altAcc) : "?"} m)` : !Number.isFinite(f.alt) ? "not given by this phone" : `unknown (phone says height within ${Number.isFinite(f.altAcc) ? Math.round(f.altAcc) : "?"} m, needs ${FLOOR.maxAcc} m or better; ${S.alts.length} of 3 readings)`, s: (f.speed || 0).toFixed(1) });
+  const f = S.fix;
   if (S.state !== "vehicle" && S.state !== "stopped") S.kind = null;
   $("kinds").hidden = !(S.state === "vehicle" || S.state === "stopped");
   for (const b of document.querySelectorAll("[data-kind]")) b.setAttribute("aria-pressed", String(S.kind === b.dataset.kind));
@@ -361,7 +318,6 @@ function render() {
   $("ask").hidden = !asking;
   if (asking) { $("askq").textContent = t(lang, "alert.q", { g: t(lang, `g.${S.alert.label}`) }); $("askleft").textContent = t(lang, "alert.left", { g: t(lang, `g.${S.alert.label}`), n: secondsLeft(S.alert, now2) }); }
   if (S.alertDue && S.due) $("why").textContent = t(lang, `r.${S.reason}`);
-  if (practice && S.opened) $("why").textContent = t(lang, "practice.sent"); // say plainly why nothing opened
   $("guess").hidden = !S.guess;
   if (S.guess) $("guess").textContent = t(lang, "guess", { g: t(lang, `g.${S.guess}`) });
 }
@@ -374,7 +330,7 @@ function opened() {
 }
 $("send").addEventListener("click", opened);
 $("send2").addEventListener("click", opened);
-$("call").addEventListener("click", (e) => { if (!e.currentTarget.hasAttribute("href")) e.preventDefault(); }); // practice has no number to dial; a test number dials
+$("call").addEventListener("click", (e) => { if (!e.currentTarget.hasAttribute("href")) e.preventDefault(); });
 $("askcall").addEventListener("click", (e) => { if (!e.currentTarget.hasAttribute("href")) e.preventDefault(); });
 
 // ---------- silent mode ----------

@@ -350,7 +350,7 @@ function renderHints() {
   const text = [$("d-what").value, checked("type").includes("other") ? $("other-text").value : "", proofText].join(" ");
   const list = textSuggestions(pack, input(), text);
   const html = list.length ? `<p class="small"><strong>${t(proofText ? "From what you wrote and your proof" : "From what you wrote")}</strong> <span class="muted">${t("Add an answer only if it is true.")}</span></p>
-    <ul>${list.map((h) => `<li><p><span class="notranslate said">“${h.words.slice(0, 2).map(esc).join("”, “")}”</span> → <span>${esc(factLabel(h.facts[h.facts.length - 1]))}</span></p>
+    <ul>${list.map((h) => `<li><p><span class="notranslate said">“${h.words.slice(0, 2).map(esc).join("”, “")}”</span> ${icon("next")} <span>${esc(factLabel(h.facts[h.facts.length - 1]))}</span></p>
       <p class="small">${h.laws.map((l) => `<strong>${esc(l.ref)}</strong> <span>${esc(l.title)}</span>`).join("<br>")}</p>
       <button type="button" class="btn ghost small" data-facts="${esc(h.facts.join(" "))}">${t("Yes, add this answer")}</button></li>`).join("")}</ul>` : "";
   // No law is certain yet, but the person's words point to some: say "2 possible", not "0".

@@ -52,7 +52,7 @@ const pdfWords = (buf) => { fs.writeFileSync("/tmp/haq-dl.pdf", buf); return exe
   ok("Report: no page errors, nothing off-site", !p.errs.length && !p.off.length, p.errs.concat(p.off).join("; ")); await p.context().close();
   // SOS: the evidence bundle, in English and Tamil
   for (const lang of ["en", "ta"]) {
-    p = await open("/sos/sos.html", lang); await p.locator("#practice").check(); { const box = await p.locator("#sos, button:has-text('SOS')").first().boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down(); await p.waitForTimeout(1400); await p.mouse.up(); await p.waitForTimeout(1800); }
+    p = await open("/sos/sos.html", lang); { const box = await p.locator("#sos, button:has-text('SOS')").first().boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down(); await p.waitForTimeout(1400); await p.mouse.up(); await p.waitForTimeout(1800); }
     if (!(await p.locator("#senses").evaluate((d) => d.open))) await p.locator("#senses > summary").click(); await p.waitForTimeout(300);
     await printed(p, `SOS (${lang}): Download evidence bundle (PDF)`, "#bundleGo", /Evidence|evidence/);
     ok(`SOS (${lang}): no page errors, nothing off-site`, !p.errs.length && !p.off.length, p.errs.concat(p.off).join("; ")); await p.context().close();

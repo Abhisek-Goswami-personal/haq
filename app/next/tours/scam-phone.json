@@ -5,7 +5,7 @@
   {
    "img": "scam-phone-1.jpg",
    "x": 10,
-   "y": 46.19,
+   "y": 46.15,
    "w": 80,
    "h": 5.45,
    "tip": "Pick your country. Haq shows that country's official places to report."
@@ -13,7 +13,7 @@
   {
    "img": "scam-phone-2.jpg",
    "x": 10,
-   "y": 53.76,
+   "y": 53,
    "w": 80,
    "h": 5.45,
    "tip": "Scam not on the list? Choose Something else and describe it in your own words. Haq suggests the types it sounds like."
@@ -21,7 +21,7 @@
   {
    "img": "scam-phone-3.jpg",
    "x": 10,
-   "y": 53.51,
+   "y": 52.75,
    "w": 46.37,
    "h": 5.96,
    "tip": "Tap Make my report. Everything stays on your phone."
@@ -29,7 +29,7 @@
   {
    "img": "scam-phone-4.jpg",
    "x": 4.1,
-   "y": 36.52,
+   "y": 36.47,
    "w": 91.79,
    "h": 3.67,
    "tip": "What to do first, where to report, and the laws that may apply, with a report ready to copy."

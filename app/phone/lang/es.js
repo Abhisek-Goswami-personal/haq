@@ -691,7 +691,7 @@ export default {
 "It only reads. Nothing is changed, installed, deleted or sent.": "Solo lee. No se cambia, instala, borra ni envía nada.",
 "You then copy what appeared and paste it back here, and Haq explains it in plain words. If you would rather not, tap Back: the check works without it.": "Después copias lo que apareció y lo pegas aquí, y Haq te lo explica en palabras sencillas. Si prefieres no hacerlo, toca Atrás: la revisión funciona sin esto.",
 "It is open": "Ya está abierto",
-"Copied ✓ (tap to copy again)": "Copiado ✓ (toca para copiar otra vez)",
+"Copied (tap to copy again)": "Copiado (toca para copiar otra vez)",
 "1. Copy the command": "1. Copia el comando",
 "Select the grey box and copy it yourself.": "Selecciona el cuadro gris y cópialo tú.",
 "Copied. Now go to the other window.": "Copiado. Ahora ve a la otra ventana.",

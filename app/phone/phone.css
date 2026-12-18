@@ -169,7 +169,7 @@ main .small a,main .card p>a{display:inline-block;padding:12px 2px;min-height:44
 /* Haq look: same h2 rhythm, hover and link colours as the main site; header bar with Sign out; copyright */
 h2{display:flex;align-items:center;gap:10px}
 a{color:var(--accent)}.btn:hover{border-color:var(--pink)}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.signout{min-height:36px;padding:4px 14px;text-decoration:none;font-size:.9rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.topbar .brand{margin:0}.signout{min-height:36px;padding:4px 14px;text-decoration:none;font-size:.9rem}
 .copy{margin-top:.5rem}
 /* Welcome to Haq Labs: the logo and two gears, about three seconds, never blocks a tap, gone by itself */
 .welcome{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);color:var(--accent);pointer-events:none;animation:wout .6s 2.4s forwards}

@@ -2,10 +2,9 @@
 export default {
   sos: {
     name: "Español", title: "Haq SOS",
-    "practice.banner": "PRÁCTICA: no se envía nada", "practice.toggle": "Modo práctica",
-    hold: "Mantén pulsado para SOS", "hold.hint": "Mantén pulsado 1 segundo", "hold.practice": "Mantén pulsado para practicar",
-    min: "min", call: "Llamar al {n}", "call.practice": "Práctica: llamaría al {n}",
-    send: "Enviar mi ubicación", "send.update": "Enviar actualización ahora", "send.practice": "Enviar mensaje de práctica",
+    hold: "Mantén pulsado para SOS", "hold.hint": "Mantén pulsado 1 segundo",
+    min: "min", call: "Llamar al {n}",
+    send: "Enviar mi ubicación", "send.update": "Enviar actualización ahora",
     "kind.q": "¿En qué vas? Un toque (opcional)", "kind.car": "Coche", "kind.bike": "Moto", "kind.auto": "Autorickshaw", "kind.bus": "Autobús", "kind.train": "Tren", "kind.truck": "Camión",
     "contacts.label": "Número al que escribir (se guarda solo en este teléfono)",
     "style.label": "Texto del mensaje", "style.a": "A: urgente", "style.b": "B: hechos neutrales (recomendado)", "style.c": "C: consulta tranquila",
@@ -63,8 +62,7 @@ export default {
     "people.low": "Poca luz: se revisa una imagen aclarada.",
     "people.dark": "Demasiado oscuro para que la cámara cuente personas. Las sombras y el sonido siguen funcionando. Pulsa Encender la luz.",
     "people.net": "No se pudo cargar el contador de personas. Lo intentará de nuevo cuando el teléfono tenga conexión.",
-    "replay.label": "Repetir un evento simulado (prueba)", "replay.go": "Repetir", "replay.same": "El teléfono estimó: {g}. Como se esperaba.", "replay.none": "Sin estimación. Como se esperaba.", "replay.off": "Se esperaba {e}, se obtuvo {g}.", "replay.walk": "Mensaje listo: se detuvo lejos. Como se esperaba.", "replay.walkoff": "Se esperaba que se detuviera lejos, no se obtuvo nada.", "debug": "Prueba: GPS con precisión de {a} m, cambio de altura {h}, velocidad {s} m/s.",
-    "practice.gotest": ". Toca aquí para desactivar la práctica.", "practice.sent": "Práctica: no se envió nada. Desactiva el modo práctica para enviar de verdad.",
+
     "sound.level": "Nivel de sonido: {l} (relativo al micrófono, no es el volumen real).", "sound.alarm": "Se oyó un pitido parecido a una alarma. Esto no es una comprobación de incendio.",
     "rec.start": "Empezar a grabar", "rec.stop": "Detener grabación", "rec.on": "Grabando… {s} s. Mantén esta pantalla abierta.", "rec.done": "Se grabaron {s} s. Huella {h}.", "rec.max": "Se detuvo a los 5 minutos.",
     "rec.save": "Guardar grabación", "rec.note": "Guardar nota de pruebas", "rec.clear": "Borrar todo",
