@@ -50,7 +50,7 @@ test("science: walking is found by its rhythm, rest and one-off shakes are not",
   assert.equal(sci.walking(mk(1.8, 0.08, 1), hz), false);  // too short to say
 });
 
-test("every file the SOS service worker precaches is in the built lab (one missing file stops the whole install)", async () => {
+test("every file the SOS service worker precaches is in the built site (one missing file stops the whole install)", async () => {
   const { readFileSync, existsSync } = await import("node:fs");
   const sw = readFileSync(new URL("../../app/sos/sw.js", import.meta.url), "utf8");
   const files = [...sw.match(/const FILES = \[([^\]]+)\]/)[1].matchAll(/"\.\/([^"]+)"/g)].map((m) => m[1]);
