@@ -1,0 +1,37 @@
+/* Haq live location (receiver): Haq's tokens, same as SOS. Light by default, dark with the phone. */
+:root { color-scheme: light dark; --bg: #f5f5f7; --card: #fff; --ink: #1d1d1f; --soft: #6e6e73; --edge: rgba(0, 0, 0, .05); --pink: #e3165b; --pinkink: #c7144e; --fill: rgba(118, 118, 128, .12);
+  --brand: linear-gradient(180deg, #ff3d7f 0%, #e3165b 100%); --sos: linear-gradient(135deg, #e11d48, #be123c 55%, #9f1239);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 6px 20px -8px rgba(0, 0, 0, .08); --pinkshadow: 0 1px 2px rgba(232, 23, 93, .25), 0 6px 16px -8px rgba(232, 23, 93, .6);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1c1c1e; --card: #2c2c2e; --ink: #f2f2f7; --soft: #aeaeb2; --edge: rgba(255, 255, 255, .06); --pink: #ff4d8d; --pinkink: #ff6b9c; --fill: rgba(142, 142, 147, .24); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px -8px rgba(0, 0, 0, .5); } }
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body { margin: 0 auto; max-width: 560px; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); color: var(--ink); font: 17px/1.5 var(--font); }
+[hidden] { display: none !important; }
+.bar { padding: 14px 0 6px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.brand svg { width: 30px; height: 30px; }
+.title { margin: 14px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -.035em; line-height: 1.15; }
+.lede { margin: 4px 0 14px; color: var(--soft); }
+.card { background: var(--card); border: 1px solid var(--edge); border-radius: 20px; box-shadow: var(--shadow); padding: 16px 18px; margin: 0 0 14px; }
+.age { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.age.old { color: #be123c; }
+.where { margin: 4px 0 12px; color: var(--soft); }
+.primary, .call { display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 999px; font-weight: 700; font-size: 20px; text-decoration: none; color: #fff; }
+.primary { background: var(--brand); box-shadow: var(--pinkshadow); }
+.call { background: var(--sos); margin: 0 0 14px; }
+
+.note { margin: 10px 0 0; font-size: 15px; color: var(--soft); }
+.h { margin: 0 0 6px; font-weight: 700; }
+.trail { margin: 0; padding-left: 22px; color: var(--soft); }
+.trail a { color: var(--pinkink); }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+:lang(hi) .title, :lang(hi) .age, :lang(hi) .brand { letter-spacing: 0; font-weight: 700; }
+/* Map: one calm view, the pin and the path; the credit OpenStreetMap asks for stays visible */
+.map { height: 46vh; min-height: 260px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--edge); margin: 0 0 14px; background: var(--fill); }
+.map .leaflet-control-attribution { font: 11px/1.4 var(--font); }
+.map .leaflet-control-zoom a { width: 40px; height: 40px; line-height: 40px; font-size: 22px; }
+.status { margin: 6px 0 12px; color: var(--soft); font-weight: 600; }
+.card .primary { margin-top: 12px; }
+
+.far { display: block; width: 100%; min-height: 52px; margin-top: 12px; border: 0; border-radius: 999px; background: rgba(118, 118, 128, .12); color: inherit; font: inherit; font-size: 17px; font-weight: 600; }

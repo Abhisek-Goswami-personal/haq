@@ -892,7 +892,7 @@ async function buildIndex() {
 }
 
 // Little words people type ("uber driver abused me") that never decide a match.
-const STOP = new Set("meinen meiner wurde wurden worden hat habe fur জন্য i me my mine we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई गया गई আমি আমার আমাকে আমায় এর এবং কি ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
+const STOP = new Set("someone somebody anyone meinen meiner wurde wurden worden hat habe fur জন্য i me my mine we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई गया गई আমি আমার আমাকে আমায় এর এবং কি ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
 
 export function search(q) {
   const all = fold(q).split(/[\s,.;:!?()/'’]+/).filter(Boolean);

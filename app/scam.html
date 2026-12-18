@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haq Scam: report a scam in your country</title>
 <meta name="description" content="Report a scam anywhere: what to do first, the official place to report it in your country, and a report ready to copy into the form. Runs on your device; nothing is sent.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="app.webmanifest">
@@ -93,6 +93,13 @@
       <label>Website or link<input id="link" type="url" autocomplete="off"></label>
       <label class="wide">Their profile or username<input id="profile" autocomplete="off"></label>
       <label class="wide">Their message <span class="opt">paste it as it is</span><textarea id="message" rows="4"></textarea></label>
+      <div class="wide ocr" id="ocr-box">
+        <label class="btn alt" for="ocr_file">Read a screenshot or PDF</label><input class="visually" type="file" id="ocr_file" accept="image/*,application/pdf">
+        <label for="ocr_lang">Language in the picture</label><select id="ocr_lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+      <p class="hint">Haq reads it on this device and puts the words in the box above. Nothing is uploaded, and the file is not kept.</p>
+        <p class="hint" id="ocr-note" role="status" aria-live="polite"></p>
+        <p class="hint" id="ocr-types" aria-live="polite"></p>
+      </div>
       <label class="wide">What happened, in your words<textarea id="story" rows="5"></textarea></label>
       <label class="wide">Your email or phone for the report <span class="opt">optional</span><input id="me" autocomplete="off"></label>
     </div>

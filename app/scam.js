@@ -2,7 +2,7 @@
 import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, lawsFor, nowIn, isFuture, zoneOffset, typesFromText } from "./scam-engine.js";
 import { icon } from "./icons.js";
 import { keepDraft } from "./draft.js";
-import { loadPack } from "./common.js";
+import { loadPack, savePdf } from "./common.js";
 import { reviewLabel } from "./engine.js";
 import { t, addDictionary, currentLang, refreshPage } from "./i18n.js";
 import { SCAM_TEXT } from "./scam-i18n.js";
@@ -234,7 +234,7 @@ function render() {
     <section class="card" id="report-card"><h3>${esc(tr("Your report, ready to copy"))}</h3>
       <p class="muted">${esc(tr("Official sites don't let other sites fill in their forms. Copy each answer into the matching box, or copy it all into the description."))}</p>
       ${rows ? `<dl class="kvs">${rows}</dl>` : `<p>${esc(tr("Add a few answers above to build your report."))}</p>`}
-      <div class="row"><button type="button" class="btn primary small" id="copy-all">${icon("copy")} ${esc(tr("Copy the whole report"))}</button><button type="button" class="btn ghost small" id="dl-txt">${icon("download")} ${esc(tr("Download as text"))}</button><button type="button" class="btn ghost small" id="print">${icon("file")} ${esc(tr("Print or save as PDF"))}</button><button type="button" class="btn ghost small" id="print-bundle">${icon("download")} ${esc(tr("Save proof bundle (PDF)"))}</button></div>
+      <div class="row"><button type="button" class="btn primary small" id="copy-all">${icon("copy")} ${esc(tr("Copy the whole report"))}</button><button type="button" class="btn ghost small" id="dl-txt">${icon("download")} ${esc(tr("Download as PDF"))}</button><button type="button" class="btn ghost small" id="print">${icon("file")} ${esc(tr("Print or save as PDF"))}</button><button type="button" class="btn ghost small" id="print-bundle">${icon("download")} ${esc(tr("Save proof bundle (PDF)"))}</button></div>
       <p class="muted small" id="copied" aria-live="polite"></p>
       <p class="muted small">${esc(tr("In the print window, choose “Save as PDF”."))}</p>
       <p class="muted small">${esc(tr("The proof bundle holds your report, the official places to report and your proof checklist."))}</p>
@@ -271,16 +271,11 @@ function wire(fields, a) {
   const text = () => reportText(pack, current.a, tr);
   $("out").querySelectorAll("[data-copyopen]").forEach((b) => b.addEventListener("click", async () => { await copy(text()); window.open(b.dataset.copyopen, "_blank", "noopener,noreferrer"); }));
   $("copy-all").addEventListener("click", () => copy(text()));
-  $("dl-txt").addEventListener("click", () => {
-    const url = URL.createObjectURL(new Blob([text()], { type: "text/plain;charset=utf-8" }));
-    const link = Object.assign(document.createElement("a"), { href: url, download: "scam-report.txt" });
-    document.body.append(link); link.click(); link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
+  $("dl-txt").addEventListener("click", () => savePdf("Scam report", text()));
   for (const [id, mode] of [["print", "printing"], ["print-bundle", "printing-bundle"]]) $(id).addEventListener("click", () => {
     document.body.classList.add("printing", mode);
+    addEventListener("afterprint", () => document.body.classList.remove("printing", mode), { once: true }); // not a timer: on phones print() returns before the PDF is made
     window.print();
-    setTimeout(() => document.body.classList.remove("printing", mode), 500);
   });
 }
 
@@ -317,3 +312,42 @@ document.addEventListener("haq:lang", () => {
 addEventListener("hashchange", () => { if (pack) { const l = fromLink(pack, new URLSearchParams(location.hash.slice(1))); if (Object.keys(l).length) fill(l); } });
 
 init();
+
+// Read a screenshot or a PDF on this device and put its words in "Their message". The reader (Tesseract, English plus the 11 Haq languages)
+// lives in ./phone/ocr/ and loads only when someone picks a file. Nothing is uploaded or kept.
+const ocrLangSync = () => { const l = document.documentElement.lang || "en"; if (!$("ocr_lang").dataset.touched && [...$("ocr_lang").options].some((o) => o.value === l)) $("ocr_lang").value = l; }; // follows the page language until the person picks one
+$("ocr_lang").addEventListener("change", () => { $("ocr_lang").dataset.touched = "1"; });
+ocrLangSync(); document.addEventListener("haq:lang", ocrLangSync);
+$("ocr_file").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const note = $("ocr-note"), sug = $("ocr-types"); sug.textContent = ""; note.textContent = tr("Reading on this device…");
+  try {
+    let text = "", conf = null;
+    if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) {
+      const { pdfText } = await import("./phone/lib/pdftext.js");
+      text = String(await pdfText(await f.arrayBuffer()) || "");
+      if (!text.trim()) { note.textContent = tr("This PDF has no text Haq can read. Add a screenshot of it, or paste the text."); return; }
+    } else {
+      const { ocrImage, ocrClose } = await import("./phone/lib/ocr.js");
+      try { const r = await ocrImage(f, { lang: $("ocr_lang").value }); text = r.text; conf = r.confidence; } finally { await ocrClose(); }
+    }
+    text = text.trim();
+    if (!text) { note.textContent = tr("No words could be read. Paste the text instead."); return; }
+    const box = $("message");
+    box.value = ((box.value ? box.value.trim() + "\n\n" : "") + text.slice(0, 4000)).slice(0, 8000);
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+    note.textContent = tr("Read on this device. OCR can misread letters, so check it yourself.") + (conf != null ? ` (${conf}%)` : "");
+    const ids = typesFromText(pack, text).filter((x) => x !== "other");
+    if (ids.length) {
+      const name = (id) => tr(pack.types.find((x) => x.id === id)?.name || "");
+      sug.textContent = `${tr("From what you wrote, this sounds like:")} ${ids.map(name).filter(Boolean).join(", ")} `;
+      if (!$("type").value) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn alt"; b.textContent = `${tr("Use this type")}: ${name(ids[0])}`;
+        b.addEventListener("click", () => { $("type").value = ids[0]; $("type").dispatchEvent(new Event("change", { bubbles: true })); b.remove(); });
+        sug.append(document.createElement("br"), b);
+      }
+    }
+  } catch (err) {
+    note.textContent = tr(err && err.plain ? err.plain : "Could not read this file. Paste the text instead.");
+  } finally { e.target.value = ""; }
+});

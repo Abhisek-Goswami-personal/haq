@@ -42,5 +42,11 @@ jobs:
         run: node tests/test_sw.mjs
       - name: Haq's own privacy notice passes its own checker
         run: python -m haq check PRIVACY.md --packs gdpr,dpdp
+      - name: New look
+        run: npm run test:gate
+      - name: Intelligent SOS (includes the live location relay)
+        run: npm run test:sos
+      - name: Know your data
+        run: npm run test:phone
       - name: Build the site
         run: node scripts/build.mjs

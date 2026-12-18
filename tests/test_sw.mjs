@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 
 const sw = readFileSync(new URL("../app/sw.js", import.meta.url), "utf8");
 const shell = sw.slice(sw.indexOf("const SHELL = ["), sw.indexOf("];", sw.indexOf("const SHELL = [")));
-for (const f of ["compliance.js", "report.js", "benefits.js", "home.js"]) {
+for (const f of ["compliance.js", "report.js", "benefits.js", "next/next.js"]) {
   const src = readFileSync(new URL(`../app/${f}`, import.meta.url), "utf8");
   for (const [, url] of src.matchAll(/fetch\("\.\.\/(examples\/[^"]+)"\)/g)) {
     assert.ok(shell.includes(`"./${url}"`), `sw.js: ${url} (fetched by ${f}) is not cached for offline use`);
@@ -13,3 +13,18 @@ for (const f of ["compliance.js", "report.js", "benefits.js", "home.js"]) {
 }
 assert.match(sw, /mode === "navigate"/, "sw.js: only page loads may fall back to Home when offline");
 console.log("service worker ok");
+
+// Every offline worker takes its version from the build, so a release can never leave a phone on an old copy.
+{
+  const { readFileSync } = await import("node:fs");
+  for (const f of ["sw.js", "sos/sw.js", "phone/sw.js"]) { const s = readFileSync(new URL("../app/" + f, import.meta.url), "utf8"); if (!/"haq-[a-z-]*__BUILD_ID__"/.test(s)) { console.error("FAIL " + f + " has a hand-written version"); process.exit(1); } }
+  if (!/\["sw\.js", "sos\/sw\.js", "phone\/sw\.js"\]/.test(readFileSync(new URL("../scripts/build.mjs", import.meta.url), "utf8"))) { console.error("FAIL the build does not stamp all three workers"); process.exit(1); }
+  console.log("ok  all three offline workers are versioned by the build");
+}
+
+// Patent wording: "patent pending" only. "Patented" would claim a grant that does not exist.
+{
+  const { readFileSync, readdirSync, statSync } = await import("node:fs"); const root = new URL("../app/", import.meta.url).pathname; const bad = [];
+  const walk = (d) => { for (const f of readdirSync(d)) { const p = d + f; if (statSync(p).isDirectory()) { if (!/vendor|ocr|vision/.test(f)) walk(p + "/"); } else if (/\.(html|js|json|md|css)$/.test(f) && /patented|international patent|worldwide patent/i.test(readFileSync(p, "utf8"))) bad.push(p.slice(root.length)); } };
+  walk(root); if (bad.length) { console.error("FAIL patent wording in " + bad.join(", ")); process.exit(1); } console.log("ok  no page says patented");
+}

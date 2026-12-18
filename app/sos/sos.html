@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#e3165b">
+<title>Haq Intelligent SOS</title>
+<link rel="stylesheet" href="sos.css">
+<script type="module" src="sos.js"></script>
+</head>
+<body>
+<p class="pbanner" id="gotest" role="note" data-t="practice.banner">PRACTICE: nothing is sent</p>
+<header class="bar">
+  <span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><linearGradient id="sos-haq-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#d4114f"/></linearGradient><linearGradient id="sos-haq-ink" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="336"><stop offset="0" stop-color="#ff3d7f"/><stop offset="1" stop-color="#c7144e"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#sos-haq-bg)"/><path d="M256 92 L392 140 Q400 143 400 152 V246 C400 336 342 398 262 424 Q256 426 250 424 C170 398 112 336 112 246 V152 Q112 143 120 140 Z" fill="#fff"/><g fill="none" stroke="url(#sos-haq-ink)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M198 186 V330"/><path d="M314 186 V330"/><path d="M198 262 L240 300 L314 226"/></g></svg><span>Haq SOS</span></span>
+  <span class="bar-end">
+    <label class="switch"><input type="checkbox" id="practice"> <span data-t="practice.toggle">Practice mode</span></label>
+    <select id="lang" class="chip" aria-label="Language"></select>
+  </span>
+</header>
+
+<main id="start">
+  <h1 class="title" data-t="start.title">Need help now?</h1>
+  <button type="button" id="sos" class="sos" aria-describedby="hint">
+    <span class="ring" aria-hidden="true"></span>
+    <span class="sos-word">SOS</span>
+    <span class="sos-sub" data-t="hold">Hold for SOS</span>
+  </button>
+  <p id="hint" class="hint sr" data-t="hold.hint">Press and hold for 1 second</p>
+  <button type="button" id="loud0" class="second" data-t="loud">Loud alarm</button>
+  <div class="trip card">
+    <label for="tripmin" data-t="trip.min">Trip takes (minutes)</label>
+    <select id="tripmin"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">60 min</option><option value="120">120 min</option></select>
+    <button type="button" id="tripgo" class="second" data-t="trip.go">Watch my trip</button>
+    <p class="note" data-t="trip.hint">Haq prepares a message if you do not check in. It never sends by itself.</p>
+  </div>
+  <details id="settings" class="trip">
+  <summary data-t="settings">Settings: floor and message words</summary>
+  <div>
+    <label for="floor" data-t="floor">Floor (optional)</label>
+    <input id="floor" type="text" maxlength="6" autocomplete="off">
+    <p class="note" data-t="floor.hint">SOS guesses your floor from stairs climbed. Type it if you know it.</p>
+  </div>
+  <div class="trip">
+    <label for="style" data-t="style.label">Message words</label>
+    <select id="style"><option value="a" data-t="style.a">A: urgent</option><option value="b" data-t="style.b" selected>B: neutral facts (recommended)</option><option value="c" data-t="style.c">C: calm check-in</option></select>
+  </div>
+  <label for="country" data-t="country.label">Country for help numbers</label>
+  <select id="country"><option value="" data-t="country.auto">Automatic: where this phone is</option></select>
+  </details>
+  <details id="setup" class="setup">
+  <summary data-t="setup">Set up: who gets your texts</summary>
+  <label for="contacts" data-t="contacts.label">Number to text (kept on this phone only)</label>
+  <input id="contacts" type="tel" inputmode="tel" autocomplete="off" placeholder="+91 …">
+  <p id="contactsok" class="line" role="status" hidden></p>
+  <a id="testtext" class="second" href="#" hidden data-t="contacts.test">Send a test text to this number</a>
+  </details>
+  <!-- About line: only on the start screen, below everything, never inside the emergency flow. -->
+  <p class="note about" data-t="about.patent">Intelligent SOS. Patent pending.</p>
+</main>
+
+<main id="active" hidden>
+  <h1 class="title" data-t="on.title">SOS is on</h1>
+  <p id="loc" class="lede" role="status">Finding location…</p>
+  <button type="button" id="lamp" class="lamp" data-t="cam.lamp" hidden>Screen light is on. Turn the phone brightness up. Tap to turn off.</button>
+  <div class="act">
+  <div class="calls"><a id="call" class="big call" href="tel:112">Call 112</a><a id="callc" class="big call" hidden></a></div>
+  <a id="send" class="big send" href="#"><span id="sendlabel" data-t="send">Send my location</span><small id="last" data-t="never">Not sent yet</small></a>
+  </div>
+  <p id="log" class="why"></p>
+  <p id="why" class="why" role="status"></p>
+  <!-- Order when SOS is on: what is happening (it picks the right number), camera right under it, then live location. -->
+  <div id="uses" class="card">
+    <p class="note" data-t="use.q">What is happening? One tap (optional)</p>
+    <button type="button" class="second" data-use="followed" data-t="use.followed">Someone is following me</button><button type="button" class="second" data-use="hurt" data-t="use.hurt">Someone is hurting me</button><button type="button" class="second" data-use="accident" data-t="use.accident">Accident</button><button type="button" class="second" data-use="fire" data-t="use.fire">Fire</button><button type="button" class="second" data-use="self" data-t="use.self">I might hurt myself</button><button type="button" class="second" data-use="other" data-t="use.other">Other</button>
+    <p id="helpline" class="note" role="status"></p>
+    <p id="usenote" class="note" hidden></p>
+  </div>
+<details id="senses" class="trip">
+  <summary data-t="senses.title">Camera, sound and evidence (optional)</summary>
+  <p class="note" data-t="senses.law">Record only for your own safety. It stays on this phone until you save it. Do not record people in private places. Information, not legal advice.</p>
+  <label for="senseMode" data-t="senses.mode">Record with</label>
+  <select id="senseMode"><option value="back" data-t="senses.back">Back camera and sound</option><option value="front" data-t="senses.front">Front camera and sound</option><option value="sound" data-t="senses.sound">Sound only</option></select>
+  <button type="button" id="senseAllow" class="second" data-t="senses.allow">Allow camera and sound</button>
+  <p id="senseMsg" class="note" role="status"></p>
+  <div id="senseLive" hidden>
+    <video id="senseVideo" class="senseVideo" muted playsinline hidden></video>
+    <p id="senseLight" class="line" role="status" hidden></p>
+    <p id="senseSound" class="line" role="status" hidden></p>
+    <p id="sensePeople" class="line" role="status" hidden></p>
+    <button type="button" id="recStart" class="second" data-t="rec.start">Start recording</button>
+    <button type="button" id="camlight" class="second" data-t="cam.light" hidden>Turn on the light</button>
+    <button type="button" id="camflip" class="second" data-t="cam.flip">Switch camera</button>
+    <button type="button" id="recStop" class="second" data-t="rec.stop" hidden>Stop recording</button>
+    <p id="recInfo" class="line" role="status" hidden></p>
+  </div>
+  <button type="button" id="saveRec" class="second" data-t="rec.save" hidden>Save recording</button>
+  <button type="button" id="saveNote" class="second" data-t="rec.note" hidden>Save evidence note</button>
+  <div id="bundle" class="bundle">
+    <p class="note" data-t="bundle.h">Evidence bundle (PDF): the message, the evidence note and your recordings' fingerprints, ready for the police.</p>
+    <label class="switch"><input type="checkbox" id="bZero"> <span data-t="bundle.zero">Add a Zero FIR request (any police station)</span></label>
+    <label class="switch"><input type="checkbox" id="bFir"> <span data-t="bundle.fir">Add the FIR information form</span></label>
+    <button type="button" id="bundleGo" class="second" data-t="bundle.go">Download evidence bundle (PDF)</button>
+    <p class="note" data-t="bundle.how">Print opens: choose Save as PDF. It is made on this phone and nothing is sent.</p>
+  </div>
+  <p id="recHint" class="note" data-t="rec.hint" hidden>To use it: open Haq's Report page and add both files as proof.</p>
+  <button type="button" id="clearRec" class="quiet" data-t="rec.clear" hidden>Clear everything</button>
+</details>
+  <div id="livebox" class="card">
+    <button type="button" id="liveGo" class="second" data-t="live.go">Share live location</button>
+    <p id="liveLine" class="note" role="status" data-t="live.hint">Your text gets a private link. It shows where you are, updated every few seconds while this screen is open.</p>
+  </div>
+  <p id="tripline" class="line" role="status" hidden></p>
+  <button type="button" id="tripsafe" class="second" data-t="trip.safe" hidden>I'm safe</button>
+  <p id="debug" class="note" hidden></p>
+  <p id="guess" class="line guess" hidden></p>
+  <div id="kinds" class="card" hidden>
+    <p class="note" data-t="kind.q">What are you in? One tap (optional)</p>
+    <button type="button" class="second" data-kind="car" data-t="kind.car">Car</button><button type="button" class="second" data-kind="bike" data-t="kind.bike">Bike</button><button type="button" class="second" data-kind="auto" data-t="kind.auto">Auto</button><button type="button" class="second" data-kind="bus" data-t="kind.bus">Bus</button><button type="button" class="second" data-kind="train" data-t="kind.train">Train</button><button type="button" class="second" data-kind="truck" data-t="kind.truck">Truck</button>
+  </div>
+  <p id="sky" class="line" role="status" hidden></p>
+  <div class="card"><p class="note" data-t="preview.h">Your message</p><pre id="preview" class="preview"></pre></div>
+  <div id="tripnow" class="row">
+    <select id="tripmin2" aria-label="Trip takes (minutes)"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">60 min</option><option value="120">120 min</option></select>
+    <button type="button" id="tripgo2" class="second" data-t="trip.go">Watch my trip</button>
+  </div>
+  <p class="keep" data-t="keepopen">Keep this screen open.</p>
+  <div class="row">
+    <button type="button" id="loud" class="second" data-t="loud">Loud alarm</button>
+    <button type="button" id="silent" class="second" data-t="silent">Silent mode</button>
+  </div>
+  <button type="button" id="stop" class="quiet" data-t="stop">Stop SOS</button>
+  <p class="note" data-t="notperson">Haq never sends by itself. You tap Send.</p>
+</main>
+
+  <div id="replaybox" class="replay" hidden>
+    <label for="replaywhat" data-t="replay.label">Replay a simulated event (test)</label>
+    <select id="replaywhat"><option value="personFalls">Person falls (should guess FALL)</option><option value="carCrash">Car crash (should guess ACCIDENT)</option><option value="phoneDropped">Phone dropped (no guess)</option><option value="hardBraking">Hard braking (no guess)</option><option value="sitDownHard">Sitting down hard (no guess)</option><option value="walkAway">Walk away and stop (trip: stopped away)</option></select>
+    <button type="button" id="replaygo" class="second" data-t="replay.go">Replay</button>
+    <p id="replayout" class="note" role="status"></p>
+  </div>
+
+
+<div id="silentScreen" class="silent" hidden>
+  <p class="pbanner" data-t="practice.banner">PRACTICE: nothing is sent</p>
+  <a id="send2" class="small-send" href="#" data-t="send">Send my location</a>
+  <button type="button" id="unsilent" class="tiny" data-t="silent.exit">Exit silent</button>
+</div>
+
+<div id="ask" class="alarm" hidden role="alertdialog" aria-labelledby="askq">
+  <p class="pbanner" data-t="practice.banner">PRACTICE: nothing is sent</p>
+  <p id="askq" class="count" aria-live="assertive" tabindex="-1"></p>
+  <p id="askleft" class="line"></p>
+  <button type="button" id="askok" class="big stopalarm" data-t="alert.ok">I'm OK</button>
+  <a id="askcall" class="big call" href="tel:112">Call 112</a>
+</div>
+
+<div id="alarm" class="alarm" hidden role="alertdialog" aria-labelledby="count">
+  <p class="pbanner" data-t="practice.banner">PRACTICE: nothing is sent</p>
+  <p id="count" class="count" aria-live="assertive"></p>
+  <button type="button" id="alarmStop" class="big stopalarm" data-t="cancel">Cancel</button>
+</div>
+<div id="pack-print" aria-hidden="true"></div>
+</body>
+</html>

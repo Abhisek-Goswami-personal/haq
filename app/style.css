@@ -2154,4 +2154,9 @@ main[data-view="breach"] [data-panel]:not([data-panel="breach"]),main[data-view=
 .map-gloss dl{margin:8px 0 0}
 .map-gloss dt{font-weight:700;margin-top:8px}
 .map-gloss dd{margin:2px 0 0;color:var(--soft)}
+
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ocr{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.ocr .btn{cursor:pointer}.ocr input:focus-visible+*,.ocr label:focus-within{outline:3px solid var(--accent)}
 .srch-pick{display:flex;flex-wrap:wrap;gap:8px}
+
+.fir-kind{border:0;padding:0;margin:0 0 12px;display:grid;gap:8px}.fir-kind legend{font-weight:700;margin-bottom:6px;padding:0}
+.fir-kind .chip span{background:none;box-shadow:none;border:0;padding:0}

@@ -53,7 +53,7 @@ Haq speaks to one person, plainly. Spanish uses **tú**, German **du** (as Apple
 
 ## Offering the browser's language
 
-Browsers' own "Translate this page?" prompts are often turned off or blocked. So the first time someone opens Haq, it reads the browser's preferred languages on the device (`navigator.languages`) and, if the first one is one of Haq's 11 built-in languages other than English, shows a small box at the top of the page in that language: "¿Leer Haq en español?" with Yes and No. For any language Haq does not have, it offers the **i** help instead. The box goes away for good once the person picks a language or says no (`haq.langOffer` in local storage). Nothing is sent.
+Browsers' own "Translate this page?" prompts are often turned off or blocked. So the first time someone opens Haq, it reads the browser's preferred languages on the device (`navigator.languages`) and, if the first one is one of Haq's 11 built-in languages other than English, shows a small box at the top of the page in that language: "¿Leer Haq en español?" with Yes and No. For any other non-English language it offers the **i** help instead. The box goes away for good once the person picks a language or says no (`haq.langOffer` in local storage). Nothing is sent.
 
 ## Typing in any language
 

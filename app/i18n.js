@@ -50,7 +50,7 @@ const store = {
   } catch { /* no storage: the page stays in its current language */ }
 })();
 
-const safeServer = () => { const s = store.get("lt.server", ""); return /^https?:\/\/[^\s]+$/i.test(s) ? s : ""; };
+const safeServer = () => { const s = store.get("lt.server", ""); return /^(https:\/\/[^\s]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/[^\s]*)?)$/i.test(s) ? s : ""; };
 export const canMachine = (lang) => lang !== "en" && !!safeServer();
 
 const english = new WeakMap(); // original English of each translated node

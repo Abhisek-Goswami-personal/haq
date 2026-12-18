@@ -1,0 +1,6 @@
+Person counting for Haq SOS. Runs only on this phone; nothing is sent anywhere.
+
+human.esm.js  @vladmandic/human 3.3.6, MIT License (LICENSE-human.txt), https://github.com/vladmandic/human
+models/centernet.*  CenterNet object detector (COCO classes) as packaged by @vladmandic/human,
+                    from the TensorFlow model garden, Apache License 2.0.
+Copied from the npm package unchanged, except the source-map comment at the end (the map is not shipped). Update by replacing these files with a newer release.

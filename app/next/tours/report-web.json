@@ -1,0 +1,62 @@
+{
+ "w": 1280,
+ "h": 800,
+ "steps": [
+  {
+   "img": "report-web-1.jpg",
+   "x": 38.75,
+   "y": 59.64,
+   "w": 25.08,
+   "h": 18.52,
+   "tip": "Where did it happen? On an app, for example."
+  },
+  {
+   "img": "report-web-2.jpg",
+   "x": 12.73,
+   "y": 66.12,
+   "w": 51.09,
+   "h": 5.75,
+   "tip": "Pick the app. Uber here."
+  },
+  {
+   "img": "report-web-3.jpg",
+   "x": 47.42,
+   "y": 53.47,
+   "w": 16.41,
+   "h": 30.34,
+   "tip": "What happened? Pick the closest one."
+  },
+  {
+   "img": "report-web-4.jpg",
+   "x": 21.96,
+   "y": 64.85,
+   "w": 10.43,
+   "h": 5.54,
+   "tip": "Who did it happen to?"
+  },
+  {
+   "img": "report-web-5.jpg",
+   "x": 38.43,
+   "y": 65.99,
+   "w": 18.4,
+   "h": 5.79,
+   "tip": "In a hurry? Click Just tell me where to go to skip the questions."
+  },
+  {
+   "img": "report-web-6.jpg",
+   "x": 12.58,
+   "y": 67.25,
+   "w": 74.84,
+   "h": 3.49,
+   "tip": "The laws that may apply, each with its official source."
+  },
+  {
+   "img": "report-web-7.jpg",
+   "x": 12.58,
+   "y": 67.2,
+   "w": 74.84,
+   "h": 3.49,
+   "tip": "Your route, step by step. Copy each complaint and send it yourself."
+  }
+ ]
+}

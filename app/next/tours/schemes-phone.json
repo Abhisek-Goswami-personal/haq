@@ -1,0 +1,46 @@
+{
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "img": "schemes-phone-1.jpg",
+   "x": 14.1,
+   "y": 52.22,
+   "w": 71.79,
+   "h": 8.34,
+   "tip": "Describe yourself in a sentence."
+  },
+  {
+   "img": "schemes-phone-2.jpg",
+   "x": 10,
+   "y": 31.78,
+   "w": 80,
+   "h": 49.3,
+   "tip": "Haq picks out your age, work and more. Check them."
+  },
+  {
+   "img": "schemes-phone-3.jpg",
+   "x": 14.1,
+   "y": 53.87,
+   "w": 41.3,
+   "h": 5.21,
+   "tip": "Tap Use these answers."
+  },
+  {
+   "img": "schemes-phone-4.jpg",
+   "x": 10,
+   "y": 53.46,
+   "w": 52.78,
+   "h": 5.96,
+   "tip": "Tap to see schemes that may fit."
+  },
+  {
+   "img": "schemes-phone-5.jpg",
+   "x": 4.1,
+   "y": 55.28,
+   "w": 91.79,
+   "h": 3.67,
+   "tip": "Schemes that may fit you, with official links to apply."
+  }
+ ]
+}

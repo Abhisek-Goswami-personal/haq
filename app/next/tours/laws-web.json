@@ -1,0 +1,30 @@
+{
+ "w": 1280,
+ "h": 800,
+ "steps": [
+  {
+   "img": "laws-web-1.jpg",
+   "x": 10.94,
+   "y": 48.05,
+   "w": 78.13,
+   "h": 43.25,
+   "tip": "Tick the laws to check your privacy notice against."
+  },
+  {
+   "img": "laws-web-2.jpg",
+   "x": 12.81,
+   "y": 63.96,
+   "w": 74.38,
+   "h": 10,
+   "tip": "Open All laws and standards in Haq to see every one."
+  },
+  {
+   "img": "laws-web-3.jpg",
+   "x": 12.81,
+   "y": 47.57,
+   "w": 74.38,
+   "h": 42.67,
+   "tip": "Each law says who it applies to and links its official source."
+  }
+ ]
+}

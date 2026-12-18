@@ -347,9 +347,9 @@ function factLabel(f) {
 }
 let lastHints = null;
 function renderHints() {
-  const text = [$("d-what").value, checked("type").includes("other") ? $("other-text").value : ""].join(" ");
+  const text = [$("d-what").value, checked("type").includes("other") ? $("other-text").value : "", proofText].join(" ");
   const list = textSuggestions(pack, input(), text);
-  const html = list.length ? `<p class="small"><strong>${t("From what you wrote")}</strong> <span class="muted">${t("Add an answer only if it is true.")}</span></p>
+  const html = list.length ? `<p class="small"><strong>${t(proofText ? "From what you wrote and your proof" : "From what you wrote")}</strong> <span class="muted">${t("Add an answer only if it is true.")}</span></p>
     <ul>${list.map((h) => `<li><p><span class="notranslate said">“${h.words.slice(0, 2).map(esc).join("”, “")}”</span> → <span>${esc(factLabel(h.facts[h.facts.length - 1]))}</span></p>
       <p class="small">${h.laws.map((l) => `<strong>${esc(l.ref)}</strong> <span>${esc(l.title)}</span>`).join("<br>")}</p>
       <button type="button" class="btn ghost small" data-facts="${esc(h.facts.join(" "))}">${t("Yes, add this answer")}</button></li>`).join("")}</ul>` : "";
@@ -805,17 +805,50 @@ function renderProof() {
 }
 
 // ---------- Evidence files: fingerprint locally ----------
-$("files").addEventListener("change", async (e) => {
-  for (const f of e.target.files) {
+async function addFiles(list) {
+  for (const f of list) {
     const hash = await sha256(await f.arrayBuffer());
     files.push({ file: f, name: f.name, type: f.type || "unknown", size: f.size, modified: new Date(f.lastModified), added: new Date(), sha256: hash, url: f.type.startsWith("image/") ? URL.createObjectURL(f) : null });
   }
-  e.target.value = "";
   renderFiles();
   renderProof();
+}
+$("files").addEventListener("change", async (e) => { await addFiles(e.target.files); e.target.value = "";
+});
+
+// Proof words: one tap reads the pictures and PDFs already added, on this device (the same reader as the Scam page).
+// The words only feed "From what you wrote"; they are not saved, printed or sent, and the person still confirms each answer.
+let proofText = "";
+const readable = (f) => /^image\//.test(f.type) || f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+async function readProof() {
+  const note = $("ocr-note"); note.textContent = t("Reading on this device…"); let text = "";
+  try {
+    for (const f of files.filter(readable)) {
+      if (/^image\//.test(f.type)) { const { ocrImage, ocrClose } = await import("./phone/lib/ocr.js"); try { text += " " + (await ocrImage(f.file, { lang: $("ocr_lang").value })).text; } finally { await ocrClose(); } }
+      else { const { pdfText } = await import("./phone/lib/pdftext.js"); text += " " + String((await pdfText(await f.file.arrayBuffer())) || ""); }
+    }
+  } catch { text = ""; }
+  proofText = text.replace(/\s+/g, " ").trim().slice(0, 8000);
+  note.textContent = t(proofText ? "Read on this device. OCR can misread letters, so check it yourself." : "No words could be read. Paste the text instead.");
+  renderHints();
+  if (!$("live-hints").hidden) $("live-box").open = true;
+}
+$("ocr_go").addEventListener("click", readProof);
+// A Zero FIR from SOS, checked later: the saved PDF becomes proof (fingerprinted like any file) and its words are read on this
+// device, so the laws can be matched. The FIR form then prints as a Zero FIR. The file itself is not changed, saved or sent.
+$("zero-file").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  await addFiles([f]); await readProof();
+  const said = /What was happening \(tapped on the phone\): [^.]{2,200}\./.exec(proofText);
+  if (said && !$("d-what").value.trim()) { $("d-what").value = said[0]; $("d-what").dispatchEvent(new Event("input", { bubbles: true })); } // the form saves the draft on input
+  const zero = document.querySelector('input[name="firkind"][value="zero"]'); if (zero) zero.checked = true;
+  $("zero-note").textContent = t(proofText ? "Your SOS file was read on this device. Confirm what is true below to see the laws, then print the FIR form." : "No words could be read in this file. Add the PDF you saved from SOS.");
+  if (proofText) $("live-box").scrollIntoView({ block: "nearest" });
 });
 
 function renderFiles() {
+  const can = files.some(readable); $("ocr-row").hidden = $("ocr-hint").hidden = !can;
+  if (proofText) { proofText = ""; $("ocr-note").textContent = ""; renderHints(); } // the files changed: read again for fresh words
   $("file-count").textContent = files.length ? `${files.length} file${files.length > 1 ? "s" : ""} added` : "";
   $("file-list").innerHTML = files.map((f, i) => `
     <li>${f.url ? `<img src="${f.url}" alt="">` : `<span class="ficon">${icon("file")}</span>`}
@@ -865,7 +898,7 @@ function details() {
   const v = (id) => $(id).value.trim();
   const other = checked("type").includes("other") ? v("other-text") : "";
   const what = [v("d-what"), other].filter(Boolean).join("\n\n");
-  const age = v("child-age");
+  const age = victims().includes("child") ? v("child-age") : "";
   return {
     date: v("d-date"), time: v("d-time"), place: [v("d-place"), v("d-city")].filter(Boolean).join(", "), coords, reference: v("d-reference"), otherPerson: v("d-other"),
     whatHappened: age ? `${what}${what ? "\n\n" : ""}The child is ${age} years old.` : what,
@@ -1030,7 +1063,6 @@ function printComplaint() {
   if (!last) return;
   const d = last.details;
   const missing = FIR_FIELDS.filter(([k]) => blankish(d[k]) && !(k === "place" && d.coords));
-  if (!missing.length) return printFir();
   const sheet = $("fir-sheet");
   sheet.querySelectorAll("[data-f]").forEach((l) => { l.hidden = !missing.some(([k]) => k === l.dataset.f); });
   missing.forEach(([k, fid]) => { $(fid).value = blankish(d[k]) ? "" : d[k]; });
@@ -1059,6 +1091,7 @@ function printFir() {
     informant: { name: d.yourName, phone: d.contact },
     occurrence: { date: d.date, time: d.time, place: d.place, coords: d.coords },
     accused: d.otherPerson, witnesses: d.witnesses, what: d.whatHappened, laws,
+    outsidePs: document.querySelector('input[name="firkind"]:checked')?.value === "zero" ? "May be outside this police station's limits: please register it as a Zero FIR and transfer it." : "",
     womanSexual: r.types.includes("sexual") && r.victims.includes("woman"),
   }, new Date(), currentLang()) + (files.length ? `<h2>Enclosures</h2><ol>${files.map((f) => `<li>${esc(f.name)} <span class="small">(SHA-256 ${f.sha256})</span></li>`).join("")}</ol>` : "");
   window.print();
@@ -1091,21 +1124,6 @@ $("print").addEventListener("click", () => {
   if (!last) return;
   $("pack-print").innerHTML = packHtml({ ...last, files }, (f) => f.url);
   window.print();
-});
-
-const dataUrl = (file) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(file); });
-
-$("dl-html").addEventListener("click", async () => {
-  if (!last) return;
-  const urls = new Map();
-  for (const f of files) if (f.url && f.size < 8 * 1024 * 1024) urls.set(f, await dataUrl(f.file));
-  const body = packHtml({ ...last, files }, (f) => urls.get(f));
-  const css = "body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#06222e}h1{margin-bottom:4px}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #b9dbe6;padding:6px 8px;text-align:left;vertical-align:top}.hash{font:12px monospace;word-break:break-all}.small{color:#3d5864;font-size:13px}.pre{white-space:pre-wrap}figure{margin:16px 0}img{max-width:100%;border:1px solid #b9dbe6}";
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Evidence pack</title><style>${css}</style></head><body>${body}</body></html>`;
-  const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: `haq-evidence-pack-${new Date().toISOString().slice(0, 10)}.html` });
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
 });
 
 function showError(msg) { $("error").textContent = msg; $("error").hidden = false; }

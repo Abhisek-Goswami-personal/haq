@@ -1,6 +1,6 @@
 # Privacy notice and imprint
 
-Haq: your right, your data. Last updated: 10 December 2026.
+Haq: your right, your data. Last updated: 18 December 2026.
 
 ## Imprint
 
@@ -18,17 +18,43 @@ This notice follows India's Digital Personal Data Protection Act, 2023 (DPDP Act
 
 The Haq app does not collect personal data. It runs entirely in your browser. What you type, the files you add, your answers and your location are processed only on your device, to build your report, your scheme list or your compliance check, and are never sent to us. There are no accounts, no cookies, no analytics and no advertising. Closing the page clears your report.
 
+One exception, only if you switch it on: SOS live location, below, sends your location locked with a key that only your link holds.
+
 Apart from the optional feedback form below, we process no personal data for our own purposes, so we do not rely on contract or legitimate interests as a legal basis, and we do not process data in our legitimate interests.
 
 **Optional feedback form.** If you choose to give feedback at https://feedback.abhisek-goswami.com (linked at the bottom of every Haq page), we store your answers: your role, which part of Haq you used, your rating, what worked and what should change, any legal error you report with its source, the kind of device, your browser language, and, only if you agree to be quoted, the name and role you choose to show. We do not ask for your email address or phone number, and we never store your IP address: to stop spam, a one-way hash of it, mixed with a secret and the date, is kept for at most one day. The legal basis is your consent, which you give by ticking the box on the form. We use the answers only to improve Haq and its documentation, and quote them only if you said yes.
 
-**Scam reports.** On the Scam page, what you type about a scam (when it happened, the money, the scammer's details, the messages and what happened) stays on your device and builds a report there. To show the time zone next to the date, Haq reads your device's time zone on the device; it is not sent anywhere. The laws you tick go into the same report on your device. Haq does not ask for your screenshots or PDFs; you keep them and upload them yourself on the official site. When you press Copy, the text goes to your device's clipboard; when you open an official site, you leave Haq, and what you paste or send there is handled by that site under its own privacy policy.
+**Scam reports.** On the Scam page, what you type about a scam (when it happened, the money, the scammer's details, the messages and what happened) stays on your device and builds a report there. To show the time zone next to the date, Haq reads your device's time zone on the device; it is not sent anywhere. The laws you tick go into the same report on your device. Haq does not ask for your screenshots or PDFs; you keep them and upload them yourself on the official site. When you press Copy, the text goes to your device's clipboard; when you open an official site, you leave Haq, and what you paste or send there is handled by that site under its own privacy policy. If you pick Read a screenshot or PDF, Haq reads the file on your device and puts the words in your report; the file is not uploaded and no copy is kept. The reader is bundled with Haq and loads from Haq's own site, never from another site.
+
+**Know your data (optional).** Know your data runs on your device. Your answers, the apps you pick and any file you add, such as your iPhone's App Privacy Report or a screenshot, are read on your device and are not uploaded. Camera, microphone, location and the motion sensor are asked for only when you choose to try them; Haq shows what a site could learn, switches the camera and microphone off at once and keeps nothing. If you tap Update Haq's lists, Haq fetches newer lists from its own site, and nothing about you is sent with that request. Letters and the proof bundle are made on your device; you copy, save or send them yourself. Clear all data removes everything this page kept.
+
+**SOS camera and sound (optional).** In the SOS screen, the camera and microphone turn on only after you allow them, and only while the screen is open. Light, sound, passing shadows and how many people are in view are worked out on your device; no face is recognised and nothing is sent. A recording is made only when you tap Start recording, stays on your device until you save it, and is deleted when you tap Clear everything or close the page. The detector that counts people comes from Haq itself and, after first use, is kept in your browser's cache so it works offline.
+
+**Proof words in a report (optional).** If you tap Read the words in my proof, Haq reads your pictures and PDFs on your device to suggest answers. The files are not uploaded and the words are not kept.
+
+**A Zero FIR from SOS (optional).** If you add the PDF you saved from SOS on the Report page, Haq reads it on your device to help match the laws. The file is not uploaded and the words are not kept.
+
+**Privacy notice from a PDF or screenshot (optional).** If you open a PDF or a screenshot in the privacy notice check, Haq reads its words on your device and puts them in the box. The file is not uploaded.
+
+**SOS live location (optional).** Only when you tap Share live location in the SOS screen. Your phone locks each location with a key that is made on your phone and exists only in the link you send. Haq's server keeps only this locked data, which it cannot read, for at most 4 hours, and deletes it 10 minutes after you stop. Anyone you give the link to can see your location until then, so send it only to people you trust.
+
+**SOS contacts.** The numbers you type are kept only in this browser on your phone. Haq never receives them: your phone's messages app sends the text.
+
+**SOS help numbers.** To show the emergency numbers for where you are, Haq reads your device's time zone on the device. If you pick a country yourself, that choice is kept only in this browser. Neither is sent anywhere.
+
+**SOS helper distance.** On the live location page, a helper can tap to see how far they are from the person. The helper's own location is used only on the helper's phone to work this out. It is not sent anywhere.
+
+**SOS evidence bundle.** The evidence bundle is made on your device when you tap Download evidence bundle. It holds the SOS message, the evidence note and, if you tick them, a Zero FIR request and the FIR information form. Your phone's Print screen saves it as a PDF; Haq keeps no copy and sends nothing.
 
 **Search.** Searching in Haq happens on your device. What you type in search is not sent anywhere and not saved; closing search clears it.
 
+If you pick Report from a search result, your search words are put into Report's What happened box on your device, like anything else you type there.
+
 **Asking for something to be added (optional).** If search doesn't find something, you can ask for it to be added. Haq then opens a page on the maintainer's website (https://abhisek-goswami.com/haq/request/) that shows your request and opens your own email app with it filled in: what should be added and why, whether it is about functionality, UX or UI, your name if you gave it, the Haq page and your language. These details travel in the part of the link after "#", which browsers do not send to any server, and that page removes them from the address bar. Nothing reaches us until you send the email yourself. The legal basis is your consent, given by sending it; we use it only to improve Haq, reply if needed, and delete it when we are done, as described in the maintainer's privacy notice (https://abhisek-goswami.com/legal/#haq-requests).
 
-Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you turned off the "Stuck?" tips, whether you said no to the offer to switch language, the countries you say your business is registered in, on the Compliance page, the country you pick on the Scam page, so the red emergency strip on Home and Community shows that country's number (choosing Another country forgets it), the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report, Scam and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box.
+Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you turned off the "Stuck?" tips, whether you said no to the offer to switch language, the countries you say your business is registered in, on the Compliance page, the country you pick on the Scam page, so the red emergency strip on Home and Community shows that country's number (choosing Another country forgets it), the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report, Scam and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box. Know your data also keeps, on this device only, the device you chose, the country you chose, the law you chose, whether the picture reader is on and, only if you tick the box, a small summary of your last check.
+
+Open the menu and tap Clear data. It removes your language and dark-mode choice, the translation settings, what you saved in SOS and Know your data, and Haq's saved copies.
 
 ## Children
 
@@ -37,6 +63,8 @@ Haq can help an adult report abuse of a child, and a young person can use it too
 ## Who receives data
 
 - **Our hosting provider.** Haq is served by Cloudflare. Like any website host, Cloudflare receives your IP address and basic request details to deliver the pages and protect the site from attacks, under its own privacy policy (https://www.cloudflare.com/privacypolicy/). We do not receive these logs or use them to identify anyone.
+- **OpenStreetMap, only on the live-location page.** The map pictures on the page that opens from a live-location link come from OpenStreetMap's servers, which see the network address of the person viewing it and the map area shown. Haq sends them nothing else.
+- **Locked live location, only if you share it.** Cloudflare stores it for Haq for at most 4 hours. Neither Haq nor Cloudflare can read it, because the key is only in the link you send.
 - **A translation server, only if you choose.** If you press "Translate the whole page", the text shown on the page is sent to the LibreTranslate server you pick. Anything you typed or a file you picked is left out, even where the page shows it back to you (for example in the summary or the SOS message), and so are drafts and files.
 - **People you choose to contact.** Complaints you send by email or paste into a portal go only to the recipient you choose, from your own email app or browser. This includes a scam report you paste into an official reporting site. In the SOS screen, calls and messages (with your location, if you shared it) open in your own phone, messaging or WhatsApp app, and go only to the person you choose when you press call or send. Haq never calls or messages anyone by itself.
 - **Requests you email, only if you send them.** They go from your own email app to help@haq.abhisek-goswami.com, which forwards them to the maintainer, and to no one else.
@@ -62,7 +90,7 @@ You have the right to access, correct and erase your personal data, to restrict 
 
 Providing data is not required. Every field in Haq is optional except the few choices needed to show a result.
 
-You can withdraw consent at any time. Two optional features send anything: translation, which you switch off by not pressing the translate button or by clearing its settings in your browser, and the feedback form, where you withdraw consent by asking us to delete your answers with your receipt.
+You can withdraw consent at any time. Three optional features send anything: translation, which you switch off by not pressing the translate button or by clearing its settings in your browser; SOS live location, which stops when you stop sharing; and the feedback form, where you withdraw consent by asking us to delete your answers with your receipt.
 
 Under India's DPDP Act you also have the right to nominate another person to exercise your rights if you die or become unable to. Unless you sent feedback, we hold no data about you, so there is nothing for a nominee to act on, but you may tell us your nominee through the help contact.
 
@@ -81,3 +109,5 @@ This notice is in English. Haq's app pages are also available in Hindi, Bengali,
 ## Changes
 
 We will update this notice if Haq starts processing data differently, and show the new date at the top.
+
+**Intelligent SOS.** Patent pending. Indian patent application no. 202631151859, filed 16 December 2026.

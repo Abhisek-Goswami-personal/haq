@@ -44,6 +44,14 @@ test("child under 18 + online sexual messages: POCSO 11, 12 and 1098, cyber crim
   has(ids(r), "child_helpline", "routes"); has(ids(r), "cybercrime", "routes"); has(ids(r), "gac", "routes");
 });
 
+test("laws that need a sexual element are not listed without one", () => {
+  // POCSO 11 needs sexual intent; BNS 74 needs intent to outrage modesty. Bullying or a fight alone is not enough.
+  const bullied = buildReport({ pack, place: "app", platform: P.instagram, types: ["online"], victims: ["child"], answers: {} });
+  hasNot(refs(bullied), "POCSO 11, 12", "laws"); has(ids(bullied), "child_helpline", "routes");
+  const fight = buildReport({ pack, place: "in_person", types: ["physical"], victims: ["woman"], answers: {} });
+  hasNot(refs(fight), "BNS 74", "laws"); has(refs(fight), "BNS 131", "laws");
+});
+
 test("physical assault with serious injury and weapon", () => {
   const r = buildReport({ pack, place: "in_person", types: ["physical"], answers: { injury: true, serious_injury: true, weapon: true } });
   ["BNS 115(2)", "BNS 117(2)", "BNS 118", "BNS 131"].forEach((x) => has(refs(r), x, "laws"));

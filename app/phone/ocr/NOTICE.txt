@@ -1,0 +1,8 @@
+Know your data reads text in pictures on your own device with Tesseract. Nothing is uploaded.
+These files are third-party software, kept unchanged and served from Haq's own site (nothing comes from a CDN):
+
+- tesseract.esm.min.js, worker.min.js: tesseract.js 7.0.0, Apache-2.0 (LICENSE-tesseract-js.txt)
+- core/*.wasm.js: tesseract.js-core 7.0.0 (Tesseract OCR compiled to WebAssembly), Apache-2.0 (LICENSE-tesseract-core.txt)
+- lang/eng.traineddata.gz: English model from @tesseract.js-data/eng 4.0.0 (tessdata_best, 8-bit), Apache-2.0
+
+Copied from the npm packages on 12 Dec 2026. - lang/{hin,ben,mar,tam,tel,kan,mal,urd,deu,fra,spa}.traineddata.gz: tessdata_fast models from github.com/tesseract-ocr/tessdata_fast, Apache-2.0, copied on 14 Dec 2026 (gzip only). Each loads only when that language is picked.

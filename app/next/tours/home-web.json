@@ -1,0 +1,38 @@
+{
+ "w": 1280,
+ "h": 800,
+ "steps": [
+  {
+   "img": "home-web-1.jpg",
+   "x": 12.66,
+   "y": 8.5,
+   "w": 74.69,
+   "h": 7,
+   "tip": "Start here: search for what happened, in your words."
+  },
+  {
+   "img": "home-web-2.jpg",
+   "x": 12.97,
+   "y": 40.82,
+   "w": 74.06,
+   "h": 34.12,
+   "tip": "A short fact about your rights, with its official source."
+  },
+  {
+   "img": "home-web-3.jpg",
+   "x": 76.17,
+   "y": 55.61,
+   "w": 9.3,
+   "h": 4.5,
+   "tip": "Tap for the next fact."
+  },
+  {
+   "img": "home-web-4.jpg",
+   "x": 12.97,
+   "y": 39.17,
+   "w": 74.06,
+   "h": 37.4,
+   "tip": "Report, Scam, Schemes, Compliance and Community are one tap away."
+  }
+ ]
+}

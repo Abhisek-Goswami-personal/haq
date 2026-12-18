@@ -47,7 +47,7 @@ addEventListener("scroll", () => {
 }, { passive: true });
 function miniBar() {
   const title = document.querySelector("h1.page-title, .hero h1, main h1");
-  if (!title || !("IntersectionObserver" in window)) return;
+  if (!title || document.querySelector(".nx-top") || !("IntersectionObserver" in window)) return; // the home page has its own top bar
   const bar = document.createElement("div");
   bar.className = "minibar";
   bar.setAttribute("aria-hidden", "true");

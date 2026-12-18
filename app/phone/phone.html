@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Know your data</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="phone.css">
+<script type="module" src="phone.js"></script>
+</head>
+<body class="has-appnav">
+<div id="welcome" class="welcome" role="dialog" aria-label="Know your data">
+  <div class="wbox"><svg class="wmark" viewBox="0 0 512 512" width="132" height="132" aria-hidden="true"><defs><linearGradient id="wb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#d4114f"/></linearGradient><linearGradient id="wi" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="336"><stop offset="0" stop-color="#ff3d7f"/><stop offset="1" stop-color="#c7144e"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#wb)"/><path d="M256 92 L392 140 Q400 143 400 152 V246 C400 336 342 398 262 424 Q256 426 250 424 C170 398 112 336 112 246 V152 Q112 143 120 140 Z" fill="#fff"/><g fill="none" stroke="url(#wi)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M198 186 V330"/><path d="M314 186 V330"/><path d="M198 262 L240 300 L314 226"/></g></svg><svg class="gears" viewBox="0 0 220 120" width="220" height="120" aria-hidden="true"><g class="g1"><circle cx="70" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="13" stroke-dasharray="9.9 9.9"/><circle cx="70" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="70" cy="60" r="11" fill="currentColor"/></g><g class="g2"><circle cx="150" cy="78" r="26" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="9.1 9.1"/><circle cx="150" cy="78" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="150" cy="78" r="7" fill="currentColor"/></g></svg><p class="wtitle">Know your data</p><p class="wsub">All on your own device. Nothing is uploaded.</p></div>
+  <button type="button" id="welcomeskip" class="link wskip">Skip</button>
+</div>
+<header class="top">
+  <div class="topbar">
+    <p class="brand notranslate"><svg class="mark" viewBox="0 0 512 512" width="44" height="44" aria-hidden="true"><defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#d4114f"/></linearGradient><linearGradient id="hi" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="336"><stop offset="0" stop-color="#ff3d7f"/><stop offset="1" stop-color="#c7144e"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#hb)"/><path d="M256 92 L392 140 Q400 143 400 152 V246 C400 336 342 398 262 424 Q256 426 250 424 C170 398 112 336 112 246 V152 Q112 143 120 140 Z" fill="#fff"/><g fill="none" stroke="url(#hi)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M198 186 V330"/><path d="M314 186 V330"/><path d="M198 262 L240 300 L314 226"/></g></svg> <span>Haq</span> <span class="tag">know your data</span></p>
+    <div class="topright"><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" title="Dark mode" aria-label="Dark mode"><span class="tt-sun" aria-hidden="true" data-i="sun"></span><span class="tt-moon" aria-hidden="true" data-i="moon"></span></button></div>
+  </div>
+  <h1 class="page-title">Know your data</h1>
+  <p class="sub">See what your device shares, which law protects you, and how to ask. All on your own device. Nothing is uploaded.</p>
+</header>
+
+<section class="trust" aria-label="Privacy proof">
+  <p><span class="ico" data-i="shieldcheck"></span><strong id="reqs">0</strong> requests left this site since you opened it. <button type="button" id="seelog" class="link">What did it load?</button></p>
+  <p class="small">For extra peace of mind, switch off your internet connection before you add a file. Haq still works.</p>
+</section>
+
+<section class="card gate" id="gate" aria-labelledby="gate-h">
+  <h2 id="gate-h"><span class="ico" data-i="globe"></span>Start with your country</h2>
+  <p class="gatewhy">Your country decides which privacy law applies, who to write to and where to complain. It stays on this device.</p>
+  <div class="field"><label for="country">Where do you live?</label><select id="country"></select></div>
+  <div class="field" id="lawfield" hidden><label for="lawpick">Haq has no pack for your country yet. Which law should it read your results under?</label><select id="lawpick"></select></div>
+</section>
+
+<nav class="appnav tabsnav" id="tabs" role="tablist" aria-label="Choose a check" hidden>
+  <a href="#" role="tab" id="t-quick" aria-selected="true" aria-current="page" aria-controls="v-quick" data-tab="quick"><span class="ico" data-i="clock"></span><span>Quick check<small>2 min · a few questions</small></span></a>
+  <a href="#" role="tab" id="t-build" aria-selected="false" aria-controls="v-build" data-tab="build"><span class="ico" data-i="doc"></span><span>Full check<small>10 min · full report</small></span></a>
+  <a href="#" role="tab" id="t-lend" aria-selected="false" aria-controls="v-lend" data-tab="lend"><span class="ico" data-i="shieldcheck"></span><span>Loan app<small>3 min · is it real</small></span></a>
+  <a href="#" role="tab" id="t-know" aria-selected="false" aria-controls="v-know" data-tab="know"><span class="ico" data-i="chat"></span><span>Did you know<small>Facts and tips</small></span></a>
+  <a href="#" role="tab" id="t-help" aria-selected="false" aria-controls="v-help" data-tab="help"><span class="ico" data-i="help"></span><span>Help<small>Questions, reset</small></span></a>
+</nav>
+
+<main>
+  <section id="v-quick" role="tabpanel" aria-labelledby="t-quick" hidden></section>
+  <section id="v-build" role="tabpanel" aria-labelledby="t-build" hidden>
+    <div id="buildhead"></div>
+    <div id="v-report"></div>
+    <div id="v-term" hidden></div>
+    <div id="v-ledger" hidden></div>
+    <div id="v-scan" hidden></div>
+    <div id="v-live" hidden></div>
+    <div id="v-habits" hidden></div>
+    <div id="v-proof" hidden></div>
+    <div id="v-clean" hidden></div>
+  </section>
+  <section id="v-lend" role="tabpanel" aria-labelledby="t-lend" hidden><div id="v-loan"></div></section>
+  <section id="v-know" role="tabpanel" aria-labelledby="t-know" hidden></section>
+  <section id="tipsdash" aria-labelledby="tips-h" hidden></section>
+  <div id="v-help" role="tabpanel" aria-labelledby="t-help" hidden>
+    <section id="faq" aria-labelledby="faq-h"></section>
+    <section id="v-words"></section>
+    <section id="feedback" aria-labelledby="fb-h"></section>
+    <section id="resetsec" aria-labelledby="reset-h"></section>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Information, not legal advice and not a security certificate. Haq cannot see your apps, only what you give it.</p>
+  <p class="small fbline"><a id="fbtracker" target="_blank" rel="noopener noreferrer">Write feedback</a> (opens the feedback tracker in a new tab). Pick "Know your data" as the product.</p>
+  <p class="small copy">&copy; 2026 Abhisek Goswami. All rights reserved.</p>
+</footer>
+<div id="printable" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

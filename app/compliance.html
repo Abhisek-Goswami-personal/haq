@@ -77,11 +77,12 @@
     <label for="notice" class="sr">Privacy notice text</label>
     <textarea id="notice" rows="12" placeholder="Paste your privacy notice here…" spellcheck="false"></textarea>
     <div class="row">
-      <label class="btn ghost" for="file">Open a file (.txt, .md, .html)</label>
-      <input id="file" type="file" aria-label="Open a file (.txt, .md, .html)" accept=".txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" class="sr">
+      <label class="btn ghost" for="file">Open a file, PDF or screenshot</label>
+      <input id="file" type="file" aria-label="Open a file, PDF or screenshot" accept=".txt,.md,.markdown,.html,.htm,.pdf,text/plain,text/markdown,text/html,application/pdf,image/*" class="sr">
       <button type="button" class="btn ghost" id="sample">Try a sample notice</button>
       <span id="filename" class="muted" aria-live="polite"></span>
     </div>
+    <p class="small muted">A PDF or screenshot is read on this device. Nothing is uploaded.</p>
   </section>
 
   <section class="card" aria-labelledby="step2" data-panel="notice">
@@ -105,7 +106,7 @@
       <h2 id="step3" tabindex="-1"><span class="num">3</span> Your report</h2>
       <div class="row">
         <label class="check"><input type="checkbox" id="onlyfix"> Show only items to fix</label>
-        <button type="button" class="btn ghost" id="dl-md">Download report (text)</button>
+        <button type="button" class="btn ghost" id="dl-md">Download report (PDF)</button>
         <button type="button" class="btn ghost" id="dl-json">Download data (JSON, for developers)</button>
       </div>
     </div>

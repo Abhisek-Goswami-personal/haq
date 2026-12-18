@@ -1,0 +1,38 @@
+{
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "img": "clock-phone-1.jpg",
+   "x": 10,
+   "y": 53.84,
+   "w": 23.51,
+   "h": 5.21,
+   "tip": "Had a breach? Tap Just now, or enter when you found out."
+  },
+  {
+   "img": "clock-phone-2.jpg",
+   "x": 10,
+   "y": 53.82,
+   "w": 15.91,
+   "h": 5.21,
+   "tip": "Where is your business registered? One tap."
+  },
+  {
+   "img": "clock-phone-3.jpg",
+   "x": 10,
+   "y": 33.33,
+   "w": 80,
+   "h": 66.67,
+   "tip": "Who you must tell, and by when, soonest first, with the official source."
+  },
+  {
+   "img": "clock-phone-4.jpg",
+   "x": 17.69,
+   "y": 55.29,
+   "w": 5.13,
+   "h": 2.37,
+   "tip": "Tick each one as you file it."
+  }
+ ]
+}

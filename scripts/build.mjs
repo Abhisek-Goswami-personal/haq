@@ -114,8 +114,7 @@ if (process.env.HAQ_SIGNING_KEY) {
 writeFileSync(join(dist, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 
 // Give the service worker a fresh cache name for this build.
-const swPath = join(dist, "sw.js");
-writeFileSync(swPath, readFileSync(swPath, "utf8").replace("__BUILD_ID__", buildId));
+for (const swPath of ["sw.js", "sos/sw.js", "phone/sw.js"].map((f) => join(dist, f))) writeFileSync(swPath, readFileSync(swPath, "utf8").replace("__BUILD_ID__", buildId));
 // The sitemap's dates are the build date, so search engines see when the pages last changed.
 const mapPath = join(dist, "sitemap.xml");
 const builtOn = new Date().toISOString().slice(0, 10);

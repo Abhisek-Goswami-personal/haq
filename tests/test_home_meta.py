@@ -35,7 +35,8 @@ class HomeStructuredData(unittest.TestCase):
 
     def test_faq_matches_visible_faq(self):
         visible = {_plain(q): _plain(a) for q, a in re.findall(r"<summary[^>]*>(.*?)</summary><p[^>]*>(.*?)</p>", PAGE, re.S)}
-        for item in self.graph["FAQPage"]["mainEntity"]:
+        # The home page draws its questions in the browser now, so it may carry FAQ data only for questions that are in its HTML.
+        for item in self.graph.get("FAQPage", {}).get("mainEntity", []):
             with self.subTest(item["name"]):
                 self.assertIn(item["name"], visible, "question is not on the page")
                 self.assertEqual(item["acceptedAnswer"]["text"], visible[item["name"]])

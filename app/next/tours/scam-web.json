@@ -1,0 +1,38 @@
+{
+ "w": 1280,
+ "h": 800,
+ "steps": [
+  {
+   "img": "scam-web-1.jpg",
+   "x": 12.73,
+   "y": 65.87,
+   "w": 36.8,
+   "h": 6.05,
+   "tip": "Pick your country. Haq shows that country's official places to report."
+  },
+  {
+   "img": "scam-web-2.jpg",
+   "x": 12.73,
+   "y": 66.1,
+   "w": 74.53,
+   "h": 5.75,
+   "tip": "Scam not on the list? Choose Something else and describe it in your own words. Haq suggests the types it sounds like."
+  },
+  {
+   "img": "scam-web-3.jpg",
+   "x": 12.73,
+   "y": 65.85,
+   "w": 14.13,
+   "h": 6.29,
+   "tip": "Click Make my report. Everything stays on this device."
+  },
+  {
+   "img": "scam-web-4.jpg",
+   "x": 10.94,
+   "y": 42.89,
+   "w": 11.36,
+   "h": 3.88,
+   "tip": "What to do first, where to report, and the laws that may apply, with a report ready to copy."
+  }
+ ]
+}

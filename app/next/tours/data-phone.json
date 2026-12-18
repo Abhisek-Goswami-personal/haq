@@ -1,0 +1,54 @@
+{
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "img": "data-phone-1.jpg",
+   "x": 7.95,
+   "y": 45.06,
+   "w": 84.1,
+   "h": 5.45,
+   "tip": "Choose your country. Haq reads your answers under its privacy law."
+  },
+  {
+   "img": "data-phone-2.jpg",
+   "x": 7.95,
+   "y": 31.95,
+   "w": 84.1,
+   "h": 31.52,
+   "tip": "Answer a few questions from your device's own Settings."
+  },
+  {
+   "img": "data-phone-3.jpg",
+   "x": 7.95,
+   "y": 45.03,
+   "w": 84.1,
+   "h": 5.42,
+   "tip": "See your score and what to fix first."
+  },
+  {
+   "img": "data-phone-4.jpg",
+   "x": 7.95,
+   "y": 102.68,
+   "w": 40.14,
+   "h": 5.31,
+   "tip": "Tap Write the letter to ask a company what it holds about you. You send it yourself."
+  },
+  {
+   "img": "data-phone-5.jpg",
+   "x": 7.95,
+   "y": 45.21,
+   "w": 64.48,
+   "h": 5.31,
+   "tip": "Download the proof bundle to keep a copy."
+  },
+  {
+   "img": "data-phone-6.jpg",
+   "x": 11.28,
+   "y": 38.85,
+   "w": 77.44,
+   "h": 17.77,
+   "tip": "For the whole picture, open Full check and tap the apps you use."
+  }
+ ]
+}
