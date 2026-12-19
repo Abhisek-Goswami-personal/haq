@@ -88,11 +88,12 @@ const drawer = $("#drawer"), scrim = $("#scrim"), menuBtn = $("#menu-btn");
 function drawerHtml(active) {
   const item = (f, href) => `<a href="${href}"${f.id === active ? ' aria-current="page"' : ""}>${icon(f.icon)}<span${f.nav ? ` data-i18n="${f.nav}"` : ""}>${esc(f.label)}</span></a>`;
   return `<a href="#/"${active === "home" ? ' aria-current="page"' : ""}>${icon("home")}<span data-i18n="nav.home">Home</span></a>
-    <p class="dr-h">Features</p>${FEATURES.map((f) => item(f, `#/f/${f.id}`)).join("")}
+    <p class="dr-h">Features</p>${FEATURES.filter((f) => f.id !== "community").map((f) => item(f, `#/f/${f.id}`)).join("")}
     <p class="dr-h">Emergency</p>${EMERGENCY.map((f) => item(f, `#/${f.id}`)).join("")}
     <p class="dr-h">Help</p>
     <a href="#/faq"${active === "faq" ? ' aria-current="page"' : ""}>${icon("help")}<span>FAQ</span></a>
     <a href="#/how"${active === "how" ? ' aria-current="page"' : ""}>${icon("book")}<span>How Haq works</span></a>
+    ${FEATURES.filter((f) => f.id === "community").map((f) => item(f, `#/f/${f.id}`)).join("")}
     <button type="button" class="dr-act" data-act="settings">${icon("gear")}<span>Settings</span></button>
     <button type="button" class="dr-act" data-act="clear">${icon("refresh")}<span>Clear data</span></button>`;
 }
@@ -129,14 +130,25 @@ function setSteps(steps = [], cur = -1, tap = null) {
   markStep(cur);
 }
 dkSteps.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) dockTap?.(+b.dataset.step); });
-const tourSteps = (shot) => (STEP_NAMES[shot] || []).map((n, i) => [n, STEP_ICON[shot][i] || "dots", STEP_SHORT[shot]?.[i] !== n && STEP_SHORT[shot]?.[i]]);
 // Report and Compliance have their own steps: the bar shows those and presses the tool's own buttons, so the tool's own checks still apply.
 const OWN = {
   report: { items: "#step-nav [data-go]", steps: [["Where", "pin"], ["What", "alert"], ["Who", "person"], ["Details", "doc"], ["Proof", "file"], ["Review", "check"]] },
   compliance: { items: "#views [data-view]", steps: [["Cyber breach", "siren"], ["Privacy notice", "doc"], ["Compliance map", "globe"]] },
+  phone: { items: "#tabs [data-tab]", steps: [["Quick check", "clock", "Quick"], ["Full check", "doc", "Full"], ["Loan app", "shieldcheck", "Loan"], ["Did you know", "chat", "Facts"], ["Help", "help"]] },
+  // Pages that are one long form: a step scrolls to its part, and the part on screen is marked.
+  scam: { scroll: true, items: "#s1, #s2, #s3, #s4, #r-title", steps: [["What happened", "alert", "What"], ["Money and details", "file", "Money"], ["About the scammer", "person", "Scammer"], ["Your proof", "doc", "Proof"], ["Your next steps", "shieldcheck", "Steps"]] },
+  schemes: { scroll: true, items: "#b1, #r-title", steps: [["About you", "person"], ["Schemes for you", "landmark", "Schemes"]] },
+  community: { scroll: true, items: "h2.c-head", steps: [["How you can take part", "chat", "Take part"], ["How a suggestion becomes part of Haq", "check", "Ideas"], ["What we stand for", "users", "Values"]] },
 };
 const ownItems = (o) => [...(realDoc()?.querySelectorAll(o.items) || [])];
-const ownMark = (o) => { const it = ownItems(o); markStep(it.findIndex((e) => e.hasAttribute("aria-current")), !it[0]?.getClientRects().length); };
+const shown = (e) => e.getClientRects().length > 0;
+const ownMark = (o) => {
+  const it = ownItems(o);
+  if (!o.scroll) return markStep(it.findIndex((e) => e.hasAttribute("aria-current")), !it[0] || !!it[0].closest("[hidden]")); // usable once the page shows them (its own bar may be hidden under Haq's)
+  let k = shown(it[0] || document.body) ? 0 : -1; it.forEach((e, i) => { if (shown(e) && e.getBoundingClientRect().top < 160) k = i; });
+  markStep(k); dkSteps.querySelectorAll("button").forEach((b, i) => { b.disabled = !it[i] || !shown(it[i]); }); // a part not on the page yet (the result) cannot be tapped
+};
+const ownGo = (o, i) => { const e = ownItems(o)[i]; if (!e) return; if (o.scroll) e.scrollIntoView({ behavior: "smooth", block: "start" }); else e.click(); };
 
 // ----- Hotspot tour in a phone or laptop frame -----
 let timer = null;
@@ -218,19 +230,25 @@ function home() {
 
 const realDoc = () => { try { return $("#real")?.contentDocument || null; } catch { return null; } };
 const box = $("#toolbox"); let boxFor = "", pendingHash = "";
+let pendingStep = null; // a bar step tapped outside Use it: done once the feature has opened
 const closeTool = () => { box.innerHTML = ""; box.hidden = true; boxFor = ""; };
 let watchers = [];
 function wireReal() {
   const fr = $("#real"); if (!fr) return;
+  const show = () => fr.classList.remove("wait"); // the page stays hidden until Haq's look is on it, so its own header never flashes
   fr.addEventListener("load", () => {
-    const d = realDoc(); if (!d) return;
-    watchers.forEach((w) => w.disconnect()); watchers = [];
-    const l = d.createElement("link"); l.rel = "stylesheet"; l.href = new URL("next/embed.css", location.href).href; l.onload = () => { try { d.location.hash.length > 1 && d.querySelector(d.location.hash)?.scrollIntoView(); } catch { /* not a valid anchor */ } }; d.head.append(l);
+    const d = realDoc(); if (!d) return show(); setTimeout(show, 1500); // never stays hidden
+    try { d.defaultView.addEventListener("pagehide", () => fr.classList.add("wait")); } catch { /* ignore */ }
+    watchers.forEach((w) => { try { w.disconnect(); } catch { /* ignore */ } }); watchers = [];
+    const l = d.createElement("link"); l.rel = "stylesheet"; l.href = new URL("next/embed.css", location.href).href; l.onload = () => { try { d.location.hash.length > 1 && d.querySelector(d.location.hash)?.scrollIntoView(); } catch { /* not a valid anchor */ } show(); }; l.onerror = show; d.head.append(l);
     const sync = () => { d.documentElement.dataset.theme = document.documentElement.dataset.theme || ""; d.documentElement.dir = document.documentElement.dir; };
     const mo = new MutationObserver(sync); sync(); mo.observe(document.documentElement, { attributes: true }); watchers.push(mo);
     const own = OWN[boxFor]; if (!own) return;
+    if (pendingStep != null) { const k = pendingStep; pendingStep = null; setTimeout(() => ownGo(own, k), 400); }
     const follow = () => { if (document.body.classList.contains("tool-mode")) ownMark(own); };
-    const so = new MutationObserver(follow); follow(); so.observe(d.body, { subtree: true, attributes: true, attributeFilter: ["aria-current", "hidden"] }); watchers.push(so);
+    const so = new MutationObserver(follow); follow(); [300, 1000, 2500].forEach((ms) => setTimeout(follow, ms)); // the page may still be setting itself up
+    so.observe(d.body, { subtree: true, attributes: true, attributeFilter: ["aria-current", "hidden"] }); watchers.push(so);
+    if (own.scroll) { let raf = 0; const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(follow); }; const win = d.defaultView; win.addEventListener("scroll", onScroll, { passive: true }); watchers.push({ disconnect: () => { try { win.removeEventListener("scroll", onScroll); } catch { /* page already gone */ } } }); }
   });
 }
 
@@ -246,13 +264,15 @@ function feature(id, mode = "use", ti = 0) {
     <div class="seg tool-seg" role="tablist" aria-label="${esc(f.label)}">${tabs.map(([m, t, h]) => `<a role="tab" href="${h}" aria-selected="${m === mode}">${esc(t)}</a>`).join("")}</div>`;
   tourState = null;
   const own = mode === "use" && OWN[f.id];
-  if (own) { setSteps(own.steps, -1, (i) => ownItems(own)[i]?.click()); ownMark(own); }
-  else if (mode === "how") setSteps(tourSteps(f.tours[ti][0]), 0, (i) => { stopAuto(); go(i); });
-  else setSteps(tourSteps(f.tours[0]?.[0]), -1, (i) => { wantStep = i; location.hash = base + "/how"; });
+  // The bar holds the feature's own steps and always takes you to that step of the feature. "How it works" is only the animation.
+  const ownAll = OWN[f.id];
+  if (own) { setSteps(own.steps, -1, (i) => ownGo(own, i)); ownMark(own); }
+  else if (ownAll && mode !== "how") setSteps(ownAll.steps, -1, (i) => { pendingStep = i; location.hash = base; });
+  else setSteps([]);
   document.body.classList.toggle("tool-mode", mode === "use");
   if (mode === "use") document.documentElement.style.setProperty("--dock-h", (matchMedia("(min-width: 900px)").matches ? 0 : dock.offsetHeight) + "px");
   if (boxFor !== f.id || pendingHash) {
-    box.innerHTML = f.noEmbed ? "" : `<iframe id="real" class="real" title="${esc(f.label)}" src="${esc(f.href.split("#")[0] + (pendingHash || (f.href.includes("#") ? "#" + f.href.split("#")[1] : "")))}"></iframe>`;
+    box.innerHTML = f.noEmbed ? "" : `<iframe id="real" class="real wait" title="${esc(f.label)}" src="${esc(f.href.split("#")[0] + (pendingHash || (f.href.includes("#") ? "#" + f.href.split("#")[1] : "")))}"></iframe>`;
     boxFor = f.id; pendingHash = ""; wireReal();
   }
   box.hidden = mode !== "use";

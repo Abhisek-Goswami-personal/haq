@@ -8,6 +8,7 @@ html,body,[data-theme="dark"] body{background:transparent!important}
 body{padding-bottom:24px!important}
 .stepper{top:0!important}
 .minibar,.welcome{display:none!important}
+#tabs.tabsnav{display:none!important} /* Know your data: Haq's bottom bar takes these tabs */
 /* Phones: the question and Next come first. The intro and the danger card move out of the way; Next stays on screen. */
 @media (max-width:720px){
   header.top .lede,header.top .tab-feats,header.top .tf-h:not(.jump-h){display:none!important}

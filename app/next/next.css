@@ -312,7 +312,7 @@ main{padding-top:16px}
 .f-hero:has(> .tour-host:only-child){display:block}
 body.tool-mode{padding-bottom:0;overflow:hidden}
 body.tool-mode .nx-emerg,body.tool-mode .nx-foot{display:none}
-body.tool-mode .nx-stage{display:flex;flex-direction:column;height:calc(100dvh - var(--top) - var(--srch) - var(--dock-h,76px))}body.tool-mode #view{flex:none;max-width:none;margin:0;padding:0}#toolbox{flex:1;min-height:0;display:flex}#toolbox[hidden]{display:none}
+body.tool-mode .nx-stage{display:flex;flex-direction:column;height:calc(100dvh - var(--top) - var(--srch) - var(--dock-h,76px))}body.tool-mode #view{flex:none;max-width:none;margin:0;padding:0}#toolbox{flex:1;min-height:0;display:flex}#toolbox[hidden]{display:none}.real{transition:opacity .18s}.real.wait{opacity:0}
 body.tool-mode .tool-head,body.tool-mode .tool-seg{margin-inline:max(16px,env(safe-area-inset-left))}body.tool-mode .tool-seg{max-width:calc(100% - 2*max(16px,env(safe-area-inset-left)))}
 body.tool-mode .tool-head{margin-top:10px}body.tool-mode .tool-seg{margin-block:8px}
 #toolbox .real{flex:1;min-height:0;height:auto;width:100%;border-radius:0;box-shadow:none;background:transparent;border-top:1px solid var(--line)}

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed: opening any feature from Home showed the page's own header and layout for a split second before Haq's look was applied. The feature now appears only once it is ready.
+- Menu: Community moved from Features to Help.
+- The bottom bar inside a feature now takes you to each step: Report and Compliance as before, and now Scam, Schemes and Community (it scrolls to that part and marks where you are) and Know your data (its five checks; the page's own second tab bar is gone). How it works shows only the walkthrough. From Questions, a step opens the feature at that step.
+- Fixed: after leaving Scam, Schemes or Community, the next feature's bar no longer stops marking its steps.
 - Fixed: Intelligent SOS worked out the time of day but a style rule kept it off the screen. It now shows, for example "Night, 22:46. Sun is down."
 - Know your data no longer shows the old lab intro (logo and gears) when it opens. Haq's own opener is on Home.
 - Intelligent SOS: the time of day is now exact: dawn, morning, afternoon, evening, dusk or night, with the time, from the phone clock. With a location, it also says whether the sun is up or down, and tells dawn from dusk by the sun. Before, it showed nothing until the location was found, and only day, twilight or night.

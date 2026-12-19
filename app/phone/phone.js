@@ -1414,5 +1414,3 @@ async function renderLive() {
   setBar(); drawAnswers();
   await scan();
 }
-
-// Welcome screen: shown when the page opens (nothing is stored to remember it); it removes itself, and Skip closes it at once.
