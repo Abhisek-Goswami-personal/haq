@@ -148,7 +148,8 @@ trackStickyHeight();
 
 // The offline copy downloads the whole app, so it starts only once the page has settled.
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  const sw = () => setTimeout(() => navigator.serviceWorker.register("./sw.js").catch(() => {}), 4000);
+  // SOS keeps its own offline copy (sos/sw.js); saving it now means SOS opens with no signal even if it was never opened before.
+  const sw = () => setTimeout(() => ["./sw.js", "./sos/sw.js"].forEach((u) => navigator.serviceWorker.register(new URL(u, import.meta.url)).catch(() => {})), 4000);
   document.readyState === "complete" ? sw() : addEventListener("load", sw, { once: true }); // Hindi/Bengali can finish loading first
 }
 

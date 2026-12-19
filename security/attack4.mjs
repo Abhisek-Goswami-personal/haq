@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 const PAY = `"><img src=x onerror="window.__x=(window.__x||0)+1"><script>window.__x=(window.__x||0)+1</script><svg onload="window.__x=(window.__x||0)+1">{{7*7}}\${7*7}`;
 const port = process.argv[2] || 8801, base = `http://127.0.0.1:${port}`;
 const b = await chromium.launch(); const out = [];
-const pages = ["index.html", "report.html", "scam.html", "compliance.html", "benefits.html", "community.html", "search.html", "phone/index.html"].filter(Boolean);
+const pages = ["index.html", "report.html", "scam.html", "compliance.html", "benefits.html", "community.html", "phone/phone.html", "sos/sos.html", "sos/live.html"];
 for (const pg of pages) {
   for (const mode of ["hash", "fields"]) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
@@ -12,7 +12,7 @@ for (const pg of pages) {
     const h = encodeURIComponent(PAY);
     const url = mode === "hash" ? `${base}/${pg}#country=${h}&type=${h}&q=${h}&example=${h}&lang=${h}&c=${h}` + "" : `${base}/${pg}`;
     const r = await p.goto(url + (mode === "hash" ? "" : ""), { waitUntil: "load" }).catch(e => null);
-    if (!r || r.status() >= 400) { await ctx.close(); continue; }
+    if (!r || r.status() >= 400) { out.push(`${pg} ${mode}: MISSING page (${r ? r.status() : "no answer"})`); await ctx.close(); continue; }
     await p.waitForTimeout(700);
     if (mode === "hash") await p.goto(`${base}/${pg}?q=${h}&country=${h}&type=${h}#x=${h}`).catch(() => {});
     if (mode === "fields") {
@@ -41,4 +41,4 @@ for (const pg of pages) {
   out.push(`report.html said: translate requests=${bodies.length} ${leak ? "TYPED TEXT SENT to translation" : "typed words kept out"}`); await ctx.close(); }
 console.log(out.join("\n")); await b.close();
 // Any call to another site, or any typed text in a translation request, fails the run.
-if (out.some((l) => /TYPED TEXT SENT|DIALOG|offsite=(?!none)/.test(l) || /ran=[1-9]|injectedEls=[1-9]/.test(l))) process.exit(1);
+if (out.some((l) => /TYPED TEXT SENT|DIALOG|MISSING page|offsite=(?!none)/.test(l) || /ran=[1-9]|injectedEls=[1-9]/.test(l))) process.exit(1);
