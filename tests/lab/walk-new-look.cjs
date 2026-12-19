@@ -13,8 +13,8 @@ let fails = 0; const ok = (c, name, extra = "") => { if (!c) fails++; console.lo
   const shot = (n) => p.screenshot({ path: `/tmp/mine-${n}.png` });
 
   // Home and splash
-  await p.goto(B); await p.waitForTimeout(500); ok(await p.locator("#splash").isVisible(), "opening animation shows"); await p.waitForTimeout(2800);
-  ok(!(await p.locator("#splash").isVisible()), "opening animation ends");
+  await p.goto(B); await p.waitForTimeout(500); ok(await p.locator("#splash").isVisible(), "opening animation shows"); await p.waitForTimeout(8600);
+  ok(!(await p.locator("#splash").isVisible()), "opening animation ends by itself after 8 s"); // a tap or key ends it sooner (tested in the opener check)
   const tiles = await p.$$eval(".tile", (a) => a.map((x) => x.getAttribute("href"))); ok(tiles.length === 6, "home shows 6 feature tiles", tiles.join(" "));
   ok(await p.locator(".nx-emerg .em-sos").isVisible() && await p.locator(".nx-emerg .em-breach").isVisible(), "SOS and Data breach buttons on Home"); // inside a feature they sit in the top bar (checked below)
   // Search with good and wrong texts
