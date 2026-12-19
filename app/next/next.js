@@ -140,6 +140,48 @@ const OWN = {
   schemes: { scroll: true, items: "#b1, #r-title", steps: [["About you", "person"], ["Schemes for you", "landmark", "Schemes"]] },
   community: { scroll: true, items: "h2.c-head", steps: [["How you can take part", "chat", "Take part"], ["How a suggestion becomes part of Haq", "check", "Ideas"], ["What we stand for", "users", "Values"]] },
 };
+// Back and Next for features that are a process. Next shows only when this step is done and another step follows;
+// on the last step only Back remains (the feature's own final button, such as "Make my report", does the rest).
+// at: where the step is on the page; done: may you go on; go: what opens that step.
+const vis = (e) => !!e && e.getClientRects().length > 0 && !e.closest("[hidden]");
+const FLOW = {
+  phone: [
+    { at: "#gate", done: (d) => !!d.getElementById("country")?.value },
+    { at: "#v-quick", go: (d) => d.getElementById("t-quick")?.click(), done: (d) => vis(d.querySelector("#v-quick .scoreline")) },
+    { at: "#v-quick .scoreline", done: () => true },
+    { at: (d) => [...d.querySelectorAll("textarea")].find(vis), go: (d) => d.getElementById("quickletter")?.click() },
+  ],
+  // Privacy notice and the map ask for the country first; the breach clock asks inside its own card, so it has no steps here.
+  compliance: (d) => (vis(d.getElementById("reg")) || !d.getElementById("reg-bar")?.hidden && d.querySelector("main")?.dataset.view !== "breach" ? [
+    { at: "#reg", done: (d) => !d.getElementById("reg-bar")?.hidden },
+    { at: (d) => [...d.querySelectorAll(`main [data-panel="${d.querySelector("main")?.dataset.view}"]`)].find(vis) },
+  ] : []),
+  scam: [
+    { at: "#s1", done: (d) => !!d.getElementById("type")?.value },
+    { at: "#s2", done: () => true },
+    { at: "#s3", done: () => true },
+    { at: "#s4" },
+  ],
+};
+let flowStep = 0, flowKey = "";
+const sbar = document.createElement("div"); sbar.className = "nx-stepbar"; sbar.hidden = true;
+sbar.innerHTML = `<button type="button" class="btn ghost" data-sb="back">Back</button><button type="button" class="btn primary" data-sb="next">Next</button>`;
+const flowEl = (d, st) => (typeof st.at === "function" ? st.at(d) : d.querySelector(st.at));
+function flowNow() {
+  const d = realDoc(), fl = typeof FLOW[boxFor] === "function" && d ? FLOW[boxFor](d) : FLOW[boxFor];
+  const key = boxFor + (d?.querySelector("main")?.dataset.view || ""); if (key !== flowKey) { flowKey = key; flowStep = 0; } // another job: start at its first step
+  if (!fl || !fl.length || !d || !document.body.classList.contains("tool-mode") || vis(d.getElementById("result"))) return (sbar.hidden = true), null;
+  const cur = Math.min(flowStep, fl.length - 1), st = fl[cur], last = cur === fl.length - 1; // the step you moved to with Back and Next
+  sbar.querySelector('[data-sb="back"]').hidden = cur === 0;
+  sbar.querySelector('[data-sb="next"]').hidden = last || !(st.done ? st.done(d) : true);
+  sbar.hidden = [...sbar.children].every((b) => b.hidden);
+  return { fl, d, cur };
+}
+sbar.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-sb]"), n = flowNow(); if (!b || !n) return;
+  const to = n.fl[n.cur + (b.dataset.sb === "next" ? 1 : -1)]; if (!to) return;
+  flowStep = n.cur + (b.dataset.sb === "next" ? 1 : -1); to.go?.(n.d); setTimeout(() => { flowEl(n.d, to)?.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(flowNow, 500); }, 60);
+});
 const ownItems = (o) => [...(realDoc()?.querySelectorAll(o.items) || [])];
 const shown = (e) => e.getClientRects().length > 0;
 const ownMark = (o) => {
@@ -243,6 +285,10 @@ function wireReal() {
     const l = d.createElement("link"); l.rel = "stylesheet"; l.href = new URL("next/embed.css", location.href).href; l.onload = () => { try { d.location.hash.length > 1 && d.querySelector(d.location.hash)?.scrollIntoView(); } catch { /* not a valid anchor */ } show(); }; l.onerror = show; d.head.append(l);
     const sync = () => { d.documentElement.dataset.theme = document.documentElement.dataset.theme || ""; d.documentElement.dir = document.documentElement.dir; };
     const mo = new MutationObserver(sync); sync(); mo.observe(document.documentElement, { attributes: true }); watchers.push(mo);
+    if (FLOW[boxFor]) { let raf = 0; const upd = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(flowNow); }; const win = d.defaultView;
+      for (const ev of ["scroll", "input", "change", "click"]) win.addEventListener(ev, upd, { passive: true, capture: true });
+      const fo = new MutationObserver(upd); fo.observe(d.body, { subtree: true, attributes: true, attributeFilter: ["hidden", "aria-current"] }); watchers.push(fo);
+      watchers.push({ disconnect: () => { for (const ev of ["scroll", "input", "change", "click"]) try { win.removeEventListener(ev, upd, { capture: true }); } catch { /* page already gone */ } } }); flowStep = 0; setTimeout(flowNow, 300); }
     const own = OWN[boxFor]; if (!own) return;
     if (pendingStep != null) { const k = pendingStep; pendingStep = null; setTimeout(() => ownGo(own, k), 400); }
     const follow = () => { if (document.body.classList.contains("tool-mode")) ownMark(own); };
@@ -272,7 +318,7 @@ function feature(id, mode = "use", ti = 0) {
   document.body.classList.toggle("tool-mode", mode === "use");
   if (mode === "use") document.documentElement.style.setProperty("--dock-h", (matchMedia("(min-width: 900px)").matches ? 0 : dock.offsetHeight) + "px");
   if (boxFor !== f.id || pendingHash) {
-    box.innerHTML = f.noEmbed ? "" : `<iframe id="real" class="real wait" title="${esc(f.label)}" src="${esc(f.href.split("#")[0] + (pendingHash || (f.href.includes("#") ? "#" + f.href.split("#")[1] : "")))}"></iframe>`;
+    box.innerHTML = f.noEmbed ? "" : `<iframe id="real" class="real wait" title="${esc(f.label)}" src="${esc(f.href.split("#")[0] + (pendingHash || (f.href.includes("#") ? "#" + f.href.split("#")[1] : "")))}"></iframe>`; box.append(sbar); sbar.hidden = true;
     boxFor = f.id; pendingHash = ""; wireReal();
   }
   box.hidden = mode !== "use";
