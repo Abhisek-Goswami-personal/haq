@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Home: a "New in Haq 1.3.0" card under the welcome text with Intelligent SOS, Know your data and the new look. Each line opens the feature; the X hides it for good on that device (Clear data brings it back). In all 12 languages.
+
 - Back and Next in Know your data (country, questions, score, letter), Compliance's privacy notice and map (country, then the check) and Scam (what happened, money, scammer, proof). Next shows only when the step is done and another step follows; on the last step only Back remains. Same size and look as Report's bar, in all 12 languages.
 - Report: the Back and Next bar has words only (no arrows), one button height of 44 px on phones and laptops, equal padding and gaps, and a visible press, hover and focus. On the last step only Back and "Show my route" remain.
 - Fixed: opening any feature from Home showed the page's own header and layout for a split second before Haq's look was applied. The feature now appears only once it is ready.
