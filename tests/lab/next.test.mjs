@@ -66,7 +66,8 @@ test("the bottom bar has Home, Settings and About Haq only; the menu opens the f
   assert.ok(!/More|dk-more|#\/f\//.test(dock), "no More button and no feature links in the bar");
   assert.match(dock, /id="dk-steps"/, "the steps of a feature are drawn into this bar");
   assert.ok(!/subdock|nx-sub/.test(html + js + read("next.css")), "one bar, no second bar above it");
-  assert.match(js, /FEATURES\.map\(\(f\) => item\(f, `#\/f\/\$\{f\.id\}`\)\)/, "the menu lists every feature");
+  assert.match(js, /FEATURES\.filter\(\(f\) => f\.id !== "community"\)\.map\(\(f\) => item\(f, `#\/f\/\$\{f\.id\}`\)\)/, "the menu lists every feature under Features");
+  assert.match(js, /FEATURES\.filter\(\(f\) => f\.id === "community"\)\.map\(\(f\) => item\(f, `#\/f\/\$\{f\.id\}`\)\)/, "Community is listed under Help");
   assert.match(js, /report: \{ items: "#step-nav \[data-go\]", steps: \[\["Where", "pin"\], \["What", "alert"\], \["Who", "person"\], \["Details", "doc"\], \["Proof", "file"\], \["Review", "check"\]\] \}/, "Report shows its own six steps and presses the tool's own step buttons");
   assert.match(js, /function feature\(id, mode = "use"/);
 });
