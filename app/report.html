@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haq Report: from what happened to proper action</title>
-<meta name="description" content="Report abuse anywhere: in person, on social media, or during a ride or delivery. See the laws that may apply as you answer, add proof, and get a route with ready complaints for the platform, its grievance officer, the authorities and free legal aid. Runs on your device. Legal information, not legal advice.">
+<title>Report harassment or abuse in India: laws and complaints | Haq</title>
+<meta name="description" content="Report abuse or harassment in India: see the laws that may apply, where to go first, ready complaints and a Zero FIR form. Legal information, not legal advice.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#e3165b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haq">
-<meta property="og:title" content="Haq Report: from what happened to proper action">
-<meta property="og:description" content="Report abuse anywhere: in person, on social media, or during a ride or delivery. See the laws that may apply as you answer, add proof, and get a route with ready complaints for the platform, its grievance officer, the authorities and free legal aid. Runs on your device. Legal information, not legal advice.">
+<meta property="og:title" content="Report harassment or abuse in India: laws and complaints | Haq">
+<meta property="og:description" content="Report abuse or harassment in India: see the laws that may apply, where to go first, ready complaints and a Zero FIR form. Legal information, not legal advice.">
 <meta property="og:url" content="https://haq.abhisek-goswami.com/report">
 <meta property="og:image" content="https://haq.abhisek-goswami.com/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -45,6 +45,8 @@
       <button type="button" class="btn ghost small eb-reset" id="clear-all"><span data-icon="refresh"></span> <span data-i18n="eb.reset">Start over</span></button>
     </div>
     <p class="eb-note">Sample cases use placeholders such as &lt;your name&gt; and &lt;your phone number&gt;. Replace them with your own details before you send anything. Places, dates and IDs in the samples are made up.</p>
+    <!-- A Zero FIR made in SOS, checked later when the person is safe: the saved PDF is read on this device to match the laws. -->
+    <p class="row zero-row"><label class="btn ghost" for="zero-file"><span data-icon="file"></span> <span>Check a Zero FIR from SOS</span></label><input id="zero-file" type="file" accept=".pdf,application/pdf" class="sr"> <span id="zero-note" class="muted" aria-live="polite"></span></p>
     <details class="eb-about"><summary data-i18n="eb.cases.about">How were these sample cases chosen?</summary>
       <p data-i18n="eb.cases.text">Each sample case was chosen to show a different part of the rules: in person or on an app (Instagram, Facebook, LinkedIn, Uber, Rapido, Zomato, Zepto, Urban Company), the kind of abuse (sexual, physical, verbal, online), and who it happened to (a woman, a man, a child, a transgender person, an LGBTQ+ couple, an older person, a delivery partner, a home-service professional). Together they cover nearly every law and place to complain that Haq knows. They are made-up cases, not real ones.</p></details>
   </div>
@@ -195,6 +197,13 @@
           <span id="file-count" class="muted" aria-live="polite"></span>
         </div>
         <ul id="file-list" class="files notranslate"></ul>
+        <!-- Reads the words in the pictures and PDFs above, on this device, to sharpen "Laws that may apply". Loads only on a tap. -->
+        <div id="ocr-row" class="row" hidden>
+          <button type="button" class="btn ghost" id="ocr_go">Read the words in my proof</button>
+          <label for="ocr_lang">Language in the picture</label><select id="ocr_lang" class="notranslate"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+        </div>
+        <p id="ocr-hint" class="small muted" hidden>Haq can read the words in a screenshot or PDF on this phone, to match the laws more closely. Nothing is uploaded.</p>
+        <p id="ocr-note" class="small muted" role="status" aria-live="polite"></p>
       </section>
 
       <!-- 6. Review -->
@@ -243,7 +252,6 @@
     <div class="row">
       <button type="button" class="btn primary" id="print-complaint">Print FIR details</button>
       <button type="button" class="btn ghost" id="print">Evidence pack (PDF)</button>
-      <button type="button" class="btn ghost" id="dl-html">Evidence pack (file)</button>
       <button type="button" class="btn ghost" id="edit">Edit answers</button>
     </div>
   </div>
@@ -363,6 +371,12 @@
 <dialog id="fir-sheet" class="alert-dialog fir-sheet" aria-labelledby="fir-sheet-h">
   <h2 id="fir-sheet-h">Before you print the FIR form</h2>
   <p class="muted">The police use these details. Add what you know; anything left empty prints as a blank line to fill in by hand.</p>
+  <fieldset class="fir-kind">
+    <legend>How do you want to report it?</legend>
+    <label class="chip"><input type="radio" name="firkind" value="fir" checked> <span>FIR: at the police station for the place it happened</span></label>
+    <label class="chip"><input type="radio" name="firkind" value="zero"> <span>Zero FIR: at any police station, they send it to the right one</span></label>
+    <p class="muted small">By law any police station must record your information, even if it happened somewhere else, and give you a free copy (Section 173, BNSS).</p>
+  </fieldset>
   <div class="fir-fields">
     <label data-f="yourName">Your name<input id="fs-name" autocomplete="name" placeholder="Your full name"></label>
     <label data-f="contact">Your phone and address<input id="fs-contact" placeholder="Your phone number and address"></label>

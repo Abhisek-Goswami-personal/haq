@@ -98,7 +98,7 @@ const main = page.slice(page.indexOf("<body>"), page.indexOf("<footer"));
 assert.ok(!/<script/i.test(main), "the page body has no scripts before the footer");
 for (const [, txt] of main.replace(/<[^>]*data-i18n="[^"]+"[^>]*>[^<]*</g, "<").matchAll(/>([^<>]*[A-Za-z][^<>]*)</g)) {
   const s = txt.trim();
-  if (s && !/^(Haq|econsumer\.gov)$/.test(s)) need.add(s);
+  if (s && !/^(Haq|econsumer\.gov|English|Español|Français|Deutsch)$/.test(s)) need.add(s); // language names stay in their own language
 }
 const js = readFileSync(new URL("../app/scam.js", import.meta.url), "utf8") + readFileSync(new URL("../app/scam-engine.js", import.meta.url), "utf8");
 for (const [, s] of js.matchAll(/tr\("([^"]+)"\)/g)) need.add(s);

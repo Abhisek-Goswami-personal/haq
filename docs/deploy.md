@@ -86,3 +86,13 @@ GitHub's own servers are in the US, and many Indian government sites block them,
 If the computer is off at run time, the job waits and runs when it comes back (up to a day). To go back to GitHub's servers, delete the `WATCH_RUNNER` variable.
 
 Safety: the repository is public, so keep **Settings → Actions → General → Fork pull request workflows** on "Require approval for all external contributors", and never approve a run you haven't read. Only the watcher uses the `india` runner.
+
+## The one server part: SOS live location
+
+Haq is static files, with one exception. `src/worker.js` answers `/live/api/*` for SOS live location and passes every other address straight to the files in `dist` (`run_worker_first` in `wrangler.jsonc` lists only that path).
+
+- **What it stores:** only what the phone already locked, in a Durable Object (`LiveBox` in `src/live.js`). At most 20 points per link, each at most 2 KB, one every 4 seconds. Deleted 4 hours after the first share or 10 minutes after Stop sharing.
+- **Who can write:** whoever holds the link's write token, which is made on the phone. Reads are open to whoever has the link. The key that unlocks a location is in the link's `#` part and never reaches the server.
+- **Setup:** nothing by hand. `npx wrangler deploy` creates the storage from `wrangler.jsonc`. No secrets or variables.
+- **Recommended:** a Cloudflare rate limiting rule on `/live/api/*`, since there is no sign-in in front of it.
+- **Tests:** `npm run test:sos` (includes `tests/sos/live.test.mjs`).

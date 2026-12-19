@@ -1,0 +1,38 @@
+{
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "img": "home-phone-1.jpg",
+   "x": 4.1,
+   "y": 8.06,
+   "w": 91.79,
+   "h": 6.64,
+   "tip": "Start here: search for what happened, in your words."
+  },
+  {
+   "img": "home-phone-2.jpg",
+   "x": 4.1,
+   "y": 28.66,
+   "w": 91.79,
+   "h": 57.52,
+   "tip": "A short fact about your rights, with its official source."
+  },
+  {
+   "img": "home-phone-3.jpg",
+   "x": 9.23,
+   "y": 55.38,
+   "w": 30.53,
+   "h": 4.27,
+   "tip": "Tap for the next fact."
+  },
+  {
+   "img": "home-phone-4.jpg",
+   "x": 4.1,
+   "y": 28.62,
+   "w": 91.79,
+   "h": 57.63,
+   "tip": "Report, Scam, Schemes, Compliance and Community are one tap away."
+  }
+ ]
+}

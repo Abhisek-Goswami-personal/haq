@@ -1,0 +1,54 @@
+{
+ "w": 1280,
+ "h": 800,
+ "steps": [
+  {
+   "img": "data-web-1.jpg",
+   "x": 17.89,
+   "y": 54.42,
+   "w": 32.81,
+   "h": 5.75,
+   "tip": "Choose your country. Haq reads your answers under its privacy law."
+  },
+  {
+   "img": "data-web-2.jpg",
+   "x": 17.89,
+   "y": 53.17,
+   "w": 64.22,
+   "h": 27.5,
+   "tip": "Answer a few questions from your device's own Settings."
+  },
+  {
+   "img": "data-web-3.jpg",
+   "x": 17.89,
+   "y": 51.59,
+   "w": 64.22,
+   "h": 5.72,
+   "tip": "See your score and what to fix first."
+  },
+  {
+   "img": "data-web-4.jpg",
+   "x": 17.89,
+   "y": 78.7,
+   "w": 12.79,
+   "h": 5.79,
+   "tip": "Tap Write the letter to ask a company what it holds about you. You send it yourself."
+  },
+  {
+   "img": "data-web-5.jpg",
+   "x": 17.89,
+   "y": 63.58,
+   "w": 20.67,
+   "h": 5.79,
+   "tip": "Download the proof bundle to keep a copy."
+  },
+  {
+   "img": "data-web-6.jpg",
+   "x": 18.91,
+   "y": 45.11,
+   "w": 62.19,
+   "h": 18.75,
+   "tip": "For the whole picture, open Full check and tap the apps you use."
+  }
+ ]
+}

@@ -27,6 +27,7 @@ Each module has its own page. Link straight to the one people need:
 | Government schemes | `https://haq.abhisek-goswami.com/benefits.html` |
 | Privacy notice checker | `https://haq.abhisek-goswami.com/compliance.html` |
 | Report a scam | `https://haq.abhisek-goswami.com/scam.html` |
+| SOS | `https://haq.abhisek-goswami.com/sos/sos.html` |
 
 ### Links that open Haq ready to go
 
@@ -62,6 +63,12 @@ Each link goes only to the app's own official help page, never to another site. 
 Want another app on the list? Ask in [GitHub Discussions](https://github.com/Abhisek-Goswami-personal/haq/discussions) or [open an issue](https://github.com/Abhisek-Goswami-personal/haq/issues), with a link to that app's own help page on reporting.
 
 The hosted copy cannot be shown inside an `<iframe>` on another site. Its security headers block framing, so nobody can wrap it in a look-alike page. To embed Haq, [self-host](#5-self-host) it.
+
+### SOS: link straight to help
+
+Link to `/sos/sos.html` from any "get help now" button. The page opens offline once it has been opened before, so it is worth loading it once when your own app starts. It takes no parameters and reads nothing from the link: the person's contacts and choices stay on their phone.
+
+The helper's page is `/sos/live.html#<id>.<key>`. SOS builds that link itself; do not build it for the person, because the key must be made on their phone. See the [SOS module](sos.md) for the relay routes and the message format.
 
 ## 2. Check a privacy notice in CI
 

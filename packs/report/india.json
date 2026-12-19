@@ -390,11 +390,8 @@
       "title": "Assault or criminal force on a woman with intent to outrage her modesty",
       "when": {
         "all": [
-          "victim:woman"
-        ],
-        "any": [
-          "type:sexual",
-          "type:physical"
+          "victim:woman",
+          "type:sexual"
         ]
       },
       "note": "Applies when force was used with that intent.",
@@ -503,13 +500,11 @@
       "title": "Sexual harassment of a child, including by electronic or digital means",
       "when": {
         "all": [
-          "victim:child"
-        ],
-        "any": [
-          "type:sexual",
-          "type:online"
+          "victim:child",
+          "type:sexual"
         ]
       },
+      "note": "Applies when the act was done with sexual intent (section 11). That can be in person or through messages, calls or other electronic means.",
       "source": "https://www.indiacode.nic.in/handle/123456789/2079",
       "needs": "The child's age, the messages, images or acts, who did it and when.",
       "aliases": [

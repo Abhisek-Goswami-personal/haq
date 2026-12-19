@@ -13,7 +13,7 @@ Haq handles sensitive moments: abuse, injuries, threats. It keeps everything on 
 | Script and HTML code typed into every field on Report, SOS, Schemes and the privacy check, carried through to the route page, the complaints, the FIR PDF and the evidence pack | Shown as plain text everywhere. Nothing ran, with or without the security headers. |
 | A file with code in its name added as evidence | Shown as text. |
 | Code in links (`#example=…`, page addresses) | Ignored. |
-| Code planted in the browser's storage (language, translation server, SOS contact) | Ignored; an unsafe translation server address falls back to the default. |
+| Code planted in the browser's storage (language, translation server, SOS contact) | Ignored. An unsafe address counts as no server, so nothing is sent. |
 | Every rule pack rewritten with code in every text, with fingerprints updated (as if the repository were taken over) | Shown as text on every page. Nothing ran. |
 | A rule pack changed without updating its fingerprint | Refused: "failed its integrity check". |
 | Another website putting Haq in a frame (clickjacking) | Blocked by `frame-ancestors 'none'` and `X-Frame-Options: DENY`. |
@@ -27,6 +27,7 @@ Haq handles sensitive moments: abuse, injuries, threats. It keeps everything on 
 
 1. **Optional translation could send typed details.** When someone pressed **Translate the whole page** (a feature that is off until chosen), the page's text went to the translation server, including a place and an SOS contact's name that the page showed back to them. Now any page text that contains something the person typed, or the name of a file they picked, is left out. Tested on the summary, the route page and SOS: nothing typed is sent.
 2. **Words like "toString" or "\_\_proto\_\_" were mistranslated.** In Hindi or Bengali, the offline translator could show "[object Object]" instead of such words, because it read them from JavaScript's built-in object. It now reads only its own dictionary. This could not run code, but it changed what the person wrote.
+3. **Search words could reach page translation.** Your search words were shown back as a quote. If the quote was cut short, the filter could miss it, and a public server was set in advance. Now the quote is never translated, the filter catches cut-short text, and Haq sends nothing until you save a server yourself.
 
 ## Still worth knowing
 

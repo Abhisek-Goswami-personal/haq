@@ -1,0 +1,54 @@
+{
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "img": "sos-phone-1.jpg",
+   "x": 14.1,
+   "y": 16.88,
+   "w": 71.79,
+   "h": 33.18,
+   "tip": "In danger? Hold the SOS button for a moment."
+  },
+  {
+   "img": "sos-phone-2.jpg",
+   "x": 8.97,
+   "y": 35.31,
+   "w": 82.05,
+   "h": 6.64,
+   "tip": "Optional: tap what is happening. It goes in your message."
+  },
+  {
+   "img": "sos-phone-3.jpg",
+   "x": 8.97,
+   "y": 46.62,
+   "w": 82.05,
+   "h": 6.64,
+   "tip": "Share your live location with one tap."
+  },
+  {
+   "img": "sos-phone-4.jpg",
+   "x": 4.1,
+   "y": 91.47,
+   "w": 91.79,
+   "h": 7.11,
+   "tip": "Tap Send. Your messages app opens with the text ready."
+  },
+  {
+   "img": "sos-phone-5.jpg",
+   "x": 4.1,
+   "y": 82.99,
+   "w": 44.62,
+   "h": 7.3,
+   "tip": "Tap Call for the emergency number where you are."
+  },
+  {
+   "img": "sos-phone-6.jpg",
+   "x": 8.97,
+   "y": 87.23,
+   "w": 82.05,
+   "h": 6.16,
+   "tip": "The helper opens your link and sees where you are and how far."
+  }
+ ]
+}

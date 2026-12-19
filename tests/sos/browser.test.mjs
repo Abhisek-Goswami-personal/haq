@@ -1,0 +1,172 @@
+// Browser test: the network panel stays empty. Run with: node --test tests/browser.test.mjs
+// Uses Playwright from PLAYWRIGHT (default /opt/npm-tools/node_modules/playwright).
+// At 390px (phone) and 1280px (laptop): load, hold SOS, get a location, open loud and silent mode.
+// Every request must be a same-origin GET for the app's own files, made while loading.
+// After the page is ready, the SOS flow must make no requests at all.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { serve } from "./serve.mjs";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT || "/opt/npm-tools/node_modules/playwright");
+const OWN = /^\/(|index\.html|sos\.html|sos\.css|sos\.js|sw\.js|lib\/(i18n|classify|decide|message|trip|situation|science|logic|maths|sun|light|sound|usecase|people|live|help)\.js|(live)?lang\/[a-z]{2}\.js|senses\.js|sim\/sim\.js|vision\/.+|vendor\/leaflet\/.+|report-engine\.js)$/;
+
+for (const width of [390, 1280]) {
+  test(`network stays empty at ${width}px`, async () => {
+    const server = await serve();
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 800 }, geolocation: { latitude: 28.6139, longitude: 77.209, accuracy: 15 }, permissions: ["geolocation"], hasTouch: width < 500 });
+      const requests = [];
+      const errors = [];
+      ctx.on("request", (r) => requests.push({ url: r.url(), method: r.method(), phase: "?" }));
+      const page = await ctx.newPage();
+      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("pageerror", (e) => errors.push(String(e)));
+      await page.goto(`${origin}/sos.html`);
+      await page.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready);
+      await page.waitForTimeout(500);
+      const atLoad = requests.length;
+
+
+      // A short tap does nothing; a 1-second hold starts SOS.
+      const sos = page.locator("#sos");
+      await sos.dispatchEvent("pointerdown"); await page.waitForTimeout(300); await sos.dispatchEvent("pointerup");
+      assert.equal(await page.locator("#active").isVisible(), false);
+      await sos.dispatchEvent("pointerdown"); await page.waitForTimeout(1200); await sos.dispatchEvent("pointerup");
+      await page.locator("#active").waitFor();
+      await page.waitForFunction(() => /28\.61390,77\.20900/.test(document.getElementById("preview").textContent));
+
+      // Live: Call dials the emergency number, Send opens the phone's own text app. Neither is tapped here.
+      const call = page.locator("#call");
+      assert.match(await call.getAttribute("href"), /^tel:\d{3,5}$/);
+      const href = await page.locator("#send").getAttribute("href");
+      assert.match(href, /^sms:/, "Send opens the phone's own text app");
+      assert.equal(await page.locator("#send").getAttribute("target"), null);
+      const preview = await page.locator("#preview").innerText();
+      assert.ok(preview.split("\n")[0].length <= 160);
+
+      // Loud: 3-second countdown, Cancel works before the siren.
+      await page.click("#loud");
+      assert.match(await page.locator("#count").innerText(), /3/);
+      await page.click("#alarmStop");
+      assert.equal(await page.locator("#alarm").isVisible(), false);
+      // Loud to the end, then stop.
+      await page.click("#loud"); await page.waitForTimeout(3300);
+      assert.equal(await page.locator("#count").innerText(), "SOS");
+      await page.click("#alarmStop");
+      // Silent: black screen with a small send button.
+      await page.click("#silent");
+      assert.equal(await page.locator("#silentScreen").isVisible(), true);
+      await page.click("#unsilent");
+      // Hindi.
+      await page.selectOption("#lang", "hi");
+      assert.match(await page.locator("#call").innerText(), /112 पर कॉल करें/);
+      // Every language is offered; Urdu reads right to left; the choice changes the whole screen.
+      assert.equal(await page.locator("#lang option").count(), 12);
+      await page.selectOption("#lang", "ur");
+      assert.equal(await page.evaluate(() => document.documentElement.dir), "rtl");
+      await page.selectOption("#lang", "ta");
+      assert.match(await page.locator("#stop").innerText(), /SOS-ஐ நிறுத்து/);
+      assert.equal(await page.evaluate(() => document.documentElement.dir), "ltr");
+      await page.selectOption("#lang", "hi");
+      await page.waitForTimeout(1500);
+
+      // Network: only the app's own files at load, nothing after.
+      for (const r of requests) {
+        const u = new URL(r.url);
+        assert.equal(u.origin, origin, `third-party request: ${r.url}`);
+        assert.equal(r.method, "GET");
+        assert.match(u.pathname, OWN, `unexpected file: ${r.url}`);
+      }
+      assert.deepEqual(requests.slice(atLoad).map((r) => r.url), [], "requests during SOS");
+      assert.deepEqual(errors, [], "console errors (CSP violations show here)");
+
+      // Offline: the page opens from the service worker with no network.
+      await ctx.setOffline(true);
+      await page.reload();
+      assert.equal(await page.locator("#sos").isVisible(), true);
+
+      if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/sos-${width}.png`, fullPage: true });
+      await ctx.close();
+    } finally {
+      await browser.close();
+      server.close();
+    }
+  });
+}
+
+test("trip watch: starts from the first fix, counts down, gets the message ready when no one checks in, and I'm safe stops it", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 28.6139, longitude: 77.209, accuracy: 15 }, permissions: ["geolocation"] });
+    const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+    await page.clock.install(); await page.goto(`${origin}/sos.html`);
+    await page.locator("#tripmin").selectOption("15"); await page.locator("#tripgo").click();
+    await page.clock.runFor(3000);
+    assert.equal(await page.locator("#active").isVisible(), true);
+    // The first location fix arrives in real time, not on the test clock: give it a moment before reading the line.
+    for (let i = 0; i < 30 && !(await page.locator("#tripline").innerText()); i++) { await new Promise((r) => setTimeout(r, 100)); await page.clock.runFor(200); }
+    assert.match(await page.locator("#tripline").innerText(), /15 min left|14 min left/);
+    await page.clock.runFor(16 * 60 * 1000); // past the deadline, not yet past the grace period
+    assert.doesNotMatch(await page.locator("#preview").innerText(), /No check in/);
+    await page.clock.runFor(3 * 60 * 1000);
+    assert.match(await page.locator("#preview").innerText(), /No check in\./); assert.match(await page.locator("#why").innerText(), /check in/i);
+    assert.match(await page.locator("#send").getAttribute("href"), /^sms:/, "the message is ready; nothing is sent until Send is tapped");
+    await page.locator("#tripsafe").click(); assert.equal(await page.locator("#tripline").isHidden(), true);
+    assert.doesNotMatch(await page.locator("#preview").innerText(), /No check in/);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); server.close(); }
+});
+
+test("live by default: Send opens a text to the saved number, Call dials the emergency number and the saved contact, three message styles", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 28.6139, longitude: 77.209, accuracy: 15 }, permissions: ["geolocation"] });
+    const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+    await page.clock.install(); await page.goto(`${origin}/sos.html`);
+    await page.locator("#contacts").fill("+910000000000"); await page.locator("#contacts").dispatchEvent("change");
+    await page.locator("#sos").dispatchEvent("pointerdown"); await page.clock.runFor(1500); await page.locator("#sos").dispatchEvent("pointerup");
+    await page.clock.runFor(3000);
+    assert.equal(await page.locator("#active").isVisible(), true);
+    assert.equal(await page.locator("#call").getAttribute("href"), "tel:112", "Call dials the emergency number");
+    assert.equal(await page.locator("#call").evaluate((a) => new Promise((done) => { document.addEventListener("click", (e) => { done(e.defaultPrevented); e.preventDefault(); }, { once: true }); a.click(); })), false, "live: the tap really dials; the emergency number is never dialled");
+    assert.match(await page.locator("#callc").getAttribute("href"), /^tel:\+?\d+$/, "Call your own saved number");
+    assert.equal(await page.locator("#callc").evaluate((a) => new Promise((done) => { document.addEventListener("click", (e) => { done(e.defaultPrevented); e.preventDefault(); }, { once: true }); a.click(); })), false, "the tap on your own number really dials");
+    const href = await page.locator("#send").getAttribute("href");
+    assert.match(href, /^sms:\+910000000000\?&body=/);
+    assert.match(decodeURIComponent(href), /Haq alert from this phone\. Please call now\./); // B is the default
+    await page.evaluate(() => { const e = document.getElementById("style"); e.value = "a"; e.dispatchEvent(new Event("change")); }); await page.clock.runFor(1000);
+    assert.match(decodeURIComponent(await page.locator("#send").getAttribute("href")), /SOS\. Need help\./);
+    await page.evaluate(() => { const e = document.getElementById("style"); e.value = "c"; e.dispatchEvent(new Event("change")); }); await page.clock.runFor(1000);
+    assert.match(decodeURIComponent(await page.locator("#send").getAttribute("href")), /Please check on me\./);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); server.close(); }
+});
+
+test("no practice mode: the page has no practice switch, banner or test replay", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    const page = await browser.newPage(); await page.goto(`${origin}/sos.html`);
+    assert.equal(await page.locator("#practice, .pbanner, #replaybox, #debug").count(), 0);
+    assert.doesNotMatch(await page.locator("body").innerText(), /practice|practise/i);
+  } finally { await browser.close(); server.close(); }
+});
+
+test("live link opens the map page even when SOS is saved for offline use; help numbers follow the phone's country", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "Asia/Dubai" });
+    const page = await ctx.newPage(); await page.goto(`${origin}/sos.html`);
+    await page.evaluate(() => navigator.serviceWorker.ready); await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    assert.match(await page.locator("#helpline").textContent(), /police 999, ambulance 998, fire 997/);
+    assert.match(await page.locator("#call").innerText(), /Call 999/);
+    await page.goto(`${origin}/live.html#abc`);
+    assert.equal(await page.locator("#map").count(), 1, "the map page, not the saved SOS page");
+    assert.equal(await page.locator("#sos").count(), 0);
+    assert.equal(await page.locator("#call").getAttribute("href"), "tel:999");
+  } finally { await browser.close(); server.close(); }
+});

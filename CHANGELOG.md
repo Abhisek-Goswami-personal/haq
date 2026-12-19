@@ -2,45 +2,42 @@
 
 ## Unreleased
 
-- Search: "I got scammed", "apk" or "installed an app from a link" now find Report a scam; "help for my elderly mother" finds government schemes; French words with an apostrophe are read properly; "payments" finds the 1930 line. A typed word must now start a word, so "man" no longer matches "woman", and a law is listed only when every typed word fits it: "digital arrest" no longer shows a child-protection law. When nothing fits, three choices show (Report, Scam, Schemes) with one main button. The law group is now called "Laws in Haq".
-- Fixed: in "Describe yourself" on Schemes, "my wife is pregnant, I am 30" keeps your age and no longer ticks the maternity answer for you; "I am a widow, 62" reads the age.
-- Scam, France: 17Cyber, the official free 24-hour help for victims, is now the first place to report.
-- Fixed: Play and Pause in "How it works" follow the chosen language.
-- Docs: the two integration examples can be pasted into one file; the translation guide names the current files.
-- Sources: the e-Shram helpline now points to its helpdesk page; the NSP scholarship helpdesk and grievance links point to the NSP helpdesk and grievance registration pages; the RBI fraud timelines were re-verified; and the e-commerce fact cites the Consumer Protection (E-Commerce) Rules text itself.
-- Fixed: a phone set to Marathi, Tamil, Telugu, Kannada, Malayalam or Urdu now gets the first-visit offer to read Haq in that language, in that language. Before, it showed an English box. The docs now list all 12 languages.
-- Compliance: the breach report asks where your business is registered only once, in its own card. The separate country card shows in the notice check and the map, or when you tap Change. Old links such as compliance.html#reg still open it.
-- Fixed: tapping a Compliance tile, or a link such as compliance.html#clock or #map, no longer hides the card's heading under the title bar.
-- Search: "cab driver harassed me" no longer comes back empty. Words such as "harassed" also find "harassment", "cab" and "taxi" find the cab-driver case, and when nothing you can act on matches (no step, scheme or business result), an Open in Report button takes you straight to Report.
-- Fixed: in "Describe yourself" on Schemes, a relation word about someone else ("my mother is 70", "my wife", "our father") no longer sets your own sex. "I am a mother" and "I am a father" still do. English only; the Hindi words are unchanged and need a native check.
-- Fixed: the Scam red strip no longer shows India's helplines for another country; the language chip is no longer cut off on small phones; a number about someone else ("my mother is 70") is no longer read as your age in Schemes; jumping to a section no longer logs a page-transition error.
-- Fixed: a pending app update no longer reloads the page while a Report or Schemes result is on screen (for example after tapping a call link), so the result is not lost. It already held back for Scam.
-- Fixed: after "Show my route" or a jump to step 1, the heading is no longer hidden under the red help strip and title bar, in any language or screen size.
-- Scam: six more made-up sample cases to try (UPI collect request, stock-tips group, fake electricity-cut text, loan app threats, QR scam on a marketplace, fake tech-support pop-up), each translated into all 12 languages.
-- Scam: when you choose "Someone pretending to be police, a court or the government" (which includes "digital arrest" calls), the first steps now start with one plain line: real police and courts do not arrest anyone over a video call or ask for money; hang up and call the police yourself on the official number. In all 12 languages.
-- Home: the "Check my privacy notice" card now opens the check itself, not the Compliance page with three buttons.
-- Fixed: the Scam page now has the same red help strip as the other tabs. It stays on screen when the result shows and has the SOS button and, for India, the 1930 line.
-- Fixed: in Urdu, phone numbers and addresses in the Scam result, the proof bundle and Schemes no longer print backwards.
-- Fixed: an update no longer reloads the page by itself while SOS or a dialog is open or a Scam result is on screen. After a reload the Scam result comes back. The update banner is now translated.
-- Faster: "How it works" on the home page loads its six packs only when you scroll near it, so a first visit downloads much less.
-- Fixed: a link such as compliance.html#step1 opens that view and scrolls to it.
-- Fixed: the AI assistant file (llms.txt) says 12 languages, not six.
-- Breach clock: hours, minutes and days follow the language, a zero part is left out, and Bengali uses the same digits throughout.
-- Schemes, Describe yourself: anyone can look for anyone. "My mother is 70" fills her details; once you also speak about yourself, only your own are used.
-- Search to Report: "Report abuse or harassment" and the Report results in search carry the words you typed, and Report shows the laws they point to. Other results, such as "File an FIR", do not. The words stay on the phone.
-- Report: words-to-laws matching is tighter. Loose words became specific phrases, one loose word is no longer enough, and a word after "not" is skipped. New test with 221 typed lines; the build fails under 95% right.
-- Integration guide: section 3 is now "Add one module to your app". It lists, for each module, the one file and the packs to copy, with a four-step recipe and code to check a pack's fingerprint.
-- New sample app, `examples/module-in-your-app/`, and a live test, `tests/test_integration.mjs`: it copies only the listed files, runs the guide's code, and opens the sample app in a browser under a strict policy.
-- The sample app is for developers to run themselves, so the build no longer publishes it; the guide says how to run it and how to read a pack in Node.
-- Search to Report: Report now says your words were kept in "What happened", opens the box of possible laws and scrolls to it, and shows "2 possible" instead of "0" until you answer. A second search adds its words even when earlier answers come back.
-- Report: after "Yes, add this answer" the keyboard focus moves to the next suggestion, and after a sample case loads it moves to the result heading.
-- Report words to laws: "blackmail" now points to a threat (BNS 351 covers a threat to reputation), "spat on" and "keeps touching my" are read, and "he hit my car" no longer suggests an assault. The test now has 226 lines.
-- Search: German and Bengali words such as "ich wurde betrogen" and "বয়স্ক মায়ের জন্য ভাতা" find Report a scam and schemes. When nothing matches at all, the three choices are shown with none marked as the main one, and the message reads "Nothing found. Try another word, or pick one below."
-- Schemes, Describe yourself: reads a relative in German and Bengali ("Meine Mutter ist 70"), "she is 19", age words in Hindi and Bengali, and widow words.
-- Scam: the harmful-app answer now names APK files: "I installed an app or APK from a link or message, or let someone control my device".
-- Scam, Spanish: the 17Cyber line uses the same form of address as the rest of the page.
-- Compliance map and breach clock: India's DPDP breach deadlines now link to the official Gazette notification of the DPDP Rules, 2025 (published 13 November 2025; rule 7 starts eighteen months later, on 13 May 2027). The date is unchanged.
-- Numbers: Bengali and Marathi text now use the same digits (0 to 9) as every other language, including the "Starts" date on the breach clock.
+- Fixed: opening Intelligent SOS or Know your data no longer wipes the offline copy of the rest of Haq (and a Haq update no longer wipes SOS's copy). Before, after opening Home, SOS and Know your data once, Report, Scam and SOS showed the browser's "no internet" page when offline.
+- Fixed: Intelligent SOS now opens with no signal after any first visit to Haq, not only after SOS itself was opened once online. Before, it showed Home instead.
+- Home: SOS and Data breach are now two small red buttons that glow, under search, with Haq icons and their names in every language. On Home they replace the small SOS and clock icons in the top bar, so each has one button; inside a feature the top bar keeps them.
+- Home: a new opener, once per visit and up to 8 seconds: the Haq logo glows, "Keep your data" glows, then each feature with the places it covers (Report and Schemes: India; Scam: 28 countries; Compliance and Know your data: India, EU, UK, US; Community: open to everyone). A tap or any key opens Home at once; SOS and Data breach stay tappable throughout. No opener when the phone asks for less motion. In all 12 languages.
+- Security tests: the attack test now also covers the Intelligent SOS, live location and Know your data pages, and fails if a listed page is missing.
+
+## 1.3.0: A new look, Intelligent SOS and Know your data (2026-12-20)
+
+### New
+- **A new look.** One home page. Report, Scam, Schemes, Compliance, Community, Know your data and Intelligent SOS open inside it, each with Use it, How it works and Questions. Search sits at the top of every page. In 12 languages, light and dark.
+- **Intelligent SOS (patent pending).** Hold the SOS button to get help: a ready message, your live location if you choose to share it, the emergency number where you are, and a Zero FIR draft you can save. The number you save follows your country: a local number gets your country's dialling code.
+- **Know your data.** Answer a few questions from your own device's Settings and see a score, what to fix first, and a ready letter asking a company what it holds about you. In all 12 languages.
+- **Check a Zero FIR from SOS.** In Report, add the PDF you saved from SOS. Haq reads it on your device, and you confirm the laws and print the FIR form.
+- **A bottom bar that follows you.** On Home it has Home, Settings and About Haq; the menu at the top opens every feature. Inside a feature it shows that feature's steps.
+
+### Better
+- Report: proof you add (a screenshot or PDF) is read on your device and makes the suggested laws more exact. Words you type in search carry into Report.
+- Scam: a screenshot or PDF of the scam message can be read on your device.
+- Schemes: describing someone else ("my mother is 70") no longer changes your own answers.
+- Every download button gives a PDF.
+- Search finds more everyday sentences, and Hindi searches such as "डिजिटल अरेस्ट" find the Scam page.
+- Icons come only from the Haq icon pack; no symbol characters.
+
+### Fixed
+- Haq could stay on an old copy on a phone. Home, SOS and Know your data now update themselves with each release.
+- Text ran off the side on small phones in some languages.
+- Words carried in from search could be included when you pressed "Translate the whole page". They are never sent now, and no translation server is preset.
+
+### Privacy and security
+- Nothing you type is sent to Haq. Three optional features send anything, and only when you use them: translation of a whole page, SOS live location, and the feedback form.
+- SOS live location is locked on your phone before it leaves. Haq's server keeps at most 20 locked points and deletes them 4 hours after the first share or 10 minutes after you stop. Haq cannot read them.
+- The camera and microphone can be asked for only on Intelligent SOS and Know your data, and only when you tap.
+- The privacy notice names each of these. Last updated 18 December 2026.
+
+### For developers
+- The site now has one small server part, `src/worker.js`, for the live location relay (`/live/api/*`). Every other address is a static file. See `wrangler.jsonc`.
 
 ## 1.2.1: Twelve languages and a proof bundle (2026-12-11)
 

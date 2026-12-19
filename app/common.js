@@ -7,7 +7,7 @@ import "./tips.js";
 // Network requests go only to Haq's own files on this same site, plus an
 // optional translation server that the person chooses (see i18n.js).
 
-const MANIFEST_URL = "./manifest.json";
+const MANIFEST_URL = new URL("./manifest.json", import.meta.url).href;
 let manifestPromise = null;
 
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -99,7 +99,7 @@ async function watchForUpdate() {
   };
   // Never reload by itself while SOS or another dialog is open, or while a Scam
   // or a Report or Schemes result (for example when the dialer opens from "Call 112" and the page is hidden): the person could lose it.
-  const safeToReload = () => !document.querySelector("dialog[open], #scam-main.has-result, #result:not([hidden])");
+  const safeToReload = () => !document.querySelector("dialog[open], #scam-main.has-result, #result:not([hidden]), body.tool-mode"); // not while a tool is open on the home page
   const check = async (returned) => {
     if (pending || document.hidden) return;
     try {
@@ -148,6 +148,22 @@ trackStickyHeight();
 
 // The offline copy downloads the whole app, so it starts only once the page has settled.
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  const sw = () => setTimeout(() => navigator.serviceWorker.register("./sw.js").catch(() => {}), 4000);
+  // SOS keeps its own offline copy (sos/sw.js); saving it now means SOS opens with no signal even if it was never opened before.
+  const sw = () => setTimeout(() => ["./sw.js", "./sos/sw.js"].forEach((u) => navigator.serviceWorker.register(new URL(u, import.meta.url)).catch(() => {})), 4000);
   document.readyState === "complete" ? sw() : addEventListener("load", sw, { once: true }); // Hindi/Bengali can finish loading first
+}
+
+// Saves a text document as a PDF through the browser's own "Save as PDF", so every language prints right
+// and nothing leaves the device. Lines starting with #, - and **bold** are laid out; the rest is plain text.
+export function savePdf(title, text) {
+  let box = document.getElementById("pack-print"); const made = !box, keep = box ? box.innerHTML : "", old = document.title;
+  if (made) document.body.append(box = Object.assign(document.createElement("section"), { id: "pack-print" }));
+  box.textContent = "";
+  for (const line of String(text).split("\n")) {
+    const h = line.match(/^(#{1,3}) (.*)/), el = document.createElement(h ? "h" + h[1].length : "p");
+    el.className = "pre"; el.textContent = (h ? h[2] : line.replace(/^- /, "• ")).replace(/\*\*?/g, "") || "\u00a0";
+    box.append(el);
+  }
+  const done = () => { removeEventListener("afterprint", done); if (made) box.remove(); else box.innerHTML = keep; document.title = old; };
+  addEventListener("afterprint", done); document.title = title; window.print();
 }

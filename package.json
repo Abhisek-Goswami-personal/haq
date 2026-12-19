@@ -1,13 +1,19 @@
 {
   "name": "haq",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Free legal and compliance information as per law. Not legal advice.",
   "type": "module",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "test": "node tests/test_engine.mjs && node tests/test_report.mjs && node tests/test_report_words.mjs && node tests/test_benefits.mjs && node tests/test_integration.mjs",
-    "build": "node scripts/build.mjs"
+    "test": "node tests/test_engine.mjs && node tests/test_report.mjs && node tests/test_report_words.mjs && node tests/test_benefits.mjs && node tests/test_sw.mjs && node tests/test_sw_gate.mjs && node --test tests/lab/next.test.mjs && node tests/test_integration.mjs",
+    "test:gate": "node --test tests/lab/next.test.mjs",
+    "packmap": "node scripts/packmap.mjs",
+    "build": "node scripts/build.mjs",
+    "test:sos": "node --test tests/sos/classify.test.mjs tests/sos/decide.test.mjs tests/sos/message.test.mjs tests/sos/trip.test.mjs tests/sos/situation.test.mjs tests/sos/layers.test.mjs tests/sos/senses.test.mjs tests/sos/gaps.test.mjs tests/sos/live.test.mjs",
+    "test:sos:browser": "node --test tests/sos/browser.test.mjs tests/sos/senses.browser.test.mjs",
+    "test:phone": "node --test tests/phone/report.test.mjs tests/phone/risk.test.mjs tests/phone/rules.test.mjs tests/phone/misc.test.mjs tests/phone/terminal.test.mjs tests/phone/live.test.mjs tests/phone/lawmap.test.mjs tests/phone/ports.test.mjs tests/phone/ledger.test.mjs tests/phone/onetap.test.mjs tests/phone/flow.test.mjs tests/phone/match.test.mjs tests/phone/textscan.test.mjs tests/phone/pdftext.test.mjs tests/phone/tips.test.mjs tests/phone/contacts.test.mjs tests/phone/reply.test.mjs tests/phone/compare.test.mjs tests/phone/lists.test.mjs tests/phone/samples.test.mjs tests/phone/ocr.test.mjs tests/phone/packmap.test.mjs tests/phone/patterns.test.mjs tests/phone/icons.test.mjs tests/phone/habits.test.mjs",
+    "test:phone:browser": "node --test tests/phone/browser.test.mjs tests/phone/interactive-browser.test.mjs tests/phone/ocr-browser.test.mjs tests/phone/mac-browser.test.mjs tests/phone/flow-fixes-browser.test.mjs tests/phone/layout-browser.test.mjs"
   },
   "engines": {
     "node": ">=18"

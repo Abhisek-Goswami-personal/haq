@@ -55,7 +55,7 @@ function target() {
   const notice = document.getElementById("notice"), sample = document.getElementById("sample");
   if (notice && sample && !notice.value.trim() && shown(sample) && notice.getBoundingClientRect().top < innerHeight) return { el: sample, text: "No notice handy? Try the sample to see how the check works." };
   const search = document.querySelector(".home-search");
-  if (search && shown(search) && search.getBoundingClientRect().bottom > 0 && search.getBoundingClientRect().top < innerHeight) return { el: search, text: "Not sure where to start? Search for what happened, in your own words." };
+  if (search && shown(search) && !document.querySelector(".tool-head") && search.getBoundingClientRect().bottom > 0 && search.getBoundingClientRect().top < innerHeight) return { el: search, text: "Not sure where to start? Search for what happened, in your own words." };
   return null;
 }
 
@@ -72,7 +72,7 @@ function place() {
   card.style.setProperty("--ax", Math.max(16, Math.min(cw - 16, r.left + r.width / 2 - parseFloat(card.style.left))) + "px");
 }
 function show(force) {
-  if (off() || ring || document.querySelector("dialog[open]") || document.activeElement?.matches?.("input,textarea,select")) return;
+  if (off() || ring || document.documentElement.classList.contains("nx-splash") || document.querySelector("dialog[open]") || document.activeElement?.matches?.("input,textarea,select")) return;
   const tg = target(); if (!tg) return;
   const id = tg.text; if (seen.has(id) && !force) return; seen.add(id);
   if (tg.el.getBoundingClientRect().bottom < 60 || tg.el.getBoundingClientRect().top > innerHeight - 80) tg.el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
