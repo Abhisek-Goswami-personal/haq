@@ -5,7 +5,7 @@ header.top .topbar,.appnav:not(.tabsnav),footer.foot,.foot,.foot-help,.srch-pill
 :root{--tabbar:0px;--strip:0px}
 html,body{background:transparent!important}
 html,body,[data-theme="dark"] body{background:transparent!important}
-body{padding-bottom:24px!important}
+body{padding-bottom:92px!important} /* room for Back and Next */
 .stepper{top:0!important}
 .minibar,.welcome{display:none!important}
 #tabs.tabsnav{display:none!important} /* Know your data: Haq's bottom bar takes these tabs */
