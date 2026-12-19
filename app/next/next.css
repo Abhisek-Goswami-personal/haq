@@ -145,7 +145,7 @@ main{max-width:980px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-lef
 .nx-foot{max-width:980px;margin:32px auto 0;padding:0 max(16px,env(safe-area-inset-left))}
 .foot-help{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .fh{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}.fh span{color:var(--soft);font-size:.85rem}
-.fh.fb{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tint)}.fb-txt{display:grid}.fb-btn{padding:8px 14px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:.85rem}
+.fh.fb{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tint)}.fb-txt{display:grid}.fh .fb-btn{padding:8px 14px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:.85rem}
 .foot-legal{margin:16px 0 0;color:var(--soft);font-size:.8rem}#rules-status{margin:0 0 8px;color:var(--soft);font-size:.85rem}
 
 /* Bottom bar: Home, Settings, About Haq. Inside a feature: Home, then that feature's steps (they scroll sideways when they do not fit) */
@@ -304,7 +304,9 @@ body.tool-mode .tool-head,body.tool-mode .tool-seg{margin-inline:max(16px,env(sa
 body.tool-mode .tool-head{margin-top:10px}body.tool-mode .tool-seg{margin-block:8px}
 #toolbox .real{flex:1;min-height:0;height:auto;width:100%;border-radius:0;box-shadow:none;background:transparent;border-top:1px solid var(--line)}
 @media(min-width:900px){body.tool-mode .tool-head,body.tool-mode .tool-seg{margin-inline:max(24px,calc((100vw - 980px)/2))}}
-@media(max-width:420px){.nx-sosbtn b{display:none}.nx-sosbtn{padding:0 10px}}
+@media(max-width:480px){.nx-sosbtn b{display:none}.nx-sosbtn{padding:0 10px}}
+.nx-brand .mark{flex:none;min-width:28px;min-height:28px}
+@media(max-width:340px){.nx-right,.nx-right .langbar{gap:4px}.nx-menu{width:36px}.nx-sosbtn{padding:0 8px}.nx-brk{width:36px}.theme-toggle,.mt-help{width:36px;min-width:36px}.nx-top .lang-pick{width:66px;max-width:66px;min-width:0}}
 
 /* ----- UX round 2 (15 Dec) ----- */
 .mt-pop{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;max-height:calc(100dvh - var(--top) - 96px);overflow:auto}

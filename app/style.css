@@ -1137,7 +1137,7 @@ a.path .go::after,a.module .go::after,a.c-card::after,a.card::after{content:none
 @media (max-width:720px){.theme-toggle{width:36px;height:36px}}
 
 /* SOS: red, white and a soft shadow, the same on every page */
-.emergency .sos-link,.emergency a.sos-link{background:#d70015!important;color:#fff!important;border-radius:999px;padding:3px 12px;box-shadow:0 4px 12px -4px rgba(255,59,48,.7)}
+.emergency .sos-link,.emergency a.sos-link{background:#d70015!important;color:#fff!important;border-radius:999px;padding:3px 12px;display:inline-flex;align-items:center;min-height:44px;box-shadow:0 4px 12px -4px rgba(255,59,48,.7)}
 .appnav a[aria-current="page"]{box-shadow:0 1px 3px rgba(0,0,0,.08),0 6px 16px -8px rgba(232,23,93,.45)}
 
 /* ---------- Dark mode: soft greys, never pure black ---------- */

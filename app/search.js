@@ -1029,7 +1029,7 @@ function keys(e) {
   const i = links.indexOf(document.activeElement);
   if (e.key === "ArrowDown") { e.preventDefault(); (links[i + 1] || links[0])?.focus(); }
   else if (e.key === "ArrowUp") { e.preventDefault(); if (i <= 0) input.focus(); else links[i - 1].focus(); }
-  else if (e.key === "Enter" && document.activeElement === input && links[0]) { e.preventDefault(); links[0].click(); }
+  else if (e.key === "Enter" && document.activeElement === input) { const go = out.querySelector(".srch-pick a.primary") || links[0]; if (go) { e.preventDefault(); go.click(); } }
 }
 
 export async function openSearch(prefill = "") {
