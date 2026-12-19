@@ -55,7 +55,7 @@ function target() {
   const notice = document.getElementById("notice"), sample = document.getElementById("sample");
   if (notice && sample && !notice.value.trim() && shown(sample) && notice.getBoundingClientRect().top < innerHeight) return { el: sample, text: "No notice handy? Try the sample to see how the check works." };
   const search = document.querySelector(".home-search");
-  if (search && shown(search) && search.getBoundingClientRect().bottom > 0 && search.getBoundingClientRect().top < innerHeight) return { el: search, text: "Not sure where to start? Search for what happened, in your own words." };
+  if (search && shown(search) && !document.querySelector(".tool-head") && search.getBoundingClientRect().bottom > 0 && search.getBoundingClientRect().top < innerHeight) return { el: search, text: "Not sure where to start? Search for what happened, in your own words." };
   return null;
 }
 

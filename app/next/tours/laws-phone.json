@@ -1,0 +1,30 @@
+{
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "img": "laws-phone-1.jpg",
+   "x": 4.1,
+   "y": 34.67,
+   "w": 91.79,
+   "h": 54.4,
+   "tip": "Tick the laws to check your privacy notice against."
+  },
+  {
+   "img": "laws-phone-2.jpg",
+   "x": 10.26,
+   "y": 47,
+   "w": 79.49,
+   "h": 17.38,
+   "tip": "Open All laws and standards in Haq to see every one."
+  },
+  {
+   "img": "laws-phone-3.jpg",
+   "x": 10.26,
+   "y": 35.79,
+   "w": 79.49,
+   "h": 39.81,
+   "tip": "Each law says who it applies to and links its official source."
+  }
+ ]
+}

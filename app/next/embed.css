@@ -1,0 +1,19 @@
+/* Applied to Haq's real pages when they sit inside the new look. The new look provides the top bar, the site menu, search,
+   the danger button and the footer, so the page hides only its own copies of those. Everything the tool itself needs
+   (steps, Next and Back, tabs, pop-ups, sticky bars) stays exactly as on the page itself. */
+header.top .topbar,.appnav:not(.tabsnav),footer.foot,.foot,.foot-help,.srch-pill,.home-search,.emergency,.em-strip,h1.page-title,.page-title{display:none!important}
+:root{--tabbar:0px;--strip:0px}
+html,body{background:transparent!important}
+html,body,[data-theme="dark"] body{background:transparent!important}
+body{padding-bottom:24px!important}
+.stepper{top:0!important}
+.minibar,.welcome{display:none!important}
+/* Phones: the question and Next come first. The intro and the danger card move out of the way; Next stays on screen. */
+@media (max-width:720px){
+  header.top .lede,header.top .tab-feats,header.top .tf-h:not(.jump-h){display:none!important}
+  main#form{display:flex;flex-direction:column}
+  main#form>.sos-card{order:9;margin-top:20px}
+  .wizard-nav{position:sticky!important;bottom:8px;z-index:6;margin:12px 0!important;padding:8px 10px!important;border-radius:22px;background:var(--card)!important;box-shadow:0 10px 28px -14px rgba(0,0,0,.4)!important}
+  .appnav.tabsnav{position:sticky!important;top:0!important;bottom:auto!important;z-index:6;margin:8px 0!important;border-radius:18px}
+}
+@media (min-width:900px){body{padding-bottom:110px!important}}

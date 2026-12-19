@@ -1,12 +1,21 @@
 {
-  // Cloudflare Workers static site for haq.abhisek-goswami.com.
+  // Cloudflare Workers site for haq.abhisek-goswami.com.
   // Build command: npm run build   Deploy command: npx wrangler deploy
   "name": "haq",
   "compatibility_date": "2026-11-29",
+  // The only server code: the SOS live location relay (src/live.js). It runs for /live/api/* and nothing else;
+  // every other address is a static file from dist. No secrets or variables are needed.
+  "main": "src/worker.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/live/api/*"],
     "not_found_handling": "404-page"
   },
+  // Storage for live location: only what the phone already locked, at most 20 points, deleted after 4 hours
+  // or 10 minutes after Stop sharing.
+  "durable_objects": { "bindings": [ { "name": "LIVE", "class_name": "LiveBox" } ] },
+  "migrations": [ { "tag": "live-v1", "new_sqlite_classes": [ "LiveBox" ] } ],
   // Attaches the custom domain on every deploy (creates the DNS record and certificate).
   "routes": [
     { "pattern": "haq.abhisek-goswami.com", "custom_domain": true }

@@ -6,3 +6,4 @@ haq-report.*
 watch-report.md
 dist/
 .wrangler/
+node_modules

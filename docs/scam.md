@@ -21,7 +21,7 @@ Every route comes from the government or police body that runs it, and every law
 
 ## Privacy
 
-Answers stay on the device, kept for the visit only so a reload does not lose them, and cleared with **Start over**. Haq never asks for screenshots or PDFs; the proof checklist says what to keep and how, and the person uploads files on the official site.
+Answers stay on the device, kept for the visit only so a reload does not lose them, and cleared with **Start over**. Haq never asks for screenshots or PDFs. If the person chooses **Read a screenshot or PDF** next to *Their message*, Haq reads the file on the device with the Tesseract reader bundled in `app/phone/ocr/` (English by default; **Language in the picture** adds the other 11 Haq languages, and each language file loads only when picked), puts the words in the message box, and suggests the scam type and laws from them. Nothing is uploaded and no copy is kept; the person checks the text, because OCR can misread letters. The Scam page allows WebAssembly (`'wasm-unsafe-eval'`) in its Content Security Policy for this, as the Know your data page does; eval and inline scripts stay blocked; the proof checklist says what to keep and how, and the person uploads files on the official site.
 
 ## Adding a country
 

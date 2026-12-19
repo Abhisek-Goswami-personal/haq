@@ -1,7 +1,8 @@
 // Haq browser app. Everything runs locally; the only requests are for the
 // rule packs and the sample notice, from this same site.
 import { checkText, cleanText } from "./engine.js";
-import { loadPack as loadChecked } from "./common.js";
+import { loadPack as loadChecked, savePdf } from "./common.js";
+import { t } from "./i18n.js";
 
 const PACKS = { gdpr: "packs/compliance/gdpr.json", dpdp: "packs/compliance/dpdp.json" };
 const LABEL = { covered: "Covered", partly: "Partly covered", missing: "Missing", "not-found": "Not found (may not apply)" };
@@ -19,10 +20,21 @@ async function loadPack(key) {
 $("file").addEventListener("change", async (e) => {
   const f = e.target.files[0];
   if (!f) return;
-  const raw = await f.text();
-  $("notice").value = cleanText(raw, /\.html?$/i.test(f.name)).trim();
+  // A PDF or a screenshot of a notice is read on this device (the same reader as Scam and Report); other files are read as text.
+  const pdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name), img = /^image\//.test(f.type), say = (m) => { $("filename").textContent = m; };
+  let raw = "";
+  try {
+    if (pdf || img) say(t("Reading on this device…"));
+    if (pdf) { const { pdfText } = await import("./phone/lib/pdftext.js"); raw = String((await pdfText(await f.arrayBuffer())) || ""); }
+    else if (img) { const { ocrImage, ocrClose } = await import("./phone/lib/ocr.js"); try { raw = (await ocrImage(f, { lang: document.documentElement.lang || "en" })).text; } finally { await ocrClose(); } }
+    else raw = await f.text();
+  } catch (err) { e.target.value = ""; return say(err.plain ? t(err.plain) : pdf || img ? t("No words could be read. Paste the text instead.") : String(err.message || err)); } // too big, too slow or unreadable: say so plainly
+  e.target.value = ""; // the same file can be chosen again
+  if ((pdf || img) && !raw.trim()) return say(t(pdf ? "This PDF has no text Haq can read. Add a screenshot of it, or paste the text." : "No words could be read. Paste the text instead."));
+  const text = cleanText(raw, /\.html?$/i.test(f.name)).trim();
+  $("notice").value = img && $("notice").value.trim() ? `${$("notice").value.trim()}\n\n${text}` : text; // a long notice can be added one screenshot at a time
   sourceName = f.name;
-  $("filename").textContent = `Loaded ${f.name}`;
+  say(`Loaded ${f.name}` + (pdf || img ? `. ${t("Read on this device. OCR can misread letters, so check it yourself.")}` : ""));
 });
 
 $("sample").addEventListener("click", async () => {
@@ -116,5 +128,5 @@ function download(name, content, type) {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-$("dl-md").addEventListener("click", () => download("haq-report.md", toMarkdown(lastReports), "text/markdown"));
+$("dl-md").addEventListener("click", () => savePdf("Haq privacy notice report", toMarkdown(lastReports)));
 $("dl-json").addEventListener("click", () => download("haq-report.json", JSON.stringify(lastReports, null, 2), "application/json"));

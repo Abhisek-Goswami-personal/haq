@@ -1,0 +1,22 @@
+{
+ "w": 1280,
+ "h": 800,
+ "steps": [
+  {
+   "img": "community-web-1.jpg",
+   "x": 10.94,
+   "y": 38.99,
+   "w": 78.13,
+   "h": 6.32,
+   "tip": "Ask questions, suggest changes and report problems in the open."
+  },
+  {
+   "img": "community-web-2.jpg",
+   "x": 10.94,
+   "y": 66.1,
+   "w": 16.67,
+   "h": 5.79,
+   "tip": "Tap to join the discussion on GitHub."
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Map for the Haq live-location page (the person who receives the link).
+
+leaflet.js   Leaflet 1.9.4, BSD 2-Clause License (LICENSE.txt), https://leafletjs.com
+             Built from the v1.9.4 source with esbuild into one ES module (no changes to the code).
+leaflet.css  From Leaflet 1.9.4 dist/, unchanged.
+Map pictures: (c) OpenStreetMap contributors, Open Database License, https://www.openstreetmap.org/copyright
+             Loaded from tile.openstreetmap.org, only on the live-location page, and shown with this credit.
