@@ -5,6 +5,7 @@
 - Fixed: opening Intelligent SOS or Know your data no longer wipes the offline copy of the rest of Haq (and a Haq update no longer wipes SOS's copy). Before, after opening Home, SOS and Know your data once, Report, Scam and SOS showed the browser's "no internet" page when offline.
 - Fixed: Intelligent SOS now opens with no signal after any first visit to Haq, not only after SOS itself was opened once online. Before, it showed Home instead.
 - Home: SOS and Data breach are now two small red buttons that glow, under search, with Haq icons and their names in every language. On Home they replace the small SOS and clock icons in the top bar, so each has one button; inside a feature the top bar keeps them.
+- Home: a new opener, once per visit and up to 8 seconds: the Haq logo glows, "Keep your data" glows, then each feature with the places it covers (Report and Schemes: India; Scam: 28 countries; Compliance and Know your data: India, EU, UK, US; Community: open to everyone). A tap or any key opens Home at once; SOS and Data breach stay tappable throughout. No opener when the phone asks for less motion. In all 12 languages.
 - Security tests: the attack test now also covers the Intelligent SOS, live location and Know your data pages, and fails if a listed page is missing.
 
 ## 1.3.0: A new look, Intelligent SOS and Know your data (2026-12-20)

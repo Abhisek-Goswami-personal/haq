@@ -370,8 +370,10 @@ function route() {
 addEventListener("hashchange", route);
 matchMedia("(max-width: 699px)").addEventListener("change", () => { if (/\/how/.test(location.hash)) route(); });
 route();
-if (document.documentElement.classList.contains("nx-splash")) {
-  setTimeout(() => { document.documentElement.classList.remove("nx-splash"); }, 2300);
+if (document.documentElement.classList.contains("nx-splash")) { // 8 s, or until the first tap or key
+  const root = document.documentElement, t = setTimeout(end, 8000);
+  function end() { clearTimeout(t); removeEventListener("pointerdown", end, true); removeEventListener("keydown", end, true); root.classList.add("splash-end"); setTimeout(() => root.classList.remove("nx-splash", "splash-end"), 260); }
+  addEventListener("pointerdown", end, true); addEventListener("keydown", end, true);
 }
 
 // ----- Search on every page: Haq's own search (../search.js), opened from the bar, "/" or Ctrl/Cmd+K -----

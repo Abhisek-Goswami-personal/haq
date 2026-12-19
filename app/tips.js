@@ -72,7 +72,7 @@ function place() {
   card.style.setProperty("--ax", Math.max(16, Math.min(cw - 16, r.left + r.width / 2 - parseFloat(card.style.left))) + "px");
 }
 function show(force) {
-  if (off() || ring || document.querySelector("dialog[open]") || document.activeElement?.matches?.("input,textarea,select")) return;
+  if (off() || ring || document.documentElement.classList.contains("nx-splash") || document.querySelector("dialog[open]") || document.activeElement?.matches?.("input,textarea,select")) return;
   const tg = target(); if (!tg) return;
   const id = tg.text; if (seen.has(id) && !force) return; seen.add(id);
   if (tg.el.getBoundingClientRect().bottom < 60 || tg.el.getBoundingClientRect().top > innerHeight - 80) tg.el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
