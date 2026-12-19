@@ -33,19 +33,19 @@ async function run(file, mode, geo) {
   } finally { await browser.close(); server.close(); }
 }
 
-test("fake camera, two people, no location: counted, day or night from the time zone, both in the message and the note", async () => {
+test("fake camera, two people, no location: counted, time of day from the clock, both in the message and the note", async () => {
   const r = await run("two-people.y4m", "back", false);
   assert.match(r.people, /People in view: 2 \(most at once: 2\)/);
-  assert.match(r.sky, /^(Day|Night|Dusk).*Estimated from the phone's time zone/);
-  assert.match(r.msg, /Location not found yet\. (Day|Twilight|Night)\./); assert.match(r.msg, /People nearby: 2/); assert.match(r.msg, /Recording kept on phone/);
-  assert.match(r.note, /People seen by the camera: at most 2 at once/); assert.match(r.note, /Sky: (day|twilight|night) \(.*estimated from the phone's time zone\)/);
+  assert.match(r.sky, /^(Morning|Afternoon|Evening|Night), \d\d:\d\d\.$/, "clock only: no sun claim without a location");
+  assert.match(r.msg, /Location not found yet\. (Morning|Afternoon|Evening|Night) \d\d:\d\d\./); assert.match(r.msg, /People nearby: 2/); assert.match(r.msg, /Recording kept on phone/);
+  assert.match(r.note, /People seen by the camera: at most 2 at once/); assert.match(r.note, /Time of day: (morning|afternoon|evening|night) \(phone clock\)/); assert.match(r.note, /Sky: not known \(no location yet\)/);
   assert.deepEqual(r.errors, []);
 });
 
 test("fake camera, front: the person holding the phone is not counted", async () => {
   const r = await run("two-people.y4m", "front", true);
   assert.match(r.people, /People behind you: 1 /); assert.match(r.msg, /People nearby: 1/);
-  assert.match(r.note, /Sky: (day|twilight|night) \(sun \d+ degrees/); assert.doesNotMatch(r.note, /time zone/);
+  assert.match(r.note, /Sky: (day|twilight|night) \(sun \d+ degrees/); assert.match(r.sky, /^(Dawn|Morning|Afternoon|Evening|Dusk|Night), \d\d:\d\d\. ?(Sun is (up|down)\.)?$/);
 });
 
 test("fake camera, dark: lifted and counted, or said plainly that it is too dark", async () => {

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Fixed: Intelligent SOS showed no day or night until the phone found its location. It now gives an estimate from the phone's time zone, marked as an estimate, until the location is found.
+- Intelligent SOS: the time of day is now exact: dawn, morning, afternoon, evening, dusk or night, with the time, from the phone clock. With a location, it also says whether the sun is up or down, and tells dawn from dusk by the sun. Before, it showed nothing until the location was found, and only day, twilight or night.
 - Fixed: while the location was not found yet, the SOS message left out the people the camera counted, day or night, what is happening and that a recording was kept. They are now in the message either way.
 
 ## Unreleased

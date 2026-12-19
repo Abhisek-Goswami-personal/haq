@@ -12,7 +12,7 @@ export const KINDS = ["car", "bike", "auto", "bus", "train", "truck"]; // told b
 export const compass = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 export const hhmm = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 
-// fix = { use (accident|fire|followed|hurt|other), phase (day|twilight|night), lat, lon, acc (m), time ("21:42"), kmh, heading (deg), state, guess ("ACCIDENT"|"FALL"|null), floors (whole floors up/down since start|null), battery (0..1|null) }
+// fix = { use (accident|fire|followed|hurt|other), phase (day|twilight|night), tod (dawn|morning|afternoon|evening|dusk|night), clock ("21:42"), lat, lon, acc (m), time ("21:42"), kmh, heading (deg), state, guess ("ACCIDENT"|"FALL"|null), floors (whole floors up/down since start|null), battery (0..1|null) }
 // Styles (same facts, different words) so people can compare how a message lands:
 //   a = "SOS. Need help." (urgent)    b = facts first, "not confirmed", one plain ask (neutral)    c = calm "please check on me"
 export const STYLES = { a: "SOS. Need help.", b: "Haq alert from this phone. Please call now.", c: "Please check on me. SOS pressed." };
@@ -26,7 +26,8 @@ export function headline(fix, style = "a") {
     if (fix.floor) parts.push(`Floor typed: ${String(fix.floor).replace(/[^A-Za-z0-9 ]/g, "").slice(0, 6)}.`);
   } else parts.push("Location not found yet.");
   const tag = useTag(fix?.use); if (tag) parts.push(tag);                     // the person's own tap, in their words
-  if (fix?.phase) parts.push(`${fix.phase[0].toUpperCase()}${fix.phase.slice(1)}.`); // from the sun: Day, Twilight or Night
+  const when = fix?.tod || fix?.phase, placed = fix && Number.isFinite(fix.lat) && Number.isFinite(fix.lon);
+  if (when) parts.push(`${when[0].toUpperCase()}${when.slice(1)}${!placed && fix.clock ? " " + fix.clock : ""}.`); // phone clock, dawn or dusk from the sun: "Afternoon." (with no location, the time too)
   if (fix?.note) parts.push(`${String(fix.note).replace(/[^A-Za-z0-9 ]/g, "").slice(0, 24)}.`); // a fact, not a guess: "No check in"
   if (fix?.rec) parts.push("Recording kept on phone."); // a fact: the person recorded; kept before guesses when space runs out
   // Phone guesses: at most 2.

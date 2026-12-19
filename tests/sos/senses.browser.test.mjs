@@ -41,7 +41,7 @@ test("camera and sound: allow, record, save, clear; quiet use case; nothing leav
     await page.waitForFunction(() => !document.getElementById("senseLive").hidden, null, { timeout: 8000 }); // Followed turns camera and sound on
     assert.equal(await page.locator("#recStop").isHidden(), true, "but recording needs its own tap");
     await page.waitForFunction(() => /Typed: followed\./.test(document.getElementById("preview").textContent));
-    assert.match(await page.locator("#preview").innerText(), /Typed: followed\. (Day|Twilight|Night)\./);
+    assert.match(await page.locator("#preview").innerText(), /Typed: followed\. (Dawn|Morning|Afternoon|Evening|Dusk|Night)\./);
     await page.locator('[data-use="followed"]').click();
     assert.equal(await page.locator("#loud").isVisible(), true, "tap again to undo");
 

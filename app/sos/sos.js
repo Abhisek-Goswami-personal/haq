@@ -10,7 +10,7 @@ import { decide, sent, stateOf, metres } from "./lib/decide.js";
 import { buildMessage, hhmm } from "./lib/message.js";
 import { currentGuess, openAlert, stepAlert, secondsLeft, answerOk, floorChange, FLOOR } from "./lib/situation.js";
 import { walking } from "./lib/science.js";
-import { sunElevation, dayPhase, zonePlace } from "./lib/sun.js";
+import { sunElevation, dayPhase, timeOfDay } from "./lib/sun.js";
 import { isQuiet, suggestRecord } from "./lib/usecase.js";
 import { initSenses } from "./senses.js";
 import { newLink, seal, due as liveDue } from "./lib/live.js";
@@ -263,7 +263,7 @@ function loop() {
 // ---------- screen ----------
 function message() {
   const f = S.fix, g = currentGuess(S.guess, S.guessAt, performance.now() / 1000);
-  return buildMessage({ lat: f?.lat, lon: f?.lon, acc: f?.acc, time: f?.time, kmh: f ? f.speed * 3.6 : null, heading: f?.heading, state: S.state, kind: S.kind, use: S.use, phase: S.phase, guess: g && g.label, guessAge: g && g.ageS, floors: f ? floorChange(S.base, f.alt, f.altAcc) : null, people: senses?.peopleMost(), rec: senses?.recCount() > 0, live: S.live?.url, floor: $("floor").value.trim(), note: S.note, battery: isAndroid ? S.battery : null }, lang, $("style").value);
+  return buildMessage({ lat: f?.lat, lon: f?.lon, acc: f?.acc, time: f?.time, kmh: f ? f.speed * 3.6 : null, heading: f?.heading, state: S.state, kind: S.kind, use: S.use, phase: S.phase, tod: S.tod, clock: S.clock, guess: g && g.label, guessAge: g && g.ageS, floors: f ? floorChange(S.base, f.alt, f.altAcc) : null, people: senses?.peopleMost(), rec: senses?.recCount() > 0, live: S.live?.url, floor: $("floor").value.trim(), note: S.note, battery: isAndroid ? S.battery : null }, lang, $("style").value);
 }
 function sendHref(msg) {
   const to = (store.get("haq-sos-contacts") || "").split(/[,;\s]+/).filter(Boolean).join(",");
@@ -288,9 +288,10 @@ function render() {
     $("liveLine").textContent = !L ? t(lang, "live.hint") : L.fail > 1 ? t(lang, "live.wait") : ago == null ? t(lang, "live.starting") : t(lang, "live.on", { s: ago }); }
   document.querySelector("#sos .sos-sub").textContent = t(lang, "hold");
   if (!S.on) return;
-  const spot = S.fix || zonePlace(here()); S.skyZone = !S.fix && !!spot; // no location yet: estimate from the phone's time zone
-  if (spot) { S.elev = sunElevation(spot.lat, spot.lon, new Date()); S.phase = dayPhase(S.elev); } else { S.elev = null; S.phase = null; }
-  $("sky").hidden = !S.phase; if (S.phase) $("sky").textContent = t(lang, `sky.${S.phase}`) + (S.skyZone ? " " + t(lang, "sky.zone") : "");
+  const now = new Date(), p2 = (n) => String(n).padStart(2, "0"); S.clock = `${p2(now.getHours())}:${p2(now.getMinutes())}`; // the phone clock: exact
+  if (S.fix) { S.elev = sunElevation(S.fix.lat, S.fix.lon, now); S.phase = dayPhase(S.elev); S.rising = sunElevation(S.fix.lat, S.fix.lon, new Date(+now + 600000)) > S.elev; } else { S.elev = null; S.phase = null; S.rising = null; } // the sun only from a real location
+  S.tod = timeOfDay(now, S.elev, S.rising);
+  $("sky").hidden = false; $("sky").textContent = `${t(lang, `tod.${S.tod}`)}, ${S.clock}.${S.phase === "day" ? " " + t(lang, "sun.up") : S.phase === "night" ? " " + t(lang, "sun.down") : ""}`;
   for (const b of document.querySelectorAll("[data-use]")) b.setAttribute("aria-pressed", String(S.use === b.dataset.use));
   $("usenote").hidden = !S.use || !(isQuiet(S.use) || suggestRecord(S.use));
   $("usenote").textContent = [isQuiet(S.use) ? t(lang, "use.quiet") : "", suggestRecord(S.use) ? t(lang, "use.rec") : ""].filter(Boolean).join(" ");
@@ -391,4 +392,4 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then
 paint();
 
 // Camera, sound and evidence: opt in, on this phone only (senses.js).
-const senses = initSenses({ $, t, lang: () => lang, ctx: () => ({ fix: S.fix, use: S.use, guess: currentGuess(S.guess, S.guessAt, performance.now() / 1000), phase: S.phase, elev: S.elev, skyZone: S.skyZone }) });
+const senses = initSenses({ $, t, lang: () => lang, ctx: () => ({ fix: S.fix, use: S.use, guess: currentGuess(S.guess, S.guessAt, performance.now() / 1000), phase: S.phase, elev: S.elev, tod: S.tod }) });
