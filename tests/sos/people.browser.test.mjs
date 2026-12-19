@@ -23,7 +23,7 @@ async function run(file, mode, geo) {
     await page.locator("#senses summary").click(); await page.locator("#senseMode").selectOption(mode); await page.locator("#senseAllow").click();
     await page.waitForFunction(() => /most at once|Too dark|cannot count/.test(document.getElementById("sensePeople").textContent), null, { timeout: 60000 });
     await page.waitForTimeout(3500); // a few more looks
-    const people = await page.locator("#sensePeople").textContent(), sky = await page.locator("#sky").evaluate((e) => (e.hidden ? "" : e.textContent));
+    const people = await page.locator("#sensePeople").textContent(), sky = await page.locator("#sky").evaluate((e) => (e.offsetHeight ? e.textContent : "")); // must be on screen, not only in the page
     await page.locator("#recStart").click(); await page.waitForTimeout(2200); await page.locator("#recStop").click();
     await page.waitForFunction(() => /Fingerprint/.test(document.getElementById("recInfo").textContent), null, { timeout: 15000 });
     const [dn] = await Promise.all([page.waitForEvent("download"), page.locator("#saveNote").click()]);

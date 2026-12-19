@@ -110,7 +110,7 @@ body.on:has(#callc:not([hidden])) { padding-bottom: calc(166px + env(safe-area-i
 #log { color: #be123c; }
 [data-theme="dark"] #log { color: var(--bad); }
 #loc { color: var(--ink); font-weight: 600; }
-#sky, #senseLight, #senseSound { display: none !important; }
+#senseLight, #senseSound { display: none !important; } /* the time of day (#sky) stays on screen: it goes in the message too */
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #kinds { display: flex; flex-direction: column; gap: 10px; }
 /* minmax(0, …): a long word in any language wraps inside its button, never widens the page */

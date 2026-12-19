@@ -171,15 +171,7 @@ h2{display:flex;align-items:center;gap:10px}
 a{color:var(--accent)}.btn:hover{border-color:var(--pink)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.topbar .brand{margin:0}.signout{min-height:36px;padding:4px 14px;text-decoration:none;font-size:.9rem}
 .copy{margin-top:.5rem}
-/* Welcome to Haq Labs: the logo and two gears, about three seconds, never blocks a tap, gone by itself */
-.welcome{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);color:var(--accent);pointer-events:none;animation:wout .6s 2.4s forwards}
-.wbox{text-align:center;padding:24px;animation:win .6s both}.wmark{display:block;margin:0 auto;border-radius:30px;animation:wpop .8s .1s both}
-.gears{display:block;margin:10px auto 0;color:var(--pink)}.gears g{transform-box:fill-box;transform-origin:center}.g1{animation:spin 6s linear infinite}.g2{animation:spin 4.4s linear infinite reverse}
-.wtitle{font-size:1.6rem;font-weight:800;margin:.4rem 0 0;color:var(--ink)}.wsub{color:var(--mute);margin:.3rem 0 0;max-width:34ch}
-.wskip{position:absolute;right:16px;bottom:max(16px,env(safe-area-inset-bottom));pointer-events:auto}
-@keyframes win{from{opacity:0;transform:translateY(12px)}}@keyframes wpop{from{transform:scale(.6);opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes wout{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.welcome{animation:wout .3s 1.6s forwards}.g1,.g2,.wbox,.wmark{animation:none}}
-@media print{.welcome,.topbar{display:none!important}}
+@media print{.topbar{display:none!important}}
 
 /* Haq's bottom bar with four tabs instead of six */
 @media (max-width:720px){.appnav.tabsnav{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -285,7 +277,6 @@ pre,code,.kv dd{overflow-wrap:anywhere}
 .devtile b{padding:0 16px}
 .devtile .dtick{top:6px;right:6px;width:20px;height:20px}
 /* 14 Dec team review: a bigger tap area for Skip, and Previous / Next / Surprise me on one line at 390 px */
-.wskip{min-height:44px;min-width:44px;padding:10px 14px}
 #kprev,#knext,#kmix{padding-left:14px;padding-right:14px;white-space:nowrap}
 #kprev,#knext,#kmix{flex:1 1 auto}
 

@@ -74,7 +74,7 @@ test("real case on a phone: one score everywhere, apps carried over, the letter 
   const server = await serve(), origin = "http://127.0.0.1:" + server.address().port, b = await chromium.launch();
   try {
     const { page, errs } = await start(b, { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36" });
-    await page.goto(origin + "/phone/phone.html"); if (await page.locator("#welcomeskip").isVisible()) await page.locator("#welcomeskip").click();
+    await page.goto(origin + "/phone/phone.html");
     await page.locator("#country").selectOption("IN"); await page.waitForTimeout(400);
     assert.equal(await page.locator("#appscheck fieldset:not([hidden]) .opts").evaluate((e) => e.getBoundingClientRect().bottom < innerHeight - 70), true, "the first question's answers are on screen without scrolling");
     const n = await page.locator("#appscheck fieldset").count(); await quick(page, ["many", "one", "unsure", "none", "many"].slice(0, n));
@@ -98,7 +98,7 @@ test("bug hunt of 16 Dec: one score in the bundle too, same-answer tap, apps fol
   const server = await serve(), origin = "http://127.0.0.1:" + server.address().port, b = await chromium.launch();
   try {
     const { page, errs } = await start(b, { viewport: { width: 1366, height: 768 }, userAgent: WIN });
-    await page.goto(origin + "/phone/phone.html"); if (await page.locator("#welcomeskip").isVisible()) await page.locator("#welcomeskip").click();
+    await page.goto(origin + "/phone/phone.html");
     await page.locator("#country").selectOption("US"); assert.equal(await page.locator("#t-lend").isVisible(), false, "the RBI loan check is not offered outside India");
     await page.locator("#country").selectOption("IN"); assert.equal(await page.locator("#t-lend").isVisible(), true);
     const n = await page.locator("#appscheck fieldset").count(); await quick(page, Array(n).fill("many"));

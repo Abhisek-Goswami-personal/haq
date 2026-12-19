@@ -118,17 +118,15 @@ test("one tap: a single button builds the report with rules, sensors, a log and 
   } finally { await b.close(); s.close(); }
 });
 
-test("header, sign out, copyright and the welcome screen", async (t) => {
+test("header, sign out and copyright; no lab intro screen", async (t) => {
   if (!chromium) return t.skip("no playwright");
   const s = await serve(), origin = `http://127.0.0.1:${s.address().port}`, b = await chromium.launch();
   try {
     const page = await opened(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage()); const errs = []; page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); }); page.on("pageerror", (e) => errs.push(e.message));
     await page.goto(origin + "/phone/phone.html");
-    assert.equal(await page.locator("#welcome").count(), 1); assert.match(await page.locator("#welcome").innerText(), /Know your data/);
-    await page.locator("#country").selectOption("IN"); // the welcome screen never blocks a tap
+    assert.equal(await page.locator("#welcome").count(), 0, "no lab intro: Haq's own opener is on Home");
+    await page.locator("#country").selectOption("IN");
     assert.equal(await page.locator("#signout").count(), 0); assert.match(await page.locator(".copy").innerText(), /© 2026 Abhisek Goswami\. All rights reserved/);
-    await page.locator("#welcome").waitFor({ state: "detached", timeout: 6000 });
-    await page.reload(); await page.locator("#welcomeskip").click(); assert.equal(await page.locator("#welcome").count(), 0);
     assert.deepEqual(errs, []);
   } finally { await b.close(); s.close(); }
 });

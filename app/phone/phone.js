@@ -1416,5 +1416,3 @@ async function renderLive() {
 }
 
 // Welcome screen: shown when the page opens (nothing is stored to remember it); it removes itself, and Skip closes it at once.
-(() => { const w = document.getElementById("welcome"); if (!w) return; const close = () => w.remove();
-  document.getElementById("welcomeskip")?.addEventListener("click", close); w.addEventListener("animationend", (e) => { if (e.animationName === "wout") close(); }); })();
