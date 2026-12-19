@@ -4,13 +4,13 @@
 
 - Fixed: opening Intelligent SOS or Know your data no longer wipes the offline copy of the rest of Haq (and a Haq update no longer wipes SOS's copy). Before, after opening Home, SOS and Know your data once, Report, Scam and SOS showed the browser's "no internet" page when offline.
 - Fixed: Intelligent SOS now opens with no signal after any first visit to Haq, not only after SOS itself was opened once online. Before, it showed Home instead.
-- Security tests: the attack test now covers the Intelligent SOS, live location and Know your data pages; it fails if a listed page is missing, if a page opens another site (pop-ups included), or if the translation case sent nothing to test. It no longer presses buttons that open an official site.
+- Security tests: the attack test now also covers the Intelligent SOS, live location and Know your data pages, and fails if a listed page is missing.
 
 ## 1.3.0: A new look, Intelligent SOS and Know your data (2026-12-20)
 
 ### New
 - **A new look.** One home page. Report, Scam, Schemes, Compliance, Community, Know your data and Intelligent SOS open inside it, each with Use it, How it works and Questions. Search sits at the top of every page. In 12 languages, light and dark.
-- **Intelligent SOS (patent pending).** Hold the SOS button to get help: a ready message, your live location if you choose to share it, the emergency number where you are, and a Zero FIR draft you can save.
+- **Intelligent SOS (patent pending).** Hold the SOS button to get help: a ready message, your live location if you choose to share it, the emergency number where you are, and a Zero FIR draft you can save. The number you save follows your country: a local number gets your country's dialling code.
 - **Know your data.** Answer a few questions from your own device's Settings and see a score, what to fix first, and a ready letter asking a company what it holds about you. In all 12 languages.
 - **Check a Zero FIR from SOS.** In Report, add the PDF you saved from SOS. Haq reads it on your device, and you confirm the laws and print the FIR form.
 - **A bottom bar that follows you.** On Home it has Home, Settings and About Haq; the menu at the top opens every feature. Inside a feature it shows that feature's steps.

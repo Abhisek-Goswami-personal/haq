@@ -2,7 +2,7 @@
 // It reuses Haq's own language bar, dark mode and translation (../i18n.js). It sends nothing anywhere,
 // except the optional translation server the person chooses. The real features are still the real pages.
 import { icon, hydrateIcons } from "../icons.js";
-import { currentLang, refreshPage, canMachine } from "../i18n.js";
+import { currentLang, refreshPage, canMachine, mt, SERVER_OK } from "../i18n.js";
 import "../tips.js";
 import { FAQ } from "./faq-data.js";
 import { here, callFor } from "../sos/lib/help.js";
@@ -333,8 +333,9 @@ const sheet = {
 $("#dk-settings").addEventListener("click", sheet.settings);
 $("#s-save").addEventListener("click", () => {
   const v = $("#s-server").value.trim();
-  if (!/^(https:\/\/[^\s]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/[^\s]*)?)$/i.test(v)) { $("#s-msg").textContent = "Enter a server address starting with https://"; return; }
-  store.set("lt.server", v); store.set("lt.key", $("#s-key").value.trim()); $("#s-msg").textContent = "Saved on this device."; $("#s-go").hidden = !canMachine(currentLang());
+  if (!v) { try { localStorage.removeItem("haq.lt.server"); localStorage.removeItem("haq.lt.key"); } catch { /* ignore */ } $("#s-key").value = ""; $("#s-msg").textContent = mt("Removed from this device."); $("#s-go").hidden = true; return; }
+  if (!SERVER_OK.test(v)) { $("#s-msg").textContent = mt("Enter a server address starting with https://"); return; }
+  store.set("lt.server", v); store.set("lt.key", $("#s-key").value.trim()); $("#s-msg").textContent = mt("Saved on this device."); $("#s-go").hidden = !canMachine(currentLang());
 });
 $("#s-go").addEventListener("click", () => { $("#sheet-settings").close(); document.getElementById("mt-go")?.click(); });
 $("#sc-go").addEventListener("click", async () => {
