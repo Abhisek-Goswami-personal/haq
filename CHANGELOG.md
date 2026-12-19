@@ -4,7 +4,7 @@
 
 - Fixed: opening Intelligent SOS or Know your data no longer wipes the offline copy of the rest of Haq (and a Haq update no longer wipes SOS's copy). Before, after opening Home, SOS and Know your data once, Report, Scam and SOS showed the browser's "no internet" page when offline.
 - Fixed: Intelligent SOS now opens with no signal after any first visit to Haq, not only after SOS itself was opened once online. Before, it showed Home instead.
-- Security tests: the attack test now covers the Intelligent SOS, live location and Know your data pages, and fails if a listed page is missing instead of skipping it.
+- Security tests: the attack test now covers the Intelligent SOS, live location and Know your data pages; it fails if a listed page is missing, if a page opens another site (pop-ups included), or if the translation case sent nothing to test. It no longer presses buttons that open an official site.
 
 ## 1.3.0: A new look, Intelligent SOS and Know your data (2026-12-20)
 
