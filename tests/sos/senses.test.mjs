@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sunElevation, dayPhase } from "../../app/sos/lib/sun.js";
+import { sunElevation, dayPhase, zonePlace } from "../../app/sos/lib/sun.js";
 import { brightness, lightLevel, lightClue, shadowStep } from "../../app/sos/lib/light.js";
 import { levelDb, toneShare, frameOn, alarmHeard } from "../../app/sos/lib/sound.js";
 import { USES, USE_KEYS, isQuiet, suggestRecord, useTag } from "../../app/sos/lib/usecase.js";
@@ -65,4 +65,14 @@ test("low light: the picture is lifted before counting people, bright pictures a
   const { gainFor, lift } = await import("../../app/sos/lib/light.js");
   assert.equal(gainFor(133), 1); assert.equal(gainFor(70), 1); assert.equal(gainFor(22), 5); assert.equal(gainFor(2), 8); assert.equal(gainFor(NaN), 1);
   assert.deepEqual([...lift(new Uint8ClampedArray([10, 20, 60, 255]), 5)], [50, 100, 255, 255], "colours lifted and capped, alpha untouched");
+});
+
+test("no location yet: day or night from the phone's time zone; the message keeps people and the sky", async () => {
+  const { buildMessage } = await import("../../app/sos/lib/message.js");
+  const india = zonePlace("IN", new Date("2026-12-19T16:30:00Z")); // 22:00 in India
+  assert.equal(dayPhase(sunElevation(india.lat, india.lon, new Date("2026-12-19T16:30:00Z"))), "night");
+  assert.equal(dayPhase(sunElevation(india.lat, india.lon, new Date("2026-12-19T06:30:00Z"))), "day"); // 12:00 in India
+  assert.equal(zonePlace("ZZ"), null, "unknown country: no guess");
+  const m = buildMessage({ lat: undefined, lon: undefined, phase: "night", people: 2, state: "still" }, "en", "b");
+  assert.match(m, /Location not found yet\. Night\./); assert.match(m, /People nearby: 2/); assert.doesNotMatch(m, /Map:/);
 });

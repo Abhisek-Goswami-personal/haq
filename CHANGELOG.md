@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Fixed: Intelligent SOS showed no day or night until the phone found its location. It now gives an estimate from the phone's time zone, marked as an estimate, until the location is found.
+- Fixed: while the location was not found yet, the SOS message left out the people the camera counted, day or night, what is happening and that a recording was kept. They are now in the message either way.
+
+## Unreleased
+
 - Fixed: opening Intelligent SOS or Know your data no longer wipes the offline copy of the rest of Haq (and a Haq update no longer wipes SOS's copy). Before, after opening Home, SOS and Know your data once, Report, Scam and SOS showed the browser's "no internet" page when offline.
 - Fixed: Intelligent SOS now opens with no signal after any first visit to Haq, not only after SOS itself was opened once online. Before, it showed Home instead.
 - Home: SOS and Data breach are now two small red buttons that glow, under search, with Haq icons and their names in every language. On Home they replace the small SOS and clock icons in the top bar, so each has one button; inside a feature the top bar keeps them.

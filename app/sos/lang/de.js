@@ -45,7 +45,7 @@ export default {
     "country.label": "Land für die Notrufnummern", "country.auto": "Automatisch: wo dieses Telefon ist",
     "use.quiet": "Leise: Diese App macht keinen Ton. Der stille Modus dunkelt den Bildschirm ab.",
     "use.rec": "Kamera und Ton gehen unten an. Die Aufnahme startet erst, wenn du auf Aufnahme starten tippst.",
-    "sky.day": "Hier ist Tag (die Sonne ist oben).", "sky.twilight": "Hier ist Dämmerung.", "sky.night": "Hier ist Nacht (die Sonne ist unten).",
+    "sky.day": "Hier ist Tag (die Sonne ist oben).", "sky.twilight": "Hier ist Dämmerung.", "sky.night": "Hier ist Nacht (die Sonne ist unten).", "sky.zone": "Geschätzt aus der Zeitzone des Telefons, bis der Standort gefunden ist.",
     "senses.title": "Kamera, Ton und Beweise (optional)",
     "senses.law": "Nimm nur zu deiner eigenen Sicherheit auf. Die Aufnahme bleibt auf diesem Telefon, bis du sie speicherst. Nimm keine Menschen an privaten Orten auf. Information, keine Rechtsberatung.",
     "senses.mode": "Aufnehmen mit", "senses.back": "Rückkamera und Ton", "senses.front": "Frontkamera und Ton", "senses.sound": "Nur Ton",
