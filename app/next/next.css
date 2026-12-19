@@ -49,7 +49,6 @@ h1,h2,h3{line-height:1.2;margin:0}
 .nx-emerg b{white-space:nowrap}.em-sub{font-size:.75rem;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .em-sos .i{animation:ring 2.4s infinite}
 @keyframes ring{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-@media(max-width:420px){.em-sub{display:none}}
 
 /* Drawer */
 .nx-scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);opacity:0;transition:opacity .25s}.nx-scrim.open{opacity:1}
@@ -268,7 +267,6 @@ main{padding-top:16px}
 .nx-emerg a{min-height:46px;padding:10px 14px}.nx-emerg{gap:10px}
 .sec-h{margin:28px 0 12px}.seg{margin:16px 0}.faq-list{display:grid;gap:10px}.call-row{margin:14px 0 0}
 .nx-top{gap:8px}.nx-top .brand{min-width:0}
-@media(max-width:420px){.nx-emerg .em-sub{display:none}}
 .nx-dock{background:rgba(250,250,252,.86)}.nx-top{background:rgba(250,250,252,.8)}
 [data-theme="dark"] .nx-dock{background:rgba(34,34,38,.88)}[data-theme="dark"] .nx-top{background:rgba(34,34,38,.82)}
 
@@ -318,7 +316,15 @@ body:has(.tool-head) .nx-emerg{display:none}
 .langbar summary,.theme-toggle{min-height:40px;min-width:40px}
 body.tool-mode .tool-head,body.tool-mode .tool-seg{margin-inline:max(16px,4vw,calc((100vw - 1000px)/2))}
 .hero-hook{display:none}.nx-hero .hero-logo{width:72px;height:72px}
-.nx-emerg .em-sos{display:none}
+/* Emergency row on Home: SOS and Data breach as small red capsules that glow (19 Dec).
+   On Home they replace the top-bar SOS and clock, so each job has one button; inside a feature the top bar keeps them. */
+.nx-emerg a{flex:1;justify-content:center;min-height:48px;padding:0 14px;border-radius:999px;font-size:.95rem;font-weight:600}
+.nx-emerg .em-sos,.nx-emerg .em-breach{background:linear-gradient(180deg,#ff4a55,#c4161c);color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;animation:em-glow 2.4s ease-in-out infinite}
+.nx-emerg .em-breach{animation-delay:1.2s}.nx-emerg a .i{width:20px;height:20px}
+@keyframes em-glow{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.35),0 6px 16px -8px rgba(196,22,28,.6)}50%{box-shadow:0 0 0 6px rgba(255,59,48,0),0 6px 22px -6px rgba(255,59,48,.75)}}
+@media(prefers-reduced-motion:reduce){.nx-emerg a{animation:none}}
+@media(max-width:699px){.nx-emerg .em-sub{display:none}}
+body:not(.tool-mode):not(:has(.tool-head)) .nx-top .nx-sosbtn,body:not(.tool-mode):not(:has(.tool-head)) .nx-top .nx-brk{display:none}
 @media(max-width:699px){
   body.tool-mode .tool-head{margin-top:8px}
   body.tool-mode .tool-head h1{font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
