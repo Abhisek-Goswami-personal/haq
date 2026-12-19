@@ -1,0 +1,1 @@
+two-people.y4m and two-people-dark.y4m: one frame, 320x240, made from the "astronaut" sample picture shipped with scikit-image (a NASA photo, public domain), placed twice side by side. Used as a fake camera in people.browser.test.mjs.

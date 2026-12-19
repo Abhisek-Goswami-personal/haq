@@ -45,7 +45,7 @@ export default {
     "country.label": "País para los números de ayuda", "country.auto": "Automático: donde está este teléfono",
     "use.quiet": "Silencio: esta app no hace ningún sonido. El modo silencioso atenúa la pantalla.",
     "use.rec": "La cámara y el sonido se activan abajo. La grabación empieza solo cuando pulsas Empezar a grabar.",
-    "sky.day": "Aquí es de día (hay sol).", "sky.twilight": "Aquí está amaneciendo o anocheciendo.", "sky.night": "Aquí es de noche (no hay sol).",
+    "sky.day": "Aquí es de día (hay sol).", "sky.twilight": "Aquí está amaneciendo o anocheciendo.", "sky.night": "Aquí es de noche (no hay sol).", "tod.dawn": "Amanecer", "tod.morning": "Mañana", "tod.afternoon": "Tarde", "tod.evening": "Final de la tarde", "tod.dusk": "Anochecer", "tod.night": "Noche", "sun.up": "El sol está arriba.", "sun.down": "El sol se ha puesto.",
     "senses.title": "Cámara, sonido y pruebas (opcional)",
     "senses.law": "Graba solo por tu propia seguridad. Se queda en este teléfono hasta que lo guardes. No grabes a personas en lugares privados. Es información, no asesoramiento legal.",
     "senses.mode": "Grabar con", "senses.back": "Cámara trasera y sonido", "senses.front": "Cámara frontal y sonido", "senses.sound": "Solo sonido",

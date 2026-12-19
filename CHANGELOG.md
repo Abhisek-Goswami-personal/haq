@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Intelligent SOS: the time of day is now exact: dawn, morning, afternoon, evening, dusk or night, with the time, from the phone clock. With a location, it also says whether the sun is up or down, and tells dawn from dusk by the sun. Before, it showed nothing until the location was found, and only day, twilight or night.
+- Fixed: while the location was not found yet, the SOS message left out the people the camera counted, the time of day, what is happening and that a recording was kept. They are now in the message either way.
+- Report, after SOS: warmer wording for the woman-officer choice on the Zero FIR form, and the 112 India box is now "Good to know: the free 112 India app". In all 12 languages.
+
 ## 1.3.0: A new look, Intelligent SOS and Know your data (2026-12-20)
 
 ### New

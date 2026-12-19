@@ -45,7 +45,7 @@ export default {
     "country.label": "Pays pour les numéros d'aide", "country.auto": "Automatique : là où se trouve ce téléphone",
     "use.quiet": "Silence : cette application n'émet aucun son. Le mode silencieux assombrit l'écran.",
     "use.rec": "La caméra et le son s'activent ci-dessous. L'enregistrement ne démarre que lorsque vous touchez Démarrer l'enregistrement.",
-    "sky.day": "Il fait jour ici (le soleil est levé).", "sky.twilight": "C'est l'aube ou le crépuscule ici.", "sky.night": "Il fait nuit ici (le soleil est couché).",
+    "sky.day": "Il fait jour ici (le soleil est levé).", "sky.twilight": "C'est l'aube ou le crépuscule ici.", "sky.night": "Il fait nuit ici (le soleil est couché).", "tod.dawn": "Aube", "tod.morning": "Matin", "tod.afternoon": "Après-midi", "tod.evening": "Soir", "tod.dusk": "Crépuscule", "tod.night": "Nuit", "sun.up": "Le soleil est levé.", "sun.down": "Le soleil est couché.",
     "senses.title": "Caméra, son et preuves (facultatif)",
     "senses.law": "Enregistrez uniquement pour votre propre sécurité. Cela reste sur ce téléphone jusqu'à ce que vous l'enregistriez. Ne filmez pas des personnes dans des lieux privés. Information, pas un conseil juridique.",
     "senses.mode": "Enregistrer avec", "senses.back": "Caméra arrière et son", "senses.front": "Caméra avant et son", "senses.sound": "Son uniquement",

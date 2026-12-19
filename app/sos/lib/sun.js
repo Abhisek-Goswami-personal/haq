@@ -20,3 +20,13 @@ export function dayPhase(elev) {
   if (!Number.isFinite(elev)) return null;
   return elev >= 0 ? "day" : elev >= -6 ? "twilight" : "night";
 }
+
+
+// Time of day for the person and the message. The phone clock is exact; the sun (only with a real location) adds
+// whether it is up and tells dawn from dusk. No location: the clock alone, never a guess about the sky.
+// Clock: morning 05:00-11:59, afternoon 12:00-16:59, evening 17:00-20:59, night 21:00-04:59.
+export function timeOfDay(date, elev, rising) {
+  if (Number.isFinite(elev) && elev < 0 && elev >= -6) return rising ? "dawn" : "dusk"; // sun just below the horizon
+  const h = date.getHours();
+  return h >= 5 && h < 12 ? "morning" : h >= 12 && h < 17 ? "afternoon" : h >= 17 && h < 21 ? "evening" : "night";
+}
