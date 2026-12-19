@@ -39,7 +39,7 @@ test("page requests flags anything from another site", () => {
 test("calendar file has CRLF lines, a date-only start 7 days out and a monthly repeat", () => {
   const ics = makeIcs({ title: "Haq, report; now", description: "line1\nline2", now: new Date("2026-12-12T09:00:00Z") });
   assert.match(ics, /^BEGIN:VCALENDAR\r\n/); assert.match(ics, /END:VCALENDAR\r\n$/); assert.match(ics, /DTSTART;VALUE=DATE:20261219/); assert.match(ics, /RRULE:FREQ=MONTHLY/);
-  assert.match(ics, /SUMMARY:Haq\\, report\; now/); assert.match(ics, /DESCRIPTION:line1\\nline2/); assert.ok(!/[^\r]\n/.test(ics));
+  assert.match(ics, /SUMMARY:Haq\\, report\\; now/); assert.match(ics, /DESCRIPTION:line1\\nline2/); assert.ok(!/[^\r]\n/.test(ics));
 });
 test("company map: suffix match, bare IP, report-supplied owner, unknown", () => {
   assert.equal(companyFor("stats.g.doubleclick.net").name, "Google"); assert.equal(companyFor("203.0.113.5").confidence, "none");
