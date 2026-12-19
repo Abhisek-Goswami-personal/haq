@@ -940,6 +940,7 @@ export default {
   "Data breach": "Fuite de données",
   "India": "Inde",
   "India, EU, UK, US": "Inde, UE, Royaume-Uni, États-Unis",
+  "Any country": "Tout pays",
   "Open to everyone": "Ouvert à tous",
   "Tap anywhere to open Haq": "Touchez n’importe où pour ouvrir Haq",
   "Skip": "Passer",

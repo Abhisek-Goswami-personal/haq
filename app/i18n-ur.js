@@ -834,6 +834,7 @@ export default {
   "Data breach": "ڈیٹا لیک",
   "India": "بھارت",
   "India, EU, UK, US": "بھارت، EU، برطانیہ، امریکہ",
+  "Any country": "کوئی بھی ملک",
   "Open to everyone": "سب کے لیے کھلا",
   "Tap anywhere to open Haq": "Haq کھولنے کے لیے کہیں بھی ٹیپ کریں",
   "Skip": "چھوڑیں",

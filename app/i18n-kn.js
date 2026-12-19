@@ -832,6 +832,7 @@ export default {
   "Data breach": "ಡೇಟಾ ಸೋರಿಕೆ",
   "India": "ಭಾರತ",
   "India, EU, UK, US": "ಭಾರತ, EU, ಬ್ರಿಟನ್, ಅಮೆರಿಕ",
+  "Any country": "ಯಾವುದೇ ದೇಶ",
   "Open to everyone": "ಎಲ್ಲರಿಗೂ ಮುಕ್ತ",
   "Tap anywhere to open Haq": "Haq ತೆರೆಯಲು ಎಲ್ಲಿಯಾದರೂ ಟ್ಯಾಪ್ ಮಾಡಿ",
   "Skip": "ಬಿಟ್ಟುಬಿಡಿ",
