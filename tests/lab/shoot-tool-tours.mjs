@@ -60,7 +60,7 @@ const browser = await chromium.launch(); let bad = 0;
 for (const [tour, def] of Object.entries(T)) { if (only && only !== tour) continue;
   for (const [kind, w, h, scale] of [["phone", 390, 844, 2], ["web", 1280, 800, 1]]) {
     const name = `${tour}-${kind}`; if (!existsSync(OUT + name + ".json")) continue; const old = JSON.parse(readFileSync(OUT + name + ".json", "utf8")); if (old.steps.length !== def.steps.length) { console.log("SKIP " + name + ": step count differs"); bad++; continue; }
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, timezoneId: "Asia/Kolkata", locale: "en-IN" }); await ctx.addInitScript(() => { try { sessionStorage.setItem("haq.welcome", "seen"); localStorage.setItem("haq.tips", "off"); } catch {} });
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, timezoneId: "Asia/Kolkata", locale: "en-IN" }); await ctx.addInitScript(() => { try { sessionStorage.setItem("haq.welcome", "seen"); sessionStorage.setItem("haq.splash", "1"); localStorage.setItem("haq.tips", "off"); } catch {} });
     const page = await ctx.newPage(); page.setDefaultTimeout(6000); await page.goto(`${origin}/#/${def.at}`); await page.waitForTimeout(3200);
     const f = def.file ? page.frames().find((x) => x !== page.mainFrame() && x.url().includes(def.file)) : page; if (!f) { console.log("FAIL " + name + ": tool did not open"); bad++; await ctx.close(); continue; }
     const tourOut = { w, h, steps: [] }; const pct = (v, of) => Math.round((v / of) * 10000) / 100;
