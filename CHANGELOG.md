@@ -6,7 +6,7 @@
 
 ### New
 - **A new look.** One home page. Report, Scam, Schemes, Compliance, Community, Know your data and Intelligent SOS open inside it, each with Use it, How it works and Questions. Search sits at the top of every page. In 12 languages, light and dark.
-- **Intelligent SOS (patent pending).** Hold the SOS button to get help: a ready message, your live location if you choose to share it, the emergency number where you are, and a Zero FIR draft you can save.
+- **Intelligent SOS (patent pending).** Hold the SOS button to get help: a ready message, your live location if you choose to share it, the emergency number where you are, and a Zero FIR draft you can save. The number you save follows your country: a local number gets your country's dialling code.
 - **Know your data.** Answer a few questions from your own device's Settings and see a score, what to fix first, and a ready letter asking a company what it holds about you. In all 12 languages.
 - **Check a Zero FIR from SOS.** In Report, add the PDF you saved from SOS. Haq reads it on your device, and you confirm the laws and print the FIR form.
 - **A bottom bar that follows you.** On Home it has Home, Settings and About Haq; the menu at the top opens every feature. Inside a feature it shows that feature's steps.

@@ -14,7 +14,7 @@ import { sunElevation, dayPhase } from "./lib/sun.js";
 import { isQuiet, suggestRecord } from "./lib/usecase.js";
 import { initSenses } from "./senses.js";
 import { newLink, seal, due as liveDue } from "./lib/live.js";
-import { COUNTRIES, here, helpFor, callFor } from "./lib/help.js";
+import { COUNTRIES, here, helpFor, callFor, dialOf, fixNumber, showNumber } from "./lib/help.js";
 import { startTrip, stepTrip, imSafe, minutesLeft } from "./lib/trip.js";
 
 const $ = (id) => document.getElementById(id);
@@ -43,11 +43,9 @@ $("lang").onchange = (e) => { lang = e.target.value; store.set("haq-sos-lang", l
 $("style").value = store.get("haq-sos-style") || "b";
 $("style").onchange = (e) => { store.set("haq-sos-style", e.target.value); render(); };
 $("contacts").value = store.get("haq-sos-contacts") || "";
-// Numbers typed in a hurry: add +91 to a 10-digit Indian mobile, show the number back big, and offer a test text.
-const fixNumber = (n) => { n = n.replace(/[^\d+]/g, ""); return /^[6-9]\d{9}$/.test(n) ? "+91" + n : /^0[6-9]\d{9}$/.test(n) ? "+91" + n.slice(1) : /^91[6-9]\d{9}$/.test(n) ? "+" + n : n; };
-const showNumber = (n) => (/^\+91\d{10}$/.test(n) ? `+91 ${n.slice(3, 8)} ${n.slice(8)}` : n);
+// Numbers typed in a hurry: a local number gets the code of the country SOS works out, the number is shown back big, and a test text is offered.
 function checkNumber() {
-  const list = $("contacts").value.split(/[,;]/).map((x) => fixNumber(x.trim())).filter(Boolean);
+  const list = $("contacts").value.split(/[,;]/).map((x) => fixNumber(x.trim(), country())).filter(Boolean);
   $("contacts").value = list.join(", "); store.set("haq-sos-contacts", list.join(","));
   const ok = list.length && list.every((n) => /^\+?\d{8,15}$/.test(n));
   $("contactsok").hidden = !list.length;
@@ -62,7 +60,8 @@ const countryName = (c) => { try { return new Intl.DisplayNames([lang], { type: 
 { const sel = $("country"), names = COUNTRIES.map((c) => [countryName(c), c]).sort((a, b) => a[0].localeCompare(b[0]));
   for (const [n, c] of names) sel.add(new Option(n, c));
   sel.value = store.get("haq-sos-country") || "";
-  sel.onchange = () => { store.set("haq-sos-country", sel.value); render(); }; }
+  const ph = () => { $("contacts").placeholder = `+${dialOf(country())} …`; }; ph();
+  sel.onchange = () => { store.set("haq-sos-country", sel.value); ph(); render(); }; }
 if ($("contacts").value) checkNumber();
 $("setup").open = !$("contacts").value;
 // first visit: open, so the number is set before it is needed

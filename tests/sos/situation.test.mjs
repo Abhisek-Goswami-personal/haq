@@ -118,3 +118,17 @@ test("languages: every SOS language keeps the same placeholders as English, and 
   assert.equal(pickLang("ta", "de", "fr-FR"), "ta"); assert.equal(pickLang(null, "de", "fr-FR"), "de"); assert.equal(pickLang(null, null, "fr-FR"), "fr"); assert.equal(pickLang(null, "xx", "zz"), "en");
   assert.equal(t("de", "call", { n: "112" }), "112 anrufen");
 });
+
+test("contact number: follows the country, keeps a number typed in international form", async () => {
+  const { fixNumber, showNumber, dialOf, COUNTRIES } = await import("../../app/sos/lib/help.js");
+  for (const c of COUNTRIES) assert.match(dialOf(c), /^\d{1,3}$/, c);
+  assert.equal(dialOf("IN"), "91"); assert.equal(dialOf("AE"), "971"); assert.equal(dialOf("GB"), "44"); assert.equal(dialOf("US"), "1");
+  assert.equal(fixNumber("98765 43210", "IN"), "+919876543210"); assert.equal(fixNumber("09876543210", "IN"), "+919876543210"); assert.equal(fixNumber("919876543210", "IN"), "+919876543210");
+  assert.equal(fixNumber("050 123 4567", "AE"), "+971501234567"); assert.equal(fixNumber("501234567", "AE"), "+971501234567");
+  assert.equal(fixNumber("07700 900123", "GB"), "+447700900123");
+  assert.equal(fixNumber("(202) 555-0143", "US"), "+12025550143"); assert.equal(fixNumber("1 202 555 0143", "US"), "+12025550143");
+  assert.equal(fixNumber("+44 7700 900123", "IN"), "+447700900123"); assert.equal(fixNumber("0044 7700 900123", "AE"), "+447700900123"); assert.equal(fixNumber("+971501234567", "US"), "+971501234567");
+  assert.equal(fixNumber("347 1234567", "IT"), "+393471234567"); assert.equal(fixNumber("06 1234567", "IT"), "+39061234567");
+  assert.equal(fixNumber("9876543210", null), "9876543210"); assert.equal(fixNumber("112", "AE"), "112");
+  assert.equal(showNumber("+919876543210"), "+91 98765 43210"); assert.equal(showNumber("+971501234567"), "+971 501234567"); assert.equal(showNumber("+12025550143"), "+1 2025550143"); assert.equal(showNumber("12345"), "12345");
+});
