@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Report: the Back and Next bar has words only (no arrows), one button height of 44 px on phones and laptops, equal padding and gaps, and a visible press, hover and focus. On the last step only Back and "Show my route" remain.
 - Fixed: opening any feature from Home showed the page's own header and layout for a split second before Haq's look was applied. The feature now appears only once it is ready.
 - Menu: Community moved from Features to Help.
 - The bottom bar inside a feature now takes you to each step: Report and Compliance as before, and now Scam, Schemes and Community (it scrolls to that part and marks where you are) and Know your data (its five checks; the page's own second tab bar is gone). How it works shows only the walkthrough. From Questions, a step opens the feature at that step.
