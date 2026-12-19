@@ -393,5 +393,5 @@ body.at-home .nx-search .home-search{min-height:56px;font-size:1.05rem}
 .nw-item{display:flex;gap:12px;align-items:flex-start;padding:12px;min-height:44px;border-radius:16px;background:color-mix(in srgb,var(--pink) 5%,var(--card));color:var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
 .nw-item:active{transform:scale(.98)}
 @media (hover:hover){.nw-item:hover{box-shadow:0 8px 20px -14px rgba(227,22,91,.6)}}
-.nw-item>.i,.nw-item>svg{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;color:#fff;background:linear-gradient(145deg,#ff4f8b,var(--pink))}
+.nw-item>.i,.nw-item>svg{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;color:#fff;background:var(--pink)}
 .nw-item b{display:block;font-size:15px}.nw-item span span{display:block;font-size:13.5px;line-height:1.4;color:var(--soft);margin-top:2px}
