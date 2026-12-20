@@ -73,5 +73,7 @@ for (const [lang, d] of Object.entries(text)) {
 // A browser set to any built-in language gets the in-page offer in that language, not the English "other" box.
 const { offerFor } = await import("../app/i18n.js");
 for (const lang of Object.keys(labels)) check(offerFor([`${lang}-IN`]) === lang, `offerFor: ${lang} browsers get "${offerFor([lang])}"`);
+// "Clear data" removes the language choice, so its message must be translated before that (it showed English to everyone).
+{ const src = readFileSync(`${app}next/next.js`, "utf8"); const m = src.indexOf('mt("Cleared. Reloading…")'), c = src.indexOf("localStorage).filter(mine)"); check(m > 0 && m < c, "next.js: the Clear data message is translated before the language choice is cleared"); }
 assert.equal(failures, 0, `${failures} translation problem(s)`);
 console.log(`i18n ok: ${ref.length} labels and ${refText.length} texts in ${Object.keys(text).length} languages`);

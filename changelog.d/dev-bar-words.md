@@ -1,0 +1,2 @@
+- Fixed: the bar at the bottom of Scam, Schemes, Community and Know your data showed some step names in English in every other language ("Money", "Scammer", "Take part", "Quick", "Loan", "Did you know" and others). They now show in all 12 languages.
+- Fixed: "Clear data" said "Cleared. Reloading…" in English in every language. It now shows in your language.
