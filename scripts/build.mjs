@@ -7,9 +7,9 @@
 // 3. Writes dist/manifest.json with each pack's module, version, review and SHA-256.
 // 4. If HAQ_SIGNING_KEY is set (an Ed25519 private key, PEM), signs the
 //    manifest so apps can check it came from you. See docs/deploy.md.
-import { createHash, createPrivateKey, sign } from "node:crypto";
+import { createHash, createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -104,10 +104,21 @@ const buildId = createHash("sha256").update(JSON.stringify(packs) + pkg.version 
 const manifest = { name: "haq", version: pkg.version, built: new Date().toISOString(), build_id: buildId, packs };
 
 // 4. Optional signature over the manifest without its signature field.
+// The secret may arrive with real line breaks, "\n", spaces or quotes, depending on how it was pasted:
+// keep only the key text between the PEM markers. A key that can't be read, or that doesn't match the
+// published app/public-key.txt, never fails the build: Haq is deployed unsigned and the log says why.
 if (process.env.HAQ_SIGNING_KEY) {
-  const key = createPrivateKey(process.env.HAQ_SIGNING_KEY.replace(/\\n/g, "\n"));
-  manifest.signature = sign(null, Buffer.from(JSON.stringify({ ...manifest, signature: undefined })), key).toString("base64");
-  console.log("Manifest signed.");
+  try {
+    const raw = process.env.HAQ_SIGNING_KEY.replace(/\\n/g, "\n");
+    const body = (raw.match(/-----BEGIN PRIVATE KEY-----([\s\S]*?)-----END PRIVATE KEY-----/)?.[1] ?? raw).replace(/[^A-Za-z0-9+/=]/g, "");
+    const key = createPrivateKey(`-----BEGIN PRIVATE KEY-----\n${body.match(/.{1,64}/g).join("\n")}\n-----END PRIVATE KEY-----\n`);
+    const published = existsSync(join(root, "app", "public-key.txt")) ? readFileSync(join(root, "app", "public-key.txt"), "utf8").replace(/\s/g, "") : "";
+    if (published && createPublicKey(key).export({ type: "spki", format: "pem" }).replace(/\s/g, "") !== published) throw new Error("it does not match app/public-key.txt");
+    manifest.signature = sign(null, Buffer.from(JSON.stringify({ ...manifest, signature: undefined })), key).toString("base64");
+    console.log("Manifest signed.");
+  } catch (e) {
+    console.warn(`HAQ_SIGNING_KEY could not be used (${e.code || e.message}): manifest is not signed (SHA-256 checks still run).`);
+  }
 } else {
   console.log("HAQ_SIGNING_KEY not set: manifest is not signed (SHA-256 checks still run).");
 }
