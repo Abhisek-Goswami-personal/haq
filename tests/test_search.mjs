@@ -52,6 +52,10 @@ const cases = [
   ["ক্যাব চালক আমাকে হয়রানি করেছে", [/Report abuse or harassment/], []],
   ["ऑटो वाले ने छेड़छाड़ की", [/Report abuse or harassment/], []],
   ["ডেটা ফাঁস হয়েছে", [/data breach/], []],
+  // A hacked account is not always lost money: the 1930 call must not be the first row (Enter would dial it).
+  ["my account was hacked", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
+  ["मेरा खाता हैक हो गया", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
+  ["আমার অ্যাকাউন্ট হ্যাক হয়েছে", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
 ];
 let n = 0;
 for (const [q, must, mustNot] of cases) {
