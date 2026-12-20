@@ -36,7 +36,7 @@ Haq can't have full steps for every app, so "Another app or website" still leads
 
 **1. Search as you type.** The name box suggests apps from a built-in list of about 50 apps used in India (`packs/directory/india.json`). The search runs on the phone, so the name never leaves it. Spaces, capitals and common short names don't matter: "snap chat", "twitter", "insta" or "instamart" all match.
 
-- **Apps with a full pack** (for example "instamart" → Swiggy) use the full steps, rules and roles.
+- **Apps with a full pack** (for example "instamart" > Swiggy) use the full steps, rules and roles.
 - **Apps in the list** get their type, the right legal deadline and the official grievance contact where one is published. Contacts for social media apps come from the Government of India's list of grievance officers on gac.gov.in (WhatsApp, YouTube, X, Snapchat, ShareChat, Quora, JioChat, Josh, Telegram). Flipkart's comes from its own grievance page. For other apps, Haq links to the app's own website and says where to look.
 
 **2. One question when Haq doesn't know the app:** "Did you pay for something on this app, such as an order, a ride, a booking or a service?"
@@ -52,7 +52,7 @@ Police, the FIR information PDF, helplines, NCW and free legal aid are offered f
 **3. Step-by-step guide in the app.** Under the name box, **How to report on any app, step by step** explains, in all twelve languages:
 
 1. Save the proof first: screenshots of the profile, messages or posts, and the order or booking, with date and time; copy the profile link.
-2. Report it inside the app: Report, Help or the ⋯ menu; otherwise Settings → Help or Support. Save the ticket number.
+2. Report it inside the app: Report, Help or the ⋯ menu; otherwise Settings > Help or Support. Save the ticket number.
 3. Find the grievance officer: every app used in India must name one. Look in Settings, Help, Legal, Terms or Privacy, or at the bottom of the website. Big social media apps are on gac.gov.in.
 4. Write to the grievance officer with what happened, when, the account or order, the ticket number and the evidence pack (Haq prepares the complaint).
 5. Know the deadlines: 7 days for social media and messaging; one month for shopping, ride, delivery and booking apps.
@@ -109,7 +109,7 @@ Location is optional and never leaves the device unless the person sends a compl
 
 ## SOS: when it is happening right now
 
-A red **Is it happening right now?** card sits at the top of the Report page, and the emergency strip on the Report and Home pages has an **Open SOS** link (`report.html#sos`). It opens a full-screen SOS screen. Every step waits for the person's tap:
+A red **Is it happening right now?** card sits at the top of the Report page and opens Report's full-screen SOS screen (`report.html#sos`). The emergency bar at the top of Haq has three buttons instead: **SOS** opens Intelligent SOS, **Cyber fraud** opens Scam (in India it calls the national cyber fraud line 1930 straight away), and **Data breach** opens the reporting clock. Every step waits for the person's tap:
 
 1. **Call 112 now** opens the phone's dialler with 112 ready. The screen also mentions that on many smartphones, pressing the power button 3 times quickly starts a 112 panic call.
 2. **Share where you are.** Only after the person taps **Yes, use my location** does Haq read the GPS. It shows the position in large numbers to read out to the 112 operator, updates while the screen is open, and keeps a location record for the report.
@@ -128,7 +128,7 @@ Every label is in English, with Hindi or Bengali beside it when that language is
 
 - a request to register it under Section 173(1) BNSS, as a **Zero FIR** if the place is outside the station's limits, with a free copy under Section 173(2), and a woman officer for a sexual offence against a woman (proviso to 173(1));
 - the person's rights, including writing to the **Superintendent of Police** by post if the police refuse (Section 173(4)), then the Magistrate;
-- **Report it online (digital FIR)**: cybercrime.gov.in (and 1930 for money fraud) for online offences; otherwise digitalpolice.gov.in → the state police citizen portal; note the complaint number; **sign within three days** (Section 173(1)(ii)); ask for the free copy.
+- **Report it online (digital FIR)**: cybercrime.gov.in (and 1930 for money fraud) for online offences; otherwise digitalpolice.gov.in > the state police citizen portal; note the complaint number; **sign within three days** (Section 173(1)(ii)); ask for the free copy.
 
 Sources: [BNSS 2023, Section 173](https://www.indiacode.nic.in/handle/123456789/20099), [Digital Police Portal](https://digitalpolice.gov.in/), [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/).
 

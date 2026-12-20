@@ -1,7 +1,7 @@
 // Tamil. Checked against the English reference in lib/i18n.js; a missing key falls back to English.
 export default {
   sos: {
-    name: "தமிழ்", title: "Haq SOS",
+    name: "தமிழ்", title: "Haq Intelligent SOS",
     hold: "SOS-க்கு அழுத்திப் பிடிக்கவும்", "hold.hint": "1 விநாடி அழுத்திப் பிடிக்கவும்",
     min: "நிமிடம்", call: "{n}-ஐ அழைக்கவும்",
     send: "என் இருப்பிடத்தை அனுப்பு", "send.update": "இப்போதே புதுப்பிப்பை அனுப்பு",

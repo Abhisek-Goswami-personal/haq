@@ -1,7 +1,7 @@
 // Telugu. Checked against the English reference in lib/i18n.js; a missing key falls back to English.
 export default {
   sos: {
-    name: "తెలుగు", title: "Haq SOS",
+    name: "తెలుగు", title: "Haq Intelligent SOS",
     hold: "SOS కోసం నొక్కి పట్టుకోండి", "hold.hint": "1 సెకను నొక్కి పట్టుకోండి",
     min: "నిమి", call: "{n} కి కాల్ చేయండి",
     send: "నా లొకేషన్ పంపండి", "send.update": "ఇప్పుడే అప్‌డేట్ పంపండి",

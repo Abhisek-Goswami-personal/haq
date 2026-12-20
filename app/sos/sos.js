@@ -22,7 +22,7 @@ const store = { get: (k) => { try { return localStorage.getItem(k); } catch { re
 if (store.get("haq.theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); // follows Haq's own theme switch
 const isAndroid = /Android/i.test(navigator.userAgent);
 
-let lang = pickLang(store.get("haq-sos-lang"), store.get("haq.lang"), navigator.language);
+let lang = pickLang(store.get("haq.lang"), store.get("haq-sos-lang"), navigator.language); // Haq's language first, so SOS opens in the language the person chose in Haq
 const S = { loc: ["loc.wait"], on: false, fix: null, state: "still", last: null, opened: 0, lastOpenedAt: null, guess: null, battery: null, reason: "first", watch: null, wake: null };
 const motion = { hz: 60, acc: [], t: [], touches: [], gps: [] }; // in memory only, trimmed to 40 s
 
@@ -38,7 +38,7 @@ function paint() {
   render();
 }
 for (const [c, l] of Object.entries(LANGS)) $("lang").add(new Option(l.name, c));
-$("lang").onchange = (e) => { lang = e.target.value; store.set("haq-sos-lang", lang); paint(); render(); };
+$("lang").onchange = (e) => { lang = e.target.value; store.set("haq.lang", lang); store.set("haq-sos-lang", lang); paint(); render(); };
 
 $("style").value = store.get("haq-sos-style") || "b";
 $("style").onchange = (e) => { store.set("haq-sos-style", e.target.value); render(); };

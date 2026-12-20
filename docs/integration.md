@@ -68,7 +68,7 @@ The hosted copy cannot be shown inside an `<iframe>` on another site. Its securi
 
 Link to `/sos/sos.html` from any "get help now" button. The page opens offline once it has been opened before, so it is worth loading it once when your own app starts. It takes no parameters and reads nothing from the link: the person's contacts and choices stay on their phone.
 
-The helper's page is `/sos/live.html#<id>.<key>`. SOS builds that link itself; do not build it for the person, because the key must be made on their phone. See the [SOS module](sos.md) for the relay routes and the message format.
+The helper's page is `/sos/live.html#<id>.<key>`. SOS builds that link itself; do not build it for the person, because the key must be made on their phone. The [Intelligent SOS guide](https://abhisek-goswami.com/haq/guide/sos/) shows what the person sees and does.
 
 ## 2. Check a privacy notice in CI
 
@@ -218,7 +218,17 @@ const checked = await loadChecked("packs/scam/world.json");   // throws if the p
 
 In Node, read the file with `fs.readFile` instead of `fetch`; the global `crypto` needs Node 19 or later.
 
-Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds are signed with Ed25519; the public key is in `public-key.txt`.
+Add packs of your own next to them (see [Write a rule pack](#4-write-a-rule-pack)). Packs are not loaded from the hosted site, so your copy never changes under you and nothing conflicts with your own rules. Builds are signed with Ed25519. The public key is published at `https://haq.abhisek-goswami.com/public-key.txt`, and the signature covers `manifest.json` without its own `signature` field. To check it before trusting the fingerprints:
+
+```js
+if (manifest.signature) {   // builds you make yourself without the signing key have none
+  const pem = await fetch("https://haq.abhisek-goswami.com/public-key.txt").then((r) => r.text());
+  const key = await crypto.subtle.importKey("spki", Uint8Array.from(atob(pem.replace(/-----[^-]+-----|\s/g, "")), (c) => c.charCodeAt(0)), { name: "Ed25519" }, false, ["verify"]);
+  const { signature, ...rest } = manifest;
+  const ok = await crypto.subtle.verify({ name: "Ed25519" }, key, Uint8Array.from(atob(signature), (c) => c.charCodeAt(0)), new TextEncoder().encode(JSON.stringify(rest)));
+  if (!ok) throw new Error("manifest.json is not signed by Haq");
+}
+```
 
 ## 4. Write a rule pack
 

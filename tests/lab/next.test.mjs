@@ -108,6 +108,6 @@ test("the tool stays loaded when the person opens How it works or Questions, and
 test("search matches whole word starts, so 'man' does not match 'woman'", () => {
   const s = readFileSync(new URL("../../app/search.js", import.meta.url), "utf8");
   assert.match(s, /e\.hay\.startsWith\(w\) \|\| e\.hay\.includes\(` \$\{w\}`\)/);
-  assert.match(s, /e\.g === "laws" \? 0 : misses/, "a law is listed only when every typed word fits");
+  assert.match(s, /e\.g === "laws" \|\| e\.g === "biz" \? 0 : misses/, "a law, or a business law, is listed only when every typed word fits");
   assert.ok(!s.includes('"Laws that may apply"],'), "the law list in search is not labelled as applying to the person");
 });

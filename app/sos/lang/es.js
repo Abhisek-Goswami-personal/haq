@@ -1,7 +1,7 @@
 // Spanish. Checked against the English reference in lib/i18n.js; a missing key falls back to English.
 export default {
   sos: {
-    name: "Español", title: "Haq SOS",
+    name: "Español", title: "Haq Intelligent SOS",
     hold: "Mantén pulsado para SOS", "hold.hint": "Mantén pulsado 1 segundo",
     min: "min", call: "Llamar al {n}",
     send: "Enviar mi ubicación", "send.update": "Enviar actualización ahora",

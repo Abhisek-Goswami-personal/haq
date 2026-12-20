@@ -127,7 +127,7 @@ main{max-width:980px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-lef
 .tour-tip.swap{animation:swapin .35s var(--ease)}
 .tour-bar{display:flex;align-items:center;gap:12px}.tour-bar #tour-count{font-variant-numeric:tabular-nums;color:var(--soft);min-width:3.2em;text-align:center}
 .tour-dots{display:flex;gap:6px}.tour-dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s var(--ease),background .25s}.tour-dots i.on{width:22px;background:var(--pink)}
-[dir="rtl"] .tour-bar .ic .i{transform:scaleX(-1)}
+[dir="rtl"] .tour-bar .ic .i,[dir="rtl"] .th-back .i{transform:scaleX(-1)}
 
 /* Questions */
 .faq-list{display:grid;gap:8px}
@@ -311,7 +311,7 @@ main{padding-top:16px}
 .tool-seg{margin:12px 0 16px}
 .f-hero:has(> .tour-host:only-child){display:block}
 body.tool-mode{padding-bottom:0;overflow:hidden}
-body.tool-mode .nx-emerg,body.tool-mode .nx-foot{display:none}
+body.tool-mode .nx-foot{display:none}
 body.tool-mode .nx-stage{display:flex;flex-direction:column;height:calc(100dvh - var(--top) - var(--srch) - var(--dock-h,76px))}body.tool-mode #view{flex:none;max-width:none;margin:0;padding:0}#toolbox{flex:1;min-height:0;display:flex}#toolbox[hidden]{display:none}.real{transition:opacity .18s}.real.wait{opacity:0}
 body.tool-mode .tool-head,body.tool-mode .tool-seg{margin-inline:max(16px,env(safe-area-inset-left))}body.tool-mode .tool-seg{max-width:calc(100% - 2*max(16px,env(safe-area-inset-left)))}
 body.tool-mode .tool-head{margin-top:10px}body.tool-mode .tool-seg{margin-block:8px}
@@ -322,7 +322,7 @@ body.tool-mode .tool-head{margin-top:10px}body.tool-mode .tool-seg{margin-block:
 
 /* ----- UX round 2 (15 Dec) ----- */
 .mt-pop{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;max-height:calc(100dvh - var(--top) - 96px);overflow:auto}
-body:has(.tool-head) .nx-emerg{display:none}
+
 .f-hero .dev-phone{max-width:230px;margin-inline:auto}.f-hero .dev-laptop{max-width:min(100%,80dvh);margin-inline:auto}
 .seg a{flex:none}
 .nx-brk{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill);color:var(--ink)}
@@ -333,12 +333,12 @@ body.tool-mode .tool-head,body.tool-mode .tool-seg{margin-inline:max(16px,4vw,ca
 /* Emergency row on Home: SOS and Data breach as small red capsules that glow (19 Dec).
    On Home they replace the top-bar SOS and clock, so each job has one button; inside a feature the top bar keeps them. */
 .nx-emerg a{flex:1;justify-content:center;min-height:48px;padding:0 14px;border-radius:999px;font-size:.95rem;font-weight:600}
-.nx-emerg .em-sos,.nx-emerg .em-breach{background:linear-gradient(180deg,#ff4a55,#c4161c);color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;animation:em-glow 2.4s ease-in-out infinite}
-.nx-emerg .em-breach{animation-delay:1.2s}.nx-emerg a .i{width:20px;height:20px}
+.nx-emerg .em-sos,.nx-emerg .em-fraud,.nx-emerg .em-breach{background:linear-gradient(180deg,#ff4a55,#c4161c);color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;animation:em-glow 2.4s ease-in-out infinite}
+.nx-emerg .em-fraud{animation-delay:.8s}.nx-emerg .em-breach{animation-delay:1.6s}.nx-emerg a .i{width:20px;height:20px}
 @keyframes em-glow{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.35),0 6px 16px -8px rgba(196,22,28,.6)}50%{box-shadow:0 0 0 6px rgba(255,59,48,0),0 6px 22px -6px rgba(255,59,48,.75)}}
 @media(prefers-reduced-motion:reduce){.nx-emerg a{animation:none}}
 @media(max-width:699px){.nx-emerg .em-sub{display:none}}
-body:not(.tool-mode):not(:has(.tool-head)) .nx-top .nx-sosbtn,body:not(.tool-mode):not(:has(.tool-head)) .nx-top .nx-brk{display:none}
+.nx-top .nx-sosbtn,.nx-top .nx-brk{display:none}
 @media(max-width:699px){
   body.tool-mode .tool-head{margin-top:8px}
   body.tool-mode .tool-head h1{font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -359,7 +359,7 @@ body.tool-mode .nx-search{padding-inline:max(16px,4vw,calc((100vw - 1000px)/2))}
 body.at-home .nx-search{padding-top:12px}
 body.at-home .nx-search .home-search{min-height:56px;font-size:1.05rem}
 @media(max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px 12px}.tile span{font-size:.82rem;line-height:1.35}}
-@media(max-width:380px){.nx-top{gap:4px;padding-inline:8px}.langbar select{max-width:80px}.nx-hero{padding-top:8px}.nx-hero .hero-logo{width:56px;height:56px}.nx-hero h1{margin-top:10px;font-size:1.7rem}.nx-hero .lede{font-size:.92rem}.hero-chips span{font-size:.74rem;padding:3px 8px}}
+@media(max-width:380px){.nx-top{gap:4px;padding-inline:8px}.langbar select{max-width:116px}.nx-hero{padding-top:8px}.nx-hero .hero-logo{width:56px;height:56px}.nx-hero h1{margin-top:10px;font-size:1.7rem}.nx-hero .lede{font-size:.92rem}.hero-chips span{font-size:.74rem;padding:3px 8px}}
 
 /* Hover, pressed state on the shell controls that had none (existing hover effects are unchanged). Phones get no sticky hover. */
 .nx-menu,.nx-sosbtn,.nx-brk,.theme-toggle,.langbar summary,.dr-x,.ic,.th-back,.fh,.home-search{transition:transform .15s var(--ease),box-shadow .15s}
@@ -395,8 +395,37 @@ body.at-home .nx-search .home-search{min-height:56px;font-size:1.05rem}
 .nw-item>.i,.nw-item>svg{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;color:#fff;background:var(--pink)}
 .nw-item b{display:block;font-size:15px}.nw-item span span{display:block;font-size:13.5px;line-height:1.4;color:var(--soft);margin-top:2px}
 /* Smallest phones (320 px): inside a feature the top bar fits without the language box under the theme button (Home stays in the bottom bar). Kept last so it wins. */
-@media(max-width:340px){.nx-right,.nx-right .langbar{gap:4px}.nx-menu{width:36px}.nx-sosbtn{padding:0 8px}.nx-brk{width:36px}.nx-top .theme-toggle,.nx-top .mt-help,.nx-top .mt-help summary{width:36px;min-width:36px}.nx-top{gap:3px}.nx-top .lang-pick{min-width:0}.nx-top .lang-pick select{max-width:104px;font-size:13px}body.tool-mode .nx-top .nx-brand,body:has(.tool-head) .nx-top .nx-brand{display:none}}
+@media(max-width:399px){.nx-top{gap:4px;padding-inline:8px}.nx-right,.nx-right .langbar{gap:4px}.nx-top .lang-pick{min-width:0}.nx-top .lang-pick select{min-width:0;max-width:116px}}
+@media(max-width:359px){body.tool-mode .nx-top .nx-brand,body:has(.tool-head) .nx-top .nx-brand{display:none}}
+@media(max-width:340px){.nx-right,.nx-right .langbar{gap:4px}.nx-menu{width:36px}.nx-sosbtn{padding:0 8px}.nx-top .theme-toggle,.nx-top .mt-help,.nx-top .mt-help summary{width:36px;min-width:36px}.nx-top{gap:3px}.nx-top .lang-pick{min-width:0}.nx-top .lang-pick select{max-width:104px;font-size:13px}body.tool-mode .nx-top .nx-brand,body:has(.tool-head) .nx-top .nx-brand{display:none}}
 
 /* Issue 242: every top bar button is at least 44 px to tap, even where a small phone draws it narrower */
-.nx-sosbtn,.nx-brk,.theme-toggle,.langbar summary,.th-back,.nx-menu,.nx-top .mt-help summary{position:relative}
-.nx-sosbtn::after,.nx-brk::after,.theme-toggle::after,.langbar summary::after,.th-back::after,.nx-menu::after,.nx-top .mt-help summary::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.nx-sosbtn,.nx-brk,.theme-toggle,.langbar summary,.th-back,.nx-menu,.nx-top .mt-help summary,.nx-brand a{position:relative}
+.nx-sosbtn::after,.nx-brk::after,.theme-toggle::after,.langbar summary::after,.th-back::after,.nx-menu::after,.nx-top .mt-help summary::after,.nx-brand a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+
+/* 20 Dec: one emergency bar everywhere: SOS, Cyber fraud, Data breach. Three equal buttons, no phone numbers
+   (Haq is used worldwide); inside a feature it sits under the top bar and scrolls away with the page. */
+.nx-emerg{gap:8px}
+.nx-emerg a{flex:1 1 0;min-width:0;gap:7px;min-height:50px;padding:0 12px;letter-spacing:-.01em}
+.nx-emerg a b{font-size:.95rem}
+.nx-emerg a .i{flex:none}
+body.tool-mode .nx-emerg,body:has(.tool-head) .nx-emerg{position:static;padding:10px max(12px,4vw,calc((100vw - 1000px)/2)) 2px}
+.nx-emerg .em-sub{display:none}@media(min-width:700px){.nx-emerg a{justify-content:center;font-size:1rem}}
+/* phones: icon over the word, like an iPhone control tile; long words wrap to two lines instead of being cut */
+@media(max-width:699px){.nx-emerg{gap:8px}.nx-emerg a{justify-content:center;min-height:52px;padding:6px 8px;border-radius:18px;text-align:center}.nx-emerg a b{font-size:.9rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere}}
+/* 20 Dec: words only on the three emergency buttons (no icons), so each reads at a glance in every language */
+.nx-emerg a .i,.nx-emerg a [data-icon],.nx-emerg a svg{display:none}
+
+/* 20 Dec: the phone header as a floating glass capsule: even 44 px round controls, one quiet line, soft depth. */
+@media(max-width:699px){
+  .nx-top{top:8px;height:56px;margin:8px 10px 0;padding:0 6px;gap:4px;border-radius:24px;border:1px solid var(--glass-line,rgba(255,255,255,.6));
+    background:rgba(255,255,255,.62);backdrop-filter:saturate(180%) blur(28px);-webkit-backdrop-filter:saturate(180%) blur(28px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(0,0,0,.05),0 10px 28px -14px rgba(0,0,0,.28)}
+  [data-theme="dark"] .nx-top{background:rgba(40,40,46,.66);border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px -14px rgba(0,0,0,.7)}
+  .nx-top .nx-menu,.nx-top .theme-toggle,.nx-top .mt-help summary{width:44px;height:44px;min-width:44px;border-radius:50%}
+  .nx-top .theme-toggle,.nx-top .mt-help summary{background:rgba(120,120,128,.12)}
+  .nx-top .lang-pick select{height:44px;min-height:44px;max-width:132px;border-radius:999px;padding:0 30px 0 14px;background-color:rgba(120,120,128,.12);border:0;font-weight:600}
+  .nx-top .nx-brand img,.nx-top .nx-brand svg{width:32px;height:32px}
+  .nx-right{gap:6px}
+}
+@media(max-width:359px){.nx-top{margin:6px 6px 0;padding:0 4px;gap:2px}.nx-top .lang-pick select{padding:0 22px 0 10px;max-width:100px}.nx-right{gap:3px}}

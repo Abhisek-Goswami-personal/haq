@@ -52,6 +52,16 @@ const cases = [
   ["ক্যাব চালক আমাকে হয়রানি করেছে", [/Report abuse or harassment/], []],
   ["ऑटो वाले ने छेड़छाड़ की", [/Report abuse or harassment/], []],
   ["ডেটা ফাঁস হয়েছে", [/data breach/], []],
+  // 20 Dec evening team check: panicked words that landed on foreign laws or nothing.
+  ["कोई पीछा कर रहा है", [/SOS/], [/Cybersecurity Act/]],
+  ["Ich werde verfolgt", [/SOS/], [/COPPA/]],
+  ["কেউ আমার পিছু নিচ্ছে", [/SOS/], []],
+  ["ڈیجیٹل اریسٹ", [/Report a scam/], []],
+  ["میرے اکاؤنٹ سے پیسے کٹ گئے", [/1930/], []],
+  ["বিকাশে টাকা চলে গেছে", [/1930/], []],
+  ["ভিডিও কলে পুলিশ", [/Report a scam/], []],
+  ["लोन ऐप धमकी", [/Report a scam/], []],
+  ["एपीके फाइल", [/Report a scam/], []],
   // A hacked account is not always lost money: the 1930 call must not be the first row (Enter would dial it).
   ["my account was hacked", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
   ["मेरा खाता हैक हो गया", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],

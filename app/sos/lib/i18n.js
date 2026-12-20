@@ -125,7 +125,7 @@ export const LANGS = {
   },
   hi: {
     name: "हिन्दी",
-    title: "हक़ Intelligent SOS",
+    title: "Haq Intelligent SOS",
 
     hold: "SOS के लिए दबाकर रखें",
     "hold.hint": "1 सेकंड दबाकर रखें",
