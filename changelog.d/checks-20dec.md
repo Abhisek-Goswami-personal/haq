@@ -1,0 +1,3 @@
+- Schemes: CPGRAMS complaints are now shown with the current 21-day limit (DARPG guidelines of 23 August 2024), in every language; the source points to the official guideline.
+- Scam: Canada's source now points to the RCMP's current reporting page; a Singapore source page that no longer exists was removed (the ScamShield helpline page still backs the 1799 line).
+- Compliance map: the FDA medical device cybersecurity link uses its new address.

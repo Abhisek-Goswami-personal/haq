@@ -1004,7 +1004,7 @@
       "what": "Cyber devices need a plan for vulnerabilities, an SBOM and updates before FDA clearance.",
       "applies": "You make medical devices with software that connect to networks for the US market.",
       "status": "in-force",
-      "source": "https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity",
+      "source": "https://www.fda.gov/medical-devices/medical-device-cybersecurity",
       "aliases": [
         "FDA"
       ]
