@@ -483,4 +483,5 @@ document.addEventListener("click", (e) => {
 document.addEventListener("haq:lang", (e) => { const sel = realDoc()?.getElementById("lang-select"); if (sel && sel.value !== e.detail) { sel.value = e.detail; sel.dispatchEvent(new Event("change", { bubbles: true })); } });
 
 // The home page keeps itself current like every tool page: the shared script saves the offline copy and watches for a newer build.
-addEventListener("load", () => setTimeout(() => import("../common.js"), 4000), { once: true });
+// In other languages the page has often finished loading before this runs (it waits for the words), so "load" never comes.
+const keep = () => setTimeout(() => import("../common.js"), 4000); document.readyState === "complete" ? keep() : addEventListener("load", keep, { once: true });
