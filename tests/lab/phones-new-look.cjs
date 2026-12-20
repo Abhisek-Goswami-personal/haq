@@ -29,6 +29,16 @@ const probe = (lang) => { const vw = document.documentElement.clientWidth; const
         if (process.env.SHOTS && (r === "#/" || r === "#/f/report" || r === "#/faq") && (lang === "en" || lang === "ta" || lang === "ur")) await p.screenshot({ path: `/tmp/nxp/${name.replace(/ /g, "-")}-${lang}-${r.replace(/[#\/]+/g, "_")}.png` }); }
       if (errs.length) bad(`${name} ${lang}: page errors: ${[...new Set(errs)].slice(0, 3).join(" | ")}`); await ctx.close(); } }
   console.log(`${pages} page views checked on ${Object.keys(SIZES).length} sizes`);
+  // Top bar at 320 px inside a feature, in the longest language names: no control sits on top of another.
+  for (const lang of ["en", "ml", "fr", "ur"]) { const ctx = await b.newContext({ viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true }); await ctx.addInitScript((l) => { try { localStorage.setItem("haq.lang", l); sessionStorage.setItem("haq.splash", "1"); } catch {} }, lang);
+    const p = await ctx.newPage(); await p.goto(N + "#/f/report"); await p.waitForTimeout(1200);
+    const hit = await p.evaluate(() => { const r = [...document.querySelectorAll(".nx-top a, .nx-top button, .nx-top select, .nx-top summary")].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect()); for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (Math.min(r[i].right, r[j].right) - Math.max(r[i].left, r[j].left) > 1) return true; return r.some((x) => x.right > innerWidth + 1 || x.left < -1); });
+    if (hit) bad(`320 px ${lang}: top bar controls overlap or run off the screen`); await ctx.close(); }
+  { // Soft grey text on the glass page keeps AA contrast with room for the pink and grey glow behind it (5:1 against the plain page).
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); await ctx.addInitScript(() => { try { sessionStorage.setItem("haq.splash", "1"); } catch {} }); const p = await ctx.newPage(); await p.goto(N); await p.waitForTimeout(1000);
+    const cr = await p.evaluate(() => { const rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number); const L = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const a = L(rgb(getComputedStyle(document.querySelector(".lede")).color)), z = L(rgb(getComputedStyle(document.body).backgroundColor)); return (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05); });
+    if (cr < 5) bad(`soft text on the page background: contrast ${cr.toFixed(2)}, needs 5`); await ctx.close(); }
   // Know your data in every language at 360 px: its words load, nothing scrolls sideways through the quick check, Urdu is right to left.
   for (const lang of LANGS) { if (process.env.ONLY && process.env.ONLY !== "small 360") break; const ctx = await b.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true }); await ctx.addInitScript((l) => { try { localStorage.setItem("haq.lang", l); } catch {} }, lang);
     const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 120))); p.on("console", (m) => m.type() === "error" && errs.push(m.text().slice(0, 120)));

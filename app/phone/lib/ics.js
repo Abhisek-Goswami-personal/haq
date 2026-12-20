@@ -1,5 +1,5 @@
 // A calendar reminder file (no push server). One event, then repeats.
-const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n?|\n/g, "\\n");
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
 const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 export function makeIcs({ title, description = "", startInDays = 7, repeat = "MONTHLY", now = new Date() }) {

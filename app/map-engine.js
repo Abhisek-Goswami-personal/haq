@@ -159,7 +159,7 @@ export function clockFor(items, aware) {
 // live in the person's own calendar. Built on the device, nothing is sent.
 export function clockIcs(rows, stamp = new Date()) {
   const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const fold = (s) => String(s).replace(/[\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+  const fold = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\r\n?|\n/g, "\\n");
   const ev = rows.filter((r) => !r.notYet).map((r, i) => [
     "BEGIN:VEVENT", `UID:haq-${r.id}-${r.order}-${z(r.due)}@haq`, `DTSTAMP:${z(stamp)}`, `DTSTART:${z(r.due)}`, `DTEND:${z(new Date(r.due.getTime() + 15 * 60e3))}`,
     `SUMMARY:${fold(`Deadline: ${r.to}`)}`, `DESCRIPTION:${fold(`${r.do} (${r.law}) Source: ${r.source}. Legal information, not legal advice.`)}`,

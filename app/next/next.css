@@ -205,7 +205,7 @@ main{max-width:980px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-lef
 button{font-family:inherit}
 
 /* ---- Liquid glass, pink and grey ---- */
-:root{--bg:#efeef0;--glass:rgba(255,255,255,.52);--glass-2:rgba(255,255,255,.34);--glass-line:rgba(255,255,255,.7);
+:root{--bg:#efeef0;--soft:#4a4a50;--glass:rgba(255,255,255,.52);--glass-2:rgba(255,255,255,.34);--glass-line:rgba(255,255,255,.7);
   --edge:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(255,255,255,.45);
   --blur:blur(26px) saturate(190%)}
 [data-theme="dark"]{--bg:#1c1c1e;--glass:rgba(60,60,64,.5);--glass-2:rgba(60,60,64,.34);--glass-line:rgba(255,255,255,.14);
@@ -319,7 +319,6 @@ body.tool-mode .tool-head{margin-top:10px}body.tool-mode .tool-seg{margin-block:
 @media(min-width:900px){body.tool-mode .tool-head,body.tool-mode .tool-seg{margin-inline:max(24px,calc((100vw - 980px)/2))}}
 @media(max-width:480px){.nx-sosbtn b{display:none}.nx-sosbtn{padding:0 10px}}
 .nx-brand .mark{flex:none;min-width:28px;min-height:28px}
-@media(max-width:340px){.nx-right,.nx-right .langbar{gap:4px}.nx-menu{width:36px}.nx-sosbtn{padding:0 8px}.nx-brk{width:36px}.theme-toggle,.mt-help{width:36px;min-width:36px}.nx-top .lang-pick{width:66px;max-width:66px;min-width:0}}
 
 /* ----- UX round 2 (15 Dec) ----- */
 .mt-pop{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;max-height:calc(100dvh - var(--top) - 96px);overflow:auto}
@@ -395,3 +394,5 @@ body.at-home .nx-search .home-search{min-height:56px;font-size:1.05rem}
 @media (hover:hover){.nw-item:hover{box-shadow:0 8px 20px -14px rgba(227,22,91,.6)}}
 .nw-item>.i,.nw-item>svg{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;color:#fff;background:var(--pink)}
 .nw-item b{display:block;font-size:15px}.nw-item span span{display:block;font-size:13.5px;line-height:1.4;color:var(--soft);margin-top:2px}
+/* Smallest phones (320 px): inside a feature the top bar fits without the language box under the theme button (Home stays in the bottom bar). Kept last so it wins. */
+@media(max-width:340px){.nx-right,.nx-right .langbar{gap:4px}.nx-menu{width:36px}.nx-sosbtn{padding:0 8px}.nx-brk{width:36px}.nx-top .theme-toggle,.nx-top .mt-help,.nx-top .mt-help summary{width:36px;min-width:36px}.nx-top{gap:3px}.nx-top .lang-pick{min-width:0}.nx-top .lang-pick select{max-width:104px;font-size:13px}body.tool-mode .nx-top .nx-brand,body:has(.tool-head) .nx-top .nx-brand{display:none}}
