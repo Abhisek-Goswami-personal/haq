@@ -151,6 +151,8 @@ test("reporting clock: soonest first, later clocks apart, future duties marked, 
   if (!later.some((r) => r.id === "eu-nis2")) throw new Error("NIS2 final report missing");
   const ics = clockIcs(timed);
   if (!ics.startsWith("BEGIN:VCALENDAR") || !ics.includes("DTSTART:20261206T160000Z") || ics.includes("in-dpdp")) throw new Error("calendar file wrong");
+  const odd = clockIcs([{ id: "x", order: 0, due: aware, to: "a\\b; c", do: "one\r\ntwo", law: "L", source: "S" }]);
+  if (!odd.includes("SUMMARY:Deadline: a\\\\b\\; c\r\n") || !odd.includes("DESCRIPTION:one\\ntwo") || /\r(?!\n)/.test(odd)) throw new Error("calendar file escaping wrong");
   const md = mapMarkdown(pack, { industries: ["tech"], home: "in", clients: ["eu"], ticks: [] });
   if (!md.includes("Reporting deadline")) throw new Error("deadlines missing from download");
 });

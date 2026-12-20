@@ -276,7 +276,7 @@ function render() {
   const cc = country(), h = helpFor(cc), num = callFor(cc, S.use), cn = cc ? countryName(cc) : ""; // help numbers follow the country the phone is in
   $("helpline").textContent = !cc || !h.known ? t(lang, "help.unknown") : h.police === h.ambulance && h.police === h.fire ? t(lang, "help.one", { c: cn, n: h.police }) : t(lang, "help.three", { c: cn, p: h.police, a: h.ambulance, f: h.fire });
   if (S.use === "self" && h.mind !== h.ambulance) $("helpline").textContent += " " + t(lang, "help.mind", { n: h.mind });
-  for (const c of [call, $("askcall")]) { c.href = `tel:${num}`; c.textContent = t(lang, "call", { n: num }); } // the emergency number
+  for (const c of [call, $("askcall"), $("call0")]) { c.href = `tel:${num}`; c.textContent = t(lang, "call", { n: num }); } // the emergency number
   const mine = (store.get("haq-sos-contacts") || "").split(",")[0], cc1 = $("callc"); // your first saved contact: dials in real mode and in Test (it is your own number there)
   cc1.hidden = !mine;
   if (!cc1.hidden) { cc1.href = `tel:${mine}`; cc1.textContent = t(lang, "call", { n: showNumber(mine) }); }

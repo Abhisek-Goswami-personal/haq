@@ -38,7 +38,7 @@ button, a.big, summary { cursor: pointer; }
 .bar-end { display: flex; align-items: center; gap: 8px; }
 .switch { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-weight: 600; margin: 4px 0; }
 .bar .switch { background: var(--fill); border-radius: 999px; padding: 0 12px; font-size: 14px; margin: 0; white-space: nowrap; }
-.brand { white-space: nowrap; }
+.brand { white-space: nowrap; color: inherit; text-decoration: none; min-height: 44px; }
 @media (max-width: 399px) { .bar { flex-wrap: wrap; } } /* small phones: pills go to a second row instead of overlapping */
 .switch input { width: 22px; height: 22px; accent-color: var(--pink); flex: none; }
 .chip { background: var(--fill); border: 0; border-radius: 999px; padding: 0 16px; min-height: 44px; font-weight: 600; }
@@ -99,6 +99,7 @@ body.on:has(#callc:not([hidden])) { padding-bottom: calc(166px + env(safe-area-i
 .big { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 96px; border-radius: 22px; border: 0; text-decoration: none; font-size: 28px; font-weight: 800; letter-spacing: -.02em; text-align: center; padding: 12px; transition: transform .15s var(--ease); }
 .big:active { transform: scale(.98); }
 .call { background: var(--sos); color: #fff; box-shadow: var(--sos-glow); }
+#call0 { align-self: stretch; width: 100%; min-height: 64px; font-size: 22px; border-radius: 999px; margin-top: 4px; } /* Call on the start screen, as wide as the buttons below it */
 .call[aria-disabled="true"] { background: linear-gradient(var(--fill), var(--fill)), var(--bg); color: var(--soft); border: 2px dashed var(--soft); box-shadow: none; min-height: 56px; font-size: 19px; }
 .send { background: var(--brand); color: #fff; box-shadow: var(--pinkshadow); }
 .send.due { box-shadow: 0 0 0 5px var(--tint), var(--pinkshadow); } /* ready: a still ring, no motion */

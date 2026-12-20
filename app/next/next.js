@@ -442,7 +442,9 @@ function route() {
   const [, , , , d] = location.hash.split("/");
   const open = (id, m, k) => (/^\d+$/.test(m || "") ? feature(id, "how", +m) : feature(id, ["how", "faq"].includes(m) ? m : "use", +k || 0));
   if (a === "f") return open(b, c, d);
-  if (a === "sos" || a === "breach") return open(a, b, c);
+  // SOS and Data breach are emergencies: they open the tool itself, not an intro page (#235).
+  if (a === "sos") { location.replace("sos/sos.html"); return; }
+  if (a === "breach") return open(a, b, c);
   if (a === "faq") { faqPage(); if (b) setTimeout(() => document.getElementById("faq-" + b)?.scrollIntoView({ behavior: "smooth" }), 50); return; }
   if (a === "how") return how();
   home();

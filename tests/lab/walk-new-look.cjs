@@ -108,7 +108,8 @@ let fails = 0; const ok = (c, name, extra = "") => { if (!c) fails++; console.lo
 
   });
   await section('SOS, breach, FAQ, How, tabs', async () => {
-  await p.goto(B + "#/sos"); await p.waitForTimeout(600); ok(await p.locator("a[href='tel:112']").first().isVisible() && await p.locator("a.btn[href='sos/sos.html']").isVisible(), "SOS page: Call 112 and Open SOS");
+  await p.goto(B + "#/sos"); await p.waitForURL(/sos\/sos\.html/, { timeout: 5000 }).catch(() => {}); ok(/sos\/sos\.html/.test(p.url()) && await p.locator("#sos").isVisible() && await p.locator("#call0[href='tel:112']").isVisible(), "SOS opens the big button straight away, with Call 112");
+  await p.goto(B + "#/f/sos"); await p.waitForTimeout(600); ok(await p.locator("a.btn[href='sos/sos.html']").isVisible(), "Intelligent SOS in the menu still explains it, with Open SOS");
   await p.goto(B + "#/breach"); f = await frame("compliance.html"); ok(!!f && /#clock/.test(f.url()), "Data breach opens the reporting clock");
   for (const r of ["#/f/report/how", "#/f/compliance/how/1", "#/f/report/faq", "#/faq", "#/how", "#/f/nope", "#/f/report/-1", "#/faq/a'b"]) { await p.goto(B + r); await p.waitForTimeout(900); const len = (await p.textContent("#view")).length + (await p.$$("#view iframe, #toolbox iframe, #view img")).length * 100; ok(len > 100, `route ${r} renders`); }
   });
