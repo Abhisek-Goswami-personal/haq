@@ -1011,6 +1011,8 @@ export default {
   "Cleared. Reloading…": "Borrado. Recargando…",
   "Call for help or open SOS": "Pedir ayuda o abrir SOS",
   "Start the reporting clock": "Iniciar el reloj de notificación",
+  "Cyber fraud": "Fraude en línea",
+  "Lost money? Report it now": "¿Perdiste dinero? Denúncialo ya",
   "Features": "Funciones",
   "Emergency": "Emergencia",
   "Help": "Ayuda",

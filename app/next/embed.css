@@ -1,7 +1,7 @@
 /* Applied to Haq's real pages when they sit inside the new look. The new look provides the top bar, the site menu, search,
    the danger button and the footer, so the page hides only its own copies of those. Everything the tool itself needs
    (steps, Next and Back, tabs, pop-ups, sticky bars) stays exactly as on the page itself. */
-header.top .topbar,.appnav:not(.tabsnav),footer.foot,.foot,.foot-help,.srch-pill,.home-search,.emergency:not([data-own]),.em-strip:not([data-own]),h1.page-title,.page-title{display:none!important}
+header.top .topbar,.appnav:not(.tabsnav),footer.foot,.foot,.foot-help,.srch-pill,.home-search,.emergency,.em-strip,h1.page-title,.page-title{display:none!important}
 :root{--tabbar:0px;--strip:0px}
 html,body{background:transparent!important}
 html,body,[data-theme="dark"] body{background:transparent!important}

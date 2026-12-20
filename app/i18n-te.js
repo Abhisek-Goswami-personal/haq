@@ -903,6 +903,8 @@ export default {
   "Cleared. Reloading…": "తుడిచివేయబడింది. మళ్లీ లోడ్ అవుతోంది…",
   "Call for help or open SOS": "సహాయం కోసం కాల్ చేయండి లేదా SOS తెరవండి",
   "Start the reporting clock": "రిపోర్టింగ్ గడియారం ప్రారంభించండి",
+  "Cyber fraud": "సైబర్ మోసం",
+  "Lost money? Report it now": "డబ్బు పోయిందా? ఇప్పుడే ఫిర్యాదు చేయండి",
   "Features": "సౌకర్యాలు",
   "Emergency": "అత్యవసరం",
   "Help": "సహాయం",

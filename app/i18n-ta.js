@@ -903,6 +903,8 @@ export default {
   "Cleared. Reloading…": "அழிக்கப்பட்டது. மீண்டும் ஏற்றப்படுகிறது…",
   "Call for help or open SOS": "உதவிக்கு அழைக்கவும் அல்லது SOS-ஐத் திறக்கவும்",
   "Start the reporting clock": "புகாரளிப்புக் கடிகாரத்தைத் தொடங்கு",
+  "Cyber fraud": "இணைய மோசடி",
+  "Lost money? Report it now": "பணம் போனதா? இப்போதே புகாரளியுங்கள்",
   "Features": "வசதிகள்",
   "Emergency": "அவசரம்",
   "Help": "உதவி",

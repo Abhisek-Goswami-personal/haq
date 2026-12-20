@@ -109,7 +109,7 @@ Location is optional and never leaves the device unless the person sends a compl
 
 ## SOS: when it is happening right now
 
-A red **Is it happening right now?** card sits at the top of the Report page, and the emergency strip on the Scam page ("Call 112. Lost money? Call 1930.") has an **Open SOS** link (`report.html#sos`). Both open Report's full-screen SOS screen. The red **SOS** button on Home and in the top bar opens Intelligent SOS instead. Every step waits for the person's tap:
+A red **Is it happening right now?** card sits at the top of the Report page and opens Report's full-screen SOS screen (`report.html#sos`). The emergency bar at the top of Haq has three buttons instead: **SOS** opens Intelligent SOS, **Cyber fraud** opens Scam (in India it calls the national cyber fraud line 1930 straight away), and **Data breach** opens the reporting clock. Every step waits for the person's tap:
 
 1. **Call 112 now** opens the phone's dialler with 112 ready. The screen also mentions that on many smartphones, pressing the power button 3 times quickly starts a 112 panic call.
 2. **Share where you are.** Only after the person taps **Yes, use my location** does Haq read the GPS. It shows the position in large numbers to read out to the 112 operator, updates while the screen is open, and keeps a location record for the report.

@@ -901,6 +901,8 @@ export default {
   "Cleared. Reloading…": "ಅಳಿಸಲಾಗಿದೆ. ಮತ್ತೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
   "Call for help or open SOS": "ಸಹಾಯಕ್ಕಾಗಿ ಕರೆ ಮಾಡಿ ಅಥವಾ SOS ತೆರೆಯಿರಿ",
   "Start the reporting clock": "ವರದಿ ಮಾಡುವ ಗಡಿಯಾರ ಶುರುಮಾಡಿ",
+  "Cyber fraud": "ಸೈಬರ್ ವಂಚನೆ",
+  "Lost money? Report it now": "ಹಣ ಹೋಯಿತೇ? ಈಗಲೇ ವರದಿ ಮಾಡಿ",
   "Features": "ಸೌಲಭ್ಯಗಳು",
   "Emergency": "ತುರ್ತು",
   "Help": "ಸಹಾಯ",

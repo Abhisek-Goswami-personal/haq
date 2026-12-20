@@ -903,6 +903,8 @@ export default {
   "Cleared. Reloading…": "مٹا دیا۔ دوبارہ لوڈ ہو رہا ہے…",
   "Call for help or open SOS": "مدد کے لیے کال کریں یا SOS کھولیں",
   "Start the reporting clock": "رپورٹنگ کلاک شروع کریں",
+  "Cyber fraud": "سائبر دھوکہ",
+  "Lost money? Report it now": "پیسے گئے؟ ابھی رپورٹ کریں",
   "Features": "سہولیات",
   "Emergency": "ہنگامی",
   "Help": "مدد",
