@@ -32,7 +32,7 @@ h1,h2,h3{line-height:1.2;margin:0}
 .nx-right{margin-inline-start:auto;min-width:0}
 /* The existing language bar, kept as it is: language, dark mode, how translation works. The settings popover is replaced by the dock. */
 .langbar{display:flex;align-items:center;gap:8px;position:relative}
-.langbar select{font:inherit;font-size:.85rem;max-width:104px;min-height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 6px}
+.langbar select{font:inherit;font-size:.85rem;max-width:104px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 6px}
 .theme-toggle{display:inline-grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--fill);color:var(--ink);cursor:pointer}
 .theme-toggle .tt-moon{display:none}[data-theme="dark"] .theme-toggle .tt-sun{display:none}[data-theme="dark"] .theme-toggle .tt-moon{display:inline}
 .langbar .mt-settings{display:none}
@@ -292,7 +292,7 @@ main{padding-top:16px}
 
 /* ----- Team check 15 Dec: reachability, drawer, polish ----- */
 .nx-right{display:flex;align-items:center;gap:8px}
-.nx-sosbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:20px;background:linear-gradient(180deg,#ff4a55,#c4161c);color:#fff;text-decoration:none;font-size:.85rem}
+.nx-sosbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:20px;background:linear-gradient(180deg,#ff4a55,#c4161c);color:#fff;text-decoration:none;font-size:.85rem}
 .nx-sosbtn .i{width:18px;height:18px}
 .nx-drawer{background:light-dark(rgba(250,250,252,.9),rgba(34,34,38,.9))}
 .dev-base{margin:0}
@@ -325,9 +325,9 @@ body.tool-mode .tool-head{margin-top:10px}body.tool-mode .tool-seg{margin-block:
 body:has(.tool-head) .nx-emerg{display:none}
 .f-hero .dev-phone{max-width:230px;margin-inline:auto}.f-hero .dev-laptop{max-width:min(100%,80dvh);margin-inline:auto}
 .seg a{flex:none}
-.nx-brk{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--fill);color:var(--ink)}
+.nx-brk{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill);color:var(--ink)}
 .nx-brk .i{width:20px;height:20px}
-.langbar summary,.theme-toggle{min-height:40px;min-width:40px}
+.langbar summary,.theme-toggle{min-height:44px;min-width:44px}
 body.tool-mode .tool-head,body.tool-mode .tool-seg{margin-inline:max(16px,4vw,calc((100vw - 1000px)/2))}
 .hero-hook{display:none}.nx-hero .hero-logo{width:72px;height:72px}
 /* Emergency row on Home: SOS and Data breach as small red capsules that glow (19 Dec).
@@ -342,7 +342,7 @@ body:not(.tool-mode):not(:has(.tool-head)) .nx-top .nx-sosbtn,body:not(.tool-mod
 @media(max-width:699px){
   body.tool-mode .tool-head{margin-top:8px}
   body.tool-mode .tool-head h1{font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  body.tool-mode .th-back{width:36px;height:36px}
+  body.tool-mode .th-back{width:44px;height:44px}
   body.tool-mode .tool-seg{margin-block:6px 8px}
   .tool-seg{padding:3px;width:auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
   .tool-seg a{display:grid;place-content:center;min-height:36px;min-width:0;padding:6px;text-align:center;font-size:.85rem;white-space:normal;line-height:1.2}
@@ -396,3 +396,7 @@ body.at-home .nx-search .home-search{min-height:56px;font-size:1.05rem}
 .nw-item b{display:block;font-size:15px}.nw-item span span{display:block;font-size:13.5px;line-height:1.4;color:var(--soft);margin-top:2px}
 /* Smallest phones (320 px): inside a feature the top bar fits without the language box under the theme button (Home stays in the bottom bar). Kept last so it wins. */
 @media(max-width:340px){.nx-right,.nx-right .langbar{gap:4px}.nx-menu{width:36px}.nx-sosbtn{padding:0 8px}.nx-brk{width:36px}.nx-top .theme-toggle,.nx-top .mt-help,.nx-top .mt-help summary{width:36px;min-width:36px}.nx-top{gap:3px}.nx-top .lang-pick{min-width:0}.nx-top .lang-pick select{max-width:104px;font-size:13px}body.tool-mode .nx-top .nx-brand,body:has(.tool-head) .nx-top .nx-brand{display:none}}
+
+/* Issue 242: every top bar button is at least 44 px to tap, even where a small phone draws it narrower */
+.nx-sosbtn,.nx-brk,.theme-toggle,.langbar summary,.th-back,.nx-menu,.nx-top .mt-help summary{position:relative}
+.nx-sosbtn::after,.nx-brk::after,.theme-toggle::after,.langbar summary::after,.th-back::after,.nx-menu::after,.nx-top .mt-help summary::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
