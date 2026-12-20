@@ -1,0 +1,1 @@
+- Fixed: search found nothing for everyday words a scared person types, such as "पैसे कट गए", "টাকা কেটে নিয়েছে প্রতারক", "someone took money from my account", "ऑटो वाले ने छेड़छाड़ की" or "ডেটা ফাঁস হয়েছে". They now lead to the 1930 helpline, Report or the breach clock.
