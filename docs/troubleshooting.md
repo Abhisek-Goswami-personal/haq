@@ -21,7 +21,7 @@ Haq saves itself on your phone so it works offline. A new version is picked up t
 
 1. Open Haq with internet on.
 2. Close it completely, then open it again.
-3. Still old? Clear the site's data. In Chrome, tap the icon to the left of the address, open **Site settings**, and clear or delete the site's data. On iPhone, go to **Settings → Safari** (on newer iPhones, **Settings → Apps → Safari**), then **Advanced → Website Data**, find the site and delete it.
+3. Still old? Clear the site's data. In Chrome, tap the icon to the left of the address, open **Site settings**, and clear or delete the site's data. On iPhone, go to **Settings > Safari** (on newer iPhones, **Settings > Apps > Safari**), then **Advanced > Website Data**, find the site and delete it.
 
 Clearing site data also removes your saved language, dark mode choice and SOS contact. Set them again after.
 
@@ -33,7 +33,7 @@ Clearing site data also removes your saved language, dark mode choice and SOS co
 
 ## My location isn't found (SOS or Report)
 
-- Haq asks for your location only when you tap the button. If you tapped **Block** before, allow it again: tap the icon to the left of the address, then **Permissions → Location → Allow**. On iPhone: **Settings → Privacy & Security → Location Services → Safari Websites → While Using**.
+- Haq asks for your location only when you tap the button. If you tapped **Block** before, allow it again: tap the icon to the left of the address, then **Permissions > Location > Allow**. On iPhone: **Settings > Privacy & Security > Location Services > Safari Websites > While Using**.
 - Turn on your phone's location (GPS).
 - Go near a window or outside. Indoors, GPS can take up to 25 seconds or be less accurate.
 - No location at all? You can still type the town or place yourself.

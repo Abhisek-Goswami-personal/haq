@@ -33,7 +33,7 @@ order: 1
 - **Moving around.** Pages cross-fade into each other, cards and buttons press in when tapped and Report steps slide in. On phones the tabs are at the bottom; on iPads and computers they sit at the top. *Reduce motion* turns the movement off.
 - **One feature per tab.** Home, Report, Schemes, Check and Community each open with a large title, a short line, and **What you can do here**. Each tab ends with its own questions, and Home has general questions too, including **Where do my screenshots and proofs go?** (they stay on your phone).
 - **Help at the bottom of every page:** **Report an issue** (a GitHub issue), **Having trouble? Read the guide** (these docs), **Still stuck? Contact us** and **Request a feature** (the contact section of abhisek-goswami.com), and **Join the community**.
-- **Light or dark.** Light is the default. The ☀ button at the top switches to a soft dark look and remembers the choice on your device.
+- **Light or dark.** Light is the default. The sun button at the top switches to a soft dark look and remembers the choice on your device.
 - **The i button** explains how to read Haq in any language (see [Languages and translation](translation.md)).
 
 ## See it work

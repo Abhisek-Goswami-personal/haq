@@ -1,7 +1,7 @@
 // Malayalam. Checked against the English reference in lib/i18n.js; a missing key falls back to English.
 export default {
   sos: {
-    name: "മലയാളം", title: "Haq SOS",
+    name: "മലയാളം", title: "Haq Intelligent SOS",
     hold: "SOS-നായി അമർത്തിപ്പിടിക്കുക", "hold.hint": "1 സെക്കൻഡ് അമർത്തിപ്പിടിക്കുക",
     min: "മിനിറ്റ്", call: "{n}-ലേക്ക് വിളിക്കുക",
     send: "എന്റെ ലൊക്കേഷൻ അയയ്ക്കുക", "send.update": "ഇപ്പോൾ തന്നെ അപ്ഡേറ്റ് അയയ്ക്കുക",

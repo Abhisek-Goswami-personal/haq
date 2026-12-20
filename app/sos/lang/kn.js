@@ -1,7 +1,7 @@
 // Kannada. Checked against the English reference in lib/i18n.js; a missing key falls back to English.
 export default {
   sos: {
-    name: "ಕನ್ನಡ", title: "Haq SOS",
+    name: "ಕನ್ನಡ", title: "Haq Intelligent SOS",
     hold: "SOS ಗಾಗಿ ಒತ್ತಿ ಹಿಡಿಯಿರಿ", "hold.hint": "1 ಸೆಕೆಂಡ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
     min: "ನಿಮಿಷ", call: "{n} ಗೆ ಕರೆ ಮಾಡಿ",
     send: "ನನ್ನ ಸ್ಥಳವನ್ನು ಕಳುಹಿಸಿ", "send.update": "ಈಗಲೇ ಅಪ್‌ಡೇಟ್ ಕಳುಹಿಸಿ",

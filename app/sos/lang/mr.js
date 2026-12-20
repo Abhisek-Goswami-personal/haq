@@ -1,7 +1,7 @@
 // Marathi. Checked against the English reference in lib/i18n.js; a missing key falls back to English.
 export default {
   sos: {
-    name: "मराठी", title: "Haq SOS",
+    name: "मराठी", title: "Haq Intelligent SOS",
     hold: "SOS साठी दाबून धरा", "hold.hint": "1 सेकंद दाबून धरा",
     min: "मिनिटे", call: "{n} वर कॉल करा",
     send: "माझे लोकेशन पाठवा", "send.update": "आत्ता अपडेट पाठवा",

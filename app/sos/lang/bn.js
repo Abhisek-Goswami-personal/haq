@@ -1,7 +1,7 @@
 // Bengali. Checked against the English reference in lib/i18n.js; a missing key falls back to English.
 export default {
   sos: {
-    name: "বাংলা", title: "Haq SOS",
+    name: "বাংলা", title: "Haq Intelligent SOS",
     hold: "SOS-এর জন্য চেপে ধরুন", "hold.hint": "1 সেকেন্ড চেপে ধরে রাখুন",
     min: "মিনিট", call: "{n}-এ কল করুন",
     send: "আমার লোকেশন পাঠান", "send.update": "এখনই আপডেট পাঠান",

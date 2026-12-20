@@ -1,7 +1,7 @@
 // Urdu. Checked against the English reference in lib/i18n.js; a missing key falls back to English.
 export default {
   sos: {
-    name: "اردو", title: "Haq SOS",
+    name: "اردو", title: "Haq Intelligent SOS",
     hold: "SOS کے لیے دبا کر رکھیں", "hold.hint": "1 سیکنڈ دبا کر رکھیں",
     min: "منٹ", call: "{n} پر کال کریں",
     send: "میری لوکیشن بھیجیں", "send.update": "ابھی اپڈیٹ بھیجیں",

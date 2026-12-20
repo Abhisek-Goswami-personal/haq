@@ -4,7 +4,7 @@ description: How Haq is tested, built, signed and deployed to haq.abhisek-goswam
 order: 8
 ---
 
-**In one line:** change → pull request → tests → owner approval → merge → build with fingerprinted packs → Cloudflare deploy → every app updates itself.
+**In one line:** change > pull request > tests > owner approval > merge > build with fingerprinted packs > Cloudflare deploy > every app updates itself.
 
 ## What runs where
 
@@ -28,27 +28,27 @@ order: 8
 
 **1. GitHub repository settings**
 
-- **Settings → Rules → Rulesets.** Haq uses two rulesets on `main`:
+- **Settings > Rules > Rulesets.** Haq uses two rulesets on `main`:
   - `main-1` blocks force pushes and deleting the branch.
   - `main-2` requires a pull request with 1 approval from the code owner (stale approvals are dismissed) and the `test` status check. Only the *Repository admin* role may bypass it, so outside changes always need the owner's approval.
 - **`.github/CODEOWNERS`** names the owner for every file (`*`).
-- **Settings → General:** release immutability on, sign-off on web-based commits on, auto-merge off.
-- **Settings → Actions → General → Workflow permissions:** *Read and write*, so the weekly watcher can open issues.
+- **Settings > General:** release immutability on, sign-off on web-based commits on, auto-merge off.
+- **Settings > Actions > General > Workflow permissions:** *Read and write*, so the weekly watcher can open issues.
 
 **2. Cloudflare**
 
-- **Workers & Pages → Create → Import a repository** → choose `haq`.
+- **Workers & Pages > Create > Import a repository** > choose `haq`.
 - Build command `npm run build`, deploy command `npx wrangler deploy`.
-- After the first deploy: **haq → Settings → Domains & Routes → Add → Custom domain** → `haq.abhisek-goswami.com`.
+- After the first deploy: **haq > Settings > Domains & Routes > Add > Custom domain** > `haq.abhisek-goswami.com`.
 
 **3. Docs on abhisek-goswami.com**
 
-- In Cloudflare, open the **portfolio** Worker → **Settings → Builds → Deploy hooks** → create one and copy its URL.
-- In the `haq` GitHub repo: **Settings → Secrets and variables → Actions → New secret**, named `PORTFOLIO_DEPLOY_HOOK`, with that URL.
+- In Cloudflare, open the **portfolio** Worker > **Settings > Builds > Deploy hooks** > create one and copy its URL.
+- In the `haq` GitHub repo: **Settings > Secrets and variables > Actions > New secret**, named `PORTFOLIO_DEPLOY_HOOK`, with that URL.
 
 **4. Manifest signing (optional)**
 
-On your own computer, run `node scripts/keygen.mjs`. Save the **private** key only as a Cloudflare build secret named `HAQ_SIGNING_KEY` (haq Worker → Settings → Builds → Variables and secrets, type Secret; it is needed while Haq is built, so the runtime variables don't work). Save the **public** key as `app/public-key.txt` and commit it. The app then shows *manifest signature verified* in its footer.
+On your own computer, run `node scripts/keygen.mjs`. Save the **private** key only as a Cloudflare build secret named `HAQ_SIGNING_KEY` (haq Worker > Settings > Builds > Variables and secrets, type Secret; it is needed while Haq is built, so the runtime variables don't work). Save the **public** key as `app/public-key.txt` and commit it. The app then shows *manifest signature verified* in its footer.
 
 ## Updating the privacy notice
 
@@ -78,14 +78,14 @@ The home page's **Questions people ask** section and the `FAQPage` data hold the
 
 GitHub's own servers are in the US, and many Indian government sites block them, so about half the sources show as "could not check". To check them from India, run the watcher on your own computer:
 
-1. On GitHub: **Settings → Actions → Runners → New self-hosted runner**, pick your computer's system, and follow the commands it shows. When it asks for extra labels, type `india`.
+1. On GitHub: **Settings > Actions > Runners > New self-hosted runner**, pick your computer's system, and follow the commands it shows. When it asks for extra labels, type `india`.
 2. Start the runner (`./run.sh`, or `run.cmd` on Windows), or install it as a service so it starts with the computer: `./svc.sh install` then `./svc.sh start` on a Mac (no `sudo`), `sudo ./svc.sh install` and `sudo ./svc.sh start` on Linux, or answer Yes to "run as service" on Windows. On a Mac, choose ARM64 for Apple chips (M1 and later) and x64 for Intel. The runner only works while the computer is awake.
-3. On GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**, name `WATCH_RUNNER`, value `india`.
-4. **Actions → watch official sources → Run workflow** to test it.
+3. On GitHub: **Settings > Secrets and variables > Actions > Variables > New repository variable**, name `WATCH_RUNNER`, value `india`.
+4. **Actions > watch official sources > Run workflow** to test it.
 
 If the computer is off at run time, the job waits and runs when it comes back (up to a day). To go back to GitHub's servers, delete the `WATCH_RUNNER` variable.
 
-Safety: the repository is public, so keep **Settings → Actions → General → Fork pull request workflows** on "Require approval for all external contributors", and never approve a run you haven't read. Only the watcher uses the `india` runner.
+Safety: the repository is public, so keep **Settings > Actions > General > Fork pull request workflows** on "Require approval for all external contributors", and never approve a run you haven't read. Only the watcher uses the `india` runner.
 
 ## The one server part: SOS live location
 

@@ -127,7 +127,7 @@ main{max-width:980px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-lef
 .tour-tip.swap{animation:swapin .35s var(--ease)}
 .tour-bar{display:flex;align-items:center;gap:12px}.tour-bar #tour-count{font-variant-numeric:tabular-nums;color:var(--soft);min-width:3.2em;text-align:center}
 .tour-dots{display:flex;gap:6px}.tour-dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s var(--ease),background .25s}.tour-dots i.on{width:22px;background:var(--pink)}
-[dir="rtl"] .tour-bar .ic .i{transform:scaleX(-1)}
+[dir="rtl"] .tour-bar .ic .i,[dir="rtl"] .th-back .i{transform:scaleX(-1)}
 
 /* Questions */
 .faq-list{display:grid;gap:8px}
@@ -395,8 +395,10 @@ body.at-home .nx-search .home-search{min-height:56px;font-size:1.05rem}
 .nw-item>.i,.nw-item>svg{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;color:#fff;background:var(--pink)}
 .nw-item b{display:block;font-size:15px}.nw-item span span{display:block;font-size:13.5px;line-height:1.4;color:var(--soft);margin-top:2px}
 /* Smallest phones (320 px): inside a feature the top bar fits without the language box under the theme button (Home stays in the bottom bar). Kept last so it wins. */
-@media(max-width:340px){.nx-right,.nx-right .langbar{gap:4px}.nx-menu{width:36px}.nx-sosbtn{padding:0 8px}.nx-brk{width:36px}.nx-top .theme-toggle,.nx-top .mt-help,.nx-top .mt-help summary{width:36px;min-width:36px}.nx-top{gap:3px}.nx-top .lang-pick{min-width:0}.nx-top .lang-pick select{max-width:104px;font-size:13px}body.tool-mode .nx-top .nx-brand,body:has(.tool-head) .nx-top .nx-brand{display:none}}
+@media(max-width:399px){.nx-top{gap:4px;padding-inline:8px}.nx-right,.nx-right .langbar{gap:4px}.nx-top .lang-pick{min-width:0}.nx-top .lang-pick select{min-width:0;max-width:80px}}
+@media(max-width:359px){body.tool-mode .nx-top .nx-brand,body:has(.tool-head) .nx-top .nx-brand{display:none}}
+@media(max-width:340px){.nx-right,.nx-right .langbar{gap:4px}.nx-menu{width:36px}.nx-sosbtn{padding:0 8px}.nx-top .theme-toggle,.nx-top .mt-help,.nx-top .mt-help summary{width:36px;min-width:36px}.nx-top{gap:3px}.nx-top .lang-pick{min-width:0}.nx-top .lang-pick select{max-width:104px;font-size:13px}body.tool-mode .nx-top .nx-brand,body:has(.tool-head) .nx-top .nx-brand{display:none}}
 
 /* Issue 242: every top bar button is at least 44 px to tap, even where a small phone draws it narrower */
-.nx-sosbtn,.nx-brk,.theme-toggle,.langbar summary,.th-back,.nx-menu,.nx-top .mt-help summary{position:relative}
-.nx-sosbtn::after,.nx-brk::after,.theme-toggle::after,.langbar summary::after,.th-back::after,.nx-menu::after,.nx-top .mt-help summary::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.nx-sosbtn,.nx-brk,.theme-toggle,.langbar summary,.th-back,.nx-menu,.nx-top .mt-help summary,.nx-brand a{position:relative}
+.nx-sosbtn::after,.nx-brk::after,.theme-toggle::after,.langbar summary::after,.th-back::after,.nx-menu::after,.nx-top .mt-help summary::after,.nx-brand a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
