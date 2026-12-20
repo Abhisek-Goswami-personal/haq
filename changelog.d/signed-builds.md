@@ -1,0 +1,1 @@
+- Builds are now signed: the public key is published at public-key.txt, and Report, Scam and Schemes show "manifest signature verified" in their footer. The deploy guide now points to the right Cloudflare place for the signing secret.

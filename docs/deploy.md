@@ -48,7 +48,7 @@ order: 8
 
 **4. Manifest signing (optional)**
 
-On your own computer, run `node scripts/keygen.mjs`. Save the **private** key only as a Cloudflare build secret named `HAQ_SIGNING_KEY` (haq Worker → Settings → Variables and secrets, type Secret). Save the **public** key as `app/public-key.txt` and commit it. The app then shows *manifest signature verified* in its footer.
+On your own computer, run `node scripts/keygen.mjs`. Save the **private** key only as a Cloudflare build secret named `HAQ_SIGNING_KEY` (haq Worker → Settings → Builds → Variables and secrets, type Secret; it is needed while Haq is built, so the runtime variables don't work). Save the **public** key as `app/public-key.txt` and commit it. The app then shows *manifest signature verified* in its footer.
 
 ## Updating the privacy notice
 
