@@ -395,6 +395,7 @@ function goTo(n, scroll = true) {
   draft?.save({ step, proof: [...proofTicks] });
   if (step === STEPS.length) renderSummary();
   $("error").hidden = true;
+  homeError();
   if (scroll) $("form").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -407,9 +408,11 @@ function validate(n) {
     showError(m);
     if (el) {
       el.classList.add("ask-here");
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      // The message sits right above the question, so it is on screen with the outline.
+      el.before($("error"));
+      $("error").scrollIntoView({ behavior: "smooth", block: "center" });
       el.querySelector("input,select,textarea")?.focus({ preventScroll: true });
-      const clear = () => { el.classList.remove("ask-here"); $("error").hidden = true; };
+      const clear = () => { el.classList.remove("ask-here"); $("error").hidden = true; homeError(); };
       el.addEventListener("change", clear, { once: true });
       el.addEventListener("input", clear, { once: true });
     }
@@ -913,7 +916,7 @@ function details() {
 $("go").addEventListener("click", () => showRoute(false));
 $("quick").addEventListener("click", () => showRoute(true));
 function showRoute(quick) {
-  for (const n of quick ? [1, 2] : [1, 2, 6]) if (!validate(n)) { if (n !== 6) { goTo(n); showError($("error").textContent); } return; }
+  for (const n of quick ? [1, 2] : [1, 2, 6]) if (!validate(n)) { if (n !== 6) { goTo(n); validate(n); } return; }
   $("quick-note").hidden = !quick;
   const report = buildReport({ pack, platform: platform(), place: place(), types: checked("type"), victims: victims(), answers: answers(), service: service() });
   const d = details();
@@ -1127,6 +1130,8 @@ $("print").addEventListener("click", () => {
 });
 
 function showError(msg) { $("error").textContent = msg; $("error").hidden = false; }
+// After a step changes, the message goes back under Back and Next.
+function homeError() { document.querySelector(".wizard-nav").after($("error")); }
 
 init();
 

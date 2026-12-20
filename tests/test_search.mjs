@@ -45,6 +45,17 @@ const cases = [
   ["ich wurde betrogen", [/Report a scam/], [/AIS-189/]],
   ["বয়স্ক মায়ের জন্য ভাতা", [/Find government schemes/], []],
   ["rente für meine mutter", [/Find government schemes/], []],
+  // 20 Dec: what a scared person types, in their own words.
+  ["पैसे कट गए", [/1930/], []],
+  ["টাকা কেটে নিয়েছে প্রতারক", [/1930/], []],
+  ["someone took money from my account", [/1930/], []],
+  ["ক্যাব চালক আমাকে হয়রানি করেছে", [/Report abuse or harassment/], []],
+  ["ऑटो वाले ने छेड़छाड़ की", [/Report abuse or harassment/], []],
+  ["ডেটা ফাঁস হয়েছে", [/data breach/], []],
+  // A hacked account is not always lost money: the 1930 call must not be the first row (Enter would dial it).
+  ["my account was hacked", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
+  ["मेरा खाता हैक हो गया", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
+  ["আমার অ্যাকাউন্ট হ্যাক হয়েছে", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
 ];
 let n = 0;
 for (const [q, must, mustNot] of cases) {
