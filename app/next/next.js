@@ -419,13 +419,13 @@ $("#s-save").addEventListener("click", () => {
 });
 $("#s-go").addEventListener("click", () => { $("#sheet-settings").close(); document.getElementById("mt-go")?.click(); });
 $("#sc-go").addEventListener("click", async () => {
-  const mine = (k) => /^haq[.-]/.test(k);
+  const mine = (k) => /^haq[.-]/.test(k), done = mt("Cleared. Reloading…"); // before the language choice is cleared
   try { Object.keys(localStorage).filter(mine).forEach((k) => localStorage.removeItem(k)); } catch { /* ignore */ }
   try { Object.keys(sessionStorage).filter(mine).forEach((k) => sessionStorage.removeItem(k)); } catch { /* ignore */ }
   try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch { /* ignore */ }
   try { document.cookie.split(";").forEach((c) => { const n = c.split("=")[0].trim(); if (n) document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`; }); } catch { /* ignore */ }
   try { for (const k of await caches.keys()) if (/^haq/.test(k)) await caches.delete(k); } catch { /* ignore */ }
-  $("#sc-msg").textContent = "Cleared. Reloading…"; setTimeout(() => location.assign(location.pathname), 600);
+  $("#sc-msg").textContent = done; setTimeout(() => location.assign(location.pathname), 600);
 });
 // The tips switch comes from Haq's own tips.js; it is drawn into the language bar's hidden settings, so it is moved here.
 const tipsSet = document.getElementById("tips-set"); if (tipsSet) $("#tips-slot").append(tipsSet);
