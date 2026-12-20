@@ -13,6 +13,8 @@ for (const f of ["compliance.js", "report.js", "benefits.js", "next/next.js"]) {
 }
 assert.match(sw, /mode === "navigate"/, "sw.js: only page loads may fall back to Home when offline");
 assert.match(readFileSync(new URL("../app/common.js", import.meta.url), "utf8"), /"\.\/sos\/sw\.js"/, "common.js: SOS must be saved for offline use on the first visit to any page");
+// Home waits for the words in other languages, so the page has often loaded before next.js runs; a bare "load" listener then never fires and nothing is saved for offline.
+assert.match(readFileSync(new URL("../app/next/next.js", import.meta.url), "utf8"), /readyState === "complete" \? keep\(\)/, "next.js: Home must save the offline copy even when the page finished loading first (Hindi and other languages)");
 console.log("service worker ok");
 
 // Every offline worker takes its version from the build, so a release can never leave a phone on an old copy.
