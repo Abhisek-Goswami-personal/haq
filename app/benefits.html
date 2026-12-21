@@ -7,7 +7,7 @@
 <meta name="description" content="Answer a few questions and see the central government schemes in India you may be able to join: pensions, insurance, health cover, farmer support, scholarships.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="emerg-bar.css">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e3165b">
@@ -27,7 +27,7 @@
 <script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to share Aadhaar or income proof here?", "acceptedAnswer": {"@type": "Answer", "text": "No. Haq only asks simple questions, on your phone. You need documents only when you apply on the official website or at the office."}}, {"@type": "Question", "name": "Is this an application?", "acceptedAnswer": {"@type": "Answer", "text": "No. Haq shows the schemes you may get and how to apply. You apply yourself, on the official website or at the office."}}, {"@type": "Question", "name": "Why does it say \"may fit\"?", "acceptedAnswer": {"@type": "Answer", "text": "Every scheme has its own rules and checks. Haq gives a quick first check. The department makes the final decision."}}, {"@type": "Question", "name": "Which schemes are covered?", "acceptedAnswer": {"@type": "Answer", "text": "14 central government schemes, such as pensions, insurance, free hospital care, maternity benefit and scholarships. State schemes will come later."}}]}</script>
 </head>
 <body>
-<div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:112">112</a>. <a href="report.html#sos" class="sos-link" data-i18n="em.sos">Open SOS</a></div>
+<nav class="emergency em-bar" aria-label="Emergency"><a class="em-sos" href="sos/sos.html">SOS</a><a class="em-fraud" href="scam.html">Cyber fraud</a><a class="em-breach" href="./#/breach">Data breach</a></nav>
 <header class="top">
   <div class="wrap">
     <div class="topbar">
@@ -95,5 +95,6 @@
 </footer>
 <script type="module" src="benefits.js"></script>
 <script type="module" src="common.js"></script>
+<script type="module" src="emerg-bar.js"></script>
 </body>
 </html>

@@ -5,17 +5,18 @@
 import { icon } from "./icons.js";
 import { t, addDictionary, currentLang } from "./i18n.js";
 import { loadPack } from "./common.js";
+import { STOP_WORDS, LEADS_TO } from "./search-words.js";
 
 const KB = "https://abhisek-goswami.com/haq/";
 
 // Words people use, including Hinglish and Hindi or Bengali script, that point to the same place.
 const ACTIONS = [
-  { g: "do", ic: "siren", title: "SOS: call 112 and share where you are", sub: "If you are in danger right now", href: "report.html#sos", kw: "पीछा पाठलाग వెంబడి వెంబడిస్తున్నారు பின்தொடர் பின்தொடர்கிறார்கள் siguiendo siguen suit suivi پیچھا পিছু নিচ্ছে verfolgt sos danger emergency help unsafe follow following stalker police 112 khatra madad bachao bachaao खतरा मदद बचाओ পুলিশ বিপদ সাহায্য peligro urgence notfall gefahr" },
+  { g: "do", ic: "siren", title: "SOS: call 112 and share where you are", sub: "If you are in danger right now", href: "report.html#sos", kw: "पीछा پیچھا পিছু নিচ্ছে verfolgt sos danger emergency help unsafe follow following stalker police 112 khatra madad bachao bachaao खतरा मदद बचाओ পুলিশ বিপদ সাহায্য peligro urgence notfall gefahr" },
   { g: "do", ic: "shield", title: "Report abuse or harassment", sub: "Laws that may apply, where to complain, FIR ready", href: "report.html", said: true, kw: "report harassment abuse complaint shikayat chhed ched chhedchhad eve teasing molest touch threat bully cab taxi auto driver शिकायत छेड़छाड़ कैब टैक्सी ऑटो ड्राइवर উত্যক্ত অভিযোগ হয়রানি গালি ক্যাব ট্যাক্সি অটো অটোওয়ালা চালক hostigamiento acoso harcèlement belästigung" },
   { g: "do", ic: "doc", title: "File an FIR, Zero FIR or e-FIR", sub: "Ready FIR text, and where to file it online", href: "report.html", kw: "fir zero fir efir e-fir digital fir police station thana complaint online एफआईआर थाना এফআইআর থানা denuncia plainte anzeige" },
-  { g: "do", ic: "call", title: "Money lost in an online fraud: call 1930", sub: "National cyber crime helpline, then cybercrime.gov.in", href: "tel:1930", kw: "పోయాయి డబ్బులు పోయింది போய்விட்ட போய்விட்டது பணம் robaron robo dinero cuenta vole argent compte پیسے کٹ گئے اکاؤنٹ বিকাশ বিকাশে চলে গেছে fraud scam scammed scammer upi otp paisa paise money lost stolen payment bank debited deducted card debit credit refund dhokha thagi cyber 1930 vole argent धोखा ठगी ठग पैसे लूटे कट প্রতারণা প্রতারক ঠকিয়েছে টাকা কেটে estafa fraude betrug" },
+  { g: "do", ic: "call", title: "Money lost in an online fraud: call 1930", sub: "National cyber crime helpline, then cybercrime.gov.in", href: "tel:1930", kw: "پیسے کٹ گئے اکاؤنٹ বিকাশ বিকাশে চলে গেছে fraud scam scammed scammer upi otp paisa paise money lost stolen payment bank debited deducted card debit credit refund dhokha thagi cyber 1930 vole argent धोखा ठगी ठग पैसे लूटे कट প্রতারণা প্রতারক ঠকিয়েছে টাকা কেটে estafa fraude betrug" },
   { g: "do", ic: "landmark", title: "Bank fraud: the RBI 5-day rule from 1 January 2027", sub: "Guide on the Haq website", href: `${KB}answers/bank-fraud-5-day-rule/`, ext: true, kw: "rbi bank fraud 5 day five days unauthorised transaction zero liability upi card net banking refund बैंक ব্যাংক" },
-  { g: "do", ic: "alert", title: "Report a scam", sub: "What to do first, where to report in your country, a report ready to copy", href: "scam.html", kw: "whatsapp account taken over hacked hijacked boss ceo transfer statement of account zip rbi zip mca zip बॉस सीईओ ट्रांसफर व्हाट्सएप हैक ڈیجیٹل اریسٹ ویڈیو کال پولیس ভিডিও কলে পুলিশ एपीके फाइल এপিকে apk لون ایپ लोन ऐप धमकी डिजिटल अरेस्ट गिरफ़्तारी गिरफ्तारी पुलिस वीडियो कॉल सीबीआई police video call cbi customs appel vidéo betrogen betrüger abzocke প্রতারিত scam scammed scammer fraud phishing otp upi fake call sms whatsapp crypto investment job romance digital arrest cheated apk install link hacked हैक হ্যাক loan money lost stolen payment vole argent escroquerie ठगी धोखाधड़ी पैसे लूटे প্রতারণা estafa arnaque betrug" },
+  { g: "do", ic: "alert", title: "Report a scam", sub: "What to do first, where to report in your country, a report ready to copy", href: "scam.html", kw: "ڈیجیٹل اریسٹ ویڈیو کال پولیس ভিডিও কলে পুলিশ एपीके फाइल এপিকে apk لون ایپ लोन ऐप धमकी डिजिटल अरेस्ट गिरफ़्तारी गिरफ्तारी पुलिस वीडियो कॉल सीबीआई police video call cbi customs appel vidéo betrogen betrüger abzocke প্রতারিত scam scammed scammer fraud phishing otp upi fake call sms whatsapp crypto investment job romance digital arrest cheated apk install link hacked हैक হ্যাক loan money lost stolen payment vole argent escroquerie ठगी धोखाधड़ी पैसे लूटे প্রতারণা estafa arnaque betrug" },
   { g: "do", ic: "landmark", title: "Find government schemes", sub: "Pension, insurance, free treatment, farmers, maternity, scholarships", href: "benefits.html", kw: "ভাতা বয়স্ক বৃদ্ধ rente senioren witwe scheme schemes yojana sarkari government benefit pension insurance bima health treatment kisan farmer scholarship maternity elderly old age senior citizen widow disabled mother father parent agees personnes retraite योजना सरकारी बुज़ुर्ग बुजुर्ग वृद्ध পেনশন প্রকল্প programa programme" },
   { g: "do", ic: "clock", title: "I've had a data breach: who to tell and by when", sub: "Reporting clock for DPDP, GDPR and more", href: "compliance.html#clock", kw: "breach data breach leak hacked hack ransomware cert-in 72 hours dpdp gdpr notify report clock डेटा लीक ডেটা ফাঁস brecha violation datenpanne" },
   { g: "do", ic: "doc", title: "Check my privacy notice", sub: "Against India's DPDP Act and the GDPR", href: "compliance.html#step1", kw: "privacy notice policy check dpdp gdpr consent website app business प्राइवेसी গোপনীয়তা privacidad confidentialité datenschutz" },
@@ -23,6 +24,10 @@ const ACTIONS = [
   { g: "do", ic: "chat", title: "Community", sub: "Ask, suggest or report a problem", href: "community.html", kw: "community forum feedback question idea bug suggest समुदाय কমিউনিটি comunidad communauté" },
   { g: "do", ic: "lock", title: "How Haq keeps your data private", sub: "Privacy notice", href: "privacy.html", kw: "privacy data safe tracking cookies stored private notice" },
 ];
+
+// The distressed words in search-words.js lead to these entries.
+const LEAD = { sos: "SOS: call 112 and share where you are", harass: "Report abuse or harassment", money: "Money lost in an online fraud: call 1930", scam: "Report a scam", breach: "I've had a data breach: who to tell and by when", schemes: "Find government schemes" };
+for (const [k, title] of Object.entries(LEAD)) { const a = ACTIONS.find((x) => x.title === title); if (a) a.kw += ` ${LEADS_TO[k] || ""}`; }
 
 const HELPLINES = [
   ["112", "Emergency: police, fire, ambulance", "emergency police ambulance fire 112 khatra"],
@@ -384,7 +389,7 @@ const DICT = {
     "Ready FIR text, and where to file it online": "तयार FIR मजकूर, आणि तो ऑनलाइन कुठे दाखल करायचा",
     "Money lost in an online fraud: call 1930": "ऑनलाइन फसवणुकीत पैसे गेले: 1930 वर कॉल करा",
     "National cyber crime helpline, then cybercrime.gov.in": "राष्ट्रीय सायबर गुन्हे हेल्पलाइन, मग cybercrime.gov.in",
-    "Bank fraud: the RBI 5-day rule from 1 जानेवारी 2027": "बँक फसवणूक: 1 January 2027 पासून RBI चा 5 दिवसांचा नियम",
+    "Bank fraud: the RBI 5-day rule from 1 January 2027": "बँक फसवणूक: 1 January 2027 पासून RBI चा 5 दिवसांचा नियम",
     "Guide on the Haq website": "Haq च्या वेबसाइटवरील मार्गदर्शक",
     "Report a scam": "घोटाळ्याची तक्रार करा",
     "What to do first, where to report in your country, a report ready to copy": "आधी काय करायचे, तुमच्या देशात तक्रार कुठे करायची, कॉपी करण्यासाठी तयार तक्रार",
@@ -470,7 +475,7 @@ const DICT = {
     "Ready FIR text, and where to file it online": "تیار FIR متن، اور اسے آن لائن کہاں درج کریں",
     "Money lost in an online fraud: call 1930": "آن لائن دھوکہ دہی میں پیسے گئے: 1930 پر کال کریں",
     "National cyber crime helpline, then cybercrime.gov.in": "قومی سائبر کرائم ہیلپ لائن، پھر cybercrime.gov.in",
-    "Bank fraud: the RBI 5-day rule from 1 جنوری 2027": "بینک فراڈ: 1 January 2027 سے RBI کا 5 دن کا اصول",
+    "Bank fraud: the RBI 5-day rule from 1 January 2027": "بینک فراڈ: 1 January 2027 سے RBI کا 5 دن کا اصول",
     "Guide on the Haq website": "Haq کی ویب سائٹ پر گائیڈ",
     "Report a scam": "دھوکہ دہی کی رپورٹ کریں",
     "What to do first, where to report in your country, a report ready to copy": "پہلے کیا کریں، اپنے ملک میں کہاں رپورٹ کریں، کاپی کے لیے تیار رپورٹ",
@@ -642,7 +647,7 @@ const DICT = {
     "Ready FIR text, and where to file it online": "தயாரான FIR உரையும், அதை ஆன்லைனில் எங்கே பதிவு செய்வது என்பதும்",
     "Money lost in an online fraud: call 1930": "ஆன்லைன் மோசடியில் பணம் இழந்தீர்களா: 1930-ஐ அழையுங்கள்",
     "National cyber crime helpline, then cybercrime.gov.in": "தேசிய சைபர் கிரைம் உதவி எண், பிறகு cybercrime.gov.in",
-    "Bank fraud: the RBI 5-day rule from 1 ஜனவரி 2027": "வங்கி மோசடி: 1 January 2027 முதல் RBI-இன் 5 நாள் விதி",
+    "Bank fraud: the RBI 5-day rule from 1 January 2027": "வங்கி மோசடி: 1 January 2027 முதல் RBI-இன் 5 நாள் விதி",
     "Guide on the Haq website": "Haq இணையதளத்தில் வழிகாட்டி",
     "Report a scam": "மோசடியைப் புகாரளியுங்கள்",
     "What to do first, where to report in your country, a report ready to copy": "முதலில் என்ன செய்வது, உங்கள் நாட்டில் எங்கே புகாரளிப்பது, நகலெடுக்கத் தயாரான புகார்",
@@ -728,7 +733,7 @@ const DICT = {
     "Ready FIR text, and where to file it online": "തയ്യാറായ FIR വാചകവും അത് ഓൺലൈനായി എവിടെ ഫയൽ ചെയ്യണമെന്നും",
     "Money lost in an online fraud: call 1930": "ഓൺലൈൻ തട്ടിപ്പിൽ പണം നഷ്ടപ്പെട്ടു: 1930-ൽ വിളിക്കുക",
     "National cyber crime helpline, then cybercrime.gov.in": "ദേശീയ സൈബർ ക്രൈം ഹെൽപ്‌ലൈൻ, പിന്നെ cybercrime.gov.in",
-    "Bank fraud: the RBI 5-day rule from 1 ജനുവരി 2027": "ബാങ്ക് തട്ടിപ്പ്: 1 January 2027 മുതലുള്ള RBI 5 ദിവസ നിയമം",
+    "Bank fraud: the RBI 5-day rule from 1 January 2027": "ബാങ്ക് തട്ടിപ്പ്: 1 January 2027 മുതലുള്ള RBI 5 ദിവസ നിയമം",
     "Guide on the Haq website": "Haq വെബ്സൈറ്റിലെ ഗൈഡ്",
     "Report a scam": "തട്ടിപ്പ് റിപ്പോർട്ട് ചെയ്യുക",
     "What to do first, where to report in your country, a report ready to copy": "ആദ്യം എന്ത് ചെയ്യണം, നിങ്ങളുടെ രാജ്യത്ത് എവിടെ റിപ്പോർട്ട് ചെയ്യണം, കോപ്പി ചെയ്യാൻ തയ്യാറായ ഒരു റിപ്പോർട്ട്",
@@ -814,7 +819,7 @@ const DICT = {
     "Ready FIR text, and where to file it online": "ಸಿದ್ಧ FIR ಪಠ್ಯ, ಮತ್ತು ಅದನ್ನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಎಲ್ಲಿ ಸಲ್ಲಿಸಬೇಕು",
     "Money lost in an online fraud: call 1930": "ಆನ್‌ಲೈನ್ ವಂಚನೆಯಲ್ಲಿ ಹಣ ಕಳೆದುಕೊಂಡಿರಾ: 1930 ಗೆ ಕರೆ ಮಾಡಿ",
     "National cyber crime helpline, then cybercrime.gov.in": "ರಾಷ್ಟ್ರೀಯ ಸೈಬರ್ ಅಪರಾಧ ಸಹಾಯವಾಣಿ, ನಂತರ cybercrime.gov.in",
-    "Bank fraud: the RBI 5-day rule from 1 ಜನವರಿ 2027": "ಬ್ಯಾಂಕ್ ವಂಚನೆ: 1 January 2027 ರಿಂದ RBI ಯ 5 ದಿನಗಳ ನಿಯಮ",
+    "Bank fraud: the RBI 5-day rule from 1 January 2027": "ಬ್ಯಾಂಕ್ ವಂಚನೆ: 1 January 2027 ರಿಂದ RBI ಯ 5 ದಿನಗಳ ನಿಯಮ",
     "Guide on the Haq website": "Haq ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಮಾರ್ಗದರ್ಶಿ",
     "Report a scam": "ವಂಚನೆ ವರದಿ ಮಾಡಿ",
     "What to do first, where to report in your country, a report ready to copy": "ಮೊದಲು ಏನು ಮಾಡಬೇಕು, ನಿಮ್ಮ ದೇಶದಲ್ಲಿ ಎಲ್ಲಿ ವರದಿ ಮಾಡಬೇಕು, ಕಾಪಿ ಮಾಡಲು ಸಿದ್ಧ ವರದಿ",
@@ -892,12 +897,13 @@ async function buildIndex() {
 }
 
 // Little words people type ("uber driver abused me") that never decide a match.
-const STOP = new Set("someone somebody anyone कोई कोणीतरी आहे करत माझा माझी माझे मला ఎవరో నా నన్ను யாரோ என் என்னை எனது me mi mis el la los las del que estan esta un una mon ma mes je le les des du est une on कोई werde কেউ meinen meiner wurde wurden worden hat habe fur জন্য i me my mine from took we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली वाले थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई हो गया गई गए गये ले लिया আমি আমার আমাকে আমায় এর এবং কি থেকে করেছে দিয়েছে নিয়েছে নিয়ে হয়েছে গেছে ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
+const STOP = new Set(("someone somebody anyone कोई werde কেউ meinen meiner wurde wurden worden hat habe fur জন্য i me my mine from took we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली वाले थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई हो गया गई गए गये ले लिया আমি আমার আমাকে আমায় এর এবং কি থেকে করেছে দিয়েছে নিয়েছে নিয়ে হয়েছে গেছে ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour" + " " + STOP_WORDS).split(" "));
 
 export function search(q) {
   const all = fold(q).split(/[\s,.;:!?()/'’]+/).filter(Boolean);
   // "harassed", "cheating", "payments" also find "harassment", "cheat", "payment".
-  const words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => { const s = w.replace(/(ment|ing|ed|es|s)$/, ""); return s.length >= 5 ? s : w; }); // "united" stays whole
+  let words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => { const s = w.replace(/(ment|ing|ed|es|s)$/, ""); return s.length >= 5 ? s : w; }); // "united" stays whole
+  if (!words.length) words = all.filter((w) => w.length > 1); // "help" alone still searches
   if (!words.length) return [];
   // Most words must match; with two or more, one may miss ("shouting" finds verbal abuse even if "driver" isn't there).
   const misses = words.length >= 2 ? Math.max(1, Math.floor(words.length * 0.4)) : 0;
@@ -911,8 +917,12 @@ export function search(q) {
     s -= missed * 0.5;
     if (s > 0) scored.push([s + (e.g === "do" ? 2 : e.g === "help" ? 1 : 0), e]);
   }
-  // Never a dead end: when nothing matches, show the "do" and "help" entries that any single word finds.
-  if (!scored.length) for (const e of index) if ((e.g === "do" || e.g === "help") && words.some((w) => w.length > 2 && (e.hay.startsWith(w) || e.hay.includes(` ${w}`)))) scored.push([e.g === "do" ? 2 : 1, e]);
+  // Never a dead end: if nothing matches every word, the "do" and "help" entries that most words find come first.
+  if (!scored.length) for (const e of index) {
+    if (e.g !== "do" && e.g !== "help") continue;
+    const hit = words.filter((w) => w.length > 2 && (e.hay.startsWith(w) || e.hay.includes(` ${w}`))).length;
+    if (hit) scored.push([hit * 2 + (e.g === "do" ? 1 : 0), e]);
+  }
   return scored.sort((a, b) => b[0] - a[0]).map(([, e]) => e);
 }
 

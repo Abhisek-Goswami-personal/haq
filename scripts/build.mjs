@@ -35,12 +35,6 @@ cpSync(join(root, "app"), dist, { recursive: true });
 cpSync(join(root, "packs"), join(dist, "packs"), { recursive: true });
 // The sample host app is for developers to run themselves (it needs module files copied in), so it is not published.
 cpSync(join(root, "examples"), join(dist, "examples"), { recursive: true, filter: (src) => !src.includes("module-in-your-app") });
-// Each country's emergency numbers and who they reach, from the Scam pack, for the red strip (theme.js).
-{
-  const em = Object.fromEntries(JSON.parse(readFileSync(join(root, "packs/scam/world.json"), "utf8")).countries.map((c) => [c.code, c.calls]));
-  const navPath = join(dist, "theme.js");
-  writeFileSync(navPath, readFileSync(navPath, "utf8").replace("{/*__EMERGENCY__*/}", JSON.stringify(em)));
-}
 
 // Put the navigation bar, the search button and every icon into the pages, so they
 // show with the first paint instead of waiting for the scripts and language files.

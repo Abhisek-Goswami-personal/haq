@@ -26,7 +26,7 @@ const raw0 = await readFile(join(root, "_headers"), "utf8");
 const headers = Object.fromEntries(raw0.split("\n\n")[0].split("\n").slice(1).filter((l) => l.includes(":")).map((l) => { const i = l.indexOf(":"); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
 const raw = await readFile(join(root, "_headers"), "utf8");
 headers["Content-Security-Policy"] = raw.split("/phone/*")[1].match(/Content-Security-Policy: (.*)/)[1]; // the rule for /phone/* (adds WebAssembly for the on-device OCR)
-const serve = () => new Promise((ok) => { const s = createServer(async (req, res) => { const p = new URL(req.url, "http://x").pathname; const f = normalize(join(root, p)); if (!f.startsWith(root + "phone/") && f !== root + "icons.js" && f !== root + "style.css") { res.writeHead(404); return res.end(); } try { res.writeHead(200, { ...headers, "Content-Type": TYPES[extname(f)] || "application/octet-stream" }); res.end(await readFile(f)); } catch { res.writeHead(404); res.end(); } }); s.listen(0, "127.0.0.1", () => ok(s)); });
+const serve = () => new Promise((ok) => { const s = createServer(async (req, res) => { const p = new URL(req.url, "http://x").pathname; const f = normalize(join(root, p)); if (!f.startsWith(root + "phone/") && !["icons.js", "style.css", "emerg-bar.css", "emerg-bar.js", "sos/lib/help.js"].some((x) => f === root + x)) { res.writeHead(404); return res.end(); } try { res.writeHead(200, { ...headers, "Content-Type": TYPES[extname(f)] || "application/octet-stream" }); res.end(await readFile(f)); } catch { res.writeHead(404); res.end(); } }); s.listen(0, "127.0.0.1", () => ok(s)); });
 const WINCONN = '"State","RemoteAddress","RemotePort","Process"\n"Established","142.250.80.46","443","chrome"\n"Established","142.250.80.47","443","chrome"\n"Listen","0.0.0.0","0","svchost"\n';
 const BANNED = /\billegal\b|\bscam(mer)?s?\b|\bfraud\b|violat|\bverified\b/i;
 const LINES = "ExampleApp location 34 times in the background\nExampleApp contacted graph.facebook.com 120 times\nExampleApp camera 2 times\n";
@@ -164,7 +164,7 @@ for (const width of [390, 1280]) {
       await page.waitForFunction(() => /Erased/.test(document.getElementById("toast").textContent)); await shot("clean");
 
       // Network: only same-origin GETs for the app's own files; nothing else, ever
-      for (const r of reqs) { assert.equal(r.method, "GET", r.url); assert.ok(r.url.startsWith(origin + "/phone/") || r.url === origin + "/icons.js" || r.url === origin + "/style.css" || r.url.startsWith("blob:") || r.url.startsWith("data:"), `unexpected request ${r.url}`); }
+      for (const r of reqs) { assert.equal(r.method, "GET", r.url); assert.ok(r.url.startsWith(origin + "/phone/") || r.url === origin + "/icons.js" || r.url === origin + "/style.css" || r.url === origin + "/emerg-bar.css" || r.url === origin + "/emerg-bar.js" || r.url === origin + "/sos/lib/help.js" || r.url.startsWith("blob:") || r.url.startsWith("data:"), `unexpected request ${r.url}`); }
       assert.deepEqual(errors, []);
     } finally { await browser.close(); server.close(); }
   });

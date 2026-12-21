@@ -7,7 +7,7 @@
 <meta name="description" content="Free privacy notice check against the GDPR and India's DPDP Act, a map of the laws for your industry, and a data-breach clock: who to tell and by when.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="emerg-bar.css">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e3165b">
@@ -27,7 +27,7 @@
 <script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is this for?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone who runs a website, app or business and wants to check their privacy notice."}}, {"@type": "Question", "name": "Is my notice uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The check runs on your device, and nothing you paste is sent anywhere."}}, {"@type": "Question", "name": "Does the compliance map tell me exactly which laws apply?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a starting point that shows what may apply to your industry and region. Whether a law applies depends on your size, data and activities. Check each official source, and ask a lawyer or auditor."}}, {"@type": "Question", "name": "My company is in India but my clients are abroad. Which laws apply?", "acceptedAnswer": {"@type": "Answer", "text": "Usually both. Indian laws apply because your company is in India. Your clients' laws may apply too: directly if you offer services to people there, or through your client contract if you only handle data for them. Most of the DPDP Act is switched off for data of people outside India that you handle under a contract with someone outside India, but you must still keep it safe. Say where your business is registered, pick your clients' regions, and Haq shows why each law may apply."}}, {"@type": "Question", "name": "Which tools should I use for the checklist?", "acceptedAnswer": {"@type": "Answer", "text": "Haq names kinds of tools, such as dependency scanners, vulnerability scanners and SIEM, not brands. Free and paid tools exist for each; pick what fits your team."}}, {"@type": "Question", "name": "Does passing mean my company follows the law?", "acceptedAnswer": {"@type": "Answer", "text": "No. It checks what your notice says, not what your company does. Use it as a first check, and ask a lawyer for advice."}}]}</script>
 </head>
 <body>
-<div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:112">112</a>. <a href="report.html#sos" class="sos-link" data-i18n="em.sos">Open SOS</a></div>
+<nav class="emergency em-bar" aria-label="Emergency"><a class="em-sos" href="sos/sos.html">SOS</a><a class="em-fraud" href="scam.html">Cyber fraud</a><a class="em-breach" href="./#/breach">Data breach</a></nav>
 <header class="top">
   <div class="wrap">
     <div class="topbar">
@@ -197,5 +197,6 @@
 <script type="module" src="compliance.js"></script>
 <script type="module" src="map.js"></script>
 <script type="module" src="common.js"></script>
+<script type="module" src="emerg-bar.js"></script>
 </body>
 </html>

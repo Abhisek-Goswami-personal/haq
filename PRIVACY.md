@@ -1,6 +1,6 @@
 # Privacy notice and imprint
 
-Haq: your right, your data. Last updated: 18 December 2026.
+Haq: your right, your data. Last updated: 21 December 2026.
 
 ## Imprint
 
@@ -44,6 +44,8 @@ The server can see that a live session exists, roughly when it started and stopp
 
 **SOS help numbers.** To show the emergency numbers for where you are, Haq reads your device's time zone on the device. If you pick a country yourself, that choice is kept only in this browser. Neither is sent anywhere.
 
+**Cyber fraud button.** In India, the Cyber fraud button in the emergency bar calls the cyber crime helpline; elsewhere it opens Scam. To tell which, Haq reads your device's time zone on the device. It is not sent anywhere.
+
 **SOS helper distance.** On the live location page, a helper can tap to see how far they are from the person. The helper's own location is used only on the helper's phone to work this out. It is not sent anywhere.
 
 **SOS evidence bundle.** The evidence bundle is made on your device when you tap Download evidence bundle. It holds the SOS message, the evidence note and, if you tick them, a Zero FIR request and the FIR information form. Your phone's Print screen saves it as a PDF; Haq keeps no copy and sends nothing.
@@ -54,7 +56,7 @@ If you pick Report from a search result, your search words are put into Report's
 
 **Asking for something to be added (optional).** If search doesn't find something, you can ask for it to be added. Haq then opens a page on the maintainer's website (https://abhisek-goswami.com/haq/request/) that shows your request and opens your own email app with it filled in: what should be added and why, whether it is about functionality, UX or UI, your name if you gave it, the Haq page and your language. These details travel in the part of the link after "#", which browsers do not send to any server, and that page removes them from the address bar. Nothing reaches us until you send the email yourself. The legal basis is your consent, given by sending it; we use it only to improve Haq, reply if needed, and delete it when we are done, as described in the maintainer's privacy notice (https://abhisek-goswami.com/legal/#haq-requests).
 
-Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you turned off the "Stuck?" tips, whether you said no to the offer to switch language, the countries you say your business is registered in, on the Compliance page, the country you pick on the Scam page, so the red emergency strip shows that country's numbers when you open Scam, Community, Schemes or Compliance on its own page rather than from Haq's Home (choosing Another country forgets it), the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report, Scam and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box. Know your data also keeps, on this device only, the device you chose, the country you chose, the law you chose, whether the picture reader is on and, only if you tick the box, a small summary of your last check.
+Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you turned off the "Stuck?" tips, whether you said no to the offer to switch language, the countries you say your business is registered in, on the Compliance page, the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report, Scam and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box. Know your data also keeps, on this device only, the device you chose, the country you chose, the law you chose, whether the picture reader is on and, only if you tick the box, a small summary of your last check.
 
 Open the menu and tap Clear data. It removes your language and dark-mode choice, the translation settings, what you saved in SOS and Know your data, and Haq's saved copies.
 

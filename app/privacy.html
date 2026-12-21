@@ -7,7 +7,7 @@
 <meta name="description" content="Haq's privacy notice: the app collects no personal data and everything runs on your device. It also covers the optional feedback form.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="emerg-bar.css">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e3165b">
@@ -26,6 +26,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Haq", "item": "https://haq.abhisek-goswami.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy and imprint", "item": "https://haq.abhisek-goswami.com/privacy"}]}</script>
 </head>
 <body>
+<nav class="emergency em-bar" aria-label="Emergency"><a class="em-sos" href="sos/sos.html">SOS</a><a class="em-fraud" href="scam.html">Cyber fraud</a><a class="em-breach" href="./#/breach">Data breach</a></nav>
 <header class="top">
   <div class="wrap">
     <div class="topbar">
@@ -38,7 +39,7 @@
 <p class="note lang-note" data-i18n="privacy.lang">Translations of this notice are for convenience. If they differ, the English version applies.</p>
 <article class="card prose-c">
 <h1>Privacy notice and imprint</h1>
-<p>Haq: your right, your data. Last updated: 18 December 2026.</p>
+<p>Haq: your right, your data. Last updated: 21 December 2026.</p>
 <nav class="ptoc" aria-label="On this page"><ul><li><a href="#p1">Imprint</a></li><li><a href="#p2">Who we are and how to contact us</a></li><li><a href="#p3">What personal data we collect, and why</a></li><li><a href="#p4">Children</a></li><li><a href="#p5">Who receives data</a></li><li><a href="#p6">Transfers outside India and the EU</a></li><li><a href="#p7">How long we keep data</a></li><li><a href="#p8">Security and data breaches</a></li><li><a href="#p9">Your rights</a></li><li><a href="#p10">Grievances and complaints</a></li><li><a href="#p11">Language</a></li><li><a href="#p12">Changes</a></li></ul></nav>
 <h2 id="p1">Imprint</h2>
 <ul>
@@ -64,12 +65,13 @@
 <p>The server can see that a live session exists, roughly when it started and stopped, and how often and how big the updates are, but never where you are.</p>
 <p><strong>SOS contacts.</strong> The numbers you type are kept only in this browser on your phone. Haq never receives them: your phone's messages app sends the text.</p>
 <p><strong>SOS help numbers.</strong> To show the emergency numbers for where you are, Haq reads your device's time zone on the device. If you pick a country yourself, that choice is kept only in this browser. Neither is sent anywhere.</p>
+<p><strong>Cyber fraud button.</strong> In India, the Cyber fraud button in the emergency bar calls the cyber crime helpline; elsewhere it opens Scam. To tell which, Haq reads your device's time zone on the device. It is not sent anywhere.</p>
 <p><strong>SOS helper distance.</strong> On the live location page, a helper can tap to see how far they are from the person. The helper's own location is used only on the helper's phone to work this out. It is not sent anywhere.</p>
 <p><strong>SOS evidence bundle.</strong> The evidence bundle is made on your device when you tap Download evidence bundle. It holds the SOS message, the evidence note and, if you tick them, a Zero FIR request and the FIR information form. Your phone's Print screen saves it as a PDF; Haq keeps no copy and sends nothing.</p>
 <p><strong>Search.</strong> Searching in Haq happens on your device. What you type in search is not sent anywhere and not saved; closing search clears it.</p>
 <p>If you pick Report from a search result, your search words are put into Report's What happened box on your device, like anything else you type there.</p>
 <p><strong>Asking for something to be added (optional).</strong> If search doesn't find something, you can ask for it to be added. Haq then opens a page on the maintainer's website (<a href="https://abhisek-goswami.com/haq/request/" target="_blank" rel="noopener noreferrer">https://abhisek-goswami.com/haq/request/</a>) that shows your request and opens your own email app with it filled in: what should be added and why, whether it is about functionality, UX or UI, your name if you gave it, the Haq page and your language. These details travel in the part of the link after "#", which browsers do not send to any server, and that page removes them from the address bar. Nothing reaches us until you send the email yourself. The legal basis is your consent, given by sending it; we use it only to improve Haq, reply if needed, and delete it when we are done, as described in the maintainer's privacy notice (<a href="https://abhisek-goswami.com/legal/#haq-requests" target="_blank" rel="noopener noreferrer">https://abhisek-goswami.com/legal/#haq-requests</a>).</p>
-<p>Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you turned off the "Stuck?" tips, whether you said no to the offer to switch language, the countries you say your business is registered in, on the Compliance page, the country you pick on the Scam page, so the red emergency strip shows that country's numbers when you open Scam, Community, Schemes or Compliance on its own page rather than from Haq's Home (choosing Another country forgets it), the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report, Scam and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box. Know your data also keeps, on this device only, the device you chose, the country you chose, the law you chose, whether the picture reader is on and, only if you tick the box, a small summary of your last check.</p>
+<p>Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you turned off the "Stuck?" tips, whether you said no to the offer to switch language, the countries you say your business is registered in, on the Compliance page, the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report, Scam and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box. Know your data also keeps, on this device only, the device you chose, the country you chose, the law you chose, whether the picture reader is on and, only if you tick the box, a small summary of your last check.</p>
 <p>Open the menu and tap Clear data. It removes your language and dark-mode choice, the translation settings, what you saved in SOS and Know your data, and Haq's saved copies.</p>
 <h2 id="p4">Children</h2>
 <p>Haq can help an adult report abuse of a child, and a young person can use it too. The details stay on the device, as for everyone. Haq does not collect children's data, does not track anyone, and shows no advertising.</p>
@@ -120,5 +122,6 @@
   <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name, logo, icons and illustrations are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/legal/" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/kb/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="common.js"></script>
+<script type="module" src="emerg-bar.js"></script>
 </body>
 </html>

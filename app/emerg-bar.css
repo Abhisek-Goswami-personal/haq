@@ -1,0 +1,5 @@
+/* The emergency bar on pages opened on their own (emerg-bar.js). Same buttons and brand red as Haq's Home bar. */
+.emergency.em-bar{display:flex;gap:8px;padding:8px max(12px,env(safe-area-inset-left));text-align:left}
+.em-bar a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:48px;min-width:0;padding:6px 10px;border-radius:14px;background:linear-gradient(180deg,#ff4a55,#c4161c);color:#fff!important;font-weight:700;font-size:.9rem;line-height:1.15;text-align:center;text-decoration:none;overflow-wrap:anywhere}
+.em-bar a:focus-visible{outline:3px solid var(--ink,#1d1d1f);outline-offset:2px}
+@media(min-width:700px){.em-bar a{font-size:1rem}}

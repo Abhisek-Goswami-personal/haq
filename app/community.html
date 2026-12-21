@@ -7,7 +7,7 @@
 <meta name="description" content="Join the Haq community on GitHub Discussions: ask a question, suggest a law, platform or scheme, report a mistake, translate, or review rule packs.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://libretranslate.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="emerg-bar.css">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e3165b">
@@ -27,7 +27,7 @@
 <script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a GitHub account?", "acceptedAnswer": {"@type": "Answer", "text": "Only to post. Anyone can read the discussions."}}, {"@type": "Question", "name": "How do I report a mistake in a law or a contact?", "acceptedAnswer": {"@type": "Answer", "text": "Use Report an issue at the bottom of any page, or post in the community."}}, {"@type": "Question", "name": "Can I help translate Haq?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Translations into more languages are welcome. Say hello in the community."}}]}</script>
 </head>
 <body>
-<div class="emergency" role="note"><strong data-i18n="emergency.text">In danger right now?</strong> <span data-i18n="em.call">Call</span> <a href="tel:112">112</a>. <span data-i18n="em.women">Women:</span> <a href="tel:181">181</a>. <span data-i18n="em.children">Children:</span> <a href="tel:1098">1098</a>.</div>
+<nav class="emergency em-bar" aria-label="Emergency"><a class="em-sos" href="sos/sos.html">SOS</a><a class="em-fraud" href="scam.html">Cyber fraud</a><a class="em-breach" href="./#/breach">Data breach</a></nav>
 
 <header class="top">
   <div class="wrap">
@@ -135,5 +135,6 @@
   <p class="foot-legal"><span data-i18n="foot.legal">Haq is free to use. © 2026 Abhisek Goswami. The Haq app, name, logo, icons and illustrations are protected by copyright, all rights reserved.</span> <a href="https://abhisek-goswami.com/legal/" target="_blank" rel="noopener noreferrer" data-i18n="foot.imprint">Imprint</a> · <a href="https://abhisek-goswami.com/haq/brand/" target="_blank" rel="noopener noreferrer" data-i18n="foot.brand">Brand and copyright</a> · <a href="https://abhisek-goswami.com/haq/kb/" target="_blank" rel="noopener noreferrer" data-i18n="foot.docs">Documentation</a> · <a href="privacy.html" data-i18n="foot.privacy">Privacy</a> · <span data-i18n="foot.made">Made by</span> <a href="https://abhisek-goswami.com" target="_blank" rel="noopener noreferrer">Abhisek Goswami</a></p>
 </footer>
 <script type="module" src="common.js"></script>
+<script type="module" src="emerg-bar.js"></script>
 </body>
 </html>

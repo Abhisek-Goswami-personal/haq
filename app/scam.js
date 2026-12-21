@@ -96,11 +96,10 @@ function countryChanged(first) {
   fillExamples();
 }
 
-// The country the person picks is kept on this device, so the red strip on every page
-// shows its emergency number. "Another country" forgets it.
+// The red strip that used this is gone (the emergency bar shows no numbers), so the country is no longer kept.
+// An older visit may have stored one: remove it.
 function rememberCountry() {
-  const v = $("country").value;
-  try { pack.countries.some((c) => c.code === v) ? localStorage.setItem("haq.country", v) : localStorage.removeItem("haq.country"); } catch { /* storage blocked */ }
+  try { localStorage.removeItem("haq.country"); } catch { /* storage blocked */ }
 }
 
 // A first guess from the phone's language region (en-IN, de-DE…); the person can change it.
@@ -128,13 +127,6 @@ function sync() {
   for (const id of ["when", "paid_when"]) if (now) $(id).max = now;
   $("when-err").hidden = !(isFuture($("when").value, $("tz").value) || isFuture($("paid_when").value, $("tz").value));
   $("type-hint").textContent = type ? tr(type.id === "other" ? "Describe what happened in your own words below, and Haq suggests laws that may fit." : type.hint) : "";
-  // The red strip is the same sticky one as on every other page. It stays on screen in the result too.
-  const strip = $("em-strip"), sos = strip.querySelector(".sos-link"), head = `<strong>${esc(tr("In danger or being threatened right now?"))}</strong> `;
-  strip.hidden = false;
-  let body = esc(tr("Call your local emergency number."));
-  if (c && c.code === "IN") body = esc(tr("Call 112. Lost money? Call 1930.")).replace(/\b(112|1930)\b/g, '<a href="tel:$1">$1</a>');
-  else if (c && window.haqCalls) body = window.haqCalls(c.code, document.documentElement.lang) || body;
-  strip.innerHTML = head + body + (sos ? " " + sos.outerHTML : "");
 }
 
 const picked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.value);
