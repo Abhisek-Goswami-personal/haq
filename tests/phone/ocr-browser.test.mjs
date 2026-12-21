@@ -31,7 +31,7 @@ test("OCR reads a picture on this device with the page's real headers, and only 
     assert.equal(out.err, undefined, out.err);
     assert.match(out.text.toLowerCase(), /location/); assert.match(out.text, /34/);
     assert.deepEqual(posts, []); assert.deepEqual(other, []);
-    assert.ok(seen.every((x) => x.m === "GET" && (x.p.startsWith("/phone/") || x.p === "/icons.js" || x.p === "/style.css")), JSON.stringify(seen.filter((x) => !(x.m === "GET" && (x.p.startsWith("/phone/") || x.p === "/icons.js" || x.p === "/style.css")))));
+    assert.ok(seen.every((x) => x.m === "GET" && (x.p.startsWith("/phone/") || x.p === "/icons.js" || ["/style.css", "/emerg-bar.css", "/emerg-bar.js", "/sos/lib/help.js"].includes(x.p))), JSON.stringify(seen.filter((x) => !(x.m === "GET" && (x.p.startsWith("/phone/") || x.p === "/icons.js" || ["/style.css", "/emerg-bar.css", "/emerg-bar.js", "/sos/lib/help.js"].includes(x.p))))));
     assert.ok(seen.some((x) => x.p.endsWith("eng.traineddata.gz")));
   } finally { await b.close(); s.close(); }
 });
@@ -71,7 +71,7 @@ test("the page: a picture of a notice is read on this device, and the switch tur
     assert.equal(await page.locator("#v-words textarea").first().inputValue(), "");
     assert.equal(await page.evaluate(() => localStorage.getItem("haq-phone-ocr")), "0");
     assert.deepEqual(posts, []); assert.deepEqual(other, []); assert.deepEqual(errs, []);
-    assert.ok(seen.every((x) => x.m === "GET" && (x.p.startsWith("/phone/") || x.p === "/icons.js" || x.p === "/style.css")), JSON.stringify(seen.filter((x) => !(x.m === "GET" && (x.p.startsWith("/phone/") || x.p === "/icons.js" || x.p === "/style.css")))));
+    assert.ok(seen.every((x) => x.m === "GET" && (x.p.startsWith("/phone/") || x.p === "/icons.js" || ["/style.css", "/emerg-bar.css", "/emerg-bar.js", "/sos/lib/help.js"].includes(x.p))), JSON.stringify(seen.filter((x) => !(x.m === "GET" && (x.p.startsWith("/phone/") || x.p === "/icons.js" || ["/style.css", "/emerg-bar.css", "/emerg-bar.js", "/sos/lib/help.js"].includes(x.p))))));
     assert.equal(await page.locator("#reqs").innerText(), "0");
   } finally { await b.close(); s.close(); }
 });

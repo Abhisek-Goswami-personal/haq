@@ -1,6 +1,6 @@
 # Privacy notice and imprint
 
-Haq: your right, your data. Last updated: 18 December 2026.
+Haq: your right, your data. Last updated: 21 December 2026.
 
 ## Imprint
 
@@ -38,9 +38,13 @@ Apart from the optional feedback form below, we process no personal data for our
 
 **SOS live location (optional).** Only when you tap Share live location in the SOS screen. Your phone locks each location with a key that is made on your phone and exists only in the link you send. Haq's server keeps only this locked data, which it cannot read, for at most 4 hours, and deletes it 10 minutes after you stop. Anyone you give the link to can see your location until then, so send it only to people you trust.
 
+The server can see that a live session exists, roughly when it started and stopped, and how often and how big the updates are, but never where you are.
+
 **SOS contacts.** The numbers you type are kept only in this browser on your phone. Haq never receives them: your phone's messages app sends the text.
 
 **SOS help numbers.** To show the emergency numbers for where you are, Haq reads your device's time zone on the device. If you pick a country yourself, that choice is kept only in this browser. Neither is sent anywhere.
+
+**Cyber fraud button.** In India, the Cyber fraud button in the emergency bar calls the cyber crime helpline; elsewhere it opens Scam. To tell which, Haq reads your device's time zone on the device. It is not sent anywhere.
 
 **SOS helper distance.** On the live location page, a helper can tap to see how far they are from the person. The helper's own location is used only on the helper's phone to work this out. It is not sent anywhere.
 
@@ -52,7 +56,7 @@ If you pick Report from a search result, your search words are put into Report's
 
 **Asking for something to be added (optional).** If search doesn't find something, you can ask for it to be added. Haq then opens a page on the maintainer's website (https://abhisek-goswami.com/haq/request/) that shows your request and opens your own email app with it filled in: what should be added and why, whether it is about functionality, UX or UI, your name if you gave it, the Haq page and your language. These details travel in the part of the link after "#", which browsers do not send to any server, and that page removes them from the address bar. Nothing reaches us until you send the email yourself. The legal basis is your consent, given by sending it; we use it only to improve Haq, reply if needed, and delete it when we are done, as described in the maintainer's privacy notice (https://abhisek-goswami.com/legal/#haq-requests).
 
-Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you turned off the "Stuck?" tips, whether you said no to the offer to switch language, the countries you say your business is registered in, on the Compliance page, the country you pick on the Scam page, so the red emergency strip on Home and Community shows that country's number (choosing Another country forgets it), the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report, Scam and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box. Know your data also keeps, on this device only, the device you chose, the country you chose, the law you chose, whether the picture reader is on and, only if you tick the box, a small summary of your last check.
+Your browser's local storage keeps only your language choice, the translation server address and key if you set them, whether you closed the "What's new" banner, whether you have seen the welcome screen, whether you chose light or dark mode, whether you turned off the "Stuck?" tips, whether you said no to the offer to switch language, the countries you say your business is registered in, on the Compliance page, the boxes you tick in the compliance map's security checklist, and an emergency contact's name and phone number if you tick "Remember this contact on this phone" in the SOS screen. For the current visit only, the browser's session storage notes that Haq's opening has already played, so it doesn't replay on every tab, and keeps your Report, Scam and Schemes answers (never your files), so a reload or an update doesn't lose them; it is cleared when you close the browser, or when you tap Start over. They stay on your device and you can clear them at any time in your browser settings, or by unticking that box. Know your data also keeps, on this device only, the device you chose, the country you chose, the law you chose, whether the picture reader is on and, only if you tick the box, a small summary of your last check.
 
 Open the menu and tap Clear data. It removes your language and dark-mode choice, the translation settings, what you saved in SOS and Know your data, and Haq's saved copies.
 
@@ -104,7 +108,7 @@ If you are in the EU or EEA, you can complain to the data protection supervisory
 
 ## Language
 
-This notice is in English. Haq's app pages are also available in Hindi, Bengali, Spanish, French and German; contact us through https://abhisek-goswami.com/haq/kb/#help if you need this notice in another language listed in the Eighth Schedule to the Constitution.
+This notice is available in all 12 languages Haq offers. Translations are for convenience; if they differ, the English version applies. Contact us through https://abhisek-goswami.com/haq/kb/#help if you need this notice in another language listed in the Eighth Schedule to the Constitution.
 
 ## Changes
 

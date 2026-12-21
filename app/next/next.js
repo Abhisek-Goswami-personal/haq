@@ -8,7 +8,7 @@ import { FAQ } from "./faq-data.js";
 import { here, callFor } from "../sos/lib/help.js";
 // Cyber fraud on the emergency bar: in India it dials the national cyber fraud line 1930 at once; elsewhere it opens Scam,
 // which shows the official place to report in that country (Haq is used worldwide, so the button itself shows no number).
-for (const a of document.querySelectorAll(".em-fraud")) if (here() === "IN") a.href = "tel:1930";
+for (const a of document.querySelectorAll(".em-fraud")) if (here() === "IN") { a.href = "tel:1930"; a.setAttribute("aria-label", "Cyber fraud: call the cyber crime helpline"); a.title = "Cyber fraud: call the cyber crime helpline"; }
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

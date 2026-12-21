@@ -2,6 +2,9 @@
 // keyed by the English. English is the reference text.
 export const SCAM_TEXT = {
  "hi": {
+  "SOS": "SOS",
+  "Cyber fraud": "साइबर ठगी",
+  "Data breach": "डेटा लीक",
   "Report a scam": "ठगी की रिपोर्ट करें",
   "Tell Haq what happened. It shows what to do first, where to report it in your country, and a report ready to copy into the official form.": "Haq को बताएँ कि क्या हुआ। यह दिखाता है कि पहले क्या करें, आपके देश में रिपोर्ट कहाँ करें, और आधिकारिक फ़ॉर्म में कॉपी करने के लिए तैयार रिपोर्ट।",
   "Everything stays on this device.": "सब कुछ इसी डिवाइस पर रहता है।",
@@ -314,6 +317,9 @@ export const SCAM_TEXT = {
   "In my own words": "मेरे अपने शब्दों में"
  },
  "bn": {
+  "SOS": "SOS",
+  "Cyber fraud": "সাইবার প্রতারণা",
+  "Data breach": "ডেটা ফাঁস",
   "Report a scam": "প্রতারণার রিপোর্ট করুন",
   "Tell Haq what happened. It shows what to do first, where to report it in your country, and a report ready to copy into the official form.": "Haq-কে বলুন কী হয়েছে। এটি দেখায় আগে কী করবেন, আপনার দেশে কোথায় রিপোর্ট করবেন, আর সরকারি ফর্মে কপি করার জন্য তৈরি রিপোর্ট।",
   "Everything stays on this device.": "সবকিছু এই ডিভাইসেই থাকে।",
@@ -626,6 +632,9 @@ export const SCAM_TEXT = {
   "In my own words": "আমার নিজের কথায়"
  },
  "es": {
+  "SOS": "SOS",
+  "Cyber fraud": "Fraude en línea",
+  "Data breach": "Brecha de datos",
   "Report a scam": "Denunciar una estafa",
   "Tell Haq what happened. It shows what to do first, where to report it in your country, and a report ready to copy into the official form.": "Cuéntale a Haq qué pasó. Te muestra qué hacer primero, dónde denunciarlo en tu país y una denuncia lista para copiar en el formulario oficial.",
   "Everything stays on this device.": "Todo se queda en este dispositivo.",
@@ -938,6 +947,9 @@ export const SCAM_TEXT = {
   "In my own words": "Con mis propias palabras"
  },
  "fr": {
+  "SOS": "SOS",
+  "Cyber fraud": "Arnaque en ligne",
+  "Data breach": "Fuite de données",
   "Report a scam": "Signaler une arnaque",
   "Tell Haq what happened. It shows what to do first, where to report it in your country, and a report ready to copy into the official form.": "Dites à Haq ce qui s'est passé. Il montre quoi faire d'abord, où signaler dans votre pays, et un signalement prêt à copier dans le formulaire officiel.",
   "Everything stays on this device.": "Tout reste sur cet appareil.",
@@ -1250,6 +1262,9 @@ export const SCAM_TEXT = {
   "In my own words": "Avec mes propres mots"
  },
  "de": {
+  "SOS": "SOS",
+  "Cyber fraud": "Online-Betrug",
+  "Data breach": "Datenpanne",
   "Report a scam": "Betrug melden",
   "Tell Haq what happened. It shows what to do first, where to report it in your country, and a report ready to copy into the official form.": "Erzähl Haq, was passiert ist. Es zeigt, was du zuerst tun solltest, wo du es in deinem Land meldest, und eine Meldung zum Kopieren ins offizielle Formular.",
   "Everything stays on this device.": "Alles bleibt auf diesem Gerät.",

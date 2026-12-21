@@ -5,6 +5,7 @@
 import { icon } from "./icons.js";
 import { t, addDictionary, currentLang } from "./i18n.js";
 import { loadPack } from "./common.js";
+import { STOP_WORDS, LEADS_TO } from "./search-words.js";
 
 const KB = "https://abhisek-goswami.com/haq/";
 
@@ -23,6 +24,10 @@ const ACTIONS = [
   { g: "do", ic: "chat", title: "Community", sub: "Ask, suggest or report a problem", href: "community.html", kw: "community forum feedback question idea bug suggest समुदाय কমিউনিটি comunidad communauté" },
   { g: "do", ic: "lock", title: "How Haq keeps your data private", sub: "Privacy notice", href: "privacy.html", kw: "privacy data safe tracking cookies stored private notice" },
 ];
+
+// The distressed words in search-words.js lead to these entries.
+const LEAD = { sos: "SOS: call 112 and share where you are", harass: "Report abuse or harassment", money: "Money lost in an online fraud: call 1930", scam: "Report a scam", breach: "I've had a data breach: who to tell and by when", schemes: "Find government schemes" };
+for (const [k, title] of Object.entries(LEAD)) { const a = ACTIONS.find((x) => x.title === title); if (a) a.kw += ` ${LEADS_TO[k] || ""}`; }
 
 const HELPLINES = [
   ["112", "Emergency: police, fire, ambulance", "emergency police ambulance fire 112 khatra"],
@@ -892,12 +897,13 @@ async function buildIndex() {
 }
 
 // Little words people type ("uber driver abused me") that never decide a match.
-const STOP = new Set("someone somebody anyone कोई werde কেউ meinen meiner wurde wurden worden hat habe fur জন্য i me my mine from took we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली वाले थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई हो गया गई गए गये ले लिया আমি আমার আমাকে আমায় এর এবং কি থেকে করেছে দিয়েছে নিয়েছে নিয়ে হয়েছে গেছে ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour".split(" "));
+const STOP = new Set(("someone somebody anyone कोई werde কেউ meinen meiner wurde wurden worden hat habe fur জন্য i me my mine from took we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली वाले थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई हो गया गई गए गये ले लिया আমি আমার আমাকে আমায় এর এবং কি থেকে করেছে দিয়েছে নিয়েছে নিয়ে হয়েছে গেছে ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour" + " " + STOP_WORDS).split(" "));
 
 export function search(q) {
   const all = fold(q).split(/[\s,.;:!?()/'’]+/).filter(Boolean);
   // "harassed", "cheating", "payments" also find "harassment", "cheat", "payment".
-  const words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => { const s = w.replace(/(ment|ing|ed|es|s)$/, ""); return s.length >= 5 ? s : w; }); // "united" stays whole
+  let words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => { const s = w.replace(/(ment|ing|ed|es|s)$/, ""); return s.length >= 5 ? s : w; }); // "united" stays whole
+  if (!words.length) words = all.filter((w) => w.length > 1); // "help" alone still searches
   if (!words.length) return [];
   // Most words must match; with two or more, one may miss ("shouting" finds verbal abuse even if "driver" isn't there).
   const misses = words.length >= 2 ? Math.max(1, Math.floor(words.length * 0.4)) : 0;
@@ -910,6 +916,12 @@ export function search(q) {
     }
     s -= missed * 0.5;
     if (s > 0) scored.push([s + (e.g === "do" ? 2 : e.g === "help" ? 1 : 0), e]);
+  }
+  // Never a dead end: if nothing matches every word, the "do" and "help" entries that most words find come first.
+  if (!scored.length) for (const e of index) {
+    if (e.g !== "do" && e.g !== "help") continue;
+    const hit = words.filter((w) => w.length > 2 && (e.hay.startsWith(w) || e.hay.includes(` ${w}`))).length;
+    if (hit) scored.push([hit * 2 + (e.g === "do" ? 1 : 0), e]);
   }
   return scored.sort((a, b) => b[0] - a[0]).map(([, e]) => e);
 }
@@ -973,7 +985,7 @@ function draw() {
   // The typed words ride along after the # (never sent to a server), so Report can show the laws they point to.
   const pick = (href, ic, label, main) => `<a class="btn ${main ? "primary" : "ghost"} small" href="${href}">${icon(ic)}<span>${esc(tr(label))}</span></a>`;
   const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick(saidLink, "shield", "Report abuse or harassment", hits.length > 0)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
-  if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or pick one below."))}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or pick one below."); return; }
+  if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or pick one below."))}</p><p class="srch-empty srch-pick">${pick("sos/sos.html", "siren", "Intelligent SOS")}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or pick one below."); return; }
   out.innerHTML = toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
 }
