@@ -66,6 +66,19 @@ const cases = [
   ["my account was hacked", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
   ["मेरा खाता हैक हो गया", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
   ["আমার অ্যাকাউন্ট হ্যাক হয়েছে", [/Report a scam/], [/1930[\s\S]*Report a scam/, /Find government schemes/]],
+  // 21 Dec team check (F3): panic phrases in Marathi, Telugu, Tamil, Spanish and French, and the I4C Boss Scam.
+  ["कोणीतरी माझा पाठलाग करत आहे", [/SOS/], []],
+  ["నా డబ్బులు పోయాయి", [/1930/], []],
+  ["వెంబడిస్తున్నారు", [/SOS/], []],
+  ["என் பணம் போய்விட்டது", [/1930/], []],
+  ["பின்தொடர்கிறார்கள்", [/SOS/], []],
+  ["me robaron dinero de mi cuenta", [/1930/], []],
+  ["me están siguiendo", [/SOS/], []],
+  ["on me suit", [/SOS/], []],
+  ["my whatsapp account taken over", [/Report a scam/], []],
+  ["boss asked me to transfer money", [/Report a scam/], []],
+  ["statement of account zip", [/Report a scam/], []],
+  ["बॉस ने पैसे भेजने को कहा", [/Report a scam/], []],
 ];
 let n = 0;
 for (const [q, must, mustNot] of cases) {
@@ -76,9 +89,10 @@ for (const [q, must, mustNot] of cases) {
 }
 // Nothing fits at all: three clear choices, none marked as the main one (Haq cannot tell which fits).
 await page.evaluate(async () => { const m = await import("./search.js"); await m.openSearch("qwzx vbnm"); }); await page.waitForTimeout(600);
-const pick = await page.evaluate(() => ({ links: [...document.querySelectorAll("#srch-out .srch-pick a")].map((a) => a.getAttribute("href")), primary: document.querySelectorAll("#srch-out .btn.primary").length }));
+const pick = await page.evaluate(() => ({ links: [...document.querySelectorAll("#srch-out .srch-pick a")].filter((a) => !a.href.includes("sos/")).map((a) => a.getAttribute("href")), primary: document.querySelectorAll("#srch-out .btn.primary").length }));
 // The Report button carries the typed words after the # so Report can show the laws they point to.
 assert.deepEqual(pick.links.map((h) => h.split("#")[0]), ["report.html", "scam.html", "benefits.html"]); assert.match(pick.links[0], /^report\.html#said=./); assert.equal(pick.primary, 0);
+assert.ok(await page.evaluate(() => !!document.querySelector('#srch-out .srch-pick a[href="sos/sos.html"]')), "Nothing found still offers Intelligent SOS");
 // The typed words go only with the Report results, not with "File an FIR" (a scam search must not land in the harassment Report with its words).
 await page.evaluate(async () => { const m = await import("./search.js"); await m.openSearch("digital arrest"); }); await page.waitForTimeout(600);
 const fir = await page.evaluate(() => [...document.querySelectorAll("#srch-out a.srch-r")].filter((a) => /FIR/.test(a.textContent)).map((a) => a.getAttribute("href")));

@@ -64,7 +64,7 @@ The phone's own system font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", 
 ## Motion
 
 - Short and calm: 150–400 ms, easing out.
-- The opener plays once per visit, for up to 8 seconds: the logo glows, then the tagline with "Keep your data" glowing, then each feature with the places it covers. A tap or any key opens Home at once, and the red SOS and Data breach buttons work from the first moment.
+- The opener plays once per visit, for up to 8 seconds: the logo glows, then the tagline with "Keep your data" glowing, then each feature with the places it covers. A tap or any key opens Home at once, and the SOS, Cyber fraud and Data breach buttons at the top work from the first moment.
 - The Home picture loops through four ideas: your data stays on your phone, report, did you know, schemes.
 - Everything moving is switched off when the phone asks for reduced motion.
 

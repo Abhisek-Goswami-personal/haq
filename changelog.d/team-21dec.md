@@ -1,0 +1,5 @@
+- Privacy notice: the SOS live-session sentence, the "all 12 languages" paragraph, the "On this page" list and the section links are back (the page is built from PRIVACY.md again without losing them); the emergency strip sentence now says where the strip shows.
+- Dark mode: grey text (bottom bar labels, search hint, subtitles) is readable again.
+- Cyber fraud: in India the button tells screen readers and hover that it calls 1930, in every language.
+- Search: panicked phrases in Marathi, Telugu, Tamil, Spanish and French, a taken-over WhatsApp account and the "boss asks for a transfer" scam now find SOS, 1930 or Scam; when nothing matches, single words still find help, and Intelligent SOS is always offered.
+- Dates: "1 January 2027" and "2 January 2026" are in the reader's language everywhere.

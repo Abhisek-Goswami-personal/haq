@@ -1,5 +1,5 @@
 - Small phones: the top bar fits from 320 to 412 px with no sideways scroll; tap areas no longer overlap.
-- Scam shows "Call 112. Lost money? Call 1930." again when opened from Home.
+- One emergency bar everywhere: SOS, Cyber fraud and Data breach, with no phone numbers on the buttons. In India, Cyber fraud calls 1930 (and says so to screen readers); elsewhere it opens Scam. Inside Haq the red strip is hidden; it still shows when Scam is opened on its own page.
 - Search: panicked phrases in Hindi, Bengali, Urdu and German (being followed, digital arrest, money gone, loan app, APK file) find SOS, Scam or 1930 instead of foreign laws.
 - Intelligent SOS opens in Haq's language, and a language picked on SOS carries back to Haq. One page title in every language.
 - Urdu: the back arrow points the right way.

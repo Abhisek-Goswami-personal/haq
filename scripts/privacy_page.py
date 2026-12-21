@@ -25,7 +25,7 @@ def inline(text: str) -> str:
 
 
 def body(md: str) -> str:
-    parts, items = [], []
+    parts, items, toc = [], [], []
     for line in md.splitlines():
         if line.startswith("- "):
             items.append(f"<li>{inline(line[2:])}</li>")
@@ -36,11 +36,15 @@ def body(md: str) -> str:
         if line.startswith("# "):
             parts.append(f"<h1>{inline(line[2:])}</h1>")
         elif line.startswith("## "):
-            parts.append(f"<h2>{inline(line[3:])}</h2>")
+            toc.append(f'<li><a href="#p{len(toc) + 1}">{inline(line[3:])}</a></li>')
+            parts.append(f'<h2 id="p{len(toc)}">{inline(line[3:])}</h2>')
         elif line.strip():
             parts.append(f"<p>{inline(line)}</p>")
     if items:
         parts.append("<ul>\n" + "\n".join(items) + "\n</ul>")
+    # "On this page" list goes after the date line, before the first section
+    first = next(i for i, p in enumerate(parts) if p.startswith("<h2"))
+    parts.insert(first, '<nav class="ptoc" aria-label="On this page"><ul>' + "".join(toc) + "</ul></nav>")
     return "\n".join(parts)
 
 
