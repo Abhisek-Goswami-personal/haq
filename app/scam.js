@@ -5,9 +5,12 @@ import { keepDraft } from "./draft.js";
 import { loadPack, savePdf } from "./common.js";
 import { reviewLabel } from "./engine.js";
 import { t, addDictionary, currentLang, refreshPage } from "./i18n.js";
-import { SCAM_TEXT } from "./scam-i18n.js";
-
-addDictionary(SCAM_TEXT);
+// The Hindi, Bengali, Spanish, French and German text (about 240 KB) loads only when one of them is chosen,
+// so English and the other languages open faster on a slow phone (team check F9).
+const SCAM_TEXT = {};
+const OWN = ["hi", "bn", "es", "fr", "de"];
+const loadText = async (l) => { if (OWN.includes(l) && !SCAM_TEXT[l]) { Object.assign(SCAM_TEXT, (await import("./scam-i18n.js")).SCAM_TEXT); addDictionary(SCAM_TEXT); refreshPage(); } };
+await loadText(currentLang());
 refreshPage();
 
 const $ = (id) => document.getElementById(id);
@@ -291,13 +294,14 @@ $("clear-all").addEventListener("click", () => {
   countryChanged(false);
   sync();
 });
-document.addEventListener("haq:lang", () => {
+document.addEventListener("haq:lang", async () => {
+  await loadText(currentLang());
   if (!pack) return;
   const names = new Intl.DisplayNames([currentLang(), "en"], { type: "region" });
   for (const o of $("country").options) { const c = pack.countries.find((x) => x.code === o.value); if (c) { try { o.textContent = names.of(c.code) || c.name; } catch { /* keep */ } } }
   for (const o of $("phone_cc").options) { const c = pack.countries.find((x) => x.code === o.value); if (c) { try { o.textContent = `${c.dial} ${names.of(c.code) || c.name}`; } catch { /* keep */ } } else o.textContent = tr("Another code"); }
   fillExamples();
-  sync(); // the red strip and hints follow the new language
+  sync(); // the hints follow the new language
   $("ex-note").hidden = document.documentElement.lang === "en" || !$("example").value;
   if (!$("result").hidden) render();
 });

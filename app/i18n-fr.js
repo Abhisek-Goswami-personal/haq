@@ -936,6 +936,7 @@ export default {
   "Ask, share and learn from other people using Haq. Posts are public on GitHub, so keep private details out.": "Demandez, partagez et apprenez auprès d'autres personnes qui utilisent Haq. Les messages sont publics sur GitHub : n'y mettez pas de détails privés.",
   "Join in": "Participer",
   "Know your data": "Connaître vos données",
+  "Know your data needs one visit with internet first. Open it once online, and after that it works without internet.": "Connaître vos données a d’abord besoin d’une visite avec internet. Ouvrez-le une fois en ligne, ensuite il fonctionne sans internet.",
   "See what your phone shares, which law protects you, and how to ask.": "Voyez ce que votre téléphone partage, quelle loi vous protège et comment demander.",
   "See what your device shares, which law protects you, and how to ask. It runs on your own device.": "Voyez ce que votre appareil partage, quelle loi vous protège et comment demander. Tout se fait sur votre propre appareil.",
   "In danger right now? Hold SOS. Haq gets a help message ready from your phone: where you are, what is happening and a live location link. It dials the emergency number for the country you are in. You press every button yourself.": "En danger maintenant ? Maintenez SOS. Haq prépare sur votre téléphone un message d'aide : où vous êtes, ce qui se passe et un lien de position en direct. Il compose le numéro d'urgence du pays où vous êtes. C'est vous qui appuyez sur chaque bouton.",

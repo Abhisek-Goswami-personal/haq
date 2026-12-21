@@ -826,6 +826,7 @@ export default {
   "Ask, share and learn from other people using Haq. Posts are public on GitHub, so keep private details out.": "Haq ಬಳಸುವ ಇತರರನ್ನು ಕೇಳಿ, ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಕಲಿಯಿರಿ. ಪೋಸ್ಟ್‌ಗಳು GitHub ನಲ್ಲಿ ಸಾರ್ವಜನಿಕ, ಆದ್ದರಿಂದ ಖಾಸಗಿ ವಿವರಗಳನ್ನು ಬರೆಯಬೇಡಿ.",
   "Join in": "ಸೇರಿಕೊಳ್ಳಿ",
   "Know your data": "ನಿಮ್ಮ ಡೇಟಾವನ್ನು ತಿಳಿಯಿರಿ",
+  "Know your data needs one visit with internet first. Open it once online, and after that it works without internet.": "ನಿಮ್ಮ ಡೇಟಾವನ್ನು ತಿಳಿಯಿರಿ ಮೊದಲು ಒಮ್ಮೆ ಇಂಟರ್ನೆಟ್‌ನೊಂದಿಗೆ ತೆರೆಯಬೇಕು. ಒಮ್ಮೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ, ನಂತರ ಅದು ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
   "See what your phone shares, which law protects you, and how to ask.": "ನಿಮ್ಮ ಫೋನ್ ಏನನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ, ಯಾವ ಕಾನೂನು ನಿಮ್ಮನ್ನು ರಕ್ಷಿಸುತ್ತದೆ ಮತ್ತು ಹೇಗೆ ಕೇಳಬೇಕು ಎಂದು ನೋಡಿ.",
   "See what your device shares, which law protects you, and how to ask. It runs on your own device.": "ನಿಮ್ಮ ಸಾಧನ ಏನನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ, ಯಾವ ಕಾನೂನು ನಿಮ್ಮನ್ನು ರಕ್ಷಿಸುತ್ತದೆ ಮತ್ತು ಹೇಗೆ ಕೇಳಬೇಕು ಎಂದು ನೋಡಿ. ಇದು ನಿಮ್ಮ ಸ್ವಂತ ಸಾಧನದಲ್ಲೇ ನಡೆಯುತ್ತದೆ.",
   "In danger right now? Hold SOS. Haq gets a help message ready from your phone: where you are, what is happening and a live location link. It dials the emergency number for the country you are in. You press every button yourself.": "ಈಗಲೇ ಅಪಾಯದಲ್ಲಿದ್ದೀರಾ? SOS ಒತ್ತಿ ಹಿಡಿಯಿರಿ. Haq ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಸಹಾಯದ ಸಂದೇಶವನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತದೆ: ನೀವು ಎಲ್ಲಿದ್ದೀರಿ, ಏನಾಗುತ್ತಿದೆ ಮತ್ತು ಲೈವ್ ಲೊಕೇಶನ್ ಲಿಂಕ್. ನೀವು ಇರುವ ದೇಶದ ತುರ್ತು ಸಂಖ್ಯೆಯನ್ನು ಅದು ಡಯಲ್ ಮಾಡುತ್ತದೆ. ಪ್ರತಿ ಬಟನ್ ಅನ್ನು ನೀವೇ ಒತ್ತುತ್ತೀರಿ.",

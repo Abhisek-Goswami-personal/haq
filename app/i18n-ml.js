@@ -828,6 +828,7 @@ export default {
   "Ask, share and learn from other people using Haq. Posts are public on GitHub, so keep private details out.": "Haq ഉപയോഗിക്കുന്ന മറ്റുള്ളവരോട് ചോദിക്കുക, പങ്കിടുക, പഠിക്കുക. പോസ്റ്റുകൾ GitHub-ൽ പരസ്യമാണ്, അതിനാൽ സ്വകാര്യ വിവരങ്ങൾ എഴുതരുത്.",
   "Join in": "ചേരുക",
   "Know your data": "നിങ്ങളുടെ ഡാറ്റ അറിയുക",
+  "Know your data needs one visit with internet first. Open it once online, and after that it works without internet.": "നിങ്ങളുടെ ഡാറ്റ അറിയുക ആദ്യം ഒരിക്കൽ ഇന്റർനെറ്റോടെ തുറക്കണം. ഒരിക്കൽ ഓൺലൈനിൽ തുറക്കൂ, അതിനുശേഷം ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും.",
   "See what your phone shares, which law protects you, and how to ask.": "നിങ്ങളുടെ ഫോൺ എന്ത് പങ്കിടുന്നു, ഏത് നിയമം നിങ്ങളെ സംരക്ഷിക്കുന്നു, എങ്ങനെ ചോദിക്കണം എന്ന് കാണുക.",
   "See what your device shares, which law protects you, and how to ask. It runs on your own device.": "നിങ്ങളുടെ ഉപകരണം എന്ത് പങ്കിടുന്നു, ഏത് നിയമം നിങ്ങളെ സംരക്ഷിക്കുന്നു, എങ്ങനെ ചോദിക്കണം എന്ന് കാണുക. ഇത് നിങ്ങളുടെ സ്വന്തം ഉപകരണത്തിൽ തന്നെ പ്രവർത്തിക്കുന്നു.",
   "In danger right now? Hold SOS. Haq gets a help message ready from your phone: where you are, what is happening and a live location link. It dials the emergency number for the country you are in. You press every button yourself.": "ഇപ്പോൾ തന്നെ അപകടത്തിലാണോ? SOS അമർത്തിപ്പിടിക്കുക. Haq നിങ്ങളുടെ ഫോണിൽ നിന്ന് സഹായ സന്ദേശം തയ്യാറാക്കുന്നു: നിങ്ങൾ എവിടെയാണ്, എന്താണ് സംഭവിക്കുന്നത്, ലൈവ് ലൊക്കേഷൻ ലിങ്ക്. നിങ്ങൾ ഉള്ള രാജ്യത്തെ അടിയന്തര നമ്പർ അത് ഡയൽ ചെയ്യുന്നു. ഓരോ ബട്ടണും നിങ്ങൾ തന്നെ അമർത്തുന്നു.",

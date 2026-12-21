@@ -828,6 +828,7 @@ export default {
   "Ask, share and learn from other people using Haq. Posts are public on GitHub, so keep private details out.": "Haq వాడే ఇతరులను అడగండి, పంచుకోండి, నేర్చుకోండి. పోస్ట్‌లు GitHubలో బహిరంగం, కాబట్టి వ్యక్తిగత వివరాలు రాయకండి.",
   "Join in": "చేరండి",
   "Know your data": "మీ డేటాను తెలుసుకోండి",
+  "Know your data needs one visit with internet first. Open it once online, and after that it works without internet.": "మీ డేటాను తెలుసుకోండి మొదట ఒక్కసారి ఇంటర్నెట్‌తో తెరవాలి. ఒకసారి ఆన్‌లైన్‌లో తెరవండి, ఆ తర్వాత ఇంటర్నెట్ లేకుండా కూడా పనిచేస్తుంది.",
   "See what your phone shares, which law protects you, and how to ask.": "మీ ఫోన్ ఏం పంచుకుంటుందో, ఏ చట్టం మిమ్మల్ని కాపాడుతుందో, ఎలా అడగాలో చూడండి.",
   "See what your device shares, which law protects you, and how to ask. It runs on your own device.": "మీ పరికరం ఏం పంచుకుంటుందో, ఏ చట్టం మిమ్మల్ని కాపాడుతుందో, ఎలా అడగాలో చూడండి. ఇది మీ సొంత పరికరంలోనే నడుస్తుంది.",
   "In danger right now? Hold SOS. Haq gets a help message ready from your phone: where you are, what is happening and a live location link. It dials the emergency number for the country you are in. You press every button yourself.": "ఇప్పుడే ప్రమాదంలో ఉన్నారా? SOS నొక్కి పట్టుకోండి. Haq మీ ఫోన్ నుంచి సహాయ సందేశాన్ని సిద్ధం చేస్తుంది: మీరు ఎక్కడ ఉన్నారు, ఏం జరుగుతోంది, లైవ్ లొకేషన్ లింక్. మీరు ఉన్న దేశపు అత్యవసర నంబర్‌ను అది డయల్ చేస్తుంది. ప్రతి బటన్‌ను మీరే నొక్కుతారు.",

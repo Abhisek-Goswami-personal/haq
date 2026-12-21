@@ -429,4 +429,4 @@ body.tool-mode .nx-emerg,body:has(.tool-head) .nx-emerg{position:static;padding:
   .nx-top .nx-brand img,.nx-top .nx-brand svg{width:32px;height:32px}
   .nx-right{gap:6px}
 }
-@media(max-width:359px){.nx-top{margin:6px 6px 0;padding:0 4px;gap:2px}.nx-top .lang-pick select{padding:0 22px 0 10px;max-width:100px}.nx-right{gap:3px}}
+@media(max-width:359px){.nx-top{margin:6px 6px 0;padding:0 4px;gap:2px}.nx-top .lang-pick select{padding:0 22px 0 10px;max-width:116px}.nx-right,.nx-right .langbar{gap:2px}.nx-top .mt-help{width:44px;min-width:44px}} /* F6: the language name and the round buttons fit inside the capsule */

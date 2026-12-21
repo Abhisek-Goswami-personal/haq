@@ -828,6 +828,7 @@ export default {
   "Ask, share and learn from other people using Haq. Posts are public on GitHub, so keep private details out.": "Haq استعمال کرنے والے دوسرے لوگوں سے پوچھیں، بتائیں اور سیکھیں۔ پوسٹس GitHub پر عوامی ہوتی ہیں، اس لیے نجی تفصیلات نہ لکھیں۔",
   "Join in": "شامل ہوں",
   "Know your data": "اپنا ڈیٹا جانیں",
+  "Know your data needs one visit with internet first. Open it once online, and after that it works without internet.": "اپنا ڈیٹا جانیں کو پہلے ایک بار انٹرنیٹ کے ساتھ کھولنا ضروری ہے۔ ایک بار آن لائن کھولیں، اس کے بعد یہ انٹرنیٹ کے بغیر بھی چلتا ہے۔",
   "See what your phone shares, which law protects you, and how to ask.": "دیکھیں آپ کا فون کیا شیئر کرتا ہے، کون سا قانون آپ کی حفاظت کرتا ہے، اور کیسے مانگیں۔",
   "See what your device shares, which law protects you, and how to ask. It runs on your own device.": "دیکھیں آپ کا ڈیوائس کیا شیئر کرتا ہے، کون سا قانون آپ کی حفاظت کرتا ہے، اور کیسے مانگیں۔ یہ آپ کے اپنے ڈیوائس پر چلتا ہے۔",
   "In danger right now? Hold SOS. Haq gets a help message ready from your phone: where you are, what is happening and a live location link. It dials the emergency number for the country you are in. You press every button yourself.": "ابھی خطرے میں ہیں؟ SOS دبائے رکھیں۔ Haq آپ کے فون سے مدد کا پیغام تیار کرتا ہے: آپ کہاں ہیں، کیا ہو رہا ہے اور لائیو لوکیشن کا لنک۔ یہ اس ملک کا ہنگامی نمبر ملاتا ہے جہاں آپ ہیں۔ ہر بٹن آپ خود دباتے ہیں۔",
