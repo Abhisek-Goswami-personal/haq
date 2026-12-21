@@ -295,8 +295,9 @@ let watchers = [];
 function wireReal() {
   const fr = $("#real"); if (!fr) return;
   const show = () => fr.classList.remove("wait"); // the page stays hidden until Haq's look is on it, so its own header never flashes
-  fr.addEventListener("load", () => {
-    const d = realDoc(); if (!d) return show(); setTimeout(show, 1500); // never stays hidden
+  let ran = false;
+  const onLoad = () => {
+    ran = true; const d = realDoc(); if (!d) return show(); setTimeout(show, 1500); // never stays hidden
     try { d.defaultView.addEventListener("pagehide", () => fr.classList.add("wait")); } catch { /* ignore */ }
     watchers.forEach((w) => { try { w.disconnect(); } catch { /* ignore */ } }); watchers = [];
     const l = d.createElement("link"); l.rel = "stylesheet"; l.href = new URL("next/embed.css", location.href).href; l.onload = () => { try { d.location.hash.length > 1 && d.querySelector(d.location.hash)?.scrollIntoView(); } catch { /* not a valid anchor */ } show(); }; l.onerror = show; d.head.append(l);
@@ -312,7 +313,10 @@ function wireReal() {
     const so = new MutationObserver(follow); follow(); [300, 1000, 2500].forEach((ms) => setTimeout(follow, ms)); // the page may still be setting itself up
     so.observe(d.body, { subtree: true, attributes: true, attributeFilter: ["aria-current", "hidden"] }); watchers.push(so);
     if (own.scroll) { let raf = 0; const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(follow); }; const win = d.defaultView; win.addEventListener("scroll", onScroll, { passive: true }); watchers.push({ disconnect: () => { try { win.removeEventListener("scroll", onScroll); } catch { /* page already gone */ } } }); }
-  });
+  };
+  fr.addEventListener("load", onLoad);
+  // Safari can miss the frame's load event (a page from its cache): show the tool and wire it up anyway (#259).
+  setTimeout(() => { if (!ran && realDoc()?.readyState === "complete") onLoad(); show(); }, 2500);
 }
 
 function feature(id, mode = "use", ti = 0) {
@@ -336,6 +340,8 @@ function feature(id, mode = "use", ti = 0) {
   if (mode === "use") document.documentElement.style.setProperty("--dock-h", (matchMedia("(min-width: 900px)").matches ? 0 : dock.offsetHeight) + "px");
   if (boxFor !== f.id || pendingHash) {
     box.innerHTML = f.noEmbed ? "" : `<iframe id="real" class="real wait" title="${esc(f.label)}" src="${esc(f.href.split("#")[0] + (pendingHash || (f.href.includes("#") ? "#" + f.href.split("#")[1] : "")))}"></iframe>`; box.append(sbar); sbar.hidden = true;
+    // Know your data keeps its own offline copy, saved on its first visit with internet. Before that, offline, say so instead of a broken page (#238).
+    if (f.id === "phone" && !navigator.onLine && "caches" in window) caches.keys().then((ks) => { if (boxFor === "phone" && !ks.some((k) => k.startsWith("haq-phone-"))) { box.innerHTML = `<p class="lede">Know your data needs one visit with internet first. Open it once online, and after that it works without internet.</p>`; } }).catch(() => { /* no cache access: the page tries as usual */ });
     boxFor = f.id; pendingHash = ""; wireReal();
   }
   box.hidden = mode !== "use";
