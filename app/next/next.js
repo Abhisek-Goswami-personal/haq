@@ -250,19 +250,6 @@ const finish = (active, title) => {
   scrollTo(0, 0);
 };
 
-// What is new in this release, on Home until it is closed (remembered on this device only).
-const NEWS_KEY = "haq.news.1.3.0";
-function newsBanner() {
-  try { if (localStorage.getItem(NEWS_KEY)) return ""; } catch { /* private mode: show it */ }
-  const f = (id) => FEATURES.find((x) => x.id === id) || {};
-  const row = (href, ic, name, nameKey, text) => `<a class="nw-item" href="${href}">${icon(ic)}<span><b${nameKey ? ` data-i18n="${nameKey}"` : ""}>${esc(name)}</b><span>${esc(text)}</span></span></a>`;
-  return `<section class="nx-news" id="news" aria-labelledby="news-h"><div class="nw-head"><img src="logo.svg" alt="" width="28" height="28"><h2 id="news-h">New in Haq 1.3.0</h2><button type="button" class="nw-x" id="news-x" aria-label="Close">${icon("close")}</button></div>
-    <div class="nw-list">${row("#/f/sos", f("sos").icon || "siren", "Intelligent SOS", "", "Hold one button: where you are, a live location link and the emergency number for the country you are in.")}
-    ${row("#/f/phone", f("phone").icon || "lock", "Know your data", f("phone").nav, "See what your phone shares, and ask a company what it holds about you.")}
-    ${row("#/how", "home", "A new look", "", "Every feature one tap away, in 12 languages, light or dark.")}</div></section>`;
-}
-document.addEventListener("click", (e) => { if (!e.target.closest("#news-x")) return; try { localStorage.setItem(NEWS_KEY, "1"); } catch { /* ignore */ } const n = $("#news"); n?.classList.add("nw-go"); setTimeout(() => n?.remove(), 250); });
-
 function home() {
   stopAuto(); tourState = null; setSteps();
   view.innerHTML = `<section class="nx-hero">
@@ -272,7 +259,6 @@ function home() {
       <p class="hero-chips"><span>Free</span><span>No sign-up</span><span>12 languages</span><span>Works offline</span></p>
       <p class="hero-hook">Someone harassed you online? Cheated by a scam? Start with what happened.</p>
     </section>
-    ${newsBanner()}
     <h2 class="sec-h" data-i18n="paths.title">What do you need?</h2>
     <div class="tiles">${FEATURES.map((f) => `<a class="tile" href="#/f/${f.id}">${icon(f.icon)}<b${f.nav ? ` data-i18n="${f.nav}"` : ""}>${esc(f.label)}</b><span>${esc(f.tile)}</span></a>`).join("")}</div>
     <section class="fact" id="fact" hidden aria-live="polite"><p class="fact-kicker">${icon("sparkle")} <span data-i18n="fact.kicker">Did you know?</span></p><h2 class="fact-title"></h2><p class="fact-text"></p><p class="fact-example"><b data-i18n="fact.example">For example</b> <span></span></p>
