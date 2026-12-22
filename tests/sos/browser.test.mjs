@@ -170,3 +170,22 @@ test("live link opens the map page even when SOS is saved for offline use; help 
     assert.equal(await page.locator("#call").getAttribute("href"), "tel:999");
   } finally { await browser.close(); server.close(); }
 });
+
+test("every number on the running SOS screen is the one for the phone's country, in every language", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    for (const lang of ["en", "hi", "bn", "mr", "ta", "te", "kn", "ml", "ur", "es", "fr", "de"]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "America/New_York" });
+      await ctx.addInitScript((l) => localStorage.setItem("haq.lang", l), lang);
+      const page = await ctx.newPage(); await page.goto(`${origin}/sos.html`); await page.waitForTimeout(300);
+      await page.locator("#sos").dispatchEvent("pointerdown"); await page.waitForTimeout(1200); await page.locator("#sos").dispatchEvent("pointerup");
+      await page.waitForFunction(() => !document.getElementById("active").hidden);
+      const log = await page.locator("#log").textContent(), all = await page.locator("#active").innerText();
+      assert.equal(await page.locator("html").getAttribute("lang"), lang);
+      assert.ok(log.length > 20 && !log.includes("{n}"), `${lang}: ${log}`);
+      assert.match(log, /911/, lang);
+      assert.doesNotMatch(all, /(?<!\d)112(?!\d)/, `${lang}: no other country's number`);
+      await ctx.close();
+    }
+  } finally { await browser.close(); server.close(); }
+});

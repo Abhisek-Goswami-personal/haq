@@ -14,7 +14,7 @@ export default {
     "loc.wait": "Standort wird gesucht…", "loc.got": "Standort gefunden, auf {m} m genau.", "loc.denied": "Der Standort ist aus. Ruf Hilfe und sag, wo du bist.",
     guess: "Das Telefon vermutet: {g}", "g.ACCIDENT": "Unfall", "g.FALL": "Sturz",
     contacts: "Vertraute Kontakte: Nummern, durch Kommas getrennt. Nur auf diesem Telefon gespeichert.",
-    "contacts.none": "Keine Nummer gespeichert. Senden öffnet deine Nachrichten: wähle, wer sie bekommt. Oder ruf 112 an.",
+    "contacts.none": "Keine Nummer gespeichert. Senden öffnet deine Nachrichten: wähle, wer sie bekommt. Oder ruf {n} an.",
     opened: "Senden {n}-mal geöffnet, zuletzt {time}.", notperson: "Haq sendet nie von selbst. Du tippst auf Senden.",
     "r.first": "Bereit zum Senden.", "r.t.checkin": "Du hast dich nicht rechtzeitig gemeldet.", "r.t.stopped": "Du hast angehalten, entfernt von deinem Startpunkt.",
     "trip.go": "Meinen Weg überwachen", "trip.min": "Der Weg dauert (Minuten)",

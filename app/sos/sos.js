@@ -304,7 +304,7 @@ function render() {
   $("send").classList.toggle("due", !!S.due);
   $("last").textContent = S.lastOpenedAt ? t(lang, "last", { t: ago(performance.now() / 1000 - S.lastOpenedAt) }) : t(lang, "never");
   const noOne = !S.opened && !store.get("haq-sos-contacts");
-  $("log").textContent = S.opened ? t(lang, "opened", { n: S.opened, time: S.lastClock }) : noOne ? t(lang, "contacts.none") : "";
+  $("log").textContent = S.opened ? t(lang, "opened", { n: S.opened, time: S.lastClock }) : noOne ? t(lang, "contacts.none", { n: num }) : "";
   if (S.on && !navigator.onLine) $("log").textContent += " " + t(lang, "net.off");
   $("why").textContent = S.due && !(noOne && S.reason === "first") ? t(lang, `r.${S.reason}`) : ""; // never "Ready to send" next to "No one to send to"
   const left = S.trip ? minutesLeft(S.trip, performance.now() / 1000) : null;
