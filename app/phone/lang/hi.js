@@ -1,5 +1,9 @@
 // Know your data in this language. Made from the English text by lib/tr.js keys; names, laws and menu paths stay as they are.
 export default {
+"Emergency": "आपातकाल",
+"Cyber fraud": "साइबर ठगी",
+"Data breach": "डेटा लीक",
+"Cyber fraud: call the cyber crime helpline": "साइबर ठगी: साइबर क्राइम हेल्पलाइन पर कॉल करें",
 "Picture added. Reading pictures is switched off, so type or paste what you see.": "तस्वीर जुड़ गई। तस्वीर पढ़ना बंद है, इसलिए जो दिख रहा है उसे टाइप या पेस्ट करें।",
 "Reading the picture on this device…": "इसी डिवाइस पर तस्वीर पढ़ी जा रही है…",
 "Also read {0} permission icons on {1} apps by their shape.": "साथ ही {1} ऐप पर {0} अनुमति आइकन उनके आकार से पढ़े गए।",

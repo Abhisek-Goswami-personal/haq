@@ -2,7 +2,7 @@
 // It reuses Haq's own language bar, dark mode and translation (../i18n.js). It sends nothing anywhere,
 // except the optional translation server the person chooses. The real features are still the real pages.
 import { icon, hydrateIcons } from "../icons.js";
-import { currentLang, refreshPage, canMachine, mt, SERVER_OK } from "../i18n.js";
+import { t, currentLang, refreshPage, canMachine, mt, SERVER_OK } from "../i18n.js";
 import "../tips.js";
 import { FAQ } from "./faq-data.js";
 import { here, callFor } from "../sos/lib/help.js";
@@ -394,13 +394,16 @@ async function pack(path) {
 let allFacts = [], off = 0;
 const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const slot = (d = new Date()) => Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 864e5) * 2 + (d.getHours() >= 12 ? 1 : 0);
+// Official law names stay exactly as published; only the words that explain them are in the reader's language.
+const LAW_WORDS = /as amended in 2026|commercial banks, from 1 January 2027|commercial banks|coming into force in stages|National Cyber Crime Reporting Portal|Emergency Response Support System and helplines|SEC cybersecurity disclosure rules \(US\)/g;
+const lawText = (s) => s.replace(LAW_WORDS, (w) => t(w));
 function drawFact() {
   const card = $("#fact"); if (!card || !allFacts.length) return;
   const d = day(), list = allFacts.filter((f) => (f.from || "0000-00-00") <= d && d <= (f.until || "9999-12-31"));
   if (!list.length) return;
   const f = list[(slot() + off) % list.length], tx = f[currentLang()] || f.en;
   $(".fact-title", card).textContent = tx.title; $(".fact-text", card).textContent = tx.text; $(".fact-example span", card).textContent = tx.example;
-  $(".fact-law", card).textContent = f.law; $(".fact-src", card).href = f.source; card.lang = currentLang(); card.hidden = false;
+  $(".fact-law", card).textContent = lawText(f.law); $(".fact-src", card).href = f.source; card.lang = currentLang(); card.hidden = false;
 }
 async function facts() {
   if (!allFacts.length) {

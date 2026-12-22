@@ -62,7 +62,7 @@ const probe = (lang) => { const vw = document.documentElement.clientWidth; const
   seen.size >= 10 ? console.log(`PASS keyboard reaches ${seen.size} controls, each with a focus ring and a name`) : bad("keyboard reached only " + seen.size);
   const land = await p.evaluate(() => ({ h1: document.querySelectorAll("h1").length, main: document.querySelectorAll("main").length, lang: document.documentElement.lang, noalt: [...document.querySelectorAll("img:not([alt])")].length })); land.h1 === 1 && land.main === 1 && land.lang && !land.noalt ? console.log("PASS one main heading, one main area, page language set, pictures described") : bad("structure " + JSON.stringify(land));
   console.log(`first load on this machine: ${load} ms`);
-  await p.goto(N + "#/f/report"); await p.waitForTimeout(2500); await ctx.setOffline(true); let off = 0; for (const r of ["#/", "#/f/scam", "#/faq", "#/how", "#/sos"]) { try { await p.goto(N + r); await p.waitForTimeout(500); if ((await p.textContent("main")).trim().length > 40) off++; } catch {} }
-  // A reload offline needs the saved copy, which only switches on over https; tests/test_sw covers that part.
+  await p.goto(N + "#/f/report"); await p.waitForTimeout(2500); await ctx.setOffline(true); let off = 0; for (const r of ["#/", "#/f/scam", "#/faq", "#/how", "#/breach"]) { try { await p.goto(N + r); await p.waitForTimeout(500); if ((await p.textContent("main")).trim().length > 40) off++; } catch {} }
+  // SOS is a page of its own (sos/sos.html). Loading a page offline needs the saved copy, which only switches on over https; tests/test_sw covers that part.
   off === 5 ? console.log("PASS connection lost while open: 5 screens still open") : bad(`offline: ${off} of 5 screens`);
   await b.close(); console.log(fails ? `${fails} failed` : "0 failed"); process.exit(fails ? 1 : 0); })();

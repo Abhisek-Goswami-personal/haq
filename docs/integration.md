@@ -28,6 +28,8 @@ Each module has its own page. Link straight to the one people need:
 | Privacy notice checker | `https://haq.abhisek-goswami.com/compliance.html` |
 | Report a scam | `https://haq.abhisek-goswami.com/scam.html` |
 | SOS | `https://haq.abhisek-goswami.com/sos/sos.html` |
+| Know your data | `https://haq.abhisek-goswami.com/phone/phone.html` |
+| Community | `https://haq.abhisek-goswami.com/community.html` |
 
 ### Links that open Haq ready to go
 

@@ -5,9 +5,12 @@ set -e
 node scripts/build.mjs >/dev/null
 python3 security/prepare.py
 S=security
-python3 $S/serve.py dist 8801 prod & python3 $S/serve.py dist 8802 none & python3 $S/serve.py $S/evil 8803 none &
-python3 $S/serve.py $S/distevil 8804 prod & python3 $S/serve.py $S/distevil 8805 none & python3 $S/serve.py $S/disttamper 8806 prod &
-trap 'kill $(jobs -p) 2>/dev/null' EXIT
+PIDS=""
+start() { python3 $S/serve.py "$1" "$2" "$3" & PIDS="$PIDS $!"; }
+start dist 8801 prod; start dist 8802 none; start $S/evil 8803 none
+start $S/distevil 8804 prod; start $S/distevil 8805 none; start $S/disttamper 8806 prod
+# Stop only our own servers, and keep the result of the attacks: stopping a server must not turn a pass into a fail, or a fail into a pass.
+trap 'code=$?; kill $PIDS 2>/dev/null || true; exit $code' EXIT
 sleep 1
 node $S/attack.mjs 8802 nocsp
 node $S/attack.mjs 8801 prod

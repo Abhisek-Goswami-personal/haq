@@ -1,5 +1,9 @@
 // Know your data in this language. Made from the English text by lib/tr.js keys; names, laws and menu paths stay as they are.
 export default {
+"Emergency": "Urgence",
+"Cyber fraud": "Arnaque en ligne",
+"Data breach": "Fuite de données",
+"Cyber fraud: call the cyber crime helpline": "Arnaque en ligne : appeler la ligne contre la cybercriminalité",
 "Picture added. Reading pictures is switched off, so type or paste what you see.": "Image ajoutée. La lecture des images est désactivée : tapez ou collez ce que vous voyez.",
 "Reading the picture on this device…": "Lecture de l'image sur cet appareil…",
 "Also read {0} permission icons on {1} apps by their shape.": "Haq a aussi lu {0} icônes d'autorisation sur {1} applis d'après leur forme.",
