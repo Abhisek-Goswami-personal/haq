@@ -1,0 +1,2 @@
+- **Know your data and Intelligent SOS can be found on Google.** Both pages were kept out of search. They now have their own description and share card, and are in the sitemap. The live location page stays out of search.
+- **Safer checks.** The GitHub Actions that test Haq are fixed to an exact version, and Dependabot suggests updates once a month.
