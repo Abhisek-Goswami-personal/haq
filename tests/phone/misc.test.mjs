@@ -72,7 +72,8 @@ test("no network code, no HTML injection, no eval anywhere in the page", () => {
   }
 });
 test("the page has a strict CSP, no inline scripts or styles, no third-party files", () => {
-  const html = readFileSync(join(dir, "phone.html"), "utf8");
+  // The canonical link names Haq's own page and loads nothing.
+  const html = readFileSync(join(dir, "phone.html"), "utf8").replace('<link rel="canonical" href="https://haq.abhisek-goswami.com/phone/phone">', "");
   assert.match(html, /connect-src 'self'/); assert.match(html, /script-src 'self' 'wasm-unsafe-eval';/); assert.doesNotMatch(html.replaceAll("'wasm-unsafe-eval'", ""), /unsafe-inline|unsafe-eval/); assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/); assert.doesNotMatch(html, /\sstyle=|<style/); assert.doesNotMatch(html, /(src|href)="https?:/);
   assert.doesNotMatch(readFileSync(join(dir, "phone.css"), "utf8"), /@import|url\(\s*["']?https?:/);
 });

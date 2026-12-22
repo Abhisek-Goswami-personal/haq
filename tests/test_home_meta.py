@@ -42,6 +42,21 @@ class HomeStructuredData(unittest.TestCase):
                 self.assertEqual(item["acceptedAnswer"]["text"], visible[item["name"]])
 
 
+class SitemapPages(unittest.TestCase):
+    """Every page in the sitemap may be indexed and names itself as the main address. The live location page may not."""
+
+    def test_each_page(self):
+        locs = re.findall(r"<loc>https://haq\.abhisek-goswami\.com(/[^<]*)</loc>", (ROOT / "app/sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("/sos/sos", locs)
+        self.assertIn("/phone/phone", locs)
+        for loc in locs:
+            page = (ROOT / "app" / ("index.html" if loc == "/" else loc[1:] + ".html")).read_text(encoding="utf-8")
+            with self.subTest(loc):
+                self.assertNotRegex(page, r'name="robots" content="[^"]*noindex')
+                self.assertIn(f'<link rel="canonical" href="https://haq.abhisek-goswami.com{loc}">', page)
+        self.assertRegex((ROOT / "app/sos/live.html").read_text(encoding="utf-8"), r'name="robots" content="noindex, nofollow"')
+
+
 class PageFaqData(unittest.TestCase):
     """Report, Schemes, Compliance and Community carry FAQ data that matches what they show."""
 
