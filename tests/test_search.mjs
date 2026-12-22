@@ -17,8 +17,8 @@ const server = http.createServer(async (req, res) => {
 }).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, timezoneId: "Asia/Kolkata" }); // India's numbers show only in India
+const errors = []; page.on("pageerror", (e) => { if (!/ViewTransition/.test(String(e))) errors.push(String(e)); }); // the browser drops a page animation when a test leaves the page quickly
 await page.goto(`http://127.0.0.1:${server.address().port}/scam.html`);
 const results = async (q) => {
   await page.evaluate(async (q) => { const m = await import("./search.js"); await m.openSearch(q); }, q);
@@ -100,6 +100,30 @@ assert.ok(fir.length && fir.every((h) => h === "report.html"), `File an FIR carr
 await page.evaluate(async () => { const m = await import("./search.js"); await m.openSearch("harassment"); }); await page.waitForTimeout(600);
 const rep = await page.evaluate(() => [...document.querySelectorAll("#srch-out a.srch-r")].filter((a) => /Report abuse or harassment/.test(a.textContent)).map((a) => a.getAttribute("href")));
 assert.ok(rep.length && rep.every((h) => h.startsWith("report.html#said=harassment")), `Report carries the words: ${rep}`);
+// 22 Dec team check: names keep their place, one clear emergency word brings up Intelligent SOS, a long paste or an emoji never breaks search.
+const open = async (pg, q) => { await pg.evaluate(async (q) => { const m = await import("./search.js"); await m.openSearch(q); }, q); await pg.waitForTimeout(250); return pg.evaluate(() => ({ rows: [...document.querySelectorAll("#srch-out a.srch-r")].map((a) => ({ t: a.querySelector("b").textContent, h: a.getAttribute("href") })), pick: [...document.querySelectorAll("#srch-out .srch-pick a")].map((a) => a.getAttribute("href")) })); };
+const shut = (pg) => pg.evaluate(() => document.querySelector("dialog.srch")?.close());
+for (const [q, re] of [["ola cabs", /Ola/], ["whats app", /WhatsApp/], ["zero fir", /Zero FIR/], ["women helpline", /Women helpline/], ["pm kisan", /PM-KISAN/], ["iso 27001", /27001/]]) { const r = await open(page, q); assert.ok(r.rows.slice(0, 8).some((x) => re.test(x.t)), `"${q}" finds the name`); await shut(page); }
+for (const q of ["fire", "acid", "accident", "attack"]) { const r = await open(page, q); assert.ok(r.pick.includes("sos/sos.html"), `"${q}" shows Intelligent SOS`); await shut(page); }
+for (const q of ["uber", "gdpr"]) { const r = await open(page, q); assert.ok(!r.pick.includes("sos/sos.html"), `"${q}" is not an emergency`); await shut(page); }
+for (const q of ["x".repeat(299) + "\u{1F622}\u{1F622}", "help me please ".repeat(9000)]) { const t0 = Date.now(); await open(page, q); assert.ok(Date.now() - t0 < 4000, "a long paste stays quick"); await shut(page); }
+// Enter never opens the dialler by itself: a phone number only gets the focus.
+await open(page, "money cut from my account"); await page.keyboard.press("Enter");
+assert.ok(await page.evaluate(() => document.querySelector("dialog.srch").open && document.activeElement.protocol === "tel:"), "Enter puts the focus on the number"); await shut(page);
+// Search adds to a half-written form and never clears it.
+await page.evaluate(() => { const t = document.querySelector("#story"); t.value = "I was called by a man in uniform"; t.dispatchEvent(new Event("input", { bubbles: true })); }); await page.waitForTimeout(400);
+await open(page, "fake police video call digital arrest"); await page.click('#srch-out a[href^="scam.html#type="]'); await page.waitForTimeout(900);
+assert.ok(await page.evaluate(() => document.querySelector("#story").value.includes("man in uniform")), "Scam keeps what was typed"); assert.ok(await page.evaluate(() => document.querySelector("#type").value), "Scam has the kind picked");
+const base = page.url().split("/scam")[0];
+await page.goto(`${base}/benefits.html`); await page.waitForTimeout(900); await page.fill("#p-age", "45"); await page.waitForTimeout(400);
+await page.goto(`${base}/scam.html`); await page.waitForTimeout(700); await open(page, "widow pension for my mother"); await page.click('#srch-out a[href^="benefits.html#describe="]'); await page.waitForTimeout(1200);
+assert.equal(await page.inputValue("#p-age"), "45", "Schemes keeps the answers already given"); assert.ok(!page.url().includes("describe"), "typed words do not stay in the address");
+// Another region's numbers never show.
+for (const tz of ["Europe/Berlin", "America/New_York", "UTC"]) {
+  const far = await browser.newPage({ timezoneId: tz }); await far.goto(`${base}/scam.html`); await far.waitForTimeout(500);
+  for (const q of ["someone is following me", "money gone from my account", "women helpline", "fire", "lawyer", "1930"]) { const r = await open(far, q); assert.ok(!r.rows.some((x) => /^tel:/.test(x.h) || /\b(112|1930|181|1098|15100)\b/.test(x.t)), `${tz}: "${q}" shows no Indian number`); await shut(far); }
+  await far.close();
+}
 assert.deepEqual(errors, []);
 await browser.close(); server.close();
 console.log(`search: ${n + 1} checks passed`);

@@ -20,13 +20,13 @@ const cat = (href, cls) => { if (/srch-empty/.test(cls)) return "none"; if (/sos
   if (/clock/.test(href)) return "breach"; if (/report/.test(href)) return "harass"; if (/benefits/.test(href)) return "schemes"; return "other"; };
 const browser = await chromium.launch(); const fails = []; let n = 0;
 await Promise.all(SETS.map(async (s) => {
-  const page = await browser.newPage(); await page.addInitScript((l) => localStorage.setItem("haq.lang", l), s.lang);
+  const page = await browser.newPage({ timezoneId: "Asia/Kolkata" }); await page.addInitScript((l) => localStorage.setItem("haq.lang", l), s.lang);
   await page.goto(`http://127.0.0.1:${server.address().port}/scam.html`); await page.waitForTimeout(800);
   for (const it of s.items) {
     const r = await page.evaluate(async (q) => { const m = await import("./search.js"); await m.openSearch(q);
       for (let i = 0; i < 40 && document.querySelector("#srch-out .srch-empty")?.textContent.includes("…"); i++) await new Promise((r) => setTimeout(r, 50));
       await new Promise((r) => setTimeout(r, 120));
-      const a = document.querySelector("#srch-out .srch-r, #srch-out .srch-empty"); const out = a ? { href: a.getAttribute("href") || "", cls: a.className } : { href: "", cls: "srch-empty" };
+      const a = (document.querySelector("#srch-out .srch-r") || document.querySelector("#srch-out .srch-empty")); const out = a ? { href: a.getAttribute("href") || "", cls: a.className } : { href: "", cls: "srch-empty" };
       document.querySelector("dialog.srch")?.close(); return out; }, it.q);
     n++; const c = cat(r.href, r.cls); if (!PASS[it.i].includes(c)) fails.push(`${s.set}: "${it.q}" went to ${c}`);
   }

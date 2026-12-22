@@ -9,7 +9,7 @@ const addApp = (c, reqs) => Promise.all(reqs.map(async (r) => { const res = awai
 const SHELL = [
   "./", "./report", "./compliance", "./style.css",
   "./common.js", "./engine.js", "./compliance.js", "./map.js", "./map-engine.js", "./report.js", "./report-engine.js",
-  "./benefits", "./scam", "./scam.js", "./scam-engine.js", "./scam-i18n.js", "./community", "./privacy", "./benefits.js", "./benefits-engine.js", "./i18n.js", "./how.js", "./draft.js", "./nav.js", "./places-in.js", "./icons.js", "./chrome.js", "./search.js", "./search-words.js", "./emerg-bar.js", "./emerg-bar.css", "./describe.js", "./describe-ui.js", "./i18n-text.js", "./i18n-es.js", "./i18n-fr.js", "./i18n-de.js", "./i18n-mr.js", "./i18n-ta.js", "./i18n-te.js", "./i18n-ml.js", "./i18n-kn.js", "./i18n-ur.js", "./theme.js", "./next/next.js", "./next/next.css", "./next/shared.css", "./next/boot.js", "./next/faq-data.js", "./sos/lib/help.js", "./tips.js", "./logo.svg",
+  "./benefits", "./scam", "./scam.js", "./scam-engine.js", "./scam-i18n.js", "./community", "./privacy", "./benefits.js", "./benefits-engine.js", "./i18n.js", "./how.js", "./draft.js", "./nav.js", "./places-in.js", "./icons.js", "./chrome.js", "./search.js", "./search-words.js", "./search-intent.js", "./search-model.js", "./emerg-bar.js", "./emerg-bar.css", "./describe.js", "./describe-ui.js", "./i18n-text.js", "./i18n-es.js", "./i18n-fr.js", "./i18n-de.js", "./i18n-mr.js", "./i18n-ta.js", "./i18n-te.js", "./i18n-ml.js", "./i18n-kn.js", "./i18n-ur.js", "./theme.js", "./next/next.js", "./next/next.css", "./next/shared.css", "./next/boot.js", "./next/faq-data.js", "./sos/lib/help.js", "./tips.js", "./logo.svg",
   "./icon.svg", "./app.webmanifest", "./examples/sample-privacy-notice.md",
 ];
 

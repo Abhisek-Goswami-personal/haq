@@ -1,6 +1,6 @@
 # Privacy notice and imprint
 
-Haq: your right, your data. Last updated: 21 December 2026.
+Haq: your right, your data. Last updated: 22 December 2026.
 
 ## Imprint
 
@@ -44,7 +44,7 @@ The server can see that a live session exists, roughly when it started and stopp
 
 **SOS help numbers.** To show the emergency numbers for where you are, Haq reads your device's time zone on the device. If you pick a country yourself, that choice is kept only in this browser. Neither is sent anywhere.
 
-**Cyber fraud button.** In India, the Cyber fraud button in the emergency bar calls the cyber crime helpline; elsewhere it opens Scam. To tell which, Haq reads your device's time zone on the device. It is not sent anywhere.
+**Cyber fraud button.** In India, the Cyber fraud button in the emergency bar calls the cyber crime helpline; elsewhere it opens Scam. To tell which, Haq reads your device's time zone on the device. It is not sent anywhere. Search does the same check, so it shows India's helpline numbers only in India.
 
 **SOS helper distance.** On the live location page, a helper can tap to see how far they are from the person. The helper's own location is used only on the helper's phone to work this out. It is not sent anywhere.
 
@@ -52,7 +52,7 @@ The server can see that a live session exists, roughly when it started and stopp
 
 **Search.** Searching in Haq happens on your device. What you type in search is not sent anywhere and not saved; closing search clears it.
 
-If you pick Report from a search result, your search words are put into Report's What happened box on your device, like anything else you type there.
+If you pick Report from a search result, your search words are put into Report's What happened box on your device, like anything else you type there. Schemes reads them once to fill in answers such as your age, and Scam gets only the kind of scam. You can change both.
 
 **Asking for something to be added (optional).** If search doesn't find something, you can ask for it to be added. Haq then opens a page on the maintainer's website (https://abhisek-goswami.com/haq/request/) that shows your request and opens your own email app with it filled in: what should be added and why, whether it is about functionality, UX or UI, your name if you gave it, the Haq page and your language. These details travel in the part of the link after "#", which browsers do not send to any server, and that page removes them from the address bar. Nothing reaches us until you send the email yourself. The legal basis is your consent, given by sending it; we use it only to improve Haq, reply if needed, and delete it when we are done, as described in the maintainer's privacy notice (https://abhisek-goswami.com/legal/#haq-requests).
 
