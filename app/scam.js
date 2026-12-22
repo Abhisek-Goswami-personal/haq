@@ -50,8 +50,8 @@ async function init() {
 
   draft = keepDraft(main, "haq.scam");
   const linked = fromLink(pack, new URLSearchParams(location.hash.slice(1)));
-  // A link fills the form once; then it is kept as the draft, so a reload or update keeps what was typed.
-  if (Object.keys(linked).length) { fill(linked); draft.save(); history.replaceState(null, "", location.pathname + location.search); }
+  // A link (from search or another site) sets only what it names, on top of what was already typed; then it is kept as the draft, so a reload or update keeps what was typed.
+  if (Object.keys(linked).length) { draft.restore(); setLinked(linked); draft.save(); history.replaceState(null, "", location.pathname + location.search); }
   else { const d = draft.restore(); if (d?.view === "result") setTimeout(render, 0); } // an update or reload brings the result back, not just the form
   if (!$("country").value) guessCountry();
   countryChanged(true);
@@ -146,6 +146,7 @@ function read() {
   };
 }
 
+const setLinked = (l) => { for (const [k, v] of Object.entries(l)) $(k).value = v; };
 function fill(a) {
   for (const el of main.querySelectorAll("input[type=checkbox],input[type=radio]")) el.checked = false;
   for (const el of main.querySelectorAll("input:not([type=checkbox]):not([type=radio]),textarea,select")) el.value = "";
@@ -305,7 +306,7 @@ document.addEventListener("haq:lang", async () => {
   $("ex-note").hidden = document.documentElement.lang === "en" || !$("example").value;
   if (!$("result").hidden) render();
 });
-addEventListener("hashchange", () => { if (pack) { const l = fromLink(pack, new URLSearchParams(location.hash.slice(1))); if (Object.keys(l).length) fill(l); } });
+addEventListener("hashchange", () => { if (pack) { const l = fromLink(pack, new URLSearchParams(location.hash.slice(1))); if (Object.keys(l).length) { setLinked(l); sync(); draft.save(); } } });
 
 init();
 

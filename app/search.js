@@ -885,10 +885,14 @@ let building = null;
 async function buildIndex() {
   const lang = currentLang();
   const list = inIndia() ? [...ACTIONS, ...HELPLINES, ...GUIDES] : [SOS_ANYWHERE, ...ACTIONS.filter((a) => !a.IN), ...GUIDES];
+  // What to do now comes first: it needs only the small model. The rule packs (names of apps, laws, schemes) are much bigger and follow.
+  await loadIntent();
+  index = list.map(entry); index.lang = lang; index.partial = true;
+  redraw();
   const safe = (p) => loadPack(p).catch(() => null);
   const [report, dir, ben, map, eng] = await Promise.all([
     safe("packs/report/india.json"), safe("packs/directory/india.json"), safe("packs/benefits/india.json"), safe("packs/map/world.json"),
-    import("./report-engine.js").catch(() => null), loadIntent(),
+    import("./report-engine.js").catch(() => null),
   ]);
   for (const x of eng?.EXAMPLES || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Report", href: `report.html#example=${encodeURIComponent(x.id)}`, kw: `${x.platform || ""} ${x.id.replace(/-/g, " ")} ${CASE_HI[x.id] || ""}` });
   for (const x of ben?.examples || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Schemes", href: `benefits.html#example=${encodeURIComponent(x.id)}`, kw: x.id.replace(/-/g, " ") });
@@ -950,8 +954,9 @@ const clean = (q) => fold(q).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 const feature = (id) => index.find((e) => e.g === "do" && e.for === (id === "money" && !inIndia() ? "scam" : id));
 export function search(q) {
   const hits = byWords(q), typed = clean(q);
-  // The name of an app, a law, a scheme or a standard, typed as a name ("uber eats", "section 66"): the words are right.
-  if (hits.some((e) => ["apps", "laws", "schemes", "biz"].includes(e.g) && ` ${clean(e.shown)} `.includes(` ${typed} `))) return hits;
+  // The name of an app, a law, a scheme, a standard or a helpline, or another name for it ("ola cabs", "zero fir"): the words are right.
+  const named = (e) => (e.g === "do" ? !e.for : !["cases", "guides"].includes(e.g)) && ` ${clean(e.hay)} `.includes(` ${typed} `);
+  if (typed && (hits.some(named) || (/^\p{L}+ \d+\p{L}?$/u.test(typed) && hits.some((e) => e.g === "laws")))) return hits;
   const means = meaning(q, hits);
   if (!means.length) return hits;
   // The likeliest intent first, then the next one when it is close.
@@ -1007,8 +1012,9 @@ function sheet() {
   return dlg;
 }
 
+const redraw = () => { if (dlg?.open && index?.lang === currentLang() && !out.querySelector(".ask")) draw(); };
 function draw() {
-  const q = input.value.trim();
+  const q = [...input.value.trim()].slice(0, 300).join(""); // whole characters, so an emoji is never cut in two
   if (!index) { out.innerHTML = `<p class="srch-empty">…</p>`; return; }
   if (!q) {
     out.innerHTML = `<h2 class="srch-ask">${esc(tr("What do you need help with?"))}</h2><p class="srch-ask-sub">${esc(tr("Type in your own words, or tap one of these."))}</p><div class="srch-chips">${SUGGEST.map(([label, q]) => `<button type="button" class="chip" data-try="${esc(q)}">${esc(tr(label))}</button>`).join("")}</div>` + group("do", index.filter((e) => e.g === "do").slice(0, 6)) + askRow(false);
@@ -1016,19 +1022,20 @@ function draw() {
     return;
   }
   const hits = search(q);
-  saidLink = `report.html#said=${encodeURIComponent(q.slice(0, 300))}`;
+  if (!hits.length && index.partial) { out.innerHTML = `<p class="srch-empty">…</p>`; return; }
+  saidLink = `report.html#said=${encodeURIComponent(q)}`;
   // Scam opens with the kind of scam already picked, Schemes with what the person said about themselves. Both can be changed there.
   const kind = clean(q).includes(" ") ? scamKind(q) : "";
   scamLink = kind ? `scam.html#type=${kind}` : "scam.html";
-  schemeLink = clean(q).includes(" ") ? `benefits.html#describe=${encodeURIComponent(q.slice(0, 300))}` : "benefits.html";
+  schemeLink = clean(q).includes(" ") ? `benefits.html#describe=${encodeURIComponent(q)}` : "benefits.html";
   // Nothing to do, no scheme or business result (a sample case is not the person's own case): Report is one tap away.
   // With no result at all Haq cannot tell which of the three fits, so none is marked as the main one.
   // The typed words ride along after the # (never sent to a server), so Report can show the laws they point to.
   const pick = (href, ic, label, main) => `<a class="btn ${main ? "primary" : "ghost"} small" href="${href}">${icon(ic)}<span>${esc(tr(label))}</span></a>`;
   const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick(saidLink, "shield", "Report abuse or harassment", hits.length > 0)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
-  // An emergency or a breach always has its own button, whatever comes first in the results.
-  const means = ready() && clean(q).includes(" ") ? intentsOf(q) : [], says = (id, p) => means.some((m) => m.id === id && m.p >= p), has = (href) => hits.some((e) => e.href === href);
-  const urgent = [says("danger", 0.06) && !has("sos/sos.html") && pick("sos/sos.html", "siren", "Intelligent SOS"), says("breach", 0.12) && !has("compliance.html#clock") && pick("compliance.html#clock", "clock", "Data breach")].filter(Boolean).join("");
+  // An emergency or a breach always has its own button, whatever comes first in the results. One word needs to be a clear one ("fire", "acid").
+  const many = clean(q).includes(" "), means = ready() ? intentsOf(q) : [], says = (id, p) => means.some((m) => m.id === id && m.p >= p), has = (href) => hits.some((e) => e.href === href);
+  const urgent = [says("danger", many ? 0.06 : 0.55) && !has("sos/sos.html") && pick("sos/sos.html", "siren", "Intelligent SOS"), many && says("breach", 0.12) && !has("compliance.html#clock") && pick("compliance.html#clock", "clock", "Data breach")].filter(Boolean).join("");
   if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or pick one below."))}</p><p class="srch-empty srch-pick">${pick("sos/sos.html", "siren", "Intelligent SOS")}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or pick one below."); return; }
   out.innerHTML = (urgent && `<p class="srch-empty srch-pick">${urgent}</p>`) + toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
@@ -1085,7 +1092,7 @@ function keys(e) {
   const i = links.indexOf(document.activeElement);
   if (e.key === "ArrowDown") { e.preventDefault(); (links[i + 1] || links[0])?.focus(); }
   else if (e.key === "ArrowUp") { e.preventDefault(); if (i <= 0) input.focus(); else links[i - 1].focus(); }
-  else if (e.key === "Enter" && document.activeElement === input) { const go = out.querySelector(".srch-pick a.primary") || links[0]; if (go) { e.preventDefault(); go.click(); } }
+  else if (e.key === "Enter" && document.activeElement === input) { const go = out.querySelector(".srch-pick a.primary") || links[0]; if (go) { e.preventDefault(); if (go.protocol === "tel:") go.focus(); else go.click(); } }
 }
 
 export async function openSearch(prefill = "") {
@@ -1096,5 +1103,5 @@ export async function openSearch(prefill = "") {
   input.value = prefill;
   input.focus();
   draw();
-  if (!index) { await (building ||= buildIndex().finally(() => { building = null; })); if (!dlg.open) return; if (index?.lang !== currentLang()) { index = null; return openSearch(input.value); } draw(); }
+  if (!index || index.partial) { await (building ||= buildIndex().finally(() => { building = null; })); if (!dlg.open) return; if (index?.lang !== currentLang()) { index = null; return openSearch(input.value); } draw(); }
 }

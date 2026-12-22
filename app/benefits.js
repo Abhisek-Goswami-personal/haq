@@ -74,10 +74,16 @@ async function init() {
     if (Object.keys(got).length) { setProfile({ ...readProfile(), ...got }); live(); $("profile").dispatchEvent(new Event("change", { bubbles: true })); }
   };
   addEventListener("hashchange", fromLink);
-  setTimeout(fromLink);
+  setTimeout(() => {
+    fromLink();
+    // Words that came from search are read once and do not stay in the address or the browser history.
+    if (new URLSearchParams(location.hash.slice(1)).has("describe")) history.replaceState(null, "", location.pathname + location.search);
+  });
   const draft = keepDraft($("profile"), "haq.draft.schemes");
   $("clear-all").addEventListener("click", () => { draft.clear(); try { sessionStorage.removeItem(DOCS_KEY); } catch { /* ignore */ } history.replaceState(null, "", location.pathname); location.reload(); });
   const linked = [...new URLSearchParams(location.hash.slice(1)).keys()].some((k) => k === "example" || k === "describe" || pack.profile.some((f) => f.id === k));
+  // "describe" (from search) adds to the answers already given; it never clears them.
+  if (new URLSearchParams(location.hash.slice(1)).has("describe")) draft.restore();
   if (!linked) {
     const d = draft.restore();
     if (d) { live(); if (d.shown) showResults(false); }
