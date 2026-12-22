@@ -1,6 +1,6 @@
 # Privacy notice and imprint
 
-Haq: your right, your data. Last updated: 21 December 2026.
+Haq: your right, your data. Last updated: 22 December 2026.
 
 ## Imprint
 
@@ -44,7 +44,7 @@ The server can see that a live session exists, roughly when it started and stopp
 
 **SOS help numbers.** To show the emergency numbers for where you are, Haq reads your device's time zone on the device. If you pick a country yourself, that choice is kept only in this browser. Neither is sent anywhere.
 
-**Cyber fraud button.** In India, the Cyber fraud button in the emergency bar calls the cyber crime helpline; elsewhere it opens Scam. To tell which, Haq reads your device's time zone on the device. It is not sent anywhere.
+**Cyber fraud button.** In India, the Cyber fraud button in the emergency bar calls the cyber crime helpline; elsewhere it opens Scam. To tell which, Haq reads your device's time zone on the device. It is not sent anywhere. Search does the same check, so it shows India's helpline numbers only in India.
 
 **SOS helper distance.** On the live location page, a helper can tap to see how far they are from the person. The helper's own location is used only on the helper's phone to work this out. It is not sent anywhere.
 

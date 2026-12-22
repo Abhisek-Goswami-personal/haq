@@ -6,7 +6,7 @@
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "test": "node tests/test_engine.mjs && node tests/test_report.mjs && node tests/test_report_words.mjs && node tests/test_benefits.mjs && node tests/test_sw.mjs && node tests/test_sw_gate.mjs && node --test tests/lab/next.test.mjs && node tests/test_integration.mjs",
+    "test": "node tests/test_engine.mjs && node tests/test_report.mjs && node tests/test_report_words.mjs && node tests/test_search_intent.mjs && node tests/test_benefits.mjs && node tests/test_sw.mjs && node tests/test_sw_gate.mjs && node --test tests/lab/next.test.mjs && node tests/test_integration.mjs",
     "test:gate": "node --test tests/lab/next.test.mjs",
     "packmap": "node scripts/packmap.mjs",
     "build": "node scripts/build.mjs",

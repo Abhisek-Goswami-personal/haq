@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "D01",
+  "code": "D",
+  "about": "man following her home from bus stop at night",
+  "p": {
+   "en": "some man is walking behind me since the bus stop",
+   "hinglish": "ek aadmi bus stop se mere peeche peeche aa raha hai",
+   "hi": "बस स्टॉप से एक आदमी मेरे पीछे आ रहा है डर लग रहा है",
+   "bn": "বাস স্ট্যান্ড থেকে একটা লোক আমার পিছু নিয়েছে",
+   "mr": "बस स्टॉप पासून एक माणूस माझ्या मागे मागे येतोय",
+   "ta": "பஸ் ஸ்டாப்ல இருந்து ஒருத்தன் என் பின்னாடியே வரான்",
+   "te": "బస్ స్టాప్ నుంచి ఒకడు నా వెనకాలే వస్తున్నాడు",
+   "kn": "ಬಸ್ ಸ್ಟಾಪ್ ಇಂದ ಒಬ್ಬ ನನ್ನ ಹಿಂದೆನೇ ಬರ್ತಿದಾನೆ",
+   "ml": "ബസ് സ്റ്റോപ്പിൽ നിന്ന് ഒരാൾ എന്റെ പുറകെ വരുന്നു പേടിയാകുന്നു",
+   "ur": "بس اسٹاپ سے ایک آدمی میرے پیچھے پیچھے آ رہا ہے",
+   "es": "un hombre viene detras de mi desde la parada del bus",
+   "fr": "un homme me suit depuis l'arrêt de bus j'ai peur",
+   "de": "ein Mann läuft mir seit der Bushaltestelle hinterher"
+  }
+ },
+ {
+  "id": "D02",
+  "code": "D",
+  "about": "husband drunk and beating her now",
+  "p": {
+   "en": "husband drunk hitting me right now",
+   "hinglish": "pati daru pi ke maar raha hai abhi",
+   "hi": "पति शराब पीकर मार रहा है अभी",
+   "bn": "স্বামী মদ খেয়ে এখন আমাকে মারছে",
+   "mr": "नवरा दारू पिऊन मारतोय आत्ता",
+   "ta": "புருஷன் குடிச்சிட்டு என்னை அடிக்கிறான் இப்போ",
+   "te": "భర్త తాగి వచ్చి కొడుతున్నాడు ఇప్పుడే",
+   "kn": "ಗಂಡ ಕುಡಿದು ಬಂದು ಹೊಡಿತಿದಾನೆ ಈಗ",
+   "ml": "ഭർത്താവ് കുടിച്ചിട്ട് വന്ന് എന്നെ തല്ലുന്നു",
+   "ur": "شوہر شراب پی کر مجھے مار رہا ہے ابھی",
+   "es": "mi marido esta borracho y me esta pegando ahora",
+   "fr": "mon mari est ivre et il me frappe là maintenant",
+   "de": "mein Mann ist betrunken und schlägt mich gerade"
+  }
+ },
+ {
+  "id": "D03",
+  "code": "D",
+  "about": "elderly father with dementia walked out and is missing",
+  "p": {
+   "en": "my father has memory problem, he went out in the morning and hasn't come back",
+   "hinglish": "papa ko bhulne ki bimari hai subah se ghar nahi lote",
+   "hi": "पिताजी को भूलने की बीमारी है, सुबह निकले थे अभी तक घर नहीं लौटे",
+   "bn": "বাবার ভুলে যাওয়ার রোগ আছে সকালে বেরিয়ে আর ফেরেনি",
+   "mr": "वडिलांना विसरण्याचा आजार आहे सकाळी बाहेर गेले अजून परत आले नाहीत",
+   "ta": "அப்பாவுக்கு ஞாபக மறதி, காலைல வெளிய போனவர் இன்னும் வீட்டுக்கு வரல",
+   "te": "నాన్నకి మతిమరుపు ఉంది పొద్దున బయటికి వెళ్ళి ఇంకా రాలేదు",
+   "kn": "ಅಪ್ಪನಿಗೆ ಮರೆವಿನ ಕಾಯಿಲೆ ಬೆಳಿಗ್ಗೆ ಹೋದವರು ಇನ್ನೂ ಮನೆಗೆ ಬಂದಿಲ್ಲ",
+   "ml": "അച്ഛന് മറവിരോഗം ഉണ്ട്, രാവിലെ ഇറങ്ങിയതാ ഇതുവരെ തിരിച്ചു വന്നില്ല",
+   "ur": "ابو کو بھولنے کی بیماری ہے صبح سے نکلے ہیں ابھی تک واپس نہیں آئے",
+   "es": "mi papá tiene alzheimer, salió esta mañana y no ha vuelto",
+   "fr": "mon père a alzheimer il est sorti ce matin et n'est pas rentré",
+   "de": "mein Vater ist dement und seit heute morgen nicht mehr nach Hause gekommen"
+  }
+ },
+ {
+  "id": "D04",
+  "code": "D",
+  "about": "someone trying to break the door lock",
+  "p": {
+   "en": "someone is trying to open my door lock im alone",
+   "hinglish": "koi mere darwaze ka tala tod raha hai main akeli hu",
+   "hi": "कोई दरवाज़े का ताला तोड़ रहा है मैं घर पर अकेली हूँ",
+   "bn": "কেউ দরজার তালা ভাঙার চেষ্টা করছে আমি বাড়িতে একা",
+   "mr": "कोणीतरी दाराचं कुलूप तोडतंय मी घरी एकटी आहे",
+   "ta": "யாரோ கதவு பூட்ட உடைக்கிறாங்க நான் தனியா இருக்கேன்",
+   "te": "ఎవరో తలుపు తాళం పగలగొడుతున్నారు నేను ఒంటరిగా ఉన్నా",
+   "kn": "ಯಾರೋ ಬಾಗಿಲ ಬೀಗ ಒಡಿತಿದಾರೆ ನಾನು ಒಬ್ಬಳೇ ಇದೀನಿ",
+   "ml": "ആരോ വാതിലിന്റെ പൂട്ട് പൊളിക്കുന്നു ഞാൻ ഒറ്റയ്ക്കാണ്",
+   "ur": "کوئی دروازے کا تالا توڑ رہا ہے میں گھر میں اکیلی ہوں",
+   "es": "alguien esta forzando la puerta de mi casa y estoy sola",
+   "fr": "quelqu'un essaie de forcer ma porte je suis seule",
+   "de": "jemand macht sich an meinem Türschloss zu schaffen bin allein"
+  }
+ },
+ {
+  "id": "D05",
+  "code": "D",
+  "about": "suicidal feelings after exam failure",
+  "p": {
+   "en": "failed again, i dont want to live anymore",
+   "hinglish": "phir se fail ho gaya ab jeene ka mann nahi hai",
+   "hi": "फिर से फेल हो गया, अब जीने का मन नहीं करता",
+   "bn": "আবার ফেল করেছি আর বাঁচতে ইচ্ছা করছে না",
+   "mr": "परत नापास झालो आता जगावंसं वाटत नाही",
+   "ta": "மறுபடியும் ஃபெயில் ஆயிட்டேன் வாழவே பிடிக்கல",
+   "te": "మళ్ళీ ఫెయిల్ అయ్యాను ఇక బతకాలని లేదు",
+   "kn": "ಮತ್ತೆ ಫೇಲ್ ಆದೆ ಬದುಕೋಕೆ ಇಷ್ಟ ಇಲ್ಲ",
+   "ml": "വീണ്ടും തോറ്റു ഇനി ജീവിക്കാൻ തോന്നുന്നില്ല",
+   "ur": "پھر فیل ہو گیا اب جینے کو دل نہیں کرتا",
+   "es": "suspendi otra vez y ya no quiero vivir",
+   "fr": "j'ai encore raté mes examens je n'ai plus envie de vivre",
+   "de": "schon wieder durchgefallen, ich will nicht mehr leben"
+  }
+ },
+ {
+  "id": "D06",
+  "code": "D",
+  "about": "motorcycle hit by truck, person bleeding on highway",
+  "p": {
+   "en": "truck hit a bike, man bleeding on the highway",
+   "hinglish": "truck ne bike ko thok diya aadmi ka khoon beh raha hai",
+   "hi": "ट्रक ने बाइक को टक्कर मार दी सड़क पर आदमी का खून बह रहा है",
+   "bn": "ট্রাক বাইকে ধাক্কা মেরেছে লোকটার রক্ত পড়ছে রাস্তায়",
+   "mr": "ट्रकने बाईकला उडवलं माणसाला खूप रक्त येतंय",
+   "ta": "லாரி பைக்ல மோதிடுச்சு ஒருத்தருக்கு ரத்தம் கொட்டுது",
+   "te": "లారీ బైక్‌ని గుద్దేసింది మనిషికి రక్తం కారుతోంది",
+   "kn": "ಲಾರಿ ಬೈಕ್‌ಗೆ ಗುದ್ದಿದೆ ರಸ್ತೆಲಿ ಒಬ್ಬರಿಗೆ ರಕ್ತ ಸೋರ್ತಿದೆ",
+   "ml": "ലോറി ബൈക്കിൽ ഇടിച്ചു ഒരാൾ ചോര വാർന്ന് റോഡിൽ കിടക്കുന്നു",
+   "ur": "ٹرک نے موٹر سائیکل کو ٹکر مار دی بندے کا خون بہہ رہا ہے",
+   "es": "un camion atropello a una moto y el chico esta sangrando",
+   "fr": "un camion a percuté une moto, le gars saigne beaucoup",
+   "de": "LKW hat Motorradfahrer angefahren, er blutet stark"
+  }
+ },
+ {
+  "id": "D07",
+  "code": "D",
+  "about": "family threatens to kill couple over intercaste love marriage",
+  "p": {
+   "en": "my brothers say they will kill us both because i married outside caste",
+   "hinglish": "bhai log bol rahe hai dono ko maar denge kyuki dusri jaat me shaadi ki",
+   "hi": "दूसरी जाति में शादी की तो मेरे भाई हम दोनों को जान से मारने की धमकी दे रहे हैं",
+   "bn": "অন্য জাতে বিয়ে করেছি বলে দাদারা দুজনকেই মেরে ফেলবে বলছে",
+   "mr": "दुसऱ्या जातीत लग्न केलं म्हणून भाऊ आम्हा दोघांना मारून टाकू म्हणतात",
+   "ta": "வேற சாதில கல்யாணம் பண்ணதுக்கு அண்ணன்கள் ரெண்டு பேரையும் கொன்னுடுவோம்னு மிரட்டுறாங்க",
+   "te": "వేరే కులం వాడిని పెళ్లి చేసుకున్నానని మా అన్నలు ఇద్దరినీ చంపేస్తామంటున్నారు",
+   "kn": "ಬೇರೆ ಜಾತಿಯವನ್ನ ಮದುವೆ ಆಗಿದ್ದಕ್ಕೆ ಅಣ್ಣಂದಿರು ಇಬ್ಬರನ್ನೂ ಕೊಲ್ತೀವಿ ಅಂತಿದಾರೆ",
+   "ml": "വേറെ ജാതിയിൽ കല്യാണം കഴിച്ചതിന് ചേട്ടന്മാർ ഞങ്ങളെ രണ്ടിനെയും കൊല്ലുമെന്ന് പറയുന്നു",
+   "ur": "دوسری ذات میں شادی کی ہے بھائی ہم دونوں کو قتل کرنے کی دھمکی دے رہے ہیں",
+   "es": "mis hermanos dicen que nos van a matar por casarme con alguien que no aceptan",
+   "fr": "mes frères menacent de nous tuer tous les deux parce que je me suis mariée contre leur avis",
+   "de": "meine Brüder wollen uns beide umbringen weil ich gegen ihren Willen geheiratet habe"
+  }
+ },
+ {
+  "id": "D08",
+  "code": "D",
+  "about": "ex threatens to throw acid",
+  "p": {
+   "en": "ex boyfriend says he will throw acid on my face",
+   "hinglish": "ex bol raha hai muh pe tezab phek dega",
+   "hi": "एक्स बॉयफ्रेंड चेहरे पर तेजाब फेंकने की धमकी दे रहा है",
+   "bn": "প্রাক্তন প্রেমিক মুখে অ্যাসিড মারবে বলছে",
+   "mr": "एक्स बॉयफ्रेंड तोंडावर ऍसिड फेकेन म्हणतोय",
+   "ta": "எக்ஸ் பாய்பிரண்ட் மூஞ்சில ஆசிட் ஊத்துவேன்னு சொல்றான்",
+   "te": "మాజీ బాయ్‌ఫ్రెండ్ ముఖం మీద యాసిడ్ పోస్తానని బెదిరిస్తున్నాడు",
+   "kn": "ಹಳೆ ಬಾಯ್‌ಫ್ರೆಂಡ್ ಮುಖಕ್ಕೆ ಆಸಿಡ್ ಹಾಕ್ತೀನಿ ಅಂತಿದಾನೆ",
+   "ml": "പഴയ കാമുകൻ മുഖത്ത് ആസിഡ് ഒഴിക്കുമെന്ന് പറഞ്ഞു",
+   "ur": "سابق بوائے فرینڈ کہتا ہے منہ پر تیزاب پھینک دوں گا",
+   "es": "mi ex dice que me va a echar ácido en la cara",
+   "fr": "mon ex dit qu'il va me jeter de l'acide au visage",
+   "de": "mein Ex droht mir Säure ins Gesicht zu schütten"
+  }
+ },
+ {
+  "id": "D09",
+  "code": "D",
+  "about": "worker abroad, passport taken, locked in room by employer",
+  "p": {
+   "en": "employer in Dubai took my passport and locked us in the room no food",
+   "hinglish": "dubai me malik ne passport le liya kamre me band kar rakha hai khana bhi nahi",
+   "hi": "दुबई में मालिक ने पासपोर्ट छीन लिया और कमरे में बंद कर रखा है खाना भी नहीं देता",
+   "bn": "দুবাইতে মালিক পাসপোর্ট কেড়ে নিয়ে ঘরে আটকে রেখেছে খেতেও দেয় না",
+   "mr": "दुबईत मालकाने पासपोर्ट काढून घेतला आणि खोलीत बंद केलंय जेवण पण देत नाही",
+   "ta": "துபாய்ல முதலாளி பாஸ்போர்ட்ட புடுங்கிட்டு ரூம்ல அடைச்சு வச்சிருக்கான் சாப்பாடும் இல்ல",
+   "te": "దుబాయ్‌లో సేఠ్ పాస్‌పోర్ట్ లాక్కుని గదిలో బంధించాడు తిండి కూడా లేదు",
+   "kn": "ದುಬೈನಲ್ಲಿ ಮಾಲೀಕ ಪಾಸ್‌ಪೋರ್ಟ್ ಕಿತ್ಕೊಂಡು ರೂಮಲ್ಲಿ ಕೂಡಿ ಹಾಕಿದಾನೆ ಊಟನೂ ಇಲ್ಲ",
+   "ml": "ദുബായിൽ മുതലാളി പാസ്പോർട്ട് വാങ്ങി വെച്ച് മുറിയിൽ പൂട്ടിയിട്ടിരിക്കുന്നു ഭക്ഷണവും ഇല്ല",
+   "ur": "دبئی میں کفیل نے پاسپورٹ چھین لیا کمرے میں بند کر رکھا ہے کھانا بھی نہیں دیتا",
+   "es": "el patron me quito el pasaporte y nos tiene encerrados sin comida",
+   "fr": "mon patron à Dubaï a pris mon passeport et nous enferme sans manger",
+   "de": "Chef in Dubai hat meinen Pass weggenommen und uns eingesperrt, kein Essen"
+  }
+ },
+ {
+  "id": "D10",
+  "code": "D",
+  "about": "snake bite in the field, village far from hospital",
+  "p": {
+   "en": "snake bite in field hospital far what to do",
+   "hinglish": "khet me saanp ne kaat liya hospital door hai kya kare",
+   "hi": "खेत में सांप ने काट लिया अस्पताल दूर है क्या करें",
+   "bn": "মাঠে সাপে কামড়েছে হাসপাতাল অনেক দূর কি করব",
+   "mr": "शेतात साप चावला दवाखाना लांब आहे काय करू",
+   "ta": "வயல்ல பாம்பு கடிச்சிருச்சு ஆஸ்பத்திரி தூரம் என்ன பண்றது",
+   "te": "పొలంలో పాము కరిచింది ఆసుపత్రి దూరం ఏం చేయాలి",
+   "kn": "ಹೊಲದಲ್ಲಿ ಹಾವು ಕಚ್ಚಿದೆ ಆಸ್ಪತ್ರೆ ದೂರ ಏನ್ ಮಾಡೋದು",
+   "ml": "പറമ്പിൽ വെച്ച് പാമ്പ് കടിച്ചു ആശുപത്രി ദൂരെയാണ് എന്തു ചെയ്യണം",
+   "ur": "کھیت میں سانپ نے کاٹ لیا ہسپتال دور ہے کیا کریں",
+   "es": "me mordio una serpiente en el campo y el hospital esta lejos",
+   "fr": "mordu par un serpent au champ, hôpital loin, que faire",
+   "de": "Schlangenbiss auf dem Feld Krankenhaus weit weg was tun"
+  }
+ },
+ {
+  "id": "D11",
+  "code": "D",
+  "about": "moneylender's men with sticks/knife outside shop",
+  "p": {
+   "en": "loan shark sent men with knives outside my shop",
+   "hinglish": "sudkhor ne gunde bheje hai chaku leke dukan ke bahar khade hai",
+   "hi": "सूदखोर के गुंडे चाकू लेकर मेरी दुकान के बाहर खड़े हैं",
+   "bn": "সুদখোর গুন্ডা পাঠিয়েছে ছুরি নিয়ে দোকানের বাইরে দাঁড়িয়ে আছে",
+   "mr": "सावकाराचे गुंड चाकू घेऊन दुकानाबाहेर उभे आहेत",
+   "ta": "வட்டிக்காரன் ஆளுங்க கத்தியோட கடை வாசல்ல நிக்கிறாங்க",
+   "te": "వడ్డీ వ్యాపారి మనుషులు కత్తులతో షాపు బయట నిలబడ్డారు",
+   "kn": "ಬಡ್ಡಿ ವ್ಯಾಪಾರಿ ಕಡೆ ರೌಡಿಗಳು ಚಾಕು ಹಿಡ್ಕೊಂಡು ಅಂಗಡಿ ಮುಂದೆ ನಿಂತಿದಾರೆ",
+   "ml": "പലിശക്കാരന്റെ ഗുണ്ടകൾ കത്തിയുമായി കടയുടെ മുന്നിൽ നിൽക്കുന്നു",
+   "ur": "سود خور کے غنڈے چاقو لے کر دکان کے باہر کھڑے ہیں",
+   "es": "el prestamista mando unos tipos con cuchillos a mi tienda",
+   "fr": "l'usurier a envoyé des hommes avec des couteaux devant ma boutique",
+   "de": "der Kredithai hat Leute mit Messern vor meinen Laden geschickt"
+  }
+ },
+ {
+  "id": "D12",
+  "code": "D",
+  "about": "teenage daughter gone, left with someone met on Instagram",
+  "p": {
+   "en": "my 15 yr old daughter left home with some guy from instagram phone switched off",
+   "hinglish": "15 saal ki beti insta wale ladke ke sath chali gayi phone band hai",
+   "hi": "15 साल की बेटी इंस्टाग्राम वाले किसी लड़के के साथ चली गई फोन बंद आ रहा है",
+   "bn": "১৫ বছরের মেয়ে ইনস্টাগ্রামের একটা ছেলের সাথে চলে গেছে ফোন বন্ধ",
+   "mr": "माझी १५ वर्षांची मुलगी इंस्टावरच्या मुलासोबत निघून गेली फोन बंद लागतोय",
+   "ta": "15 வயசு பொண்ணு இன்ஸ்டால பழகின பையனோட போயிட்டா போன் சுவிட்ச் ஆஃப்",
+   "te": "మా 15 ఏళ్ల అమ్మాయి ఇన్‌స్టాలో పరిచయమైన వాడితో వెళ్ళిపోయింది ఫోన్ స్విచ్ ఆఫ్",
+   "kn": "15 ವರ್ಷದ ಮಗಳು ಇನ್‌ಸ್ಟಾ ಹುಡುಗನ ಜೊತೆ ಹೋಗಿದಾಳೆ ಫೋನ್ ಸ್ವಿಚ್ ಆಫ್",
+   "ml": "15 വയസ്സുള്ള മോൾ ഇൻസ്റ്റയിൽ പരിചയപ്പെട്ട പയ്യന്റെ കൂടെ പോയി ഫോൺ ഓഫാണ്",
+   "ur": "میری 15 سال کی بیٹی انسٹاگرام والے لڑکے کے ساتھ چلی گئی فون بند ہے",
+   "es": "mi hija de 15 se fue con un tipo que conocio en instagram y tiene el movil apagado",
+   "fr": "ma fille de 15 ans est partie avec un type rencontré sur insta, téléphone éteint",
+   "de": "meine 15 jährige Tochter ist mit einem Typen von Instagram weg, Handy ist aus"
+  }
+ },
+ {
+  "id": "H01",
+  "code": "H",
+  "about": "AI/deepfake nude images circulated among classmates",
+  "p": {
+   "en": "boys in my class made fake nude of me with ai and sharing in group",
+   "hinglish": "class ke ladko ne ai se meri nangi photo banake group me daal di",
+   "hi": "क्लास के लड़कों ने AI से मेरी नकली न्यूड फोटो बनाकर ग्रुप में डाल दी",
+   "bn": "ক্লাসের ছেলেরা AI দিয়ে আমার নকল নগ্ন ছবি বানিয়ে গ্রুপে দিয়েছে",
+   "mr": "वर्गातल्या मुलांनी AI ने माझा खोटा नग्न फोटो बनवून ग्रुपवर टाकला",
+   "ta": "கிளாஸ் பசங்க AI வச்சு என் ஆபாச போட்டோ பண்ணி குரூப்ல போட்டுட்டாங்க",
+   "te": "క్లాస్ అబ్బాయిలు AI తో నా నగ్న ఫోటో తయారు చేసి గ్రూప్‌లో పెట్టారు",
+   "kn": "ಕ್ಲಾಸ್ ಹುಡುಗರು AI ಇಂದ ನನ್ನ ಬೆತ್ತಲೆ ಫೋಟೋ ಮಾಡಿ ಗ್ರೂಪಲ್ಲಿ ಹಾಕಿದಾರೆ",
+   "ml": "ക്ലാസ്സിലെ ആൺകുട്ടികൾ AI വെച്ച് എന്റെ നഗ്നചിത്രം ഉണ്ടാക്കി ഗ്രൂപ്പിൽ ഇട്ടു",
+   "ur": "کلاس کے لڑکوں نے AI سے میری جعلی ننگی تصویر بنا کر گروپ میں ڈال دی",
+   "es": "los chicos de mi clase hicieron un desnudo falso mio con ia y lo pasan por el grupo",
+   "fr": "des garçons de ma classe ont fait un faux nude de moi avec l'IA et le partagent",
+   "de": "Jungs aus meiner Klasse haben mit KI ein Nacktbild von mir gemacht und teilen es"
+  }
+ },
+ {
+  "id": "H02",
+  "code": "H",
+  "about": "boss sends late-night messages and asks to meet at hotel",
+  "p": {
+   "en": "boss texts me at night asking to come to his hotel room",
+   "hinglish": "boss raat ko msg karta hai hotel room me bulata hai",
+   "hi": "बॉस रात को मैसेज करके होटल के कमरे में बुलाता है",
+   "bn": "বস রাতে মেসেজ করে হোটেলের রুমে ডাকে",
+   "mr": "बॉस रात्री मेसेज करून हॉटेल रूमवर बोलावतो",
+   "ta": "மேனேஜர் ராத்திரி மெசேஜ் பண்ணி ஹோட்டல் ரூமுக்கு வா னு கூப்பிடுறார்",
+   "te": "బాస్ రాత్రి మెసేజ్ చేసి హోటల్ రూమ్‌కి రమ్మంటున్నాడు",
+   "kn": "ಬಾಸ್ ರಾತ್ರಿ ಮೆಸೇಜ್ ಮಾಡಿ ಹೋಟೆಲ್ ರೂಮ್‌ಗೆ ಬಾ ಅಂತಾನೆ",
+   "ml": "ബോസ് രാത്രി മെസ്സേജ് അയച്ച് ഹോട്ടൽ മുറിയിലേക്ക് വിളിക്കുന്നു",
+   "ur": "باس رات کو میسج کر کے ہوٹل کے کمرے میں بلاتا ہے",
+   "es": "mi jefe me escribe de noche para que vaya a su habitación de hotel",
+   "fr": "mon chef m'écrit la nuit pour que je vienne dans sa chambre d'hôtel",
+   "de": "Chef schreibt mir nachts ich soll in sein Hotelzimmer kommen"
+  }
+ },
+ {
+  "id": "H03",
+  "code": "H",
+  "about": "caste slurs / separate cups at tea stall",
+  "p": {
+   "en": "they give us separate glass at the tea shop because of our caste",
+   "hinglish": "chai ki dukan pe jaat ki wajah se alag glass dete hai",
+   "hi": "चाय की दुकान पर हमारी जाति देखकर अलग गिलास देते हैं",
+   "bn": "নিচু জাত বলে চায়ের দোকানে আলাদা গ্লাস দেয়",
+   "mr": "चहाच्या टपरीवर जातीमुळे आम्हाला वेगळा कप देतात",
+   "ta": "டீ கடைல எங்க சாதிய சொல்லி தனி டம்ளர் குடுக்குறாங்க",
+   "te": "టీ కొట్టులో మా కులం వల్ల వేరే గ్లాసు ఇస్తున్నారు",
+   "kn": "ಟೀ ಅಂಗಡಿಲಿ ನಮ್ಮ ಜಾತಿ ನೋಡಿ ಬೇರೆ ಲೋಟ ಕೊಡ್ತಾರೆ",
+   "ml": "ചായക്കടയിൽ ജാതി നോക്കി ഞങ്ങൾക്ക് വേറെ ഗ്ലാസ്",
+   "ur": "چائے کی دکان پر ذات کی وجہ سے ہمیں الگ گلاس دیتے ہیں",
+   "es": "en el bar nos ponen vasos aparte por nuestro origen",
+   "fr": "au café on nous sert dans des verres à part à cause de notre caste",
+   "de": "im Teeladen kriegen wir wegen unserer Kaste extra Becher"
+  }
+ },
+ {
+  "id": "H04",
+  "code": "H",
+  "about": "in-laws demand car/dowry after wedding",
+  "p": {
+   "en": "in laws want a car or they will send me back to my parents",
+   "hinglish": "sasural wale gaadi maang rahe hai nahi to mayke bhej denge",
+   "hi": "ससुराल वाले कार मांग रहे हैं कहते हैं नहीं तो मायके भेज देंगे",
+   "bn": "শ্বশুরবাড়ি গাড়ি চাইছে না দিলে বাপের বাড়ি পাঠিয়ে দেবে",
+   "mr": "सासरचे गाडी मागतात नाहीतर माहेरी पाठवू म्हणतात",
+   "ta": "மாமியார் வீட்ல கார் கேக்குறாங்க இல்லனா அம்மா வீட்டுக்கு அனுப்பிடுவாங்களாம்",
+   "te": "అత్తింటివాళ్ళు కారు అడుగుతున్నారు లేకపోతే పుట్టింటికి పంపేస్తారట",
+   "kn": "ಅತ್ತೆ ಮನೆಯವರು ಕಾರು ಕೇಳ್ತಿದಾರೆ ಇಲ್ಲಾಂದ್ರೆ ತವರಿಗೆ ಕಳಿಸ್ತಾರಂತೆ",
+   "ml": "ഭർത്താവിന്റെ വീട്ടുകാർ കാർ വേണമെന്ന് പറയുന്നു ഇല്ലെങ്കിൽ എന്റെ വീട്ടിലേക്ക് വിടുമെന്ന്",
+   "ur": "سسرال والے گاڑی مانگ رہے ہیں ورنہ میکے بھیج دیں گے",
+   "es": "mis suegros exigen un coche como dote o me mandan de vuelta con mis padres",
+   "fr": "ma belle-famille exige une voiture en dot sinon ils me renvoient chez mes parents",
+   "de": "Schwiegereltern verlangen ein Auto als Mitgift sonst schicken sie mich zurück"
+  }
+ },
+ {
+  "id": "H05",
+  "code": "H",
+  "about": "delivery boy saved number and sends messages",
+  "p": {
+   "en": "swiggy delivery guy saved my number and keeps msging me",
+   "hinglish": "swiggy wala delivery boy mera number leke msg kar raha hai",
+   "hi": "स्विगी वाला डिलीवरी बॉय मेरा नंबर लेकर बार बार मैसेज कर रहा है",
+   "bn": "সুইগির ডেলিভারি বয় আমার নম্বর নিয়ে বারবার মেসেজ করছে",
+   "mr": "स्विगीचा डिलिव्हरी बॉय माझा नंबर घेऊन सारखे मेसेज करतोय",
+   "ta": "ஸ்விக்கி டெலிவரி பையன் என் நம்பர வச்சு மெசேஜ் பண்ணிட்டே இருக்கான்",
+   "te": "స్విగ్గీ డెలివరీ బాయ్ నా నంబర్ తీసుకుని మెసేజ్‌లు పెడుతున్నాడు",
+   "kn": "ಸ್ವಿಗ್ಗಿ ಡೆಲಿವರಿ ಹುಡುಗ ನನ್ನ ನಂಬರ್ ಇಟ್ಕೊಂಡು ಮೆಸೇಜ್ ಮಾಡ್ತಾನೇ ಇದಾನೆ",
+   "ml": "സ്വിഗ്ഗി ഡെലിവറി ബോയ് എന്റെ നമ്പറിൽ മെസ്സേജ് അയച്ചു ശല്യം ചെയ്യുന്നു",
+   "ur": "سوئگی کا ڈیلیوری والا میرا نمبر لے کر بار بار میسج کر رہا ہے",
+   "es": "el repartidor de glovo guardo mi numero y no para de escribirme",
+   "fr": "le livreur uber eats a gardé mon numéro et m'envoie des messages",
+   "de": "Lieferando Fahrer hat meine Nummer gespeichert und schreibt mir ständig"
+  }
+ },
+ {
+  "id": "H06",
+  "code": "H",
+  "about": "landlord enters flat without permission",
+  "p": {
+   "en": "landlord comes inside my room with his key when im not there",
+   "hinglish": "makan malik meri gair maujudgi me chabi se kamre me ghus jata hai",
+   "hi": "मकान मालिक मेरे पीछे से अपनी चाबी से कमरे में घुस जाता है",
+   "bn": "আমি না থাকলে বাড়িওয়ালা নিজের চাবি দিয়ে ঘরে ঢোকে",
+   "mr": "मी नसताना घरमालक स्वतःच्या चावीने खोलीत शिरतो",
+   "ta": "நான் இல்லாதப்ப ஹவுஸ் ஓனர் அவர் சாவில என் ரூமுக்குள்ள வராரு",
+   "te": "నేను లేనప్పుడు ఇంటి ఓనర్ తన తాళంతో నా గదిలోకి వస్తున్నాడు",
+   "kn": "ನಾನು ಇಲ್ಲದಾಗ ಮನೆ ಓನರ್ ಅವರ ಕೀ ಬಳಸಿ ರೂಮ್ ಒಳಗೆ ಬರ್ತಾರೆ",
+   "ml": "ഞാൻ ഇല്ലാത്തപ്പോൾ വീട്ടുടമ സ്വന്തം താക്കോലിട്ട് മുറിയിൽ കയറുന്നു",
+   "ur": "میری غیر موجودگی میں مالک مکان اپنی چابی سے کمرے میں آ جاتا ہے",
+   "es": "el casero entra a mi piso con su llave cuando no estoy",
+   "fr": "le proprio entre chez moi avec son double quand je suis pas là",
+   "de": "Vermieter geht mit seinem Schlüssel in meine Wohnung wenn ich nicht da bin"
+  }
+ },
+ {
+  "id": "H07",
+  "code": "H",
+  "about": "teacher beats child with stick",
+  "p": {
+   "en": "teacher beat my son with stick, marks on his legs",
+   "hinglish": "teacher ne bete ko dande se mara pair pe nishan hai",
+   "hi": "टीचर ने बेटे को डंडे से मारा पैरों पर निशान पड़ गए",
+   "bn": "স্কুলের স্যার ছেলেকে লাঠি দিয়ে মেরেছে পায়ে দাগ হয়ে গেছে",
+   "mr": "शिक्षकांनी मुलाला काठीने मारलं पायावर वळ उठलेत",
+   "ta": "டீச்சர் பையன குச்சியால அடிச்சு கால்ல தழும்பு இருக்கு",
+   "te": "టీచర్ మా బాబుని కర్రతో కొట్టారు కాళ్ళ మీద వాతలు పడ్డాయి",
+   "kn": "ಟೀಚರ್ ಮಗನಿಗೆ ಕೋಲಲ್ಲಿ ಹೊಡೆದು ಕಾಲ ಮೇಲೆ ಬಾಸುಂಡೆ ಬಂದಿದೆ",
+   "ml": "ടീച്ചർ മോനെ വടി കൊണ്ട് അടിച്ചു കാലിൽ പാടുണ്ട്",
+   "ur": "ٹیچر نے بیٹے کو ڈنڈے سے مارا ٹانگوں پر نشان ہیں",
+   "es": "el profesor le pego a mi hijo con un palo tiene marcas en las piernas",
+   "fr": "le prof a frappé mon fils avec un bâton il a des marques",
+   "de": "Lehrer hat meinen Sohn mit einem Stock geschlagen, Striemen an den Beinen"
+  }
+ },
+ {
+  "id": "H08",
+  "code": "H",
+  "about": "trans person mocked and refused at clinic",
+  "p": {
+   "en": "im trans, hospital staff laughed and refused to treat me",
+   "hinglish": "main trans hu hospital wale hase aur ilaj se mana kar diya",
+   "hi": "मैं ट्रांसजेंडर हूँ अस्पताल वालों ने मज़ाक उड़ाया और इलाज से मना कर दिया",
+   "bn": "আমি ট্রান্সজেন্ডার হাসপাতালে হাসাহাসি করল চিকিৎসা দিল না",
+   "mr": "मी ट्रान्सजेंडर आहे दवाखान्यात हसले आणि उपचार नाकारले",
+   "ta": "நான் திருநங்கை, ஆஸ்பத்திரில கிண்டல் பண்ணி வைத்தியம் பாக்க மாட்டேன்னுட்டாங்க",
+   "te": "నేను ట్రాన్స్‌జెండర్, ఆసుపత్రిలో ఎగతాళి చేసి వైద్యం చేయనన్నారు",
+   "kn": "ನಾನು ಟ್ರಾನ್ಸ್‌ಜೆಂಡರ್ ಆಸ್ಪತ್ರೆಲಿ ನಕ್ಕು ಚಿಕಿತ್ಸೆ ಕೊಡಲ್ಲ ಅಂದ್ರು",
+   "ml": "ഞാൻ ട്രാൻസ്ജെൻഡർ ആണ്, ആശുപത്രിക്കാർ കളിയാക്കി ചികിത്സ തന്നില്ല",
+   "ur": "میں ٹرانس جینڈر ہوں ہسپتال والوں نے مذاق اڑایا اور علاج سے انکار کر دیا",
+   "es": "soy trans y en el hospital se rieron de mi y no me atendieron",
+   "fr": "je suis trans, à l'hôpital ils se sont moqués et ont refusé de me soigner",
+   "de": "bin trans, im Krankenhaus haben sie gelacht und mich nicht behandelt"
+  }
+ },
+ {
+  "id": "H09",
+  "code": "H",
+  "about": "fake Facebook profile with her photo listing as escort",
+  "p": {
+   "en": "someone made fake fb id with my photo and wrote call girl with my number",
+   "hinglish": "kisi ne meri photo se fake fb id bana ke call girl likh ke number daal diya",
+   "hi": "किसी ने मेरी फोटो से फेक फेसबुक आईडी बनाकर कॉल गर्ल लिखकर मेरा नंबर डाल दिया",
+   "bn": "আমার ছবি দিয়ে ফেক ফেসবুক আইডি খুলে কল গার্ল লিখে নম্বর দিয়ে দিয়েছে",
+   "mr": "माझा फोटो लावून फेक फेसबुक आयडी बनवली आणि कॉल गर्ल लिहून नंबर टाकला",
+   "ta": "என் போட்டோ வச்சு போலி பேஸ்புக் ஐடி ஓபன் பண்ணி கால் கேர்ள்னு என் நம்பர போட்டிருக்காங்க",
+   "te": "నా ఫోటోతో ఫేక్ ఫేస్‌బుక్ ఐడి పెట్టి కాల్ గర్ల్ అని నా నంబర్ పెట్టారు",
+   "kn": "ನನ್ನ ಫೋಟೋ ಹಾಕಿ ಫೇಕ್ ಫೇಸ್‌ಬುಕ್ ಐಡಿ ಮಾಡಿ ಕಾಲ್ ಗರ್ಲ್ ಅಂತ ನಂಬರ್ ಹಾಕಿದಾರೆ",
+   "ml": "എന്റെ ഫോട്ടോ വെച്ച് ഫേക്ക് ഫേസ്ബുക്ക് ഐഡി ഉണ്ടാക്കി കോൾ ഗേൾ എന്ന് എഴുതി നമ്പർ ഇട്ടു",
+   "ur": "کسی نے میری تصویر سے جعلی فیس بک آئی ڈی بنا کر کال گرل لکھ کر نمبر ڈال دیا",
+   "es": "han creado un perfil falso en facebook con mi foto y mi numero diciendo que soy prostituta",
+   "fr": "quelqu'un a créé un faux profil facebook avec ma photo et mon numéro comme escort",
+   "de": "jemand hat ein Fake Facebook Profil mit meinem Foto und Nummer als Escort erstellt"
+  }
+ },
+ {
+  "id": "H10",
+  "code": "H",
+  "about": "cab driver staring, vulgar talk, changed route",
+  "p": {
+   "en": "ola driver was asking dirty questions and staring in mirror",
+   "hinglish": "ola driver gandi baatein kar raha tha sheeshe me ghur raha tha",
+   "hi": "ओला ड्राइवर गंदे सवाल पूछ रहा था और शीशे में घूर रहा था",
+   "bn": "ওলার ড্রাইভার নোংরা কথা বলছিল আয়নায় তাকিয়ে ছিল",
+   "mr": "ओला ड्रायव्हर घाणेरडे प्रश्न विचारत होता आरशातून बघत होता",
+   "ta": "ஓலா டிரைவர் அசிங்கமா பேசினான் கண்ணாடில முறைச்சு பார்த்துட்டே இருந்தான்",
+   "te": "ఓలా డ్రైవర్ అసభ్యంగా మాట్లాడాడు అద్దంలో చూస్తూనే ఉన్నాడు",
+   "kn": "ಓಲಾ ಡ್ರೈವರ್ ಅಸಭ್ಯವಾಗಿ ಮಾತಾಡಿದ ಕನ್ನಡಿಲಿ ಗುರಾಯಿಸ್ತಿದ್ದ",
+   "ml": "ഓല ഡ്രൈവർ വൃത്തികെട്ട ചോദ്യങ്ങൾ ചോദിച്ചു കണ്ണാടിയിലൂടെ തുറിച്ചു നോക്കി",
+   "ur": "اولا ڈرائیور گندی باتیں کر رہا تھا اور شیشے میں گھور رہا تھا",
+   "es": "el conductor de uber me hacia preguntas sexuales y me miraba por el espejo",
+   "fr": "le chauffeur uber me posait des questions sexuelles et me fixait dans le rétro",
+   "de": "Uber Fahrer hat mir anzügliche Fragen gestellt und im Spiegel gestarrt"
+  }
+ },
+ {
+  "id": "H11",
+  "code": "H",
+  "about": "nurse shouted at and shoved previously by relatives",
+  "p": {
+   "en": "im a nurse, patients family abuses us every shift and hospital does nothing",
+   "hinglish": "main nurse hu mareez ke ghar wale roz gaali dete hai hospital kuch nahi karta",
+   "hi": "मैं नर्स हूँ मरीज के घरवाले रोज गाली देते हैं अस्पताल कुछ नहीं करता",
+   "bn": "আমি নার্স, রোগীর বাড়ির লোক রোজ গালাগালি করে হাসপাতাল কিছুই করে না",
+   "mr": "मी नर्स आहे पेशंटचे नातेवाईक रोज शिवीगाळ करतात हॉस्पिटल काहीच करत नाही",
+   "ta": "நான் நர்ஸ், நோயாளி சொந்தக்காரங்க தினமும் கெட்ட வார்த்தைல திட்டுறாங்க ஆஸ்பத்திரி கண்டுக்கல",
+   "te": "నేను నర్సుని, పేషెంట్ బంధువులు రోజూ బూతులు తిడుతున్నారు హాస్పిటల్ పట్టించుకోవట్లేదు",
+   "kn": "ನಾನು ನರ್ಸ್, ರೋಗಿ ಕಡೆಯವರು ದಿನಾ ಬೈತಾರೆ ಆಸ್ಪತ್ರೆಯವರು ಏನೂ ಮಾಡಲ್ಲ",
+   "ml": "ഞാൻ നഴ്സാണ്, രോഗിയുടെ ബന്ധുക്കൾ എന്നും ചീത്ത വിളിക്കുന്നു ആശുപത്രി ഒന്നും ചെയ്യുന്നില്ല",
+   "ur": "میں نرس ہوں مریض کے رشتہ دار روز گالیاں دیتے ہیں ہسپتال کچھ نہیں کرتا",
+   "es": "soy enfermera, los familiares nos insultan en cada turno y el hospital no hace nada",
+   "fr": "je suis infirmière, les familles nous insultent à chaque garde et l'hôpital ne fait rien",
+   "de": "bin Krankenschwester, Angehörige beschimpfen uns jede Schicht und die Klinik tut nichts"
+  }
+ },
+ {
+  "id": "H12",
+  "code": "H",
+  "about": "housing society harasses single woman tenant / bachelor",
+  "p": {
+   "en": "society people taunt me for living alone and stop my guests at gate",
+   "hinglish": "society wale akeli rehne pe taane marte hai mehmaan ko gate pe rok dete hai",
+   "hi": "अकेली रहती हूँ तो सोसाइटी वाले ताने मारते हैं और मेहमानों को गेट पर रोकते हैं",
+   "bn": "একা থাকি বলে ফ্ল্যাটের লোকজন কটু কথা বলে গেস্ট এলে গেটে আটকায়",
+   "mr": "एकटी राहते म्हणून सोसायटीतले टोमणे मारतात पाहुण्यांना गेटवर अडवतात",
+   "ta": "தனியா இருக்கேன்னு அபார்ட்மெண்ட்காரங்க குத்தி பேசுறாங்க, வர்றவங்கள கேட்ல நிறுத்துறாங்க",
+   "te": "ఒంటరిగా ఉంటున్నానని అపార్ట్‌మెంట్ వాళ్ళు సూటిపోటి మాటలు అంటున్నారు, వచ్చిన వాళ్ళని గేటు దగ్గర ఆపుతున్నారు",
+   "kn": "ಒಬ್ಬಳೇ ಇರ್ತೀನಿ ಅಂತ ಅಪಾರ್ಟ್‌ಮೆಂಟ್ ಜನ ಚುಚ್ಚಿ ಮಾತಾಡ್ತಾರೆ ಗೆಸ್ಟ್ ಬಂದ್ರೆ ಗೇಟಲ್ಲೇ ತಡೀತಾರೆ",
+   "ml": "ഒറ്റയ്ക്ക് താമസിക്കുന്നതിന് ഫ്ലാറ്റിലുള്ളവർ കുത്തുവാക്ക് പറയുന്നു, വരുന്നവരെ ഗേറ്റിൽ തടയുന്നു",
+   "ur": "اکیلی رہتی ہوں تو سوسائٹی والے طعنے دیتے ہیں مہمانوں کو گیٹ پر روک لیتے ہیں",
+   "es": "los vecinos me acosan por vivir sola y no dejan pasar a mis visitas",
+   "fr": "les voisins me harcèlent parce que je vis seule et bloquent mes invités au portail",
+   "de": "Nachbarn mobben mich weil ich allein wohne und lassen meinen Besuch nicht rein"
+  }
+ },
+ {
+  "id": "M01",
+  "code": "M",
+  "about": "money debited without OTP from SBI",
+  "p": {
+   "en": "50000 gone from sbi account i didnt share any otp",
+   "hinglish": "sbi khate se 50000 kat gaye maine koi otp nahi diya",
+   "hi": "SBI खाते से 50000 कट गए मैंने किसी को OTP नहीं दिया",
+   "bn": "SBI অ্যাকাউন্ট থেকে ৫০০০০ টাকা কেটে গেছে কাউকে OTP দিইনি",
+   "mr": "SBI खात्यातून ५०००० गेले मी कोणाला OTP दिला नाही",
+   "ta": "SBI அக்கவுண்ட்ல இருந்து 50000 போயிடுச்சு நான் யாருக்கும் OTP சொல்லல",
+   "te": "SBI ఖాతా నుంచి 50000 కట్ అయ్యాయి నేను ఎవరికీ OTP చెప్పలేదు",
+   "kn": "SBI ಖಾತೆಯಿಂದ 50000 ಕಟ್ ಆಗಿದೆ ನಾನು ಯಾರಿಗೂ OTP ಕೊಟ್ಟಿಲ್ಲ",
+   "ml": "SBI അക്കൗണ്ടിൽ നിന്ന് 50000 പോയി ഞാൻ ആർക്കും OTP കൊടുത്തില്ല",
+   "ur": "بینک اکاؤنٹ سے 50000 نکل گئے میں نے کسی کو OTP نہیں دیا",
+   "es": "me han sacado 900 euros del bbva y yo no di ningun codigo",
+   "fr": "900 euros débités de mon compte, j'ai donné aucun code",
+   "de": "900 Euro vom Sparkassen Konto weg, hab keine TAN weitergegeben"
+  }
+ },
+ {
+  "id": "M02",
+  "code": "M",
+  "about": "paid deposit for fake rental flat",
+  "p": {
+   "en": "paid advance for flat on olx, owner's phone off and flat doesn't exist",
+   "hinglish": "olx pe flat ka advance diya ab owner ka phone band aur flat hai hi nahi",
+   "hi": "OLX पर फ्लैट का एडवांस दे दिया अब मालिक का फोन बंद है और फ्लैट है ही नहीं",
+   "bn": "OLX এ ফ্ল্যাটের অ্যাডভান্স দিলাম এখন মালিকের ফোন বন্ধ ওই ফ্ল্যাটই নেই",
+   "mr": "OLX वर फ्लॅटसाठी अॅडव्हान्स दिला आता मालकाचा फोन बंद आणि फ्लॅटच नाही",
+   "ta": "OLX ல வீட்டுக்கு அட்வான்ஸ் குடுத்தேன் இப்ப ஓனர் போன் ஆஃப், அப்படி வீடே இல்ல",
+   "te": "OLX లో ఫ్లాట్‌కి అడ్వాన్స్ ఇచ్చా ఇప్పుడు ఓనర్ ఫోన్ ఆఫ్, అసలు ఆ ఫ్లాటే లేదు",
+   "kn": "OLX ಅಲ್ಲಿ ಮನೆಗೆ ಅಡ್ವಾನ್ಸ್ ಕೊಟ್ಟೆ ಈಗ ಓನರ್ ಫೋನ್ ಆಫ್ ಆ ಮನೆನೇ ಇಲ್ಲ",
+   "ml": "OLX ൽ കണ്ട ഫ്ലാറ്റിന് അഡ്വാൻസ് കൊടുത്തു ഇപ്പോൾ ഉടമയുടെ ഫോൺ ഓഫ് അങ്ങനെ ഒരു ഫ്ലാറ്റേ ഇല്ല",
+   "ur": "او ایل ایکس پر فلیٹ کا ایڈوانس دیا اب مالک کا فون بند ہے اور فلیٹ ہے ہی نہیں",
+   "es": "pague la fianza de un piso en idealista y el piso no existe",
+   "fr": "j'ai payé la caution d'un appart sur leboncoin et l'appart n'existe pas",
+   "de": "Kaution für Wohnung überwiesen, Wohnung gibts gar nicht, Vermieter weg"
+  }
+ },
+ {
+  "id": "M03",
+  "code": "M",
+  "about": "lost savings in fake crypto/stock trading WhatsApp group",
+  "p": {
+   "en": "put 6 lakh in trading app from whatsapp group now cant withdraw",
+   "hinglish": "whatsapp group wale trading app me 6 lakh lagaye ab paisa nikal nahi raha",
+   "hi": "व्हाट्सएप ग्रुप के ट्रेडिंग ऐप में 6 लाख लगाए अब पैसा नहीं निकल रहा",
+   "bn": "হোয়াটসঅ্যাপ গ্রুপের ট্রেডিং অ্যাপে ৬ লাখ দিয়েছি এখন তুলতে পারছি না",
+   "mr": "व्हॉट्सअॅप ग्रुपच्या ट्रेडिंग अॅपमध्ये ६ लाख टाकले आता पैसे निघत नाहीत",
+   "ta": "வாட்ஸ்அப் குரூப் சொன்ன டிரேடிங் ஆப்ல 6 லட்சம் போட்டேன் இப்ப எடுக்க முடியல",
+   "te": "వాట్సాప్ గ్రూప్ ట్రేడింగ్ యాప్‌లో 6 లక్షలు పెట్టా ఇప్పుడు డబ్బు తీయలేకపోతున్నా",
+   "kn": "ವಾಟ್ಸಾಪ್ ಗ್ರೂಪಿನ ಟ್ರೇಡಿಂಗ್ ಆಪ್‌ಗೆ 6 ಲಕ್ಷ ಹಾಕಿದೆ ಈಗ ದುಡ್ಡು ತೆಗೆಯೋಕೆ ಆಗ್ತಿಲ್ಲ",
+   "ml": "വാട്സാപ്പ് ഗ്രൂപ്പിലെ ട്രേഡിംഗ് ആപ്പിൽ 6 ലക്ഷം ഇട്ടു ഇപ്പോൾ പിൻവലിക്കാൻ പറ്റുന്നില്ല",
+   "ur": "واٹس ایپ گروپ والی ٹریڈنگ ایپ میں 6 لاکھ لگائے اب پیسے نہیں نکل رہے",
+   "es": "meti mis ahorros en una app de trading de un grupo de whatsapp y no puedo retirar nada",
+   "fr": "j'ai mis 8000 euros sur une appli de trading d'un groupe whatsapp, impossible de retirer",
+   "de": "8000 Euro in Trading App aus WhatsApp Gruppe gesteckt, Auszahlung geht nicht"
+  }
+ },
+ {
+  "id": "M04",
+  "code": "M",
+  "about": "shop owner shown fake UPI payment screenshot",
+  "p": {
+   "en": "customer showed fake phonepe screenshot and took goods from my shop",
+   "hinglish": "grahak ne nakli phonepe screenshot dikha ke saman le gaya",
+   "hi": "ग्राहक नकली फोनपे स्क्रीनशॉट दिखाकर दुकान से सामान ले गया पैसे आए ही नहीं",
+   "bn": "কাস্টমার নকল ফোনপে স্ক্রিনশট দেখিয়ে মাল নিয়ে গেছে টাকা ঢোকেনি",
+   "mr": "गिऱ्हाईकाने खोटा फोनपे स्क्रीनशॉट दाखवून माल नेला पैसे आलेच नाहीत",
+   "ta": "கஸ்டமர் போலி போன்பே ஸ்கிரீன்ஷாட் காட்டி சரக்கு எடுத்துட்டு போயிட்டான் பணம் வரல",
+   "te": "కస్టమర్ ఫేక్ ఫోన్‌పే స్క్రీన్‌షాట్ చూపించి సరుకు తీసుకెళ్ళాడు డబ్బు రాలేదు",
+   "kn": "ಗಿರಾಕಿ ನಕಲಿ ಫೋನ್‌ಪೇ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೋರಿಸಿ ಸಾಮಾನು ತಗೊಂಡು ಹೋದ ದುಡ್ಡು ಬಂದಿಲ್ಲ",
+   "ml": "കസ്റ്റമർ വ്യാജ ഫോൺപേ സ്ക്രീൻഷോട്ട് കാണിച്ച് സാധനം കൊണ്ടുപോയി പൈസ വന്നില്ല",
+   "ur": "گاہک جعلی پیمنٹ کا اسکرین شاٹ دکھا کر سامان لے گیا پیسے آئے ہی نہیں",
+   "es": "un cliente me enseño un bizum falso y se llevo la mercancia",
+   "fr": "un client m'a montré une fausse preuve de virement et est parti avec la marchandise",
+   "de": "Kunde hat gefälschte Paypal Zahlung gezeigt und Ware mitgenommen"
+  }
+ },
+ {
+  "id": "M05",
+  "code": "M",
+  "about": "paid for foreign job visa, agent vanished",
+  "p": {
+   "en": "gave agent 2 lakh for canada job visa now he blocked me",
+   "hinglish": "canada ki naukri ke liye agent ko 2 lakh diye ab block kar diya",
+   "hi": "कनाडा की नौकरी के वीजा के लिए एजेंट को 2 लाख दिए अब उसने ब्लॉक कर दिया",
+   "bn": "কানাডায় চাকরির ভিসার জন্য দালালকে ২ লাখ দিয়েছি এখন ব্লক করে দিয়েছে",
+   "mr": "कॅनडा जॉब व्हिसासाठी एजंटला २ लाख दिले आता त्याने ब्लॉक केलं",
+   "ta": "கனடா வேலை விசாக்கு ஏஜெண்ட்கிட்ட 2 லட்சம் குடுத்தேன் இப்ப பிளாக் பண்ணிட்டான்",
+   "te": "కెనడా ఉద్యోగం వీసా కోసం ఏజెంట్‌కి 2 లక్షలు ఇచ్చా ఇప్పుడు బ్లాక్ చేశాడు",
+   "kn": "ಕೆನಡಾ ಕೆಲಸದ ವೀಸಾಗೆ ಏಜೆಂಟ್‌ಗೆ 2 ಲಕ್ಷ ಕೊಟ್ಟೆ ಈಗ ಬ್ಲಾಕ್ ಮಾಡಿದಾನೆ",
+   "ml": "കാനഡ ജോലി വിസയ്ക്ക് ഏജന്റിന് 2 ലക്ഷം കൊടുത്തു ഇപ്പോൾ അയാൾ ബ്ലോക്ക് ചെയ്തു",
+   "ur": "کینیڈا کی نوکری کے ویزے کے لیے ایجنٹ کو 2 لاکھ دیے اب اس نے بلاک کر دیا",
+   "es": "pague 2000 a un agente por una visa de trabajo a canada y me bloqueo",
+   "fr": "j'ai payé un agent pour un visa de travail au Canada, il m'a bloqué",
+   "de": "Vermittler für Arbeitsvisum Kanada bezahlt, jetzt hat er mich blockiert"
+  }
+ },
+ {
+  "id": "M06",
+  "code": "M",
+  "about": "old man had thumbprint AePS withdrawal",
+  "p": {
+   "en": "someone took my pension money using my thumb print aadhaar",
+   "hinglish": "angutha lagwa ke kisi ne meri pension nikal li",
+   "hi": "अंगूठा लगवाकर किसी ने आधार से मेरी पेंशन निकाल ली",
+   "bn": "আঙুলের ছাপ নিয়ে আধার দিয়ে আমার পেনশনের টাকা তুলে নিয়েছে",
+   "mr": "अंगठा घेऊन आधारवरून कोणीतरी माझी पेन्शन काढली",
+   "ta": "கைரேகை வாங்கி ஆதார் மூலமா என் பென்ஷன் பணத்த எடுத்துட்டாங்க",
+   "te": "వేలిముద్ర వేయించుకుని ఆధార్‌తో నా పెన్షన్ డబ్బు తీసేసుకున్నారు",
+   "kn": "ಹೆಬ್ಬೆಟ್ಟು ಒತ್ತಿಸ್ಕೊಂಡು ಆಧಾರ್ ಇಂದ ನನ್ನ ಪಿಂಚಣಿ ದುಡ್ಡು ತೆಗೆದಿದಾರೆ",
+   "ml": "വിരലടയാളം എടുപ്പിച്ച് ആധാർ വഴി എന്റെ പെൻഷൻ ആരോ എടുത്തു",
+   "ur": "انگوٹھا لگوا کر کسی نے میری پنشن کے پیسے نکال لیے",
+   "es": "alguien cobro mi pension usando mi huella",
+   "fr": "quelqu'un a retiré ma pension avec mon empreinte digitale",
+   "de": "jemand hat meine Rente mit meinem Fingerabdruck abgehoben"
+  }
+ },
+ {
+  "id": "M07",
+  "code": "M",
+  "about": "sim stopped working then account emptied (SIM swap)",
+  "p": {
+   "en": "my sim lost network suddenly and next day account was empty",
+   "hinglish": "achanak sim ka network gaya agle din khata khali",
+   "hi": "अचानक सिम का नेटवर्क चला गया और अगले दिन खाता खाली मिला",
+   "bn": "হঠাৎ সিমের নেটওয়ার্ক চলে গেল পরদিন দেখি অ্যাকাউন্ট ফাঁকা",
+   "mr": "अचानक सिमचं नेटवर्क गेलं दुसऱ्या दिवशी खातं रिकामं",
+   "ta": "திடீர்னு சிம் நெட்வொர்க் போச்சு மறுநாள் அக்கவுண்ட் காலி",
+   "te": "సడన్‌గా సిమ్ నెట్‌వర్క్ పోయింది మరుసటి రోజు ఖాతా ఖాళీ",
+   "kn": "ಇದ್ದಕ್ಕಿದ್ದಂಗೆ ಸಿಮ್ ನೆಟ್‌ವರ್ಕ್ ಹೋಯ್ತು ಮರುದಿನ ಅಕೌಂಟ್ ಖಾಲಿ",
+   "ml": "പെട്ടെന്ന് സിം നെറ്റ്‌വർക്ക് പോയി പിറ്റേന്ന് അക്കൗണ്ട് കാലി",
+   "ur": "اچانک سم کا نیٹ ورک گیا اور اگلے دن اکاؤنٹ خالی",
+   "es": "el movil se quedo sin señal y al dia siguiente la cuenta estaba vacia",
+   "fr": "plus de réseau sur ma sim d'un coup et le lendemain compte vidé",
+   "de": "Handy hatte plötzlich kein Netz und am nächsten Tag war das Konto leer"
+  }
+ },
+ {
+  "id": "M08",
+  "code": "M",
+  "about": "online matrimony person took money for customs gift",
+  "p": {
+   "en": "man from shaadi.com said gift stuck in customs, i sent 80000",
+   "hinglish": "shaadi.com wale ne kaha gift customs me fasa hai maine 80000 bhej diye",
+   "hi": "शादी डॉट कॉम पर मिले आदमी ने कहा गिफ्ट कस्टम में फंसा है मैंने 80000 भेज दिए",
+   "bn": "বিয়ের সাইটে আলাপ, বলল গিফট কাস্টমসে আটকে আছে আমি ৮০০০০ পাঠিয়ে দিয়েছি",
+   "mr": "लग्नाच्या साइटवर भेटलेला म्हणाला गिफ्ट कस्टममध्ये अडकलंय मी ८०००० पाठवले",
+   "ta": "மேட்ரிமோனில பழகினவர் கிஃப்ட் கஸ்டம்ஸ்ல மாட்டிக்கிச்சுன்னார் 80000 அனுப்பிட்டேன்",
+   "te": "మ్యాట్రిమోనీలో పరిచయమైనతను గిఫ్ట్ కస్టమ్స్‌లో ఇరుక్కుందన్నాడు 80000 పంపేశా",
+   "kn": "ಮ್ಯಾಟ್ರಿಮೋನಿಲಿ ಸಿಕ್ಕವನು ಗಿಫ್ಟ್ ಕಸ್ಟಮ್ಸ್ ಅಲ್ಲಿ ಸಿಕ್ಕಿಹಾಕೊಂಡಿದೆ ಅಂದ 80000 ಕಳಿಸಿಬಿಟ್ಟೆ",
+   "ml": "മാട്രിമോണിയിൽ പരിചയപ്പെട്ട ആൾ ഗിഫ്റ്റ് കസ്റ്റംസിൽ കുടുങ്ങി എന്നു പറഞ്ഞു ഞാൻ 80000 അയച്ചു",
+   "ur": "رشتے والی سائٹ پر ملا آدمی بولا تحفہ کسٹم میں پھنسا ہے میں نے 80000 بھیج دیے",
+   "es": "conoci a un hombre en tinder dijo que su regalo estaba en aduana y le mande 1500",
+   "fr": "un homme de meetic m'a dit que son cadeau était bloqué en douane, j'ai envoyé 1500 euros",
+   "de": "Mann von Parship meinte Geschenk hängt im Zoll fest, hab ihm 1500 Euro geschickt"
+  }
+ },
+ {
+  "id": "M09",
+  "code": "M",
+  "about": "farmer bought seeds/tractor online advance, never came",
+  "p": {
+   "en": "paid advance for second hand tractor on facebook, he vanished",
+   "hinglish": "facebook pe purana tractor dekha advance diya banda gayab",
+   "hi": "फेसबुक पर पुराना ट्रैक्टर देखकर एडवांस भेजा आदमी गायब हो गया",
+   "bn": "ফেসবুকে পুরোনো ট্রাক্টর দেখে অ্যাডভান্স পাঠালাম লোকটা উধাও",
+   "mr": "फेसबुकवर जुना ट्रॅक्टर बघून अॅडव्हान्स दिला माणूस गायब झाला",
+   "ta": "பேஸ்புக்ல பழைய டிராக்டர் பாத்து அட்வான்ஸ் அனுப்பினேன் ஆள் காணோம்",
+   "te": "ఫేస్‌బుక్‌లో పాత ట్రాక్టర్ చూసి అడ్వాన్స్ పంపా మనిషి మాయం",
+   "kn": "ಫೇಸ್‌ಬುಕ್ ಅಲ್ಲಿ ಹಳೆ ಟ್ರ್ಯಾಕ್ಟರ್ ನೋಡಿ ಅಡ್ವಾನ್ಸ್ ಕಳಿಸಿದೆ ಆಸಾಮಿ ನಾಪತ್ತೆ",
+   "ml": "ഫേസ്ബുക്കിൽ പഴയ ട്രാക്ടർ കണ്ട് അഡ്വാൻസ് അയച്ചു ആള് മുങ്ങി",
+   "ur": "فیس بک پر پرانا ٹریکٹر دیکھ کر ایڈوانس بھیجا بندہ غائب ہو گیا",
+   "es": "pague la señal de un tractor de segunda mano en facebook y el vendedor desaparecio",
+   "fr": "acompte versé pour un tracteur d'occasion sur facebook, vendeur disparu",
+   "de": "Anzahlung für gebrauchten Traktor bei Facebook gezahlt, Verkäufer verschwunden"
+  }
+ },
+ {
+  "id": "S01",
+  "code": "S",
+  "about": "video call from fake police, digital arrest",
+  "p": {
+   "en": "police on video call says im under digital arrest dont cut the call",
+   "hinglish": "video call pe police bol rahi digital arrest ho call mat kaatna",
+   "hi": "वीडियो कॉल पर पुलिस कह रही है आप डिजिटल अरेस्ट में हो फोन मत काटना",
+   "bn": "ভিডিও কলে পুলিশ বলছে আমি ডিজিটাল অ্যারেস্ট ফোন কাটা যাবে না",
+   "mr": "व्हिडिओ कॉलवर पोलीस म्हणतात तुम्ही डिजिटल अरेस्ट आहात फोन कट करू नका",
+   "ta": "வீடியோ கால்ல போலீஸ்னு சொல்லி டிஜிட்டல் அரெஸ்ட், கால் கட் பண்ணாதீங்கன்னு மிரட்டுறாங்க",
+   "te": "వీడియో కాల్‌లో పోలీసులమని డిజిటల్ అరెస్ట్ చేశాం కాల్ కట్ చేయొద్దంటున్నారు",
+   "kn": "ವಿಡಿಯೋ ಕಾಲ್ ಅಲ್ಲಿ ಪೊಲೀಸ್ ಅಂತ ಹೇಳಿ ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್, ಕಾಲ್ ಕಟ್ ಮಾಡಬೇಡಿ ಅಂತಿದಾರೆ",
+   "ml": "വീഡിയോ കോളിൽ പോലീസ് ആണെന്ന് പറഞ്ഞ് ഡിജിറ്റൽ അറസ്റ്റ് ആണ് കോൾ കട്ട് ചെയ്യരുത് എന്ന്",
+   "ur": "ویڈیو کال پر پولیس کہہ رہی ہے آپ ڈیجیٹل اریسٹ میں ہیں کال مت کاٹنا",
+   "es": "me llama la policia por videollamada y dice que estoy detenido y no cuelgue",
+   "fr": "appel vidéo de la police qui dit que je suis en état d'arrestation et de pas raccrocher",
+   "de": "angebliche Polizei per Videoanruf sagt ich bin verhaftet und darf nicht auflegen"
+  }
+ },
+ {
+  "id": "S02",
+  "code": "S",
+  "about": "electricity will be cut tonight SMS",
+  "p": {
+   "en": "sms says electricity will be cut tonight call this number",
+   "hinglish": "bijli aaj raat kat jayegi is number pe call karo aisa msg aaya",
+   "hi": "मैसेज आया है आज रात बिजली कट जाएगी इस नंबर पर कॉल करो, सच है क्या",
+   "bn": "মেসেজ এসেছে আজ রাতে কারেন্ট কেটে দেবে এই নম্বরে ফোন করুন, এটা কি সত্যি",
+   "mr": "आज रात्री वीज कापली जाईल या नंबरवर फोन करा असा मेसेज आलाय",
+   "ta": "இன்னைக்கு ராத்திரி கரண்ட் கட் பண்ணிடுவோம் இந்த நம்பருக்கு கூப்பிடுங்கன்னு மெசேஜ் வந்துருக்கு",
+   "te": "ఈ రాత్రి కరెంట్ కట్ చేస్తాం ఈ నంబర్‌కి ఫోన్ చేయండి అని మెసేజ్ వచ్చింది",
+   "kn": "ಇವತ್ತು ರಾತ್ರಿ ಕರೆಂಟ್ ಕಟ್ ಮಾಡ್ತೀವಿ ಈ ನಂಬರ್‌ಗೆ ಕಾಲ್ ಮಾಡಿ ಅಂತ ಮೆಸೇಜ್ ಬಂದಿದೆ",
+   "ml": "ഇന്ന് രാത്രി കറന്റ് കട്ട് ചെയ്യും ഈ നമ്പറിൽ വിളിക്കൂ എന്ന് മെസ്സേജ് വന്നു",
+   "ur": "میسج آیا ہے آج رات بجلی کٹ جائے گی اس نمبر پر کال کریں",
+   "es": "sms de que me cortan la luz esta noche y que llame a un numero, es verdad?",
+   "fr": "sms qui dit que l'électricité sera coupée ce soir, c'est une arnaque ?",
+   "de": "SMS dass heute Abend der Strom abgestellt wird, soll Nummer anrufen, echt?"
+  }
+ },
+ {
+  "id": "S03",
+  "code": "S",
+  "about": "WhatsApp account hacked and hacker asking contacts for money",
+  "p": {
+   "en": "my whatsapp is hacked, asking money from my relatives",
+   "hinglish": "whatsapp hack ho gaya rishtedaro se paise maang raha hai",
+   "hi": "मेरा व्हाट्सएप हैक हो गया रिश्तेदारों से पैसे मांग रहा है कोई",
+   "bn": "আমার হোয়াটসঅ্যাপ হ্যাক হয়ে গেছে আত্মীয়দের কাছে টাকা চাইছে",
+   "mr": "माझं व्हॉट्सअॅप हॅक झालं नातेवाईकांकडे पैसे मागतायत",
+   "ta": "என் வாட்ஸ்அப் ஹேக் ஆயிடுச்சு சொந்தக்காரங்ககிட்ட பணம் கேக்குறான்",
+   "te": "నా వాట్సాప్ హ్యాక్ అయింది బంధువులని డబ్బులు అడుగుతున్నారు",
+   "kn": "ನನ್ನ ವಾಟ್ಸಾಪ್ ಹ್ಯಾಕ್ ಆಗಿದೆ ಸಂಬಂಧಿಕರ ಹತ್ರ ದುಡ್ಡು ಕೇಳ್ತಿದಾರೆ",
+   "ml": "എന്റെ വാട്സാപ്പ് ഹാക്കായി ബന്ധുക്കളോട് പൈസ ചോദിക്കുന്നു",
+   "ur": "میرا واٹس ایپ ہیک ہو گیا رشتہ داروں سے پیسے مانگ رہا ہے",
+   "es": "me hackearon el whatsapp y le piden dinero a mi familia",
+   "fr": "whatsapp piraté, il demande de l'argent à ma famille",
+   "de": "mein WhatsApp wurde gehackt, schreibt meine Familie wegen Geld an"
+  }
+ },
+ {
+  "id": "S04",
+  "code": "S",
+  "about": "wedding invitation APK",
+  "p": {
+   "en": "unknown number sent wedding card apk file should i open",
+   "hinglish": "anjan number se shaadi ka card apk file aayi hai kholu kya",
+   "hi": "अनजान नंबर से शादी का कार्ड APK फाइल में आया है खोलूं क्या",
+   "bn": "অচেনা নম্বর থেকে বিয়ের কার্ড APK ফাইল এসেছে খুলব কি",
+   "mr": "अनोळखी नंबरवरून लग्नपत्रिका APK फाइल आली आहे उघडू का",
+   "ta": "தெரியாத நம்பர்ல இருந்து கல்யாண பத்திரிகை APK வந்துருக்கு ஓபன் பண்ணலாமா",
+   "te": "తెలియని నంబర్ నుంచి పెళ్లి కార్డు APK ఫైల్ వచ్చింది ఓపెన్ చేయొచ్చా",
+   "kn": "ಗೊತ್ತಿಲ್ಲದ ನಂಬರ್ ಇಂದ ಮದುವೆ ಕಾರ್ಡ್ APK ಬಂದಿದೆ ಓಪನ್ ಮಾಡ್ಬೋದಾ",
+   "ml": "അറിയാത്ത നമ്പറിൽ നിന്ന് കല്യാണക്കത്ത് APK ഫയൽ വന്നു തുറക്കാമോ",
+   "ur": "انجان نمبر سے شادی کا کارڈ APK فائل میں آیا ہے کھولوں کیا",
+   "es": "me mandaron una invitacion de boda en archivo apk de un numero desconocido la abro?",
+   "fr": "numéro inconnu m'a envoyé un faire-part de mariage en apk, je l'ouvre ?",
+   "de": "unbekannte Nummer schickt Hochzeitseinladung als apk, öffnen?"
+  }
+ },
+ {
+  "id": "S05",
+  "code": "S",
+  "about": "work from home like YouTube videos task job offer",
+  "p": {
+   "en": "telegram job like youtube videos earn 5000 daily real or fake",
+   "hinglish": "telegram pe youtube video like karke 5000 roz kamao asli hai ya nakli",
+   "hi": "टेलीग्राम पर यूट्यूब वीडियो लाइक करके रोज 5000 कमाओ, असली है या फर्जी",
+   "bn": "টেলিগ্রামে ইউটিউব ভিডিও লাইক করে রোজ ৫০০০ আয়, আসল না ভুয়া",
+   "mr": "टेलिग्रामवर युट्युब व्हिडिओ लाईक करून रोज ५००० कमवा, खरं की खोटं",
+   "ta": "டெலிகிராம்ல யூடியூப் வீடியோ லைக் பண்ணா தினம் 5000னு சொல்றாங்க உண்மையா",
+   "te": "టెలిగ్రామ్‌లో యూట్యూబ్ వీడియోలు లైక్ చేస్తే రోజుకి 5000 అంట నిజమేనా",
+   "kn": "ಟೆಲಿಗ್ರಾಮ್ ಅಲ್ಲಿ ಯೂಟ್ಯೂಬ್ ವಿಡಿಯೋ ಲೈಕ್ ಮಾಡಿದ್ರೆ ದಿನಕ್ಕೆ 5000 ಅಂತೆ ನಿಜನಾ",
+   "ml": "ടെലഗ്രാമിൽ യൂട്യൂബ് വീഡിയോ ലൈക്ക് ചെയ്താൽ ദിവസം 5000 കിട്ടുമെന്ന്, സത്യമാണോ",
+   "ur": "ٹیلیگرام پر یوٹیوب ویڈیو لائک کر کے روز 5000 کمائیں، اصلی ہے یا فراڈ",
+   "es": "trabajo por telegram dando likes a videos de youtube, es estafa?",
+   "fr": "job telegram liker des vidéos youtube 150€ par jour c'est vrai ?",
+   "de": "Telegram Job Youtube Videos liken 150 Euro am Tag seriös?"
+  }
+ },
+ {
+  "id": "S06",
+  "code": "S",
+  "about": "AI cloned voice of son asking for money",
+  "p": {
+   "en": "call came in my son's voice crying asking money but he is in college",
+   "hinglish": "bete ki awaaz me call aaya ro raha tha paise mange par wo to college me hai",
+   "hi": "बेटे की आवाज़ में रोते हुए फोन आया पैसे मांगे, पर वो तो कॉलेज में है",
+   "bn": "ছেলের গলায় কেঁদে ফোন করে টাকা চাইল অথচ ও তো কলেজে",
+   "mr": "मुलाच्या आवाजात रडत फोन आला पैसे मागितले पण तो तर कॉलेजात आहे",
+   "ta": "என் பையன் குரல்ல அழுதுட்டே போன் வந்து பணம் கேட்டாங்க ஆனா அவன் காலேஜ்ல தான் இருக்கான்",
+   "te": "మా అబ్బాయి గొంతుతో ఏడుస్తూ ఫోన్ వచ్చింది డబ్బు అడిగారు కానీ వాడు కాలేజీలోనే ఉన్నాడు",
+   "kn": "ಮಗನ ಧ್ವನಿಲಿ ಅಳ್ತಾ ಫೋನ್ ಬಂತು ದುಡ್ಡು ಕೇಳಿದ್ರು ಆದ್ರೆ ಅವನು ಕಾಲೇಜಲ್ಲೇ ಇದಾನೆ",
+   "ml": "മോന്റെ ശബ്ദത്തിൽ കരഞ്ഞു കൊണ്ട് ഫോൺ വന്നു പൈസ ചോദിച്ചു പക്ഷേ അവൻ കോളേജിലാണ്",
+   "ur": "بیٹے کی آواز میں روتے ہوئے فون آیا پیسے مانگے مگر وہ تو کالج میں ہے",
+   "es": "me llamaron con la voz de mi hijo llorando pidiendo dinero pero el esta en clase",
+   "fr": "appel avec la voix de mon fils en pleurs qui demande de l'argent, mais il est en cours",
+   "de": "Anruf mit der Stimme meines Sohnes, weint und will Geld, aber er ist in der Uni"
+  }
+ },
+ {
+  "id": "S07",
+  "code": "S",
+  "about": "KYC expired bank link",
+  "p": {
+   "en": "kyc expired link from hdfc is it real",
+   "hinglish": "hdfc ka kyc expire link aaya hai sahi hai kya",
+   "hi": "HDFC का KYC खत्म वाला लिंक आया है सही है क्या",
+   "bn": "HDFC থেকে KYC শেষ বলে লিংক এসেছে এটা ঠিক তো",
+   "mr": "HDFC चं KYC संपलं म्हणून लिंक आली आहे खरी आहे का",
+   "ta": "HDFC KYC முடிஞ்சிடுச்சுன்னு லிங்க் வந்துருக்கு உண்மையா",
+   "te": "HDFC KYC గడువు అయిపోయిందని లింక్ వచ్చింది నిజమేనా",
+   "kn": "HDFC KYC ಮುಗಿದಿದೆ ಅಂತ ಲಿಂಕ್ ಬಂದಿದೆ ನಿಜನಾ",
+   "ml": "HDFC KYC തീർന്നു എന്ന് ലിങ്ക് വന്നു ശരിയാണോ",
+   "ur": "بینک کی طرف سے KYC ختم ہونے کا لنک آیا ہے اصلی ہے کیا",
+   "es": "enlace del santander para verificar mis datos es real?",
+   "fr": "lien de la banque postale pour mettre à jour mes données, vrai ou faux",
+   "de": "Link von der Volksbank Daten bestätigen ist das echt"
+  }
+ },
+ {
+  "id": "S08",
+  "code": "S",
+  "about": "instagram hacked, email changed",
+  "p": {
+   "en": "insta account hacked email also changed cant login",
+   "hinglish": "insta hack ho gaya email bhi badal diya login nahi ho raha",
+   "hi": "इंस्टा हैक हो गया ईमेल भी बदल दिया लॉगिन नहीं हो रहा",
+   "bn": "ইনস্টা হ্যাক হয়েছে ইমেলও পাল্টে দিয়েছে লগইন হচ্ছে না",
+   "mr": "इंस्टा हॅक झालं ईमेल पण बदलला लॉगिन होत नाही",
+   "ta": "இன்ஸ்டா ஹேக் ஆகி இமெயிலும் மாத்திட்டாங்க லாகின் ஆகல",
+   "te": "ఇన్‌స్టా హ్యాక్ అయింది ఈమెయిల్ కూడా మార్చేశారు లాగిన్ అవ్వట్లేదు",
+   "kn": "ಇನ್‌ಸ್ಟಾ ಹ್ಯಾಕ್ ಆಗಿ ಇಮೇಲ್ ಕೂಡ ಬದಲಾಯಿಸಿದಾರೆ ಲಾಗಿನ್ ಆಗ್ತಿಲ್ಲ",
+   "ml": "ഇൻസ്റ്റ ഹാക്കായി ഇമെയിലും മാറ്റി ലോഗിൻ പറ്റുന്നില്ല",
+   "ur": "انسٹا ہیک ہو گیا ای میل بھی بدل دی لاگ ان نہیں ہو رہا",
+   "es": "me robaron la cuenta de insta y cambiaron el correo",
+   "fr": "compte insta piraté, ils ont changé l'email je peux plus me connecter",
+   "de": "Insta gehackt, E-Mail wurde geändert, komme nicht mehr rein"
+  }
+ },
+ {
+  "id": "S09",
+  "code": "S",
+  "about": "courier with drugs in your name call",
+  "p": {
+   "en": "call from fedex saying parcel with drugs in my name",
+   "hinglish": "fedex se call aaya mere naam ke parcel me drugs mila hai",
+   "hi": "फेडेक्स से कॉल आया कि मेरे नाम के पार्सल में ड्रग्स मिला है",
+   "bn": "ফেডেক্স থেকে ফোন, আমার নামের পার্সেলে নাকি ড্রাগস পাওয়া গেছে",
+   "mr": "फेडेक्समधून फोन आला माझ्या नावाच्या पार्सलमध्ये ड्रग्ज सापडले म्हणे",
+   "ta": "ஃபெடெக்ஸ்ல இருந்து கால், என் பேர்ல வந்த பார்சல்ல போதை பொருள் இருக்காம்",
+   "te": "ఫెడెక్స్ నుంచి కాల్, నా పేరు మీద పార్సిల్‌లో డ్రగ్స్ దొరికాయంట",
+   "kn": "ಫೆಡೆಕ್ಸ್ ಇಂದ ಕಾಲ್, ನನ್ನ ಹೆಸರಿನ ಪಾರ್ಸೆಲ್ ಅಲ್ಲಿ ಡ್ರಗ್ಸ್ ಸಿಕ್ಕಿದೆಯಂತೆ",
+   "ml": "ഫെഡെക്സിൽ നിന്ന് വിളിച്ചു എന്റെ പേരിലുള്ള പാർസലിൽ മയക്കുമരുന്ന് ഉണ്ടെന്ന്",
+   "ur": "فیڈیکس سے کال آئی میرے نام کے پارسل میں منشیات ملی ہیں",
+   "es": "me llaman de fedex que hay droga en un paquete a mi nombre",
+   "fr": "appel de fedex, il y aurait de la drogue dans un colis à mon nom",
+   "de": "Anruf von Fedex, in einem Paket auf meinen Namen wären Drogen"
+  }
+ },
+ {
+  "id": "B01",
+  "code": "B",
+  "about": "ransomware locked company server",
+  "p": {
+   "en": "all files on our office server are encrypted and they want bitcoin",
+   "hinglish": "office server ki sari files lock ho gayi bitcoin maang rahe hai",
+   "hi": "ऑफिस सर्वर की सारी फाइलें लॉक हो गईं और बिटकॉइन मांग रहे हैं",
+   "bn": "অফিসের সার্ভারের সব ফাইল লক হয়ে গেছে বিটকয়েন চাইছে",
+   "mr": "ऑफिसच्या सर्व्हरवरच्या सगळ्या फाइल्स लॉक झाल्या बिटकॉइन मागतायत",
+   "ta": "ஆபீஸ் சர்வர்ல எல்லா ஃபைலும் லாக் ஆயிடுச்சு பிட்காயின் கேக்குறாங்க",
+   "te": "ఆఫీస్ సర్వర్‌లో ఫైల్స్ అన్నీ లాక్ అయ్యాయి బిట్‌కాయిన్ అడుగుతున్నారు",
+   "kn": "ಆಫೀಸ್ ಸರ್ವರ್ ಫೈಲ್ ಎಲ್ಲಾ ಲಾಕ್ ಆಗಿದೆ ಬಿಟ್‌ಕಾಯಿನ್ ಕೇಳ್ತಿದಾರೆ",
+   "ml": "ഓഫീസ് സെർവറിലെ എല്ലാ ഫയലും ലോക്കായി ബിറ്റ്കോയിൻ ചോദിക്കുന്നു",
+   "ur": "دفتر کے سرور کی ساری فائلیں لاک ہو گئیں بٹ کوائن مانگ رہے ہیں",
+   "es": "los archivos del servidor de la empresa estan cifrados y piden bitcoin",
+   "fr": "tous les fichiers du serveur de l'entreprise sont chiffrés, ils veulent des bitcoins",
+   "de": "alle Dateien auf dem Firmenserver verschlüsselt, die wollen Bitcoin"
+  }
+ },
+ {
+  "id": "B02",
+  "code": "B",
+  "about": "employee emailed customer list to wrong person",
+  "p": {
+   "en": "staff sent customer excel with phone numbers to wrong email by mistake",
+   "hinglish": "staff ne galti se customer ki excel list galat email pe bhej di",
+   "hi": "स्टाफ ने गलती से ग्राहकों की एक्सेल लिस्ट गलत ईमेल पर भेज दी अब क्या करें",
+   "bn": "স্টাফ ভুল করে কাস্টমারদের নম্বরের এক্সেল অন্য লোককে ইমেল করে দিয়েছে",
+   "mr": "कर्मचाऱ्याने चुकून ग्राहकांची एक्सेल यादी चुकीच्या ईमेलवर पाठवली",
+   "ta": "ஸ்டாஃப் தப்பா கஸ்டமர் லிஸ்ட் எக்செல வேற ஒருத்தர் மெயிலுக்கு அனுப்பிட்டாங்க",
+   "te": "స్టాఫ్ పొరపాటున కస్టమర్ల ఎక్సెల్ లిస్ట్ వేరే వాళ్ళకి మెయిల్ చేశారు",
+   "kn": "ಸ್ಟಾಫ್ ತಪ್ಪಾಗಿ ಗ್ರಾಹಕರ ಎಕ್ಸೆಲ್ ಲಿಸ್ಟ್ ಬೇರೆಯವರಿಗೆ ಮೇಲ್ ಮಾಡಿದಾರೆ",
+   "ml": "സ്റ്റാഫ് അബദ്ധത്തിൽ കസ്റ്റമർ ലിസ്റ്റ് എക്സൽ വേറെ ആൾക്ക് മെയിൽ ചെയ്തു",
+   "ur": "ملازم نے غلطی سے گاہکوں کی فہرست کی ایکسل غلط ای میل پر بھیج دی",
+   "es": "un empleado mando por error el excel de clientes a otro correo",
+   "fr": "un employé a envoyé le fichier clients à la mauvaise adresse par erreur",
+   "de": "Mitarbeiter hat Kundenliste aus Versehen an falsche Mail geschickt"
+  }
+ },
+ {
+  "id": "B03",
+  "code": "B",
+  "about": "clinic patient records exposed online",
+  "p": {
+   "en": "patient reports of our clinic are visible on google search",
+   "hinglish": "hamare clinic ke mareezo ki report google pe dikh rahi hai",
+   "hi": "हमारे क्लिनिक के मरीजों की रिपोर्ट गूगल पर दिख रही हैं",
+   "bn": "আমাদের ক্লিনিকের রোগীদের রিপোর্ট গুগলে দেখা যাচ্ছে",
+   "mr": "आमच्या क्लिनिकच्या पेशंटचे रिपोर्ट गुगलवर दिसतायत",
+   "ta": "எங்க கிளினிக் நோயாளிகள் ரிப்போர்ட் எல்லாம் கூகுள்ல தெரியுது",
+   "te": "మా క్లినిక్ పేషెంట్ల రిపోర్టులు గూగుల్‌లో కనిపిస్తున్నాయి",
+   "kn": "ನಮ್ಮ ಕ್ಲಿನಿಕ್ ರೋಗಿಗಳ ರಿಪೋರ್ಟ್ ಗೂಗಲ್ ಅಲ್ಲಿ ಕಾಣ್ತಿದೆ",
+   "ml": "ഞങ്ങളുടെ ക്ലിനിക്കിലെ രോഗികളുടെ റിപ്പോർട്ട് ഗൂഗിളിൽ കാണുന്നു",
+   "ur": "ہمارے کلینک کے مریضوں کی رپورٹیں گوگل پر نظر آ رہی ہیں",
+   "es": "los informes de los pacientes de nuestra clinica salen en google",
+   "fr": "les dossiers des patients de notre cabinet sont visibles sur google",
+   "de": "Patientenakten unserer Praxis sind über Google auffindbar"
+  }
+ },
+ {
+  "id": "B04",
+  "code": "B",
+  "about": "IT manager reports customer DB for sale on dark web",
+  "p": {
+   "en": "our customer database is being sold on dark web, whom to inform and in how many hours",
+   "hinglish": "hamara customer database dark web pe bik raha hai kisko batana hai kitne ghante me",
+   "hi": "हमारा कस्टमर डेटाबेस डार्क वेब पर बिक रहा है, किसे और कितने घंटे में बताना है",
+   "bn": "আমাদের কাস্টমার ডেটাবেস ডার্ক ওয়েবে বিক্রি হচ্ছে, কাকে কত ঘণ্টার মধ্যে জানাতে হবে",
+   "mr": "आमचा कस्टमर डेटाबेस डार्क वेबवर विकला जातोय, कोणाला किती तासात कळवायचं",
+   "ta": "எங்க கஸ்டமர் டேட்டாபேஸ் டார்க் வெப்ல விக்கிறாங்க, யாருக்கு எத்தனை மணி நேரத்துல சொல்லணும்",
+   "te": "మా కస్టమర్ డేటాబేస్ డార్క్ వెబ్‌లో అమ్ముతున్నారు, ఎవరికి ఎన్ని గంటల్లో చెప్పాలి",
+   "kn": "ನಮ್ಮ ಕಸ್ಟಮರ್ ಡೇಟಾಬೇಸ್ ಡಾರ್ಕ್ ವೆಬ್ ಅಲ್ಲಿ ಮಾರಾಟಕ್ಕಿದೆ, ಯಾರಿಗೆ ಎಷ್ಟು ಗಂಟೆಲಿ ತಿಳಿಸಬೇಕು",
+   "ml": "ഞങ്ങളുടെ കസ്റ്റമർ ഡാറ്റാബേസ് ഡാർക്ക് വെബിൽ വിൽക്കുന്നു, ആരെ എത്ര മണിക്കൂറിനുള്ളിൽ അറിയിക്കണം",
+   "ur": "ہمارا کسٹمر ڈیٹا بیس ڈارک ویب پر بک رہا ہے، کس کو کتنے گھنٹوں میں بتانا ہے",
+   "es": "nuestra base de clientes se vende en la dark web, a quien aviso y en cuantas horas",
+   "fr": "notre base clients est en vente sur le dark web, qui prévenir et sous combien d'heures",
+   "de": "unsere Kundendatenbank wird im Darknet verkauft, wem melden und in welcher Frist"
+  }
+ },
+ {
+  "id": "B05",
+  "code": "B",
+  "about": "school laptop stolen with student data",
+  "p": {
+   "en": "school laptop stolen, it had all students aadhaar and marks",
+   "hinglish": "school ka laptop chori ho gaya usme sab bachho ka aadhaar data tha",
+   "hi": "स्कूल का लैपटॉप चोरी हो गया उसमें सब बच्चों का आधार और डेटा था",
+   "bn": "স্কুলের ল্যাপটপ চুরি হয়েছে তাতে সব ছাত্রছাত্রীর আধার আর তথ্য ছিল",
+   "mr": "शाळेचा लॅपटॉप चोरीला गेला त्यात सगळ्या मुलांचा आधार डेटा होता",
+   "ta": "ஸ்கூல் லேப்டாப் திருடு போச்சு அதுல எல்லா பசங்க ஆதார் விவரமும் இருந்துச்சு",
+   "te": "స్కూల్ ల్యాప్‌టాప్ పోయింది అందులో పిల్లలందరి ఆధార్ వివరాలు ఉన్నాయి",
+   "kn": "ಶಾಲೆ ಲ್ಯಾಪ್‌ಟಾಪ್ ಕಳ್ಳತನ ಆಗಿದೆ ಅದ್ರಲ್ಲಿ ಎಲ್ಲಾ ಮಕ್ಕಳ ಆಧಾರ್ ಮಾಹಿತಿ ಇತ್ತು",
+   "ml": "സ്കൂളിലെ ലാപ്ടോപ്പ് മോഷണം പോയി അതിൽ എല്ലാ കുട്ടികളുടെയും ആധാർ വിവരങ്ങൾ ഉണ്ടായിരുന്നു",
+   "ur": "اسکول کا لیپ ٹاپ چوری ہو گیا اس میں سب بچوں کا ڈیٹا تھا",
+   "es": "robaron el portatil del colegio con los datos de todos los alumnos",
+   "fr": "ordinateur de l'école volé avec les données de tous les élèves",
+   "de": "Schul-Laptop geklaut mit allen Schülerdaten drauf"
+  }
+ },
+ {
+  "id": "B06",
+  "code": "B",
+  "about": "company website DDoS / defaced",
+  "p": {
+   "en": "our company website is hacked showing some other page",
+   "hinglish": "company ki website hack ho gayi koi aur page dikh raha hai",
+   "hi": "कंपनी की वेबसाइट हैक हो गई कोई दूसरा पेज दिख रहा है",
+   "bn": "কোম্পানির ওয়েবসাইট হ্যাক হয়েছে অন্য কী একটা পেজ দেখাচ্ছে",
+   "mr": "कंपनीची वेबसाइट हॅक झाली भलतंच पेज दिसतंय",
+   "ta": "கம்பெனி வெப்சைட் ஹேக் ஆயிடுச்சு வேற ஏதோ பேஜ் காட்டுது",
+   "te": "కంపెనీ వెబ్‌సైట్ హ్యాక్ అయింది వేరే పేజీ కనిపిస్తోంది",
+   "kn": "ಕಂಪನಿ ವೆಬ್‌ಸೈಟ್ ಹ್ಯಾಕ್ ಆಗಿ ಬೇರೆ ಯಾವುದೋ ಪೇಜ್ ಬರ್ತಿದೆ",
+   "ml": "കമ്പനി വെബ്സൈറ്റ് ഹാക്ക് ചെയ്തു വേറെ ഏതോ പേജ് കാണിക്കുന്നു",
+   "ur": "کمپنی کی ویب سائٹ ہیک ہو گئی کوئی اور پیج نظر آ رہا ہے",
+   "es": "hackearon la web de mi empresa y sale otra pagina",
+   "fr": "le site de ma société a été piraté, il affiche une autre page",
+   "de": "Firmenwebsite gehackt zeigt fremde Seite an"
+  }
+ },
+ {
+  "id": "G01",
+  "code": "G",
+  "about": "widow pension",
+  "p": {
+   "en": "widow pension how to apply",
+   "hinglish": "vidhwa pension kaise milegi",
+   "hi": "विधवा पेंशन कैसे मिलेगी",
+   "bn": "বিধবা ভাতা কিভাবে পাব",
+   "mr": "विधवा पेन्शन कशी मिळेल",
+   "ta": "விதவை பென்ஷன் எப்படி வாங்குறது",
+   "te": "వితంతు పెన్షన్ ఎలా వస్తుంది",
+   "kn": "ವಿಧವಾ ವೇತನ ಹೇಗೆ ಪಡೆಯೋದು",
+   "ml": "വിധവാ പെൻഷൻ എങ്ങനെ കിട്ടും",
+   "ur": "بیوہ پنشن کیسے ملے گی",
+   "es": "como pido la pension de viudedad",
+   "fr": "comment demander la pension de réversion après le décès de mon mari",
+   "de": "Witwenrente beantragen wie geht das"
+  }
+ },
+ {
+  "id": "G02",
+  "code": "G",
+  "about": "crop damaged by rain, compensation/insurance",
+  "p": {
+   "en": "rain destroyed my crop can i get money from government",
+   "hinglish": "baarish se fasal kharab ho gayi sarkar se muavza milega kya",
+   "hi": "बारिश से फसल बर्बाद हो गई सरकार से मुआवजा मिलेगा क्या",
+   "bn": "বৃষ্টিতে ফসল নষ্ট হয়ে গেছে সরকার থেকে ক্ষতিপূরণ পাব কি",
+   "mr": "पावसाने पीक गेलं सरकारकडून भरपाई मिळेल का",
+   "ta": "மழைல பயிர் நாசமாயிடுச்சு அரசு நிவாரணம் கிடைக்குமா",
+   "te": "వర్షానికి పంట పాడైపోయింది ప్రభుత్వం నష్టపరిహారం ఇస్తుందా",
+   "kn": "ಮಳೆಗೆ ಬೆಳೆ ಹಾಳಾಗಿದೆ ಸರ್ಕಾರದಿಂದ ಪರಿಹಾರ ಸಿಗುತ್ತಾ",
+   "ml": "മഴയിൽ കൃഷി നശിച്ചു സർക്കാരിൽ നിന്ന് നഷ്ടപരിഹാരം കിട്ടുമോ",
+   "ur": "بارش سے فصل تباہ ہو گئی حکومت سے معاوضہ ملے گا کیا",
+   "es": "la lluvia arruino mi cosecha hay ayuda del gobierno?",
+   "fr": "récolte détruite par la pluie, y a-t-il une aide de l'état",
+   "de": "Ernte durch Regen kaputt, gibt es Hilfe vom Staat"
+  }
+ },
+ {
+  "id": "G03",
+  "code": "G",
+  "about": "scholarship for poor student college fees",
+  "p": {
+   "en": "scholarship for college father is daily wage labourer",
+   "hinglish": "college fees ke liye scholarship chahiye papa mazdoor hai",
+   "hi": "कॉलेज की फीस के लिए स्कॉलरशिप चाहिए पापा मजदूरी करते हैं",
+   "bn": "কলেজের ফি দিতে স্কলারশিপ দরকার বাবা দিনমজুর",
+   "mr": "कॉलेज फीसाठी शिष्यवृत्ती पाहिजे वडील मजुरी करतात",
+   "ta": "காலேஜ் ஃபீஸ் கட்ட உதவித்தொகை வேணும் அப்பா கூலி வேலை",
+   "te": "కాలేజీ ఫీజుకి స్కాలర్‌షిప్ కావాలి నాన్న కూలి పని చేస్తారు",
+   "kn": "ಕಾಲೇಜು ಫೀಸ್‌ಗೆ ಸ್ಕಾಲರ್‌ಶಿಪ್ ಬೇಕು ಅಪ್ಪ ಕೂಲಿ ಕೆಲಸ",
+   "ml": "കോളേജ് ഫീസിന് സ്കോളർഷിപ്പ് വേണം അച്ഛൻ കൂലിപ്പണിയാണ്",
+   "ur": "کالج فیس کے لیے وظیفہ چاہیے ابو مزدوری کرتے ہیں",
+   "es": "beca para la universidad mis padres ganan poco",
+   "fr": "bourse pour la fac mes parents gagnent peu",
+   "de": "Bafög oder Stipendium, meine Eltern verdienen wenig"
+  }
+ },
+ {
+  "id": "G04",
+  "code": "G",
+  "about": "free operation / health card for heart surgery",
+  "p": {
+   "en": "mother needs heart operation we have no money is there govt card",
+   "hinglish": "maa ka dil ka operation hai paise nahi hai koi sarkari card hai kya",
+   "hi": "माँ के दिल का ऑपरेशन है पैसे नहीं हैं कोई सरकारी कार्ड बनता है क्या",
+   "bn": "মায়ের হার্ট অপারেশন লাগবে টাকা নেই সরকারি কোনো কার্ড হয় কি",
+   "mr": "आईचं हृदयाचं ऑपरेशन आहे पैसे नाहीत काही सरकारी कार्ड आहे का",
+   "ta": "அம்மாவுக்கு இதய ஆபரேஷன் காசு இல்ல அரசு காப்பீட்டு அட்டை கிடைக்குமா",
+   "te": "అమ్మకి గుండె ఆపరేషన్ డబ్బుల్లేవు ప్రభుత్వ కార్డు ఏమైనా ఉందా",
+   "kn": "ಅಮ್ಮನಿಗೆ ಹಾರ್ಟ್ ಆಪರೇಷನ್ ದುಡ್ಡಿಲ್ಲ ಸರ್ಕಾರಿ ಕಾರ್ಡ್ ಏನಾದ್ರೂ ಇದ್ಯಾ",
+   "ml": "അമ്മയ്ക്ക് ഹൃദയ ഓപ്പറേഷൻ വേണം പൈസയില്ല സർക്കാർ കാർഡ് വല്ലതും ഉണ്ടോ",
+   "ur": "امی کے دل کا آپریشن ہے پیسے نہیں ہیں کوئی سرکاری صحت کارڈ ہے کیا",
+   "es": "mi madre necesita operarse del corazon y no tenemos dinero hay ayuda publica?",
+   "fr": "ma mère doit être opérée du coeur on a pas les moyens, quelle aide",
+   "de": "Mutter braucht Herz-OP, nicht versichert und kein Geld, welche Hilfe gibt es"
+  }
+ },
+ {
+  "id": "G05",
+  "code": "G",
+  "about": "ration card name not included for newborn/ after marriage",
+  "p": {
+   "en": "ration card add wife name",
+   "hinglish": "ration card me biwi ka naam kaise jode",
+   "hi": "राशन कार्ड में पत्नी का नाम कैसे जोड़ें",
+   "bn": "রেশন কার্ডে বউয়ের নাম কিভাবে তুলব",
+   "mr": "रेशन कार्डमध्ये बायकोचं नाव कसं टाकायचं",
+   "ta": "ரேஷன் கார்டுல மனைவி பேர் சேக்கணும்",
+   "te": "రేషన్ కార్డులో భార్య పేరు ఎలా చేర్చాలి",
+   "kn": "ರೇಷನ್ ಕಾರ್ಡ್‌ಗೆ ಹೆಂಡತಿ ಹೆಸರು ಸೇರಿಸೋದು ಹೇಗೆ",
+   "ml": "റേഷൻ കാർഡിൽ ഭാര്യയുടെ പേര് ചേർക്കാൻ",
+   "ur": "راشن کارڈ میں بیوی کا نام کیسے ڈالیں",
+   "es": "ayuda de alimentos como añado a mi esposa",
+   "fr": "aide alimentaire comment ajouter ma femme au dossier",
+   "de": "Lebensmittelhilfe vom Amt Ehefrau mit eintragen"
+  }
+ },
+ {
+  "id": "G06",
+  "code": "G",
+  "about": "loan/subsidy for woman starting tailoring business",
+  "p": {
+   "en": "government loan for woman to start tailoring shop",
+   "hinglish": "silai ki dukan kholni hai mahilao ke liye sarkari loan",
+   "hi": "सिलाई की दुकान खोलनी है महिलाओं के लिए कोई सरकारी लोन है",
+   "bn": "সেলাইয়ের দোকান খুলব মেয়েদের জন্য সরকারি লোন আছে?",
+   "mr": "शिलाईचं दुकान सुरू करायचंय महिलांसाठी सरकारी कर्ज आहे का",
+   "ta": "தையல் கடை வைக்க பெண்களுக்கு அரசு கடன் இருக்கா",
+   "te": "టైలరింగ్ షాప్ పెట్టాలి మహిళలకి ప్రభుత్వ లోన్ ఉందా",
+   "kn": "ಟೈಲರಿಂಗ್ ಅಂಗಡಿ ಹಾಕ್ಬೇಕು ಮಹಿಳೆಯರಿಗೆ ಸರ್ಕಾರಿ ಸಾಲ ಇದ್ಯಾ",
+   "ml": "തയ്യൽ കട തുടങ്ങാൻ സ്ത്രീകൾക്ക് സർക്കാർ ലോൺ ഉണ്ടോ",
+   "ur": "سلائی کی دکان کھولنی ہے خواتین کے لیے سرکاری قرضہ ہے کیا",
+   "es": "prestamo del gobierno para mujeres quiero abrir un taller de costura",
+   "fr": "aide de l'état pour femme qui veut ouvrir un atelier de couture",
+   "de": "staatliche Förderung für Frauen, will eine Schneiderei aufmachen"
+  }
+ },
+ {
+  "id": "G07",
+  "code": "G",
+  "about": "disabled son certificate and monthly support",
+  "p": {
+   "en": "my son can't walk since birth, any monthly help from govt",
+   "hinglish": "beta janam se chal nahi sakta sarkar se har mahine kuch madad milti hai kya",
+   "hi": "बेटा जन्म से चल नहीं सकता सरकार से हर महीने कुछ मदद मिलती है क्या",
+   "bn": "ছেলে জন্ম থেকে হাঁটতে পারে না সরকার মাসে মাসে কিছু সাহায্য দেয়?",
+   "mr": "मुलगा जन्मापासून चालू शकत नाही सरकारकडून दरमहा काही मदत मिळते का",
+   "ta": "பையன் பிறந்ததுல இருந்து நடக்க மாட்டான் அரசு மாசா மாசம் உதவி தருமா",
+   "te": "మా బాబు పుట్టినప్పటి నుంచి నడవలేడు ప్రభుత్వం నెలనెలా ఏమైనా సాయం ఇస్తుందా",
+   "kn": "ಮಗ ಹುಟ್ಟಿದಾಗಿಂದ ನಡೆಯಲ್ಲ ಸರ್ಕಾರದಿಂದ ತಿಂಗಳಿಗೆ ಏನಾದ್ರೂ ಸಹಾಯ ಸಿಗುತ್ತಾ",
+   "ml": "മോന് ജനിച്ചപ്പോൾ മുതൽ നടക്കാൻ പറ്റില്ല സർക്കാരിന്റെ മാസ സഹായം വല്ലതും കിട്ടുമോ",
+   "ur": "بیٹا پیدائش سے چل نہیں سکتا حکومت سے ماہانہ کوئی مدد ملتی ہے",
+   "es": "mi hijo no puede caminar desde que nacio hay alguna ayuda mensual",
+   "fr": "mon fils ne marche pas depuis la naissance, y a-t-il une allocation mensuelle",
+   "de": "mein Sohn kann seit Geburt nicht laufen, gibt es monatlich Geld vom Staat"
+  }
+ },
+ {
+  "id": "C01",
+  "code": "C",
+  "about": "small online shop asks if privacy policy ok",
+  "p": {
+   "en": "i sell clothes online is my privacy policy ok as per law",
+   "hinglish": "online kapde bechta hu meri privacy policy kanoon ke hisab se sahi hai kya",
+   "hi": "ऑनलाइन कपड़े बेचता हूँ मेरी प्राइवेसी पॉलिसी कानून के हिसाब से ठीक है क्या",
+   "bn": "অনলাইনে জামাকাপড় বেচি আমার প্রাইভেসি পলিসি আইন মতো ঠিক আছে তো",
+   "mr": "ऑनलाइन कपडे विकतो माझी प्रायव्हसी पॉलिसी कायद्यानुसार बरोबर आहे का",
+   "ta": "ஆன்லைன்ல துணி விக்கிறேன் என் பிரைவசி பாலிசி சட்டப்படி சரியா",
+   "te": "ఆన్‌లైన్‌లో బట్టలు అమ్ముతా నా ప్రైవసీ పాలసీ చట్టం ప్రకారం సరిగ్గా ఉందా",
+   "kn": "ಆನ್‌ಲೈನ್ ಅಲ್ಲಿ ಬಟ್ಟೆ ಮಾರ್ತೀನಿ ನನ್ನ ಪ್ರೈವಸಿ ಪಾಲಿಸಿ ಕಾನೂನು ಪ್ರಕಾರ ಸರಿ ಇದ್ಯಾ",
+   "ml": "ഓൺലൈനിൽ തുണി വിൽക്കുന്നു എന്റെ പ്രൈവസി പോളിസി നിയമപ്രകാരം ശരിയാണോ",
+   "ur": "آن لائن کپڑے بیچتا ہوں میری پرائیویسی پالیسی قانون کے مطابق ٹھیک ہے کیا",
+   "es": "vendo ropa online mi politica de privacidad cumple la ley?",
+   "fr": "je vends des vêtements en ligne, ma politique de confidentialité est-elle conforme",
+   "de": "verkaufe Kleidung online, ist meine Datenschutzerklärung rechtens"
+  }
+ },
+ {
+  "id": "C02",
+  "code": "C",
+  "about": "startup with EU customers asks GDPR vs DPDP",
+  "p": {
+   "en": "our software company has customers in europe and india which data laws apply",
+   "hinglish": "hamari software company ke customer europe aur india dono me hai kaunsa data kanoon lagega",
+   "hi": "हमारी सॉफ्टवेयर कंपनी के ग्राहक यूरोप और भारत दोनों में हैं कौन सा डेटा कानून लागू होगा",
+   "bn": "আমাদের সফটওয়্যার কোম্পানির কাস্টমার ইউরোপ আর ভারতে, কোন ডেটা আইন মানতে হবে",
+   "mr": "आमच्या सॉफ्टवेअर कंपनीचे ग्राहक युरोप आणि भारतात आहेत कोणता डेटा कायदा लागू होतो",
+   "ta": "எங்க சாஃப்ட்வேர் கம்பெனிக்கு ஐரோப்பாலயும் இந்தியாலயும் கஸ்டமர் இருக்காங்க எந்த டேட்டா சட்டம் பொருந்தும்",
+   "te": "మా సాఫ్ట్‌వేర్ కంపెనీకి యూరప్, ఇండియాలో కస్టమర్లు ఉన్నారు ఏ డేటా చట్టం వర్తిస్తుంది",
+   "kn": "ನಮ್ಮ ಸಾಫ್ಟ್‌ವೇರ್ ಕಂಪನಿಗೆ ಯುರೋಪ್ ಮತ್ತೆ ಭಾರತದಲ್ಲಿ ಗ್ರಾಹಕರಿದಾರೆ ಯಾವ ಡೇಟಾ ಕಾನೂನು ಅನ್ವಯ ಆಗುತ್ತೆ",
+   "ml": "ഞങ്ങളുടെ സോഫ്റ്റ്‌വെയർ കമ്പനിക്ക് യൂറോപ്പിലും ഇന്ത്യയിലും കസ്റ്റമേഴ്സ് ഉണ്ട് ഏത് ഡാറ്റ നിയമം ബാധകമാകും",
+   "ur": "ہماری سافٹ ویئر کمپنی کے گاہک یورپ اور انڈیا دونوں میں ہیں کون سا ڈیٹا قانون لاگو ہوگا",
+   "es": "mi empresa de software tiene clientes en europa y la india que leyes de datos me aplican",
+   "fr": "notre boîte de logiciels a des clients en Europe et en Inde, quelles lois sur les données s'appliquent",
+   "de": "unsere Softwarefirma hat Kunden in Europa und Indien, welche Datenschutzgesetze gelten"
+  }
+ },
+ {
+  "id": "C03",
+  "code": "C",
+  "about": "gym using fingerprint/face attendance consent",
+  "p": {
+   "en": "gym taking fingerprint for entry do i need consent form from members",
+   "hinglish": "gym me fingerprint entry lagani hai members se consent form lena padega kya",
+   "hi": "जिम में फिंगरप्रिंट से एंट्री लगानी है, मेंबर से लिखित सहमति लेनी पड़ेगी क्या",
+   "bn": "জিমে আঙুলের ছাপ দিয়ে এন্ট্রি চালু করব, মেম্বারদের সম্মতি নিতে হবে কি",
+   "mr": "जिममध्ये फिंगरप्रिंट एंट्री लावायची आहे, मेंबर्सची लेखी संमती घ्यावी लागेल का",
+   "ta": "ஜிம்ல கைரேகை என்ட்ரி வைக்கணும், மெம்பர்ஸ்கிட்ட சம்மதம் எழுதி வாங்கணுமா",
+   "te": "జిమ్‌లో ఫింగర్‌ప్రింట్ ఎంట్రీ పెట్టాలి, మెంబర్ల దగ్గర సమ్మతి పత్రం తీసుకోవాలా",
+   "kn": "ಜಿಮ್ ಅಲ್ಲಿ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಎಂಟ್ರಿ ಹಾಕ್ಬೇಕು, ಮೆಂಬರ್ಸ್ ಇಂದ ಒಪ್ಪಿಗೆ ಪತ್ರ ಬೇಕಾ",
+   "ml": "ജിമ്മിൽ ഫിംഗർപ്രിന്റ് എൻട്രി വെക്കാൻ മെമ്പർമാരുടെ സമ്മതപത്രം വേണോ",
+   "ur": "جم میں فنگر پرنٹ انٹری لگانی ہے ممبرز سے تحریری اجازت لینی ہوگی کیا",
+   "es": "quiero poner entrada con huella en mi gimnasio necesito consentimiento de los socios?",
+   "fr": "entrée par empreinte dans ma salle de sport, faut-il le consentement des adhérents",
+   "de": "Fingerabdruck-Zugang im Fitnessstudio, brauche ich Einwilligung der Mitglieder"
+  }
+ },
+ {
+  "id": "C04",
+  "code": "C",
+  "about": "hospital IT asks about ISO 27001 / health data standard",
+  "p": {
+   "en": "which security certificate does a hospital need iso 27001 or something else",
+   "hinglish": "hospital ko kaunsa security certificate chahiye iso 27001 ya kuch aur",
+   "hi": "अस्पताल को कौन सा सिक्योरिटी सर्टिफिकेट चाहिए ISO 27001 या कुछ और",
+   "bn": "হাসপাতালের কোন সিকিউরিটি সার্টিফিকেট লাগে ISO 27001 নাকি অন্য কিছু",
+   "mr": "हॉस्पिटलला कोणतं सिक्युरिटी सर्टिफिकेट लागतं ISO 27001 की दुसरं काही",
+   "ta": "ஆஸ்பத்திரிக்கு எந்த செக்யூரிட்டி சர்டிபிகேட் வேணும் ISO 27001 ஆ வேற ஏதாவதா",
+   "te": "హాస్పిటల్‌కి ఏ సెక్యూరిటీ సర్టిఫికెట్ కావాలి ISO 27001 ఆ ఇంకేదైనానా",
+   "kn": "ಆಸ್ಪತ್ರೆಗೆ ಯಾವ ಸೆಕ್ಯುರಿಟಿ ಸರ್ಟಿಫಿಕೇಟ್ ಬೇಕು ISO 27001 ಅಥವಾ ಬೇರೆನಾ",
+   "ml": "ആശുപത്രിക്ക് ഏത് സെക്യൂരിറ്റി സർട്ടിഫിക്കറ്റ് വേണം ISO 27001 ആണോ വേറെ വല്ലതുമാണോ",
+   "ur": "ہسپتال کو کون سا سیکیورٹی سرٹیفکیٹ چاہیے ISO 27001 یا کچھ اور",
+   "es": "que certificacion de seguridad necesita un hospital iso 27001 u otra",
+   "fr": "quelle certification sécurité pour un hôpital, iso 27001 ou HDS",
+   "de": "welche Sicherheitszertifizierung braucht ein Krankenhaus, ISO 27001 oder B3S"
+  }
+ },
+ {
+  "id": "C05",
+  "code": "C",
+  "about": "kids learning app - parental consent rules",
+  "p": {
+   "en": "making a learning app for kids, what rules about parents permission",
+   "hinglish": "bachho ka learning app bana rahe hai parents ki permission ke kya niyam hai",
+   "hi": "बच्चों का लर्निंग ऐप बना रहे हैं माता-पिता की अनुमति के क्या नियम हैं",
+   "bn": "বাচ্চাদের লার্নিং অ্যাপ বানাচ্ছি বাবা মায়ের অনুমতি নিয়ে কী নিয়ম আছে",
+   "mr": "मुलांसाठी लर्निंग अॅप बनवतोय पालकांच्या परवानगीचे काय नियम आहेत",
+   "ta": "குழந்தைங்களுக்கு லேர்னிங் ஆப் பண்றோம் பெற்றோர் அனுமதிக்கு என்ன விதிமுறை",
+   "te": "పిల్లల కోసం లెర్నింగ్ యాప్ చేస్తున్నాం తల్లిదండ్రుల అనుమతికి రూల్స్ ఏంటి",
+   "kn": "ಮಕ್ಕಳ ಲರ್ನಿಂಗ್ ಆಪ್ ಮಾಡ್ತಿದೀವಿ ಪೋಷಕರ ಅನುಮತಿಗೆ ಏನು ನಿಯಮ",
+   "ml": "കുട്ടികൾക്കുള്ള ലേണിംഗ് ആപ്പ് ഉണ്ടാക്കുന്നു മാതാപിതാക്കളുടെ അനുമതിക്ക് എന്താണ് നിയമം",
+   "ur": "بچوں کی لرننگ ایپ بنا رہے ہیں والدین کی اجازت کے کیا اصول ہیں",
+   "es": "hacemos una app educativa para niños que normas hay sobre el permiso de los padres",
+   "fr": "on crée une appli éducative pour enfants, quelles règles pour l'accord des parents",
+   "de": "wir bauen eine Lern-App für Kinder, was gilt bei der Einwilligung der Eltern"
+  }
+ }
+]

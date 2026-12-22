@@ -17,7 +17,7 @@ const server = http.createServer(async (req, res) => {
 }).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, timezoneId: "Asia/Kolkata" }); // India's numbers show only in India
 const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
 await page.goto(`http://127.0.0.1:${server.address().port}/scam.html`);
 const results = async (q) => {

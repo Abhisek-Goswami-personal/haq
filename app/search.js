@@ -6,28 +6,36 @@ import { icon } from "./icons.js";
 import { t, addDictionary, currentLang } from "./i18n.js";
 import { loadPack } from "./common.js";
 import { STOP_WORDS, LEADS_TO } from "./search-words.js";
+import { load as loadIntent, ready, intentsOf, scamKind } from "./search-intent.js";
+import { here } from "./sos/lib/help.js";
 
 const KB = "https://abhisek-goswami.com/haq/";
 
 // Words people use, including Hinglish and Hindi or Bengali script, that point to the same place.
 const ACTIONS = [
-  { g: "do", ic: "siren", title: "SOS: call 112 and share where you are", sub: "If you are in danger right now", href: "report.html#sos", kw: "पीछा پیچھا পিছু নিচ্ছে verfolgt sos danger emergency help unsafe follow following stalker police 112 khatra madad bachao bachaao खतरा मदद बचाओ পুলিশ বিপদ সাহায্য peligro urgence notfall gefahr" },
-  { g: "do", ic: "shield", title: "Report abuse or harassment", sub: "Laws that may apply, where to complain, FIR ready", href: "report.html", said: true, kw: "report harassment abuse complaint shikayat chhed ched chhedchhad eve teasing molest touch threat bully cab taxi auto driver शिकायत छेड़छाड़ कैब टैक्सी ऑटो ड्राइवर উত্যক্ত অভিযোগ হয়রানি গালি ক্যাব ট্যাক্সি অটো অটোওয়ালা চালক hostigamiento acoso harcèlement belästigung" },
+  { g: "do", ic: "siren", for: "danger", IN: true, title: "SOS: call 112 and share where you are", sub: "If you are in danger right now", href: "report.html#sos", kw: "पीछा پیچھا পিছু নিচ্ছে verfolgt sos danger emergency help unsafe follow following stalker police 112 khatra madad bachao bachaao खतरा मदद बचाओ পুলিশ বিপদ সাহায্য peligro urgence notfall gefahr" },
+  { g: "do", ic: "shield", for: "harass", title: "Report abuse or harassment", sub: "Laws that may apply, where to complain, FIR ready", href: "report.html", said: true, kw: "report harassment abuse complaint shikayat chhed ched chhedchhad eve teasing molest touch threat bully cab taxi auto driver शिकायत छेड़छाड़ कैब टैक्सी ऑटो ड्राइवर উত্যক্ত অভিযোগ হয়রানি গালি ক্যাব ট্যাক্সি অটো অটোওয়ালা চালক hostigamiento acoso harcèlement belästigung" },
   { g: "do", ic: "doc", title: "File an FIR, Zero FIR or e-FIR", sub: "Ready FIR text, and where to file it online", href: "report.html", kw: "fir zero fir efir e-fir digital fir police station thana complaint online एफआईआर थाना এফআইআর থানা denuncia plainte anzeige" },
-  { g: "do", ic: "call", title: "Money lost in an online fraud: call 1930", sub: "National cyber crime helpline, then cybercrime.gov.in", href: "tel:1930", kw: "پیسے کٹ گئے اکاؤنٹ বিকাশ বিকাশে চলে গেছে fraud scam scammed scammer upi otp paisa paise money lost stolen payment bank debited deducted card debit credit refund dhokha thagi cyber 1930 vole argent धोखा ठगी ठग पैसे लूटे कट প্রতারণা প্রতারক ঠকিয়েছে টাকা কেটে estafa fraude betrug" },
-  { g: "do", ic: "landmark", title: "Bank fraud: the RBI 5-day rule from 1 January 2027", sub: "Guide on the Haq website", href: `${KB}answers/bank-fraud-5-day-rule/`, ext: true, kw: "rbi bank fraud 5 day five days unauthorised transaction zero liability upi card net banking refund बैंक ব্যাংক" },
-  { g: "do", ic: "alert", title: "Report a scam", sub: "What to do first, where to report in your country, a report ready to copy", href: "scam.html", kw: "ڈیجیٹل اریسٹ ویڈیو کال پولیس ভিডিও কলে পুলিশ एपीके फाइल এপিকে apk لون ایپ लोन ऐप धमकी डिजिटल अरेस्ट गिरफ़्तारी गिरफ्तारी पुलिस वीडियो कॉल सीबीआई police video call cbi customs appel vidéo betrogen betrüger abzocke প্রতারিত scam scammed scammer fraud phishing otp upi fake call sms whatsapp crypto investment job romance digital arrest cheated apk install link hacked हैक হ্যাক loan money lost stolen payment vole argent escroquerie ठगी धोखाधड़ी पैसे लूटे প্রতারণা estafa arnaque betrug" },
-  { g: "do", ic: "landmark", title: "Find government schemes", sub: "Pension, insurance, free treatment, farmers, maternity, scholarships", href: "benefits.html", kw: "ভাতা বয়স্ক বৃদ্ধ rente senioren witwe scheme schemes yojana sarkari government benefit pension insurance bima health treatment kisan farmer scholarship maternity elderly old age senior citizen widow disabled mother father parent agees personnes retraite योजना सरकारी बुज़ुर्ग बुजुर्ग वृद्ध পেনশন প্রকল্প programa programme" },
-  { g: "do", ic: "clock", title: "I've had a data breach: who to tell and by when", sub: "Reporting clock for DPDP, GDPR and more", href: "compliance.html#clock", kw: "breach data breach leak hacked hack ransomware cert-in 72 hours dpdp gdpr notify report clock डेटा लीक ডেটা ফাঁস brecha violation datenpanne" },
-  { g: "do", ic: "doc", title: "Check my privacy notice", sub: "Against India's DPDP Act and the GDPR", href: "compliance.html#step1", kw: "privacy notice policy check dpdp gdpr consent website app business प्राइवेसी গোপনীয়তা privacidad confidentialité datenschutz" },
-  { g: "do", ic: "globe", title: "Map my compliance", sub: "Laws and standards by industry and region", href: "compliance.html#map", kw: "compliance map laws standards iso 27001 soc 2 nis2 dora ai act pci hipaa industry region business company startup अनुपालन সম্মতি cumplimiento conformité" },
+  { g: "do", ic: "call", for: "money", IN: true, title: "Money lost in an online fraud: call 1930", sub: "National cyber crime helpline, then cybercrime.gov.in", href: "tel:1930", kw: "پیسے کٹ گئے اکاؤنٹ বিকাশ বিকাশে চলে গেছে fraud scam scammed scammer upi otp paisa paise money lost stolen payment bank debited deducted card debit credit refund dhokha thagi cyber 1930 vole argent धोखा ठगी ठग पैसे लूटे कट প্রতারণা প্রতারক ঠকিয়েছে টাকা কেটে estafa fraude betrug" },
+  { g: "do", ic: "landmark", for: "money", title: "Bank fraud: the RBI 5-day rule from 1 January 2027", sub: "Guide on the Haq website", href: `${KB}answers/bank-fraud-5-day-rule/`, ext: true, kw: "rbi bank fraud 5 day five days unauthorised transaction zero liability upi card net banking refund बैंक ব্যাংক" },
+  { g: "do", ic: "alert", for: "scam", title: "Report a scam", sub: "What to do first, where to report in your country, a report ready to copy", href: "scam.html", kw: "ڈیجیٹل اریسٹ ویڈیو کال پولیس ভিডিও কলে পুলিশ एपीके फाइल এপিকে apk لون ایپ लोन ऐप धमकी डिजिटल अरेस्ट गिरफ़्तारी गिरफ्तारी पुलिस वीडियो कॉल सीबीआई police video call cbi customs appel vidéo betrogen betrüger abzocke প্রতারিত scam scammed scammer fraud phishing otp upi fake call sms whatsapp crypto investment job romance digital arrest cheated apk install link hacked हैक হ্যাক loan money lost stolen payment vole argent escroquerie ठगी धोखाधड़ी पैसे लूटे প্রতারণা estafa arnaque betrug" },
+  { g: "do", ic: "landmark", for: "schemes", title: "Find government schemes", sub: "Pension, insurance, free treatment, farmers, maternity, scholarships", href: "benefits.html", kw: "ভাতা বয়স্ক বৃদ্ধ rente senioren witwe scheme schemes yojana sarkari government benefit pension insurance bima health treatment kisan farmer scholarship maternity elderly old age senior citizen widow disabled mother father parent agees personnes retraite योजना सरकारी बुज़ुर्ग बुजुर्ग वृद्ध পেনশন প্রকল্প programa programme" },
+  { g: "do", ic: "clock", for: "breach", title: "I've had a data breach: who to tell and by when", sub: "Reporting clock for DPDP, GDPR and more", href: "compliance.html#clock", kw: "breach data breach leak hacked hack ransomware cert-in 72 hours dpdp gdpr notify report clock डेटा लीक ডেটা ফাঁস brecha violation datenpanne" },
+  { g: "do", ic: "doc", for: "business", title: "Check my privacy notice", sub: "Against India's DPDP Act and the GDPR", href: "compliance.html#step1", kw: "privacy notice policy check dpdp gdpr consent website app business प्राइवेसी গোপনীয়তা privacidad confidentialité datenschutz" },
+  { g: "do", ic: "globe", for: "business", title: "Map my compliance", sub: "Laws and standards by industry and region", href: "compliance.html#map", kw: "compliance map laws standards iso 27001 soc 2 nis2 dora ai act pci hipaa industry region business company startup अनुपालन সম্মতি cumplimiento conformité" },
   { g: "do", ic: "chat", title: "Community", sub: "Ask, suggest or report a problem", href: "community.html", kw: "community forum feedback question idea bug suggest समुदाय কমিউনিটি comunidad communauté" },
   { g: "do", ic: "lock", title: "How Haq keeps your data private", sub: "Privacy notice", href: "privacy.html", kw: "privacy data safe tracking cookies stored private notice" },
 ];
 
+// Numbers only as per region: an entry marked IN shows India's number, so it is used only when the phone is in India
+// (its time zone, read on the device, as in the emergency bar). Elsewhere the first result opens Intelligent SOS, which knows the country's own number.
+const SOS_ANYWHERE = { g: "do", ic: "siren", for: "danger", title: "Intelligent SOS", sub: "If you are in danger right now", href: "sos/sos.html", kw: ACTIONS[0].kw };
+const inIndia = () => here() === "IN";
+
 // The distressed words in search-words.js lead to these entries.
 const LEAD = { sos: "SOS: call 112 and share where you are", harass: "Report abuse or harassment", money: "Money lost in an online fraud: call 1930", scam: "Report a scam", breach: "I've had a data breach: who to tell and by when", schemes: "Find government schemes" };
 for (const [k, title] of Object.entries(LEAD)) { const a = ACTIONS.find((x) => x.title === title); if (a) a.kw += ` ${LEADS_TO[k] || ""}`; }
+SOS_ANYWHERE.kw = ACTIONS[0].kw;
 
 const HELPLINES = [
   ["112", "Emergency: police, fire, ambulance", "emergency police ambulance fire 112 khatra"],
@@ -876,15 +884,15 @@ const CASE_HI = {
 let building = null;
 async function buildIndex() {
   const lang = currentLang();
-  const list = [...ACTIONS, ...HELPLINES, ...GUIDES];
+  const list = inIndia() ? [...ACTIONS, ...HELPLINES, ...GUIDES] : [SOS_ANYWHERE, ...ACTIONS.filter((a) => !a.IN), ...GUIDES];
   const safe = (p) => loadPack(p).catch(() => null);
   const [report, dir, ben, map, eng] = await Promise.all([
     safe("packs/report/india.json"), safe("packs/directory/india.json"), safe("packs/benefits/india.json"), safe("packs/map/world.json"),
-    import("./report-engine.js").catch(() => null),
+    import("./report-engine.js").catch(() => null), loadIntent(),
   ]);
   for (const x of eng?.EXAMPLES || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Report", href: `report.html#example=${encodeURIComponent(x.id)}`, kw: `${x.platform || ""} ${x.id.replace(/-/g, " ")} ${CASE_HI[x.id] || ""}` });
   for (const x of ben?.examples || []) list.push({ g: "cases", ic: "sparkle", title: x.label, sub: "Open in Schemes", href: `benefits.html#example=${encodeURIComponent(x.id)}`, kw: x.id.replace(/-/g, " ") });
-  for (const x of report?.types || []) list.push({ g: "do", ic: "shield", title: x.label, sub: x.hint, href: "report.html", said: true, kw: `report ${(x.aliases || []).join(" ")}` });
+  for (const x of report?.types || []) list.push({ g: "do", ic: "shield", for: "harass", title: x.label, sub: x.hint, href: "report.html", said: true, kw: `report ${(x.aliases || []).join(" ")}` });
   for (const a of dir?.apps || []) {
     const href = a.pack ? `report.html#app=${encodeURIComponent(a.pack)}` : `report.html#app=other&name=${encodeURIComponent(a.name)}`;
     list.push({ g: "apps", ic: "phone", title: a.name, sub: "Report on this app", href, kw: [...(a.aliases || []), a.kind, a.category].filter(Boolean).join(" ") });
@@ -899,7 +907,7 @@ async function buildIndex() {
 // Little words people type ("uber driver abused me") that never decide a match.
 const STOP = new Set(("someone somebody anyone कोई werde কেউ meinen meiner wurde wurden worden hat habe fur জন্য i me my mine from took we us our you your he she it they them the a an and or of to in on at for with by is am are was were be been has have had do did not no this that there what how who where when why please mujhe mera meri mere mein main hai hain tha thi ka ki ke ko se ne aur kya mujhko मुझे मेरा मेरी मेरे में मैं है हैं था थी का की के को से ने और क्या लिए पर तक कौन सी सा वाला वाली वाले थे दी दिया दिए किया करना कर रहा रही रहे हुआ हुई हो गया गई गए गये ले लिया আমি আমার আমাকে আমায় এর এবং কি থেকে করেছে দিয়েছে নিয়েছে নিয়ে হয়েছে গেছে ich mich mir mein meine der die das ein eine und ist bin mit von zu im yo mi me el la los las un una y de en es con le les une et je moi mon ma est avec pour" + " " + STOP_WORDS).split(" "));
 
-export function search(q) {
+function byWords(q) {
   const all = fold(q).split(/[\s,.;:!?()/'’]+/).filter(Boolean);
   // "harassed", "cheating", "payments" also find "harassment", "cheat", "payment".
   let words = all.filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w))).map((w) => { const s = w.replace(/(ment|ing|ed|es|s)$/, ""); return s.length >= 5 ? s : w; }); // "united" stays whole
@@ -924,6 +932,35 @@ export function search(q) {
     if (hit) scored.push([hit * 2 + (e.g === "do" ? 1 : 0), e]);
   }
   return scored.sort((a, b) => b[0] - a[0]).map(([, e]) => e);
+}
+
+// What the person means (search-intent.js) decides what to do now; the words still find names: apps, laws, schemes, standards.
+// One word is matched as a word ("apk", "gdpr", "uber"): it says too little about what happened.
+// The feature the words point to counts a little too, so a plain "i got scammed" is never outvoted.
+const WORDS_COUNT = 0.2;
+function meaning(q, hits = byWords(q)) {
+  if (!ready() || !clean(q).includes(" ")) return [];
+  const all = intentsOf(q);
+  if (all[0]?.id === "other" && all[0].p >= 0.5) return []; // "weather today": nothing Haq can help with, so the words decide
+  const said = hits[0]?.g === "do" ? hits[0].for : "";
+  return all.filter((m) => m.id !== "other").map((m) => ({ id: m.id, p: (m.p + (m.id === said ? WORDS_COUNT : 0)) / (said ? 1 + WORDS_COUNT : 1) })).sort((a, b) => b.p - a.p);
+}
+const clean = (q) => fold(q).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+// The feature each intent opens. Outside India lost money opens Scam, which lists that country's own places to report.
+const feature = (id) => index.find((e) => e.g === "do" && e.for === (id === "money" && !inIndia() ? "scam" : id));
+export function search(q) {
+  const hits = byWords(q), typed = clean(q);
+  // The name of an app, a law, a scheme or a standard, typed as a name ("uber eats", "section 66"): the words are right.
+  if (hits.some((e) => ["apps", "laws", "schemes", "biz"].includes(e.g) && ` ${clean(e.shown)} `.includes(` ${typed} `))) return hits;
+  const means = meaning(q, hits);
+  if (!means.length) return hits;
+  // The likeliest intent first, then the next one when it is close.
+  const [a, b] = means, use = [a.id];
+  if (b.p >= 0.12 || a.p < 0.6) use.push(b.id);
+  if (use.length === 1 && a.id === "danger") use.push("harass"); // safety first, then the laws and where to complain
+  const first = [...new Set(use.map(feature).filter(Boolean))];
+  const rest = hits.filter((e) => !first.includes(e) && (e.g !== "do" || !e.for || use.includes(e.for)));
+  return [...first, ...rest];
 }
 
 // ---------- Sheet ----------
@@ -980,21 +1017,28 @@ function draw() {
   }
   const hits = search(q);
   saidLink = `report.html#said=${encodeURIComponent(q.slice(0, 300))}`;
+  // Scam opens with the kind of scam already picked, Schemes with what the person said about themselves. Both can be changed there.
+  const kind = clean(q).includes(" ") ? scamKind(q) : "";
+  scamLink = kind ? `scam.html#type=${kind}` : "scam.html";
+  schemeLink = clean(q).includes(" ") ? `benefits.html#describe=${encodeURIComponent(q.slice(0, 300))}` : "benefits.html";
   // Nothing to do, no scheme or business result (a sample case is not the person's own case): Report is one tap away.
   // With no result at all Haq cannot tell which of the three fits, so none is marked as the main one.
   // The typed words ride along after the # (never sent to a server), so Report can show the laws they point to.
   const pick = (href, ic, label, main) => `<a class="btn ${main ? "primary" : "ghost"} small" href="${href}">${icon(ic)}<span>${esc(tr(label))}</span></a>`;
   const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick(saidLink, "shield", "Report abuse or harassment", hits.length > 0)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
+  // An emergency or a breach always has its own button, whatever comes first in the results.
+  const means = ready() && clean(q).includes(" ") ? intentsOf(q) : [], says = (id, p) => means.some((m) => m.id === id && m.p >= p), has = (href) => hits.some((e) => e.href === href);
+  const urgent = [says("danger", 0.06) && !has("sos/sos.html") && pick("sos/sos.html", "siren", "Intelligent SOS"), says("breach", 0.12) && !has("compliance.html#clock") && pick("compliance.html#clock", "clock", "Data breach")].filter(Boolean).join("");
   if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or pick one below."))}</p><p class="srch-empty srch-pick">${pick("sos/sos.html", "siren", "Intelligent SOS")}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or pick one below."); return; }
-  out.innerHTML = toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
+  out.innerHTML = (urgent && `<p class="srch-empty srch-pick">${urgent}</p>`) + toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
 }
 
-let saidLink = "report.html"; // the Report results (marked said) carry the typed words; "File an FIR" and others do not
+let saidLink = "report.html", scamLink = "scam.html", schemeLink = "benefits.html"; // Report results (marked said) carry the typed words; "File an FIR" and others do not
 function group(g, items) {
   if (!items.length) return "";
   const title = GROUPS.find(([id]) => id === g)[1];
-  return `<section class="srch-g"><h3 class="srch-h">${esc(tr(title))}</h3><ul role="list">${items.map((e) => `<li><a class="srch-r" href="${esc(e.said ? saidLink : e.href)}"${e.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>
+  return `<section class="srch-g"><h3 class="srch-h">${esc(tr(title))}</h3><ul role="list">${items.map((e) => `<li><a class="srch-r" href="${esc(e.said ? saidLink : e.href === "scam.html" ? scamLink : e.href === "benefits.html" && e.g === "do" ? schemeLink : e.href)}"${e.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>
     <span class="srch-ri" aria-hidden="true">${icon(e.ic) || icon("next")}</span>
     <span class="srch-rt"><b>${esc(e.shown)}</b>${e.shownSub ? `<small>${esc(e.shownSub)}</small>` : ""}${e.ext ? `<span class="vh"> (${esc(tr("Opens the Haq website"))})</span>` : ""}</span>
     <span class="srch-go" aria-hidden="true">${icon(e.ext ? "external" : "next") || icon("next")}</span></a></li>`).join("")}</ul></section>`;
