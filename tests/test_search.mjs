@@ -18,7 +18,7 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.once("listening", r));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, timezoneId: "Asia/Kolkata" }); // India's numbers show only in India
-const errors = []; page.on("pageerror", (e) => { if (!/ViewTransition/.test(String(e))) errors.push(String(e)); }); // the browser drops a page animation when a test leaves the page quickly
+const errors = []; page.on("pageerror", (e) => { if (!/ViewTransition|Transition was skipped/.test(String(e))) errors.push(String(e)); }); // the browser drops a page animation when a test leaves the page quickly
 await page.goto(`http://127.0.0.1:${server.address().port}/scam.html`);
 const results = async (q) => {
   await page.evaluate(async (q) => { const m = await import("./search.js"); await m.openSearch(q); }, q);
