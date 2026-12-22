@@ -107,6 +107,9 @@ for (const [q, re] of [["ola cabs", /Ola/], ["whats app", /WhatsApp/], ["zero fi
 for (const q of ["fire", "acid", "accident", "attack"]) { const r = await open(page, q); assert.ok(r.pick.includes("sos/sos.html"), `"${q}" shows Intelligent SOS`); await shut(page); }
 for (const q of ["uber", "gdpr"]) { const r = await open(page, q); assert.ok(!r.pick.includes("sos/sos.html"), `"${q}" is not an emergency`); await shut(page); }
 for (const q of ["x".repeat(299) + "\u{1F622}\u{1F622}", "help me please ".repeat(9000)]) { const t0 = Date.now(); await open(page, q); assert.ok(Date.now() - t0 < 4000, "a long paste stays quick"); await shut(page); }
+// What follows the first result fits too: no schemes for a stolen card, no privacy check for a missing child.
+{ const r = await open(page, "someone took money from my card"); assert.ok(/1930/.test(r.rows[0].t) && !r.rows.some((x) => /e-Shram|Ayushman/.test(x.t)), "no schemes for a stolen card"); await shut(page); }
+{ const r = await open(page, "my dauhgter is missing"); assert.ok(/SOS/.test(r.rows[0].t) && /Report abuse/.test(r.rows[1].t) && !r.rows.some((x) => /privacy/i.test(x.t)), "missing child: SOS, then Report"); await shut(page); }
 // Enter never opens the dialler by itself: a phone number only gets the focus.
 await open(page, "money cut from my account"); await page.keyboard.press("Enter");
 assert.ok(await page.evaluate(() => document.querySelector("dialog.srch").open && document.activeElement.protocol === "tel:"), "Enter puts the focus on the number"); await shut(page);

@@ -4,3 +4,4 @@
 - Search: on a slow phone the first results show in under 5 seconds instead of almost 12, because what to do now no longer waits for the law lists.
 - Search: Enter on a phone number selects it instead of opening the dialler.
 - Search: helpline numbers show only in the country they belong to. Outside India, SOS opens Intelligent SOS and lost money opens Scam. The privacy notice says how Haq tells, in every language.
+- Search: results below the first one fit what you meant too, so a stolen card no longer lists scheme cards.
