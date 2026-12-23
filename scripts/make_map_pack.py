@@ -60,18 +60,20 @@ add("in-certin", "CERT-In Directions under Section 70B of the IT Act, 2000", "la
     "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.",
     "You run computer systems, networks or online services in India, including service providers, data centres and companies.",
     "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf")
-add("in-rbi-it", "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices", "law", ["in"], ["finance"],
+add("in-rbi-it", "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026", "law", ["in"], ["finance"],
     "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.",
     "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.",
-    "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12562")
+    "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13643", "in-force",
+    "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.")
 add("in-sebi-cscrf", "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)", "law", ["in"], ["finance"],
     "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.",
     "You are regulated by SEBI.",
     "https://www.sebi.gov.in/legal/circulars/aug-2024/cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_85964.html")
-add("in-irdai", "IRDAI Information and Cyber Security Guidelines, 2023", "law", ["in"], ["insurance"],
+add("in-irdai", "IRDAI Information and Cyber Security Guidelines, 2026", "law", ["in"], ["insurance"],
     "Information and cyber security rules for insurers and insurance intermediaries.",
     "You are an insurer or intermediary regulated by IRDAI.",
-    "https://irdai.gov.in/document-detail?documentId=384901")
+    "https://irdai.gov.in/en/document-detail?documentId=9189223", "in-force",
+    "Issued on 6 April 2026. They follow the 2023 guidelines.")
 add("in-telecom", "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024", "law", ["in"], ["telecom"],
     "Security duties for telecom entities, including reporting security incidents to the Department of Telecommunications within 6 hours.",
     "You provide telecom services or run a telecom network in India.",

@@ -46,7 +46,7 @@ h1,h2,h3{line-height:1.2;margin:0}
 .nx-emerg a{flex:1;display:flex;align-items:center;gap:8px;min-width:0;padding:8px 12px;border-radius:14px;text-decoration:none;font-size:.9rem;line-height:1.2;color:#fff}
 .nx-emerg .em-sos{background:linear-gradient(180deg,#ff4a55,#c4161c)}
 .nx-emerg .em-breach{background:var(--ink);color:var(--bg)}
-.nx-emerg b{white-space:nowrap}.em-sub{font-size:.75rem;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-emerg b{overflow-wrap:anywhere}.em-sub{font-size:.75rem;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .em-sos .i{animation:ring 2.4s infinite}
 @keyframes ring{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 

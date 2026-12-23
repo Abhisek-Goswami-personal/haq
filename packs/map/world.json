@@ -2,13 +2,13 @@
   "id": "compliance-map",
   "name": "Compliance map: laws and standards by industry and region",
   "module": "map",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
     "reviewer_type": "community",
     "credential": "",
-    "date": "2026-12-06"
+    "date": "2026-12-23"
   },
   "note": "A starting point, not a full list. Laws change; every entry links to its official source, which Haq checks every week.",
   "other_note": "Laws differ by country, so Haq lists standards that apply anywhere. If you serve people in India, the EU, the UK or the US, add them under where your clients or users are; their laws can apply even if you are based elsewhere.",
@@ -181,7 +181,7 @@
     },
     {
       "id": "in-rbi-it",
-      "name": "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices",
+      "name": "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026",
       "kind": "law",
       "regions": [
         "in"
@@ -191,8 +191,12 @@
       ],
       "what": "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.",
       "applies": "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.",
+      "dates": "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.",
       "status": "in-force",
-      "source": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12562",
+      "source": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13643",
+      "watch": [
+        "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13592"
+      ],
       "deadlines": [
         {
           "hours": 6,
@@ -240,7 +244,7 @@
     },
     {
       "id": "in-irdai",
-      "name": "IRDAI Information and Cyber Security Guidelines, 2023",
+      "name": "IRDAI Information and Cyber Security Guidelines, 2026",
       "kind": "law",
       "regions": [
         "in"
@@ -250,8 +254,9 @@
       ],
       "what": "Information and cyber security rules for insurers and insurance intermediaries.",
       "applies": "You are an insurer or intermediary regulated by IRDAI.",
+      "dates": "Issued on 6 April 2026. They follow the 2023 guidelines.",
       "status": "in-force",
-      "source": "https://irdai.gov.in/document-detail?documentId=384901",
+      "source": "https://irdai.gov.in/en/document-detail?documentId=9189223",
       "aliases": [
         "IRDAI",
         "आईआरडीएआई",
@@ -1629,13 +1634,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "IT अधिनियम, 2000 की धारा 70B के तहत CERT-In के निर्देश",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "बताई गई साइबर घटनाओं की रिपोर्ट CERT-In को 6 घंटे में करें, सिस्टम लॉग भारत में 180 दिन रखें और घड़ियाँ आधिकारिक समय स्रोत से मिलाएँ।",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "आप भारत में कंप्यूटर सिस्टम, नेटवर्क या ऑनलाइन सेवाएँ चलाते हैं, जिनमें सेवा प्रदाता, डेटा सेंटर और कंपनियाँ शामिल हैं।",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "IT गवर्नेंस, जोखिम, नियंत्रण और आश्वासन पर RBI का मास्टर डायरेक्शन",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "बैंकों और RBI से नियंत्रित दूसरी संस्थाओं के लिए IT और साइबर जोखिम के नियम, जिनमें साइबर घटनाओं की रिपोर्ट RBI को 6 घंटे में करना शामिल है।",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "आप बैंक, NBFC या भारतीय रिज़र्व बैंक से नियंत्रित कोई दूसरी संस्था हैं।",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI साइबर सुरक्षा और साइबर लचीलापन ढाँचा (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "ब्रोकर, डिपॉज़िटरी और फंड हाउस जैसी SEBI से नियंत्रित संस्थाओं के लिए साइबर सुरक्षा और लचीलेपन के नियम।",
       "You are regulated by SEBI.": "आप SEBI से नियंत्रित हैं।",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI सूचना और साइबर सुरक्षा दिशानिर्देश, 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "बीमा कंपनियों और बीमा मध्यस्थों के लिए सूचना और साइबर सुरक्षा के नियम।",
       "You are an insurer or intermediary regulated by IRDAI.": "आप IRDAI से नियंत्रित बीमा कंपनी या मध्यस्थ हैं।",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "दूरसंचार अधिनियम, 2023 और दूरसंचार साइबर सुरक्षा नियम, 2024",
@@ -1983,7 +1986,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "अपनी रिपोर्टिंग की समय-सीमा जानें: भारत CERT-In 6 घंटे; RBI, SEBI और DoT 6 घंटे।",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "अपनी रिपोर्टिंग की समय-सीमा जानें: NIS2 24 और 72 घंटे; GDPR 72 घंटे; EU साइबर रेज़िलिएंस अधिनियम में इस्तेमाल हो रही कमज़ोरियों के लिए 24 घंटे।",
       "Know your reporting clocks: US SEC 4 business days.": "अपनी रिपोर्टिंग की समय-सीमा जानें: अमेरिकी SEC 4 कार्य दिवस।",
-      "Know your reporting clocks: UK GDPR 72 hours.": "अपनी रिपोर्टिंग की समय-सीमा जानें: UK GDPR 72 घंटे।"
+      "Know your reporting clocks: UK GDPR 72 hours.": "अपनी रिपोर्टिंग की समय-सीमा जानें: UK GDPR 72 घंटे।",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI साइबर सुरक्षा, प्रौद्योगिकी: जोखिम, लचीलापन और आश्वासन ढाँचा निर्देश, 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI सूचना और साइबर सुरक्षा दिशानिर्देश, 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "31 जुलाई 2026 से लागू, हर तरह के बैंक और NBFC के लिए अलग संस्करण के साथ। इन्होंने IT गवर्नेंस पर RBI के 2023 के नियमों की जगह ली।",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "6 अप्रैल 2026 को जारी। ये 2023 के दिशानिर्देशों के बाद आए।"
     },
     "bn": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ডিজিটাল ব্যক্তিগত তথ্য সুরক্ষা আইন, 2023 আর DPDP নিয়ম, 2025",
@@ -1993,13 +2000,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "IT আইন, 2000-এর ধারা 70B অনুযায়ী CERT-In-এর নির্দেশ",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "তালিকাভুক্ত সাইবার ঘটনার রিপোর্ট CERT-In-কে 6 ঘণ্টার মধ্যে করুন, সিস্টেম লগ ভারতে 180 দিন রাখুন আর ঘড়ি সরকারি সময়ের উৎসের সঙ্গে মিলিয়ে রাখুন।",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "আপনি ভারতে কম্পিউটার সিস্টেম, নেটওয়ার্ক বা অনলাইন পরিষেবা চালান, যার মধ্যে পরিষেবা প্রদানকারী, ডেটা সেন্টার আর কোম্পানি আছে।",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "IT পরিচালনা, ঝুঁকি, নিয়ন্ত্রণ আর নিশ্চয়তা নিয়ে RBI-এর মাস্টার ডিরেকশন",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "ব্যাঙ্ক আর RBI-নিয়ন্ত্রিত অন্য প্রতিষ্ঠানের জন্য IT আর সাইবার ঝুঁকির নিয়ম, যার মধ্যে সাইবার ঘটনার রিপোর্ট RBI-কে 6 ঘণ্টার মধ্যে করা আছে।",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "আপনি ব্যাঙ্ক, NBFC বা রিজার্ভ ব্যাঙ্ক অফ ইন্ডিয়া নিয়ন্ত্রিত অন্য কোনও প্রতিষ্ঠান।",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI সাইবার নিরাপত্তা আর সাইবার স্থিতিস্থাপকতা কাঠামো (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "ব্রোকার, ডিপোজিটরি আর ফান্ড হাউসের মতো SEBI-নিয়ন্ত্রিত প্রতিষ্ঠানের জন্য সাইবার নিরাপত্তা আর স্থিতিস্থাপকতার নিয়ম।",
       "You are regulated by SEBI.": "আপনি SEBI-র নিয়ন্ত্রণে আছেন।",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI তথ্য ও সাইবার নিরাপত্তা নির্দেশিকা, 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "বিমা কোম্পানি আর বিমা মধ্যস্থতাকারীদের জন্য তথ্য ও সাইবার নিরাপত্তার নিয়ম।",
       "You are an insurer or intermediary regulated by IRDAI.": "আপনি IRDAI-নিয়ন্ত্রিত বিমা কোম্পানি বা মধ্যস্থতাকারী।",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "টেলিযোগাযোগ আইন, 2023 আর টেলিকম সাইবার নিরাপত্তা নিয়ম, 2024",
@@ -2347,7 +2352,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "আপনার রিপোর্টের সময়সীমা জানুন: ভারত CERT-In 6 ঘণ্টা; RBI, SEBI আর DoT 6 ঘণ্টা।",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "আপনার রিপোর্টের সময়সীমা জানুন: NIS2 24 আর 72 ঘণ্টা; GDPR 72 ঘণ্টা; EU সাইবার রেজিলিয়েন্স আইনে কাজে লাগানো দুর্বলতার জন্য 24 ঘণ্টা।",
       "Know your reporting clocks: US SEC 4 business days.": "আপনার রিপোর্টের সময়সীমা জানুন: আমেরিকার SEC 4 কাজের দিন।",
-      "Know your reporting clocks: UK GDPR 72 hours.": "আপনার রিপোর্টের সময়সীমা জানুন: UK GDPR 72 ঘণ্টা।"
+      "Know your reporting clocks: UK GDPR 72 hours.": "আপনার রিপোর্টের সময়সীমা জানুন: UK GDPR 72 ঘণ্টা।",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI সাইবার নিরাপত্তা, প্রযুক্তি: ঝুঁকি, সহনশীলতা ও আশ্বাস কাঠামো নির্দেশ, 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI তথ্য ও সাইবার নিরাপত্তা নির্দেশিকা, 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "31 জুলাই 2026 থেকে কার্যকর, প্রতিটি ধরনের ব্যাংক ও NBFC-এর জন্য আলাদা সংস্করণ সহ। এগুলো IT পরিচালনা নিয়ে RBI-এর 2023-এর নিয়মের জায়গা নিয়েছে।",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "6 এপ্রিল 2026-এ জারি। এগুলো 2023-এর নির্দেশিকার পরে এসেছে।"
     },
     "es": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Ley de Protección de Datos Personales Digitales de 2023 y Reglas DPDP de 2025",
@@ -2357,13 +2366,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "Directrices del CERT-In según la Sección 70B de la Ley de TI de 2000",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "Notifica los ciberincidentes enumerados al CERT-In en 6 horas, conserva los registros del sistema durante 180 días en la India y sincroniza los relojes con una fuente horaria oficial.",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "Gestionas sistemas informáticos, redes o servicios en línea en la India, incluidos proveedores de servicios, centros de datos y empresas.",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "Directriz Maestra del RBI sobre gobernanza, riesgos, controles y aseguramiento de TI",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "Normas de riesgo informático y cibernético para bancos y otras entidades reguladas por el RBI, incluida la notificación de ciberincidentes al RBI en 6 horas.",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "Eres un banco, una NBFC u otra entidad regulada por el Banco de la Reserva de la India.",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "Marco de Ciberseguridad y Ciberresiliencia de la SEBI (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "Normas de ciberseguridad y resiliencia para entidades reguladas por la SEBI, como intermediarios, depositarios y gestoras de fondos.",
       "You are regulated by SEBI.": "Estás regulado por la SEBI.",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "Directrices de Seguridad de la Información y Ciberseguridad de la IRDAI, 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "Normas de seguridad de la información y ciberseguridad para aseguradoras e intermediarios de seguros.",
       "You are an insurer or intermediary regulated by IRDAI.": "Eres una aseguradora o un intermediario regulado por la IRDAI.",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "Ley de Telecomunicaciones de 2023 y Reglas de Ciberseguridad de Telecomunicaciones de 2024",
@@ -2711,7 +2718,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "Conoce tus plazos de notificación: CERT-In en la India 6 horas; RBI, SEBI y DoT 6 horas.",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "Conoce tus plazos de notificación: NIS2 24 y 72 horas; RGPD 72 horas; Ley de Ciberresiliencia de la UE 24 horas para fallos explotados.",
       "Know your reporting clocks: US SEC 4 business days.": "Conoce tus plazos de notificación: SEC de EE. UU. 4 días hábiles.",
-      "Know your reporting clocks: UK GDPR 72 hours.": "Conoce tus plazos de notificación: UK GDPR 72 horas."
+      "Know your reporting clocks: UK GDPR 72 hours.": "Conoce tus plazos de notificación: UK GDPR 72 horas.",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "Directrices del RBI sobre ciberseguridad y tecnología: marco de riesgo, resiliencia y aseguramiento, 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "Directrices de Seguridad de la Información y Ciberseguridad de la IRDAI, 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "En vigor desde el 31 de julio de 2026, con una versión distinta para cada tipo de banco y para las NBFC. Sustituyeron las normas del RBI de 2023 sobre gobernanza de TI.",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "Publicadas el 6 de abril de 2026. Siguen a las directrices de 2023."
     },
     "fr": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Loi de 2023 sur la protection des données personnelles numériques et Règles DPDP de 2025",
@@ -2721,13 +2732,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "Directives du CERT-In au titre de la section 70B de la loi IT de 2000",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "Signalez les cyberincidents listés au CERT-In sous 6 heures, conservez les journaux système 180 jours en Inde et synchronisez les horloges sur une source de temps officielle.",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "Vous exploitez des systèmes informatiques, des réseaux ou des services en ligne en Inde, y compris prestataires, centres de données et entreprises.",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "Directive cadre de la RBI sur la gouvernance, les risques, les contrôles et l'assurance informatiques",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "Règles de risque informatique et cyber pour les banques et autres entités régulées par la RBI, dont la notification des cyberincidents à la RBI sous 6 heures.",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "Vous êtes une banque, une NBFC ou une autre entité régulée par la Reserve Bank of India.",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "Cadre de cybersécurité et de cyberrésilience de la SEBI (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "Règles de cybersécurité et de résilience pour les entités régulées par la SEBI, comme les courtiers, dépositaires et sociétés de gestion.",
       "You are regulated by SEBI.": "Vous êtes régulé par la SEBI.",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "Lignes directrices 2023 de l'IRDAI sur la sécurité de l'information et la cybersécurité",
       "Information and cyber security rules for insurers and insurance intermediaries.": "Règles de sécurité de l'information et de cybersécurité pour les assureurs et intermédiaires d'assurance.",
       "You are an insurer or intermediary regulated by IRDAI.": "Vous êtes un assureur ou un intermédiaire régulé par l'IRDAI.",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "Loi sur les télécommunications de 2023 et Règles de cybersécurité des télécoms de 2024",
@@ -3075,7 +3084,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "Connaissez vos délais de notification : CERT-In en Inde 6 heures; RBI, SEBI et DoT 6 heures.",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "Connaissez vos délais de notification : NIS2 24 et 72 heures; RGPD 72 heures; règlement européen sur la cyberrésilience 24 heures pour les failles exploitées.",
       "Know your reporting clocks: US SEC 4 business days.": "Connaissez vos délais de notification : SEC américaine 4 jours ouvrés.",
-      "Know your reporting clocks: UK GDPR 72 hours.": "Connaissez vos délais de notification : UK GDPR 72 heures."
+      "Know your reporting clocks: UK GDPR 72 hours.": "Connaissez vos délais de notification : UK GDPR 72 heures.",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "Directives 2026 de la RBI sur la cybersécurité et la technologie : cadre de risque, de résilience et d'assurance",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "Lignes directrices 2026 de l'IRDAI sur la sécurité de l'information et la cybersécurité",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "En vigueur depuis le 31 juillet 2026, avec une version distincte pour chaque type de banque et pour les NBFC. Elles ont remplacé les règles 2023 de la RBI sur la gouvernance informatique.",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "Publiées le 6 avril 2026. Elles font suite aux lignes directrices de 2023."
     },
     "de": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "Gesetz zum Schutz digitaler personenbezogener Daten 2023 und DPDP-Regeln 2025",
@@ -3085,13 +3098,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "CERT-In-Anordnungen nach Abschnitt 70B des IT-Gesetzes 2000",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "Melde gelistete Cybervorfälle innerhalb von 6 Stunden an CERT-In, bewahre Systemprotokolle 180 Tage in Indien auf und synchronisiere Uhren mit einer amtlichen Zeitquelle.",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "Du betreibst Computersysteme, Netze oder Onlinedienste in Indien, auch als Dienstleister, Rechenzentrum oder Unternehmen.",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "RBI-Master-Direction zu IT-Governance, Risiko, Kontrollen und Prüfung",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "IT- und Cyberrisikoregeln für Banken und andere von der RBI regulierte Unternehmen, einschließlich Meldung von Cybervorfällen an die RBI innerhalb von 6 Stunden.",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "Du bist eine Bank, eine NBFC oder ein anderes von der Reserve Bank of India reguliertes Unternehmen.",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI-Rahmenwerk für Cybersicherheit und Cyberresilienz (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "Regeln zu Cybersicherheit und Resilienz für von der SEBI regulierte Unternehmen wie Broker, Verwahrstellen und Fondsgesellschaften.",
       "You are regulated by SEBI.": "Du wirst von der SEBI reguliert.",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI-Leitlinien zur Informations- und Cybersicherheit 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "Regeln zur Informations- und Cybersicherheit für Versicherer und Versicherungsvermittler.",
       "You are an insurer or intermediary regulated by IRDAI.": "Du bist ein von der IRDAI regulierter Versicherer oder Vermittler.",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "Telekommunikationsgesetz 2023 und Telekom-Cybersicherheitsregeln 2024",
@@ -3439,7 +3450,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "Kenne deine Meldefristen: CERT-In in Indien 6 Stunden; RBI, SEBI und DoT 6 Stunden.",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "Kenne deine Meldefristen: NIS2 24 und 72 Stunden; DSGVO 72 Stunden; EU Cyber Resilience Act 24 Stunden für ausgenutzte Lücken.",
       "Know your reporting clocks: US SEC 4 business days.": "Kenne deine Meldefristen: US-SEC 4 Geschäftstage.",
-      "Know your reporting clocks: UK GDPR 72 hours.": "Kenne deine Meldefristen: UK GDPR 72 Stunden."
+      "Know your reporting clocks: UK GDPR 72 hours.": "Kenne deine Meldefristen: UK GDPR 72 Stunden.",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI-Vorgaben zu Cybersicherheit und Technologie: Rahmen für Risiko, Resilienz und Prüfung, 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI-Leitlinien zur Informations- und Cybersicherheit 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "In Kraft seit 31. Juli 2026, mit einer eigenen Fassung für jede Art von Bank und für NBFCs. Sie haben die RBI-Regeln zur IT-Governance von 2023 ersetzt.",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "Veröffentlicht am 6. April 2026. Sie folgen auf die Leitlinien von 2023."
     },
     "mr": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "डिजिटल वैयक्तिक डेटा संरक्षण अधिनियम, 2023 आणि DPDP नियम, 2025 (Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025)",
@@ -3449,13 +3464,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "IT Act, 2000 च्या Section 70B अंतर्गत CERT-In निर्देश",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "सूचीबद्ध सायबर घटनांची 6 तासांत CERT-In कडे तक्रार करा, सिस्टिम लॉग भारतात 180 दिवस ठेवा आणि घड्याळे अधिकृत वेळ स्रोताशी जुळवा.",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "तुम्ही भारतात कॉम्प्युटर सिस्टिम, नेटवर्क किंवा ऑनलाइन सेवा चालवता, ज्यात सेवा प्रदाते, डेटा सेंटर आणि कंपन्या येतात.",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "IT गव्हर्नन्स, जोखीम, नियंत्रणे आणि आश्वासन पद्धतींवरील RBI मास्टर निर्देश (Master Direction)",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "बँका आणि इतर RBI-नियंत्रित संस्थांसाठी IT आणि सायबर जोखीम नियम, ज्यात 6 तासांत RBI कडे सायबर घटनांची तक्रार करणे येते.",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "तुम्ही बँक, NBFC किंवा भारतीय रिझर्व्ह बँकेच्या नियंत्रणाखालील दुसरी संस्था आहात.",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI सायबर सुरक्षा आणि सायबर लवचिकता आराखडा (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "ब्रोकर, डिपॉझिटरी आणि फंड हाउस यांसारख्या SEBI-नियंत्रित संस्थांसाठी सायबर सुरक्षा आणि लवचिकता नियम.",
       "You are regulated by SEBI.": "तुम्ही SEBI च्या नियंत्रणाखाली आहात.",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI माहिती आणि सायबर सुरक्षा मार्गदर्शक तत्त्वे, 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "विमा कंपन्या आणि विमा मध्यस्थांसाठी माहिती आणि सायबर सुरक्षा नियम.",
       "You are an insurer or intermediary regulated by IRDAI.": "तुम्ही IRDAI च्या नियंत्रणाखालील विमा कंपनी किंवा मध्यस्थ आहात.",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "दूरसंचार अधिनियम, 2023 आणि दूरसंचार सायबर सुरक्षा नियम, 2024 (Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024)",
@@ -3803,7 +3816,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: भारत CERT-In 6 तास; RBI, SEBI आणि DoT 6 तास.",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: NIS2 24 आणि 72 तास; GDPR 72 तास; EU Cyber Resilience Act वापरल्या गेलेल्या त्रुटींसाठी 24 तास.",
       "Know your reporting clocks: US SEC 4 business days.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: US SEC 4 कामकाजाचे दिवस.",
-      "Know your reporting clocks: UK GDPR 72 hours.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: UK GDPR 72 तास."
+      "Know your reporting clocks: UK GDPR 72 hours.": "तुमच्या तक्रारीच्या मुदती जाणून घ्या: UK GDPR 72 तास.",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI सायबर सुरक्षा, तंत्रज्ञान: जोखीम, लवचिकता आणि हमी चौकट निर्देश, 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI माहिती आणि सायबर सुरक्षा मार्गदर्शक तत्त्वे, 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "31 जुलै 2026 पासून लागू, प्रत्येक प्रकारच्या बँकेसाठी आणि NBFC साठी वेगळी आवृत्ती. त्यांनी IT गव्हर्नन्सवरील RBI च्या 2023 च्या नियमांची जागा घेतली.",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "6 एप्रिल 2026 रोजी जारी. ती 2023 च्या मार्गदर्शक तत्त्वांनंतर आली."
     },
     "ur": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ڈیجیٹل پرسنل ڈیٹا پروٹیکشن ایکٹ، 2023 (DPDP Act) اور DPDP Rules، 2025",
@@ -3813,13 +3830,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "IT Act، 2000 کی Section 70B کے تحت CERT-In ہدایات",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "درج شدہ سائبر واقعات کی رپورٹ 6 گھنٹے کے اندر CERT-In کو کریں، سسٹم لاگز 180 دن تک بھارت میں رکھیں اور گھڑیاں کسی سرکاری وقت کے ذریعے سے ملائیں۔",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "آپ بھارت میں کمپیوٹر سسٹمز، نیٹ ورکس یا آن لائن سروسز چلاتے ہیں، بشمول سروس فراہم کنندگان، ڈیٹا سینٹرز اور کمپنیاں۔",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "IT گورننس، رسک، کنٹرولز اور اشورنس کے طریقوں پر RBI Master Direction",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "بینکوں اور RBI کے زیرِ نگرانی دوسرے اداروں کے لیے IT اور سائبر رسک کے اصول، بشمول 6 گھنٹے کے اندر RBI کو سائبر واقعات کی رپورٹ۔",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "آپ ایک بینک، NBFC یا Reserve Bank of India کے زیرِ نگرانی کوئی اور ادارہ ہیں۔",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI سائبر سیکیورٹی اور سائبر ریزیلینس فریم ورک (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "بروکرز، ڈپازٹریز اور فنڈ ہاؤسز جیسے SEBI کے زیرِ نگرانی اداروں کے لیے سائبر سیکیورٹی اور ریزیلینس کے اصول۔",
       "You are regulated by SEBI.": "آپ SEBI کے زیرِ نگرانی ہیں۔",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI انفارمیشن اور سائبر سیکیورٹی رہنما اصول، 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "بیمہ کمپنیوں اور بیمہ ثالثوں کے لیے معلومات اور سائبر سیکیورٹی کے اصول۔",
       "You are an insurer or intermediary regulated by IRDAI.": "آپ IRDAI کے زیرِ نگرانی بیمہ کمپنی یا ثالث ہیں۔",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "ٹیلی کمیونیکیشن ایکٹ، 2023 اور Telecom Cyber Security Rules، 2024",
@@ -4167,7 +4182,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "اپنی رپورٹنگ کی گھڑیاں جانیں: بھارت CERT-In 6 گھنٹے؛ RBI، SEBI اور DoT 6 گھنٹے۔",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "اپنی رپورٹنگ کی گھڑیاں جانیں: NIS2 24 اور 72 گھنٹے؛ GDPR 72 گھنٹے؛ EU Cyber Resilience Act استعمال ہونے والی خامیوں کے لیے 24 گھنٹے۔",
       "Know your reporting clocks: US SEC 4 business days.": "اپنی رپورٹنگ کی گھڑیاں جانیں: US SEC 4 کاروباری دن۔",
-      "Know your reporting clocks: UK GDPR 72 hours.": "اپنی رپورٹنگ کی گھڑیاں جانیں: UK GDPR 72 گھنٹے۔"
+      "Know your reporting clocks: UK GDPR 72 hours.": "اپنی رپورٹنگ کی گھڑیاں جانیں: UK GDPR 72 گھنٹے۔",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI سائبر سیکیورٹی، ٹیکنالوجی: رسک، لچک اور اشورنس فریم ورک ہدایات، 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI انفارمیشن اور سائبر سیکیورٹی رہنما اصول، 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "31 جولائی 2026 سے نافذ، ہر قسم کے بینک اور NBFC کے لیے الگ ورژن کے ساتھ۔ انہوں نے IT گورننس پر RBI کے 2023 کے قواعد کی جگہ لی۔",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "6 اپریل 2026 کو جاری۔ یہ 2023 کے رہنما اصولوں کے بعد آئے۔"
     },
     "te": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "డిజిటల్ వ్యక్తిగత డేటా రక్షణ చట్టం, 2023 (DPDP Act), DPDP Rules, 2025",
@@ -4177,13 +4196,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "IT చట్టం, 2000 సెక్షన్ 70B కింద CERT-In ఆదేశాలు",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "జాబితాలోని సైబర్ ఘటనలను 6 గంటల్లోగా CERT-In కు రిపోర్ట్ చేయండి, సిస్టమ్ లాగ్‌లను భారతదేశంలో 180 రోజుల పాటు ఉంచండి, గడియారాలను అధికారిక సమయ మూలంతో సింక్ చేయండి.",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "సర్వీస్ ప్రొవైడర్లు, డేటా సెంటర్లు, కంపెనీలతో సహా, మీరు భారతదేశంలో కంప్యూటర్ సిస్టమ్‌లు, నెట్‌వర్క్‌లు లేదా ఆన్‌లైన్ సేవలు నడుపుతారు.",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "IT గవర్నెన్స్, రిస్క్, కంట్రోల్స్, అష్యూరెన్స్ పద్ధతులపై RBI మాస్టర్ డైరెక్షన్",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "బ్యాంకులు, ఇతర RBI నియంత్రిత సంస్థల కోసం IT, సైబర్ రిస్క్ నియమాలు, సైబర్ ఘటనలను 6 గంటల్లోగా RBI కి రిపోర్ట్ చేయడంతో సహా.",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "మీరు బ్యాంక్, NBFC లేదా రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా నియంత్రించే మరో సంస్థ.",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI సైబర్‌సెక్యూరిటీ అండ్ సైబర్ రెసిలియన్స్ ఫ్రేమ్‌వర్క్ (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "బ్రోకర్లు, డిపాజిటరీలు, ఫండ్ హౌస్‌ల వంటి SEBI నియంత్రిత సంస్థల కోసం సైబర్‌సెక్యూరిటీ, రెసిలియన్స్ నియమాలు.",
       "You are regulated by SEBI.": "మిమ్మల్ని SEBI నియంత్రిస్తుంది.",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI ఇన్ఫర్మేషన్ అండ్ సైబర్ సెక్యూరిటీ మార్గదర్శకాలు, 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "బీమా సంస్థలు, బీమా మధ్యవర్తుల కోసం సమాచార, సైబర్ భద్రతా నియమాలు.",
       "You are an insurer or intermediary regulated by IRDAI.": "మీరు IRDAI నియంత్రించే బీమా సంస్థ లేదా మధ్యవర్తి.",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "టెలికమ్యూనికేషన్స్ చట్టం, 2023, టెలికాం సైబర్ సెక్యూరిటీ నియమాలు, 2024",
@@ -4531,7 +4548,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: భారతదేశం CERT-In 6 గంటలు; RBI, SEBI, DoT 6 గంటలు.",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: NIS2 24, 72 గంటలు; GDPR 72 గంటలు; ఉపయోగించుకున్న లోపాలకు EU Cyber Resilience Act 24 గంటలు.",
       "Know your reporting clocks: US SEC 4 business days.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: US SEC 4 పని దినాలు.",
-      "Know your reporting clocks: UK GDPR 72 hours.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: UK GDPR 72 గంటలు."
+      "Know your reporting clocks: UK GDPR 72 hours.": "మీ రిపోర్టింగ్ గడువులు తెలుసుకోండి: UK GDPR 72 గంటలు.",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI సైబర్ సెక్యూరిటీ, టెక్నాలజీ: రిస్క్, రెసిలియన్స్ మరియు అష్యూరెన్స్ ఫ్రేమ్‌వర్క్ ఆదేశాలు, 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI ఇన్ఫర్మేషన్ అండ్ సైబర్ సెక్యూరిటీ మార్గదర్శకాలు, 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "31 జూలై 2026 నుండి అమల్లో ఉంది, ప్రతి రకం బ్యాంకుకు, NBFCలకు వేరే వెర్షన్‌తో. ఇవి IT గవర్నెన్స్‌పై RBI 2023 నియమాల స్థానంలో వచ్చాయి.",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "6 ఏప్రిల్ 2026న జారీ అయ్యాయి. ఇవి 2023 మార్గదర్శకాల తర్వాత వచ్చాయి."
     },
     "ta": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "டிஜிட்டல் தனிப்பட்ட தரவுப் பாதுகாப்புச் சட்டம், 2023 (Digital Personal Data Protection Act) மற்றும் DPDP Rules, 2025",
@@ -4541,13 +4562,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "IT Act, 2000-இன் Section 70B-இன் கீழ் CERT-In வழிகாட்டுதல்கள் (Directions)",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "பட்டியலிடப்பட்ட சைபர் சம்பவங்களை 6 மணி நேரத்திற்குள் CERT-In-இடம் புகாரளியுங்கள், கணினிப் பதிவுகளை (logs) இந்தியாவில் 180 நாட்கள் வைத்திருங்கள், கடிகாரங்களை அதிகாரப்பூர்வ நேர மூலத்துடன் ஒத்திசையுங்கள்.",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "சேவை வழங்குநர்கள், தரவு மையங்கள், நிறுவனங்கள் உட்பட, நீங்கள் இந்தியாவில் கணினி அமைப்புகள், நெட்வொர்க்குகள் அல்லது ஆன்லைன் சேவைகளை நடத்துகிறீர்கள்.",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "IT ஆளுகை, இடர், கட்டுப்பாடுகள் மற்றும் உறுதிப்படுத்தல் நடைமுறைகள் பற்றிய RBI Master Direction",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "வங்கிகளுக்கும் RBI ஒழுங்குபடுத்தும் பிற அமைப்புகளுக்குமான IT மற்றும் சைபர் இடர் விதிகள், சைபர் சம்பவங்களை 6 மணி நேரத்திற்குள் RBI-இடம் புகாரளிப்பது உட்பட.",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "நீங்கள் ஒரு வங்கி, NBFC அல்லது இந்திய ரிசர்வ் வங்கியால் ஒழுங்குபடுத்தப்படும் வேறோர் அமைப்பு.",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI சைபர் பாதுகாப்பு மற்றும் சைபர் மீள்திறன் கட்டமைப்பு (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "தரகர்கள், டெபாசிட்டரிகள், நிதி நிறுவனங்கள் போன்ற SEBI ஒழுங்குபடுத்தும் அமைப்புகளுக்கான சைபர் பாதுகாப்பு மற்றும் மீள்திறன் விதிகள்.",
       "You are regulated by SEBI.": "நீங்கள் SEBI-ஆல் ஒழுங்குபடுத்தப்படுகிறீர்கள்.",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI தகவல் மற்றும் சைபர் பாதுகாப்பு வழிகாட்டுதல்கள், 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "காப்பீட்டு நிறுவனங்களுக்கும் காப்பீட்டு இடைத்தரகர்களுக்குமான தகவல் மற்றும் சைபர் பாதுகாப்பு விதிகள்.",
       "You are an insurer or intermediary regulated by IRDAI.": "நீங்கள் IRDAI-ஆல் ஒழுங்குபடுத்தப்படும் காப்பீட்டு நிறுவனம் அல்லது இடைத்தரகர்.",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "தொலைத்தொடர்புச் சட்டம், 2023 (Telecommunications Act) மற்றும் Telecom Cyber Security Rules, 2024",
@@ -4895,7 +4914,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: இந்தியா CERT-In 6 மணி நேரம்; RBI, SEBI, DoT 6 மணி நேரம்.",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: NIS2 24 மற்றும் 72 மணி நேரம்; GDPR 72 மணி நேரம்; பயன்படுத்தப்படும் குறைபாடுகளுக்கு EU Cyber Resilience Act 24 மணி நேரம்.",
       "Know your reporting clocks: US SEC 4 business days.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: US SEC 4 வணிக நாட்கள்.",
-      "Know your reporting clocks: UK GDPR 72 hours.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: UK GDPR 72 மணி நேரம்."
+      "Know your reporting clocks: UK GDPR 72 hours.": "உங்கள் புகாரளிப்புக் கடிகாரங்களைத் தெரிந்துகொள்ளுங்கள்: UK GDPR 72 மணி நேரம்.",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI சைபர் பாதுகாப்பு, தொழில்நுட்பம்: இடர், மீள்திறன் மற்றும் உறுதிக் கட்டமைப்பு வழிகாட்டுதல்கள், 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI தகவல் மற்றும் சைபர் பாதுகாப்பு வழிகாட்டுதல்கள், 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "31 ஜூலை 2026 முதல் நடைமுறையில், ஒவ்வொரு வகை வங்கிக்கும் NBFC-களுக்கும் தனிப் பதிப்புடன். இவை IT ஆளுகை குறித்த RBI-இன் 2023 விதிகளுக்குப் பதிலாக வந்தன.",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "6 ஏப்ரல் 2026 அன்று வெளியிடப்பட்டது. இவை 2023 வழிகாட்டுதல்களுக்குப் பின் வந்தவை."
     },
     "ml": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ഡിജിറ്റൽ വ്യക്തിഗത ഡേറ്റാ സംരക്ഷണ നിയമം, 2023, DPDP Rules, 2025",
@@ -4905,13 +4928,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "IT Act, 2000-ന്റെ വകുപ്പ് 70B പ്രകാരമുള്ള CERT-In നിർദ്ദേശങ്ങൾ",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "പട്ടികപ്പെടുത്തിയ സൈബർ സംഭവങ്ങൾ 6 മണിക്കൂറിനുള്ളിൽ CERT-In-നെ അറിയിക്കുക, സിസ്റ്റം ലോഗുകൾ ഇന്ത്യയിൽ 180 ദിവസം സൂക്ഷിക്കുക, ക്ലോക്കുകൾ ഒരു ഔദ്യോഗിക സമയ ഉറവിടവുമായി സിങ്ക് ചെയ്യുക.",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "സേവനദാതാക്കൾ, ഡേറ്റാ സെന്ററുകൾ, കമ്പനികൾ ഉൾപ്പെടെ, നിങ്ങൾ ഇന്ത്യയിൽ കമ്പ്യൂട്ടർ സിസ്റ്റങ്ങളോ നെറ്റ്‌വർക്കുകളോ ഓൺലൈൻ സേവനങ്ങളോ നടത്തുന്നു.",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "IT ഗവേണൻസ്, റിസ്ക്, കൺട്രോൾസ്, അഷ്വറൻസ് പ്രാക്ടീസുകൾ സംബന്ധിച്ച RBI Master Direction",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "6 മണിക്കൂറിനുള്ളിൽ സൈബർ സംഭവങ്ങൾ RBI-യെ അറിയിക്കുന്നത് ഉൾപ്പെടെ, ബാങ്കുകൾക്കും RBI നിയന്ത്രിക്കുന്ന മറ്റ് സ്ഥാപനങ്ങൾക്കുമുള്ള IT, സൈബർ റിസ്ക് നിയമങ്ങൾ.",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "നിങ്ങൾ ഒരു ബാങ്കോ NBFC-യോ റിസർവ് ബാങ്ക് ഓഫ് ഇന്ത്യ നിയന്ത്രിക്കുന്ന മറ്റൊരു സ്ഥാപനമോ ആണ്.",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI സൈബർ സുരക്ഷാ, സൈബർ പ്രതിരോധ ഫ്രെയിംവർക്ക് (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "ബ്രോക്കർമാർ, ഡിപ്പോസിറ്ററികൾ, ഫണ്ട് ഹൗസുകൾ തുടങ്ങിയ SEBI നിയന്ത്രിക്കുന്ന സ്ഥാപനങ്ങൾക്കുള്ള സൈബർ സുരക്ഷാ, പ്രതിരോധ നിയമങ്ങൾ.",
       "You are regulated by SEBI.": "നിങ്ങളെ SEBI നിയന്ത്രിക്കുന്നു.",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI വിവര, സൈബർ സുരക്ഷാ മാർഗ്ഗനിർദ്ദേശങ്ങൾ, 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "ഇൻഷുറർമാർക്കും ഇൻഷുറൻസ് ഇടനിലക്കാർക്കുമുള്ള വിവര, സൈബർ സുരക്ഷാ നിയമങ്ങൾ.",
       "You are an insurer or intermediary regulated by IRDAI.": "നിങ്ങൾ IRDAI നിയന്ത്രിക്കുന്ന ഒരു ഇൻഷുററോ ഇടനിലക്കാരനോ ആണ്.",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "ടെലികമ്മ്യൂണിക്കേഷൻ നിയമം, 2023, ടെലികോം സൈബർ സുരക്ഷാ ചട്ടങ്ങൾ, 2024",
@@ -5259,7 +5280,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: ഇന്ത്യ CERT-In 6 മണിക്കൂർ; RBI, SEBI, DoT 6 മണിക്കൂർ.",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: NIS2 24, 72 മണിക്കൂർ; GDPR 72 മണിക്കൂർ; EU Cyber Resilience Act ദുരുപയോഗം ചെയ്യപ്പെട്ട പഴുതുകൾക്ക് 24 മണിക്കൂർ.",
       "Know your reporting clocks: US SEC 4 business days.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: US SEC 4 പ്രവൃത്തി ദിവസം.",
-      "Know your reporting clocks: UK GDPR 72 hours.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: UK GDPR 72 മണിക്കൂർ."
+      "Know your reporting clocks: UK GDPR 72 hours.": "നിങ്ങളുടെ റിപ്പോർട്ടിംഗ് സമയപരിധികൾ അറിയുക: UK GDPR 72 മണിക്കൂർ.",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI സൈബർ സുരക്ഷ, സാങ്കേതികവിദ്യ: റിസ്ക്, റെസിലിയൻസ്, അഷ്വറൻസ് ചട്ടക്കൂട് നിർദ്ദേശങ്ങൾ, 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI വിവര, സൈബർ സുരക്ഷാ മാർഗ്ഗനിർദ്ദേശങ്ങൾ, 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "2026 ജൂലൈ 31 മുതൽ പ്രാബല്യത്തിൽ, ഓരോ തരം ബാങ്കിനും NBFC-കൾക്കും പ്രത്യേക പതിപ്പോടെ. IT ഗവേണൻസിനെക്കുറിച്ചുള്ള RBI-യുടെ 2023-ലെ ചട്ടങ്ങൾക്ക് പകരമാണിവ.",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "2026 ഏപ്രിൽ 6-ന് പുറപ്പെടുവിച്ചു. 2023-ലെ മാർഗ്ഗനിർദ്ദേശങ്ങൾക്ക് ശേഷം വന്നവയാണിവ."
     },
     "kn": {
       "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025": "ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯ್ದೆ, 2023 ಮತ್ತು DPDP ನಿಯಮಗಳು, 2025",
@@ -5269,13 +5294,11 @@
       "CERT-In Directions under Section 70B of the IT Act, 2000": "IT ಕಾಯ್ದೆ, 2000 ರ ಸೆಕ್ಷನ್ 70B ಅಡಿಯಲ್ಲಿ CERT-In ನಿರ್ದೇಶನಗಳು",
       "Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days in India and sync clocks to an official time source.": "ಪಟ್ಟಿ ಮಾಡಿದ ಸೈಬರ್ ಘಟನೆಗಳನ್ನು 6 ಗಂಟೆಗಳ ಒಳಗೆ CERT-In ಗೆ ವರದಿ ಮಾಡಿ, ಸಿಸ್ಟಮ್ ಲಾಗ್‌ಗಳನ್ನು ಭಾರತದಲ್ಲಿ 180 ದಿನಗಳ ಕಾಲ ಇಟ್ಟುಕೊಳ್ಳಿ ಮತ್ತು ಗಡಿಯಾರಗಳನ್ನು ಅಧಿಕೃತ ಸಮಯ ಮೂಲದೊಂದಿಗೆ ಹೊಂದಿಸಿ.",
       "You run computer systems, networks or online services in India, including service providers, data centres and companies.": "ಸೇವಾ ಪೂರೈಕೆದಾರರು, ಡೇಟಾ ಕೇಂದ್ರಗಳು ಮತ್ತು ಕಂಪನಿಗಳು ಸೇರಿದಂತೆ, ನೀವು ಭಾರತದಲ್ಲಿ ಕಂಪ್ಯೂಟರ್ ವ್ಯವಸ್ಥೆಗಳು, ನೆಟ್‌ವರ್ಕ್‌ಗಳು ಅಥವಾ ಆನ್‌ಲೈನ್ ಸೇವೆಗಳನ್ನು ನಡೆಸುತ್ತೀರಿ.",
-      "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices": "IT ಆಡಳಿತ, ಅಪಾಯ, ನಿಯಂತ್ರಣಗಳು ಮತ್ತು ಖಾತರಿ ಪದ್ಧತಿಗಳ ಕುರಿತು RBI ಮಾಸ್ಟರ್ ನಿರ್ದೇಶನ",
       "IT and cyber risk rules for banks and other RBI-regulated entities, including reporting cyber incidents to RBI within 6 hours.": "ಬ್ಯಾಂಕ್‌ಗಳು ಮತ್ತು RBI ನಿಯಂತ್ರಿತ ಇತರ ಸಂಸ್ಥೆಗಳಿಗೆ IT ಮತ್ತು ಸೈಬರ್ ಅಪಾಯ ನಿಯಮಗಳು, ಸೈಬರ್ ಘಟನೆಗಳನ್ನು 6 ಗಂಟೆಗಳ ಒಳಗೆ RBI ಗೆ ವರದಿ ಮಾಡುವುದೂ ಸೇರಿದಂತೆ.",
       "You are a bank, NBFC or another entity regulated by the Reserve Bank of India.": "ನೀವು ಬ್ಯಾಂಕ್, NBFC ಅಥವಾ ಭಾರತೀಯ ರಿಸರ್ವ್ ಬ್ಯಾಂಕ್ ನಿಯಂತ್ರಿಸುವ ಇನ್ನೊಂದು ಸಂಸ್ಥೆ.",
       "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)": "SEBI ಸೈಬರ್ ಸುರಕ್ಷತೆ ಮತ್ತು ಸೈಬರ್ ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ಚೌಕಟ್ಟು (CSCRF)",
       "Cybersecurity and resilience rules for SEBI-regulated entities such as brokers, depositories and fund houses.": "ಬ್ರೋಕರ್‌ಗಳು, ಡಿಪಾಸಿಟರಿಗಳು ಮತ್ತು ಫಂಡ್ ಹೌಸ್‌ಗಳಂತಹ SEBI ನಿಯಂತ್ರಿತ ಸಂಸ್ಥೆಗಳಿಗೆ ಸೈಬರ್ ಸುರಕ್ಷತೆ ಮತ್ತು ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ನಿಯಮಗಳು.",
       "You are regulated by SEBI.": "ನಿಮ್ಮನ್ನು SEBI ನಿಯಂತ್ರಿಸುತ್ತದೆ.",
-      "IRDAI Information and Cyber Security Guidelines, 2023": "IRDAI ಮಾಹಿತಿ ಮತ್ತು ಸೈಬರ್ ಸುರಕ್ಷತಾ ಮಾರ್ಗಸೂಚಿಗಳು, 2023",
       "Information and cyber security rules for insurers and insurance intermediaries.": "ವಿಮಾದಾರರು ಮತ್ತು ವಿಮಾ ಮಧ್ಯವರ್ತಿಗಳಿಗೆ ಮಾಹಿತಿ ಮತ್ತು ಸೈಬರ್ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು.",
       "You are an insurer or intermediary regulated by IRDAI.": "ನೀವು IRDAI ನಿಯಂತ್ರಿಸುವ ವಿಮಾದಾರರು ಅಥವಾ ಮಧ್ಯವರ್ತಿ.",
       "Telecommunications Act, 2023 and Telecom Cyber Security Rules, 2024": "ದೂರಸಂಪರ್ಕ ಕಾಯ್ದೆ, 2023 ಮತ್ತು ದೂರಸಂಪರ್ಕ ಸೈಬರ್ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು, 2024",
@@ -5623,7 +5646,11 @@
       "Know your reporting clocks: India CERT-In 6 hours; RBI, SEBI and DoT 6 hours.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: ಭಾರತ CERT-In 6 ಗಂಟೆಗಳು; RBI, SEBI ಮತ್ತು DoT 6 ಗಂಟೆಗಳು.",
       "Know your reporting clocks: NIS2 24 and 72 hours; GDPR 72 hours; EU Cyber Resilience Act 24 hours for exploited flaws.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: NIS2 24 ಮತ್ತು 72 ಗಂಟೆಗಳು; GDPR 72 ಗಂಟೆಗಳು; EU Cyber Resilience Act ದುರ್ಬಳಕೆಯಾದ ದೋಷಗಳಿಗೆ 24 ಗಂಟೆಗಳು.",
       "Know your reporting clocks: US SEC 4 business days.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: US SEC 4 ವ್ಯವಹಾರ ದಿನಗಳು.",
-      "Know your reporting clocks: UK GDPR 72 hours.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: UK GDPR 72 ಗಂಟೆಗಳು."
+      "Know your reporting clocks: UK GDPR 72 hours.": "ನಿಮ್ಮ ವರದಿ ಗಡುವುಗಳನ್ನು ತಿಳಿಯಿರಿ: UK GDPR 72 ಗಂಟೆಗಳು.",
+      "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026": "RBI ಸೈಬರ್ ಭದ್ರತೆ, ತಂತ್ರಜ್ಞಾನ: ಅಪಾಯ, ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ಮತ್ತು ಭರವಸೆ ಚೌಕಟ್ಟು ನಿರ್ದೇಶನಗಳು, 2026",
+      "IRDAI Information and Cyber Security Guidelines, 2026": "IRDAI ಮಾಹಿತಿ ಮತ್ತು ಸೈಬರ್ ಸುರಕ್ಷತಾ ಮಾರ್ಗಸೂಚಿಗಳು, 2026",
+      "In force since 31 July 2026, with a separate version for each type of bank and for NBFCs. They replaced RBI's 2023 rules on IT governance.": "31 ಜುಲೈ 2026 ರಿಂದ ಜಾರಿಯಲ್ಲಿದೆ, ಪ್ರತಿ ಬಗೆಯ ಬ್ಯಾಂಕ್‌ಗೆ ಮತ್ತು NBFC ಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ಆವೃತ್ತಿಯೊಂದಿಗೆ. ಇವು IT ಆಡಳಿತ ಕುರಿತ RBI ಯ 2023 ರ ನಿಯಮಗಳ ಸ್ಥಾನದಲ್ಲಿ ಬಂದಿವೆ.",
+      "Issued on 6 April 2026. They follow the 2023 guidelines.": "6 ಏಪ್ರಿಲ್ 2026 ರಂದು ಹೊರಡಿಸಲಾಗಿದೆ. ಇವು 2023 ರ ಮಾರ್ಗಸೂಚಿಗಳ ನಂತರ ಬಂದಿವೆ."
     }
   },
   "checklist_regions": {

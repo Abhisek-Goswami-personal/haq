@@ -255,7 +255,7 @@ function home() {
   view.innerHTML = `<section class="nx-hero">
       <img class="hero-logo" src="logo.svg" alt="Haq logo" width="104" height="104">
       <h1><span data-i18n="hero.title1">Know your rights.</span> <em data-i18n="hero.title2">Keep your data.</em></h1>
-      <p class="lede" data-i18n="hero.sub">A free helper for people in India. Tell Haq what happened, and see the laws that may apply and where to go. Legal information, not legal advice.</p>
+      <p class="lede" data-i18n="hero.sub">A free helper. Tell Haq what happened, and see the laws that may apply and where to go. Legal information, not legal advice.</p>
       <p class="hero-chips"><span>Free</span><span>No sign-up</span><span>12 languages</span><span>Works offline</span></p>
       <p class="hero-hook">Someone harassed you online? Cheated by a scam? Start with what happened.</p>
     </section>
@@ -265,7 +265,8 @@ function home() {
       <div class="fact-foot"><span class="fact-law"></span><a class="fact-src" target="_blank" rel="noopener noreferrer" data-i18n="fact.source">Read the law</a><button type="button" class="btn small" id="fact-next" data-i18n="fact.next">Show another</button></div>
       <p class="muted small" data-i18n="fact.note">A new fact twice a day. Legal information, not legal advice.</p></section>
     <section class="about"><h2 class="sec-h">About Haq</h2>
-      <p>Haq is a free helper for people in India. Tell it what happened or what you need, and it shows what the law says and where to go: harassment, scams, government schemes, and privacy rules for your business. Nothing you type is sent to Haq. Every rule links to an official source.</p>
+      <p>Haq is a free helper. Tell it what happened or what you need, and it shows what the law says and where to go: harassment, scams, government schemes, and privacy rules for your business. Nothing you type is sent to Haq. Every rule links to an official source.</p>
+      <p>Intelligent SOS, Intelligent Search, Know your data and Community work in any country. Report a scam covers 28 countries. The compliance map and the data breach clock cover India, the EU, the UK and the US. The privacy notice check covers the GDPR and India's DPDP Act. Report abuse or harassment and government schemes are for India.</p>
       <p>Haq gives legal information, not legal advice. Made by Abhisek Goswami.</p>
       <div class="about-act"><a class="btn" href="#/how">How Haq works</a><a class="btn ghost" href="#/faq">FAQ</a></div></section>`;
   finish("home", "Home");

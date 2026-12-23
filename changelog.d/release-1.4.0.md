@@ -1,0 +1,2 @@
+- **What works where.** Home and About no longer say "for people in India": About and the FAQ now say which parts work in any country, which cover 28 countries, which cover India, the EU, the UK and the US, and which are for India only.
+- **Four new questions in the FAQ, in all 12 languages:** what to do first after losing money to a scam, someone in danger right now, what works in my country, and whether someone can see that you used Haq.
