@@ -5,7 +5,8 @@ import { keepDraft } from "./draft.js";
 import { loadPack } from "./common.js";
 import { reviewLabel } from "./engine.js";
 import { t, addDictionary } from "./i18n.js";
-import { readPerson } from "./describe.js";
+import { readPerson, answersFor } from "./describe.js";
+import { schemeFor, loadMeaning } from "./search-intent.js";
 import { describePanel, tx } from "./describe-ui.js";
 
 const $ = (id) => document.getElementById(id);
@@ -15,6 +16,9 @@ const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopene
 let pack;
 // Text in the chosen language: the pack's own translations first, then the app's.
 const tr = (s) => (s ? t(s, pack?.i18n) : s);
+
+// The words first; when they say nothing Haq knows, what the sentence means.
+const understand = (text) => { const f = readPerson(text); return Object.keys(f).length ? f : answersFor(schemeFor(text)); };
 
 async function init() {
   try {
@@ -33,7 +37,7 @@ async function init() {
     hint: "Optional. For example: “I'm a 45-year-old farmer with a bank account.” Haq fills in the answers below for you to check.",
     empty: "Nothing recognised yet. Try your age, your work or “bank account”.",
     button: "Use these answers", done: "Answers filled in. Check them below.",
-    read: readPerson,
+    read: understand,
     render: (f) => {
       const chips = [];
       for (const fd of pack.profile) {
@@ -57,13 +61,13 @@ async function init() {
   // Links such as benefits.html#example=farmer open a sample person (used by the home page demo).
   // Portals can also fill in the answers: benefits.html#age=45&work=farmer&bank=yes, or #describe=<a sentence>.
   // Every value is checked against the questions in the pack; anything else is ignored.
-  const fromLink = () => {
+  const fromLink = async () => {
     const h = new URLSearchParams(location.hash.slice(1));
     const id = h.get("example");
     if (id && (pack.examples || []).some((e) => e.id === id)) { $("example").value = id; loadExample(id); return; }
     const got = {};
     const said = (h.get("describe") || "").slice(0, 300);
-    if (said) Object.assign(got, readPerson(said));
+    if (said) { if (!Object.keys(readPerson(said)).length) await loadMeaning(); Object.assign(got, understand(said)); }
     for (const f of pack.profile) {
       const v = (h.get(f.id) || "").trim().toLowerCase();
       if (!v) continue;

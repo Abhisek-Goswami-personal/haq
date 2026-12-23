@@ -128,5 +128,20 @@ for (const tz of ["Europe/Berlin", "America/New_York", "UTC"]) {
   await far.close();
 }
 assert.deepEqual(errors, []);
+// Whole sentences, with no word from Haq's lists in them: search, and the boxes where people describe themselves or their business.
+await page.evaluate(async () => { await (await import("./search-intent.js")).loadMeaning(); });
+for (const [q, want] of [["we repair scooters all day", "Map my compliance: Automotive"], ["our workers stitch shirts", "Map my compliance: Manufacturing"], ["i run a hospital", "Map my compliance: Healthcare"], ["heavy rain ruined our paddy field", "PM-KISAN"], ["my daughter got into college but we cannot pay", "National Scholarship Portal"]]) { assert.ok((await results(q)).includes(want), `${q} lists ${want}`); n++; }
+for (const [path, box, out, say] of [
+  ["compliance.html#map", "#m-describe textarea", "#m-describe .describe-out", [["our workers stitch shirts all day", /Manufacturing/], ["Fintech app in India", /Banking and finance/], ["hello there", /Nothing recognised/]]],
+  ["benefits.html", "#describe-me textarea", "#describe-me .describe-out", [["heavy rain ruined our paddy field", /Farmer/], ["my wife is pregnant, I am 30", /Age: 30/], ["hello there", /Nothing recognised/]]],
+  ["compliance.html#map", "#law-q", "#law-list", [["we treat patients at home", /HIPAA/], ["gdpr", /GDPR/i]]],
+]) {
+  await page.goto("about:blank"); await page.goto(`http://127.0.0.1:${server.address().port}/${path}`); await page.waitForTimeout(900);
+  for (const [text, want] of say) {
+    await page.evaluate(([box, text]) => { const b = document.querySelector(box); b.dispatchEvent(new Event("focus")); b.value = text; b.dispatchEvent(new Event("input", { bubbles: true })); }, [box, text]);
+    await page.waitForTimeout(900);
+    assert.match(await page.evaluate((o) => document.querySelector(o).textContent, out), want, `${path} ${text}`); n++;
+  }
+}
 await browser.close(); server.close();
 console.log(`search: ${n + 1} checks passed`);

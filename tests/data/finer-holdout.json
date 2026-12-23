@@ -1,0 +1,1368 @@
+{
+ "industry": [
+  {
+   "want": [
+    "automotive"
+   ],
+   "p": {
+    "en": "I repair cars and bikes in my garage",
+    "hinglish": "apne garage me gaadi aur bike repair karta hu",
+    "hi": "अपने गैराज में कार और बाइक ठीक करता हूँ",
+    "bn": "আমি নিজের গ্যারেজে গাড়ি আর বাইক সারাই",
+    "mr": "मी माझ्या गॅरेजमध्ये गाड्या आणि बाईक दुरुस्त करतो",
+    "ta": "என் கேரேஜில் கார், பைக் பழுது பார்க்கிறேன்",
+    "te": "నా గ్యారేజీలో కార్లు, బైకులు రిపేర్ చేస్తాను",
+    "kn": "ನನ್ನ ಗ್ಯಾರೇಜಿನಲ್ಲಿ ಕಾರು, ಬೈಕ್ ರಿಪೇರಿ ಮಾಡುತ್ತೇನೆ",
+    "ml": "ഞാൻ എന്റെ ഗ്യാരേജിൽ കാറും ബൈക്കും നന്നാക്കുന്നു",
+    "ur": "اپنے گیراج میں گاڑیاں اور بائیک ٹھیک کرتا ہوں",
+    "es": "Arreglo coches y motos en mi taller",
+    "fr": "Je répare voitures et motos dans mon garage",
+    "de": "Ich repariere Autos und Motorräder in meiner Werkstatt"
+   }
+  },
+  {
+   "want": [
+    "automotive"
+   ],
+   "p": {
+    "en": "we have a showroom selling new cars",
+    "hinglish": "hamara nayi gadiyo ka showroom hai",
+    "hi": "हमारा नई गाड़ियों का शोरूम है",
+    "bn": "আমাদের নতুন গাড়ির শোরুম আছে",
+    "mr": "आमचं नवीन गाड्यांचं शोरूम आहे",
+    "ta": "எங்களிடம் புதிய கார் விற்கும் ஷோரூம் உள்ளது",
+    "te": "మాకు కొత్త కార్లు అమ్మే షోరూమ్ ఉంది",
+    "kn": "ನಮ್ಮದು ಹೊಸ ಕಾರು ಮಾರುವ ಶೋರೂಂ ಇದೆ",
+    "ml": "ഞങ്ങൾക്ക് പുതിയ കാറുകൾ വിൽക്കുന്ന ഷോറൂമുണ്ട്",
+    "ur": "ہمارا نئی گاڑیوں کا شوروم ہے",
+    "es": "Tenemos un concesionario de coches nuevos",
+    "fr": "Nous avons une concession de voitures neuves",
+    "de": "Wir haben ein Autohaus für Neuwagen"
+   }
+  },
+  {
+   "want": [
+    "automotive",
+    "manufacturing"
+   ],
+   "p": {
+    "en": "our factory makes brake parts for scooters",
+    "hinglish": "hamari factory scooter ke brake parts banati hai",
+    "hi": "हमारी फैक्ट्री स्कूटर के ब्रेक पार्ट्स बनाती है",
+    "bn": "আমাদের কারখানায় স্কুটারের ব্রেকের যন্ত্রাংশ তৈরি হয়",
+    "mr": "आमच्या कारखान्यात स्कूटरचे ब्रेक पार्ट्स बनतात",
+    "ta": "எங்கள் தொழிற்சாலை ஸ்கூட்டர் பிரேக் பாகங்கள் தயாரிக்கிறது",
+    "te": "మా ఫ్యాక్టరీలో స్కూటర్ బ్రేక్ భాగాలు తయారు చేస్తాం",
+    "kn": "ನಮ್ಮ ಕಾರ್ಖಾನೆಯಲ್ಲಿ ಸ್ಕೂಟರ್ ಬ್ರೇಕ್ ಭಾಗಗಳನ್ನು ತಯಾರಿಸುತ್ತೇವೆ",
+    "ml": "ഞങ്ങളുടെ ഫാക്ടറി സ്കൂട്ടറിന്റെ ബ്രേക്ക് പാർട്സ് ഉണ്ടാക്കുന്നു",
+    "ur": "ہماری فیکٹری اسکوٹر کے بریک پارٹس بناتی ہے",
+    "es": "Nuestra fábrica hace piezas de freno para scooters",
+    "fr": "Notre usine fabrique des pièces de frein pour scooters",
+    "de": "Unsere Fabrik stellt Bremsteile für Motorroller her"
+   }
+  },
+  {
+   "want": [
+    "healthcare"
+   ],
+   "p": {
+    "en": "I run a small clinic with two doctors",
+    "hinglish": "mera chota sa clinic hai, do docter baithte hai",
+    "hi": "मेरा छोटा सा क्लिनिक है, दो डॉक्टर बैठते हैं",
+    "bn": "আমার একটা ছোট ক্লিনিক আছে, দুজন ডাক্তার বসেন",
+    "mr": "माझं छोटं क्लिनिक आहे, दोन डॉक्टर बसतात",
+    "ta": "இரண்டு டாக்டர்களுடன் சிறிய கிளினிக் நடத்துகிறேன்",
+    "te": "ఇద్దరు డాక్టర్లతో చిన్న క్లినిక్ నడుపుతున్నాను",
+    "kn": "ಇಬ್ಬರು ಡಾಕ್ಟರ್ ಇರುವ ಚಿಕ್ಕ ಕ್ಲಿನಿಕ್ ನಡೆಸುತ್ತೇನೆ",
+    "ml": "രണ്ട് ഡോക്ടർമാരുള്ള ചെറിയ ക്ലിനിക്ക് നടത്തുന്നു",
+    "ur": "میرا چھوٹا سا کلینک ہے، دو ڈاکٹر بیٹھتے ہیں",
+    "es": "Tengo una clínica pequeña con dos médicos",
+    "fr": "Je gère un petit cabinet avec deux médecins",
+    "de": "Ich betreibe eine kleine Praxis mit zwei Ärzten"
+   }
+  },
+  {
+   "want": [
+    "healthcare"
+   ],
+   "p": {
+    "en": "I am a nurse doing night shifts",
+    "hinglish": "main nurse hu, night shift karti hu",
+    "hi": "मैं नर्स हूँ, रात की शिफ्ट करती हूँ",
+    "bn": "আমি নার্স, রাতের শিফটে কাজ করি",
+    "mr": "मी नर्स आहे, रात्रपाळी करते",
+    "ta": "நான் நர்ஸ், இரவு ஷிஃப்ட் வேலை செய்கிறேன்",
+    "te": "నేను నర్సుని, నైట్ షిఫ్ట్ చేస్తాను",
+    "kn": "ನಾನು ನರ್ಸ್, ರಾತ್ರಿ ಪಾಳಿ ಮಾಡುತ್ತೇನೆ",
+    "ml": "ഞാൻ നഴ്സാണ്, രാത്രി ഷിഫ്റ്റിൽ ജോലി ചെയ്യുന്നു",
+    "ur": "میں نرس ہوں، رات کی شفٹ کرتی ہوں",
+    "es": "Soy enfermera y hago turnos de noche",
+    "fr": "Je suis infirmière et je travaille de nuit",
+    "de": "Ich bin Krankenschwester und arbeite im Nachtdienst"
+   }
+  },
+  {
+   "want": [
+    "healthcare"
+   ],
+   "p": {
+    "en": "we collect blood samples and send test reports",
+    "hinglish": "hum blood sample lete hai aur report bhejte hai",
+    "hi": "हम खून के सैंपल लेकर जाँच रिपोर्ट भेजते हैं",
+    "bn": "আমরা রক্তের নমুনা নিয়ে টেস্ট রিপোর্ট পাঠাই",
+    "mr": "आम्ही रक्ताचे नमुने घेऊन तपासणी रिपोर्ट पाठवतो",
+    "ta": "இரத்த மாதிரி எடுத்து டெஸ்ட் ரிப்போர்ட் அனுப்புகிறோம்",
+    "te": "రక్త నమూనాలు తీసుకుని టెస్ట్ రిపోర్టులు పంపుతాం",
+    "kn": "ರಕ್ತದ ಮಾದರಿ ತೆಗೆದುಕೊಂಡು ಟೆಸ್ಟ್ ರಿಪೋರ್ಟ್ ಕಳಿಸುತ್ತೇವೆ",
+    "ml": "ഞങ്ങൾ രക്തസാമ്പിൾ എടുത്ത് ടെസ്റ്റ് റിപ്പോർട്ട് അയയ്ക്കുന്നു",
+    "ur": "خون کے نمونے لے کر ٹیسٹ رپورٹ بھیجتے ہیں",
+    "es": "Tomamos muestras de sangre y enviamos los resultados",
+    "fr": "Nous prélevons du sang et envoyons les résultats",
+    "de": "Wir nehmen Blutproben und verschicken die Befunde"
+   }
+  },
+  {
+   "want": [
+    "finance"
+   ],
+   "p": {
+    "en": "we give small loans to shopkeepers",
+    "hinglish": "hum dukandaro ko chote loan dete hai",
+    "hi": "हम दुकानदारों को छोटे लोन देते हैं",
+    "bn": "আমরা দোকানদারদের ছোট ঋণ দিই",
+    "mr": "आम्ही दुकानदारांना छोटी कर्जे देतो",
+    "ta": "கடைக்காரர்களுக்கு சிறு கடன் கொடுக்கிறோம்",
+    "te": "మేము దుకాణదారులకు చిన్న అప్పులు ఇస్తాం",
+    "kn": "ನಾವು ಅಂಗಡಿಯವರಿಗೆ ಸಣ್ಣ ಸಾಲ ಕೊಡುತ್ತೇವೆ",
+    "ml": "ഞങ്ങൾ കടക്കാർക്ക് ചെറിയ വായ്പ കൊടുക്കുന്നു",
+    "ur": "ہم دکانداروں کو چھوٹے قرضے دیتے ہیں",
+    "es": "Damos préstamos pequeños a tenderos",
+    "fr": "Nous accordons de petits prêts aux commerçants",
+    "de": "Wir geben kleine Kredite an Ladenbesitzer"
+   }
+  },
+  {
+   "want": [
+    "finance"
+   ],
+   "p": {
+    "en": "I open savings accounts at a branch counter",
+    "hinglish": "main branch me logo ke saving account kholta hu",
+    "hi": "मैं ब्रांच में लोगों के बचत खाते खोलता हूँ",
+    "bn": "আমি ব্রাঞ্চে লোকের সেভিংস অ্যাকাউন্ট খুলি",
+    "mr": "मी शाखेत लोकांची बचत खाती उघडतो",
+    "ta": "கிளையில் மக்களுக்கு சேமிப்புக் கணக்கு திறந்து கொடுக்கிறேன்",
+    "te": "నేను బ్రాంచ్‌లో సేవింగ్స్ ఖాతాలు తెరుస్తాను",
+    "kn": "ನಾನು ಶಾಖೆಯಲ್ಲಿ ಜನರ ಉಳಿತಾಯ ಖಾತೆ ತೆರೆಯುತ್ತೇನೆ",
+    "ml": "ഞാൻ ബ്രാഞ്ചിൽ സേവിംഗ്സ് അക്കൗണ്ട് തുറന്നുകൊടുക്കുന്നു",
+    "ur": "میں برانچ میں لوگوں کے بچت کھاتے کھولتا ہوں",
+    "es": "Abro cuentas de ahorro en una sucursal",
+    "fr": "J'ouvre des comptes d'épargne au guichet d'une agence",
+    "de": "Ich eröffne Sparkonten am Schalter einer Filiale"
+   }
+  },
+  {
+   "want": [
+    "finance",
+    "tech"
+   ],
+   "p": {
+    "en": "our app lets people send money by phone",
+    "hinglish": "hamare app se log phone se paise bhejte hai",
+    "hi": "हमारे ऐप से लोग फोन से पैसे भेजते हैं",
+    "bn": "আমাদের অ্যাপে লোকে ফোন থেকে টাকা পাঠায়",
+    "mr": "आमच्या ॲपने लोक फोनवरून पैसे पाठवतात",
+    "ta": "எங்கள் ஆப் மூலம் போனில் பணம் அனுப்பலாம்",
+    "te": "మా యాప్‌తో ఫోన్ నుంచి డబ్బు పంపవచ్చు",
+    "kn": "ನಮ್ಮ ಆ್ಯಪ್‌ನಿಂದ ಫೋನ್ ಮೂಲಕ ಹಣ ಕಳಿಸಬಹುದು",
+    "ml": "ഞങ്ങളുടെ ആപ്പിലൂടെ ഫോണിൽ നിന്ന് പണം അയയ്ക്കാം",
+    "ur": "ہماری ایپ سے لوگ فون سے پیسے بھیجتے ہیں",
+    "es": "Con nuestra app se envía dinero por el móvil",
+    "fr": "Notre appli permet d'envoyer de l'argent par téléphone",
+    "de": "Mit unserer App kann man per Handy Geld senden"
+   }
+  },
+  {
+   "want": [
+    "insurance"
+   ],
+   "p": {
+    "en": "I sell policies that pay families after a death",
+    "hinglish": "policy bechta hu, maut ke baad parivar ko paisa",
+    "hi": "मैं पॉलिसी बेचता हूँ, मौत पर परिवार को पैसा",
+    "bn": "আমি পলিসি বেচি, মৃত্যুর পর পরিবার টাকা পায়",
+    "mr": "मी पॉलिसी विकतो, मृत्यूनंतर कुटुंबाला पैसे मिळतात",
+    "ta": "இறந்த பின் குடும்பத்துக்குப் பணம் தரும் பாலிசி விற்கிறேன்",
+    "te": "చనిపోయాక కుటుంబానికి డబ్బిచ్చే పాలసీలు అమ్ముతాను",
+    "kn": "ಸತ್ತ ಮೇಲೆ ಕುಟುಂಬಕ್ಕೆ ಹಣ ಕೊಡುವ ಪಾಲಿಸಿ ಮಾರುತ್ತೇನೆ",
+    "ml": "മരണശേഷം കുടുംബത്തിന് പണം കിട്ടുന്ന പോളിസി വിൽക്കുന്നു",
+    "ur": "پالیسی بیچتا ہوں، موت پر خاندان کو پیسے",
+    "es": "Vendo pólizas que pagan a la familia al morir",
+    "fr": "Je vends des contrats versant un capital au décès",
+    "de": "Ich verkaufe Policen, die Familien im Todesfall Geld zahlen"
+   }
+  },
+  {
+   "want": [
+    "insurance"
+   ],
+   "p": {
+    "en": "we check damage claims after car accidents",
+    "hinglish": "accident ke baad gaadi ke claim check karte hai",
+    "hi": "हम एक्सीडेंट के बाद गाड़ी के क्लेम जाँचते हैं",
+    "bn": "দুর্ঘটনার পর আমরা গাড়ির ক্ষতির ক্লেম যাচাই করি",
+    "mr": "अपघातानंतर आम्ही गाडीच्या नुकसानीचे क्लेम तपासतो",
+    "ta": "விபத்துக்குப் பின் கார் சேத க்ளெய்ம்களை சரிபார்க்கிறோம்",
+    "te": "ప్రమాదాల తర్వాత కారు నష్టం క్లెయిమ్‌లు పరిశీలిస్తాం",
+    "kn": "ಅಪಘಾತದ ನಂತರ ಕಾರು ಹಾನಿಯ ಕ್ಲೇಮ್ ಪರಿಶೀಲಿಸುತ್ತೇವೆ",
+    "ml": "അപകടശേഷം കാറിന്റെ നാശനഷ്ട ക്ലെയിം ഞങ്ങൾ പരിശോധിക്കുന്നു",
+    "ur": "ہم حادثے کے بعد گاڑی کے کلیم جانچتے ہیں",
+    "es": "Revisamos reclamaciones de daños tras accidentes de coche",
+    "fr": "Nous vérifions les sinistres après les accidents de voiture",
+    "de": "Wir prüfen Schadensmeldungen nach Autounfällen"
+   }
+  },
+  {
+   "want": [
+    "insurance"
+   ],
+   "p": {
+    "en": "I calculate premiums based on age and illness",
+    "hinglish": "main umar aur bimari dekhkar premium nikalta hu",
+    "hi": "मैं उम्र और बीमारी देखकर प्रीमियम निकालता हूँ",
+    "bn": "আমি বয়স আর অসুখ দেখে প্রিমিয়াম হিসাব করি",
+    "mr": "मी वय आणि आजार पाहून प्रीमियम काढतो",
+    "ta": "வயது, நோய் பார்த்து பிரீமியம் கணக்கிடுகிறேன்",
+    "te": "వయసు, జబ్బులు చూసి ప్రీమియం లెక్కిస్తాను",
+    "kn": "ವಯಸ್ಸು, ಕಾಯಿಲೆ ನೋಡಿ ಪ್ರೀಮಿಯಂ ಲೆಕ್ಕ ಹಾಕುತ್ತೇನೆ",
+    "ml": "പ്രായവും രോഗവും നോക്കി പ്രീമിയം കണക്കാക്കുന്നു",
+    "ur": "میں عمر اور بیماری دیکھ کر پریمیم نکالتا ہوں",
+    "es": "Calculo primas según la edad y las enfermedades",
+    "fr": "Je calcule les primes selon l'âge et la maladie",
+    "de": "Ich berechne Prämien nach Alter und Krankheiten"
+   }
+  },
+  {
+   "want": [
+    "tech"
+   ],
+   "p": {
+    "en": "we make mobile apps for clients",
+    "hinglish": "hum clients ke liye mobile app banate hai",
+    "hi": "हम क्लाइंट के लिए मोबाइल ऐप बनाते हैं",
+    "bn": "আমরা ক্লায়েন্টদের জন্য মোবাইল অ্যাপ বানাই",
+    "mr": "आम्ही क्लायंटसाठी मोबाईल ॲप बनवतो",
+    "ta": "வாடிக்கையாளர்களுக்கு மொபைல் ஆப் உருவாக்குகிறோம்",
+    "te": "మేము క్లయింట్ల కోసం మొబైల్ యాప్‌లు తయారు చేస్తాం",
+    "kn": "ನಾವು ಗ್ರಾಹಕರಿಗೆ ಮೊಬೈಲ್ ಆ್ಯಪ್ ಮಾಡಿಕೊಡುತ್ತೇವೆ",
+    "ml": "ഞങ്ങൾ ക്ലയന്റുകൾക്ക് മൊബൈൽ ആപ്പ് ഉണ്ടാക്കുന്നു",
+    "ur": "ہم کلائنٹس کے لیے موبائل ایپ بناتے ہیں",
+    "es": "Hacemos aplicaciones móviles para clientes",
+    "fr": "Nous créons des applis mobiles pour nos clients",
+    "de": "Wir entwickeln Handy-Apps für Kunden"
+   }
+  },
+  {
+   "want": [
+    "tech"
+   ],
+   "p": {
+    "en": "I write code for a startup",
+    "hinglish": "main ek startup me coding karta hu",
+    "hi": "मैं एक स्टार्टअप में कोडिंग करता हूँ",
+    "bn": "আমি একটা স্টার্টআপে কোড লিখি",
+    "mr": "मी एका स्टार्टअपमध्ये कोडिंग करतो",
+    "ta": "ஒரு ஸ்டார்ட்அப்பில் கோடிங் செய்கிறேன்",
+    "te": "నేను ఒక స్టార్టప్‌లో కోడింగ్ చేస్తాను",
+    "kn": "ನಾನು ಒಂದು ಸ್ಟಾರ್ಟಪ್‌ನಲ್ಲಿ ಕೋಡಿಂಗ್ ಮಾಡುತ್ತೇನೆ",
+    "ml": "ഞാൻ ഒരു സ്റ്റാർട്ടപ്പിൽ കോഡ് എഴുതുന്നു",
+    "ur": "میں ایک اسٹارٹ اپ میں کوڈنگ کرتا ہوں",
+    "es": "Escribo código para una startup",
+    "fr": "J'écris du code pour une startup",
+    "de": "Ich programmiere für ein Startup"
+   }
+  },
+  {
+   "want": [
+    "tech"
+   ],
+   "p": {
+    "en": "companies pay monthly to use our billing tool",
+    "hinglish": "companiya hamare billing tool ka monthly paisa deti hai",
+    "hi": "कंपनियाँ हमारे बिलिंग टूल का मासिक पैसा देती हैं",
+    "bn": "আমাদের বিলিং টুলের জন্য কোম্পানিরা মাসে মাসে টাকা দেয়",
+    "mr": "कंपन्या आमच्या बिलिंग टूलसाठी दरमहा पैसे देतात",
+    "ta": "எங்கள் பில்லிங் டூலுக்கு நிறுவனங்கள் மாதந்தோறும் பணம் செலுத்துகின்றன",
+    "te": "మా బిల్లింగ్ టూల్‌కి కంపెనీలు నెలనెలా డబ్బు కడతాయి",
+    "kn": "ನಮ್ಮ ಬಿಲ್ಲಿಂಗ್ ಟೂಲ್‌ಗೆ ಕಂಪನಿಗಳು ತಿಂಗಳಿಗೊಮ್ಮೆ ಹಣ ಕೊಡುತ್ತವೆ",
+    "ml": "ഞങ്ങളുടെ ബില്ലിംഗ് ടൂളിന് കമ്പനികൾ മാസംതോറും പണം നൽകുന്നു",
+    "ur": "کمپنیاں ہمارے بلنگ ٹول کے ماہانہ پیسے دیتی ہیں",
+    "es": "Empresas pagan cada mes por nuestra herramienta de facturación",
+    "fr": "Des entreprises paient chaque mois notre outil de facturation",
+    "de": "Firmen zahlen monatlich für unser Abrechnungsprogramm"
+   }
+  },
+  {
+   "want": [
+    "ai",
+    "tech"
+   ],
+   "p": {
+    "en": "we built a chatbot that answers customers",
+    "hinglish": "humne chatbot banaya jo customer ko jawab deta hai",
+    "hi": "हमने चैटबॉट बनाया जो ग्राहकों को जवाब देता है",
+    "bn": "আমরা গ্রাহকদের উত্তর দেওয়ার চ্যাটবট বানিয়েছি",
+    "mr": "आम्ही ग्राहकांना उत्तर देणारा चॅटबॉट बनवला",
+    "ta": "வாடிக்கையாளர்களுக்கு பதில் சொல்லும் சாட்பாட் உருவாக்கினோம்",
+    "te": "కస్టమర్లకు జవాబిచ్చే చాట్‌బాట్ తయారు చేశాం",
+    "kn": "ಗ್ರಾಹಕರಿಗೆ ಉತ್ತರಿಸುವ ಚಾಟ್‌ಬಾಟ್ ಮಾಡಿದ್ದೇವೆ",
+    "ml": "ഉപഭോക്താക്കൾക്ക് മറുപടി നൽകുന്ന ചാറ്റ്ബോട്ട് ഞങ്ങൾ ഉണ്ടാക്കി",
+    "ur": "گاہکوں کو جواب دینے والا چیٹ بوٹ بنایا",
+    "es": "Creamos un chatbot que responde a los clientes",
+    "fr": "Nous avons créé un chatbot qui répond aux clients",
+    "de": "Wir haben einen Chatbot gebaut, der Kunden antwortet"
+   }
+  },
+  {
+   "want": [
+    "ai"
+   ],
+   "p": {
+    "en": "our software picks job candidates by itself",
+    "hinglish": "hamara software khud hi candidate select karta hai",
+    "hi": "हमारा सॉफ्टवेयर खुद ही उम्मीदवार चुनता है",
+    "bn": "আমাদের সফটওয়্যার নিজেই চাকরিপ্রার্থী বাছাই করে",
+    "mr": "आमचं सॉफ्टवेअर स्वतःच नोकरीसाठी उमेदवार निवडतं",
+    "ta": "எங்கள் மென்பொருள் தானாகவே வேலைக்கு ஆட்களைத் தேர்வு செய்கிறது",
+    "te": "మా సాఫ్ట్‌వేర్ తనంతట తానే ఉద్యోగ అభ్యర్థులను ఎంచుకుంటుంది",
+    "kn": "ನಮ್ಮ ಸಾಫ್ಟ್‌ವೇರ್ ತಾನೇ ಕೆಲಸದ ಅಭ್ಯರ್ಥಿಗಳನ್ನು ಆರಿಸುತ್ತದೆ",
+    "ml": "ഞങ്ങളുടെ സോഫ്റ്റ്‌വെയർ സ്വയം ജോലിക്കുള്ളവരെ തിരഞ്ഞെടുക്കുന്നു",
+    "ur": "ہمارا سافٹ ویئر خود ہی امیدوار چنتا ہے",
+    "es": "Nuestro programa elige candidatos por sí solo",
+    "fr": "Notre logiciel choisit tout seul les candidats",
+    "de": "Unsere Software wählt Bewerber ganz von allein aus"
+   }
+  },
+  {
+   "want": [
+    "ai"
+   ],
+   "p": {
+    "en": "I train models to recognise faces in photos",
+    "hinglish": "photo me chehra pehchanne wale model train karta hu",
+    "hi": "फोटो में चेहरे पहचानने वाले मॉडल ट्रेन करता हूँ",
+    "bn": "ছবিতে মুখ চেনার মডেল ট্রেন করি",
+    "mr": "मी फोटोतले चेहरे ओळखणारी मॉडेल्स ट्रेन करतो",
+    "ta": "படங்களில் முகங்களை அடையாளம் காணும் மாடல்களைப் பயிற்றுவிக்கிறேன்",
+    "te": "ఫోటోల్లో ముఖాలు గుర్తించే మోడల్స్‌కు శిక్షణ ఇస్తాను",
+    "kn": "ಫೋಟೋದಲ್ಲಿ ಮುಖ ಗುರುತಿಸುವ ಮಾಡೆಲ್ ಟ್ರೈನ್ ಮಾಡುತ್ತೇನೆ",
+    "ml": "ഫോട്ടോയിലെ മുഖം തിരിച്ചറിയുന്ന മോഡലുകൾ ട്രെയിൻ ചെയ്യുന്നു",
+    "ur": "تصویروں میں چہرے پہچاننے والے ماڈل ٹرین کرتا ہوں",
+    "es": "Entreno modelos para reconocer caras en fotos",
+    "fr": "J'entraîne des modèles à reconnaître les visages",
+    "de": "Ich trainiere Modelle, die Gesichter auf Fotos erkennen"
+   }
+  },
+  {
+   "want": [
+    "ecommerce"
+   ],
+   "p": {
+    "en": "I sell clothes on instagram and ship them",
+    "hinglish": "instagram par kapde bechti hu aur courier karti hu",
+    "hi": "मैं इंस्टाग्राम पर कपड़े बेचकर कूरियर करती हूँ",
+    "bn": "আমি ইনস্টাগ্রামে জামাকাপড় বেচি আর কুরিয়ারে পাঠাই",
+    "mr": "मी इन्स्टाग्रामवर कपडे विकते आणि कुरिअरने पाठवते",
+    "ta": "இன்ஸ்டாகிராமில் துணி விற்று கூரியரில் அனுப்புகிறேன்",
+    "te": "ఇన్‌స్టాగ్రామ్‌లో బట్టలు అమ్మి కొరియర్ చేస్తాను",
+    "kn": "ಇನ್‌ಸ್ಟಾಗ್ರಾಂನಲ್ಲಿ ಬಟ್ಟೆ ಮಾರಿ ಕೊರಿಯರ್ ಮಾಡುತ್ತೇನೆ",
+    "ml": "ഇൻസ്റ്റഗ്രാമിൽ തുണി വിറ്റ് കൊറിയർ അയയ്ക്കുന്നു",
+    "ur": "میں انسٹاگرام پر کپڑے بیچ کر کوریئر کرتی ہوں",
+    "es": "Vendo ropa por Instagram y la envío",
+    "fr": "Je vends des vêtements sur Instagram avec livraison",
+    "de": "Ich verkaufe Kleidung über Instagram und verschicke sie"
+   }
+  },
+  {
+   "want": [
+    "ecommerce"
+   ],
+   "p": {
+    "en": "i have a small grocery shop",
+    "hinglish": "meri choti si kirana dukan hai",
+    "hi": "मेरी छोटी सी किराना दुकान है",
+    "bn": "আমার একটা ছোট মুদির দোকান আছে",
+    "mr": "माझं छोटं किराणा दुकान आहे",
+    "ta": "எனக்கு சிறிய மளிகைக் கடை இருக்கிறது",
+    "te": "నాకు చిన్న కిరాణా కొట్టు ఉంది",
+    "kn": "ನನ್ನದು ಚಿಕ್ಕ ಕಿರಾಣಿ ಅಂಗಡಿ ಇದೆ",
+    "ml": "എനിക്ക് ഒരു ചെറിയ പലചരക്കുകടയുണ്ട്",
+    "ur": "میری چھوٹی سی کریانہ کی دکان ہے",
+    "es": "Tengo una pequeña tienda de comestibles",
+    "fr": "J'ai une petite épicerie",
+    "de": "Ich habe einen kleinen Lebensmittelladen"
+   }
+  },
+  {
+   "want": [
+    "ecommerce"
+   ],
+   "p": {
+    "en": "customers return shoes and want a refund",
+    "hinglish": "customer joote wapas karke refund mangte hai",
+    "hi": "ग्राहक जूते लौटाकर पैसे वापस माँगते हैं",
+    "bn": "গ্রাহকরা জুতো ফেরত দিয়ে টাকা ফেরত চায়",
+    "mr": "ग्राहक बूट परत करून पैसे परत मागतात",
+    "ta": "வாடிக்கையாளர்கள் காலணியைத் திருப்பிக் கொடுத்து பணம் கேட்கிறார்கள்",
+    "te": "కస్టమర్లు బూట్లు తిరిగిచ్చి డబ్బు వాపసు అడుగుతున్నారు",
+    "kn": "ಗ್ರಾಹಕರು ಶೂ ವಾಪಸ್ ಕೊಟ್ಟು ಹಣ ಕೇಳುತ್ತಾರೆ",
+    "ml": "ഉപഭോക്താക്കൾ ഷൂ തിരികെ തന്ന് പണം ചോദിക്കുന്നു",
+    "ur": "گاہک جوتے واپس کر کے پیسے مانگتے ہیں",
+    "es": "Los clientes devuelven zapatos y piden el reembolso",
+    "fr": "Des clients rendent des chaussures et veulent être remboursés",
+    "de": "Kunden geben Schuhe zurück und wollen ihr Geld"
+   }
+  },
+  {
+   "want": [
+    "telecom"
+   ],
+   "p": {
+    "en": "we provide wifi connections to homes",
+    "hinglish": "hum gharo me wifi conection lagate hai",
+    "hi": "हम घरों में वाईफाई कनेक्शन देते हैं",
+    "bn": "আমরা বাড়ি বাড়ি ওয়াইফাই কানেকশন দিই",
+    "mr": "आम्ही घरोघरी वायफाय कनेक्शन देतो",
+    "ta": "வீடுகளுக்கு வைஃபை இணைப்பு கொடுக்கிறோம்",
+    "te": "మేము ఇళ్లకు వైఫై కనెక్షన్లు ఇస్తాం",
+    "kn": "ನಾವು ಮನೆಗಳಿಗೆ ವೈಫೈ ಸಂಪರ್ಕ ಕೊಡುತ್ತೇವೆ",
+    "ml": "ഞങ്ങൾ വീടുകളിൽ വൈഫൈ കണക്ഷൻ കൊടുക്കുന്നു",
+    "ur": "ہم گھروں میں وائی فائی کنکشن دیتے ہیں",
+    "es": "Ponemos conexiones wifi en las casas",
+    "fr": "Nous installons des connexions wifi chez les particuliers",
+    "de": "Wir versorgen Haushalte mit WLAN-Anschlüssen"
+   }
+  },
+  {
+   "want": [
+    "telecom"
+   ],
+   "p": {
+    "en": "I sell SIM cards and mobile recharge",
+    "hinglish": "main sim card aur recharge bechta hu",
+    "hi": "मैं सिम कार्ड और मोबाइल रिचार्ज बेचता हूँ",
+    "bn": "আমি সিম কার্ড আর মোবাইল রিচার্জ বিক্রি করি",
+    "mr": "मी सिम कार्ड आणि मोबाईल रिचार्ज विकतो",
+    "ta": "சிம் கார்டு, மொபைல் ரீசார்ஜ் விற்கிறேன்",
+    "te": "నేను సిమ్ కార్డులు, మొబైల్ రీఛార్జ్ అమ్ముతాను",
+    "kn": "ನಾನು ಸಿಮ್ ಕಾರ್ಡ್, ಮೊಬೈಲ್ ರೀಚಾರ್ಜ್ ಮಾರುತ್ತೇನೆ",
+    "ml": "ഞാൻ സിം കാർഡും മൊബൈൽ റീചാർജും വിൽക്കുന്നു",
+    "ur": "میں سم کارڈ اور موبائل ریچارج بیچتا ہوں",
+    "es": "Vendo tarjetas SIM y recargas de móvil",
+    "fr": "Je vends des cartes SIM et des recharges mobiles",
+    "de": "Ich verkaufe SIM-Karten und Handyguthaben"
+   }
+  },
+  {
+   "want": [
+    "telecom"
+   ],
+   "p": {
+    "en": "I climb towers to fix phone signal",
+    "hinglish": "main tower par chadhkar network theek karta hu",
+    "hi": "टावर पर चढ़कर फोन का सिग्नल ठीक करता हूँ",
+    "bn": "আমি টাওয়ারে উঠে ফোনের সিগন্যাল ঠিক করি",
+    "mr": "मी टॉवरवर चढून फोनचा सिग्नल दुरुस्त करतो",
+    "ta": "டவரில் ஏறி போன் சிக்னலை சரி செய்கிறேன்",
+    "te": "టవర్ ఎక్కి ఫోన్ సిగ్నల్ బాగు చేస్తాను",
+    "kn": "ಟವರ್ ಹತ್ತಿ ಫೋನ್ ಸಿಗ್ನಲ್ ಸರಿ ಮಾಡುತ್ತೇನೆ",
+    "ml": "ടവറിൽ കയറി ഫോൺ സിഗ്നൽ ശരിയാക്കുന്നു",
+    "ur": "ٹاور پر چڑھ کر فون سگنل ٹھیک کرتا ہوں",
+    "es": "Subo a torres para arreglar la señal del móvil",
+    "fr": "Je grimpe aux pylônes pour réparer le réseau mobile",
+    "de": "Ich klettere auf Masten und repariere das Handynetz"
+   }
+  },
+  {
+   "want": [
+    "energy",
+    "sustainability"
+   ],
+   "p": {
+    "en": "we put solar panels on rooftops",
+    "hinglish": "hum chhat par solar panel lagate hai",
+    "hi": "हम छतों पर सोलर पैनल लगाते हैं",
+    "bn": "আমরা ছাদে সোলার প্যানেল বসাই",
+    "mr": "आम्ही छतावर सोलर पॅनल बसवतो",
+    "ta": "கூரைகளில் சோலார் பேனல் பொருத்துகிறோம்",
+    "te": "మేము ఇంటి పైకప్పులపై సోలార్ ప్యానెల్స్ పెడతాం",
+    "kn": "ನಾವು ಛಾವಣಿ ಮೇಲೆ ಸೋಲಾರ್ ಪ್ಯಾನೆಲ್ ಹಾಕುತ್ತೇವೆ",
+    "ml": "ഞങ്ങൾ മേൽക്കൂരയിൽ സോളാർ പാനൽ വയ്ക്കുന്നു",
+    "ur": "ہم چھتوں پر سولر پینل لگاتے ہیں",
+    "es": "Instalamos paneles solares en los tejados",
+    "fr": "Nous posons des panneaux solaires sur les toits",
+    "de": "Wir montieren Solaranlagen auf Dächern"
+   }
+  },
+  {
+   "want": [
+    "energy"
+   ],
+   "p": {
+    "en": "I read electricity meters house to house",
+    "hinglish": "main ghar ghar bijli ka meter padhta hu",
+    "hi": "मैं घर-घर जाकर बिजली का मीटर पढ़ता हूँ",
+    "bn": "আমি বাড়ি বাড়ি গিয়ে বিদ্যুতের মিটার দেখি",
+    "mr": "मी घरोघरी जाऊन विजेचं मीटर रीडिंग घेतो",
+    "ta": "வீடு வீடாகச் சென்று மின் மீட்டர் பார்க்கிறேன்",
+    "te": "ఇంటింటికీ వెళ్లి కరెంట్ మీటర్ రీడింగ్ తీస్తాను",
+    "kn": "ಮನೆ ಮನೆಗೆ ಹೋಗಿ ಕರೆಂಟ್ ಮೀಟರ್ ಓದುತ್ತೇನೆ",
+    "ml": "വീടുതോറും പോയി കറന്റ് മീറ്റർ റീഡിംഗ് എടുക്കുന്നു",
+    "ur": "گھر گھر جا کر بجلی کا میٹر پڑھتا ہوں",
+    "es": "Leo contadores de luz casa por casa",
+    "fr": "Je relève les compteurs électriques de maison en maison",
+    "de": "Ich lese Stromzähler von Haus zu Haus ab"
+   }
+  },
+  {
+   "want": [
+    "energy"
+   ],
+   "p": {
+    "en": "we deliver cooking gas and run a petrol pump",
+    "hinglish": "gas cylinder dete hai aur petrol pump chalate hai",
+    "hi": "गैस सिलेंडर पहुँचाते हैं और पेट्रोल पंप चलाते हैं",
+    "bn": "আমরা রান্নার গ্যাস দিই আর পেট্রোল পাম্প চালাই",
+    "mr": "आम्ही गॅस सिलिंडर पोहोचवतो आणि पेट्रोल पंप चालवतो",
+    "ta": "சமையல் கேஸ் விநியோகித்து பெட்ரோல் பங்க் நடத்துகிறோம்",
+    "te": "వంట గ్యాస్ సరఫరా చేస్తాం, పెట్రోల్ బంక్ నడుపుతాం",
+    "kn": "ಅಡುಗೆ ಗ್ಯಾಸ್ ತಲುಪಿಸಿ ಪೆಟ್ರೋಲ್ ಬಂಕ್ ನಡೆಸುತ್ತೇವೆ",
+    "ml": "പാചകവാതകം എത്തിക്കുന്നു, പെട്രോൾ പമ്പും നടത്തുന്നു",
+    "ur": "ہم گیس سلنڈر پہنچاتے اور پٹرول پمپ چلاتے ہیں",
+    "es": "Repartimos gas para cocinar y tenemos una gasolinera",
+    "fr": "Nous livrons du gaz et tenons une station-service",
+    "de": "Wir liefern Kochgas und betreiben eine Tankstelle"
+   }
+  },
+  {
+   "want": [
+    "sustainability"
+   ],
+   "p": {
+    "en": "we collect old plastic and recycle it",
+    "hinglish": "hum purana plastic ikattha karke recycle karte hai",
+    "hi": "हम पुराना प्लास्टिक इकट्ठा करके रीसायकल करते हैं",
+    "bn": "আমরা পুরনো প্লাস্টিক জোগাড় করে রিসাইকেল করি",
+    "mr": "आम्ही जुनं प्लास्टिक गोळा करून रिसायकल करतो",
+    "ta": "பழைய பிளாஸ்டிக்கை சேகரித்து மறுசுழற்சி செய்கிறோம்",
+    "te": "పాత ప్లాస్టిక్ సేకరించి రీసైకిల్ చేస్తాం",
+    "kn": "ಹಳೆ ಪ್ಲಾಸ್ಟಿಕ್ ಸಂಗ್ರಹಿಸಿ ಮರುಬಳಕೆ ಮಾಡುತ್ತೇವೆ",
+    "ml": "പഴയ പ്ലാസ്റ്റിക് ശേഖരിച്ച് റീസൈക്കിൾ ചെയ്യുന്നു",
+    "ur": "پرانا پلاسٹک جمع کر کے ری سائیکل کرتے ہیں",
+    "es": "Recogemos plástico viejo y lo reciclamos",
+    "fr": "Nous collectons du vieux plastique et le recyclons",
+    "de": "Wir sammeln altes Plastik und recyceln es"
+   }
+  },
+  {
+   "want": [
+    "sustainability"
+   ],
+   "p": {
+    "en": "I measure how much carbon a company emits",
+    "hinglish": "main napta hu company kitna carbon chhodti hai",
+    "hi": "मैं नापता हूँ कि कंपनी कितना कार्बन छोड़ती है",
+    "bn": "কোম্পানি কতটা কার্বন ছাড়ে আমি তা মাপি",
+    "mr": "कंपनी किती कार्बन सोडते ते मी मोजतो",
+    "ta": "நிறுவனம் எவ்வளவு கார்பன் வெளியிடுகிறது என அளக்கிறேன்",
+    "te": "కంపెనీ ఎంత కార్బన్ వదులుతుందో కొలుస్తాను",
+    "kn": "ಕಂಪನಿ ಎಷ್ಟು ಕಾರ್ಬನ್ ಬಿಡುತ್ತದೆ ಎಂದು ಅಳೆಯುತ್ತೇನೆ",
+    "ml": "കമ്പനി എത്ര കാർബൺ പുറത്തുവിടുന്നെന്ന് ഞാൻ അളക്കുന്നു",
+    "ur": "میں ناپتا ہوں کمپنی کتنا کاربن چھوڑتی ہے",
+    "es": "Mido cuánto carbono emite una empresa",
+    "fr": "Je mesure le carbone émis par une entreprise",
+    "de": "Ich messe, wie viel CO2 eine Firma ausstößt"
+   }
+  },
+  {
+   "want": [
+    "sustainability"
+   ],
+   "p": {
+    "en": "we plant trees and clean up dirty rivers",
+    "hinglish": "ped lagate hai aur gandi nadiya saaf karte hai",
+    "hi": "पेड़ लगाते हैं और गंदी नदियाँ साफ करते हैं",
+    "bn": "আমরা গাছ লাগাই আর নোংরা নদী পরিষ্কার করি",
+    "mr": "आम्ही झाडं लावतो आणि घाण नद्या साफ करतो",
+    "ta": "மரம் நட்டு அசுத்தமான ஆறுகளை சுத்தம் செய்கிறோம்",
+    "te": "చెట్లు నాటి, మురికి నదులను శుభ్రం చేస్తాం",
+    "kn": "ಗಿಡ ನೆಟ್ಟು ಕೊಳಕಾದ ನದಿಗಳನ್ನು ಸ್ವಚ್ಛ ಮಾಡುತ್ತೇವೆ",
+    "ml": "ഞങ്ങൾ മരം നടുന്നു, മലിനമായ പുഴകൾ വൃത്തിയാക്കുന്നു",
+    "ur": "ہم درخت لگاتے اور گندے دریا صاف کرتے ہیں",
+    "es": "Plantamos árboles y limpiamos ríos sucios",
+    "fr": "Nous plantons des arbres et nettoyons les rivières polluées",
+    "de": "Wir pflanzen Bäume und säubern verschmutzte Flüsse"
+   }
+  },
+  {
+   "want": [
+    "manufacturing"
+   ],
+   "p": {
+    "en": "I work on a machine in a factory",
+    "hinglish": "main factory me machine par kaam karta hu",
+    "hi": "मैं फैक्ट्री में मशीन पर काम करता हूँ",
+    "bn": "আমি কারখানায় মেশিনে কাজ করি",
+    "mr": "मी कारखान्यात मशीनवर काम करतो",
+    "ta": "தொழிற்சாலையில் இயந்திரத்தில் வேலை செய்கிறேன்",
+    "te": "ఫ్యాక్టరీలో మెషిన్ మీద పని చేస్తాను",
+    "kn": "ಕಾರ್ಖಾನೆಯಲ್ಲಿ ಯಂತ್ರದ ಮೇಲೆ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ",
+    "ml": "ഞാൻ ഫാക്ടറിയിൽ മെഷീനിൽ ജോലി ചെയ്യുന്നു",
+    "ur": "میں فیکٹری میں مشین پر کام کرتا ہوں",
+    "es": "Trabajo con una máquina en una fábrica",
+    "fr": "Je travaille sur une machine à l'usine",
+    "de": "Ich arbeite in einer Fabrik an einer Maschine"
+   }
+  },
+  {
+   "want": [
+    "manufacturing"
+   ],
+   "p": {
+    "en": "we make steel utensils and supply wholesalers",
+    "hinglish": "hum steel ke bartan banakar wholesaler ko dete hai",
+    "hi": "स्टील के बर्तन बनाकर थोक वालों को देते हैं",
+    "bn": "আমরা স্টিলের বাসন বানিয়ে পাইকারদের দিই",
+    "mr": "आम्ही स्टीलची भांडी बनवून घाऊक विक्रेत्यांना देतो",
+    "ta": "ஸ்டீல் பாத்திரங்கள் செய்து மொத்த வியாபாரிகளுக்குக் கொடுக்கிறோம்",
+    "te": "స్టీల్ పాత్రలు తయారు చేసి హోల్‌సేలర్లకు ఇస్తాం",
+    "kn": "ಸ್ಟೀಲ್ ಪಾತ್ರೆ ಮಾಡಿ ಸಗಟು ವ್ಯಾಪಾರಿಗಳಿಗೆ ಕೊಡುತ್ತೇವೆ",
+    "ml": "സ്റ്റീൽ പാത്രങ്ങൾ ഉണ്ടാക്കി മൊത്തക്കച്ചവടക്കാർക്ക് കൊടുക്കുന്നു",
+    "ur": "اسٹیل کے برتن بنا کر دکانداروں کو دیتے ہیں",
+    "es": "Hacemos utensilios de acero para mayoristas",
+    "fr": "Nous fabriquons des ustensiles en acier pour des grossistes",
+    "de": "Wir stellen Stahlgeschirr her und beliefern Großhändler"
+   }
+  },
+  {
+   "want": [
+    "manufacturing"
+   ],
+   "p": {
+    "en": "workers stitch shirts in our unit for export",
+    "hinglish": "unit me karigar export ke liye shirt silte hai",
+    "hi": "यूनिट में कारीगर एक्सपोर्ट के लिए शर्ट सिलते हैं",
+    "bn": "আমাদের কারখানায় কারিগররা রপ্তানির শার্ট সেলাই করে",
+    "mr": "आमच्या युनिटमध्ये कामगार निर्यातीसाठी शर्ट शिवतात",
+    "ta": "எங்கள் யூனிட்டில் தொழிலாளர்கள் ஏற்றுமதிக்கு சட்டை தைக்கிறார்கள்",
+    "te": "మా యూనిట్‌లో కార్మికులు ఎగుమతికి చొక్కాలు కుడతారు",
+    "kn": "ನಮ್ಮ ಘಟಕದಲ್ಲಿ ಕಾರ್ಮಿಕರು ರಫ್ತಿಗೆ ಶರ್ಟ್ ಹೊಲಿಯುತ್ತಾರೆ",
+    "ml": "ഞങ്ങളുടെ യൂണിറ്റിൽ തൊഴിലാളികൾ കയറ്റുമതിക്ക് ഷർട്ട് തയ്ക്കുന്നു",
+    "ur": "یونٹ میں کاریگر ایکسپورٹ کے لیے شرٹ سیتے ہیں",
+    "es": "En nuestro taller cosen camisas para exportar",
+    "fr": "Nos ouvriers cousent des chemises pour l'export",
+    "de": "In unserem Betrieb nähen Arbeiter Hemden für den Export"
+   }
+  },
+  {
+   "want": [
+    "education"
+   ],
+   "p": {
+    "en": "I teach maths to class 8 kids",
+    "hinglish": "main 8vi class ke bacho ko maths padhata hu",
+    "hi": "मैं आठवीं के बच्चों को गणित पढ़ाता हूँ",
+    "bn": "আমি ক্লাস এইটের বাচ্চাদের অঙ্ক শেখাই",
+    "mr": "मी आठवीच्या मुलांना गणित शिकवतो",
+    "ta": "எட்டாம் வகுப்பு பிள்ளைகளுக்கு கணக்கு சொல்லித்தருகிறேன்",
+    "te": "ఎనిమిదో తరగతి పిల్లలకు లెక్కలు చెబుతాను",
+    "kn": "ಎಂಟನೇ ತರಗತಿ ಮಕ್ಕಳಿಗೆ ಗಣಿತ ಹೇಳಿಕೊಡುತ್ತೇನೆ",
+    "ml": "എട്ടാം ക്ലാസ്സിലെ കുട്ടികളെ കണക്ക് പഠിപ്പിക്കുന്നു",
+    "ur": "میں آٹھویں کے بچوں کو ریاضی پڑھاتا ہوں",
+    "es": "Enseño matemáticas a niños de octavo",
+    "fr": "J'enseigne les maths à des élèves de quatrième",
+    "de": "Ich unterrichte Mathe in der achten Klasse"
+   }
+  },
+  {
+   "want": [
+    "education"
+   ],
+   "p": {
+    "en": "we run a coaching centre for entrance exams",
+    "hinglish": "hum entrance exam ki coaching chalate hai",
+    "hi": "हम प्रवेश परीक्षा की कोचिंग चलाते हैं",
+    "bn": "আমরা প্রবেশিকা পরীক্ষার কোচিং সেন্টার চালাই",
+    "mr": "आम्ही प्रवेश परीक्षांचे कोचिंग क्लास चालवतो",
+    "ta": "நுழைவுத் தேர்வுக்கு கோச்சிங் சென்டர் நடத்துகிறோம்",
+    "te": "ప్రవేశ పరీక్షల కోచింగ్ సెంటర్ నడుపుతున్నాం",
+    "kn": "ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗೆ ಕೋಚಿಂಗ್ ಸೆಂಟರ್ ನಡೆಸುತ್ತೇವೆ",
+    "ml": "ഞങ്ങൾ എൻട്രൻസ് കോച്ചിംഗ് സെന്റർ നടത്തുന്നു",
+    "ur": "ہم داخلہ امتحان کا کوچنگ سینٹر چلاتے ہیں",
+    "es": "Tenemos una academia para exámenes de ingreso",
+    "fr": "Nous préparons les élèves aux concours d'entrée",
+    "de": "Wir bieten Vorbereitungskurse für Aufnahmeprüfungen an"
+   }
+  },
+  {
+   "want": [
+    "education"
+   ],
+   "p": {
+    "en": "I handle admissions and hostel at a college",
+    "hinglish": "main college me admission aur hostel dekhta hu",
+    "hi": "मैं कॉलेज में एडमिशन और हॉस्टल देखता हूँ",
+    "bn": "আমি কলেজে ভর্তি আর হোস্টেল সামলাই",
+    "mr": "मी कॉलेजमध्ये प्रवेश आणि हॉस्टेल सांभाळतो",
+    "ta": "கல்லூரியில் அட்மிஷன், ஹாஸ்டல் பார்த்துக்கொள்கிறேன்",
+    "te": "కాలేజీలో అడ్మిషన్లు, హాస్టల్ చూసుకుంటాను",
+    "kn": "ಕಾಲೇಜಿನಲ್ಲಿ ಅಡ್ಮಿಷನ್, ಹಾಸ್ಟೆಲ್ ನೋಡಿಕೊಳ್ಳುತ್ತೇನೆ",
+    "ml": "ഞാൻ കോളേജിൽ അഡ്മിഷനും ഹോസ്റ്റലും നോക്കുന്നു",
+    "ur": "میں کالج میں داخلے اور ہاسٹل دیکھتا ہوں",
+    "es": "Llevo las admisiones y la residencia de una universidad",
+    "fr": "Je gère les admissions et l'internat d'une université",
+    "de": "Ich betreue Zulassungen und Wohnheim an einer Hochschule"
+   }
+  },
+  {
+   "want": [
+    "government"
+   ],
+   "p": {
+    "en": "I work as a clerk in the panchayat office",
+    "hinglish": "main panchayat office me clerk hu",
+    "hi": "मैं पंचायत दफ्तर में क्लर्क हूँ",
+    "bn": "আমি পঞ্চায়েত অফিসে কেরানির কাজ করি",
+    "mr": "मी पंचायत कार्यालयात लिपिक आहे",
+    "ta": "பஞ்சாயத்து அலுவலகத்தில் கிளார்க்காக இருக்கிறேன்",
+    "te": "పంచాయతీ ఆఫీసులో గుమస్తాగా పని చేస్తాను",
+    "kn": "ಪಂಚಾಯಿತಿ ಕಚೇರಿಯಲ್ಲಿ ಗುಮಾಸ್ತನಾಗಿದ್ದೇನೆ",
+    "ml": "ഞാൻ പഞ്ചായത്ത് ഓഫീസിൽ ക്ലർക്കാണ്",
+    "ur": "میں پنچایت دفتر میں کلرک ہوں",
+    "es": "Soy administrativo en el ayuntamiento del pueblo",
+    "fr": "Je suis employé de bureau à la mairie",
+    "de": "Ich bin Sachbearbeiter im Gemeindeamt"
+   }
+  },
+  {
+   "want": [
+    "government"
+   ],
+   "p": {
+    "en": "our department issues ration cards and birth certificates",
+    "hinglish": "hamara vibhag ration card aur birth certificate banata hai",
+    "hi": "हमारा विभाग राशन कार्ड, जन्म प्रमाण पत्र बनाता है",
+    "bn": "আমাদের দপ্তর রেশন কার্ড আর জন্ম সনদ দেয়",
+    "mr": "आमचा विभाग रेशन कार्ड आणि जन्म दाखले देतो",
+    "ta": "எங்கள் துறை ரேஷன் கார்டு, பிறப்புச் சான்றிதழ் வழங்குகிறது",
+    "te": "మా శాఖ రేషన్ కార్డులు, జనన ధృవపత్రాలు ఇస్తుంది",
+    "kn": "ನಮ್ಮ ಇಲಾಖೆ ರೇಷನ್ ಕಾರ್ಡ್, ಜನನ ಪ್ರಮಾಣಪತ್ರ ಕೊಡುತ್ತದೆ",
+    "ml": "ഞങ്ങളുടെ വകുപ്പ് റേഷൻ കാർഡും ജനന സർട്ടിഫിക്കറ്റും നൽകുന്നു",
+    "ur": "ہمارا محکمہ راشن کارڈ اور پیدائشی سرٹیفکیٹ بناتا ہے",
+    "es": "Emitimos cartillas de racionamiento y partidas de nacimiento",
+    "fr": "Nous délivrons cartes de rationnement et actes de naissance",
+    "de": "Unsere Behörde stellt Lebensmittelkarten und Geburtsurkunden aus"
+   }
+  },
+  {
+   "want": [
+    "government"
+   ],
+   "p": {
+    "en": "I check tenders for building public roads",
+    "hinglish": "main sarkari sadak ke tender check karta hu",
+    "hi": "मैं सरकारी सड़क बनाने के टेंडर जाँचता हूँ",
+    "bn": "আমি সরকারি রাস্তা তৈরির টেন্ডার যাচাই করি",
+    "mr": "मी सरकारी रस्त्यांच्या कामाची टेंडर तपासतो",
+    "ta": "பொதுச் சாலை அமைக்கும் டெண்டர்களை சரிபார்க்கிறேன்",
+    "te": "ప్రభుత్వ రోడ్ల నిర్మాణ టెండర్లు పరిశీలిస్తాను",
+    "kn": "ಸರ್ಕಾರಿ ರಸ್ತೆ ನಿರ್ಮಾಣದ ಟೆಂಡರ್ ಪರಿಶೀಲಿಸುತ್ತೇನೆ",
+    "ml": "പൊതുറോഡ് പണിയാനുള്ള ടെൻഡറുകൾ ഞാൻ പരിശോധിക്കുന്നു",
+    "ur": "میں سرکاری سڑکوں کے ٹینڈر جانچتا ہوں",
+    "es": "Reviso licitaciones para construir carreteras públicas",
+    "fr": "J'examine les appels d'offres pour les routes publiques",
+    "de": "Ich prüfe Ausschreibungen für den Bau öffentlicher Straßen"
+   }
+  }
+ ],
+ "scheme": [
+  {
+   "want": [
+    "eshram",
+    "pm-sym"
+   ],
+   "p": {
+    "en": "I am a daily wage labourer, any government card for me",
+    "hinglish": "main dihadi mazdoor hu, mere liye koi sarkari card hai kya",
+    "hi": "मैं दिहाड़ी मज़दूर हूँ, मेरे लिए कोई सरकारी कार्ड है क्या",
+    "bn": "আমি দিনমজুর, আমার জন্য কোনো সরকারি কার্ড আছে কি",
+    "mr": "मी रोजंदारी मजूर आहे, माझ्यासाठी सरकारी कार्ड आहे का",
+    "ta": "நான் தினக்கூலி, எனக்கு அரசு அட்டை ஏதாவது உண்டா",
+    "te": "నేను దినకూలీని, నాకు ప్రభుత్వ కార్డు ఏదైనా ఉందా",
+    "kn": "ನಾನು ದಿನಗೂಲಿ ಕಾರ್ಮಿಕ, ನನಗೆ ಸರ್ಕಾರಿ ಕಾರ್ಡ್ ಇದೆಯಾ",
+    "ml": "ഞാൻ ദിവസക്കൂലിക്കാരനാണ്, എനിക്ക് സർക്കാർ കാർഡ് വല്ലതുമുണ്ടോ",
+    "ur": "میں دیہاڑی مزدور ہوں، میرے لیے کوئی سرکاری کارڈ ہے کیا",
+    "es": "Soy jornalero, ¿hay alguna tarjeta del gobierno para mí?",
+    "fr": "Je suis journalier, y a-t-il une carte de l'État pour moi",
+    "de": "Ich bin Tagelöhner, gibt es für mich einen staatlichen Ausweis"
+   }
+  },
+  {
+   "want": [
+    "eshram",
+    "pm-sym"
+   ],
+   "p": {
+    "en": "my wife cleans houses, how can she register as a worker",
+    "hinglish": "meri biwi gharo me safai karti hai, worker registration kaise hoga",
+    "hi": "मेरी पत्नी घरों में सफाई करती है, कामगार पंजीकरण कैसे होगा",
+    "bn": "আমার স্ত্রী লোকের বাড়ি কাজ করে, শ্রমিক হিসেবে নাম লেখাবে কীভাবে",
+    "mr": "माझी बायको घरकाम करते, कामगार म्हणून नोंदणी कशी करायची",
+    "ta": "என் மனைவி வீட்டு வேலை செய்கிறார், தொழிலாளராக எப்படிப் பதிவு செய்வது",
+    "te": "నా భార్య ఇళ్లలో పని చేస్తుంది, కార్మికురాలిగా ఎలా నమోదు చేయాలి",
+    "kn": "ನನ್ನ ಹೆಂಡತಿ ಮನೆಗೆಲಸ ಮಾಡುತ್ತಾಳೆ, ಕಾರ್ಮಿಕಳಾಗಿ ನೋಂದಣಿ ಹೇಗೆ",
+    "ml": "എന്റെ ഭാര്യ വീട്ടുജോലി ചെയ്യുന്നു, തൊഴിലാളിയായി എങ്ങനെ രജിസ്റ്റർ ചെയ്യും",
+    "ur": "میری بیوی گھروں میں صفائی کرتی ہے، مزدور رجسٹریشن کیسے ہوگی",
+    "es": "Mi mujer limpia casas, ¿cómo se registra como trabajadora?",
+    "fr": "Ma femme fait des ménages, comment l'inscrire comme travailleuse",
+    "de": "Meine Frau putzt in Haushalten, wie registriert sie sich als Arbeiterin"
+   }
+  },
+  {
+   "want": [
+    "pm-sym",
+    "apy",
+    "eshram"
+   ],
+   "p": {
+    "en": "I pull a rickshaw, who will give me money when old",
+    "hinglish": "rickshaw chalata hu, budhape me paisa kaun dega",
+    "hi": "रिक्शा चलाता हूँ, बुढ़ापे में पैसा कौन देगा",
+    "bn": "রিকশা চালাই, বুড়ো বয়সে টাকা কে দেবে",
+    "mr": "रिक्षा चालवतो, म्हातारपणी पैसे कोण देणार",
+    "ta": "ரிக்ஷா ஓட்டுகிறேன், வயதான காலத்தில் யார் பணம் தருவார்கள்",
+    "te": "రిక్షా నడుపుతాను, ముసలితనంలో డబ్బు ఎవరిస్తారు",
+    "kn": "ರಿಕ್ಷಾ ಓಡಿಸುತ್ತೇನೆ, ವಯಸ್ಸಾದಾಗ ಹಣ ಯಾರು ಕೊಡುತ್ತಾರೆ",
+    "ml": "റിക്ഷ ഓടിക്കുന്നു, വയസ്സാകുമ്പോൾ ആര് പണം തരും",
+    "ur": "رکشہ چلاتا ہوں، بڑھاپے میں پیسے کون دے گا",
+    "es": "Conduzco un rickshaw, ¿quién me dará dinero de viejo?",
+    "fr": "Je conduis un rickshaw, qui m'aidera quand je serai vieux",
+    "de": "Ich fahre Rikscha, wer gibt mir im Alter Geld"
+   }
+  },
+  {
+   "want": [
+    "pm-sym",
+    "apy",
+    "eshram"
+   ],
+   "p": {
+    "en": "street vendor earning 10000 a month wants monthly pension after 60",
+    "hinglish": "thela lagata hu, 10000 kamata hu, 60 ke baad pention chahiye",
+    "hi": "ठेला लगाता हूँ, महीने के 10000 कमाता हूँ, 60 के बाद पेंशन चाहिए",
+    "bn": "ঠেলাগাড়িতে বেচি, মাসে ১০০০০ আয়, ৬০-এর পর পেনশন চাই",
+    "mr": "हातगाडी लावतो, महिना 10000 कमावतो, 60 नंतर पेन्शन हवी",
+    "ta": "தள்ளுவண்டிக் கடை, மாதம் 10000 வருமானம், 60க்குப் பிறகு ஓய்வூதியம் வேண்டும்",
+    "te": "తోపుడు బండి వ్యాపారం, నెలకు 10000 ఆదాయం, 60 తర్వాత పెన్షన్ కావాలి",
+    "kn": "ತಳ್ಳುಗಾಡಿ ವ್ಯಾಪಾರ, ತಿಂಗಳಿಗೆ 10000 ಆದಾಯ, 60ರ ನಂತರ ಪಿಂಚಣಿ ಬೇಕು",
+    "ml": "ഉന്തുവണ്ടി കച്ചവടം, മാസം 10000 വരുമാനം, 60 കഴിഞ്ഞ് പെൻഷൻ വേണം",
+    "ur": "ٹھیلا لگاتا ہوں، مہینے کے 10000 کماتا ہوں، 60 کے بعد پنشن چاہیے",
+    "es": "Vendo en la calle, gano 10000 al mes, quiero pensión a los 60",
+    "fr": "Vendeur de rue, je gagne 10000 par mois, je veux une pension après 60 ans",
+    "de": "Straßenverkäufer mit 10000 im Monat möchte ab 60 eine Rente"
+   }
+  },
+  {
+   "want": [
+    "apy",
+    "pm-sym"
+   ],
+   "p": {
+    "en": "want to save a little every month for old age",
+    "hinglish": "budhape ke liye har mahine thoda thoda bachana hai",
+    "hi": "बुढ़ापे के लिए हर महीने थोड़ा-थोड़ा बचाना है",
+    "bn": "বুড়ো বয়সের জন্য মাসে মাসে অল্প করে জমাতে চাই",
+    "mr": "म्हातारपणासाठी दर महिन्याला थोडे पैसे साठवायचे आहेत",
+    "ta": "முதுமைக்காக மாதம் கொஞ்சம் சேமிக்க வேண்டும்",
+    "te": "ముసలితనం కోసం నెలనెలా కొంచెం పొదుపు చేయాలి",
+    "kn": "ವೃದ್ಧಾಪ್ಯಕ್ಕಾಗಿ ಪ್ರತಿ ತಿಂಗಳು ಸ್ವಲ್ಪ ಉಳಿಸಬೇಕು",
+    "ml": "വാർദ്ധക്യത്തിനായി മാസംതോറും കുറച്ച് സമ്പാദിക്കണം",
+    "ur": "بڑھاپے کے لیے ہر مہینے تھوڑا تھوڑا بچانا ہے",
+    "es": "Quiero ahorrar un poco cada mes para la vejez",
+    "fr": "Je veux épargner un peu chaque mois pour mes vieux jours",
+    "de": "Ich möchte jeden Monat etwas fürs Alter sparen"
+   }
+  },
+  {
+   "want": [
+    "apy",
+    "pm-sym"
+   ],
+   "p": {
+    "en": "my sister is 30 with no pension from her job",
+    "hinglish": "meri behen 30 saal ki hai, naukri me pension nahi milti",
+    "hi": "मेरी बहन 30 साल की है, नौकरी में पेंशन नहीं मिलती",
+    "bn": "আমার বোনের বয়স ৩০, চাকরিতে পেনশন নেই",
+    "mr": "माझी बहीण 30 वर्षांची आहे, नोकरीत पेन्शन नाही",
+    "ta": "என் தங்கைக்கு 30 வயது, வேலையில் ஓய்வூதியம் இல்லை",
+    "te": "మా చెల్లికి 30 ఏళ్లు, ఉద్యోగంలో పెన్షన్ లేదు",
+    "kn": "ನನ್ನ ತಂಗಿಗೆ 30 ವರ್ಷ, ಕೆಲಸದಲ್ಲಿ ಪಿಂಚಣಿ ಇಲ್ಲ",
+    "ml": "എന്റെ സഹോദരിക്ക് 30 വയസ്സ്, ജോലിയിൽ പെൻഷനില്ല",
+    "ur": "میری بہن 30 سال کی ہے، نوکری میں پنشن نہیں ملتی",
+    "es": "Mi hermana tiene 30 años y su trabajo no da pensión",
+    "fr": "Ma sœur a 30 ans et son travail ne donne pas de retraite",
+    "de": "Meine Schwester ist 30 und bekommt vom Job keine Rente"
+   }
+  },
+  {
+   "want": [
+    "pmjjby",
+    "pmsby"
+   ],
+   "p": {
+    "en": "if I die what will my children get",
+    "hinglish": "agar main mar gaya to mere bacho ko kya milega",
+    "hi": "अगर मैं मर गया तो मेरे बच्चों को क्या मिलेगा",
+    "bn": "আমি মারা গেলে আমার বাচ্চারা কী পাবে",
+    "mr": "मी मेलो तर माझ्या मुलांना काय मिळेल",
+    "ta": "நான் இறந்தால் என் பிள்ளைகளுக்கு என்ன கிடைக்கும்",
+    "te": "నేను చనిపోతే నా పిల్లలకు ఏమి వస్తుంది",
+    "kn": "ನಾನು ಸತ್ತರೆ ನನ್ನ ಮಕ್ಕಳಿಗೆ ಏನು ಸಿಗುತ್ತದೆ",
+    "ml": "ഞാൻ മരിച്ചാൽ എന്റെ മക്കൾക്ക് എന്ത് കിട്ടും",
+    "ur": "اگر میں مر گیا تو میرے بچوں کو کیا ملے گا",
+    "es": "Si me muero, ¿qué recibirán mis hijos?",
+    "fr": "Si je meurs, que recevront mes enfants",
+    "de": "Was bekommen meine Kinder, wenn ich sterbe"
+   }
+  },
+  {
+   "want": [
+    "pmjjby",
+    "pmsby"
+   ],
+   "p": {
+    "en": "cheap life insurance for my husband, he is the only earner",
+    "hinglish": "pati ke liye sasta life insurence, ghar me wahi kamate hai",
+    "hi": "पति के लिए सस्ता जीवन बीमा, घर में वही कमाते हैं",
+    "bn": "স্বামীর জন্য সস্তা জীবন বিমা, সংসারে একাই রোজগার করে",
+    "mr": "नवऱ्यासाठी स्वस्त जीवन विमा, घरात तेच एकटे कमावतात",
+    "ta": "கணவருக்கு மலிவான ஆயுள் காப்பீடு, அவர் மட்டுமே சம்பாதிக்கிறார்",
+    "te": "మా ఆయనకు చవకైన జీవిత బీమా, ఇంట్లో ఆయనొక్కరే సంపాదిస్తారు",
+    "kn": "ಗಂಡನಿಗೆ ಕಡಿಮೆ ಬೆಲೆಯ ಜೀವ ವಿಮೆ, ಅವರೊಬ್ಬರೇ ದುಡಿಯುವುದು",
+    "ml": "ഭർത്താവിന് ചെലവ് കുറഞ്ഞ ലൈഫ് ഇൻഷുറൻസ്, വീട്ടിൽ വരുമാനം അദ്ദേഹത്തിന് മാത്രം",
+    "ur": "شوہر کے لیے سستا لائف انشورنس، گھر میں وہی کماتے ہیں",
+    "es": "Seguro de vida barato para mi marido, solo él gana dinero",
+    "fr": "Assurance vie pas chère pour mon mari, lui seul gagne de l'argent",
+    "de": "Günstige Lebensversicherung für meinen Mann, er ist Alleinverdiener"
+   }
+  },
+  {
+   "want": [
+    "pmsby"
+   ],
+   "p": {
+    "en": "I ride a bike all day, need cover for accidents",
+    "hinglish": "din bhar bike chalata hu, accident ka bima chahiye",
+    "hi": "दिन भर बाइक चलाता हूँ, दुर्घटना का बीमा चाहिए",
+    "bn": "সারাদিন বাইক চালাই, দুর্ঘটনার বিমা চাই",
+    "mr": "दिवसभर बाईक चालवतो, अपघाताचा विमा हवा",
+    "ta": "நாள் முழுவதும் பைக் ஓட்டுகிறேன், விபத்துக் காப்பீடு வேண்டும்",
+    "te": "రోజంతా బైక్ నడుపుతాను, ప్రమాద బీమా కావాలి",
+    "kn": "ದಿನವಿಡೀ ಬೈಕ್ ಓಡಿಸುತ್ತೇನೆ, ಅಪಘಾತ ವಿಮೆ ಬೇಕು",
+    "ml": "ദിവസം മുഴുവൻ ബൈക്ക് ഓടിക്കുന്നു, അപകട ഇൻഷുറൻസ് വേണം",
+    "ur": "دن بھر بائیک چلاتا ہوں، حادثے کا بیمہ چاہیے",
+    "es": "Voy en moto todo el día, necesito un seguro de accidentes",
+    "fr": "Je roule à moto toute la journée, il me faut une assurance accident",
+    "de": "Ich fahre den ganzen Tag Motorrad, brauche Schutz bei Unfällen"
+   }
+  },
+  {
+   "want": [
+    "pmsby"
+   ],
+   "p": {
+    "en": "my father could lose a hand at work, any money then",
+    "hinglish": "papa ka kaam khatarnak hai, haath kat gaya to paisa milega",
+    "hi": "पापा का काम खतरनाक है, हाथ कट गया तो पैसा मिलेगा",
+    "bn": "বাবার কাজ বিপজ্জনক, হাত কাটা গেলে টাকা পাওয়া যাবে",
+    "mr": "वडिलांचं काम धोक्याचं आहे, हात गेला तर पैसे मिळतील का",
+    "ta": "அப்பாவின் வேலை ஆபத்தானது, கை போனால் பணம் கிடைக்குமா",
+    "te": "నాన్న పని ప్రమాదకరం, చెయ్యి పోతే డబ్బు వస్తుందా",
+    "kn": "ಅಪ್ಪನ ಕೆಲಸ ಅಪಾಯಕಾರಿ, ಕೈ ಹೋದರೆ ಹಣ ಸಿಗುತ್ತದಾ",
+    "ml": "അച്ഛന്റെ ജോലി അപകടം പിടിച്ചതാണ്, കൈ പോയാൽ പണം കിട്ടുമോ",
+    "ur": "ابو کا کام خطرناک ہے، ہاتھ کٹ گیا تو پیسے ملیں گے",
+    "es": "Mi padre podría perder una mano trabajando, ¿le darían dinero?",
+    "fr": "Mon père risque de perdre une main au travail, sera-t-il indemnisé",
+    "de": "Mein Vater könnte bei der Arbeit eine Hand verlieren, gibt es dann Geld"
+   }
+  },
+  {
+   "want": [
+    "vay-vandana"
+   ],
+   "p": {
+    "en": "my grandmother is 75 and needs an operation",
+    "hinglish": "meri dadi 75 saal ki hai, operation karwana hai",
+    "hi": "मेरी दादी 75 साल की हैं, ऑपरेशन करवाना है",
+    "bn": "আমার ঠাকুমার বয়স ৭৫, অপারেশন করাতে হবে",
+    "mr": "माझी आजी 75 वर्षांची आहे, ऑपरेशन करायचं आहे",
+    "ta": "என் பாட்டிக்கு 75 வயது, ஆபரேஷன் செய்ய வேண்டும்",
+    "te": "మా నానమ్మకు 75 ఏళ్లు, ఆపరేషన్ చేయించాలి",
+    "kn": "ನನ್ನ ಅಜ್ಜಿಗೆ 75 ವರ್ಷ, ಆಪರೇಷನ್ ಮಾಡಿಸಬೇಕು",
+    "ml": "എന്റെ മുത്തശ്ശിക്ക് 75 വയസ്സ്, ഓപ്പറേഷൻ വേണം",
+    "ur": "میری دادی 75 سال کی ہیں، آپریشن کروانا ہے",
+    "es": "Mi abuela tiene 75 años y necesita una operación",
+    "fr": "Ma grand-mère a 75 ans et doit être opérée",
+    "de": "Meine Oma ist 75 und muss operiert werden"
+   }
+  },
+  {
+   "want": [
+    "vay-vandana"
+   ],
+   "p": {
+    "en": "I am 72, who pays my hospital bill",
+    "hinglish": "meri umar 72 hai, hospital ka bill kaun bharega",
+    "hi": "मेरी उम्र 72 है, अस्पताल का बिल कौन भरेगा",
+    "bn": "আমার বয়স ৭২, হাসপাতালের বিল কে দেবে",
+    "mr": "माझं वय 72 आहे, हॉस्पिटलचं बिल कोण भरणार",
+    "ta": "எனக்கு 72 வயது, மருத்துவமனை பில்லை யார் கட்டுவார்கள்",
+    "te": "నాకు 72 ఏళ్లు, ఆసుపత్రి బిల్లు ఎవరు కడతారు",
+    "kn": "ನನಗೆ 72 ವರ್ಷ, ಆಸ್ಪತ್ರೆ ಬಿಲ್ ಯಾರು ಕಟ್ಟುತ್ತಾರೆ",
+    "ml": "എനിക്ക് 72 വയസ്സ്, ആശുപത്രി ബില്ല് ആര് അടയ്ക്കും",
+    "ur": "میری عمر 72 ہے، ہسپتال کا بل کون بھرے گا",
+    "es": "Tengo 72 años, ¿quién paga mi hospital?",
+    "fr": "J'ai 72 ans, qui paie ma facture d'hôpital",
+    "de": "Ich bin 72, wer zahlt meine Krankenhausrechnung"
+   }
+  },
+  {
+   "want": [
+    "pm-jay"
+   ],
+   "p": {
+    "en": "we are poor and my son needs surgery",
+    "hinglish": "hum garib hai, bete ka opration karana hai",
+    "hi": "हम गरीब हैं, बेटे का ऑपरेशन कराना है",
+    "bn": "আমরা গরিব, ছেলের অপারেশন করাতে হবে",
+    "mr": "आम्ही गरीब आहोत, मुलाचं ऑपरेशन करायचं आहे",
+    "ta": "நாங்கள் ஏழைகள், மகனுக்கு அறுவை சிகிச்சை தேவை",
+    "te": "మేము పేదవాళ్లం, మా అబ్బాయికి ఆపరేషన్ చేయించాలి",
+    "kn": "ನಾವು ಬಡವರು, ಮಗನಿಗೆ ಆಪರೇಷನ್ ಮಾಡಿಸಬೇಕು",
+    "ml": "ഞങ്ങൾ പാവങ്ങളാണ്, മകന് ഓപ്പറേഷൻ വേണം",
+    "ur": "ہم غریب ہیں، بیٹے کا آپریشن کرانا ہے",
+    "es": "Somos pobres y mi hijo necesita una operación",
+    "fr": "Nous sommes pauvres et mon fils doit être opéré",
+    "de": "Wir sind arm und mein Sohn muss operiert werden"
+   }
+  },
+  {
+   "want": [
+    "pm-jay"
+   ],
+   "p": {
+    "en": "free hospital treatment for my whole family",
+    "hinglish": "pure parivar ka hospital me free ilaj chahiye",
+    "hi": "पूरे परिवार का अस्पताल में मुफ्त इलाज चाहिए",
+    "bn": "পুরো পরিবারের জন্য হাসপাতালে বিনামূল্যে চিকিৎসা চাই",
+    "mr": "सगळ्या कुटुंबाला हॉस्पिटलमध्ये मोफत उपचार हवेत",
+    "ta": "குடும்பம் முழுவதற்கும் மருத்துவமனையில் இலவச சிகிச்சை வேண்டும்",
+    "te": "కుటుంబం మొత్తానికి ఆసుపత్రిలో ఉచిత వైద్యం కావాలి",
+    "kn": "ಇಡೀ ಕುಟುಂಬಕ್ಕೆ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಉಚಿತ ಚಿಕಿತ್ಸೆ ಬೇಕು",
+    "ml": "കുടുംബത്തിന് മുഴുവൻ ആശുപത്രിയിൽ സൗജന്യ ചികിത്സ വേണം",
+    "ur": "پورے خاندان کا ہسپتال میں مفت علاج چاہیے",
+    "es": "Tratamiento gratis en hospital para toda mi familia",
+    "fr": "Soins gratuits à l'hôpital pour toute ma famille",
+    "de": "Kostenlose Krankenhausbehandlung für meine ganze Familie"
+   }
+  },
+  {
+   "want": [
+    "pm-kisan"
+   ],
+   "p": {
+    "en": "I have two acres of land, any yearly money for farmers",
+    "hinglish": "do acre zameen hai, kisano ko saal ka paisa milta hai kya",
+    "hi": "दो एकड़ ज़मीन है, किसानों को साल का पैसा मिलता है क्या",
+    "bn": "দুই একর জমি আছে, চাষিরা কি বছরে টাকা পায়",
+    "mr": "दोन एकर जमीन आहे, शेतकऱ्यांना वर्षाला पैसे मिळतात का",
+    "ta": "இரண்டு ஏக்கர் நிலம் உள்ளது, விவசாயிகளுக்கு ஆண்டுப் பணம் கிடைக்குமா",
+    "te": "రెండు ఎకరాల పొలం ఉంది, రైతులకు ఏటా డబ్బు వస్తుందా",
+    "kn": "ಎರಡು ಎಕರೆ ಜಮೀನಿದೆ, ರೈತರಿಗೆ ವರ್ಷಕ್ಕೆ ಹಣ ಬರುತ್ತದಾ",
+    "ml": "രണ്ടേക്കർ നിലമുണ്ട്, കർഷകർക്ക് വർഷം പണം കിട്ടുമോ",
+    "ur": "دو ایکڑ زمین ہے، کسانوں کو سالانہ پیسے ملتے ہیں کیا",
+    "es": "Tengo dos acres de tierra, ¿hay dinero anual para agricultores?",
+    "fr": "J'ai deux acres de terre, une aide annuelle pour les agriculteurs",
+    "de": "Ich habe zwei Morgen Land, gibt es jährlich Geld für Bauern"
+   }
+  },
+  {
+   "want": [
+    "pm-kisan"
+   ],
+   "p": {
+    "en": "my father grows rice, 2000 rupees did not come this time",
+    "hinglish": "papa dhan ugate hai, is baar 2000 rupye nahi aaye",
+    "hi": "पापा धान उगाते हैं, इस बार 2000 रुपये नहीं आए",
+    "bn": "বাবা ধান চাষ করেন, এবার ২০০০ টাকা আসেনি",
+    "mr": "वडील भात पिकवतात, या वेळी 2000 रुपये आले नाहीत",
+    "ta": "அப்பா நெல் பயிரிடுகிறார், இந்த முறை 2000 ரூபாய் வரவில்லை",
+    "te": "నాన్న వరి పండిస్తారు, ఈసారి 2000 రూపాయలు రాలేదు",
+    "kn": "ಅಪ್ಪ ಭತ್ತ ಬೆಳೆಯುತ್ತಾರೆ, ಈ ಸಲ 2000 ರೂಪಾಯಿ ಬಂದಿಲ್ಲ",
+    "ml": "അച്ഛൻ നെല്ല് കൃഷി ചെയ്യുന്നു, ഇത്തവണ 2000 രൂപ വന്നില്ല",
+    "ur": "ابو دھان اگاتے ہیں، اس بار 2000 روپے نہیں آئے",
+    "es": "Mi padre cultiva arroz y esta vez no llegaron las 2000 rupias",
+    "fr": "Mon père cultive du riz, les 2000 roupies ne sont pas arrivées",
+    "de": "Mein Vater baut Reis an, diesmal kamen die 2000 Rupien nicht"
+   }
+  },
+  {
+   "want": [
+    "pmmvy"
+   ],
+   "p": {
+    "en": "I am pregnant with my first baby, any money help",
+    "hinglish": "pehli baar pregnent hu, koi paise ki madad milegi",
+    "hi": "पहली बार गर्भवती हूँ, कोई पैसों की मदद मिलेगी",
+    "bn": "প্রথমবার মা হতে চলেছি, কোনো টাকার সাহায্য পাব",
+    "mr": "पहिल्यांदाच गरोदर आहे, काही पैशांची मदत मिळेल का",
+    "ta": "முதல் குழந்தை கர்ப்பமாக இருக்கிறேன், பண உதவி கிடைக்குமா",
+    "te": "మొదటిసారి గర్భవతిని, డబ్బు సహాయం ఏదైనా దొరుకుతుందా",
+    "kn": "ಮೊದಲ ಬಾರಿ ಗರ್ಭಿಣಿ, ಹಣದ ಸಹಾಯ ಸಿಗುತ್ತದಾ",
+    "ml": "ആദ്യമായി ഗർഭിണിയാണ്, പണസഹായം വല്ലതും കിട്ടുമോ",
+    "ur": "پہلی بار حاملہ ہوں، کوئی پیسوں کی مدد ملے گی",
+    "es": "Estoy embarazada de mi primer bebé, ¿hay ayuda económica?",
+    "fr": "Je suis enceinte de mon premier bébé, une aide financière",
+    "de": "Ich bin mit dem ersten Baby schwanger, gibt es Geld"
+   }
+  },
+  {
+   "want": [
+    "pmmvy"
+   ],
+   "p": {
+    "en": "my wife just had a second child, a girl",
+    "hinglish": "biwi ko dusra bacha hua hai, beti hui hai",
+    "hi": "पत्नी को दूसरा बच्चा हुआ है, बेटी हुई है",
+    "bn": "স্ত্রীর দ্বিতীয় সন্তান হয়েছে, মেয়ে হয়েছে",
+    "mr": "बायकोला दुसरं बाळ झालं, मुलगी झाली",
+    "ta": "மனைவிக்கு இரண்டாவது குழந்தை பிறந்தது, பெண் குழந்தை",
+    "te": "నా భార్యకు రెండో బిడ్డ పుట్టింది, ఆడపిల్ల",
+    "kn": "ಹೆಂಡತಿಗೆ ಎರಡನೇ ಮಗು ಆಯಿತು, ಹೆಣ್ಣು ಮಗು",
+    "ml": "ഭാര്യക്ക് രണ്ടാമത്തെ കുഞ്ഞ് പിറന്നു, പെൺകുഞ്ഞ്",
+    "ur": "بیوی کو دوسرا بچہ ہوا ہے، بیٹی ہوئی ہے",
+    "es": "Mi mujer acaba de tener su segundo bebé, una niña",
+    "fr": "Ma femme vient d'avoir un deuxième enfant, une fille",
+    "de": "Meine Frau hat gerade das zweite Kind bekommen, ein Mädchen"
+   }
+  },
+  {
+   "want": [
+    "nsp"
+   ],
+   "p": {
+    "en": "I can't pay my college fees, need help to study",
+    "hinglish": "college ki fees nahi bhar sakta, padhai ke liye madad chahiye",
+    "hi": "कॉलेज की फीस नहीं भर सकता, पढ़ाई के लिए मदद चाहिए",
+    "bn": "কলেজের ফি দিতে পারছি না, পড়ার জন্য সাহায্য চাই",
+    "mr": "कॉलेजची फी भरू शकत नाही, शिक्षणासाठी मदत हवी",
+    "ta": "கல்லூரிக் கட்டணம் கட்ட முடியவில்லை, படிக்க உதவி வேண்டும்",
+    "te": "కాలేజీ ఫీజు కట్టలేకపోతున్నాను, చదువుకు సహాయం కావాలి",
+    "kn": "ಕಾಲೇಜು ಫೀಸ್ ಕಟ್ಟಲು ಆಗುತ್ತಿಲ್ಲ, ಓದಲು ಸಹಾಯ ಬೇಕು",
+    "ml": "കോളേജ് ഫീസ് അടയ്ക്കാൻ പറ്റുന്നില്ല, പഠിക്കാൻ സഹായം വേണം",
+    "ur": "کالج کی فیس نہیں بھر سکتا، پڑھائی کے لیے مدد چاہیے",
+    "es": "No puedo pagar la universidad, necesito ayuda para estudiar",
+    "fr": "Je ne peux pas payer mes études, j'ai besoin d'aide",
+    "de": "Ich kann die Studiengebühren nicht zahlen, brauche Hilfe fürs Studium"
+   }
+  },
+  {
+   "want": [
+    "nsp"
+   ],
+   "p": {
+    "en": "where can my daughter apply for a school scholarship",
+    "hinglish": "beti ke school ki scolarship ka form kaha bhare",
+    "hi": "बेटी के स्कूल की छात्रवृत्ति का फॉर्म कहाँ भरें",
+    "bn": "মেয়ের স্কুলের বৃত্তির জন্য কোথায় আবেদন করব",
+    "mr": "मुलीच्या शाळेच्या शिष्यवृत्तीसाठी अर्ज कुठे करायचा",
+    "ta": "மகளின் பள்ளி உதவித்தொகைக்கு எங்கே விண்ணப்பிப்பது",
+    "te": "మా అమ్మాయి స్కూల్ స్కాలర్‌షిప్‌కి ఎక్కడ దరఖాస్తు చేయాలి",
+    "kn": "ಮಗಳ ಶಾಲಾ ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕೆ ಎಲ್ಲಿ ಅರ್ಜಿ ಹಾಕಬೇಕು",
+    "ml": "മകളുടെ സ്കൂൾ സ്കോളർഷിപ്പിന് എവിടെ അപേക്ഷിക്കണം",
+    "ur": "بیٹی کے اسکول کے وظیفے کا فارم کہاں بھریں",
+    "es": "¿Dónde pide mi hija una beca escolar?",
+    "fr": "Où ma fille peut-elle demander une bourse scolaire",
+    "de": "Wo kann meine Tochter ein Schulstipendium beantragen"
+   }
+  },
+  {
+   "want": [
+    "tg-certificate"
+   ],
+   "p": {
+    "en": "I am trans and want my gender correct on ID",
+    "hinglish": "main trans hu, ID me apna sahi gender chahiye",
+    "hi": "मैं ट्रांस हूँ, पहचान पत्र में सही जेंडर चाहिए",
+    "bn": "আমি ট্রান্স, পরিচয়পত্রে সঠিক লিঙ্গ চাই",
+    "mr": "मी ट्रान्स आहे, ओळखपत्रावर योग्य लिंग हवं",
+    "ta": "நான் திருநர், அடையாள அட்டையில் சரியான பாலினம் வேண்டும்",
+    "te": "నేను ట్రాన్స్, గుర్తింపు కార్డులో సరైన జెండర్ కావాలి",
+    "kn": "ನಾನು ಟ್ರಾನ್ಸ್, ಗುರುತಿನ ಚೀಟಿಯಲ್ಲಿ ಸರಿಯಾದ ಲಿಂಗ ಬೇಕು",
+    "ml": "ഞാൻ ട്രാൻസ് ആണ്, തിരിച്ചറിയൽ കാർഡിൽ ശരിയായ ജെൻഡർ വേണം",
+    "ur": "میں ٹرانس ہوں، شناختی کارڈ میں صحیح جنس چاہیے",
+    "es": "Soy trans y quiero mi género correcto en el documento",
+    "fr": "Je suis trans et je veux le bon genre sur mes papiers",
+    "de": "Ich bin trans und will das richtige Geschlecht im Ausweis"
+   }
+  },
+  {
+   "want": [
+    "tg-certificate"
+   ],
+   "p": {
+    "en": "my child is transgender, what official paper is needed",
+    "hinglish": "mera bacha transgender hai, kaunsa sarkari kagaz chahiye",
+    "hi": "मेरा बच्चा ट्रांसजेंडर है, कौन सा सरकारी कागज़ चाहिए",
+    "bn": "আমার সন্তান ট্রান্সজেন্ডার, কোন সরকারি কাগজ লাগবে",
+    "mr": "माझं मूल ट्रान्सजेंडर आहे, कोणता सरकारी कागद लागेल",
+    "ta": "என் பிள்ளை திருநர், எந்த அரசு ஆவணம் தேவை",
+    "te": "మా బిడ్డ ట్రాన్స్‌జెండర్, ఏ ప్రభుత్వ పత్రం కావాలి",
+    "kn": "ನನ್ನ ಮಗು ಟ್ರಾನ್ಸ್‌ಜೆಂಡರ್, ಯಾವ ಸರ್ಕಾರಿ ದಾಖಲೆ ಬೇಕು",
+    "ml": "എന്റെ കുട്ടി ട്രാൻസ്ജെൻഡറാണ്, ഏത് സർക്കാർ രേഖ വേണം",
+    "ur": "میرا بچہ ٹرانسجینڈر ہے، کون سا سرکاری کاغذ چاہیے",
+    "es": "Mi hijo es transgénero, ¿qué papel oficial necesita?",
+    "fr": "Mon enfant est transgenre, quel papier officiel faut-il",
+    "de": "Mein Kind ist transgender, welches amtliche Papier braucht es"
+   }
+  },
+  {
+   "want": [
+    "ab-tg-plus",
+    "tg-certificate"
+   ],
+   "p": {
+    "en": "trans woman here, need hospital cover for surgery",
+    "hinglish": "main trans woman hu, surgery ke liye hospital ka kharcha chahiye",
+    "hi": "मैं ट्रांस महिला हूँ, सर्जरी के लिए अस्पताल का खर्च चाहिए",
+    "bn": "আমি ট্রান্স নারী, সার্জারির জন্য হাসপাতালের খরচ চাই",
+    "mr": "मी ट्रान्स स्त्री आहे, सर्जरीसाठी हॉस्पिटलचा खर्च हवा",
+    "ta": "நான் திருநங்கை, அறுவை சிகிச்சைக்கு மருத்துவமனைச் செலவு வேண்டும்",
+    "te": "నేను ట్రాన్స్ మహిళను, సర్జరీకి ఆసుపత్రి ఖర్చు కావాలి",
+    "kn": "ನಾನು ಟ್ರಾನ್ಸ್ ಮಹಿಳೆ, ಸರ್ಜರಿಗೆ ಆಸ್ಪತ್ರೆ ಖರ್ಚು ಬೇಕು",
+    "ml": "ഞാൻ ട്രാൻസ് സ്ത്രീയാണ്, സർജറിക്ക് ആശുപത്രി ചെലവ് വേണം",
+    "ur": "میں ٹرانس عورت ہوں، سرجری کے لیے ہسپتال کا خرچ چاہیے",
+    "es": "Soy mujer trans y necesito cobertura hospitalaria para operarme",
+    "fr": "Femme trans, j'ai besoin d'une prise en charge pour mon opération",
+    "de": "Ich bin eine trans Frau und brauche Kostenübernahme für die Operation"
+   }
+  },
+  {
+   "want": [
+    "ab-tg-plus",
+    "tg-certificate"
+   ],
+   "p": {
+    "en": "my transgender friend is sick and can't afford treatment",
+    "hinglish": "mera transgender dost bimar hai, ilaj ke paise nahi hai",
+    "hi": "मेरा ट्रांसजेंडर दोस्त बीमार है, इलाज के पैसे नहीं हैं",
+    "bn": "আমার ট্রান্সজেন্ডার বন্ধু অসুস্থ, চিকিৎসার টাকা নেই",
+    "mr": "माझा ट्रान्सजेंडर मित्र आजारी आहे, उपचारासाठी पैसे नाहीत",
+    "ta": "என் திருநர் நண்பருக்கு உடல்நிலை சரியில்லை, சிகிச்சைக்குப் பணம் இல்லை",
+    "te": "నా ట్రాన్స్‌జెండర్ స్నేహితుడికి జబ్బు, వైద్యానికి డబ్బు లేదు",
+    "kn": "ನನ್ನ ಟ್ರಾನ್ಸ್‌ಜೆಂಡರ್ ಗೆಳೆಯನಿಗೆ ಹುಷಾರಿಲ್ಲ, ಚಿಕಿತ್ಸೆಗೆ ಹಣವಿಲ್ಲ",
+    "ml": "എന്റെ ട്രാൻസ്ജെൻഡർ സുഹൃത്തിന് അസുഖമാണ്, ചികിത്സയ്ക്ക് പണമില്ല",
+    "ur": "میرا ٹرانسجینڈر دوست بیمار ہے، علاج کے پیسے نہیں ہیں",
+    "es": "Mi amigo transgénero está enfermo y no puede pagar el tratamiento",
+    "fr": "Mon ami transgenre est malade et ne peut pas payer ses soins",
+    "de": "Mein transgender Freund ist krank und kann die Behandlung nicht bezahlen"
+   }
+  },
+  {
+   "want": [
+    "smile-scholarship",
+    "nsp",
+    "tg-certificate"
+   ],
+   "p": {
+    "en": "I am a trans student in class 10, need money for school",
+    "hinglish": "main trans student hu, class 10 me, school ke liye paise chahiye",
+    "hi": "मैं दसवीं में ट्रांस छात्र हूँ, स्कूल के लिए पैसे चाहिए",
+    "bn": "আমি ক্লাস টেনের ট্রান্স ছাত্র, স্কুলের জন্য টাকা চাই",
+    "mr": "मी दहावीतला ट्रान्स विद्यार्थी आहे, शाळेसाठी पैसे हवेत",
+    "ta": "நான் பத்தாம் வகுப்பு திருநர் மாணவர், பள்ளிக்குப் பணம் வேண்டும்",
+    "te": "నేను పదో తరగతి ట్రాన్స్ విద్యార్థిని, స్కూలుకు డబ్బు కావాలి",
+    "kn": "ನಾನು ಹತ್ತನೇ ತರಗತಿ ಟ್ರಾನ್ಸ್ ವಿದ್ಯಾರ್ಥಿ, ಶಾಲೆಗೆ ಹಣ ಬೇಕು",
+    "ml": "ഞാൻ പത്താം ക്ലാസ്സിലെ ട്രാൻസ് വിദ്യാർത്ഥിയാണ്, സ്കൂളിന് പണം വേണം",
+    "ur": "میں دسویں کا ٹرانس طالب علم ہوں، اسکول کے لیے پیسے چاہییں",
+    "es": "Soy estudiante trans de décimo, necesito dinero para la escuela",
+    "fr": "Élève trans en classe 10, j'ai besoin d'argent pour l'école",
+    "de": "Ich bin trans, in Klasse 10, und brauche Geld für die Schule"
+   }
+  },
+  {
+   "want": [
+    "smile-scholarship",
+    "nsp",
+    "tg-certificate"
+   ],
+   "p": {
+    "en": "my transgender sister is joining ITI, who helps with fees",
+    "hinglish": "meri transgender behen ITI join kar rahi hai, fees me madad",
+    "hi": "मेरी ट्रांसजेंडर बहन आईटीआई में जा रही है, फीस में मदद",
+    "bn": "আমার ট্রান্সজেন্ডার বোন আইটিআই-তে ভর্তি হচ্ছে, ফি-তে কে সাহায্য করবে",
+    "mr": "माझी ट्रान्सजेंडर बहीण आयटीआयला जातेय, फीसाठी कोण मदत करेल",
+    "ta": "என் திருநங்கை சகோதரி ஐடிஐ சேர்கிறார், கட்டணத்துக்கு யார் உதவுவார்கள்",
+    "te": "మా ట్రాన్స్‌జెండర్ చెల్లి ఐటీఐలో చేరుతోంది, ఫీజుకు ఎవరు సాయం చేస్తారు",
+    "kn": "ನನ್ನ ಟ್ರಾನ್ಸ್‌ಜೆಂಡರ್ ತಂಗಿ ಐಟಿಐ ಸೇರುತ್ತಿದ್ದಾಳೆ, ಫೀಸಿಗೆ ಯಾರು ಸಹಾಯ ಮಾಡುತ್ತಾರೆ",
+    "ml": "എന്റെ ട്രാൻസ്ജെൻഡർ സഹോദരി ഐടിഐയിൽ ചേരുന്നു, ഫീസിന് ആര് സഹായിക്കും",
+    "ur": "میری ٹرانسجینڈر بہن آئی ٹی آئی میں جا رہی ہے، فیس میں کون مدد کرے گا",
+    "es": "Mi hermana transgénero empieza en un ITI, ¿quién ayuda con las tasas?",
+    "fr": "Ma sœur transgenre entre en ITI, qui aide pour les frais",
+    "de": "Meine transgender Schwester beginnt am ITI, wer hilft bei den Gebühren"
+   }
+  },
+  {
+   "want": [
+    "garima-greh",
+    "tg-certificate"
+   ],
+   "p": {
+    "en": "family threw me out because I am trans, where to stay",
+    "hinglish": "trans hone par gharwalo ne nikal diya, kaha rahu",
+    "hi": "ट्रांस होने पर घरवालों ने निकाल दिया, कहाँ रहूँ",
+    "bn": "ট্রান্স বলে বাড়ি থেকে বের করে দিয়েছে, কোথায় থাকব",
+    "mr": "ट्रान्स असल्याने घरच्यांनी हाकललं, कुठे राहू",
+    "ta": "திருநர் என்பதால் வீட்டை விட்டுத் துரத்திவிட்டார்கள், எங்கே தங்குவது",
+    "te": "ట్రాన్స్ అని ఇంట్లోంచి గెంటేశారు, ఎక్కడ ఉండాలి",
+    "kn": "ಟ್ರಾನ್ಸ್ ಅಂತ ಮನೆಯಿಂದ ಹೊರಹಾಕಿದರು, ಎಲ್ಲಿ ಇರಲಿ",
+    "ml": "ട്രാൻസ് ആയതിനാൽ വീട്ടിൽ നിന്ന് പുറത്താക്കി, എവിടെ താമസിക്കും",
+    "ur": "ٹرانس ہونے پر گھر والوں نے نکال دیا، کہاں رہوں",
+    "es": "Mi familia me echó por ser trans, ¿dónde me quedo?",
+    "fr": "Ma famille m'a mis dehors car je suis trans, où dormir",
+    "de": "Meine Familie hat mich rausgeworfen, weil ich trans bin, wohin jetzt"
+   }
+  },
+  {
+   "want": [
+    "garima-greh",
+    "tg-certificate"
+   ],
+   "p": {
+    "en": "safe home with food for my transgender cousin",
+    "hinglish": "transgender cousin ke liye safe ghar aur khana chahiye",
+    "hi": "ट्रांसजेंडर कज़िन के लिए सुरक्षित घर और खाना चाहिए",
+    "bn": "ট্রান্সজেন্ডার কাজিনের জন্য নিরাপদ থাকার জায়গা আর খাবার চাই",
+    "mr": "ट्रान्सजेंडर भावंडासाठी सुरक्षित घर आणि जेवण हवं",
+    "ta": "திருநர் உறவினருக்கு உணவுடன் பாதுகாப்பான வீடு வேண்டும்",
+    "te": "ట్రాన్స్‌జెండర్ కజిన్‌కి భోజనంతో సురక్షితమైన ఇల్లు కావాలి",
+    "kn": "ಟ್ರಾನ್ಸ್‌ಜೆಂಡರ್ ಕಸಿನ್‌ಗೆ ಊಟದ ಜೊತೆ ಸುರಕ್ಷಿತ ಮನೆ ಬೇಕು",
+    "ml": "ട്രാൻസ്ജെൻഡർ കസിന് ഭക്ഷണമുള്ള സുരക്ഷിത വീട് വേണം",
+    "ur": "ٹرانسجینڈر کزن کے لیے محفوظ گھر اور کھانا چاہیے",
+    "es": "Un hogar seguro con comida para mi primo transgénero",
+    "fr": "Un foyer sûr avec repas pour mon cousin transgenre",
+    "de": "Sicheres Zuhause mit Essen für meinen transgender Cousin"
+   }
+  }
+ ]
+}

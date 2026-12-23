@@ -37,6 +37,8 @@
 - Report: outside India, the SOS card opens Intelligent SOS with the number of the country you are in.
 - **Free legal aid on 15100** shows only in India. In other countries, Community and Report leave the number out, and a search for danger no longer lists Indian laws.
 - **An emergency anywhere opens Intelligent SOS first.** Typing "ambulance", "fire" or "domestic violence", or describing what is happening, now leads to SOS in every country and all 12 languages. Report comes after it, because its laws are for India.
+- **Search knows which industry and which scheme you mean.** "I run a hospital" opens the compliance map with Healthcare picked, and "rain ruined our field" lists PM-KISAN. When two or three could fit, Haq shows them and you pick. On 871 new phrases in 12 languages and Hinglish, the right one was offered about 95% of the time.
+- **The describe boxes in Compliance, Schemes and Scam, and the law search, understand whole sentences too.** They all use the same on-device model. It is a 1.5 MB download from Haq itself, once, in the background, and then works offline. What you type still never leaves your device.
 - **Search understands more:** a changed UPI PIN, domestic violence by its formal name, a client list sent to the wrong person, an order that never came and more, in 12 languages.
 - Privacy notice: says that your browser keeps a copy of Haq's own pages so it works offline, and that this copy holds none of your answers or documents.
 - **A new release always brings its own look.** Haq, Intelligent SOS and Know your data now read only their own saved files, so old styles and icons can no longer mix into a new version.

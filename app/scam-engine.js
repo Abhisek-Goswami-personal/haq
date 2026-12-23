@@ -72,13 +72,20 @@ export function phoneText(number, code) {
   return n.startsWith("+") || !code ? n : `${code} ${n.replace(/^0+/, "")}`;
 }
 
+// A page can hand over a function that reads what a whole sentence means; it is asked only when no word matches.
+let guess = () => "";
+export const useMeaning = (fn) => { guess = fn; };
+
 // Scam types that words in the story point to (for "Other"). Lower-case match at the start
 // of a word ("rent" not in "parent"), any language in the pack.
 export function typesFromText(pack, text) {
   const t = ` ${String(text || "").toLowerCase()}`;
   if (!t.trim()) return [];
   const at = (w) => { for (let i = t.indexOf(w); i > 0; i = t.indexOf(w, i + 1)) if (!/[\p{L}\p{M}\p{N}]/u.test(t[i - 1])) return true; return false; };
-  return (pack.text_hints || []).filter((h) => h.words.some((w) => at(w.toLowerCase()))).map((h) => h.type);
+  const seen = (pack.text_hints || []).filter((h) => h.words.some((w) => at(w.toLowerCase()))).map((h) => h.type);
+  if (seen.length) return seen;
+  const kind = /\s/.test(t.trim()) ? guess(text) : "";
+  return kind ? [kind] : [];
 }
 
 // The country's laws: the ones that fit the answers first ("suggested"), then the rest.

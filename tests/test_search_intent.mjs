@@ -4,7 +4,7 @@
 // Run: node tests/test_search_intent.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { load, ready, intentsOf, scamKind } from "../app/search-intent.js";
+import { load, loadMeaning, ready, intentsOf, scamKind, industriesOf, schemesOf, industryFor, schemeFor, likely } from "../app/search-intent.js";
 const root = new URL("../", import.meta.url);
 assert.deepEqual(intentsOf("someone is following me"), [], "without the model there is no guess, so search goes by words");
 assert.equal(await load("./no-such-file.js"), false); assert.equal(ready(), false);
@@ -36,3 +36,28 @@ assert.ok(first / n >= 0.88, `first guess right: ${(100 * first / n).toFixed(1)}
 assert.ok(two / n >= 0.95, `right in the top two: ${(100 * two / n).toFixed(1)}%`);
 for (const [l, [a, b]] of Object.entries(by)) assert.ok(b / a >= 0.9, `${l}: ${(100 * b / a).toFixed(0)}% in the top two`);
 console.log(`search intent: ${n} unseen phrases, first guess right ${(100 * first / n).toFixed(1)}%, in the top two ${(100 * two / n).toFixed(1)}%`);
+
+// The bigger model: whole sentences, industries and schemes. tests/data/finer-holdout.json was written by a separate tester too; the same rule applies.
+assert.deepEqual([industriesOf("i run a hospital"), schemesOf("farmer")], [[], []], "nothing is guessed before it has loaded");
+assert.equal(await loadMeaning(), true);
+for (const q of ["", "   ", "!!!", "a", "x".repeat(5000), "constructor", "__proto__"]) assert.ok(Array.isArray(intentsOf(q)) && Array.isArray(industryFor(q)) && Array.isArray(schemeFor(q)), `no crash on ${q.slice(0, 9)}`);
+const sum = intentsOf("i run a hospital").reduce((a, m) => a + m.p, 0); assert.ok(Math.abs(sum - 1) < 1e-9, "the chances add up to 1");
+const read = (f) => JSON.parse(readFileSync(new URL(f, root)));
+const real = { business: new Set(read("packs/map/world.json").industries.map((i) => i.id)), schemes: new Set([...read("packs/benefits/india.json").schemes.map((x) => x.id), "none"]) };
+for (const [list, ids] of [[industriesOf("x y"), real.business], [schemesOf("x y"), real.schemes]]) { assert.equal(list.length, ids.size); for (const x of list) assert.ok(ids.has(x.id), x.id); }
+assert.deepEqual(industryFor("someone is following me"), []); assert.deepEqual(schemeFor("i run a hospital"), []);
+{
+  let n = 0, one = 0, both = 0;
+  for (const x of hold) for (const q of Object.values(x.p)) { const m = intentsOf(q).filter((y) => y.id !== "other"), ok = (y) => PASS[x.code].includes(y.id); n++; one += ok(m[0]); both += m.slice(0, 2).some(ok); }
+  assert.ok(one / n >= 0.92 && both / n >= 0.98, `with whole sentences: ${(100 * one / n).toFixed(1)}%, ${(100 * both / n).toFixed(1)}%`);
+  console.log(`search meaning: the same ${n} phrases, first guess right ${(100 * one / n).toFixed(1)}%, in the top two ${(100 * both / n).toFixed(1)}%`);
+}
+const fresh = read("tests/data/finer-holdout.json"), taught = ["situations-6", "situations-7", "finer"].map((f) => readFileSync(new URL(`training/search/${f}.txt`, root), "utf8").toLowerCase()).join("\n");
+for (const [name, rows, of, min] of [["industry", fresh.industry, industriesOf, 0.92], ["scheme", fresh.scheme, schemesOf, 0.94]]) {
+  let n = 0, hit = 0, wrong = 0, copied = 0;
+  for (const r of rows) for (const q of Object.values(r.p)) { const l = likely(of(q)), ok = l.some((id) => r.want.includes(id)); n++; hit += ok; wrong += l.length === 1 && !ok; if (q.length > 24 && taught.includes(q.toLowerCase())) copied++; }
+  assert.equal(copied, 0, "a test phrase was copied into the training files");
+  assert.ok(hit / n >= min, `${name}: the right one offered ${(100 * hit / n).toFixed(1)}%`);
+  assert.ok(wrong / n <= 0.05, `${name}: sure and wrong ${(100 * wrong / n).toFixed(1)}%`);
+  console.log(`search ${name}: ${n} unseen phrases, the right one offered ${(100 * hit / n).toFixed(1)}%, sure but wrong ${(100 * wrong / n).toFixed(1)}%`);
+}

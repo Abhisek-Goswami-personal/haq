@@ -23,20 +23,28 @@ def clean(s):  # the same steps as clean() in app/search-intent.js
     return re.sub(" +", " ", "".join(c if unicodedata.category(c)[0] in "LMN" else " " for c in s)).strip()
 
 
-def rows():
+FINER = {"situations-6", "situations-7", "finer"}  # industries and schemes one by one: for train_meaning.py, too much for the small model
+
+
+def rows(finer=False):
     out = []  # (situation, text, weight)
     for f in sorted(SRC.glob("situations-*.txt")):
+        if f.stem in FINER and not finer:
+            continue
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip() or line.startswith("#"):
                 continue
             p = [x.strip() for x in line.split("|")]
             assert len(p) == LANGS + 1 and all(p), f"{f.name}:{n} needs a situation and {LANGS} phrases"
             out += [(p[0], x, 1.0) for x in p[1:]]
-    for line in (SRC / "words.txt").read_text(encoding="utf-8").splitlines():
-        if line.startswith("#"):
+    for name, weight in (("words", 0.6), ("finer", 1.0)):
+        if name in FINER and not finer:
             continue
-        intent, _, words = line.split("|")
-        out += [(intent, w.strip(), 0.6) for w in words.split(";") if w.strip()]
+        for line in (SRC / f"{name}.txt").read_text(encoding="utf-8").splitlines():
+            if line.startswith("#"):
+                continue
+            intent, _, words = line.split("|")
+            out += [(intent, w.strip(), weight) for w in words.split(";") if w.strip()]
     out += [(s, t, 0.5) for s, _, t in json.loads((SRC / "haq-text.json").read_text(encoding="utf-8"))]
     return out
 

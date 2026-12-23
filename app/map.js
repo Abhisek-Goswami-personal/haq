@@ -5,6 +5,7 @@ import { COUNTRIES, EU_STATES, checklistFor, clockFor, clockIcs, clockItems, hom
 import { loadPack, savePdf } from "./common.js";
 import { addDictionary, t } from "./i18n.js";
 import { readBusiness } from "./describe.js";
+import { industryFor, loadMeaning } from "./search-intent.js";
 import { describePanel, tx } from "./describe-ui.js";
 
 const $ = (id) => document.getElementById(id);
@@ -89,6 +90,7 @@ async function init() {
   setInterval(() => $("m-aware").value && clock(), 30e3);
   laws();
   $("law-q")?.addEventListener("input", laws);
+  $("law-q")?.addEventListener("focus", () => loadMeaning().then(laws), { once: true });
   document.addEventListener("haq:lang", laws);
   $("m-cli").addEventListener("change", clock);
   $("m-ind").addEventListener("change", clock);
@@ -103,7 +105,8 @@ async function init() {
     hint: "Optional. For example: “Fintech app in India with EU users.” Haq picks the industry and regions for you to check.",
     empty: "Nothing recognised yet. Try your industry and where your customers are.",
     button: "Show the laws for this",
-    read: readBusiness,
+    // The words first; when they name no industry, what the sentence means.
+    read: (text) => { const f = readBusiness(text); return f.industry.length ? f : { ...f, industry: industryFor(text) }; },
     render: (f) => ({ chips: [
       ...f.industry.map((id) => `${tx("Industry")}: ${label(pack.industries, id)}`),
       ...f.home.map((id) => `${tx("Based in")}: ${label(pack.regions, id)}`),
@@ -423,7 +426,8 @@ function laws() {
   const tag = (it) => CHECKED[it.id] ? `<span class="la-tag ok">${esc(tr("Checked here"))}</span>`
     : PLANNED.has(it.id) ? `<span class="la-tag soon">${esc(tr("Notice check planned for Haq 2.0"))}</span>`
     : `<a class="la-tag map" href="${link(it)}">${esc(tr("See what it needs in the map"))}</a>`;
-  const shown = pack.items.filter(hit);
+  let shown = pack.items.filter(hit);
+  if (!shown.length) { const ind = industryFor(q); shown = pack.items.filter((it) => it.industries.some((i) => ind.includes(i))); } // "i run a hospital": the laws for that industry
   $("law-n").textContent = String(pack.items.length);
   box.innerHTML = shown.length ? pack.regions.map((r) => {
     const list = shown.filter((it) => it.regions[0] === r.id);
