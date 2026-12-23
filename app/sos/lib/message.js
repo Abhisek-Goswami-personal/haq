@@ -50,6 +50,7 @@ export function buildMessage(fix, lang = "en", style = "a") {
   const map = fix && Number.isFinite(fix.lat) && Number.isFinite(fix.lon) ? `\nMap: https://maps.google.com/?q=${fix.lat.toFixed(5)},${fix.lon.toFixed(5)}` : ""; // after the first 160 characters; a tap opens the place
   const floors = !fix?.floor && Number.isInteger(fix?.floors) ? `\nHeight: about ${Math.abs(fix.floors)} m ${fix.floors > 0 ? "up" : "down"} since start (guess: ${fix.floors > 0 ? "climbed" : "went down"} ${Math.max(1, Math.round(Math.abs(fix.floors) / 4))} floor${Math.abs(fix.floors) >= 6 ? "s" : ""}), not confirmed` : ""; // a typed floor wins
   const people = fix?.people === "dark" ? "\nPeople nearby: too dark for the camera to count" : Number.isInteger(fix?.people) ? `\nPeople nearby: ${fix.people} (camera, not confirmed)` : ""; // only when the camera ran
+  const ran = fix?.ran ? `\nMovement: started running ${fix.ran} (phone guess, not confirmed)` : ""; // only after Followed or Hurt was tapped
   const live = fix?.live ? `\nLive: ${fix.live}` : ""; // the private live-location link, end-to-end encrypted
-  return `${head}${people}${floors}\n${tail}${map}${live}`; // fields below the first 160 characters, so they never push out the place or a FALL
+  return `${head}${ran}${people}${floors}\n${tail}${map}${live}`; // fields below the first 160 characters, so they never push out the place or a FALL
 }

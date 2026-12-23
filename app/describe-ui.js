@@ -2,6 +2,7 @@
 // What people type stays on this device; Haq shows what it understood and changes
 // nothing until they tap the button.
 import { t, addDictionary } from "./i18n.js";
+import { loadMeaning } from "./search-intent.js";
 
 const DICT = {
   hi: { "Work": "काम", "Farmer": "किसान", "Government job": "सरकारी नौकरी", "Daily wage or gig work": "दिहाड़ी या गिग काम", "Own business or shop": "अपना काम या दुकान", "Student": "छात्र", "Retired": "रिटायर", "Homemaker": "गृहिणी", "No job right now": "अभी नौकरी नहीं", "Salaried job": "वेतन वाली नौकरी", "Bank account": "बैंक खाता", "Pregnant or new mother": "गर्भवती या नई माँ", "PF, ESI or NPS": "PF, ESI या NPS", "Pays income tax": "आयकर देते हैं", "Describe yourself in a sentence": "एक वाक्य में अपने बारे में बताएँ", "Optional. For example: “I'm a 45-year-old farmer with a bank account.” Haq fills in the answers below for you to check.": "वैकल्पिक। जैसे: “मैं 45 साल का किसान हूँ और मेरा बैंक खाता है।” Haq नीचे के जवाब भर देता है, आप जाँच लें।", "Describe your business in a sentence": "एक वाक्य में अपने व्यवसाय के बारे में बताएँ", "Optional. For example: “Fintech app in India with EU users.” Haq picks the industry and regions for you to check.": "वैकल्पिक। जैसे: “भारत में फ़िनटेक ऐप, यूरोपीय संघ के उपयोगकर्ता।” Haq उद्योग और क्षेत्र चुन देता है, आप जाँच लें।", "Haq understood:": "Haq ने समझा:", "Use these answers": "ये जवाब भरें", "Show the laws for this": "इसके लिए क़ानून दिखाएँ", "Answers filled in. Check them below.": "जवाब भर दिए। नीचे जाँच लें।", "Nothing recognised yet. Try your age, your work or “bank account”.": "अभी कुछ पहचाना नहीं गया। अपनी उम्र, काम या “बैंक खाता” लिखकर देखें।", "Nothing recognised yet. Try your industry and where your customers are.": "अभी कुछ पहचाना नहीं गया। अपना उद्योग और आपके ग्राहक कहाँ हैं, लिखकर देखें।", "With these answers, {n} schemes may fit": "इन जवाबों से {n} योजनाएँ मेल खा सकती हैं", "Industry": "उद्योग", "Based in": "कहाँ से", "Customers in": "ग्राहक कहाँ", "Age": "उम्र", "Income": "आय", "Suggestions only. Check every answer: only true answers give the right result.": "ये केवल सुझाव हैं। हर जवाब जाँचें: सही जवाब से ही सही नतीजा मिलता है।" },
@@ -40,6 +41,8 @@ export function describePanel(el, o) {
       ? `<p class="describe-got">${esc(tx("Haq understood:"))}</p><ul class="describe-chips">${r.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>${r.note ? `<p class="describe-note">${esc(r.note)}</p>` : ""}<button type="button" class="btn primary small describe-use">${esc(tx(o.button))}</button><p class="describe-warn">${esc(tx("Suggestions only. Check every answer: only true answers give the right result."))}</p>`
       : `<p class="describe-note">${esc(tx(o.empty))}</p>`;
   };
+  // What whole sentences mean is loaded when someone starts here, then the answer is worked out again.
+  box.addEventListener("focus", () => loadMeaning().then((ok) => { if (ok && el.contains(box) && box.value.trim() && !used) draw(); }), { once: true });
   box.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(draw, 300); });
   out.addEventListener("click", (e) => {
     if (!e.target.closest(".describe-use") || !found) return;

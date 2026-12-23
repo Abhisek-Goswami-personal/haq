@@ -1,5 +1,6 @@
 // Haq Scam page. Answers stay on this device for this visit only; nothing is sent.
-import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, lawsFor, nowIn, isFuture, zoneOffset, typesFromText } from "./scam-engine.js";
+import { countryFor, routesFor, firstSteps, reportFields, reportText, fromLink, lawsFor, nowIn, isFuture, zoneOffset, typesFromText, useMeaning } from "./scam-engine.js";
+import { load as loadIntent, scamKind } from "./search-intent.js";
 import { icon } from "./icons.js";
 import { keepDraft } from "./draft.js";
 import { loadPack, savePdf } from "./common.js";
@@ -26,6 +27,7 @@ const main = $("scam-main");
 const checkbox = (name, it) => `<label class="chip"><input type="checkbox" name="${name}" value="${esc(it.id)}"> <span>${esc(tr(it.name))}</span></label>`;
 
 async function init() {
+  useMeaning(scamKind); loadIntent(); // so the free-text boxes understand sentences too
   try {
     pack = await loadPack("packs/scam/world.json");
   } catch (e) {

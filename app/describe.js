@@ -53,6 +53,13 @@ export function readPerson(text) {
   return out;
 }
 
+// The answers that go with a need ("rains destroyed our field" is a farmer). Only when the need is clear; the person checks them.
+const NEED = {
+  "pm-kisan": { work: "farmer" }, eshram: { work: "unorganised" }, "pm-sym": { work: "unorganised" }, nsp: { work: "student" }, pmmvy: { sex: "woman", mother: true },
+  "tg-certificate": { sex: "transgender" }, "ab-tg-plus": { sex: "transgender" }, "garima-greh": { sex: "transgender" }, "smile-scholarship": { sex: "transgender", work: "student" },
+};
+export const answersFor = (schemes) => (schemes.length === 1 ? { ...NEED[schemes[0]] } : {});
+
 // ---------- Compliance map: a business ----------
 const INDUSTRY = [
   ["finance", [/\b(fintech|bank\w*|banco|banque|zahlung\w*|pagos?|paiements?|payments?|lending|nbfc|upi|wallet|finance|financial|credit|loans?)\b/, "फिनटेक", "ফিনটেক"]],

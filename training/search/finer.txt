@@ -1,0 +1,349 @@
+# Which industry a business is in, and which scheme a person needs. label | language | phrases, separated by ;
+# The label after the dot is an id of packs/map/world.json (industries) or packs/benefits/india.json (schemes); none means Haq has no scheme for it.
+business.automotive|en|we make car parts; our garage repairs cars; i sell used cars; we build electric scooters; car dealership; we make brake pads for car makers; connected car software; motorcycle showroom; tyre maker; truck and bus company; vehicle charging and ev maker; we supply seats to car companies
+business.automotive|hinglish|gaadi ke parts banate hain; meri car garage hai; bike showroom hai; purani gaadi bechta hoon; electric scooter banate hain; tyre ki company
+business.automotive|hi|हम गाड़ी के पुर्जे बनाते हैं; मेरा कार गैराज है; बाइक शोरूम; पुरानी कारें बेचता हूँ; इलेक्ट्रिक स्कूटर बनाते हैं
+business.automotive|bn|আমরা গাড়ির যন্ত্রাংশ বানাই; আমার গাড়ির গ্যারেজ আছে; বাইকের শোরুম; পুরনো গাড়ি বিক্রি করি; বৈদ্যুতিক স্কুটার বানাই
+business.automotive|mr|आम्ही गाडीचे सुटे भाग बनवतो; माझे कार गॅरेज आहे; बाइक शोरूम; जुन्या गाड्या विकतो; इलेक्ट्रिक स्कूटर बनवतो
+business.automotive|ta|நாங்கள் கார் பாகங்கள் தயாரிக்கிறோம்; எனக்கு கார் கேரேஜ் உள்ளது; பைக் ஷோரூம்; பழைய கார்கள் விற்கிறேன்; மின்சார ஸ்கூட்டர் தயாரிக்கிறோம்
+business.automotive|te|మేము కారు విడిభాగాలు తయారు చేస్తాం; నాకు కార్ గ్యారేజ్ ఉంది; బైక్ షోరూమ్; పాత కార్లు అమ్ముతాను; ఎలక్ట్రిక్ స్కూటర్లు తయారు చేస్తాం
+business.automotive|kn|ನಾವು ಕಾರಿನ ಬಿಡಿಭಾಗ ತಯಾರಿಸುತ್ತೇವೆ; ನನ್ನ ಕಾರ್ ಗ್ಯಾರೇಜ್ ಇದೆ; ಬೈಕ್ ಶೋರೂಮ್; ಹಳೆಯ ಕಾರು ಮಾರುತ್ತೇನೆ; ಎಲೆಕ್ಟ್ರಿಕ್ ಸ್ಕೂಟರ್ ತಯಾರಿಸುತ್ತೇವೆ
+business.automotive|ml|ഞങ്ങൾ കാർ ഭാഗങ്ങൾ നിർമ്മിക്കുന്നു; എനിക്ക് കാർ ഗാരേജ് ഉണ്ട്; ബൈക്ക് ഷോറൂം; പഴയ കാറുകൾ വിൽക്കുന്നു; ഇലക്ട്രിക് സ്കൂട്ടർ നിർമ്മിക്കുന്നു
+business.automotive|ur|ہم گاڑی کے پرزے بناتے ہیں; میرا کار گیراج ہے; بائیک شوروم; پرانی گاڑیاں بیچتا ہوں; الیکٹرک اسکوٹر بناتے ہیں
+business.automotive|es|fabricamos piezas para coches; tengo un taller mecánico; concesionario de autos; vendo coches usados; fabricamos motos eléctricas
+business.automotive|fr|nous fabriquons des pièces automobiles; j'ai un garage auto; concession automobile; je vends des voitures d'occasion; nous fabriquons des scooters électriques
+business.automotive|de|wir bauen Autoteile; ich habe eine Kfz-Werkstatt; Autohaus; ich verkaufe Gebrauchtwagen; wir bauen Elektroroller
+business.healthcare|en|i run a hospital; we are a clinic; i am a doctor with my own practice; dental clinic; our lab does blood tests; pharmacy shop; we make medicines; telemedicine app for patients; nursing home; physiotherapy centre; we keep patient records; we make medical devices; online doctor consultation; ambulance company
+business.healthcare|hinglish|mera hospital hai; clinic chalata hoon; main doctor hoon apna clinic; dawai ki dukaan; hum dawai banate hain; blood test lab hai; mareezon ka record rakhte hain
+business.healthcare|hi|मेरा अस्पताल है; मैं क्लिनिक चलाता हूँ; दवा की दुकान; हम दवाइयाँ बनाते हैं; ख़ून जाँच की लैब; मरीज़ों का रिकॉर्ड रखते हैं
+business.healthcare|bn|আমার হাসপাতাল আছে; আমি ক্লিনিক চালাই; ওষুধের দোকান; আমরা ওষুধ বানাই; রক্ত পরীক্ষার ল্যাব; রোগীদের রেকর্ড রাখি
+business.healthcare|mr|माझे रुग्णालय आहे; मी दवाखाना चालवतो; औषधांचे दुकान; आम्ही औषधे बनवतो; रक्त तपासणी लॅब; रुग्णांच्या नोंदी ठेवतो
+business.healthcare|ta|நான் மருத்துவமனை நடத்துகிறேன்; கிளினிக் நடத்துகிறேன்; மருந்து கடை; நாங்கள் மருந்து தயாரிக்கிறோம்; இரத்தப் பரிசோதனை ஆய்வகம்; நோயாளி பதிவுகள் வைக்கிறோம்
+business.healthcare|te|నేను ఆసుపత్రి నడుపుతున్నాను; క్లినిక్ నడుపుతున్నాను; మందుల షాపు; మేము మందులు తయారు చేస్తాం; రక్త పరీక్ష ల్యాబ్; రోగుల రికార్డులు ఉంచుతాం
+business.healthcare|kn|ನಾನು ಆಸ್ಪತ್ರೆ ನಡೆಸುತ್ತೇನೆ; ಕ್ಲಿನಿಕ್ ನಡೆಸುತ್ತೇನೆ; ಔಷಧಿ ಅಂಗಡಿ; ನಾವು ಔಷಧಿ ತಯಾರಿಸುತ್ತೇವೆ; ರಕ್ತ ಪರೀಕ್ಷೆ ಲ್ಯಾಬ್; ರೋಗಿಗಳ ದಾಖಲೆ ಇಡುತ್ತೇವೆ
+business.healthcare|ml|ഞാൻ ആശുപത്രി നടത്തുന്നു; ക്ലിനിക് നടത്തുന്നു; മരുന്നുകട; ഞങ്ങൾ മരുന്ന് നിർമ്മിക്കുന്നു; രക്തപരിശോധന ലാബ്; രോഗികളുടെ രേഖകൾ സൂക്ഷിക്കുന്നു
+business.healthcare|ur|میرا ہسپتال ہے; میں کلینک چلاتا ہوں; دوائیوں کی دکان; ہم دوائیں بناتے ہیں; خون ٹیسٹ کی لیب; مریضوں کا ریکارڈ رکھتے ہیں
+business.healthcare|es|dirijo un hospital; tengo una clínica; clínica dental; tengo una farmacia; fabricamos medicamentos; guardamos historiales de pacientes
+business.healthcare|fr|je dirige un hôpital; j'ai une clinique; cabinet dentaire; j'ai une pharmacie; nous fabriquons des médicaments; nous gardons les dossiers des patients
+business.healthcare|de|ich leite ein Krankenhaus; ich habe eine Arztpraxis; Zahnarztpraxis; ich habe eine Apotheke; wir stellen Medikamente her; wir speichern Patientenakten
+business.finance|en|we are a small bank; we take card payments; crypto exchange; we give loans; money transfer app; nbfc; credit cooperative; stock broker; payment gateway; we run a wallet app; microfinance company; mutual fund adviser; chartered accountant firm; tax filing service; we lend to small shops; trading platform
+business.finance|hinglish|hum chhota bank hain; card payment lete hain; hum loan dete hain; paise bhejne ka app; share broker hoon; crypto exchange chalate hain; ca firm hai
+business.finance|hi|हम एक छोटा बैंक हैं; हम कार्ड से भुगतान लेते हैं; हम लोन देते हैं; पैसे भेजने का ऐप; शेयर ब्रोकर; क्रिप्टो एक्सचेंज
+business.finance|bn|আমরা একটি ছোট ব্যাংক; আমরা কার্ডে পেমেন্ট নিই; আমরা ঋণ দিই; টাকা পাঠানোর অ্যাপ; শেয়ার ব্রোকার; ক্রিপ্টো এক্সচেঞ্জ
+business.finance|mr|आम्ही एक छोटी बँक आहोत; आम्ही कार्ड पेमेंट घेतो; आम्ही कर्ज देतो; पैसे पाठवण्याचे ॲप; शेअर ब्रोकर; पतसंस्था
+business.finance|ta|நாங்கள் ஒரு சிறிய வங்கி; கார்டு கட்டணம் பெறுகிறோம்; நாங்கள் கடன் தருகிறோம்; பணம் அனுப்பும் செயலி; பங்கு தரகர்; கிரிப்டோ எக்ஸ்சேஞ்ச்
+business.finance|te|మాది చిన్న బ్యాంకు; కార్డు చెల్లింపులు తీసుకుంటాం; మేము రుణాలు ఇస్తాం; డబ్బు పంపే యాప్; షేర్ బ్రోకర్; క్రిప్టో ఎక్స్ఛేంజ్
+business.finance|kn|ನಾವು ಸಣ್ಣ ಬ್ಯಾಂಕ್; ಕಾರ್ಡ್ ಪಾವತಿ ಪಡೆಯುತ್ತೇವೆ; ನಾವು ಸಾಲ ಕೊಡುತ್ತೇವೆ; ಹಣ ಕಳುಹಿಸುವ ಆ್ಯಪ್; ಷೇರು ಬ್ರೋಕರ್; ಕ್ರಿಪ್ಟೋ ಎಕ್ಸ್‌ಚೇಂಜ್
+business.finance|ml|ഞങ്ങൾ ഒരു ചെറിയ ബാങ്കാണ്; കാർഡ് പേയ്മെന്റ് സ്വീകരിക്കുന്നു; ഞങ്ങൾ വായ്പ നൽകുന്നു; പണം അയയ്ക്കുന്ന ആപ്പ്; ഓഹരി ബ്രോക്കർ; ക്രിപ്റ്റോ എക്സ്ചേഞ്ച്
+business.finance|ur|ہم ایک چھوٹا بینک ہیں; ہم کارڈ سے ادائیگی لیتے ہیں; ہم قرض دیتے ہیں; پیسے بھیجنے کی ایپ; شیئر بروکر; کرپٹو ایکسچینج
+business.finance|es|somos un banco pequeño; aceptamos pagos con tarjeta; damos préstamos; app para enviar dinero; corredor de bolsa; casa de cambio de criptomonedas; gestoría fiscal
+business.finance|fr|nous sommes une petite banque; nous acceptons les paiements par carte; nous accordons des prêts; appli de transfert d'argent; courtier en bourse; plateforme de cryptomonnaies; cabinet comptable
+business.finance|de|wir sind eine kleine Bank; wir nehmen Kartenzahlungen an; wir vergeben Kredite; App zum Geldsenden; Börsenmakler; Kryptobörse; Steuerkanzlei
+business.insurance|en|we sell insurance policies; i am an insurance agent; health insurance company; we settle claims; car insurance startup; insurance broker office; life cover provider; we price premiums; reinsurance firm; third party claims administrator
+business.insurance|hinglish|hum bima bechte hain; insurance agent hoon; claim settle karte hain; health insurance company hai; policy bechta hoon
+business.insurance|hi|हम बीमा बेचते हैं; मैं बीमा एजेंट हूँ; स्वास्थ्य बीमा कंपनी; हम क्लेम निपटाते हैं; पॉलिसी बेचता हूँ
+business.insurance|bn|আমরা বিমা বিক্রি করি; আমি বিমা এজেন্ট; স্বাস্থ্য বিমা কোম্পানি; আমরা বিমার দাবি মেটাই; পলিসি বিক্রি করি
+business.insurance|mr|आम्ही विमा विकतो; मी विमा एजंट आहे; आरोग्य विमा कंपनी; आम्ही विमा दावे निकाली काढतो; पॉलिसी विकतो
+business.insurance|ta|நாங்கள் காப்பீடு விற்கிறோம்; நான் காப்பீட்டு முகவர்; மருத்துவ காப்பீட்டு நிறுவனம்; காப்பீட்டு கோரிக்கைகளை தீர்க்கிறோம்; பாலிசி விற்கிறேன்
+business.insurance|te|మేము బీమా అమ్ముతాం; నేను బీమా ఏజెంట్‌ని; ఆరోగ్య బీమా కంపెనీ; బీమా క్లెయిమ్‌లు పరిష్కరిస్తాం; పాలసీలు అమ్ముతాను
+business.insurance|kn|ನಾವು ವಿಮೆ ಮಾರುತ್ತೇವೆ; ನಾನು ವಿಮಾ ಏಜೆಂಟ್; ಆರೋಗ್ಯ ವಿಮಾ ಕಂಪನಿ; ವಿಮಾ ಕ್ಲೈಮ್ ಇತ್ಯರ್ಥ ಮಾಡುತ್ತೇವೆ; ಪಾಲಿಸಿ ಮಾರುತ್ತೇನೆ
+business.insurance|ml|ഞങ്ങൾ ഇൻഷുറൻസ് വിൽക്കുന്നു; ഞാൻ ഇൻഷുറൻസ് ഏജന്റാണ്; ആരോഗ്യ ഇൻഷുറൻസ് കമ്പനി; ഇൻഷുറൻസ് ക്ലെയിം തീർപ്പാക്കുന്നു; പോളിസി വിൽക്കുന്നു
+business.insurance|ur|ہم بیمہ بیچتے ہیں; میں انشورنس ایجنٹ ہوں; ہیلتھ انشورنس کمپنی; ہم کلیم نمٹاتے ہیں; پالیسی بیچتا ہوں
+business.insurance|es|vendemos seguros; soy agente de seguros; aseguradora de salud; gestionamos siniestros; correduría de seguros; vendo pólizas
+business.insurance|fr|nous vendons des assurances; je suis agent d'assurance; mutuelle santé; nous gérons les sinistres; cabinet de courtage en assurance; je vends des contrats d'assurance
+business.insurance|de|wir verkaufen Versicherungen; ich bin Versicherungsvertreter; Krankenversicherung Unternehmen; wir bearbeiten Schadensfälle; Versicherungsmakler; ich verkaufe Policen
+business.tech|en|i make a mobile app for kids; we build software; saas startup; i am a freelance web developer; cloud hosting company; it services firm; our game has many players; we make websites for clients; social media app; cyber security company; our app has users in many countries; we outsource coding; data analytics tool; hr software for companies; dating app
+business.tech|hinglish|hum app banate hain; software company hai; website banata hoon; freelance developer hoon; it company chalate hain; game banaya hai; cloud service dete hain
+business.tech|hi|हम ऐप बनाते हैं; सॉफ़्टवेयर कंपनी; मैं वेबसाइट बनाता हूँ; फ्रीलांस डेवलपर; आईटी कंपनी; हमने गेम बनाया है; क्लाउड सेवा
+business.tech|bn|আমরা অ্যাপ বানাই; সফটওয়্যার কোম্পানি; আমি ওয়েবসাইট বানাই; ফ্রিল্যান্স ডেভেলপার; আইটি কোম্পানি; আমরা গেম বানাই; ক্লাউড পরিষেবা
+business.tech|mr|आम्ही ॲप बनवतो; सॉफ्टवेअर कंपनी; मी वेबसाइट बनवतो; फ्रीलान्स डेव्हलपर; आयटी कंपनी; आम्ही गेम बनवतो; क्लाउड सेवा
+business.tech|ta|நாங்கள் செயலி உருவாக்குகிறோம்; மென்பொருள் நிறுவனம்; நான் இணையதளம் உருவாக்குகிறேன்; ஃப்ரீலான்ஸ் டெவலப்பர்; ஐடி நிறுவனம்; கேம் உருவாக்குகிறோம்; கிளவுட் சேவை
+business.tech|te|మేము యాప్ తయారు చేస్తాం; సాఫ్ట్‌వేర్ కంపెనీ; నేను వెబ్‌సైట్లు తయారు చేస్తాను; ఫ్రీలాన్స్ డెవలపర్; ఐటీ కంపెనీ; గేమ్ తయారు చేశాం; క్లౌడ్ సేవ
+business.tech|kn|ನಾವು ಆ್ಯಪ್ ಮಾಡುತ್ತೇವೆ; ಸಾಫ್ಟ್‌ವೇರ್ ಕಂಪನಿ; ನಾನು ವೆಬ್‌ಸೈಟ್ ಮಾಡುತ್ತೇನೆ; ಫ್ರೀಲಾನ್ಸ್ ಡೆವಲಪರ್; ಐಟಿ ಕಂಪನಿ; ಗೇಮ್ ಮಾಡಿದ್ದೇವೆ; ಕ್ಲೌಡ್ ಸೇವೆ
+business.tech|ml|ഞങ്ങൾ ആപ്പ് നിർമ്മിക്കുന്നു; സോഫ്റ്റ്‌വെയർ കമ്പനി; ഞാൻ വെബ്സൈറ്റ് നിർമ്മിക്കുന്നു; ഫ്രീലാൻസ് ഡെവലപ്പർ; ഐടി കമ്പനി; ഗെയിം നിർമ്മിച്ചു; ക്ലൗഡ് സേവനം
+business.tech|ur|ہم ایپ بناتے ہیں; سافٹ ویئر کمپنی; میں ویب سائٹ بناتا ہوں; فری لانس ڈویلپر; آئی ٹی کمپنی; ہم نے گیم بنایا ہے; کلاؤڈ سروس
+business.tech|es|hacemos una app móvil; empresa de software; hago páginas web; desarrollador freelance; empresa de informática; creamos un videojuego; servicio en la nube
+business.tech|fr|nous créons une appli mobile; éditeur de logiciels; je fais des sites web; développeur freelance; société informatique; nous avons créé un jeu vidéo; hébergement cloud
+business.tech|de|wir entwickeln eine App; Softwarefirma; ich baue Webseiten; freiberuflicher Entwickler; IT-Dienstleister; wir haben ein Computerspiel entwickelt; Cloud-Anbieter
+business.ai|en|we train ai models; our chatbot answers customers; we make a face recognition tool; machine learning startup; we use ai to choose job applicants; image generator app; voice cloning service; our robot learns by itself; large language model company; we sell an ai assistant; algorithm that predicts who will repay
+business.ai|hinglish|hum ai model banate hain; hamara chatbot hai; face recognition banate hain; ai se cv chante hain; machine learning startup
+business.ai|hi|हम एआई मॉडल बनाते हैं; हमारा चैटबॉट ग्राहकों को जवाब देता है; चेहरा पहचानने का टूल; एआई से उम्मीदवार चुनते हैं; मशीन लर्निंग स्टार्टअप
+business.ai|bn|আমরা এআই মডেল বানাই; আমাদের চ্যাটবট গ্রাহকদের উত্তর দেয়; মুখ চেনার টুল; এআই দিয়ে প্রার্থী বাছি; মেশিন লার্নিং স্টার্টআপ
+business.ai|mr|आम्ही एआय मॉडेल बनवतो; आमचा चॅटबॉट ग्राहकांना उत्तर देतो; चेहरा ओळखणारे साधन; एआय वापरून उमेदवार निवडतो; मशीन लर्निंग स्टार्टअप
+business.ai|ta|நாங்கள் ஏஐ மாடல் உருவாக்குகிறோம்; எங்கள் சாட்பாட் பதில் சொல்கிறது; முகம் அடையாளம் காணும் கருவி; செயற்கை நுண்ணறிவு நிறுவனம்; இயந்திர கற்றல் ஸ்டார்ட்அப்
+business.ai|te|మేము ఏఐ మోడల్ తయారు చేస్తాం; మా చాట్‌బాట్ కస్టమర్లకు జవాబిస్తుంది; ముఖాన్ని గుర్తించే సాధనం; కృత్రిమ మేధస్సు కంపెనీ; మెషిన్ లెర్నింగ్ స్టార్టప్
+business.ai|kn|ನಾವು ಎಐ ಮಾದರಿ ಮಾಡುತ್ತೇವೆ; ನಮ್ಮ ಚಾಟ್‌ಬಾಟ್ ಗ್ರಾಹಕರಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ; ಮುಖ ಗುರುತಿಸುವ ಸಾಧನ; ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಕಂಪನಿ; ಮೆಷಿನ್ ಲರ್ನಿಂಗ್ ಸ್ಟಾರ್ಟ್‌ಅಪ್
+business.ai|ml|ഞങ്ങൾ എഐ മോഡൽ നിർമ്മിക്കുന്നു; ഞങ്ങളുടെ ചാറ്റ്ബോട്ട് മറുപടി നൽകുന്നു; മുഖം തിരിച്ചറിയുന്ന ഉപകരണം; നിർമ്മിത ബുദ്ധി കമ്പനി; മെഷീൻ ലേണിംഗ് സ്റ്റാർട്ടപ്പ്
+business.ai|ur|ہم اے آئی ماڈل بناتے ہیں; ہمارا چیٹ بوٹ گاہکوں کو جواب دیتا ہے; چہرہ پہچاننے کا ٹول; مصنوعی ذہانت کی کمپنی; مشین لرننگ اسٹارٹ اپ
+business.ai|es|entrenamos modelos de ia; nuestro chatbot atiende clientes; reconocimiento facial; empresa de inteligencia artificial; usamos ia para elegir candidatos; startup de aprendizaje automático
+business.ai|fr|nous entraînons des modèles d'ia; notre chatbot répond aux clients; reconnaissance faciale; société d'intelligence artificielle; nous trions les candidats avec l'ia; startup d'apprentissage automatique
+business.ai|de|wir trainieren KI-Modelle; unser Chatbot beantwortet Kundenfragen; Gesichtserkennung; Firma für künstliche Intelligenz; wir wählen Bewerber mit KI aus; Startup für maschinelles Lernen
+business.ecommerce|en|online shop in germany; i sell clothes online; restaurant with a loyalty app; grocery delivery; i have a small shop; we sell handmade jewellery on our website; supermarket chain; marketplace for sellers; we ship orders abroad; bakery taking orders on whatsapp; furniture store; hotel booking desk; flower shop with online orders; fashion brand; we sell on amazon
+business.ecommerce|hinglish|online kapde bechta hoon; meri chhoti dukaan hai; restaurant hai loyalty app ke saath; kirana delivery; website par jewellery bechte hain; saree online bechti hoon
+business.ecommerce|hi|मैं ऑनलाइन कपड़े बेचता हूँ; मेरी छोटी दुकान है; हमारा रेस्टोरेंट है; किराना डिलीवरी; वेबसाइट पर गहने बेचते हैं; सुपरमार्केट
+business.ecommerce|bn|আমি অনলাইনে জামাকাপড় বিক্রি করি; আমার ছোট দোকান আছে; আমাদের রেস্তোরাঁ আছে; মুদি ডেলিভারি; ওয়েবসাইটে গয়না বিক্রি করি; সুপারমার্কেট
+business.ecommerce|mr|मी ऑनलाइन कपडे विकतो; माझे छोटे दुकान आहे; आमचे रेस्टॉरंट आहे; किराणा डिलिव्हरी; वेबसाइटवर दागिने विकतो; सुपरमार्केट
+business.ecommerce|ta|நான் ஆன்லைனில் துணி விற்கிறேன்; எனக்கு சிறிய கடை உள்ளது; எங்களிடம் உணவகம் உள்ளது; மளிகை டெலிவரி; இணையத்தில் நகை விற்கிறோம்; சூப்பர் மார்க்கெட்
+business.ecommerce|te|నేను ఆన్‌లైన్‌లో బట్టలు అమ్ముతాను; నాకు చిన్న దుకాణం ఉంది; మాకు రెస్టారెంట్ ఉంది; కిరాణా డెలివరీ; వెబ్‌సైట్‌లో నగలు అమ్ముతాం; సూపర్ మార్కెట్
+business.ecommerce|kn|ನಾನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಬಟ್ಟೆ ಮಾರುತ್ತೇನೆ; ನನ್ನ ಸಣ್ಣ ಅಂಗಡಿ ಇದೆ; ನಮ್ಮ ರೆಸ್ಟೋರೆಂಟ್ ಇದೆ; ದಿನಸಿ ಡೆಲಿವರಿ; ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಆಭರಣ ಮಾರುತ್ತೇವೆ; ಸೂಪರ್ ಮಾರ್ಕೆಟ್
+business.ecommerce|ml|ഞാൻ ഓൺലൈനിൽ തുണി വിൽക്കുന്നു; എനിക്ക് ചെറിയ കടയുണ്ട്; ഞങ്ങൾക്ക് റെസ്റ്റോറന്റ് ഉണ്ട്; പലചരക്ക് ഡെലിവറി; വെബ്സൈറ്റിൽ ആഭരണം വിൽക്കുന്നു; സൂപ്പർമാർക്കറ്റ്
+business.ecommerce|ur|میں آن لائن کپڑے بیچتا ہوں; میری چھوٹی دکان ہے; ہمارا ریستوران ہے; کریانہ ڈیلیوری; ویب سائٹ پر زیور بیچتے ہیں; سپر مارکیٹ
+business.ecommerce|es|vendo ropa por internet; tengo una tienda pequeña; restaurante con app de puntos; reparto de comida a domicilio; vendemos joyas en nuestra web; supermercado
+business.ecommerce|fr|je vends des vêtements en ligne; j'ai une petite boutique; restaurant avec appli de fidélité; livraison de courses; nous vendons des bijoux sur notre site; supermarché
+business.ecommerce|de|ich verkaufe Kleidung online; ich habe einen kleinen Laden; Restaurant mit Treue-App; Lebensmittel-Lieferdienst; wir verkaufen Schmuck im Internet; Supermarkt
+business.telecom|en|telecom operator; we provide internet to homes; broadband company; we sell sim cards; mobile tower company; fibre network provider; voip calling service; bulk sms provider; cable and wifi provider; satellite internet
+business.telecom|hinglish|hum internet connection dete hain; broadband company; sim card bechte hain; mobile tower lagate hain; wifi provider hoon; bulk sms service
+business.telecom|hi|हम इंटरनेट कनेक्शन देते हैं; ब्रॉडबैंड कंपनी; सिम कार्ड बेचते हैं; मोबाइल टावर कंपनी; केबल और वाईफ़ाई सेवा; दूरसंचार कंपनी
+business.telecom|bn|আমরা ইন্টারনেট সংযোগ দিই; ব্রডব্যান্ড কোম্পানি; সিম কার্ড বিক্রি করি; মোবাইল টাওয়ার কোম্পানি; ওয়াইফাই পরিষেবা; টেলিকম কোম্পানি
+business.telecom|mr|आम्ही इंटरनेट कनेक्शन देतो; ब्रॉडबँड कंपनी; सिम कार्ड विकतो; मोबाइल टॉवर कंपनी; वायफाय सेवा; दूरसंचार कंपनी
+business.telecom|ta|நாங்கள் இணைய இணைப்பு தருகிறோம்; பிராட்பேண்ட் நிறுவனம்; சிம் கார்டு விற்கிறோம்; மொபைல் டவர் நிறுவனம்; வைஃபை சேவை; தொலைத்தொடர்பு நிறுவனம்
+business.telecom|te|మేము ఇంటర్నెట్ కనెక్షన్ ఇస్తాం; బ్రాడ్‌బ్యాండ్ కంపెనీ; సిమ్ కార్డులు అమ్ముతాం; మొబైల్ టవర్ కంపెనీ; వైఫై సేవ; టెలికాం కంపెనీ
+business.telecom|kn|ನಾವು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಕೊಡುತ್ತೇವೆ; ಬ್ರಾಡ್‌ಬ್ಯಾಂಡ್ ಕಂಪನಿ; ಸಿಮ್ ಕಾರ್ಡ್ ಮಾರುತ್ತೇವೆ; ಮೊಬೈಲ್ ಟವರ್ ಕಂಪನಿ; ವೈಫೈ ಸೇವೆ; ದೂರಸಂಪರ್ಕ ಕಂಪನಿ
+business.telecom|ml|ഞങ്ങൾ ഇന്റർനെറ്റ് കണക്ഷൻ നൽകുന്നു; ബ്രോഡ്ബാൻഡ് കമ്പനി; സിം കാർഡ് വിൽക്കുന്നു; മൊബൈൽ ടവർ കമ്പനി; വൈഫൈ സേവനം; ടെലികോം കമ്പനി
+business.telecom|ur|ہم انٹرنیٹ کنکشن دیتے ہیں; براڈ بینڈ کمپنی; سم کارڈ بیچتے ہیں; موبائل ٹاور کمپنی; وائی فائی سروس; ٹیلی کام کمپنی
+business.telecom|es|operador de telefonía; damos internet a hogares; empresa de banda ancha; vendemos tarjetas sim; red de fibra óptica; envío masivo de sms
+business.telecom|fr|opérateur téléphonique; nous fournissons internet aux foyers; fournisseur d'accès; nous vendons des cartes sim; réseau de fibre optique; envoi de sms en masse
+business.telecom|de|Mobilfunkanbieter; wir liefern Internet an Haushalte; Breitbandanbieter; wir verkaufen SIM-Karten; Glasfasernetz; Massen-SMS-Dienst
+business.energy|en|solar panel installer; we supply electricity; power plant; gas cylinder agency; petrol pump owner; wind farm; water supply company; we run ev charging stations; oil refinery; smart meter company; coal plant; hydro power
+business.energy|hinglish|solar panel lagate hain; bijli supply karte hain; petrol pump hai; gas agency hai; bijli ghar; pani ki supply karte hain; pawan chakki
+business.energy|hi|हम सोलर पैनल लगाते हैं; बिजली सप्लाई करते हैं; मेरा पेट्रोल पंप है; गैस एजेंसी; बिजलीघर; पानी की आपूर्ति कंपनी
+business.energy|bn|আমরা সোলার প্যানেল লাগাই; বিদ্যুৎ সরবরাহ করি; আমার পেট্রোল পাম্প আছে; গ্যাস এজেন্সি; বিদ্যুৎ কেন্দ্র; জল সরবরাহ কোম্পানি
+business.energy|mr|आम्ही सोलर पॅनल बसवतो; वीज पुरवठा करतो; माझा पेट्रोल पंप आहे; गॅस एजन्सी; वीज केंद्र; पाणीपुरवठा कंपनी
+business.energy|ta|நாங்கள் சோலார் பேனல் பொருத்துகிறோம்; மின்சாரம் வழங்குகிறோம்; எனக்கு பெட்ரோல் பங்க் உள்ளது; எரிவாயு ஏஜென்சி; மின் நிலையம்; குடிநீர் வழங்கும் நிறுவனம்
+business.energy|te|మేము సోలార్ ప్యానెళ్లు అమరుస్తాం; విద్యుత్ సరఫరా చేస్తాం; నాకు పెట్రోల్ బంక్ ఉంది; గ్యాస్ ఏజెన్సీ; విద్యుత్ కేంద్రం; నీటి సరఫరా కంపెనీ
+business.energy|kn|ನಾವು ಸೋಲಾರ್ ಪ್ಯಾನಲ್ ಅಳವಡಿಸುತ್ತೇವೆ; ವಿದ್ಯುತ್ ಪೂರೈಸುತ್ತೇವೆ; ನನ್ನ ಪೆಟ್ರೋಲ್ ಬಂಕ್ ಇದೆ; ಗ್ಯಾಸ್ ಏಜೆನ್ಸಿ; ವಿದ್ಯುತ್ ಸ್ಥಾವರ; ನೀರು ಪೂರೈಕೆ ಕಂಪನಿ
+business.energy|ml|ഞങ്ങൾ സോളാർ പാനൽ സ്ഥാപിക്കുന്നു; വൈദ്യുതി വിതരണം ചെയ്യുന്നു; എനിക്ക് പെട്രോൾ പമ്പ് ഉണ്ട്; ഗ്യാസ് ഏജൻസി; വൈദ്യുത നിലയം; ജലവിതരണ കമ്പനി
+business.energy|ur|ہم سولر پینل لگاتے ہیں; بجلی فراہم کرتے ہیں; میرا پیٹرول پمپ ہے; گیس ایجنسی; بجلی گھر; پانی کی فراہمی کی کمپنی
+business.energy|es|instalamos paneles solares; suministramos electricidad; tengo una gasolinera; distribuidora de gas; central eléctrica; parque eólico; empresa de agua
+business.energy|fr|nous installons des panneaux solaires; nous fournissons l'électricité; j'ai une station-service; distributeur de gaz; centrale électrique; parc éolien; compagnie des eaux
+business.energy|de|wir installieren Solaranlagen; wir liefern Strom; ich habe eine Tankstelle; Gasversorger; Kraftwerk; Windpark; Wasserwerk
+business.sustainability|en|we recycle plastic; waste collection company; carbon credit company; we write esg reports; e-waste recycling; tree planting organisation; environment consultant; we measure pollution; composting business; climate startup; scrap dealer
+business.sustainability|hinglish|plastic recycle karte hain; kachra uthane ki company; e-waste recycling; ped lagate hain; pradushan jaanch karte hain; kabaadi ka kaam; carbon credit
+business.sustainability|hi|हम प्लास्टिक रीसायकल करते हैं; कचरा उठाने की कंपनी; ई-कचरा रीसाइक्लिंग; हम पेड़ लगाते हैं; प्रदूषण जाँच; पर्यावरण सलाहकार
+business.sustainability|bn|আমরা প্লাস্টিক রিসাইকেল করি; আবর্জনা সংগ্রহের কোম্পানি; ই-বর্জ্য পুনর্ব্যবহার; আমরা গাছ লাগাই; দূষণ পরীক্ষা; পরিবেশ পরামর্শদাতা
+business.sustainability|mr|आम्ही प्लास्टिक रिसायकल करतो; कचरा उचलणारी कंपनी; ई-कचरा पुनर्वापर; आम्ही झाडे लावतो; प्रदूषण तपासणी; पर्यावरण सल्लागार
+business.sustainability|ta|நாங்கள் பிளாஸ்டிக் மறுசுழற்சி செய்கிறோம்; குப்பை சேகரிக்கும் நிறுவனம்; மின்கழிவு மறுசுழற்சி; மரம் நடுகிறோம்; மாசு பரிசோதனை; சுற்றுச்சூழல் ஆலோசகர்
+business.sustainability|te|మేము ప్లాస్టిక్ రీసైకిల్ చేస్తాం; చెత్త సేకరించే కంపెనీ; ఈ-వ్యర్థాల రీసైక్లింగ్; మేము చెట్లు నాటుతాం; కాలుష్య పరీక్ష; పర్యావరణ సలహాదారు
+business.sustainability|kn|ನಾವು ಪ್ಲಾಸ್ಟಿಕ್ ಮರುಬಳಕೆ ಮಾಡುತ್ತೇವೆ; ಕಸ ಸಂಗ್ರಹ ಕಂಪನಿ; ಇ-ತ್ಯಾಜ್ಯ ಮರುಬಳಕೆ; ಮರ ನೆಡುತ್ತೇವೆ; ಮಾಲಿನ್ಯ ಪರೀಕ್ಷೆ; ಪರಿಸರ ಸಲಹೆಗಾರ
+business.sustainability|ml|ഞങ്ങൾ പ്ലാസ്റ്റിക് പുനരുപയോഗം ചെയ്യുന്നു; മാലിന്യ ശേഖരണ കമ്പനി; ഇ-മാലിന്യ സംസ്കരണം; മരം നടുന്നു; മലിനീകരണ പരിശോധന; പരിസ്ഥിതി ഉപദേഷ്ടാവ്
+business.sustainability|ur|ہم پلاسٹک ری سائیکل کرتے ہیں; کچرا اٹھانے کی کمپنی; ای ویسٹ ری سائیکلنگ; ہم درخت لگاتے ہیں; آلودگی کی جانچ; ماحولیاتی مشیر
+business.sustainability|es|reciclamos plástico; empresa de recogida de basura; reciclaje de residuos electrónicos; plantamos árboles; medimos la contaminación; consultora ambiental; créditos de carbono
+business.sustainability|fr|nous recyclons le plastique; société de collecte des déchets; recyclage de déchets électroniques; nous plantons des arbres; nous mesurons la pollution; conseil en environnement; crédits carbone
+business.sustainability|de|wir recyceln Plastik; Müllabfuhr; Elektroschrott-Recycling; wir pflanzen Bäume; wir messen Umweltverschmutzung; Umweltberatung; CO2-Zertifikate
+business.manufacturing|en|we have a factory; steel plant; textile mill; we make furniture in our workshop; toy factory; we produce plastic bottles; machine parts maker; shoe factory; food processing unit; cement plant; we make soap and detergent; packaging unit; garment factory with workers; chemical plant; we make washing machines
+business.manufacturing|hinglish|hamari factory hai; kapde ki mill hai; plastic ki botal banate hain; loha karkhana; furniture banate hain; joote ki factory; sabun banate hain; cement plant
+business.manufacturing|hi|हमारा कारख़ाना है; कपड़ा मिल; हम प्लास्टिक की बोतलें बनाते हैं; स्टील प्लांट; फ़र्नीचर बनाते हैं; जूते की फ़ैक्टरी; साबुन बनाते हैं
+business.manufacturing|bn|আমাদের কারখানা আছে; কাপড়ের কল; আমরা প্লাস্টিকের বোতল বানাই; ইস্পাত কারখানা; আসবাব তৈরি করি; জুতোর কারখানা; সাবান বানাই
+business.manufacturing|mr|आमचा कारखाना आहे; कापड गिरणी; आम्ही प्लास्टिकच्या बाटल्या बनवतो; स्टील प्लांट; फर्निचर बनवतो; चपलांचा कारखाना; साबण बनवतो
+business.manufacturing|ta|எங்களிடம் தொழிற்சாலை உள்ளது; துணி ஆலை; பிளாஸ்டிக் பாட்டில் தயாரிக்கிறோம்; எஃகு ஆலை; மரச்சாமான் தயாரிக்கிறோம்; காலணி தொழிற்சாலை; சோப்பு தயாரிக்கிறோம்
+business.manufacturing|te|మాకు ఫ్యాక్టరీ ఉంది; బట్టల మిల్లు; ప్లాస్టిక్ సీసాలు తయారు చేస్తాం; ఉక్కు కర్మాగారం; ఫర్నిచర్ తయారు చేస్తాం; చెప్పుల ఫ్యాక్టరీ; సబ్బులు తయారు చేస్తాం
+business.manufacturing|kn|ನಮ್ಮ ಕಾರ್ಖಾನೆ ಇದೆ; ಬಟ್ಟೆ ಗಿರಣಿ; ಪ್ಲಾಸ್ಟಿಕ್ ಬಾಟಲಿ ತಯಾರಿಸುತ್ತೇವೆ; ಉಕ್ಕಿನ ಕಾರ್ಖಾನೆ; ಪೀಠೋಪಕರಣ ತಯಾರಿಸುತ್ತೇವೆ; ಚಪ್ಪಲಿ ಕಾರ್ಖಾನೆ; ಸಾಬೂನು ತಯಾರಿಸುತ್ತೇವೆ
+business.manufacturing|ml|ഞങ്ങൾക്ക് ഫാക്ടറിയുണ്ട്; തുണി മിൽ; പ്ലാസ്റ്റിക് കുപ്പി നിർമ്മിക്കുന്നു; ഉരുക്ക് ഫാക്ടറി; ഫർണിച്ചർ നിർമ്മിക്കുന്നു; ചെരുപ്പ് ഫാക്ടറി; സോപ്പ് നിർമ്മിക്കുന്നു
+business.manufacturing|ur|ہماری فیکٹری ہے; کپڑے کی مل; ہم پلاسٹک کی بوتلیں بناتے ہیں; اسٹیل پلانٹ; فرنیچر بناتے ہیں; جوتوں کی فیکٹری; صابن بناتے ہیں
+business.manufacturing|es|tenemos una fábrica; fábrica textil; fabricamos botellas de plástico; acería; hacemos muebles en nuestro taller; fábrica de zapatos; planta química
+business.manufacturing|fr|nous avons une usine; usine textile; nous fabriquons des bouteilles en plastique; aciérie; nous fabriquons des meubles; usine de chaussures; usine chimique
+business.manufacturing|de|wir haben eine Fabrik; Textilfabrik; wir stellen Plastikflaschen her; Stahlwerk; wir bauen Möbel; Schuhfabrik; Chemiewerk
+business.education|en|my school keeps student records; online classes for children; coaching centre; i run a kindergarten; university admissions office; tuition teacher; learning app for exams; music school; we train people for jobs; college with hostels; day care centre; driving school; we store marks and attendance of pupils
+business.education|hinglish|mera school hai; coaching centre chalata hoon; tuition padhata hoon; online class dete hain; bachchon ka record rakhte hain school mein; play school hai
+business.education|hi|मेरा स्कूल है; कोचिंग सेंटर चलाता हूँ; ट्यूशन पढ़ाता हूँ; ऑनलाइन क्लास देते हैं; हमारा स्कूल छात्रों का रिकॉर्ड रखता है; प्ले स्कूल
+business.education|bn|আমার স্কুল আছে; কোচিং সেন্টার চালাই; টিউশন পড়াই; অনলাইন ক্লাস নিই; আমাদের স্কুল ছাত্রদের রেকর্ড রাখে; প্লে স্কুল
+business.education|mr|माझी शाळा आहे; कोचिंग क्लास चालवतो; शिकवणी घेतो; ऑनलाइन वर्ग घेतो; आमची शाळा विद्यार्थ्यांच्या नोंदी ठेवते; बालवाडी
+business.education|ta|எனக்கு பள்ளி உள்ளது; பயிற்சி மையம் நடத்துகிறேன்; டியூஷன் எடுக்கிறேன்; ஆன்லைன் வகுப்பு நடத்துகிறோம்; எங்கள் பள்ளி மாணவர் பதிவுகளை வைக்கிறது; மழலையர் பள்ளி
+business.education|te|నాకు పాఠశాల ఉంది; కోచింగ్ సెంటర్ నడుపుతున్నాను; ట్యూషన్ చెబుతాను; ఆన్‌లైన్ క్లాసులు చెబుతాం; మా పాఠశాల విద్యార్థుల రికార్డులు ఉంచుతుంది; ప్లే స్కూల్
+business.education|kn|ನನ್ನ ಶಾಲೆ ಇದೆ; ಕೋಚಿಂಗ್ ಸೆಂಟರ್ ನಡೆಸುತ್ತೇನೆ; ಟ್ಯೂಷನ್ ಹೇಳುತ್ತೇನೆ; ಆನ್‌ಲೈನ್ ತರಗತಿ ನಡೆಸುತ್ತೇವೆ; ನಮ್ಮ ಶಾಲೆ ವಿದ್ಯಾರ್ಥಿಗಳ ದಾಖಲೆ ಇಡುತ್ತದೆ; ಶಿಶುವಿಹಾರ
+business.education|ml|എനിക്ക് സ്കൂളുണ്ട്; കോച്ചിംഗ് സെന്റർ നടത്തുന്നു; ട്യൂഷൻ എടുക്കുന്നു; ഓൺലൈൻ ക്ലാസ് നടത്തുന്നു; ഞങ്ങളുടെ സ്കൂൾ വിദ്യാർത്ഥികളുടെ രേഖകൾ സൂക്ഷിക്കുന്നു; നഴ്സറി സ്കൂൾ
+business.education|ur|میرا اسکول ہے; کوچنگ سینٹر چلاتا ہوں; ٹیوشن پڑھاتا ہوں; آن لائن کلاس دیتے ہیں; ہمارا اسکول طلبہ کا ریکارڈ رکھتا ہے; پلے اسکول
+business.education|es|tengo una escuela; academia de clases; doy clases particulares; cursos en línea para niños; la escuela guarda datos de alumnos; guardería; admisiones de la universidad
+business.education|fr|j'ai une école; centre de formation; je donne des cours particuliers; cours en ligne pour enfants; l'école garde les dossiers des élèves; crèche; admissions à l'université
+business.education|de|ich leite eine Schule; Nachhilfeinstitut; ich gebe Privatunterricht; Online-Kurse für Kinder; die Schule speichert Schülerdaten; Kindergarten; Zulassungsstelle der Universität
+business.government|en|i work in the municipal office; panchayat office software; we are a ministry department; city council; we run a citizen service portal; government tender supplier; public library; tax office; police department records; village council; state agency website; passport office
+business.government|hinglish|nagar palika mein kaam karta hoon; panchayat office; sarkari vibhag ki website; sarkari daftar ka record; sarkari tender lete hain
+business.government|hi|मैं नगर पालिका में काम करता हूँ; पंचायत कार्यालय; सरकारी विभाग की वेबसाइट; सरकारी दफ़्तर का रिकॉर्ड; सरकारी टेंडर; मंत्रालय
+business.government|bn|আমি পুরসভায় কাজ করি; পঞ্চায়েত অফিস; সরকারি দপ্তরের ওয়েবসাইট; সরকারি অফিসের রেকর্ড; সরকারি টেন্ডার; মন্ত্রণালয়
+business.government|mr|मी नगरपालिकेत काम करतो; ग्रामपंचायत कार्यालय; सरकारी विभागाची वेबसाइट; सरकारी कार्यालयातील नोंदी; सरकारी निविदा; मंत्रालय
+business.government|ta|நான் நகராட்சியில் வேலை செய்கிறேன்; ஊராட்சி அலுவலகம்; அரசுத் துறை இணையதளம்; அரசு அலுவலக பதிவுகள்; அரசு டெண்டர்; அமைச்சகம்
+business.government|te|నేను మున్సిపాలిటీలో పనిచేస్తాను; పంచాయతీ కార్యాలయం; ప్రభుత్వ శాఖ వెబ్‌సైట్; ప్రభుత్వ కార్యాలయ రికార్డులు; ప్రభుత్వ టెండర్; మంత్రిత్వ శాఖ
+business.government|kn|ನಾನು ಪುರಸಭೆಯಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ; ಪಂಚಾಯಿತಿ ಕಚೇರಿ; ಸರ್ಕಾರಿ ಇಲಾಖೆಯ ವೆಬ್‌ಸೈಟ್; ಸರ್ಕಾರಿ ಕಚೇರಿ ದಾಖಲೆ; ಸರ್ಕಾರಿ ಟೆಂಡರ್; ಸಚಿವಾಲಯ
+business.government|ml|ഞാൻ നഗരസഭയിൽ ജോലി ചെയ്യുന്നു; പഞ്ചായത്ത് ഓഫീസ്; സർക്കാർ വകുപ്പിന്റെ വെബ്സൈറ്റ്; സർക്കാർ ഓഫീസ് രേഖകൾ; സർക്കാർ ടെൻഡർ; മന്ത്രാലയം
+business.government|ur|میں بلدیہ میں کام کرتا ہوں; پنچایت دفتر; سرکاری محکمے کی ویب سائٹ; سرکاری دفتر کا ریکارڈ; سرکاری ٹینڈر; وزارت
+business.government|es|trabajo en el ayuntamiento; oficina municipal; portal de servicios al ciudadano; departamento de un ministerio; proveedor de licitaciones públicas; biblioteca pública
+business.government|fr|je travaille à la mairie; bureau municipal; portail de services aux citoyens; service d'un ministère; fournisseur de marchés publics; bibliothèque publique
+business.government|de|ich arbeite im Rathaus; Stadtverwaltung; Bürgerportal; Abteilung eines Ministeriums; Lieferant für öffentliche Aufträge; Stadtbibliothek
+schemes.vay-vandana|en|free treatment for my 75 year old mother; health card for people above 70; my grandfather is 80 and needs an operation; hospital cover for senior citizens
+schemes.vay-vandana|hinglish|70 saal se upar ka health card; dadi 75 saal ki hain unka ilaaj muft; buzurg ke liye muft operation
+schemes.vay-vandana|hi|70 साल से ऊपर वालों का हेल्थ कार्ड; दादी 75 साल की हैं उनका मुफ़्त इलाज; बुज़ुर्गों का मुफ़्त ऑपरेशन
+schemes.vay-vandana|bn|৭০ বছরের বেশি বয়সীদের হেলথ কার্ড; ঠাকুমার বয়স ৭৫ বিনামূল্যে চিকিৎসা; বয়স্কদের বিনামূল্যে অপারেশন
+schemes.vay-vandana|mr|७० वर्षांवरील लोकांसाठी आरोग्य कार्ड; आजी ७५ वर्षांची आहे मोफत उपचार; ज्येष्ठांसाठी मोफत शस्त्रक्रिया
+schemes.vay-vandana|ta|70 வயதுக்கு மேற்பட்டோருக்கான சுகாதார அட்டை; பாட்டிக்கு 75 வயது இலவச சிகிச்சை; முதியோருக்கு இலவச அறுவை சிகிச்சை
+schemes.vay-vandana|te|70 ఏళ్లు పైబడిన వారికి హెల్త్ కార్డు; నానమ్మకు 75 ఏళ్లు ఉచిత చికిత్స; వృద్ధులకు ఉచిత ఆపరేషన్
+schemes.vay-vandana|kn|70 ವರ್ಷ ಮೇಲ್ಪಟ್ಟವರಿಗೆ ಆರೋಗ್ಯ ಕಾರ್ಡ್; ಅಜ್ಜಿಗೆ 75 ವರ್ಷ ಉಚಿತ ಚಿಕಿತ್ಸೆ; ಹಿರಿಯರಿಗೆ ಉಚಿತ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ
+schemes.vay-vandana|ml|70 വയസ്സിന് മുകളിലുള്ളവർക്ക് ആരോഗ്യ കാർഡ്; മുത്തശ്ശിക്ക് 75 വയസ്സ് സൗജന്യ ചികിത്സ; വയോധികർക്ക് സൗജന്യ ശസ്ത്രക്രിയ
+schemes.vay-vandana|ur|70 سال سے اوپر کا ہیلتھ کارڈ; دادی 75 سال کی ہیں مفت علاج; بزرگوں کا مفت آپریشن
+schemes.pm-jay|en|free hospital treatment for poor family; ayushman card; we cannot pay for surgery; cashless treatment up to 5 lakh; heart operation no money; cancer treatment help for poor
+schemes.pm-jay|hinglish|garib parivar ka muft ilaaj; ayushman card kaise banaye; operation ke paise nahi hain; cancer ke ilaaj mein madad
+schemes.pm-sym|en|monthly pension for daily wage workers; pension for labourers after 60; i am a maid and want a pension; pension for street vendors; rickshaw driver old age pension
+schemes.pm-sym|hinglish|mazdoor ko pension; dihadi mazdoor ko 60 ke baad pension; kaamwali ko pension chahiye; rehdi wale ki pension
+schemes.pm-sym|hi|मज़दूरों के लिए पेंशन; दिहाड़ी मज़दूर को 60 के बाद पेंशन; कामवाली को पेंशन; रेहड़ी वाले की पेंशन
+schemes.pm-sym|bn|শ্রমিকদের পেনশন; দিনমজুরের ৬০ এর পর পেনশন; কাজের মাসির পেনশন; রিকশাচালকের পেনশন
+schemes.pm-sym|mr|मजुरांसाठी पेन्शन; रोजंदारी कामगाराला ६० नंतर पेन्शन; घरकामगाराला पेन्शन; रिक्षाचालकाची पेन्शन
+schemes.pm-sym|ta|தினக்கூலி தொழிலாளர் ஓய்வூதியம்; கூலித் தொழிலாளிக்கு 60க்கு பின் ஓய்வூதியம்; வீட்டு வேலை செய்பவருக்கு ஓய்வூதியம்
+schemes.pm-sym|te|కూలీలకు పెన్షన్; దినసరి కూలీకి 60 తర్వాత పెన్షన్; ఇంటి పనిమనిషికి పెన్షన్
+schemes.pm-sym|kn|ಕೂಲಿ ಕಾರ್ಮಿಕರಿಗೆ ಪಿಂಚಣಿ; ದಿನಗೂಲಿಗೆ 60 ನಂತರ ಪಿಂಚಣಿ; ಮನೆಕೆಲಸದವರಿಗೆ ಪಿಂಚಣಿ
+schemes.pm-sym|ml|കൂലിപ്പണിക്കാർക്ക് പെൻഷൻ; ദിവസക്കൂലിക്കാർക്ക് 60 കഴിഞ്ഞ് പെൻഷൻ; വീട്ടുജോലിക്കാർക്ക് പെൻഷൻ
+schemes.pm-sym|ur|مزدوروں کے لیے پنشن; دیہاڑی مزدور کو 60 کے بعد پنشن; گھریلو ملازمہ کو پنشن
+schemes.apy|en|i want a pension when i turn 60; save a little every month for old age; how to get pension without a government job; retirement plan for poor people; guaranteed pension from my bank
+schemes.apy|hinglish|60 ke baad pension chahiye; har mahine thoda bachakar pension; budhape ke liye bachat; bank se pension yojana
+schemes.apy|hi|60 के बाद पेंशन चाहिए; बुढ़ापे के लिए हर महीने बचत; बिना सरकारी नौकरी के पेंशन; बैंक से पेंशन योजना
+schemes.apy|bn|৬০ এর পর পেনশন চাই; বুড়ো বয়সের জন্য প্রতি মাসে সঞ্চয়; সরকারি চাকরি ছাড়া পেনশন
+schemes.apy|mr|६० नंतर पेन्शन हवी; म्हातारपणासाठी दर महिन्याला बचत; सरकारी नोकरीशिवाय पेन्शन
+schemes.apy|ta|60 வயதுக்கு பின் ஓய்வூதியம் வேண்டும்; முதுமைக்கு மாதாந்திர சேமிப்பு; அரசு வேலை இல்லாமல் ஓய்வூதியம்
+schemes.apy|te|60 తర్వాత పెన్షన్ కావాలి; వృద్ధాప్యానికి నెలనెలా పొదుపు; ప్రభుత్వ ఉద్యోగం లేకుండా పెన్షన్
+schemes.apy|kn|60 ನಂತರ ಪಿಂಚಣಿ ಬೇಕು; ವೃದ್ಧಾಪ್ಯಕ್ಕೆ ತಿಂಗಳ ಉಳಿತಾಯ; ಸರ್ಕಾರಿ ಕೆಲಸವಿಲ್ಲದೆ ಪಿಂಚಣಿ
+schemes.apy|ml|60 കഴിഞ്ഞ് പെൻഷൻ വേണം; വാർദ്ധക്യത്തിന് മാസം തോറും സമ്പാദ്യം; സർക്കാർ ജോലിയില്ലാതെ പെൻഷൻ
+schemes.apy|ur|60 کے بعد پنشن چاہیے; بڑھاپے کے لیے ہر مہینے بچت; سرکاری نوکری کے بغیر پنشن
+schemes.pmjjby|en|cheap life insurance; money for my family if i die; husband died is there any insurance money; low cost life cover from bank; 2 lakh on death
+schemes.pmjjby|hinglish|sasta jeevan bima; mere marne ke baad parivar ko paise; pati ki maut ho gayi bima ka paisa; 2 lakh ka life cover
+schemes.pmjjby|hi|सस्ता जीवन बीमा; मेरे मरने के बाद परिवार को पैसे; पति की मौत हो गई बीमा का पैसा; दो लाख का जीवन बीमा
+schemes.pmjjby|bn|সস্তা জীবন বিমা; আমি মারা গেলে পরিবার টাকা পাবে; স্বামী মারা গেছেন বিমার টাকা; দুই লাখের জীবন বিমা
+schemes.pmjjby|mr|स्वस्त जीवन विमा; मी गेल्यावर कुटुंबाला पैसे; पती वारले विम्याचे पैसे; दोन लाखांचा जीवन विमा
+schemes.pmjjby|ta|மலிவான ஆயுள் காப்பீடு; நான் இறந்தால் குடும்பத்துக்கு பணம்; கணவர் இறந்துவிட்டார் காப்பீட்டுப் பணம்
+schemes.pmjjby|te|చౌక జీవిత బీమా; నేను చనిపోతే కుటుంబానికి డబ్బు; భర్త చనిపోయారు బీమా డబ్బు
+schemes.pmjjby|kn|ಅಗ್ಗದ ಜೀವ ವಿಮೆ; ನಾನು ಸತ್ತರೆ ಕುಟುಂಬಕ್ಕೆ ಹಣ; ಗಂಡ ತೀರಿಕೊಂಡರು ವಿಮೆ ಹಣ
+schemes.pmjjby|ml|കുറഞ്ഞ ചെലവിൽ ലൈഫ് ഇൻഷുറൻസ്; ഞാൻ മരിച്ചാൽ കുടുംബത്തിന് പണം; ഭർത്താവ് മരിച്ചു ഇൻഷുറൻസ് പണം
+schemes.pmjjby|ur|سستا لائف انشورنس; میرے مرنے کے بعد خاندان کو پیسے; شوہر کا انتقال ہو گیا بیمہ کی رقم
+schemes.pmsby|en|cheap accident insurance; 20 rupees accident cover; insurance if i lose a leg or an eye; accident insurance for drivers and labourers; money after disability from accident
+schemes.pmsby|hinglish|sasta accident bima; 20 rupaye wala bima; haath pair chala jaye to bima; driver ke liye durghatna bima
+schemes.pmsby|hi|सस्ता दुर्घटना बीमा; 20 रुपये वाला बीमा; हाथ-पैर चला जाए तो बीमा; ड्राइवर के लिए दुर्घटना बीमा
+schemes.pmsby|bn|সস্তা দুর্ঘটনা বিমা; ২০ টাকার বিমা; হাত পা গেলে বিমা; ড্রাইভারের দুর্ঘটনা বিমা
+schemes.pmsby|mr|स्वस्त अपघात विमा; २० रुपयांचा विमा; हात पाय गमावल्यास विमा; चालकासाठी अपघात विमा
+schemes.pmsby|ta|மலிவான விபத்துக் காப்பீடு; 20 ரூபாய் காப்பீடு; ஓட்டுநருக்கு விபத்துக் காப்பீடு
+schemes.pmsby|te|చౌక ప్రమాద బీమా; 20 రూపాయల బీమా; డ్రైవర్‌కు ప్రమాద బీమా
+schemes.pmsby|kn|ಅಗ್ಗದ ಅಪಘಾತ ವಿಮೆ; 20 ರೂಪಾಯಿ ವಿಮೆ; ಚಾಲಕರಿಗೆ ಅಪಘಾತ ವಿಮೆ
+schemes.pmsby|ml|കുറഞ്ഞ ചെലവിൽ അപകട ഇൻഷുറൻസ്; 20 രൂപയുടെ ഇൻഷുറൻസ്; ഡ്രൈവർക്ക് അപകട ഇൻഷുറൻസ്
+schemes.pmsby|ur|سستا حادثاتی بیمہ; 20 روپے والا بیمہ; ڈرائیور کے لیے حادثاتی بیمہ
+schemes.pm-kisan|en|money for farmers every year; 6000 rupees for small farmers; i own two acres of land; help for my father's farm; crop failed no money for seeds
+schemes.pm-kisan|hinglish|kisan ko 6000 rupaye; chhoti kheti hai madad chahiye; kisan samman ki kist nahi aayi; beej ke paise nahi
+schemes.pmmvy|en|money for pregnant women; my wife is expecting our first baby; help after delivery of first child; maternity money for poor women
+schemes.pmmvy|hinglish|garbhvati ko paise; patni pet se hai madad; pehle bachche par paise; delivery ke liye sarkari madad
+schemes.nsp|en|scholarship for college; no money for school fees; my son wants to study engineering but we are poor; scholarship for sc st obc minority students; help with hostel fees
+schemes.nsp|hinglish|college ke liye scholarship; bachche ki fees nahi de sakte; padhai ke liye sarkari paise; chhatravritti form
+schemes.eshram|en|card for daily wage workers; register as a labourer; i work as a delivery boy which card do i need; construction worker registration; benefits for gig workers
+schemes.eshram|hinglish|mazdoor card banwana hai; shramik card; delivery boy ke liye card; dihadi mazdoor registration
+schemes.tg-certificate|en|change gender on my documents; transgender identity card; certificate that i am trans; legal gender change
+schemes.tg-certificate|hinglish|kinnar pehchan patra; trans certificate chahiye; gender badalwana hai documents mein
+schemes.tg-certificate|hi|किन्नर पहचान पत्र; ट्रांसजेंडर प्रमाण पत्र; दस्तावेज़ों में लिंग बदलवाना है
+schemes.tg-certificate|bn|রূপান্তরকামী পরিচয়পত্র; ট্রান্সজেন্ডার সার্টিফিকেট; কাগজে লিঙ্গ বদলাতে চাই
+schemes.tg-certificate|mr|तृतीयपंथी ओळखपत्र; ट्रान्सजेंडर प्रमाणपत्र; कागदपत्रांवर लिंग बदलायचे आहे
+schemes.tg-certificate|ta|திருநங்கை அடையாள அட்டை; திருநர் சான்றிதழ்; ஆவணங்களில் பாலினம் மாற்ற வேண்டும்
+schemes.tg-certificate|te|ట్రాన్స్‌జెండర్ గుర్తింపు కార్డు; ట్రాన్స్‌జెండర్ సర్టిఫికెట్; పత్రాల్లో లింగం మార్చాలి
+schemes.tg-certificate|kn|ತೃತೀಯ ಲಿಂಗಿ ಗುರುತಿನ ಚೀಟಿ; ಟ್ರಾನ್ಸ್‌ಜೆಂಡರ್ ಪ್ರಮಾಣಪತ್ರ; ದಾಖಲೆಗಳಲ್ಲಿ ಲಿಂಗ ಬದಲಾಯಿಸಬೇಕು
+schemes.tg-certificate|ml|ട്രാൻസ്ജെൻഡർ തിരിച്ചറിയൽ കാർഡ്; ട്രാൻസ്ജെൻഡർ സർട്ടിഫിക്കറ്റ്; രേഖകളിൽ ലിംഗം മാറ്റണം
+schemes.tg-certificate|ur|خواجہ سرا شناختی کارڈ; ٹرانسجینڈر سرٹیفکیٹ; دستاویزات میں جنس بدلوانی ہے
+schemes.ab-tg-plus|en|free surgery for transgender people; hormone therapy cost help; health card for trans person; sex reassignment surgery money
+schemes.ab-tg-plus|hinglish|kinnar ka muft ilaaj; trans surgery ke liye paise; hormone therapy madad
+schemes.ab-tg-plus|hi|किन्नरों का मुफ़्त इलाज; ट्रांसजेंडर सर्जरी के लिए मदद; हार्मोन थेरेपी का ख़र्च
+schemes.ab-tg-plus|bn|রূপান্তরকামীদের বিনামূল্যে চিকিৎসা; লিঙ্গ পরিবর্তন অস্ত্রোপচারের খরচ; হরমোন থেরাপি
+schemes.ab-tg-plus|ta|திருநர்களுக்கு இலவச சிகிச்சை; பாலின மாற்று அறுவை சிகிச்சை உதவி
+schemes.ab-tg-plus|te|ట్రాన్స్‌జెండర్లకు ఉచిత చికిత్స; లింగ మార్పిడి శస్త్రచికిత్సకు సహాయం
+schemes.smile-scholarship|en|scholarship for transgender student; trans student school fees; i am trans and want to study
+schemes.smile-scholarship|hinglish|trans student ko scholarship; kinnar padhai karna chahta hai
+schemes.smile-scholarship|hi|ट्रांसजेंडर छात्र को छात्रवृत्ति; किन्नर पढ़ना चाहता है
+schemes.smile-scholarship|bn|ট্রান্সজেন্ডার ছাত্রের বৃত্তি; রূপান্তরকামী পড়তে চায়
+schemes.smile-scholarship|ta|திருநர் மாணவருக்கு உதவித்தொகை
+schemes.smile-scholarship|te|ట్రాన్స్‌జెండర్ విద్యార్థికి స్కాలర్‌షిప్
+schemes.garima-greh|en|shelter home for transgender people; my family threw me out because i am trans; trans person needs a place to stay
+schemes.garima-greh|hinglish|trans ko ghar se nikal diya rehne ki jagah; kinnar ke liye shelter home
+schemes.garima-greh|hi|ट्रांसजेंडर के लिए आश्रय गृह; ट्रांस होने पर घर से निकाल दिया रहने की जगह चाहिए
+schemes.garima-greh|bn|রূপান্তরকামীদের আশ্রয়; ট্রান্স বলে বাড়ি থেকে বের করে দিয়েছে থাকার জায়গা চাই
+schemes.garima-greh|ta|திருநர்களுக்கான தங்குமிடம்
+schemes.garima-greh|te|ట్రాన్స్‌జెండర్లకు ఆశ్రయ గృహం
+schemes.none|en|money for my daughter's wedding; loan to start a tailoring shop; house for poor family; girl child savings; ration card; wheelchair for my disabled brother; street vendor loan; free gas connection; skill training; money to build a toilet; business loan for women
+schemes.none|hinglish|beti ki shaadi ke liye paise; dukaan kholne ke liye loan; garib ko ghar; beti ke liye bachat; ration card banwana; wheelchair chahiye; muft gas connection; mahilaon ko business loan
+schemes.none|hi|बेटी की शादी के लिए पैसे; दुकान खोलने के लिए लोन; ग़रीब को घर; बेटी के लिए बचत; राशन कार्ड; व्हीलचेयर चाहिए; मुफ़्त गैस कनेक्शन
+schemes.none|bn|মেয়ের বিয়ের জন্য টাকা; দোকান খুলতে ঋণ; গরিবের ঘর; মেয়ের জন্য সঞ্চয়; রেশন কার্ড; হুইলচেয়ার চাই; বিনামূল্যে গ্যাস সংযোগ
+schemes.none|mr|मुलीच्या लग्नासाठी पैसे; दुकान सुरू करायला कर्ज; गरिबांना घर; मुलीसाठी बचत; रेशन कार्ड; व्हीलचेअर हवी; मोफत गॅस जोडणी
+schemes.none|ta|மகள் திருமணத்துக்கு பணம்; கடை திறக்க கடன்; ஏழைக்கு வீடு; பெண் குழந்தை சேமிப்பு; ரேஷன் கார்டு; சக்கர நாற்காலி வேண்டும்
+schemes.none|te|కూతురి పెళ్లికి డబ్బు; దుకాణం పెట్టడానికి రుణం; పేదలకు ఇల్లు; ఆడపిల్ల పొదుపు; రేషన్ కార్డు; వీల్‌చైర్ కావాలి
+schemes.none|kn|ಮಗಳ ಮದುವೆಗೆ ಹಣ; ಅಂಗಡಿ ತೆರೆಯಲು ಸಾಲ; ಬಡವರಿಗೆ ಮನೆ; ಹೆಣ್ಣು ಮಗುವಿಗೆ ಉಳಿತಾಯ; ರೇಷನ್ ಕಾರ್ಡ್; ಗಾಲಿಕುರ್ಚಿ ಬೇಕು
+schemes.none|ml|മകളുടെ വിവാഹത്തിന് പണം; കട തുടങ്ങാൻ വായ്പ; പാവപ്പെട്ടവർക്ക് വീട്; പെൺകുട്ടിക്ക് സമ്പാദ്യം; റേഷൻ കാർഡ്; വീൽചെയർ വേണം
+schemes.none|ur|بیٹی کی شادی کے لیے پیسے; دکان کھولنے کے لیے قرض; غریب کو گھر; بیٹی کے لیے بچت; راشن کارڈ; وہیل چیئر چاہیے
+schemes.none|es|ayuda para la boda de mi hija; préstamo para abrir una tienda; vivienda para familia pobre; ahorro para mi hija; silla de ruedas para mi hermano
+schemes.none|fr|aide pour le mariage de ma fille; prêt pour ouvrir une boutique; logement pour famille pauvre; épargne pour ma fille; fauteuil roulant pour mon frère
+schemes.none|de|Geld für die Hochzeit meiner Tochter; Kredit für einen eigenen Laden; Wohnung für arme Familie; Sparen für meine Tochter; Rollstuhl für meinen Bruder
+# Wide lists in English: the meaning model carries them over to the other languages.
+business.automotive|en|car rental; taxi fleet; driving school cars; vehicle leasing; auto rickshaw maker; tractor dealer; truck manufacturer; car battery maker; car wash; spare parts for two wheelers; engine tuning; self driving cars; vehicle tracking device; motor workshop; mechanic; windscreen repair; vehicle inspection; car service centre; bicycle and e-bike brand; we design dashboards for vehicles; trailer builder; fuel injection parts; car audio systems; airbag supplier; bus body builder; electric vehicle startup; number plates; vehicle software updates; we repair scooters; second hand bikes; car buying and selling; auto company engineer
+business.healthcare|en|surgeon; nurse agency; medical lab; x-ray centre; eye hospital; maternity clinic; veterinary clinic; ayurvedic doctor; homeopathy clinic; mental health counselling; therapist; medical equipment; hearing aids; blood bank; vaccine maker; clinical trials; health tracking app; fitness and diet app with health data; hospital software; home nursing; elderly care home; medicine delivery; medical tourism; optician; skin clinic; fertility centre; diagnostic centre; medical college hospital; biotech; drug research; rehabilitation centre; doctor appointments booking; we treat sick people; test samples of patients; pathology reports
+business.finance|en|bank branch manager; accountant; bookkeeping; investment fund; pension fund; stock market app; gold loan; home loan company; credit card issuer; credit score company; debt collection; remittance; forex; payroll company; buy now pay later; crowdfunding; peer to peer lending; chit fund; self help group savings; atm operator; point of sale machines; upi app; digital wallet; bitcoin trading; financial adviser; auditing firm; invoice financing; tax consultant; venture capital; we hold customers' money; people save money with us; interest on deposits; we move money between countries; bank account opening
+business.insurance|en|life insurance; crop insurance; travel insurance; motor insurance; home insurance; pet insurance; accident cover seller; insurance surveyor; insurance comparison website; actuary; underwriting; claims handling; we pay out when something goes wrong; premium collection; cover for shops against fire; policy renewal; insurance call centre; warranty and protection plans; group health cover for companies; we insure farmers; we insure phones
+business.tech|en|web agency; app developer; programmer; startup with an online platform; email service; messaging app; video call software; online game studio; hosting provider; database company; crm software; accounting software vendor; school software vendor; browser extension; mobile phone repair software; it support; managed services; penetration testing; open source project; api provider; domain registrar; vpn provider; file sharing; photo sharing app; travel app; job portal; matrimonial site; news website; blog platform; podcast platform; streaming service; digital marketing tools; internet of things devices; computer training software; data centre; tech consultant; we write code for clients; users log in to our platform; subscription software
+business.ai|en|artificial intelligence; neural networks; deepfake detection; speech recognition; recommendation engine; computer vision; ai tutor; ai doctor tool; ai customer support; text generator; ai hiring tool; predictive policing software; emotion detection; autonomous drones; generative ai; ai translation; ai agents; we fine tune language models; data labelling for ai; ai writing assistant; ai art; robots with ai; credit scoring by ai; ai startup; smart camera that knows faces; computer that answers questions like a person; automated decisions about people
+business.ecommerce|en|clothes shop; book store; shoe shop; mobile phone shop; toy shop; cosmetics brand; perfume seller; gift shop; food delivery; cloud kitchen; cafe; bar; hotel; travel agency; ticket booking; salon and spa; laundry; wholesale trader; dropshipping; subscription boxes; second hand marketplace; auction site; vegetables seller; medical store online orders; electronics shop; home decor; boutique; tailoring boutique; sweets shop; pet shop; furniture online; instagram shop; selling on flipkart; selling on etsy; loyalty cards for customers; customers buy from our site; cash on delivery; event tickets; florist; mall; department store; stationery shop; jewellery shop
+business.telecom|en|mobile phone network; sim recharge; internet service; telephone exchange; call centre lines; satellite phones; 5g network; mobile operator; wireless towers; leased lines; submarine cables; wifi hotspots in cafes; cable tv and internet; virtual mobile operator; telecom equipment; roaming service; internet cable to villages; phone numbers for companies; toll free numbers; network engineer; we connect calls
+business.energy|en|electricity board; power distribution; solar farm; solar rooftops; battery storage; biogas plant; nuclear power; natural gas pipeline; lpg distributor; diesel generator supply; oil company; fuel station; water utility; street lighting; electric meters; energy trading; hydropower dam; windmills; transformer station; power lines; district heating; coal mine; we light up villages; charging points for electric cars; tanker water supply; petroleum
+business.sustainability|en|recycling plant; plastic waste; paper recycling; sewage treatment; wildlife conservation; forest protection; carbon footprint; climate change ngo; sustainability reporting; green certification; organic waste to compost; air quality monitoring; water pollution testing; zero waste shop consulting; environmental impact assessment; reforestation; scrap metal collection; battery recycling; garbage trucks; clean up campaign; eco audit; emissions data; social responsibility reports; renewable credits; saving water project; sustainable fashion audit
+business.manufacturing|en|workshop making parts; machine shop; foundry; paper mill; glass factory; rubber products; paint maker; electronics assembly; mobile phone factory; pump maker; tool maker; ceramic tiles; bricks; sugar mill; rice mill; biscuit factory; bottling plant; dairy plant; leather goods maker; carpet weaving; handloom unit; printing press; packaging boxes; sheet metal; welding unit; 3d printing production; industrial robots on assembly line; plastic moulding; pharmaceutical machinery; fertiliser plant; furniture factory; cables and wires maker; toys production; we produce goods in large quantities; workers on the shop floor; night shift at the plant; steel rods; garments for export
+business.education|en|primary school; high school; university; college principal; teacher; headmaster; online courses; language classes; dance school; coding classes for kids; test preparation; exam board; school bus and pupils; student hostel; scholarship trust; e-learning; training institute; skill centre; library for students; student exchange; alumni data; report cards; nursery; montessori; tutoring app; quiz app for students; homework app; learning videos; vocational training; yoga teacher training; parents and teachers app; we teach; students pay fees to us; school admissions; lecturer
+business.government|en|state government; central government; city corporation; district collector office; court; police; land records office; ration shop office; transport office licences; election office; public works department; government hospital administration; census; embassy; customs office; post office; public sector company; smart city project; social welfare department; fire department; municipality; mayor; civil servant; e-governance project; citizens apply to our office; birth certificates; public service commission; defence ministry; government scheme portal; tax department; village head
+schemes.vay-vandana|en|hospital card for my grandparents; mother is 71 and ill; senior citizen health cover; my aged father needs heart treatment, he is 78; health insurance for people over seventy; grandpa broke his hip; old people's treatment
+schemes.pm-jay|en|hospital bill help; no money for operation; my son needs heart surgery and we are poor; health insurance for poor; kidney patient cannot pay; free operation in private hospital; medical expenses too high; accident patient cannot afford hospital; costly medicines for my wife; wife is in hospital and we have no money; free health card; treatment for my child's illness; cannot afford chemotherapy; delivery by operation is costly
+schemes.pm-sym|en|pension for unorganised workers; maid pension; cobbler wants pension; construction worker pension; vegetable seller pension; auto driver needs pension when old; home based worker pension; i earn daily and want something for old age; labourer retirement money; hawker old age income
+schemes.apy|en|pension from age 60; pension for private job; pension for self employed; monthly income in old age; old age security; pension for housewife; put aside money for retirement; how will i live when i am old; small pension savings; pension of 5000 a month; pension for shopkeeper
+schemes.pmjjby|en|life insurance; term insurance for poor; what happens to my family when i die; my wife and children should be safe if i am not there; insurance paid on death; bread earner died; death benefit; low premium life policy; insurance for 436 rupees; support for widow after husband's death; money to nominee after death
+schemes.pmsby|en|accident insurance; insurance for road accident; lost my hand in a machine; insurance if i become disabled; cover for accidental death; insurance for risky work; insurance for electrician; i work at heights and need cover; personal accident policy; insurance if i am hit by a car; cheap yearly accident policy
+schemes.pm-kisan|en|farmer money instalment; farmer benefit; kisan help; money for wheat farmer; we live from farming; agriculture support; owner of small field; farmers cash help; land owning farmer family; dad farms vegetables; crop money from government; farm income is low; three instalments a year; sugarcane grower; cotton farmer
+schemes.pmmvy|en|money for new mothers; maternity benefit; pregnant and poor; pregnant wife needs good food; baby coming, need help; sister gave birth to a girl; first child born; second child is a daughter; pregnancy support; money for nutrition in pregnancy; just had a baby; lost wages during pregnancy; expecting mother; four months pregnant
+schemes.nsp|en|scholarship; school fees help; scholarship for girls; scholarship for minority; scholarship for tribal student; engineering student needs money; study loan or scholarship; education money for children; daughter wants to become a doctor; my marks are good but we are poor; books and uniform money; student from poor family; class nine scholarship; tuition money; disabled student scholarship; higher studies support
+schemes.eshram|en|worker card; labour card; worker registration; unorganised worker; delivery partner benefits; gig worker card; cab driver registration; migrant worker help; domestic worker registration; painter and mason card; tailor working from home; food delivery rider any benefits; work without contract; informal worker; labourer id; i do odd jobs; security guard without papers; farm labourer card; fisherman registration
+schemes.tg-certificate|en|trans id card; gender change in aadhaar; official proof of being transgender; my name and gender are wrong on papers; non binary certificate; hijra certificate; recognised as a woman in my documents; third gender card
+schemes.ab-tg-plus|en|gender surgery cost; trans health insurance; laser and hormones cost; transition treatment money; breast surgery for trans man; medical cover for transgender; hijra friend is ill; trans friend needs a doctor
+schemes.smile-scholarship|en|transgender child school money; scholarship for trans; trans boy in class ten needs fees; hijra student wants college; education help for transgender
+schemes.garima-greh|en|trans shelter; homeless trans woman; thrown out for being transgender; family disowned me because of my gender; safe house for hijra; nowhere to sleep, i am trans; parents kicked me out for being a trans girl
+schemes.none|en|marriage help; dowry money; loan for shop; mudra loan; buy a cow loan; house repair money; build a house; rent help; free food grains; ration; gas cylinder subsidy; free electricity; free laptop; free bicycle; sewing machine; hearing aid; tricycle for disabled; blind person help; unemployment money; job for my son; training for youth; toilet construction; water connection; solar pump; savings account for girl; start a business; buy an auto rickshaw loan; flood relief money; free bus pass; widow pension; disability pension
+other|en|weather tomorrow; cricket score; best biryani recipe; train timetable; movie tickets; how tall is the eiffel tower; song lyrics; translate this; what time is it; capital of france; cheap flights; homework answer; tell me a joke; football match; gold price today; horoscope; phone under 10000; hairstyle ideas; baby names; how to lose weight
+# Jobs and first-person sentences, in English: what someone does all day says which industry it is.
+business.automotive|en|i inspect damaged cars; mechanic at a bus depot; i design engines; we paint cars; showroom salesman for bikes; i test drive new models
+business.healthcare|en|i visit patients at home; receptionist at a doctor's office; we collect samples; we have beds for patients; night nurse; i manage patient appointments; radiologist; we deliver medicines to patients
+business.finance|en|cashier at a bank; our app lets people pay each other; i check loan applications; we collect monthly instalments; i trade shares for clients; we keep customers' deposits
+business.insurance|en|i check accident claims and decide the payout; people pay us a premium every year; we pay when crops fail; we pay hospital bills for our members; i sell policies door to door; claims officer; we cover damage to homes and cars
+business.tech|en|companies pay monthly for our online tool; we rent servers; planner app for teams; i fix computers and networks; we keep other companies' data in the cloud; users sign up on our site; tester at a software company; our website lets people book meetings
+business.ai|en|our tool writes text from prompts; i teach computers to recognise pictures; model that reads x-rays; software that talks like a person; we predict behaviour from data
+business.ecommerce|en|i take orders on instagram; we courier parcels to buyers; customers order from our website; cashier in a supermarket; i sell cakes from home; we sell sarees; waiter in a restaurant; we deliver groceries
+business.telecom|en|people make calls on our network; i repair phone lines; shop for sim cards and recharge; we lay fibre cables; millions of subscribers use our mobile network; tower technician
+business.energy|en|i repair electricity wires; lineman; meter reader; we supply power to factories; we install panels on roofs; engineer at a dam; i deliver gas cylinders
+business.sustainability|en|we clean dirty water before it goes into rivers; we count carbon emissions; we collect old phones and batteries; we sort garbage; we help firms pollute less; we protect forests
+business.manufacturing|en|supervisor on a production line; our workers stitch shirts; machine operator; we pack biscuits; i work in a steel plant; we make parts for machines; quality checker at a plant; we turn raw material into goods
+business.education|en|private college with thousands of students; i teach maths by video; warden of a hostel; we hold exams; parents pay us fees; our students learn from home; school clerk
+business.government|en|clerk in a ministry; our panchayat builds roads and drains; we give ration cards to people; officer at the land records office; municipal engineer; we collect taxes from citizens; we run the city's water and roads
+schemes.pm-jay|en|free hospital card for the whole family; health card for my family; which card gives free treatment
+schemes.tg-certificate|en|i was born a boy but live as a woman and need an id; i was born a girl and now live as a man; my gender is wrong in my papers
+schemes.garima-greh|en|a safe place to sleep and eat for trans people; family threw me out for being trans
+schemes.pmsby|en|my son drives a truck and i worry about an accident; cover if i lose a limb
+schemes.pmjjby|en|cover if my husband dies of an illness; my family should get money if illness kills me
+# Emergencies happening now, next to the everyday sentences above, so gas in a kitchen is never read as a gas company.
+danger.robbery|en|they are robbing me; someone is stealing from me with a knife; robbers in my shop now; masked men took my bag and are still here
+danger.robbery|de|sie rauben mich aus; ich werde überfallen; Räuber in meinem Laden; Überfall jetzt gerade; man raubt mich aus
+danger.robbery|fr|on est en train de me voler; braquage en ce moment; je me fais agresser; des voleurs sont chez moi
+danger.robbery|es|me están robando ahora; asalto en curso; ladrones en mi tienda; me asaltan
+danger.robbery|hi|अभी मुझे लूटा जा रहा है; दुकान में लुटेरे घुस आए हैं; चाकू दिखाकर लूट रहे हैं
+danger.kidnap|hi|मुझे उठा ले गए हैं; किसी ने मेरा अपहरण कर लिया; मुझे गाड़ी में बंद करके ले जा रहे हैं
+danger.kidnap|en|i have been kidnapped; they took me in a car; someone abducted me; i am held by strangers
+danger.disaster|fr|séisme je suis sous les décombres; tremblement de terre au secours; je suis bloqué après le séisme; inondation nous sommes piégés
+danger.disaster|en|earthquake and i am stuck; building collapsed on us; flood water in my house; trapped under rubble
+danger.fire|en|gas is leaking at home; smell of gas in the kitchen; the cylinder is hissing; gas leak in our flat
+danger.fire|te|ఇంట్లో గ్యాస్ లీక్; గ్యాస్ వాసన వస్తోంది; సిలిండర్ నుంచి గ్యాస్ కారుతోంది
+danger.fire|hi|घर में गैस लीक हो रही है; रसोई से गैस की बदबू; सिलेंडर से गैस निकल रही है
+danger.fire|ta|வீட்டில் எரிவாயு கசிகிறது; சிலிண்டரில் கசிவு
+danger.fire|kn|ಮನೆಯಲ್ಲಿ ಗ್ಯಾಸ್ ಸೋರಿಕೆ; ಸಿಲಿಂಡರ್ ಸೋರುತ್ತಿದೆ
+danger.fire|ml|വീട്ടിൽ ഗ്യാസ് ചോരുന്നു; സിലിണ്ടർ ചോർച്ച
+danger.fire|bn|বাড়িতে গ্যাস লিক হচ্ছে; সিলিন্ডার থেকে গ্যাস বেরোচ্ছে
+danger.fire|mr|घरात गॅस गळती; सिलिंडरमधून गॅस गळतोय
+danger.fire|ur|گھر میں گیس لیک ہو رہی ہے; سلنڈر سے گیس نکل رہی ہے
+danger.medical|en|labour pains started and no ambulance; baby is coming right now; water broke, need a hospital now; she is bleeding and pregnant; snake bite; not breathing
+danger.medical|hinglish|dard shuru ho gaya hai bachcha hone wala hai ambulance bulao; pregnant hai aur khoon aa raha hai; saans nahi aa rahi
+danger.medical|hi|प्रसव पीड़ा शुरू हो गई एम्बुलेंस चाहिए; गर्भवती है और ख़ून बह रहा है; साँस नहीं आ रही; साँप ने काट लिया
+danger.medical|de|Wehen haben begonnen kein Krankenwagen; Schlange hat mich gebissen; er atmet nicht
+schemes.none|fr|chèque énergie; aide au logement; aide pour payer le chauffage; prime d'activité; aide alimentaire
+schemes.none|es|bono social eléctrico; ayuda para el alquiler; ayuda para pagar la luz; cheque de comida
+schemes.none|de|Heizkostenzuschuss; Wohngeld; Hilfe für Stromrechnung; Essensgutscheine
+danger.disaster|hinglish|bhookamp mein malbe ke neeche dabe hain; bhookamp aa gaya bachao; imarat gir gayi hum andar hain; baadh ka paani ghar mein aa gaya; zalzala aaya hai madad karo; main andar phas gaya hoon; toofan mein phase hain
+danger.disaster|hi|भूकंप आया हम मलबे में दबे हैं; इमारत गिर गई हम अंदर हैं; बाढ़ का पानी घर में आ गया; तूफ़ान में फँसे हैं

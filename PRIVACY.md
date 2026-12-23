@@ -1,6 +1,6 @@
 # Privacy notice and imprint
 
-Haq: your right, your data. Last updated: 22 December 2026.
+Haq: your right, your data. Last updated: 24 December 2026.
 
 ## Imprint
 
@@ -31,6 +31,8 @@ Apart from the optional feedback form below, we process no personal data for our
 **SOS camera and sound (optional).** In the SOS screen, the camera and microphone turn on only after you allow them, and only while the screen is open. Light, sound, passing shadows and how many people are in view are worked out on your device; no face is recognised and nothing is sent. A recording is made only when you tap Start recording, stays on your device until you save it, and is deleted when you tap Clear everything or close the page. The detector that counts people comes from Haq itself and, after first use, is kept in your browser's cache so it works offline.
 
 **Proof words in a report (optional).** If you tap Read the words in my proof, Haq reads your pictures and PDFs on your device to suggest answers. The files are not uploaded and the words are not kept.
+
+**SOS motion sensors.** While SOS is on, Haq reads your phone's motion and rotation sensors, your speed and whether the screen is touched, to notice a crash, a fall or a collapse and ask if you are OK. This is worked out on your device from the last 40 seconds, and the readings are not saved or sent. If you tapped Followed or Hurt, the message made ready for you can say when you started running.
 
 **A Zero FIR from SOS (optional).** If you add the PDF you saved from SOS on the Report page, Haq reads it on your device to help match the laws. The file is not uploaded and the words are not kept.
 

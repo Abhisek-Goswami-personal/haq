@@ -1,6 +1,5 @@
 // Harder real-life cases (reverse-engineered 13 Dec). Over 300 seeds each.
-// Cases marked gap are MISSED today and the test says so: when a fix lands, this test fails on purpose, and the
-// fixer moves the case to `want` (see the gap issues in the private tracker). Nothing here is hidden.
+// These run the hard-impact engine alone (classify.js); softer events are in combine.test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { gapScenarios } from "../../app/sos/sim/sim.js";
@@ -13,5 +12,5 @@ test("slow (20 km/h) crash and a crash with the phone in a backpack are still fo
   assert.ok(rate(gapScenarios.crashPhoneInBackpack, "ACCIDENT") >= 0.98);
 });
 test("a phone tossed onto a bed gives no guess (no false positive)", () => assert.ok(rate(gapScenarios.tossedOnBed, "none") >= 0.99));
-test("KNOWN GAP: a soft collapse (faint, slump) is not recognised as a fall", () => assert.equal(rate(gapScenarios.faintCollapse, "none"), 1));
-test("KNOWN GAP: a panic run has no label", () => assert.equal(rate(gapScenarios.panicRun, "none"), 1));
+// The hard-impact engine leaves these to combine.js, which reads every motion sensor together (combine.test.mjs).
+test("a soft collapse and a run are not a crash or a hard fall", () => { for (const k of ["faintCollapse", "panicRun"]) assert.equal(rate(gapScenarios[k], "none"), 1); });
