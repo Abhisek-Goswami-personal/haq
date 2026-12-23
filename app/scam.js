@@ -29,7 +29,7 @@ async function init() {
   try {
     pack = await loadPack("packs/scam/world.json");
   } catch (e) {
-    $("error").textContent = tr("No internet right now. In danger, call 112. Lost money, call 1930.");
+    $("error").textContent = tr("No internet right now. In danger, tap SOS. Lost money, tap Cyber fraud.");
     $("error").hidden = false;
     return;
   }

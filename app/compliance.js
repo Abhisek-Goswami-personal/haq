@@ -66,7 +66,7 @@ $("run").addEventListener("click", async () => {
     $("step3").scrollIntoView({ behavior: "smooth", block: "start" });
     $("step3").focus({ preventScroll: true });
   } catch (e) {
-    showError("No internet right now. In danger, call 112. Lost money, call 1930.");
+    showError("No internet right now. In danger, tap SOS. Lost money, tap Cyber fraud.");
   }
   function showError(msg) { err.textContent = msg; err.hidden = false; }
 });

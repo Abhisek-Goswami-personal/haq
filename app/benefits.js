@@ -21,7 +21,7 @@ async function init() {
     pack = await loadPack("packs/benefits/india.json");
     addDictionary(pack.i18n);
   } catch (e) {
-    $("error").textContent = "No internet right now. In danger, call 112. Lost money, call 1930.";
+    $("error").textContent = "No internet right now. In danger, tap SOS. Lost money, tap Cyber fraud.";
     $("error").hidden = false;
     return;
   }
