@@ -1,5 +1,6 @@
 // Haq Report page (v0.4): a step-by-step flow with a live law panel.
 // Nothing typed or added here is stored or sent anywhere.
+import { here } from "./sos/lib/help.js";
 import { buildReport, matches, tokensFor, victimsFrom, whoText, drafts, lawsFor, textSuggestions, findApp, directoryPlatform, parseCoords, mapsLink, mailtoLink, locationText, sosMessage, EXAMPLES, firInformation } from "./report-engine.js";
 import { PLACES } from "./places-in.js";
 import { icon } from "./icons.js";
@@ -69,7 +70,7 @@ async function init() {
     PLATFORM_IDS.forEach((id, i) => { platforms[id] = apps[i]; });
     dir = directory;
   } catch (e) {
-    return showError(t("No internet right now. In danger, call 112. Lost money, call 1930."));
+    return showError(t("No internet right now. In danger, tap SOS. Lost money, tap Cyber fraud."));
   }
 
   if (dir) {
@@ -660,7 +661,7 @@ function initSos() {
     }, now, currentLang());
     window.print();
   });
-  $("sos-open").addEventListener("click", openSos);
+  $("sos-open").addEventListener("click", () => (here() === "IN" ? openSos() : location.assign("sos/sos.html"))); // the sheet has India's numbers; Intelligent SOS knows every country's
   // One listener for every "Open SOS" link, also the red strip's, which is redrawn after load.
   document.addEventListener("click", (e) => { if (e.target.closest('a[href="#sos"]')) { e.preventDefault(); openSos(); } });
   $("sos-close").addEventListener("click", () => $("sos").close());

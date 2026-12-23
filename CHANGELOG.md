@@ -33,6 +33,8 @@
 - Scam opens faster on a slow phone: the Hindi, Bengali, Spanish, French and German text loads only when one of them is chosen.
 - Small phones: the language name and the round buttons fit inside the top bar at 320 px.
 - **Know your data opens again when an old copy is saved in the browser.** The saved page counted as a redirect, which browsers refuse to open, so it stayed empty. It is now saved the right way, an old copy is replaced on any visit to Haq, and a page that still fails is opened fresh by itself. It also opens without internet once you have visited Haq one time with internet.
+- With no internet, Haq points to the SOS and Cyber fraud buttons, which use the numbers of the country you are in, instead of naming Indian numbers.
+- Report: outside India, the SOS card opens Intelligent SOS with the number of the country you are in.
 - **Free legal aid on 15100** shows only in India. In other countries, Community and Report leave the number out, and a search for danger no longer lists Indian laws.
 - **Search understands more:** a changed UPI PIN, domestic violence by its formal name, a client list sent to the wrong person, an order that never came and more, in 12 languages.
 - Privacy notice: says that your browser keeps a copy of Haq's own pages so it works offline, and that this copy holds none of your answers or documents.
