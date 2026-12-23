@@ -961,11 +961,12 @@ export function search(q) {
   if (!means.length) return hits;
   // The likeliest intent first, then the next one when it is close. Danger comes with Report: safety first, then the laws and where to complain.
   const [a, b] = means, use = [a.id];
-  if ((b.p >= 0.12 || a.p < 0.6) && !(a.id === "danger" && b.id === "business")) use.push(b.id); // a person in danger is not asking about compliance
-  if (a.id === "danger") use.push("harass");
+  if ((b.p >= 0.12 || a.p < 0.6) && !(a.id === "danger" && (b.id === "business" || (b.id === "harass" && !inIndia())))) use.push(b.id); // a person in danger is not asking about compliance
+  if (a.id === "danger" && inIndia()) use.push("harass"); // Report and its laws are for India
+  if (a.id === "scam" && inIndia() && means.some((m) => m.id === "money" && m.p >= 0.1)) use.push("money"); // money may be gone: 1930 is one tap away
   const first = [...new Set(use.map(feature).filter(Boolean))];
   // Names found only through a shared word ("card" finds the e-Shram card) stay only when they belong to what the person means.
-  const fits = (e) => (e.g === "schemes" ? use.includes("schemes") : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) : e.g !== "do" || !e.for || use.includes(e.for));
+  const fits = (e) => (e.g === "schemes" ? use.includes("schemes") : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) && (a.id !== "danger" || inIndia()) : e.g !== "do" || !e.for || use.includes(e.for));
   const rest = hits.filter((e) => !first.includes(e) && fits(e));
   return [...first, ...rest];
 }

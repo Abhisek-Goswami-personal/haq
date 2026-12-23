@@ -19,8 +19,8 @@ Something not working? Try the fix for your problem below. Most take less than a
 
 Haq saves itself on your phone so it works offline. A new version is picked up the next time you open it with internet.
 
-1. Open Haq with internet on.
-2. Close it completely, then open it again.
+1. With internet on, tap the Haq logo at the top. Haq reloads and picks up the newest version.
+2. Still old? Close Haq completely, then open it again.
 3. Still old? Clear the site's data. In Chrome, tap the icon to the left of the address, open **Site settings**, and clear or delete the site's data. On iPhone, go to **Settings > Safari** (on newer iPhones, **Settings > Apps > Safari**), then **Advanced > Website Data**, find the site and delete it.
 
 Clearing site data also removes your saved language, dark mode choice and SOS contact. Set them again after.

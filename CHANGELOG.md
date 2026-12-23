@@ -29,10 +29,13 @@
 - Privacy notice: Know your data uses its translated name in every language.
 - **Shorter breach title in French and Spanish,** so it is no longer cut off on phones, and long words in the emergency buttons of the opening screen wrap inside the button.
 - Know your data: the tool can no longer stay blank when the browser misses the page's load signal (seen in Safari on a Mac).
-- Know your data, offline before its first visit: Haq says in your language that it needs one visit with internet, instead of a broken page.
+- Know your data, offline with no saved copy yet: Haq says in your language that it needs one visit with internet, instead of a broken page.
 - Scam opens faster on a slow phone: the Hindi, Bengali, Spanish, French and German text loads only when one of them is chosen.
 - Small phones: the language name and the round buttons fit inside the top bar at 320 px.
-- **Know your data opens again when an old copy is saved in the browser.** The saved page counted as a redirect, which browsers refuse to open, so it stayed empty. It is now saved the right way, an old copy is replaced on any visit to Haq, and a page that still fails is opened fresh by itself. It also opens without internet from the first visit to Haq.
+- **Know your data opens again when an old copy is saved in the browser.** The saved page counted as a redirect, which browsers refuse to open, so it stayed empty. It is now saved the right way, an old copy is replaced on any visit to Haq, and a page that still fails is opened fresh by itself. It also opens without internet once you have visited Haq one time with internet.
+- **Free legal aid on 15100** shows only in India. In other countries, Community and Report leave the number out, and a search for danger no longer lists Indian laws.
+- **Search understands more:** a changed UPI PIN, domestic violence by its formal name, a client list sent to the wrong person, an order that never came and more, in 12 languages.
+- Privacy notice: says that your browser keeps a copy of Haq's own pages so it works offline, and that this copy holds none of your answers or documents.
 - **A new release always brings its own look.** Haq, Intelligent SOS and Know your data now read only their own saved files, so old styles and icons can no longer mix into a new version.
 - **The Haq logo refreshes the whole app** and picks up a new version. Forms keep their answers for the visit.
 - **Know your data and Intelligent SOS can be found on Google.** Both pages were kept out of search. They now have their own description and share card, and are in the sitemap. The live location page stays out of search.
