@@ -36,6 +36,7 @@
 - With no internet, Haq points to the SOS and Cyber fraud buttons, which use the numbers of the country you are in, instead of naming Indian numbers.
 - Report: outside India, the SOS card opens Intelligent SOS with the number of the country you are in.
 - **Free legal aid on 15100** shows only in India. In other countries, Community and Report leave the number out, and a search for danger no longer lists Indian laws.
+- **An emergency anywhere opens Intelligent SOS first.** Typing "ambulance", "fire" or "domestic violence", or describing what is happening, now leads to SOS in every country and all 12 languages. Report comes after it, because its laws are for India.
 - **Search understands more:** a changed UPI PIN, domestic violence by its formal name, a client list sent to the wrong person, an order that never came and more, in 12 languages.
 - Privacy notice: says that your browser keeps a copy of Haq's own pages so it works offline, and that this copy holds none of your answers or documents.
 - **A new release always brings its own look.** Haq, Intelligent SOS and Know your data now read only their own saved files, so old styles and icons can no longer mix into a new version.

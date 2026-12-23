@@ -5,7 +5,7 @@
 import { icon } from "./icons.js";
 import { t, addDictionary, currentLang } from "./i18n.js";
 import { loadPack } from "./common.js";
-import { STOP_WORDS, LEADS_TO } from "./search-words.js";
+import { EMERGENCY, STOP_WORDS, LEADS_TO } from "./search-words.js";
 import { load as loadIntent, ready, intentsOf, scamKind } from "./search-intent.js";
 import { here } from "./sos/lib/help.js";
 
@@ -950,10 +950,14 @@ function meaning(q, hits = byWords(q)) {
   return all.filter((m) => m.id !== "other").map((m) => ({ id: m.id, p: (m.p + (m.id === said ? WORDS_COUNT : 0)) / (said ? 1 + WORDS_COUNT : 1) })).sort((a, b) => b.p - a.p);
 }
 const clean = (q) => fold(q).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+const EMERGENCY_NAMES = new Set(EMERGENCY.map((w) => clean(w)));
 // The feature each intent opens. Outside India lost money opens Scam, which lists that country's own places to report.
 const feature = (id) => index.find((e) => e.g === "do" && e.for === (id === "money" && !inIndia() ? "scam" : id));
 export function search(q) {
   const hits = byWords(q), typed = clean(q);
+  // An emergency, anywhere: Intelligent SOS first, because it knows the numbers of the country the person is in. Report and its laws are for India, so elsewhere SOS stands before it.
+  const elsewhere = (e) => e !== feature("harass") && !["laws", "schemes"].includes(e.g);
+  if (EMERGENCY_NAMES.has(typed)) return [...new Set([feature("danger"), ...(inIndia() ? [feature("harass"), ...hits] : hits.filter(elsewhere))])];
   // The name of an app, a law, a scheme, a standard or a helpline, or another name for it ("ola cabs", "zero fir"): the words are right.
   const named = (e) => (e.g === "do" ? !e.for : !["cases", "guides"].includes(e.g)) && ` ${clean(e.hay)} `.includes(` ${typed} `);
   if (typed && (hits.some(named) || (/^\p{L}+ \d+\p{L}?$/u.test(typed) && hits.some((e) => e.g === "laws")))) return hits;
@@ -964,6 +968,7 @@ export function search(q) {
   if ((b.p >= 0.12 || a.p < 0.6) && !(a.id === "danger" && (b.id === "business" || (b.id === "harass" && !inIndia())))) use.push(b.id); // a person in danger is not asking about compliance
   if (a.id === "danger" && inIndia()) use.push("harass"); // Report and its laws are for India
   if (a.id === "scam" && inIndia() && means.some((m) => m.id === "money" && m.p >= 0.1)) use.push("money"); // money may be gone: 1930 is one tap away
+  if (a.id === "harass" && !inIndia()) use.unshift("danger"); // abuse abroad: Intelligent SOS before Report, which covers India
   const first = [...new Set(use.map(feature).filter(Boolean))];
   // Names found only through a shared word ("card" finds the e-Shram card) stay only when they belong to what the person means.
   const fits = (e) => (e.g === "schemes" ? use.includes("schemes") : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) && (a.id !== "danger" || inIndia()) : e.g !== "do" || !e.for || use.includes(e.for));
