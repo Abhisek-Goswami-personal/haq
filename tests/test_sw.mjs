@@ -46,3 +46,14 @@ console.log("service worker ok");
   }
   console.log("ok  each offline worker deletes only its own old copies");
 }
+
+// Each worker reads only its own copy, and Know your data never keeps a redirected page (#259): an old copy mixed old
+// styles and icons into a new release, and browsers refuse a saved page that went through a redirect.
+{
+  const { readFileSync } = await import("node:fs"); const read = (f) => readFileSync(new URL("../app/" + f, import.meta.url), "utf8");
+  for (const [f, name] of [["sw.js", "CACHE"], ["sos/sw.js", "VERSION"], ["phone/sw.js", "VERSION"]])
+    for (const [line] of read(f).matchAll(/caches\.match\(.*$/gm)) assert.equal((line.match(/caches\.match\(/g) || []).length, (line.match(new RegExp(`cacheName: ${name}\\b`, "g")) || []).length, `${f}: a lookup reads every saved copy: ${line.slice(0, 90)}`);
+  assert.match(read("phone/sw.js"), /c\.put\("\.\/phone\.html", page\.clone\(\)\)/, "phone/sw.js: the saved page must be stored without the redirect");
+  assert.match(read("common.js"), /"\.\/phone\/sw\.js"/, "common.js: Know your data must be saved, and an old copy replaced, on any visit");
+  console.log("ok  each offline worker reads only its own copy, and Know your data opens from it");
+}

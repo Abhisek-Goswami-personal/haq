@@ -274,7 +274,7 @@ function home() {
 }
 
 const realDoc = () => { try { return $("#real")?.contentDocument || null; } catch { return null; } };
-const box = $("#toolbox"); let boxFor = "", pendingHash = "";
+const box = $("#toolbox"); let boxFor = "", pendingHash = "", retried = false;
 let pendingStep = null; // a bar step tapped outside Use it: done once the feature has opened
 const closeTool = () => { box.innerHTML = ""; box.hidden = true; boxFor = ""; };
 let watchers = [];
@@ -283,7 +283,12 @@ function wireReal() {
   const show = () => fr.classList.remove("wait"); // the page stays hidden until Haq's look is on it, so its own header never flashes
   let ran = false;
   const onLoad = () => {
-    ran = true; const d = realDoc(); if (!d) return show(); setTimeout(show, 1500); // never stays hidden
+    ran = true; const d = realDoc();
+    if (!d?.querySelector("main")) { // the browser refused the saved page: drop that tool's saved copy and open it fresh, once
+      if (retried || !navigator.onLine) return show(); retried = true;
+      navigator.serviceWorker?.getRegistration(fr.src).then((r) => r && r.scope !== new URL("./", location.href).href && r.unregister()).catch(() => {}).then(() => { fr.src = fr.src; }); return;
+    }
+    setTimeout(show, 1500); // never stays hidden
     try { d.defaultView.addEventListener("pagehide", () => fr.classList.add("wait")); } catch { /* ignore */ }
     watchers.forEach((w) => { try { w.disconnect(); } catch { /* ignore */ } }); watchers = [];
     const l = d.createElement("link"); l.rel = "stylesheet"; l.href = new URL("next/embed.css", location.href).href; l.onload = () => { try { d.location.hash.length > 1 && d.querySelector(d.location.hash)?.scrollIntoView(); } catch { /* not a valid anchor */ } show(); }; l.onerror = show; d.head.append(l);
@@ -428,6 +433,15 @@ $("#sc-go").addEventListener("click", async () => {
 // The tips switch comes from Haq's own tips.js; it is drawn into the language bar's hidden settings, so it is moved here.
 const tipsSet = document.getElementById("tips-set"); if (tipsSet) $("#tips-slot").append(tipsSet);
 document.querySelectorAll(".nx-sheet").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
+
+// The Haq logo refreshes the whole app and picks up a new version. Forms keep their answers for the visit, so nothing typed is lost.
+$(".nx-brand a").addEventListener("click", async (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); const wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), sw = navigator.serviceWorker;
+  const fresh = async () => { const r = await sw?.getRegistration(); if (!r || !navigator.onLine) return; const swap = new Promise((ok) => sw.addEventListener("controllerchange", ok, { once: true })); await r.update(); if (r.installing || r.waiting) await swap; };
+  await Promise.race([fresh().catch(() => {}), wait(3000)]);
+  history.replaceState(null, "", "#/"); scrollTo(0, 0); location.reload();
+});
 
 // ----- Router and opening animation -----
 function route() {
