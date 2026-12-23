@@ -1,4 +1,0 @@
-- Know your data: the tool can no longer stay blank when the browser misses the page's load signal (seen in Safari on a Mac).
-- Know your data, offline before its first visit: Haq says in your language that it needs one visit with internet, instead of a broken page.
-- Scam opens faster on a slow phone: the Hindi, Bengali, Spanish, French and German text loads only when one of them is chosen.
-- Small phones: the language name and the round buttons fit inside the top bar at 320 px.

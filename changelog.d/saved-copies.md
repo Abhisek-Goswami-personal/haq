@@ -1,3 +1,0 @@
-- **Know your data opens again when an old copy is saved in the browser.** The saved page counted as a redirect, which browsers refuse to open, so it stayed empty. It is now saved the right way, an old copy is replaced on any visit to Haq, and a page that still fails is opened fresh by itself. It also opens without internet from the first visit to Haq.
-- **A new release always brings its own look.** Haq, Intelligent SOS and Know your data now read only their own saved files, so old styles and icons can no longer mix into a new version.
-- **The Haq logo refreshes the whole app** and picks up a new version. Forms keep their answers for the visit.

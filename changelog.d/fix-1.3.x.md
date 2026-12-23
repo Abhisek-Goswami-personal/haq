@@ -1,3 +1,0 @@
-- Fixed: on the smallest phones (320 px wide), the top bar inside a feature put the theme button on top of the language box. The bar now fits; Home stays in the bottom bar.
-- Fixed: the soft grey text on Home and around each feature (intro lines, footer, FAQ answers) was below the AA contrast level on the glass background. It is now darker, with a colour already in Haq's palette.
-- Fixed: calendar files (.ics) from the reporting clock and Know your data could break if a text held a backslash or a Windows line break. Both are now escaped.

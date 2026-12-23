@@ -1,6 +1,0 @@
-- Emergency bar on every page: Scam, Report, Community, Schemes and Compliance opened on their own, the privacy notice and Know your data now show the same bar as Home (SOS, Cyber fraud, Data breach) in place of the red strip. No phone numbers are shown. Intelligent SOS stays without a bar.
-- Cyber fraud: in India the button tells screen readers and hover that it calls the cyber crime helpline, in every language.
-- Search: what a person in trouble types now leads to the right place in all 12 languages and Hinglish (1287 of 1287 team test terms), from a new word list module; when nothing matches every word, the closest help still comes first, and Intelligent SOS is always offered.
-- Privacy notice: the SOS live-session sentence, the "all 12 languages" paragraph, the "On this page" list and the section links are back; Haq no longer keeps the country picked on Scam, and the notice says how Cyber fraud decides to call.
-- Dark mode: grey text (bottom bar labels, search hint, subtitles) is readable again, and the bottom bar no longer shows form labels through it.
-- Dates: "1 January 2027" and "2 January 2026" are in the reader's language everywhere.

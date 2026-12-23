@@ -1,1 +1,0 @@
-- The build no longer stops if the signing secret is pasted with spaces, quotes or line breaks; a key it can't read, or one that doesn't match public-key.txt, leaves Haq deployed unsigned with a clear line in the build log.

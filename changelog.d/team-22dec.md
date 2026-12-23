@@ -1,5 +1,0 @@
-- Know your data, opened on its own: the emergency bar (and what a screen reader says) is in your language, in all 12 languages.
-- Did you know: the words that explain a law ("as amended in 2026", "coming into force in stages") are in your language. Official law names stay exactly as published.
-- Privacy notice: Know your data uses its translated name everywhere, in every language; a small grammar fix in Urdu.
-- Docs: the integration guide lists the links to Know your data and Community.
-- Checks: the security script stops only its own servers and reports the true result; the phones test no longer expects a page load to work offline over plain http.

@@ -1,2 +1,0 @@
-- Emergencies open straight away: SOS on Home (and in the top bar) now opens the big hold button directly, with a full-width Call button for the country's emergency number on that screen. Tap the Haq logo there to go back home. Intelligent SOS in the menu still explains how it works. Data breach already opens the reporting clock directly.
-- Every top bar button is at least 44 px to tap on phones, in the same layout.

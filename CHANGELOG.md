@@ -2,19 +2,80 @@
 
 ## Unreleased
 
-- Home: a "New in Haq 1.3.0" card under the welcome text with Intelligent SOS, Know your data and the new look. Each line opens the feature; the X hides it for good on that device (Clear data brings it back). In all 12 languages.
+## 1.4.0: Intelligent Search (2026-12-24)
 
+### New
+- Search: panicked phrases in Hindi, Bengali, Urdu and German (being followed, digital arrest, money gone, loan app, APK file) find SOS, Scam or 1930 instead of foreign laws.
+- Search understands what you mean, not only the words you type: it finds the kind of help, then the situation, and opens the feature that fits. Whole sentences, typos and Hinglish work in all 12 languages. On 780 phrases it had never seen, the first result was a suitable place to go 91% of the time (55% before), and exactly the expected feature 75% of the time (40% before). It runs on the phone, works offline, and nothing typed is sent or saved.
+- Search: anything that sounds like an emergency always shows Intelligent SOS, and anything that sounds like a data breach shows the reporting clock.
+- Search: Scam opens with the kind of scam already picked, and Schemes opens with what you said about yourself. You can change both, and a form you had already started keeps what you typed.
+- Search: on a slow phone the first results show in under 5 seconds instead of almost 12, because what to do now no longer waits for the law lists.
+- Search: Enter on a phone number selects it instead of opening the dialler.
+- Search: helpline numbers show only in the country they belong to. Outside India, SOS opens Intelligent SOS and lost money opens Scam. The privacy notice says how Haq tells, in every language.
+- Search: results below the first one fit what you meant too, so a stolen card no longer lists scheme cards.
+- **Compliance map: two Indian rules replaced.** RBI's Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 (in force since 31 July 2026) took the place of its 2023 rules on IT governance; cyber incidents still go to RBI within 6 hours. IRDAI's Information and Cyber Security Guidelines, 2026 (issued 6 April 2026) took the place of the 2023 entry. Both link to the official text, in all 12 languages.
+- **What works where.** Home and About no longer say "for people in India": About and the FAQ now say which parts work in any country, which cover 28 countries, which cover India, the EU, the UK and the US, and which are for India only.
+- **Four new questions in the FAQ, in all 12 languages:** what to do first after losing money to a scam, someone in danger right now, what works in my country, and whether someone can see that you used Haq.
+- Search: what a person in trouble types now leads to the right place in all 12 languages and Hinglish (1287 of 1287 team test terms), from a new word list module; when nothing matches every word, the closest help still comes first, and Intelligent SOS is always offered.
+
+### Better
+- Schemes: CPGRAMS complaints are now shown with the current 21-day limit (DARPG guidelines of 23 August 2024), in every language; the source points to the official guideline.
+- Scam: Canada's source now points to the RCMP's current reporting page; a Singapore source page that no longer exists was removed (the ScamShield helpline page still backs the 1799 line).
+- Compliance map: the FDA medical device cybersecurity link uses its new address.
+- Small phones: the top bar fits from 320 to 412 px with no sideways scroll; tap areas no longer overlap.
+- One emergency bar: SOS, Cyber fraud and Data breach, with no phone numbers on the buttons. In India, Cyber fraud calls the cyber crime helpline; elsewhere it opens Scam.
+- Intelligent SOS opens in Haq's language, and a language picked on SOS carries back to Haq. One page title in every language.
+- Urdu: the back arrow points the right way.
+- Privacy notice: Know your data uses its translated name in every language.
+- **Shorter breach title in French and Spanish,** so it is no longer cut off on phones, and long words in the emergency buttons of the opening screen wrap inside the button.
+- Know your data: the tool can no longer stay blank when the browser misses the page's load signal (seen in Safari on a Mac).
+- Know your data, offline before its first visit: Haq says in your language that it needs one visit with internet, instead of a broken page.
+- Scam opens faster on a slow phone: the Hindi, Bengali, Spanish, French and German text loads only when one of them is chosen.
+- Small phones: the language name and the round buttons fit inside the top bar at 320 px.
+- **Know your data opens again when an old copy is saved in the browser.** The saved page counted as a redirect, which browsers refuse to open, so it stayed empty. It is now saved the right way, an old copy is replaced on any visit to Haq, and a page that still fails is opened fresh by itself. It also opens without internet from the first visit to Haq.
+- **A new release always brings its own look.** Haq, Intelligent SOS and Know your data now read only their own saved files, so old styles and icons can no longer mix into a new version.
+- **The Haq logo refreshes the whole app** and picks up a new version. Forms keep their answers for the visit.
+- **Know your data and Intelligent SOS can be found on Google.** Both pages were kept out of search. They now have their own description and share card, and are in the sitemap. The live location page stays out of search.
+- Emergencies open straight away: SOS on Home (and in the top bar) now opens the big hold button directly, with a full-width Call button for the country's emergency number on that screen. Tap the Haq logo there to go back home. Intelligent SOS in the menu still explains how it works. Data breach already opens the reporting clock directly.
+- Every top bar button is at least 44 px to tap on phones, in the same layout.
+- Intelligent SOS: the line shown when no contact is saved named 112 in every country. It now names the emergency number of the country the phone is in, the same as the Call button, in every language.
+- Emergency bar on every page: Scam, Report, Community, Schemes and Compliance opened on their own, the privacy notice and Know your data now show the same bar as Home (SOS, Cyber fraud, Data breach) in place of the red strip. No phone numbers are shown. Intelligent SOS stays without a bar.
+- Cyber fraud: in India the button tells screen readers and hover that it calls the cyber crime helpline, in every language.
+- Privacy notice: the SOS live-session sentence, the "all 12 languages" paragraph, the "On this page" list and the section links are back; Haq no longer keeps the country picked on Scam, and the notice says how Cyber fraud decides to call.
+- Dark mode: grey text (bottom bar labels, search hint, subtitles) is readable again, and the bottom bar no longer shows form labels through it.
+- Dates: "1 January 2027" and "2 January 2026" are in the reader's language everywhere.
+- Know your data, opened on its own: the emergency bar (and what a screen reader says) is in your language, in all 12 languages.
+- Did you know: the words that explain a law ("as amended in 2026", "coming into force in stages") are in your language. Official law names stay exactly as published.
+- Privacy notice: Know your data uses its translated name everywhere, in every language; a small grammar fix in Urdu.
 - Back and Next in Know your data (country, questions, score, letter), Compliance's privacy notice and map (country, then the check) and Scam (what happened, money, scammer, proof). Next shows only when the step is done and another step follows; on the last step only Back remains. Same size and look as Report's bar, in all 12 languages.
 - Report: the Back and Next bar has words only (no arrows), one button height of 44 px on phones and laptops, equal padding and gaps, and a visible press, hover and focus. On the last step only Back and "Show my route" remain.
-- Fixed: opening any feature from Home showed the page's own header and layout for a split second before Haq's look was applied. The feature now appears only once it is ready.
 - Menu: Community moved from Features to Help.
 - The bottom bar inside a feature now takes you to each step: Report and Compliance as before, and now Scam, Schemes and Community (it scrolls to that part and marks where you are) and Know your data (its five checks; the page's own second tab bar is gone). How it works shows only the walkthrough. From Questions, a step opens the feature at that step.
-- Fixed: after leaving Scam, Schemes or Community, the next feature's bar no longer stops marking its steps.
-- Fixed: Intelligent SOS worked out the time of day but a style rule kept it off the screen. It now shows, for example "Night, 22:46. Sun is down."
 - Know your data no longer shows the old lab intro (logo and gears) when it opens. Haq's own opener is on Home.
 - Intelligent SOS: the time of day is now exact: dawn, morning, afternoon, evening, dusk or night, with the time, from the phone clock. With a location, it also says whether the sun is up or down, and tells dawn from dusk by the sun. Before, it showed nothing until the location was found, and only day, twilight or night.
-- Fixed: while the location was not found yet, the SOS message left out the people the camera counted, the time of day, what is happening and that a recording was kept. They are now in the message either way.
 - Report, after SOS: warmer wording for the woman-officer choice on the Zero FIR form, and the 112 India box is now "Good to know: the free 112 India app". In all 12 languages.
+
+### Fixed
+- Fixed: the bar at the bottom of Scam, Schemes, Community and Know your data showed some step names in English in every other language ("Money", "Scammer", "Take part", "Quick", "Loan", "Did you know" and others). They now show in all 12 languages.
+- Fixed: "Clear data" said "Cleared. Reloading…" in English in every language. It now shows in your language.
+- Fixed: in Hindi, Bengali and every language other than English, Haq never saved its offline copy from Home, so Report, Scam, Schemes, Compliance and Intelligent SOS did not open without a signal unless a feature page had been opened directly first. Home now saves it in every language, and also checks for a newer Haq again.
+- Fixed: on the smallest phones (320 px wide), the top bar inside a feature put the theme button on top of the language box. The bar now fits; Home stays in the bottom bar.
+- Fixed: the soft grey text on Home and around each feature (intro lines, footer, FAQ answers) was below the AA contrast level on the glass background. It is now darker, with a colour already in Haq's palette.
+- Fixed: calendar files (.ics) from the reporting clock and Know your data could break if a text held a backslash or a Windows line break. Both are now escaped.
+- Fixed: Report, on phones, tapping Next without choosing "What happened" outlined the question in red but the message saying what to do sat below the screen. The message now appears right above the question, on screen, in every language.
+- Fixed: search found nothing for everyday words a scared person types, such as "पैसे कट गए", "টাকা কেটে নিয়েছে প্রতারক", "someone took money from my account", "ऑटो वाले ने छेड़छाड़ की" or "ডেটা ফাঁস হয়েছে". They now lead to the 1930 helpline, Report or the breach clock. "My account was hacked" (also in Hindi and Bengali) now opens Report a scam first, not the 1930 call.
+- Fixed: opening any feature from Home showed the page's own header and layout for a split second before Haq's look was applied. The feature now appears only once it is ready.
+- Fixed: after leaving Scam, Schemes or Community, the next feature's bar no longer stops marking its steps.
+- Fixed: Intelligent SOS worked out the time of day but a style rule kept it off the screen. It now shows, for example "Night, 22:46. Sun is down."
+- Fixed: while the location was not found yet, the SOS message left out the people the camera counted, the time of day, what is happening and that a recording was kept. They are now in the message either way.
+
+### For developers
+- Docs: the integration guide shows how to check the build signature and links the public SOS guide; no arrow characters or emoji left in the docs.
+- **Safer checks.** The GitHub Actions that test Haq are fixed to an exact version, and Dependabot suggests updates once a month.
+- Builds are now signed: the public key is published at public-key.txt, and Report, Scam and Schemes show "manifest signature verified" in their footer. The deploy guide now points to the right Cloudflare place for the signing secret.
+- The build no longer stops if the signing secret is pasted with spaces, quotes or line breaks; a key it can't read, or one that doesn't match public-key.txt, leaves Haq deployed unsigned with a clear line in the build log.
+- Docs: the integration guide lists the links to Know your data and Community.
+- Checks: the security script stops only its own servers and reports the true result; the phones test no longer expects a page load to work offline over plain http.
 
 ## 1.3.0: A new look, Intelligent SOS and Know your data (2026-12-20)
 

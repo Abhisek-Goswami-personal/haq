@@ -1,1 +1,0 @@
-- Intelligent SOS: the line shown when no contact is saved named 112 in every country. It now names the emergency number of the country the phone is in, the same as the Call button, in every language.

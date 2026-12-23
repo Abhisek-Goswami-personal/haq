@@ -1,1 +1,0 @@
-- Fixed: Report, on phones, tapping Next without choosing "What happened" outlined the question in red but the message saying what to do sat below the screen. The message now appears right above the question, on screen, in every language.
