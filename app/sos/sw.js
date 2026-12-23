@@ -4,7 +4,7 @@ const VERSION = "haq-sos-__BUILD_ID__"; // the build stamps this, so every relea
 // A sign-in page in front of the site answers 200 with "no-store" when nobody is signed in. That page must never be saved as if it were the app.
 const isApp = (res) => res.ok && !/no-store/i.test(res.headers.get("Cache-Control") || "");
 const addApp = (c, reqs) => Promise.all(reqs.map(async (r) => { const res = await fetch(r); if (!isApp(res)) throw new Error("not the app"); await c.put(r, res); }));
-const FILES = ["./sos.html", "./sos.css", "./sos.js", "./lib/i18n.js", "./lib/classify.js", "./lib/decide.js", "./lib/message.js", "./lib/trip.js", "./lib/situation.js", "./lib/sun.js", "./lib/light.js", "./lib/sound.js", "./lib/usecase.js", "./senses.js", "./lib/science.js", "./lib/logic.js", "./lib/maths.js", "./sim/sim.js", "./lib/people.js", "../report-engine.js", "./lib/live.js", "./lib/help.js", ...["bn", "de", "es", "fr", "kn", "ml", "mr", "ta", "te", "ur"].map((c) => `./lang/${c}.js`)];
+const FILES = ["./sos.html", "./sos.css", "./sos.js", "./lib/i18n.js", "./lib/classify.js", "./lib/combine.js", "./lib/decide.js", "./lib/message.js", "./lib/trip.js", "./lib/situation.js", "./lib/sun.js", "./lib/light.js", "./lib/sound.js", "./lib/usecase.js", "./senses.js", "./lib/science.js", "./lib/logic.js", "./lib/maths.js", "./sim/sim.js", "./lib/people.js", "../report-engine.js", "./lib/live.js", "./lib/help.js", ...["bn", "de", "es", "fr", "kn", "ml", "mr", "ta", "te", "ur"].map((c) => `./lang/${c}.js`)];
 
 // Cloudflare shortens /sos/sos.html to /sos/sos. A saved page that went through a redirect is refused by the
 // browser for a page load (ERR_FAILED), so the page is stored again without the redirect, under both addresses.

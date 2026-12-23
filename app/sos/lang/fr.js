@@ -12,7 +12,7 @@ export default {
     loud: "Alarme forte", silent: "Mode silencieux", "silent.exit": "Quitter le mode silencieux", stop: "Arrêter le SOS", cancel: "Annuler",
     countdown: "Alarme dans {n}", "alarm.stop": "Arrêter l'alarme", keepopen: "Gardez cet écran ouvert.",
     "loc.wait": "Recherche de la position…", "loc.got": "Position trouvée, précise à {m} m.", "loc.denied": "La localisation est désactivée. Appelez les secours et dites où vous êtes.",
-    guess: "Le téléphone suppose : {g}", "g.ACCIDENT": "accident", "g.FALL": "chute",
+    guess: "Le téléphone suppose : {g}", "g.ACCIDENT": "accident", "g.COLLAPSE": "effondrement", "r.g.COLLAPSE": "Le téléphone a supposé un effondrement et personne n'a répondu.", "r.run": "Vous courez. Un message est prêt : touchez Envoyer.", "g.FALL": "chute",
     contacts: "Contacts de confiance : numéros séparés par des virgules. Enregistrés uniquement sur ce téléphone.",
     "contacts.none": "Aucun numéro enregistré. Envoyer ouvre vos messages : choisissez qui le reçoit. Ou appelez le {n}.",
     opened: "Envoyer ouvert {n} fois, la dernière à {time}.", notperson: "Haq n'envoie jamais de lui-même. C'est vous qui touchez Envoyer.",

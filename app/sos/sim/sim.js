@@ -9,9 +9,9 @@
 
 const G = 9.81;
 const CLIP = 8;
-const HAND = [0, 0.7, 0.71];   // phone held upright-ish (gravity reading, g)
-const MOUNT = [0, 0.5, 0.87];  // phone in a car mount or pocket
-const FLAT = [0, 0, 1];        // lying screen up
+export const HAND = [0, 0.7, 0.71];   // phone held upright-ish (gravity reading, g)
+export const MOUNT = [0, 0.5, 0.87];  // phone in a car mount or pocket
+export const FLAT = [0, 0, 1];        // lying screen up
 const ONSIDE = [1, 0, 0.05];   // turned over on its side
 
 function rng(seed) {
@@ -21,13 +21,14 @@ function rng(seed) {
   return { u, n };
 }
 const norm = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
-const halfSine = (t, t0, len, peak) => (t >= t0 && t < t0 + len ? peak * Math.sin((Math.PI * (t - t0)) / len) : 0);
+export const halfSine = (t, t0, len, peak) => (t >= t0 && t < t0 + len ? peak * Math.sin((Math.PI * (t - t0)) / len) : 0);
 export const impactPeakG = (dvMs, lenS) => (dvMs * Math.PI) / (2 * lenS) / G;
 
 // segments: functions of t returning { g: gravity-direction reading, extra: [x,y,z] in g, kmh, freeFall, vib }
-function build(seed, dur, frame, touches = []) {
+export function build(seed, dur, frame, touches = []) {
   const r = rng(seed);
-  const hz = 60, acc = [], gps = [];
+  const hz = 60, acc = [], gps = [], rot = [], turn = rng(seed + 90001); // its own noise, so the other readings stay as they were
+  let was = null;
   for (let i = 0; i < dur * hz; i++) {
     const t = i / hz, f = frame(t, r);
     const base = f.freeFall ? [0, 0, 0] : norm(f.g);
@@ -36,13 +37,17 @@ function build(seed, dur, frame, touches = []) {
       const x = b + (f.extra?.[k] ?? 0) + r.n() * (0.02 + v);
       return Math.max(-CLIP, Math.min(CLIP, x));
     }));
+    // The rotation sensor: how far the phone turned since the last reading, plus any spin, in degrees per second.
+    const dir = f.freeFall ? was : base, c = was && dir ? [was[1] * dir[2] - was[2] * dir[1], was[2] * dir[0] - was[0] * dir[2], was[0] * dir[1] - was[1] * dir[0]] : [0, 0, 0];
+    rot.push(c.map((x, k) => Math.max(-2000, Math.min(2000, x * hz * 57.3 + (f.spin?.[k] ?? 0) + turn.n() * (0.3 + (f.shake ?? 0))))));
+    was = dir;
   }
   for (let t = 0; t < dur; t++) gps.push({ t, kmh: Math.max(0, frame(t, r).kmh + r.n() * 0.5) });
-  return { hz, acc, gps, touches };
+  return { hz, acc, rot, gps, touches };
 }
 
-const walk = (t) => [0, 0.08 * Math.sin(2 * Math.PI * 1.8 * t), 0.25 * Math.sin(2 * Math.PI * 1.8 * t)];
-const lerp = (a, b, x) => a + (b - a) * Math.max(0, Math.min(1, x));
+export const walk = (t) => [0, 0.08 * Math.sin(2 * Math.PI * 1.8 * t), 0.25 * Math.sin(2 * Math.PI * 1.8 * t)];
+export const lerp = (a, b, x) => a + (b - a) * Math.max(0, Math.min(1, x));
 
 // Each scenario: (seed) => trace. `expect` is the label classify() should give.
 export const scenarios = {

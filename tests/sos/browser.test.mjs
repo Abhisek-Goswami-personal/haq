@@ -10,7 +10,7 @@ import { serve } from "./serve.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT || "/opt/npm-tools/node_modules/playwright");
-const OWN = /^\/(|index\.html|sos\.html|sos\.css|sos\.js|sw\.js|lib\/(i18n|classify|decide|message|trip|situation|science|logic|maths|sun|light|sound|usecase|people|live|help)\.js|(live)?lang\/[a-z]{2}\.js|senses\.js|sim\/sim\.js|vision\/.+|vendor\/leaflet\/.+|report-engine\.js)$/;
+const OWN = /^\/(|index\.html|sos\.html|sos\.css|sos\.js|sw\.js|lib\/(i18n|classify|combine|decide|message|trip|situation|science|logic|maths|sun|light|sound|usecase|people|live|help)\.js|(live)?lang\/[a-z]{2}\.js|senses\.js|sim\/sim\.js|vision\/.+|vendor\/leaflet\/.+|report-engine\.js)$/;
 
 for (const width of [390, 1280]) {
   test(`network stays empty at ${width}px`, async () => {

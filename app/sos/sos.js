@@ -6,6 +6,7 @@
 
 import { t, LANGS, pickLang } from "./lib/i18n.js";
 import { classify } from "./lib/classify.js";
+import { running, collapsed, slidDown, runLine } from "./lib/combine.js";
 import { decide, sent, stateOf, metres } from "./lib/decide.js";
 import { buildMessage, hhmm } from "./lib/message.js";
 import { currentGuess, openAlert, stepAlert, secondsLeft, answerOk, floorChange, FLOOR } from "./lib/situation.js";
@@ -24,7 +25,7 @@ const isAndroid = /Android/i.test(navigator.userAgent);
 
 let lang = pickLang(store.get("haq.lang"), store.get("haq-sos-lang"), navigator.language); // Haq's language first, so SOS opens in the language the person chose in Haq
 const S = { loc: ["loc.wait"], on: false, fix: null, state: "still", last: null, opened: 0, lastOpenedAt: null, guess: null, battery: null, reason: "first", watch: null, wake: null };
-const motion = { hz: 60, acc: [], t: [], touches: [], gps: [] }; // in memory only, trimmed to 40 s
+const motion = { hz: 60, acc: [], rot: [], t: [], touches: [], gps: [] }; // in memory only, trimmed to 40 s
 
 // ---------- words ----------
 function paint() {
@@ -118,15 +119,15 @@ function stop() {
   clearInterval(S.loop);
   window.removeEventListener("devicemotion", onMotion);
   S.wake?.release?.().catch(() => {}); S.wake = null;
-  Object.assign(S, { trip: null, tripMinutes: 0, note: null, loc: ["loc.wait"], fix: null, last: null, opened: 0, lastOpenedAt: null, guess: null, guessAt: null, alert: null, alertDue: false, due: false, kind: null, use: null, phase: null, elev: null, reason: "first", state: "still" });
-  Object.assign(motion, { acc: [], t: [], touches: [], gps: [] });
+  Object.assign(S, { trip: null, tripMinutes: 0, note: null, loc: ["loc.wait"], fix: null, last: null, opened: 0, lastOpenedAt: null, guess: null, guessAt: null, ranAt: null, ranFrom: null, ranSaid: false, runDue: false, alert: null, alertDue: false, due: false, kind: null, use: null, phase: null, elev: null, reason: "first", state: "still" });
+  Object.assign(motion, { acc: [], rot: [], t: [], touches: [], gps: [] });
   $("active").hidden = true; $("start").hidden = false;
   $("guess").hidden = true; $("ask").hidden = true; $("why").textContent = "";
   render();
 }
 $("tripgo").onclick = () => { S.tripMinutes = Number($("tripmin").value) || 30; S.note = null; if (!S.on) start(); };
 $("tripgo2").onclick = () => { S.tripMinutes = Number($("tripmin2").value) || 30; S.trip = null; S.note = null; if (S.fix) S.trip = startTrip({ t: performance.now() / 1000, lat: S.fix.lat, lon: S.fix.lon, minutes: S.tripMinutes }); render(); };
-$("tripsafe").onclick = () => { S.trip = imSafe(S.trip); S.note = null; S.due = false; render(); };
+$("tripsafe").onclick = () => { S.trip = imSafe(S.trip); S.note = null; S.due = S.runDue = false; render(); };
 $("stop").onclick = stop;
 for (const b of document.querySelectorAll("[data-use]")) b.onclick = () => {
   S.use = S.use === b.dataset.use ? null : b.dataset.use;
@@ -164,7 +165,7 @@ function nudge() {
 }
 // The screen stays awake when the person comes back to the page (the phone drops the lock when it is hidden).
 document.addEventListener("visibilitychange", () => { if (S.on && document.visibilityState === "visible") wake(); });
-$("askok").onclick = () => { S.alert = answerOk(S.alert); S.guess = null; S.alertDue = false; S.due = false; render(); };
+$("askok").onclick = () => { S.alert = answerOk(S.alert); S.guess = null; S.alertDue = false; S.due = S.runDue = false; render(); };
 
 async function wake() {
   try { S.wake = await navigator.wakeLock?.request("screen"); } catch {}
@@ -179,8 +180,10 @@ function onMotion(e) {
   const now = performance.now() / 1000;
   motion.acc.push([a.x / 9.81, a.y / 9.81, a.z / 9.81]);
   motion.t.push(now);
+  const w = e.rotationRate; // degrees per second; missing on phones without a gyroscope
+  motion.rot.push(w && w.alpha != null ? [w.alpha, w.beta || 0, w.gamma || 0] : null);
   if (e.interval) motion.hz = Math.round(1000 / (e.interval > 1 ? e.interval : e.interval * 1000));
-  while (motion.t.length && now - motion.t[0] > 40) { motion.t.shift(); motion.acc.shift(); }
+  while (motion.t.length && now - motion.t[0] > 40) { motion.t.shift(); motion.acc.shift(); motion.rot.shift(); }
 }
 document.addEventListener("pointerdown", () => { if (S.on) motion.touches.push(performance.now() / 1000); }, { capture: true });
 
@@ -208,7 +211,7 @@ async function shareLive(force) {
   if (!force && !liveDue(L.at, now, L.from ? metres(L.from, f) : Infinity) && !(L.state !== S.state && now - L.at >= 5)) return; // a few metres, or starting / stopping to walk, shares at once
   L.busy = true;
   try {
-    const box = await seal(L.key, { lat: f.lat, lon: f.lon, acc: f.acc, use: S.use, guess: S.guess, people: senses?.peopleMost() || 0, battery: isAndroid && Number.isFinite(S.battery) ? Math.round(S.battery * 100) : null, state: S.state }); // percent
+    const box = await seal(L.key, { lat: f.lat, lon: f.lon, acc: f.acc, use: S.use, guess: S.guess === "COLLAPSE" ? "FALL" : S.guess, people: senses?.peopleMost() || 0, battery: isAndroid && Number.isFinite(S.battery) ? Math.round(S.battery * 100) : null, state: S.state }); // percent
     const r = await fetch(`/live/api/${L.id}`, { method: "PUT", headers: { "Content-Type": "application/json", "X-Live-Token": L.token }, body: JSON.stringify(box) });
     if (r.ok) { L.at = now; L.from = { lat: f.lat, lon: f.lon }; L.state = S.state; L.fail = 0; } else L.fail = (L.fail || 0) + 1;
   } catch { L.fail = (L.fail || 0) + 1; } // no signal: the next fix tries again
@@ -237,7 +240,10 @@ function loop() {
   shareLive(); // retries too: a phone standing still sends no new GPS fixes
   if (motion.acc.length > motion.hz * 12) {
     const t0 = motion.t[0];
-    const r = classify({ hz: motion.hz, acc: motion.acc, gps: motion.gps.map((g) => ({ t: g.mono - t0, kmh: g.kmh })), touches: motion.touches.map((x) => x - t0) });
+    const trace = { hz: motion.hz, acc: motion.acc, rot: motion.rot, gps: motion.gps.map((g) => ({ t: g.mono - t0, kmh: g.kmh })), touches: motion.touches.map((x) => x - t0) };
+    const r = classify(trace), nowS = performance.now() / 1000;
+    if (running(trace)) { if (S.ranAt == null || nowS - S.ranAt > 90) S.ranFrom = hhmm(new Date()); S.ranAt = nowS; if (runLine(S.use, S.ranAt) && !S.ranSaid) { S.ranSaid = S.runDue = true; S.reason = "run"; } }
+    if (!r.label) r.label = slidDown(trace) ? "ACCIDENT" : collapsed(trace, S.ranAt, nowS) ? "COLLAPSE" : null;
     if (r.label) { if (S.guess !== r.label) S.guessAt = performance.now() / 1000; S.guess = r.label; const was = S.alert; S.alert = openAlert(S.alert, r.label, performance.now() / 1000); if (S.alert !== was && S.alert?.state === "asking") nudge(); }
   }
   if (S.alert) {
@@ -250,7 +256,7 @@ function loop() {
     S.state = stateOf(S.fix.speed, m, S.state);
     const d = decide(S.last, { t: performance.now() / 1000, lat: S.fix.lat, lon: S.fix.lon, acc: S.fix.acc, speed: S.fix.speed, state: S.state, motion: m, battery: isAndroid ? S.battery : null });
     if (d.send && !S.alertDue) S.reason = d.reason;
-    S.due = d.send || S.alertDue;
+    S.due = d.send || S.alertDue || S.runDue;
     if (S.trip) {
       const tn = performance.now() / 1000, r = stepTrip(S.trip, { t: tn, lat: S.fix.lat, lon: S.fix.lon, state: S.state, metresFromStart: metres(S.trip, S.fix) });
       S.trip = r.trip;
@@ -263,7 +269,7 @@ function loop() {
 // ---------- screen ----------
 function message() {
   const f = S.fix, g = currentGuess(S.guess, S.guessAt, performance.now() / 1000);
-  return buildMessage({ lat: f?.lat, lon: f?.lon, acc: f?.acc, time: f?.time, kmh: f ? f.speed * 3.6 : null, heading: f?.heading, state: S.state, kind: S.kind, use: S.use, phase: S.phase, tod: S.tod, clock: S.clock, guess: g && g.label, guessAge: g && g.ageS, floors: f ? floorChange(S.base, f.alt, f.altAcc) : null, people: senses?.peopleMost(), rec: senses?.recCount() > 0, live: S.live?.url, floor: $("floor").value.trim(), note: S.note, battery: isAndroid ? S.battery : null }, lang, $("style").value);
+  return buildMessage({ ran: runLine(S.use, S.ranAt) ? S.ranFrom : null, lat: f?.lat, lon: f?.lon, acc: f?.acc, time: f?.time, kmh: f ? f.speed * 3.6 : null, heading: f?.heading, state: S.state, kind: S.kind, use: S.use, phase: S.phase, tod: S.tod, clock: S.clock, guess: g && g.label, guessAge: g && g.ageS, floors: f ? floorChange(S.base, f.alt, f.altAcc) : null, people: senses?.peopleMost(), rec: senses?.recCount() > 0, live: S.live?.url, floor: $("floor").value.trim(), note: S.note, battery: isAndroid ? S.battery : null }, lang, $("style").value);
 }
 function sendHref(msg) {
   const to = (store.get("haq-sos-contacts") || "").split(/[,;\s]+/).filter(Boolean).join(",");
@@ -326,7 +332,7 @@ function render() {
 function opened() {
   const now = performance.now() / 1000;
   if (S.fix) S.last = sent(S.last, { t: now, lat: S.fix.lat, lon: S.fix.lon, state: S.state }, S.reason);
-  S.opened++; S.lastOpenedAt = now; S.lastClock = hhmm(new Date()); S.due = false;
+  S.opened++; S.lastOpenedAt = now; S.lastClock = hhmm(new Date()); S.due = S.runDue = false;
   setTimeout(render, 0);
 }
 $("send").addEventListener("click", opened);
