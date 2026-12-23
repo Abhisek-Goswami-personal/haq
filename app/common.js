@@ -148,8 +148,9 @@ trackStickyHeight();
 
 // The offline copy downloads the whole app, so it starts only once the page has settled.
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  // SOS keeps its own offline copy (sos/sw.js); saving it now means SOS opens with no signal even if it was never opened before.
-  const sw = () => setTimeout(() => ["./sw.js", "./sos/sw.js"].forEach((u) => navigator.serviceWorker.register(new URL(u, import.meta.url)).catch(() => {})), 4000);
+  // SOS and Know your data keep their own offline copies; saving them now means both open with no signal even if never opened before (#238),
+  // and an old copy is replaced on any visit to Haq.
+  const sw = () => setTimeout(() => ["./sw.js", "./sos/sw.js", "./phone/sw.js"].forEach((u) => navigator.serviceWorker.register(new URL(u, import.meta.url)).catch(() => {})), 4000);
   document.readyState === "complete" ? sw() : addEventListener("load", sw, { once: true }); // Hindi/Bengali can finish loading first
 }
 

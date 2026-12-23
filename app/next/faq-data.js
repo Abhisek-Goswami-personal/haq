@@ -123,6 +123,22 @@ export const FAQ = {
  ],
  "general": [
   [
+   "I just lost money to a scam. What do I do first?",
+   "Call your bank now and ask them to stop the payment. Then open Report a scam in Haq: it shows the official place to report in your country and writes the report for you to copy. Keep the messages, times and amounts as proof."
+  ],
+  [
+   "Someone is in danger right now. Can Haq help?",
+   "Call your local emergency number first. Intelligent SOS shows the number of the country you are in and gets a message with your location ready. You tap Send or Call yourself: nothing is sent on its own."
+  ],
+  [
+   "What works in my country?",
+   "Intelligent SOS, Intelligent Search, Know your data and Community work in any country. Report a scam covers 28 countries. The compliance map and the data breach clock cover India, the EU, the UK and the US. The privacy notice check covers the GDPR and India's DPDP Act. Report abuse or harassment and government schemes are for India."
+  ],
+  [
+   "Can someone see that I used Haq?",
+   "Haq has no account and keeps no copy of what you type. But your own browser history can show that you opened it, like any website. If someone checks your phone, use a private window, or tap Clear data in Haq's menu and delete Haq from your browser history."
+  ],
+  [
    "How do you keep facts up to date?",
    "Each fact records when it was last checked against its official source and is checked again at least every six months, or on the day a dated fact starts or ends. Haq also watches every fact's source each week for changes."
   ],

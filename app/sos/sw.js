@@ -27,10 +27,10 @@ self.addEventListener("fetch", (e) => {
   // Never fail the page: if the network is down or the sign-in has run out, fall back to the saved SOS page.
   const page = e.request.mode === "navigate"; // the only page here is SOS, whatever the address looks like
   if (u.pathname.includes("/sos/vision/")) { // the people detector (about 6 MB): kept after the first use, not on every first visit
-    e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { if (isApp(r)) { const c = r.clone(); caches.open(VERSION).then((k) => k.put(e.request, c)); } return r; })));
+    e.respondWith(caches.match(e.request, { cacheName: VERSION }).then((hit) => hit || fetch(e.request).then((r) => { if (isApp(r)) { const c = r.clone(); caches.open(VERSION).then((k) => k.put(e.request, c)); } return r; })));
     return;
   }
-  e.respondWith(caches.match(page ? "./sos.html" : e.request, { ignoreSearch: true })
-    .then((hit) => hit || fetch(e.request).catch(() => caches.match("./sos.html")))
+  e.respondWith(caches.match(page ? "./sos.html" : e.request, { ignoreSearch: true, cacheName: VERSION })
+    .then((hit) => hit || fetch(e.request).catch(() => caches.match("./sos.html", { cacheName: VERSION })))
     .then((r) => (r ? clean(r) : fetch(e.request))));
 });

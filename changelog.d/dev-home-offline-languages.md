@@ -1,1 +1,0 @@
-- Fixed: in Hindi, Bengali and every language other than English, Haq never saved its offline copy from Home, so Report, Scam, Schemes, Compliance and Intelligent SOS did not open without a signal unless a feature page had been opened directly first. Home now saves it in every language, and also checks for a newer Haq again.

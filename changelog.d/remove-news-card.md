@@ -1,1 +1,0 @@
-- Home: the "New in Haq 1.3.0" card is gone. What is new is on the Haq website: https://abhisek-goswami.com/haq/whats-new/

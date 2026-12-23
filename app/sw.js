@@ -42,6 +42,7 @@ self.addEventListener("fetch", (e) => {
   const save = (res) => { if (isApp(res) && !res.redirected) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); } return res; };
   // Only a page falls back to Home; a missing file stays missing, so it is never read as a web page.
   // A file that is not saved yet is asked for afresh ("no-cache"), so the browser's own older copy can never mix into a new build.
-  e.respondWith(caches.match(key).then((hit) => hit || fetch(e.request, e.request.mode === "navigate" ? undefined : { cache: "no-cache" }).then(save))
-    .catch(() => (e.request.mode === "navigate" ? caches.match("./") : Response.error())));
+  // Only this build's own copy is read: SOS and Know your data keep some of the same files, maybe from an older build.
+  e.respondWith(caches.match(key, { cacheName: CACHE }).then((hit) => hit || fetch(e.request, e.request.mode === "navigate" ? undefined : { cache: "no-cache" }).then(save))
+    .catch(() => (e.request.mode === "navigate" ? caches.match("./", { cacheName: CACHE }) : Response.error())));
 });

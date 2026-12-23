@@ -1,7 +1,0 @@
-- Search understands what you mean, not only the words you type: it finds the kind of help, then the situation, and opens the feature that fits. Whole sentences, typos and Hinglish work in all 12 languages. On 780 phrases it had never seen, the first result was a suitable place to go 91% of the time (55% before), and exactly the expected feature 75% of the time (40% before). It runs on the phone, works offline, and nothing typed is sent or saved.
-- Search: anything that sounds like an emergency always shows Intelligent SOS, and anything that sounds like a data breach shows the reporting clock.
-- Search: Scam opens with the kind of scam already picked, and Schemes opens with what you said about yourself. You can change both, and a form you had already started keeps what you typed.
-- Search: on a slow phone the first results show in under 5 seconds instead of almost 12, because what to do now no longer waits for the law lists.
-- Search: Enter on a phone number selects it instead of opening the dialler.
-- Search: helpline numbers show only in the country they belong to. Outside India, SOS opens Intelligent SOS and lost money opens Scam. The privacy notice says how Haq tells, in every language.
-- Search: results below the first one fit what you meant too, so a stolen card no longer lists scheme cards.

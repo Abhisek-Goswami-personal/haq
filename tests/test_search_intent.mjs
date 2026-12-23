@@ -22,7 +22,7 @@ assert.equal(scamKind("olx buyer sent me a qr code"), "shopping"); assert.equal(
 
 const PASS = { D: ["danger", "harass"], H: ["harass", "danger", "scam"], M: ["money", "scam"], S: ["scam", "money"], B: ["breach"], G: ["schemes"], C: ["business"] };
 const hold = JSON.parse(readFileSync(new URL("tests/data/search-holdout.json", root)));
-const train = ["situations-0", "situations-1", "situations-2", "situations-3", "situations-4", "words"].map((f) => readFileSync(new URL(`training/search/${f}.txt`, root), "utf8").toLowerCase()).join("\n");
+const train = ["situations-0", "situations-1", "situations-2", "situations-3", "situations-4", "situations-5", "words"].map((f) => readFileSync(new URL(`training/search/${f}.txt`, root), "utf8").toLowerCase()).join("\n");
 let n = 0, first = 0, two = 0, danger = 0, seen = 0; const by = {};
 for (const s of hold) for (const [lang, q] of Object.entries(s.p)) {
   const m = intentsOf(q).filter((x) => x.id !== "other"), ok = (x) => PASS[s.code].includes(x.id), t = m.slice(0, 2).some(ok);

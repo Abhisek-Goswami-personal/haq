@@ -1,7 +1,0 @@
-- Small phones: the top bar fits from 320 to 412 px with no sideways scroll; tap areas no longer overlap.
-- One emergency bar: SOS, Cyber fraud and Data breach, with no phone numbers on the buttons. In India, Cyber fraud calls the cyber crime helpline; elsewhere it opens Scam.
-- Search: panicked phrases in Hindi, Bengali, Urdu and German (being followed, digital arrest, money gone, loan app, APK file) find SOS, Scam or 1930 instead of foreign laws.
-- Intelligent SOS opens in Haq's language, and a language picked on SOS carries back to Haq. One page title in every language.
-- Urdu: the back arrow points the right way.
-- Privacy notice: Know your data uses its translated name in every language.
-- Docs: the integration guide shows how to check the build signature and links the public SOS guide; no arrow characters or emoji left in the docs.
