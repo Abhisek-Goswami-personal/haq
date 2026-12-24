@@ -1,3 +1,4 @@
 - Schemes: Atal Pension Yojana shows its own helpline, 1800 889 1030 (it showed the NPS line), and the NPS Trust as the next step after 30 days. PM-SYM shows the number on the Labour Ministry's page, 1800 267 6888. In all 12 languages.
+- Report: the note on Zomato's grievance address now says that Zomato's own terms list it, and to try chat support first. In all 12 languages.
 - Compliance map: the UK operational resilience rules now give their dates, including new reporting duties from 18 March 2027.
 - Weekly source check: the vulnerability lists (such as CISA), which change every day by design, no longer raise a false alarm.

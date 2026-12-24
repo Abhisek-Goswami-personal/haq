@@ -721,6 +721,7 @@ export default {
   "Escalate to Zomato's grievance officer": "Zomato-வின் குறைதீர்ப்பு அதிகாரியிடம் மேல்முறையீடு செய்யுங்கள்",
   "If support does not act, email Zomato's grievance officer with your order ID, the chat reference and your evidence pack.": "Support நடவடிக்கை எடுக்காவிட்டால், உங்கள் ஆர்டர் ID, சாட் ரெஃபரன்ஸ், ஆதாரத் தொகுப்புடன் Zomato-வின் குறைதீர்ப்பு அதிகாரிக்கு ஈமெயில் அனுப்புங்கள்.",
   "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.": "இந்த முகவரி நுகர்வோர் புகார் இணையதளங்களில் வெளியிடப்பட்டது, நிறுவனத்தின் சொந்த இணையதளத்தில் அல்ல. அது திரும்பி வந்தால், தற்போதைய குறைதீர்ப்பு அதிகாரியின் தொடர்பை ஆப்பில் உள்ள support-இடம் கேளுங்கள்.",
+  "Zomato's own terms of service list this address (Monday to Friday, 9:00 to 18:00). They ask you to try chat support or order@zomato.com first, and to give the ticket number.": "Zomato-வின் சொந்தச் சேவை விதிமுறைகளில் இந்த முகவரி உள்ளது (திங்கள் முதல் வெள்ளி வரை, 9:00 முதல் 18:00 வரை). முதலில் சாட் உதவி அல்லது order@zomato.com-ஐத் தொடர்புகொண்டு, டிக்கெட் எண்ணைக் குறிப்பிடும்படி அவை கேட்கின்றன.",
   "No harassment or bullying": "தொல்லையோ கொடுமைப்படுத்தலோ கூடாது",
   "No unwanted advances or sexual content": "விரும்பாத நெருக்கமோ பாலியல் உள்ளடக்கமோ கூடாது",
   "LinkedIn's own rules": "LinkedIn-இன் சொந்த விதிகள்",
