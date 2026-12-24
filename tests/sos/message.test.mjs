@@ -43,8 +43,8 @@ test("compass", () => {
 
 test("a trip note is a plain fact in the first 160 characters, GSM safe", async () => {
   const { headline, GSM_SAFE } = await import("../../app/sos/lib/message.js");
-  const h = headline({ lat: 28.6139, lon: 77.209, acc: 12, time: "21:42", state: "still", note: "No check in" });
-  assert.match(h, /No check in\./); assert.ok(h.length <= 160); assert.ok(GSM_SAFE.test(h));
+  const h = headline({ lat: 28.6139, lon: 77.209, acc: 12, time: "21:42", state: "still", note: "Did not check in on time" });
+  assert.match(h, /Did not check in on time\./); assert.ok(h.length <= 160); assert.ok(GSM_SAFE.test(h));
   assert.doesNotMatch(headline({ lat: 1, lon: 2, note: "Bad ± ~ note!" }), /[±~!]/);
 });
 

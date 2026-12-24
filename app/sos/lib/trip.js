@@ -27,7 +27,7 @@ export function stepTrip(trip, now) {
   const going = now.state === "moving" || now.state === "vehicle";
   if (going && now.metresFromStart >= TRIP.minTripM) { x.movedAt = now.t; x.stoppedSince = null; }
   else if ((now.state === "stopped" || now.state === "still") && x.movedAt != null && x.stoppedSince == null) x.stoppedSince = now.t;
-  if (now.t >= trip.deadline + TRIP.graceS) return { trip: x, trigger: { reason: "checkin", note: "No check in" } };
+  if (now.t >= trip.deadline + TRIP.graceS) return { trip: x, trigger: { reason: "checkin", note: "Did not check in on time" } };
   if (x.stoppedSince != null && x.away && now.t - x.stoppedSince >= TRIP.stopS && (now.state === "stopped" || now.state === "still")) return { trip: x, trigger: { reason: "stopped", note: "Stopped away" } };
   return { trip: x, trigger: null };
 }

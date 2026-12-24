@@ -111,12 +111,18 @@ test("trip watch: starts from the first fix, counts down, gets the message ready
     for (let i = 0; i < 30 && !(await page.locator("#tripline").innerText()); i++) { await new Promise((r) => setTimeout(r, 100)); await page.clock.runFor(200); }
     assert.match(await page.locator("#tripline").innerText(), /15 min left|14 min left/);
     await page.clock.runFor(16 * 60 * 1000); // past the deadline, not yet past the grace period
-    assert.doesNotMatch(await page.locator("#preview").innerText(), /No check in/);
+    assert.doesNotMatch(await page.locator("#preview").innerText(), /Did not check in on time/);
+    assert.equal(await page.locator("#ask").isVisible(), true, "time is up: Are you OK?");
+    assert.match(await page.locator("#askq").innerText(), /Are you OK/); assert.match(await page.locator("#askleft").innerText(), /Time is up/);
+    assert.equal(await page.locator("#alarm").isVisible(), false);
     await page.clock.runFor(3 * 60 * 1000);
-    assert.match(await page.locator("#preview").innerText(), /No check in\./); assert.match(await page.locator("#why").innerText(), /check in/i);
+    assert.equal(await page.locator("#ask").isVisible(), false); assert.equal(await page.locator("#alarm").isVisible(), true, "no answer: the alarm");
+    await page.locator("#alarmStop").click(); await page.clock.runFor(5000);
+    assert.equal(await page.locator("#alarm").isVisible(), false, "Cancel stops it and it does not start again");
+    assert.match(await page.locator("#preview").innerText(), /Did not check in on time\./); assert.match(await page.locator("#why").innerText(), /check in/i);
     assert.match(await page.locator("#send").getAttribute("href"), /^sms:/, "the message is ready; nothing is sent until Send is tapped");
     await page.locator("#tripsafe").click(); assert.equal(await page.locator("#tripline").isHidden(), true);
-    assert.doesNotMatch(await page.locator("#preview").innerText(), /No check in/);
+    assert.doesNotMatch(await page.locator("#preview").innerText(), /Did not check in on time/);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); server.close(); }
 });
@@ -224,10 +230,34 @@ test("trip watch works without a location: the timer and I'm safe appear at once
     await page.locator("#tripmin").selectOption("15"); await page.locator("#tripgo").click();
     assert.equal(await page.locator("#tripsafe").isVisible(), true);
     assert.match(await page.locator("#tripline").innerText(), /15 min left/);
-    await page.clock.runFor(18 * 60 * 1000);
-    assert.match(await page.locator("#preview").innerText(), /No check in/); assert.match(await page.locator("#why").innerText(), /check in/i);
+    await page.clock.runFor(18 * 60 * 1000); await page.locator("#alarmStop").click();
+    assert.match(await page.locator("#preview").innerText(), /Did not check in on time/); assert.match(await page.locator("#why").innerText(), /check in/i);
     await page.locator("#tripsafe").click(); assert.equal(await page.locator("#tripsafe").isHidden(), true);
     await page.locator("#tripgo2").click(); assert.equal(await page.locator("#tripsafe").isVisible(), true, "a second trip starts at once too");
     assert.deepEqual(errors, []);
+  } finally { await browser.close(); server.close(); }
+});
+
+test("trip time is up: I'm OK ends the trip; with Someone is following me only the text changes", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    for (const quiet of [false, true]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+      await page.addInitScript(() => { window.buzz = 0; navigator.vibrate = () => { window.buzz++; return true; }; });
+      await page.clock.install(); await page.goto(`${origin}/sos.html`);
+      await page.locator("#tripmin").selectOption("15"); await page.locator("#tripgo").click();
+      if (quiet) await page.locator('[data-use="followed"]').click();
+      await page.clock.runFor(15 * 60 * 1000 + 45000);
+      assert.equal(await page.locator("#ask").isVisible(), !quiet);
+      assert.equal(await page.evaluate(() => window.buzz), quiet ? 0 : 2, "buzz at once, again after half a minute, never in a quiet case");
+      if (!quiet) { await page.locator("#askok").click(); assert.equal(await page.locator("#tripsafe").isHidden(), true); }
+      await page.clock.runFor(3 * 60 * 1000);
+      assert.equal(await page.locator("#alarm").isVisible(), false);
+      const said = await page.locator("#preview").innerText();
+      if (quiet) { assert.match(said, /Please call now\. Did not check in on time\./); assert.match(await page.locator("#tripline").innerText(), /Trip time is up/); await page.locator('[data-use="followed"]').click(); await page.clock.runFor(5000); assert.equal(await page.locator("#alarm").isVisible(), false, "no late alarm"); }
+      else assert.doesNotMatch(said, /Did not check in/);
+      assert.deepEqual(errors, []); await ctx.close();
+    }
   } finally { await browser.close(); server.close(); }
 });
