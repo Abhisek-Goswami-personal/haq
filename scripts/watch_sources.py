@@ -102,12 +102,11 @@ def main() -> int:
         # rule, so a change to the IT Act or BNS text on India Code is caught too.
         urls = list(pack.get("watch", []))
         urls += [x.get("source") for x in pack.get("laws", []) + pack.get("rules", [])]
-        # Compliance map: every law and standard, the pages watched for their
-        # status (for example the EU AI Act and Cybersecurity Act policy pages),
-        # and the vulnerability lists the security checklist points to.
+        # Compliance map: every law and standard, and the pages watched for their
+        # status (for example the EU AI Act and Cybersecurity Act policy pages).
+        # Not its vulnerability lists (checklist_sources): they change every day.
         for x in pack.get("items", []):
             urls += [x.get("source")] + x.get("watch", [])
-        urls += pack.get("checklist_sources", [])
         for url in dict.fromkeys(u for u in urls if u and u.startswith("https://")):
             rel = str(path.relative_to(ROOT))
             if rel not in watched.setdefault(url, []):

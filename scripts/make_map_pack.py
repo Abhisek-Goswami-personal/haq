@@ -157,7 +157,7 @@ add("uk-nis", "Network and Information Systems (NIS) Regulations 2018", "law", [
 add("uk-opres", "FCA and PRA operational resilience rules", "law", ["uk"], ["finance", "insurance"],
     "Firms must map important business services, set impact tolerances and stay within them during disruption.",
     "You are a bank, insurer or other firm regulated by the FCA or PRA.",
-    "https://www.fca.org.uk/firms/operational-resilience")
+    "https://www.fca.org.uk/firms/operational-resilience", dates="In force since 31 March 2022. New rules on reporting incidents and third-party suppliers start on 18 March 2027.")
 add("uk-ce", "Cyber Essentials", "standard", ["uk"], ALL,
     "A UK government-backed certificate for basic cyber controls. Needed for some UK government contracts.",
     "You sell to the UK public sector, or customers ask you to show basic cyber hygiene.",

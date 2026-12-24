@@ -101,9 +101,9 @@ A scheme in `packs/benefits/india.json` has plain facts and a list of rules. Eac
   "documents": ["Your savings bank or post office savings account (your monthly share is taken from it automatically)", "Your Aadhaar number (recommended)"],
   "how": "Ask your bank or post office, or use your bank's app.",
   "grievance": {
-    "first": "Complain to your bank or post office first. If it isn't solved, lodge it on the Central Grievance Management System (CGMS).",
+    "first": "Complain to your bank or post office first. If it isn't solved, lodge it on the Central Grievance Management System (CGMS). Still not solved after 30 days? Go to the NPS Trust, then to the PFRDA Ombudsman.",
     "portal": "https://www.npscra.proteantech.in/nps-grievances-sg.php",
-    "phone": "18002100080",
+    "phone": "18008891030",
     "source": "https://pfrda.org.in/web/pfrda/compliance/grievance"
   },
   "rules": [
