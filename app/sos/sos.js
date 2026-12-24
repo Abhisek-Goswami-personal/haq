@@ -9,7 +9,7 @@ import { classify } from "./lib/classify.js";
 import { running, collapsed, slidDown, runLine } from "./lib/combine.js";
 import { decide, sent, stateOf, metres } from "./lib/decide.js";
 import { buildMessage, hhmm } from "./lib/message.js";
-import { currentGuess, openAlert, stepAlert, secondsLeft, answerOk, floorChange, FLOOR } from "./lib/situation.js";
+import { currentGuess, openAlert, stepAlert, secondsLeft, answerOk, floorChange, FLOOR, stillAsks } from "./lib/situation.js";
 import { walking } from "./lib/science.js";
 import { sunElevation, dayPhase, timeOfDay } from "./lib/sun.js";
 import { isQuiet, suggestRecord } from "./lib/usecase.js";
@@ -99,7 +99,7 @@ function askMotion() {
 
 // ---------- SOS on ----------
 function start() {
-  S.on = true; S.base = null; S.alts = []; // height reference for the floor guess, new each session
+  S.on = true; S.life = performance.now() / 1000; S.base = null; S.alts = []; // height reference for the floor guess, new each session
   $("start").hidden = true; $("active").hidden = false;
   $("call").focus();
   if (navigator.geolocation) {
@@ -120,7 +120,7 @@ function stop() {
   clearInterval(S.loop);
   window.removeEventListener("devicemotion", onMotion);
   S.wake?.release?.().catch(() => {}); S.wake = null;
-  Object.assign(S, { trip: null, tripMinutes: 0, note: null, loc: ["loc.wait"], fix: null, last: null, opened: 0, lastOpenedAt: null, guess: null, guessAt: null, ranAt: null, ranFrom: null, ranSaid: false, runDue: false, alert: null, alertDue: false, due: false, kind: null, use: null, phase: null, elev: null, reason: "first", state: "still" });
+  Object.assign(S, { trip: null, tripMinutes: 0, note: null, loc: ["loc.wait"], fix: null, last: null, opened: 0, lastOpenedAt: null, guess: null, guessAt: null, ranAt: null, ranFrom: null, ranSaid: false, runDue: false, alert: null, alertDue: false, life: null, movedAt: null, okAt: null, stillAt: null, noAnswer: null, due: false, kind: null, use: null, phase: null, elev: null, reason: "first", state: "still" });
   Object.assign(motion, { acc: [], rot: [], t: [], touches: [], gps: [] });
   $("active").hidden = true; $("start").hidden = false;
   $("guess").hidden = true; $("ask").hidden = true; $("why").textContent = "";
@@ -162,22 +162,22 @@ $("bundleGo").onclick = async () => {
   $("pack-print").innerHTML = html;
   window.print();
 };
-// A new "Are you OK?": buzz, and a short beep unless the person chose a quiet case.
+// A new "Are you OK?": buzz and a short beep, unless the person chose a quiet case.
 let voice = null; // iPhone allows sound later only if it was switched on inside a tap: any tap while SOS is on does that
-for (const ev of ["pointerup", "click"]) document.addEventListener(ev, () => { if (S.on) voiceReady(); });
+for (const ev of ["pointerup", "click"]) document.addEventListener(ev, () => { if (S.on) { voiceReady(); if (!S.wake || S.wake.released) wake(); } }); // and keep the screen awake: a phone can refuse that at first
 // iPhone's silent switch mutes a web page's sound unless the page says it is playing media. Said only while the alarm or beep sounds, and never while the microphone is on (it would cut the recording).
 function overSilentSwitch(on) { try { if (navigator.audioSession && !(on && senses?.state.stream)) navigator.audioSession.type = on ? "playback" : "auto"; } catch {} }
 function voiceReady() { try { voice ||= new (window.AudioContext || window.webkitAudioContext)(); voice.resume().catch(() => {}); } catch { voice = null; } }
 function nudge() {
+  if (hush()) return; // someone may be listening: only the text on the screen
   setTimeout(() => $("askq").focus({ preventScroll: true }), 0); // screen readers land on the question
   navigator.vibrate?.([400, 200, 400, 200, 400]);
-  if (isQuiet(S.use)) return;
   overSilentSwitch(true); setTimeout(() => { if ($("alarm").hidden) overSilentSwitch(false); }, 1200);
   try { const a = voice || new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 1000; g.gain.value = 0.5; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.6); if (a !== voice) setTimeout(() => a.close().catch(() => {}), 1000); } catch {}
 }
 // The screen stays awake when the person comes back to the page (the phone drops the lock when it is hidden).
 document.addEventListener("visibilitychange", () => { if (S.on && document.visibilityState === "visible") wake(); });
-$("askok").onclick = () => { if (S.alert?.state !== "asking") { S.trip = imSafe(S.trip); S.note = null; } S.alert = answerOk(S.alert); S.guess = null; S.alertDue = false; S.due = S.runDue = false; render(); };
+$("askok").onclick = () => { S.okAt = performance.now() / 1000; S.noAnswer = null; if (S.alert?.state !== "asking") { S.trip = imSafe(S.trip); S.note = null; } S.alert = answerOk(S.alert); S.guess = null; S.alertDue = false; S.due = S.runDue = false; render(); };
 
 async function wake() {
   try { S.wake = await navigator.wakeLock?.request("screen"); } catch {}
@@ -197,7 +197,12 @@ function onMotion(e) {
   if (e.interval) motion.hz = Math.round(1000 / (e.interval > 1 ? e.interval : e.interval * 1000));
   while (motion.t.length && now - motion.t[0] > 40) { motion.t.shift(); motion.acc.shift(); motion.rot.shift(); }
 }
-document.addEventListener("pointerdown", () => { if (S.on) motion.touches.push(performance.now() / 1000); }, { capture: true });
+document.addEventListener("pointerdown", () => {
+  if (!S.on) return;
+  const now = performance.now() / 1000; motion.touches.push(now); S.life = now;
+  if (S.alert?.label === "STILL" && S.alert.state === "asking" && hush()) S.alert = answerOk(S.alert); // no question on the screen in a quiet case: any touch is the answer
+}, { capture: true });
+document.addEventListener("keydown", () => { if (S.on) S.life = performance.now() / 1000; }, { capture: true });
 
 function onFix(p) {
   const c = p.coords, now = performance.now() / 1000;
@@ -223,7 +228,7 @@ async function shareLive(force) {
   if (!force && !liveDue(L.at, now, L.from ? metres(L.from, f) : Infinity) && !(L.state !== S.state && now - L.at >= 5)) return; // a few metres, or starting / stopping to walk, shares at once
   L.busy = true;
   try {
-    const box = await seal(L.key, { lat: f.lat, lon: f.lon, acc: f.acc, use: S.use, guess: S.guess === "COLLAPSE" ? "FALL" : S.guess, people: senses?.peopleMost() || 0, battery: isAndroid && Number.isFinite(S.battery) ? Math.round(S.battery * 100) : null, state: S.state }); // percent
+    const box = await seal(L.key, { lat: f.lat, lon: f.lon, acc: f.acc, use: S.use, guess: S.guess === "COLLAPSE" ? "FALL" : S.guess || (S.noAnswer?.still ? "STILL" : null), people: senses?.peopleMost() || 0, battery: isAndroid && Number.isFinite(S.battery) ? Math.round(S.battery * 100) : null, state: S.state }); // percent
     const r = await fetch(`/live/api/${L.id}`, { method: "PUT", headers: { "Content-Type": "application/json", "X-Live-Token": L.token }, body: JSON.stringify(box) });
     if (r.ok) { L.at = now; L.from = { lat: f.lat, lon: f.lon }; L.state = S.state; L.fail = 0; } else L.fail = (L.fail || 0) + 1;
   } catch { L.fail = (L.fail || 0) + 1; } // no signal: the next fix tries again
@@ -258,10 +263,15 @@ function loop() {
     if (!r.label) r.label = slidDown(trace) ? "ACCIDENT" : collapsed(trace, S.ranAt, nowS) ? "COLLAPSE" : null;
     if (r.label) { if (S.guess !== r.label) S.guessAt = performance.now() / 1000; S.guess = r.label; const was = S.alert; S.alert = openAlert(S.alert, r.label, performance.now() / 1000); if (S.alert !== was && S.alert?.state === "asking") nudge(); }
   }
+  { const now = performance.now() / 1000; // still, and no answer to anything: ask, in every case
+    if (moving() || (S.fix && S.fix.speed > 1 && now - S.fix.mono < 15)) S.life = S.movedAt = now;
+    const busy = S.alert?.state === "asking" || !$("alarm").hidden || tripAsks(now);
+    if (!busy && stillAsks({ now, life: S.life, movedAt: S.movedAt, okAt: S.okAt, askedAt: S.stillAt, slow: !motion.t.length || (S.trip && !S.trip.safe) })) { S.stillAt = now; S.alert = { label: "STILL", start: now, state: "asking" }; nudge(); }
+    if (S.noAnswer && now - S.noAnswer.at > 300) S.noAnswer = null; }
   if (S.alert) {
     const sa = stepAlert(S.alert, performance.now() / 1000);
     S.alert = sa.alert;
-    if (sa.due) { S.reason = `g.${S.alert.label}`; S.due = true; S.alertDue = true; if (!isQuiet(S.use) && $("alarm").hidden) loud(); } // no answer: maybe unconscious, so light, flash and siren (with Cancel)
+    if (sa.due) { S.reason = `g.${S.alert.label}`; S.due = true; S.alertDue = true; S.noAnswer = { at: performance.now() / 1000, still: S.alert.label === "STILL" }; if (!hush() && $("alarm").hidden) loud(); } // no answer: maybe unconscious, so light, flash and siren (with Cancel)
   }
   if (S.fix) {
     const m = moving();
@@ -283,7 +293,7 @@ function loop() {
 // ---------- screen ----------
 function message() {
   const f = S.fix, g = currentGuess(S.guess, S.guessAt, performance.now() / 1000);
-  return buildMessage({ ran: runLine(S.use, S.ranAt) ? S.ranFrom : null, lat: f?.lat, lon: f?.lon, acc: f?.acc, time: f?.time, kmh: f ? f.speed * 3.6 : null, heading: f?.heading, state: S.state, kind: S.kind, use: S.use, phase: S.phase, tod: S.tod, clock: S.clock, guess: g && g.label, guessAge: g && g.ageS, floors: f ? floorChange(S.base, f.alt, f.altAcc) : null, people: senses?.peopleMost(), rec: senses?.recCount() > 0, live: S.live?.url, floor: $("floor").value.trim(), note: S.note, battery: isAndroid ? S.battery : null }, lang, $("style").value);
+  return buildMessage({ ran: runLine(S.use, S.ranAt) ? S.ranFrom : null, lat: f?.lat, lon: f?.lon, acc: f?.acc, time: f?.time, kmh: f ? f.speed * 3.6 : null, heading: f?.heading, state: S.state, kind: S.kind, use: S.use, phase: S.phase, tod: S.tod, clock: S.clock, guess: g && g.label, guessAge: g && g.ageS, floors: f ? floorChange(S.base, f.alt, f.altAcc) : null, people: senses?.peopleMost(), rec: senses?.recCount() > 0, live: S.live?.url, floor: $("floor").value.trim(), note: S.noAnswer ? (S.noAnswer.still ? "Not moving or answering" : "Not answering") : S.note, battery: isAndroid ? S.battery : null }, lang, $("style").value);
 }
 function sendHref(msg) {
   const to = (store.get("haq-sos-contacts") || "").split(/[,;\s]+/).filter(Boolean).join(",");
@@ -336,7 +346,7 @@ function render() {
   $("kinds").hidden = !(S.state === "vehicle" || S.state === "stopped");
   for (const b of document.querySelectorAll("[data-kind]")) b.setAttribute("aria-pressed", String(S.kind === b.dataset.kind));
   const now2 = performance.now() / 1000, asking = S.alert && S.alert.state === "asking", tripAsk = !asking && tripAsks(now2);
-  $("ask").hidden = !asking && !tripAsk;
+  $("ask").hidden = !(asking && !(S.alert.label === "STILL" && hush())) && !tripAsk;
   if (tripAsk) { $("askq").textContent = t(lang, "alert.q"); $("askleft").textContent = t(lang, "trip.zero"); }
   if (asking) { $("askq").textContent = t(lang, "alert.q", { g: t(lang, `g.${S.alert.label}`) }); $("askleft").textContent = t(lang, "alert.left", { g: t(lang, `g.${S.alert.label}`), n: secondsLeft(S.alert, now2) }); }
   if (S.alertDue && S.due) $("why").textContent = t(lang, `r.${S.reason}`);
@@ -404,10 +414,15 @@ function stopAlarm() {
   $("alarm").classList.remove("flash"); $("alarm").hidden = true;
 }
 $("loud").onclick = loud; $("loud0").onclick = loud;
-$("alarmStop").onclick = stopAlarm;
+$("alarmStop").onclick = () => { if (countdown) { S.noAnswer = null; S.alertDue = false; S.okAt = performance.now() / 1000; } stopAlarm(); render(); }; // Cancel before it rings is an answer
 
 // ---------- offline ----------
 // Coming back to an open SOS asks for a newer copy; it is used the next time SOS opens, never by reloading in the middle of an emergency.
+// A new version that arrives before SOS was started is used at once: the saved copy opens first, so without this the
+// first visit after an update still ran the old SOS.
+if ("serviceWorker" in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => {
+  if (!S.on && !holdTimer && !$("start").hidden && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName || "") && $("alarm").hidden) location.reload();
+}, { once: true });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then((r) => document.addEventListener("visibilitychange", () => document.hidden || r.update().catch(() => {}))).catch(() => {});
 
 paint();

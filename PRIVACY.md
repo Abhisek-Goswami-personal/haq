@@ -34,6 +34,8 @@ Apart from the optional feedback form below, we process no personal data for our
 
 **SOS motion sensors.** While SOS is on, Haq reads your phone's motion and rotation sensors, your speed and whether the screen is touched, to notice a crash, a fall or a collapse and ask if you are OK. This is worked out on your device from the last 40 seconds, and the readings are not saved or sent. If you tapped Someone is following me or Someone is hurting me, the message made ready for you can say when you started running.
 
+**If you stop moving.** While SOS is on, Haq also asks if you are OK when the phone has not moved or been touched for 1 minute, or for 3 minutes during a trip. This is worked out on your device too. If you share your live location, the locked data can say that you did not move or answer.
+
 **A Zero FIR from SOS (optional).** If you add the PDF you saved from SOS on the Report page, Haq reads it on your device to help match the laws. The file is not uploaded and the words are not kept.
 
 **Privacy notice from a PDF or screenshot (optional).** If you open a PDF or a screenshot in the privacy notice check, Haq reads its words on your device and puts them in the box. The file is not uploaded.

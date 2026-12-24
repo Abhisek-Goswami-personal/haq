@@ -1,5 +1,5 @@
 // The helper's map page in this language. Only these words are open without sign-in; a missing key falls back to English.
-export default {
+export default { STILL: "కదలిక లేదు, సమాధానం లేదు",
   title: "లైవ్ లొకేషన్", open: "లింక్ తెరుచుకుంటోంది…", bad: "ఈ లింక్ పూర్తిగా లేదు. మొత్తం లింక్‌ను మళ్లీ అడగండి.",
   wait: "ఇంకా ఏ లొకేషన్ షేర్ కాలేదు. ఈ పేజీ కొన్ని సెకన్లకోసారి మళ్లీ చూస్తుంది.", gone: "ఈ లింక్ గడువు ముగిసింది లేదా తొలగించబడింది.",
   ended: "వారు షేరింగ్ ఆపేశారు. ఇదే చివరి ప్రదేశం.", live: "ఇప్పుడు షేర్ అవుతోంది. కొన్ని సెకన్లకోసారి అప్‌డేట్ అవుతుంది.",

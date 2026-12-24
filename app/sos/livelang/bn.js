@@ -1,5 +1,5 @@
 // The helper's map page in this language. Only these words are open without sign-in; a missing key falls back to English.
-export default {
+export default { STILL: "নড়াচড়া নেই, সাড়া নেই",
   title: "লাইভ লোকেশন", open: "লিংক খোলা হচ্ছে…", bad: "এই লিংকটি সম্পূর্ণ নয়। পুরো লিংকটি আবার চেয়ে নিন।",
   wait: "এখনও কোনো লোকেশন শেয়ার হয়নি। এই পাতা কয়েক সেকেন্ড পরপর আবার দেখে।", gone: "এই লিংকের মেয়াদ শেষ বা এটি মুছে ফেলা হয়েছে।",
   ended: "তাঁরা শেয়ার বন্ধ করেছেন। এটিই ছিল শেষ জায়গা।", live: "এখন শেয়ার হচ্ছে। কয়েক সেকেন্ড পরপর আপডেট হয়।",

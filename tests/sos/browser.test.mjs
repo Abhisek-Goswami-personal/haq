@@ -12,6 +12,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT || "/opt/npm-tools/node_modules/playwright");
 const OWN = /^\/(|index\.html|sos\.html|sos\.css|sos\.js|sw\.js|lib\/(i18n|classify|combine|decide|message|trip|situation|science|logic|maths|sun|light|sound|usecase|people|live|help)\.js|(live)?lang\/[a-z]{2}\.js|senses\.js|sim\/sim\.js|vision\/.+|vendor\/leaflet\/.+|report-engine\.js)$/;
 
+// Time passes with someone there: a touch every 30 seconds, so SOS does not ask "Are you OK?" for lying still.
+const awake = async (page, ms) => { for (let left = ms; left > 0; left -= 30000) { await page.evaluate(() => document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))); await page.clock.runFor(Math.min(30000, left)); } };
+
 for (const width of [390, 1280]) {
   test(`network stays empty at ${width}px`, async () => {
     const server = await serve();
@@ -110,7 +113,7 @@ test("trip watch: starts from the first fix, counts down, gets the message ready
     // The first location fix arrives in real time, not on the test clock: give it a moment before reading the line.
     for (let i = 0; i < 30 && !(await page.locator("#tripline").innerText()); i++) { await new Promise((r) => setTimeout(r, 100)); await page.clock.runFor(200); }
     assert.match(await page.locator("#tripline").innerText(), /15 min left|14 min left/);
-    await page.clock.runFor(16 * 60 * 1000); // past the deadline, not yet past the grace period
+    await awake(page, 16 * 60 * 1000); // past the deadline, not yet past the grace period
     assert.doesNotMatch(await page.locator("#preview").innerText(), /Did not check in on time/);
     assert.equal(await page.locator("#ask").isVisible(), true, "time is up: Are you OK?");
     assert.match(await page.locator("#askq").innerText(), /Are you OK/); assert.match(await page.locator("#askleft").innerText(), /Time is up/);
@@ -230,7 +233,7 @@ test("trip watch works without a location: the timer and I'm safe appear at once
     await page.locator("#tripmin").selectOption("15"); await page.locator("#tripgo").click();
     assert.equal(await page.locator("#tripsafe").isVisible(), true);
     assert.match(await page.locator("#tripline").innerText(), /15 min left/);
-    await page.clock.runFor(18 * 60 * 1000); await page.locator("#alarmStop").click();
+    await awake(page, 18 * 60 * 1000); await page.locator("#alarmStop").click();
     assert.match(await page.locator("#preview").innerText(), /Did not check in on time/); assert.match(await page.locator("#why").innerText(), /check in/i);
     await page.locator("#tripsafe").click(); assert.equal(await page.locator("#tripsafe").isHidden(), true);
     await page.locator("#tripgo2").click(); assert.equal(await page.locator("#tripsafe").isVisible(), true, "a second trip starts at once too");
@@ -248,7 +251,7 @@ test("trip time is up: I'm OK ends the trip; with Someone is following me only t
       await page.clock.install(); await page.goto(`${origin}/sos.html`);
       await page.locator("#tripmin").selectOption("15"); await page.locator("#tripgo").click();
       if (quiet) await page.locator('[data-use="followed"]').click();
-      await page.clock.runFor(15 * 60 * 1000 + 45000);
+      await awake(page, 15 * 60 * 1000 + 45000);
       assert.equal(await page.locator("#ask").isVisible(), !quiet);
       assert.equal(await page.evaluate(() => window.buzz), quiet ? 0 : 2, "buzz at once, again after half a minute, never in a quiet case");
       if (!quiet) { await page.locator("#askok").click(); assert.equal(await page.locator("#tripsafe").isHidden(), true); }
@@ -278,12 +281,70 @@ test("iPhone alarm: sound is switched on inside a tap, and the alarm plays over 
     assert.deepEqual(await page.evaluate(() => window.made.map((a) => a.allowed)).then((a) => [a.length, a[0]]), [1, true], "one sound, made inside the tap");
     assert.equal(await page.evaluate(() => window.sess.type), "auto");
     await page.locator("#tripmin2").selectOption("15"); await page.locator("#tripgo2").click();
-    await page.clock.runFor(17 * 60 * 1000 + 6000);
+    await awake(page, 17 * 60 * 1000 + 6000);
     assert.equal(await page.locator("#alarm").isVisible(), true);
     assert.equal(await page.evaluate(() => window.sess.type), "playback");
     assert.equal(await page.evaluate(() => window.made.length), 1, "the alarm uses the sound from the tap");
     await page.locator("#alarmStop").click(); await page.clock.runFor(2000);
     assert.equal(await page.evaluate(() => window.sess.type), "auto");
     assert.deepEqual(errors, []);
+  } finally { await browser.close(); server.close(); }
+});
+
+// Every way SOS can be running, with a phone that feels motion and lies still, and nobody answering.
+const MOTION = ["accelerometer", "gyroscope", "magnetometer"]; // a test browser refuses these unless they are named
+const lieStill = () => { let k = 0; setInterval(() => { const move = window.walks ? Math.sin(k++ / 3) * 4 : 0; const e = new Event("devicemotion"); Object.defineProperties(e, { accelerationIncludingGravity: { value: { x: 0, y: 0, z: 9.81 + move } }, rotationRate: { value: { alpha: 0, beta: 0, gamma: 0 } }, interval: { value: 50 } }); window.dispatchEvent(e); }, 50); };
+test("nobody moves or answers: Are you OK, then the alarm, in every SOS case; quiet cases change only the text", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    const quiet = ["followed", "hurt", "self", "silent"];
+    for (const how of ["plain", "accident", "fire", "other", ...quiet]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 28.6139, longitude: 77.209, accuracy: 15 }, permissions: ["geolocation", ...MOTION] });
+      const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+      await page.addInitScript(() => { window.buzz = 0; navigator.vibrate = () => { window.buzz++; return true; }; });
+      await page.clock.install(); await page.addInitScript(lieStill); await page.goto(`${origin}/sos.html`);
+      await page.locator("#sos").dispatchEvent("pointerdown"); await page.clock.runFor(1200); await page.locator("#sos").dispatchEvent("pointerup");
+      if (how === "silent") await page.locator("#silent").click(); else if (how !== "plain") await page.locator(`[data-use="${how}"]`).click();
+      const seen = () => page.evaluate(() => ({ ask: !document.getElementById("ask").hidden, alarm: !document.getElementById("alarm").hidden, buzz: window.buzz, msg: document.getElementById("preview").textContent }));
+      const q = quiet.includes(how);
+      await page.clock.runFor(50000); let x = await seen(); assert.deepEqual([x.ask, x.alarm], [false, false], `${how}: nothing in the first 50 seconds`);
+      await page.clock.runFor(15000); x = await seen(); assert.deepEqual([x.ask, x.alarm, x.buzz], [!q, false, q ? 0 : 1], `${how}: asked after a minute`);
+      if (!q) assert.match(await page.locator("#askleft").innerText(), /no movement/);
+      await page.clock.runFor(22000); x = await seen(); assert.deepEqual([x.ask, x.alarm, x.buzz], [false, !q, q ? 0 : 1], `${how}: no answer`);
+      assert.match(x.msg, /Please call now\. Not moving or answering\./, how); assert.match(await page.locator("#why").innerText(), /did not move or answer/);
+      assert.deepEqual(errors, []); await ctx.close();
+    }
+  } finally { await browser.close(); server.close(); }
+});
+
+test("still but fine: walking is never asked, I'm OK gives 3 quiet minutes, Cancel before the alarm is an answer, a trip and a phone without motion wait longer", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  const open = async (sensors) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 28.6139, longitude: 77.209, accuracy: 15 }, permissions: ["geolocation", ...(sensors ? MOTION : [])] }); const page = await ctx.newPage(); await page.clock.install(); if (sensors) await page.addInitScript(lieStill); await page.goto(`${origin}/sos.html`); await page.locator("#sos").dispatchEvent("pointerdown"); await page.clock.runFor(1200); await page.locator("#sos").dispatchEvent("pointerup"); return page; };
+  try {
+    let page = await open(true);
+    await page.evaluate(() => { window.walks = true; }); await page.clock.runFor(5 * 60000); assert.equal(await page.locator("#ask").isVisible(), false, "moving: never asked");
+    await page.evaluate(() => { window.walks = false; }); await page.clock.runFor(66000); assert.equal(await page.locator("#ask").isVisible(), true, "stops moving: asked");
+    await page.locator("#askok").click(); await page.clock.runFor(150000); assert.equal(await page.locator("#ask").isVisible(), false, "I'm OK: quiet for 3 minutes");
+    await page.clock.runFor(40000); assert.equal(await page.locator("#ask").isVisible(), true, "then asked again");
+    for (let i = 0; i < 25 && !(await page.locator("#alarm").isVisible()); i++) await page.clock.runFor(1000);
+    assert.equal(await page.locator("#alarm").isVisible(), true); assert.match(await page.locator("#preview").innerText(), /Not moving or answering/);
+    await page.locator("#alarmStop").click(); assert.doesNotMatch(await page.locator("#preview").innerText(), /answering/, "Cancel in the countdown");
+    page = await open(true); await page.locator("#tripgo2").click();
+    await page.clock.runFor(170000); assert.equal(await page.locator("#ask").isVisible(), false); await page.clock.runFor(15000); assert.equal(await page.locator("#ask").isVisible(), true, "during a trip: 3 minutes");
+    page = await open(false);
+    await page.clock.runFor(170000); assert.equal(await page.locator("#ask").isVisible(), false); await page.clock.runFor(15000); assert.equal(await page.locator("#ask").isVisible(), true, "no motion sensor: 3 minutes without a touch");
+  } finally { await browser.close(); server.close(); }
+});
+
+test("a new version that arrives before SOS starts is used at once, and never while SOS is on", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await ctx.newPage();
+    await page.goto(`${origin}/sos.html`); await page.waitForFunction(() => navigator.serviceWorker.controller);
+    await page.reload(); let loads = 0; page.on("load", () => loads++);
+    const arrives = () => page.evaluate(() => navigator.serviceWorker.dispatchEvent(new Event("controllerchange"))).catch(() => {});
+    await arrives(); await page.waitForTimeout(800); assert.equal(loads, 1, "opened again with the new version");
+    await page.locator("#tripgo").click(); await arrives(); await page.waitForTimeout(800);
+    assert.equal(loads, 1); assert.equal(await page.locator("#active").isVisible(), true, "a running SOS is never reloaded");
   } finally { await browser.close(); server.close(); }
 });
