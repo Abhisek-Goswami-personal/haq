@@ -97,7 +97,9 @@ function shares(ids, s) {
 }
 // Only the situations of one kind, compared with each other: industries of packs/map/world.json, schemes of packs/benefits/india.json.
 function among(text, kind, skip) {
-  const l = situations(text).filter((x) => x.id.startsWith(`${kind}.`) && !skip.includes(x.id)), sum = l.reduce((a, x) => a + x.p, 0);
+  const all = situations(text), l = all.filter((x) => x.id.startsWith(`${kind}.`) && !skip.includes(x.id)), sum = l.reduce((a, x) => a + x.p, 0);
+  // "What is gdpr" asks about a law: an industry is named only when it is plain ("which laws apply to my online store").
+  if (l.length && all.some((x) => skip.includes(x.id) && x.p > 4 * sum) && l[0].p < 0.8 * sum) return [];
   return l.map((x) => ({ id: x.id.slice(kind.length + 1), p: x.p / sum }));
 }
 export const industriesOf = (text) => among(text, "business", ["business.map", "business.notice"]);
@@ -112,6 +114,8 @@ export const schemeFor = (text) => (about(text, "schemes") ? likely(schemesOf(te
 
 // [{ id: "danger", p: 0.91 }, ...], most likely first: danger, harass, money, scam, breach, schemes, business,
 // or other (nothing Haq can help with).
+// What the letters alone say. An emergency they see is never talked down by the bigger model (search.js).
+export const firstLook = (text) => (models ? score(models.intents, text) : []);
 const CALM = 0.6; // two opinions multiplied sound too sure of themselves
 export function intentsOf(text) {
   if (!models) return [];

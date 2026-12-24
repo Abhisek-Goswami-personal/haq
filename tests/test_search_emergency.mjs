@@ -18,17 +18,20 @@ const CALM = ["weather today", "free ration card", "passport renewal scheme", "f
 const jobs = [];
 for (const tz of ["America/New_York", "Europe/Berlin", "Asia/Karachi", "Asia/Kolkata"]) LANGS.forEach((l, i) => jobs.push({ tz, lang: l === "hinglish" ? "hi" : l, set: l, q: [...P, ...W].map((r) => r[i]) }));
 jobs.push({ tz: "America/New_York", lang: "en", set: "calm", q: CALM });
+// Twice: while the bigger model is still on its way (blocked), and once it has arrived.
+jobs.push(...jobs.map((j) => ({ ...j, loaded: true })));
 const browser = await chromium.launch(), fails = []; let n = 0;
 await Promise.all([1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) {
-  const page = await browser.newPage({ timezoneId: j.tz }); await page.addInitScript((l) => localStorage.setItem("haq.lang", l), j.lang);
+  const page = await browser.newPage({ timezoneId: j.tz }); if (!j.loaded) await page.route("**/search-meaning.js", (r) => r.abort()); await page.addInitScript((l) => localStorage.setItem("haq.lang", l), j.lang);
   await page.goto(`http://127.0.0.1:${server.address().port}/scam.html`); await page.waitForTimeout(700);
+  if (j.loaded) assert.ok(await page.evaluate(async () => (await import("./search-intent.js")).loadMeaning()));
   for (const q of j.q) {
     const first = await page.evaluate(async (q) => { const m = await import("./search.js"); await m.openSearch(q);
       for (let i = 0; i < 40 && document.querySelector("#srch-out .srch-empty")?.textContent.includes("…"); i++) await new Promise((r) => setTimeout(r, 50));
       await new Promise((r) => setTimeout(r, 60)); const h = document.querySelector("#srch-out a.srch-r")?.getAttribute("href") || "none"; document.querySelector("dialog.srch")?.close(); return h; }, q);
     n++; const sos = first.startsWith("sos/");
     const ok = j.set === "calm" ? !sos : j.tz === "Asia/Kolkata" ? sos || /^report\.html|^tel:/.test(first) : sos;
-    if (!ok) fails.push(`${j.tz} ${j.set}: "${q}" went to ${first.slice(0, 60)}`);
+    if (!ok) fails.push(`${j.loaded ? "loaded" : "blocked"} ${j.tz} ${j.set}: "${q}" went to ${first.slice(0, 60)}`);
   }
   await page.close();
 } }));

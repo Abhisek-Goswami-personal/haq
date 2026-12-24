@@ -6,7 +6,7 @@ import { icon } from "./icons.js";
 import { t, addDictionary, currentLang } from "./i18n.js";
 import { loadPack } from "./common.js";
 import { EMERGENCY, STOP_WORDS, LEADS_TO } from "./search-words.js";
-import { load as loadIntent, loadMeaning, ready, intentsOf, scamKind, industriesOf, schemesOf, likely } from "./search-intent.js";
+import { load as loadIntent, loadMeaning, ready, intentsOf, firstLook, scamKind, industriesOf, schemesOf, likely } from "./search-intent.js";
 import { here } from "./sos/lib/help.js";
 
 const KB = "https://abhisek-goswami.com/haq/";
@@ -889,7 +889,8 @@ async function buildIndex() {
   await loadIntent();
   index = list.map(entry); index.lang = lang; index.partial = true;
   redraw();
-  loadMeaning().then((ok) => ok && redraw()); // whole sentences, industries and schemes: bigger, so nobody waits for it
+  // Whole sentences, industries and schemes: bigger, so nobody waits for it. Rows already on screen stay where they are, so nothing moves under a finger.
+  loadMeaning().then((ok) => ok && !out.querySelector("a.srch-r") && redraw());
   const safe = (p) => loadPack(p).catch(() => null);
   const [report, dir, ben, map, eng] = await Promise.all([
     safe("packs/report/india.json"), safe("packs/directory/india.json"), safe("packs/benefits/india.json"), safe("packs/map/world.json"),
@@ -903,7 +904,7 @@ async function buildIndex() {
     list.push({ g: "apps", ic: "phone", title: a.name, sub: "Report on this app", href, kw: [...(a.aliases || []), a.kind, a.category].filter(Boolean).join(" ") });
   }
   for (const l of report?.laws || []) list.push({ g: "laws", ic: "scale", pre: l.ref, title: l.title, sub: "Open in Report", href: "report.html", kw: `section ${l.old || ""} ${(l.aliases || []).join(" ")}` });
-  for (const s of ben?.schemes || []) list.push({ g: "schemes", id: s.id, ic: "landmark", title: s.name, sub: s.benefit, href: "benefits.html", kw: `${s.ministry || ""} ${s.id.replace(/-/g, " ")} yojana scheme योजना ${(s.aliases || []).join(" ")}` });
+  for (const s of ben?.schemes || []) list.push({ g: "schemes", id: s.id, ic: "landmark", title: s.name, sub: ben.i18n?.[lang]?.[s.benefit] || s.benefit, href: "benefits.html", kw: `${s.ministry || ""} ${s.id.replace(/-/g, " ")} yojana scheme योजना ${(s.aliases || []).join(" ")}` });
   for (const i of map?.items || []) list.push({ g: "biz", ic: "globe", title: i.name, sub: "Open the compliance map", href: "compliance.html#map", kw: `${i.kind || ""} ${i.what || ""} ${(i.aliases || []).join(" ")} ${Object.values(map.i18n || {}).map((d) => `${d[i.name] || ""} ${d[i.what] || ""}`).join(" ")}` });
   index = list.map(entry);
   index.lang = lang;
@@ -945,13 +946,17 @@ function byWords(q) {
 // One word is matched as a word ("apk", "gdpr", "uber"): it says too little about what happened.
 // The feature the words point to counts a little too, so a plain "i got scammed" is never outvoted.
 const WORDS_COUNT = 0.2;
-const MAYBE_DANGER = 0.35; // a likely emergency goes first even when something else is a little likelier
+const SOME_DANGER = 0.2, MAYBE_DANGER = 0.35; // a likely emergency goes first even when something else is a little likelier
 function meaning(q, hits = byWords(q)) {
   if (!ready() || !clean(q).includes(" ")) return [];
   const all = intentsOf(q);
+  // An emergency the letters see stays first while the bigger model sees some danger too. In "i run a hospital" it sees none.
+  const alarm = firstLook(q).find((m) => m.id === "danger"), danger = all.find((m) => m.id === "danger");
+  if (alarm?.p >= MAYBE_DANGER && danger.p >= SOME_DANGER) danger.p = Math.max(danger.p, alarm.p);
   if (all[0]?.id === "other" && all[0].p >= 0.5 && all.find((m) => m.id === "danger").p < 0.2) return []; // "weather today": nothing Haq can help with, so the words decide
   const said = hits[0]?.g === "do" ? hits[0].for : "";
-  return all.filter((m) => m.id !== "other").map((m) => ({ id: m.id, p: (m.p + (m.id === said ? WORDS_COUNT : 0)) / (said ? 1 + WORDS_COUNT : 1) })).sort((a, b) => (b.id === "danger" && b.p >= MAYBE_DANGER) - (a.id === "danger" && a.p >= MAYBE_DANGER) || b.p - a.p);
+  const first = danger.p >= MAYBE_DANGER; // from the sentence alone: a stray "help" does not make an emergency
+  return all.filter((m) => m.id !== "other").map((m) => ({ id: m.id, p: (m.p + (m.id === said ? WORDS_COUNT : 0)) / (said ? 1 + WORDS_COUNT : 1) })).sort((a, b) => first && ((b.id === "danger") - (a.id === "danger")) || b.p - a.p);
 }
 const clean = (q) => fold(q).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 const EMERGENCY_NAMES = new Set(EMERGENCY.map((w) => clean(w)));
@@ -969,16 +974,16 @@ export function search(q) {
   if (!means.length) return hits;
   // The likeliest intent first, then the next one when it is close. Danger comes with Report: safety first, then the laws and where to complain.
   const [a, b] = means, use = [a.id];
-  if ((b.p >= 0.12 || a.p < 0.6) && !(a.id === "danger" && (b.id === "business" || (b.id === "harass" && !inIndia())))) use.push(b.id); // a person in danger is not asking about compliance
+  if ((b.p >= 0.12 || a.p < 0.6) && !(a.id === "danger" && (["business", "schemes"].includes(b.id) || (b.id === "harass" && !inIndia())))) use.push(b.id); // a person in danger is not asking about compliance or schemes
   if (a.id === "danger" && inIndia()) use.push("harass"); // Report and its laws are for India
   if (a.id === "scam" && inIndia()) use.push("money"); // money may be gone: 1930 is one tap away
   if (a.id === "harass" && !inIndia()) use.unshift("danger"); // abuse abroad: Intelligent SOS before Report, which covers India
   // Which industry, which scheme: the clear one, or up to three close ones for the person to pick from.
   const pick = (from, list) => likely(list).map((id) => from.find((e) => e.id === id)).filter(Boolean);
-  const industry = use.includes("business") ? pick(index.industries || [], industriesOf(q)) : [], scheme = use.includes("schemes") ? pick(index.filter((e) => e.g === "schemes"), schemesOf(q)) : [];
+  const industry = a.id === "business" ? pick(index.industries || [], industriesOf(q)) : [], scheme = a.id === "schemes" ? pick(index.filter((e) => e.g === "schemes"), schemesOf(q)) : [];
   const first = [...new Set([...use.flatMap((id) => (id === "business" ? [...industry, feature(id)] : [feature(id)])), ...scheme].filter(Boolean))];
   // Names found only through a shared word ("card" finds the e-Shram card) stay only when they belong to what the person means.
-  const fits = (e) => (e.g === "schemes" ? use.includes("schemes") : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) && (a.id !== "danger" || inIndia()) : e.g !== "do" || !e.for || use.includes(e.for));
+  const fits = (e) => (e.g === "schemes" ? a.id === "schemes" || (inIndia() && use.includes("schemes")) : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) && (a.id !== "danger" || inIndia()) : e.g !== "do" || !e.for || use.includes(e.for));
   const rest = hits.filter((e) => !first.includes(e) && fits(e));
   return [...first, ...rest];
 }

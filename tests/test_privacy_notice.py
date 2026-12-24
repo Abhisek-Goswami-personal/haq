@@ -12,6 +12,10 @@ class PrivacyNotice(unittest.TestCase):
     def test_all_languages(self):
         self.assertIn("available in all 12 languages Haq offers", PAGE)
 
+    def test_offline_copy_and_sos_sensors(self):
+        self.assertIn("your browser also keeps a copy of Haq's own pages and code", PAGE)
+        self.assertIn("If you tapped Someone is following me or Someone is hurting me", PAGE)
+
     def test_contents_and_anchors(self):
         self.assertIn('<nav class="ptoc" aria-label="On this page">', PAGE)
         for n in range(1, 13):
