@@ -18,6 +18,7 @@ export const hhmm = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.
 export const STYLES = { a: "SOS. Need help.", b: "Haq alert from this phone. Please call now.", c: "Please check on me. SOS pressed." };
 export function headline(fix, style = "a") {
   const parts = [STYLES[style] || STYLES.a];
+  if (fix?.note) parts.push(`${String(fix.note).replace(/[^A-Za-z0-9 ]/g, "").slice(0, 24)}.`); // a fact, not a guess, so it comes first: "Did not check in on time"
   if (fix && Number.isFinite(fix.lat) && Number.isFinite(fix.lon)) {
     let loc = `${fix.lat.toFixed(5)},${fix.lon.toFixed(5)}`;
     if (Number.isFinite(fix.acc)) loc += ` acc ${Math.round(fix.acc)}m`;
@@ -28,7 +29,6 @@ export function headline(fix, style = "a") {
   const tag = useTag(fix?.use); if (tag) parts.push(tag);                     // the person's own tap, in their words
   const when = fix?.tod || fix?.phase, placed = fix && Number.isFinite(fix.lat) && Number.isFinite(fix.lon);
   if (when) parts.push(`${when[0].toUpperCase()}${when.slice(1)}${!placed && fix.clock ? " " + fix.clock : ""}.`); // phone clock, dawn or dusk from the sun: "Afternoon." (with no location, the time too)
-  if (fix?.note) parts.push(`${String(fix.note).replace(/[^A-Za-z0-9 ]/g, "").slice(0, 24)}.`); // a fact, not a guess: "No check in"
   if (fix?.rec) parts.push("Recording kept on phone."); // a fact: the person recorded; kept before guesses when space runs out
   // Phone guesses: at most 2.
   const g = [];
@@ -39,7 +39,7 @@ export function headline(fix, style = "a") {
   if (g.length) parts.push(`Phone guesses: ${g.slice(0, style === "b" ? 1 : 2).join(", ")}.${style === "b" ? " Not confirmed." : ""}`);
   if (fix && Number.isFinite(fix.battery)) parts.push(`Battery ${Math.round(fix.battery * 100)}%.`);
   const clean = (a) => a.join(" ").replace(/[^A-Za-z0-9 .,:%/\-]/g, "");
-  while (parts.length > 2 && clean(parts).length > 160) parts.pop(); // whole parts go from the end, never a cut sentence
+  while (parts.length > (fix?.note ? 3 : 2) && clean(parts).length > 160) parts.pop(); // whole parts go from the end, never a cut sentence
   const s = clean(parts);
   return s.length > 160 ? s.slice(0, 160).replace(/\s+\S*$/, "") : s;
 }

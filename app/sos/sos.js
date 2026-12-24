@@ -129,7 +129,10 @@ function stop() {
 $("tripgo").onclick = () => { S.tripMinutes = Number($("tripmin").value) || 30; S.note = null; if (!S.on) start(); beginTrip(); };
 $("tripgo2").onclick = () => { S.tripMinutes = Number($("tripmin2").value) || 30; S.note = null; beginTrip(); };
 // The check-in timer starts at once; the starting place is filled in when the location is found.
-function beginTrip() { S.trip = startTrip({ t: performance.now() / 1000, lat: S.fix?.lat, lon: S.fix?.lon, minutes: S.tripMinutes }); render(); }
+function beginTrip() { S.trip = startTrip({ t: performance.now() / 1000, lat: S.fix?.lat, lon: S.fix?.lon, minutes: S.tripMinutes }); voiceReady(); render(); }
+// Trip time is up and nobody tapped I'm safe: ask "Are you OK?", then ring. If someone is following or hurting you, or the silent screen is open, only the text on the screen changes.
+const hush = () => isQuiet(S.use) || !$("silentScreen").hidden;
+const tripAsks = (now) => !!S.trip && !S.trip.safe && !S.trip.rang && now >= S.trip.deadline && !hush();
 $("tripsafe").onclick = () => { S.trip = imSafe(S.trip); S.note = null; S.due = S.runDue = false; render(); };
 $("stop").onclick = stop;
 for (const b of document.querySelectorAll("[data-use]")) b.onclick = () => {
@@ -160,15 +163,21 @@ $("bundleGo").onclick = async () => {
   window.print();
 };
 // A new "Are you OK?": buzz, and a short beep unless the person chose a quiet case.
+let voice = null; // iPhone allows sound later only if it was switched on inside a tap: any tap while SOS is on does that
+for (const ev of ["pointerup", "click"]) document.addEventListener(ev, () => { if (S.on) voiceReady(); });
+// iPhone's silent switch mutes a web page's sound unless the page says it is playing media. Said only while the alarm or beep sounds, and never while the microphone is on (it would cut the recording).
+function overSilentSwitch(on) { try { if (navigator.audioSession && !(on && senses?.state.stream)) navigator.audioSession.type = on ? "playback" : "auto"; } catch {} }
+function voiceReady() { try { voice ||= new (window.AudioContext || window.webkitAudioContext)(); voice.resume().catch(() => {}); } catch { voice = null; } }
 function nudge() {
   setTimeout(() => $("askq").focus({ preventScroll: true }), 0); // screen readers land on the question
   navigator.vibrate?.([400, 200, 400, 200, 400]);
   if (isQuiet(S.use)) return;
-  try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 1000; g.gain.value = 0.5; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.6); setTimeout(() => a.close().catch(() => {}), 1000); } catch {}
+  overSilentSwitch(true); setTimeout(() => { if ($("alarm").hidden) overSilentSwitch(false); }, 1200);
+  try { const a = voice || new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 1000; g.gain.value = 0.5; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.6); if (a !== voice) setTimeout(() => a.close().catch(() => {}), 1000); } catch {}
 }
 // The screen stays awake when the person comes back to the page (the phone drops the lock when it is hidden).
 document.addEventListener("visibilitychange", () => { if (S.on && document.visibilityState === "visible") wake(); });
-$("askok").onclick = () => { S.alert = answerOk(S.alert); S.guess = null; S.alertDue = false; S.due = S.runDue = false; render(); };
+$("askok").onclick = () => { if (S.alert?.state !== "asking") { S.trip = imSafe(S.trip); S.note = null; } S.alert = answerOk(S.alert); S.guess = null; S.alertDue = false; S.due = S.runDue = false; render(); };
 
 async function wake() {
   try { S.wake = await navigator.wakeLock?.request("screen"); } catch {}
@@ -264,6 +273,8 @@ function loop() {
   if (S.trip) {
     const tn = performance.now() / 1000, r = stepTrip(S.trip, { t: tn, state: S.state, metresFromStart: S.fix && S.trip.lat != null ? metres(S.trip, S.fix) : null });
     S.trip = r.trip;
+    if (tripAsks(tn) && r.trigger?.reason !== "checkin" && !(tn - S.trip.askedAt < 30)) { S.trip.askedAt = tn; nudge(); } // every half minute until answered
+    if (r.trigger?.reason === "checkin" && !S.trip.rang) { S.trip.rang = true; if (!hush() && $("alarm").hidden) loud(); }
     if (r.trigger) { S.note = r.trigger.note; S.reason = `t.${r.trigger.reason}`; S.due = true; }
   }
   render();
@@ -324,8 +335,9 @@ function render() {
   if (S.state !== "vehicle" && S.state !== "stopped") S.kind = null;
   $("kinds").hidden = !(S.state === "vehicle" || S.state === "stopped");
   for (const b of document.querySelectorAll("[data-kind]")) b.setAttribute("aria-pressed", String(S.kind === b.dataset.kind));
-  const asking = S.alert && S.alert.state === "asking", now2 = performance.now() / 1000;
-  $("ask").hidden = !asking;
+  const now2 = performance.now() / 1000, asking = S.alert && S.alert.state === "asking", tripAsk = !asking && tripAsks(now2);
+  $("ask").hidden = !asking && !tripAsk;
+  if (tripAsk) { $("askq").textContent = t(lang, "alert.q"); $("askleft").textContent = t(lang, "trip.zero"); }
   if (asking) { $("askq").textContent = t(lang, "alert.q", { g: t(lang, `g.${S.alert.label}`) }); $("askleft").textContent = t(lang, "alert.left", { g: t(lang, `g.${S.alert.label}`), n: secondsLeft(S.alert, now2) }); }
   if (S.alertDue && S.due) $("why").textContent = t(lang, `r.${S.reason}`);
   $("guess").hidden = !S.guess;
@@ -350,9 +362,9 @@ $("unsilent").onclick = () => { $("silentScreen").hidden = true; };
 // ---------- loud mode: 3-second countdown with Cancel, then siren + flash (max 2/s) + torch ----------
 let audio = null, countdown = null, flasher = null, sweep = null, torch = null, torchOwn = null;
 function loud() {
-  stopAlarm();
+  stopAlarm(); overSilentSwitch(true);
   // Create the audio inside the tap so phones allow sound later.
-  try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch { audio = null; }
+  try { audio = voice || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch { audio = null; }
   $("alarm").hidden = false;
   $("alarmStop").textContent = t(lang, "cancel");
   $("alarmStop").focus();
@@ -386,7 +398,7 @@ function siren() {
 function stopAlarm() {
   clearInterval(countdown); clearInterval(flasher); clearInterval(sweep);
   countdown = flasher = sweep = null;
-  audio?.close?.().catch(() => {}); audio = null;
+  audio?.close?.().catch(() => {}); if (audio === voice) voice = null; audio = null; overSilentSwitch(false);
   torch?.getTracks().forEach((x) => x.stop()); torch = null;
   if (torchOwn?.readyState === "live") torchOwn.applyConstraints({ advanced: [{ torch: false }] }).catch(() => {}); torchOwn = null;
   $("alarm").classList.remove("flash"); $("alarm").hidden = true;
