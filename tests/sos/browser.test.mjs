@@ -261,3 +261,29 @@ test("trip time is up: I'm OK ends the trip; with Someone is following me only t
     }
   } finally { await browser.close(); server.close(); }
 });
+
+test("iPhone alarm: sound is switched on inside a tap, and the alarm plays over the silent switch only while it rings", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+    await page.addInitScript(() => { // like iPhone: sound made outside a tap stays off
+      window.sess = { type: "auto" }; Object.defineProperty(navigator, "audioSession", { value: window.sess }); window.tap = false; window.made = [];
+      for (const e of ["pointerup", "click"]) window.addEventListener(e, () => { window.tap = true; setTimeout(() => { window.tap = false; }, 0); }, true);
+      const Real = window.AudioContext; window.AudioContext = class extends Real { constructor() { super(); window.made.push(this); this.allowed = window.tap; } };
+    });
+    await page.clock.install(); await page.goto(`${origin}/sos.html`);
+    await page.locator("#sos").dispatchEvent("pointerdown"); await page.clock.runFor(1200); await page.locator("#sos").dispatchEvent("pointerup");
+    await page.locator("#sky").click();
+    assert.deepEqual(await page.evaluate(() => window.made.map((a) => a.allowed)).then((a) => [a.length, a[0]]), [1, true], "one sound, made inside the tap");
+    assert.equal(await page.evaluate(() => window.sess.type), "auto");
+    await page.locator("#tripmin2").selectOption("15"); await page.locator("#tripgo2").click();
+    await page.clock.runFor(17 * 60 * 1000 + 6000);
+    assert.equal(await page.locator("#alarm").isVisible(), true);
+    assert.equal(await page.evaluate(() => window.sess.type), "playback");
+    assert.equal(await page.evaluate(() => window.made.length), 1, "the alarm uses the sound from the tap");
+    await page.locator("#alarmStop").click(); await page.clock.runFor(2000);
+    assert.equal(await page.evaluate(() => window.sess.type), "auto");
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); server.close(); }
+});

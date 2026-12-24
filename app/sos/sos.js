@@ -163,12 +163,16 @@ $("bundleGo").onclick = async () => {
   window.print();
 };
 // A new "Are you OK?": buzz, and a short beep unless the person chose a quiet case.
-let voice = null; // phones allow sound later only if it was switched on inside a tap: the Watch my trip tap does that
+let voice = null; // iPhone allows sound later only if it was switched on inside a tap: any tap while SOS is on does that
+for (const ev of ["pointerup", "click"]) document.addEventListener(ev, () => { if (S.on) voiceReady(); });
+// iPhone's silent switch mutes a web page's sound unless the page says it is playing media. Said only while the alarm or beep sounds, and never while the microphone is on (it would cut the recording).
+function overSilentSwitch(on) { try { if (navigator.audioSession && !(on && senses?.state.stream)) navigator.audioSession.type = on ? "playback" : "auto"; } catch {} }
 function voiceReady() { try { voice ||= new (window.AudioContext || window.webkitAudioContext)(); voice.resume().catch(() => {}); } catch { voice = null; } }
 function nudge() {
   setTimeout(() => $("askq").focus({ preventScroll: true }), 0); // screen readers land on the question
   navigator.vibrate?.([400, 200, 400, 200, 400]);
   if (isQuiet(S.use)) return;
+  overSilentSwitch(true); setTimeout(() => { if ($("alarm").hidden) overSilentSwitch(false); }, 1200);
   try { const a = voice || new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 1000; g.gain.value = 0.5; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.6); if (a !== voice) setTimeout(() => a.close().catch(() => {}), 1000); } catch {}
 }
 // The screen stays awake when the person comes back to the page (the phone drops the lock when it is hidden).
@@ -358,7 +362,7 @@ $("unsilent").onclick = () => { $("silentScreen").hidden = true; };
 // ---------- loud mode: 3-second countdown with Cancel, then siren + flash (max 2/s) + torch ----------
 let audio = null, countdown = null, flasher = null, sweep = null, torch = null, torchOwn = null;
 function loud() {
-  stopAlarm();
+  stopAlarm(); overSilentSwitch(true);
   // Create the audio inside the tap so phones allow sound later.
   try { audio = voice || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch { audio = null; }
   $("alarm").hidden = false;
@@ -394,7 +398,7 @@ function siren() {
 function stopAlarm() {
   clearInterval(countdown); clearInterval(flasher); clearInterval(sweep);
   countdown = flasher = sweep = null;
-  audio?.close?.().catch(() => {}); if (audio === voice) voice = null; audio = null;
+  audio?.close?.().catch(() => {}); if (audio === voice) voice = null; audio = null; overSilentSwitch(false);
   torch?.getTracks().forEach((x) => x.stop()); torch = null;
   if (torchOwn?.readyState === "live") torchOwn.applyConstraints({ advanced: [{ torch: false }] }).catch(() => {}); torchOwn = null;
   $("alarm").classList.remove("flash"); $("alarm").hidden = true;
