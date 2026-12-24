@@ -12,7 +12,7 @@ export default {
     loud: "Lauter Alarm", silent: "Stiller Modus", "silent.exit": "Stillen Modus beenden", stop: "SOS beenden", cancel: "Abbrechen",
     countdown: "Alarm in {n}", "alarm.stop": "Alarm stoppen", keepopen: "Lass diesen Bildschirm offen.",
     "loc.wait": "Standort wird gesucht…", "loc.got": "Standort gefunden, auf {m} m genau.", "loc.denied": "Der Standort ist aus. Ruf Hilfe und sag, wo du bist.",
-    guess: "Das Telefon vermutet: {g}", "g.ACCIDENT": "Unfall", "g.COLLAPSE": "Zusammenbruch", "r.g.COLLAPSE": "Das Telefon hat einen Zusammenbruch vermutet und niemand hat geantwortet.", "r.run": "Du läufst. Eine Nachricht ist bereit: Tippe auf Senden.", "g.FALL": "Sturz",
+    guess: "Das Telefon vermutet: {g}", "g.ACCIDENT": "Unfall", "g.STILL": "keine Bewegung", "r.g.STILL": "Du hast dich nicht bewegt und nicht geantwortet.", "g.COLLAPSE": "Zusammenbruch", "r.g.COLLAPSE": "Das Telefon hat einen Zusammenbruch vermutet und niemand hat geantwortet.", "r.run": "Du läufst. Eine Nachricht ist bereit: Tippe auf Senden.", "g.FALL": "Sturz",
     contacts: "Vertraute Kontakte: Nummern, durch Kommas getrennt. Nur auf diesem Telefon gespeichert.",
     "contacts.none": "Keine Nummer gespeichert. Senden öffnet deine Nachrichten: wähle, wer sie bekommt. Oder ruf {n} an.",
     opened: "Senden {n}-mal geöffnet, zuletzt {time}.", notperson: "Haq sendet nie von selbst. Du tippst auf Senden.",

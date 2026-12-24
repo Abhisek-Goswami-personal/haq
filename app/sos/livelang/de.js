@@ -1,5 +1,5 @@
 // The helper's map page in this language. Only these words are open without sign-in; a missing key falls back to English.
-export default {
+export default { STILL: "keine Bewegung, keine Antwort",
   title: "Live-Standort", open: "Der Link wird geöffnet…", bad: "Dieser Link ist nicht vollständig. Bitte noch einmal um den ganzen Link.",
   wait: "Noch kein Standort geteilt. Diese Seite prüft alle paar Sekunden erneut.", gone: "Dieser Link ist abgelaufen oder wurde gelöscht.",
   ended: "Das Teilen wurde beendet. Das war der letzte Ort.", live: "Wird gerade geteilt. Aktualisiert alle paar Sekunden.",

@@ -12,7 +12,7 @@ export default {
     loud: "Alarma fuerte", silent: "Modo silencioso", "silent.exit": "Salir del modo silencioso", stop: "Detener SOS", cancel: "Cancelar",
     countdown: "Alarma en {n}", "alarm.stop": "Detener alarma", keepopen: "Mantén esta pantalla abierta.",
     "loc.wait": "Buscando ubicación…", "loc.got": "Ubicación encontrada, con precisión de {m} m.", "loc.denied": "La ubicación está desactivada. Llama para pedir ayuda y di dónde estás.",
-    guess: "El teléfono cree: {g}", "g.ACCIDENT": "accidente", "g.COLLAPSE": "desplome", "r.g.COLLAPSE": "El teléfono creyó que hubo un desplome y nadie respondió.", "r.run": "Estás corriendo. El mensaje está listo: toca Enviar.", "g.FALL": "caída",
+    guess: "El teléfono cree: {g}", "g.ACCIDENT": "accidente", "g.STILL": "sin movimiento", "r.g.STILL": "No te moviste ni respondiste.", "g.COLLAPSE": "desplome", "r.g.COLLAPSE": "El teléfono creyó que hubo un desplome y nadie respondió.", "r.run": "Estás corriendo. El mensaje está listo: toca Enviar.", "g.FALL": "caída",
     contacts: "Contactos de confianza: números separados por comas. Se guardan solo en este teléfono.",
     "contacts.none": "No hay número guardado. Enviar abre tus mensajes: elige quién lo recibe. O llama al {n}.",
     opened: "Enviar se abrió {n} veces, la última a las {time}.", notperson: "Haq nunca envía por sí solo. Tú pulsas Enviar.",

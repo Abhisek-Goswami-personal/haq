@@ -27,6 +27,17 @@ export function stepAlert(alert, now) {
   return { alert, due: false };
 }
 
+// Nobody moves and nobody touches the phone while SOS is on: ask, whatever happened before. Devices for people who
+// work alone ask after 30 to 120 seconds. Here: 60 s, or 3 minutes during a trip (a traffic light is not a faint) and
+// on a phone that gives no motion readings. After "I'm OK" it waits 3 minutes, unless the person moved again since.
+// All times in seconds. life: last movement or touch. movedAt: last movement. okAt: last "I'm OK". askedAt: last time it asked.
+export const STILL = { s: 60, slowS: 180 };
+export function stillAsks({ now, life, movedAt = null, okAt = null, askedAt = null, slow = false }) {
+  if (life == null || (askedAt != null && life <= askedAt)) return false; // asked already, and nothing has happened since
+  const rested = okAt != null && !(movedAt != null && movedAt > okAt + 5);
+  return now - life >= (slow || rested ? STILL.slowS : STILL.s);
+}
+
 export const secondsLeft = (alert, now) => (alert && alert.state === "asking" ? Math.max(0, Math.ceil(SIT.alertS - (now - alert.start))) : 0);
 
 // "I'm OK": the prompt is closed and the guess is cleared. The same label will not ask again for 5 minutes.

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SIT, currentGuess, openAlert, stepAlert, secondsLeft, answerOk, floorChange } from "../../app/sos/lib/situation.js";
+import { SIT, currentGuess, openAlert, stepAlert, secondsLeft, answerOk, floorChange, stillAsks } from "../../app/sos/lib/situation.js";
 import { headline, GSM_SAFE } from "../../app/sos/lib/message.js";
 import { scenarios } from "../../app/sos/sim/sim.js";
 import { classify } from "../../app/sos/lib/classify.js";
@@ -131,4 +131,12 @@ test("contact number: follows the country, keeps a number typed in international
   assert.equal(fixNumber("347 1234567", "IT"), "+393471234567"); assert.equal(fixNumber("06 1234567", "IT"), "+39061234567");
   assert.equal(fixNumber("9876543210", null), "9876543210"); assert.equal(fixNumber("112", "AE"), "112");
   assert.equal(showNumber("+919876543210"), "+91 98765 43210"); assert.equal(showNumber("+971501234567"), "+971 501234567"); assert.equal(showNumber("+12025550143"), "+1 2025550143"); assert.equal(showNumber("12345"), "12345");
+});
+
+test("still and silent: asks after 60 s, 3 minutes on a trip or without a motion sensor or after I'm OK, once per rest", () => {
+  assert.equal(stillAsks({ now: 59, life: 0 }), false); assert.equal(stillAsks({ now: 60, life: 0 }), true);
+  assert.equal(stillAsks({ now: 100, life: 0, slow: true }), false); assert.equal(stillAsks({ now: 180, life: 0, slow: true }), true);
+  assert.equal(stillAsks({ now: 200, life: 100, okAt: 100 }), false); assert.equal(stillAsks({ now: 280, life: 100, okAt: 100 }), true);
+  assert.equal(stillAsks({ now: 200, life: 140, movedAt: 140, okAt: 100 }), true, "moved again since I'm OK");
+  assert.equal(stillAsks({ now: 500, life: 0, askedAt: 60 }), false, "asked once, nothing happened since"); assert.equal(stillAsks({ now: 500, life: null }), false);
 });
