@@ -8,7 +8,7 @@
   "intermediary": false,
   "ecommerce": true,
   "in_person": true,
-  "version": "0.2.1",
+  "version": "0.2.2",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -55,7 +55,7 @@
   "grievance": {
     "text": "If support does not act, email Zomato's grievance officer with your order ID, the chat reference and your evidence pack.",
     "email": "grievance@zomato.com",
-    "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+    "email_note": "Zomato's own terms of service list this address (Monday to Friday, 9:00 to 18:00). They ask you to try chat support or order@zomato.com first, and to give the ticket number.",
     "url": "https://www.zomato.com/policies/terms-of-service/"
   },
   "services_question": "Who are you on Zomato?",
@@ -65,7 +65,7 @@
       "grievance": {
         "text": "If support does not act, email Zomato's grievance officer with your order ID, the chat reference and your evidence pack.",
         "email": "grievance@zomato.com",
-        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "email_note": "Zomato's own terms of service list this address (Monday to Friday, 9:00 to 18:00). They ask you to try chat support or order@zomato.com first, and to give the ticket number.",
         "url": "https://www.zomato.com/policies/terms-of-service/"
       }
     },
@@ -84,7 +84,7 @@
       "grievance": {
         "text": "If partner support does not act, write to Zomato's grievance officer with your partner ID, the order or job ID, the ticket number and your evidence pack. Your state labour department or a gig workers' union can also help.",
         "email": "grievance@zomato.com",
-        "email_note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+        "email_note": "Zomato's own terms of service list this address (Monday to Friday, 9:00 to 18:00). They ask you to try chat support or order@zomato.com first, and to give the ticket number.",
         "url": "https://www.zomato.com/policies/terms-of-service/"
       }
     }

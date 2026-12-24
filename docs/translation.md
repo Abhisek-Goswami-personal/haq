@@ -28,7 +28,7 @@ The hosted Haq only allows `https://libretranslate.com`, so that every connectio
 
 ## Reading Haq in any other language
 
-Every page has a small **i** button next to the settings button. It explains, in plain words and in each built-in language, the three ways to read Haq in your language:
+Every page has a small **i** button at the top. It explains, in plain words and in each built-in language, the three ways to read Haq in your language:
 
 1. **English, Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French and German are built in.** Pick one from the language menu at the top. They work without internet, and nothing is sent anywhere.
 2. **For any other language, use your phone's or browser's own Translate.** It is the easiest way and needs no setup:

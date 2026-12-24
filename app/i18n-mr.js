@@ -721,6 +721,7 @@ export default {
   "Escalate to Zomato's grievance officer": "Zomato च्या तक्रार अधिकाऱ्याकडे पुढे न्या",
   "If support does not act, email Zomato's grievance officer with your order ID, the chat reference and your evidence pack.": "सपोर्टने कारवाई केली नाही तर, Zomato च्या तक्रार अधिकाऱ्याला तुमचा ऑर्डर ID, चॅटचा संदर्भ आणि पुराव्यांचा संच ईमेल करा.",
   "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.": "हा पत्ता ग्राहक तक्रार साइट्सनी प्रसिद्ध केला आहे, कंपनीच्या स्वतःच्या साइटवर नाही. ईमेल परत आल्यास, सध्याच्या तक्रार अधिकाऱ्याचा संपर्क ॲपमधील सपोर्टला विचारा.",
+  "Zomato's own terms of service list this address (Monday to Friday, 9:00 to 18:00). They ask you to try chat support or order@zomato.com first, and to give the ticket number.": "Zomato च्या स्वतःच्या सेवा अटींमध्ये हाच पत्ता दिला आहे (सोमवार ते शुक्रवार, 9:00 ते 18:00). आधी चॅट सपोर्ट किंवा order@zomato.com कडे तक्रार करा आणि तिकीट क्रमांक द्या, असे त्यात म्हटले आहे.",
   "No harassment or bullying": "त्रास किंवा दादागिरी नाही",
   "No unwanted advances or sexual content": "नको असलेली जवळीक किंवा लैंगिक मजकूर नाही",
   "LinkedIn's own rules": "LinkedIn चे स्वतःचे नियम",

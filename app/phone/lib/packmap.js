@@ -448,13 +448,13 @@ export const PACKS = {
   "id": "zomato",
   "name": "Zomato",
   "category": "Food delivery",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "status": "community-draft",
   "reviewer": "community",
   "kind": "service",
   "grievance": {
    "email": "grievance@zomato.com",
-   "note": "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.",
+   "note": "Zomato's own terms of service list this address (Monday to Friday, 9:00 to 18:00). They ask you to try chat support or order@zomato.com first, and to give the ticket number.",
    "text": "If support does not act, email Zomato's grievance officer with your order ID, the chat reference and your evidence pack.",
    "url": "https://www.zomato.com/policies/terms-of-service/"
   },

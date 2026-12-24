@@ -831,6 +831,7 @@ export default {
   "Escalate to Zomato's grievance officer": "An den Beschwerdebeauftragten von Zomato weitergeben",
   "If support does not act, email Zomato's grievance officer with your order ID, the chat reference and your evidence pack.": "Wenn der Support nicht handelt, schreib dem Beschwerdebeauftragten von Zomato mit Bestellnummer, Chat-Referenz und deinem Beweispaket.",
   "This address is published by consumer complaint sites, not on the company's own site. If it bounces, ask in-app support for the current grievance officer's contact.": "Diese Adresse wird auf Verbraucherbeschwerde-Seiten veröffentlicht, nicht auf der Website des Unternehmens. Wenn sie nicht funktioniert, frag den Support in der App nach dem aktuellen Kontakt des Beschwerdebeauftragten.",
+  "Zomato's own terms of service list this address (Monday to Friday, 9:00 to 18:00). They ask you to try chat support or order@zomato.com first, and to give the ticket number.": "Zomatos eigene Nutzungsbedingungen nennen diese Adresse (Montag bis Freitag, 9:00 bis 18:00). Dort steht: Wende dich zuerst an den Chat-Support oder an order@zomato.com und gib die Ticketnummer an.",
   "No harassment or bullying": "Keine Belästigung und kein Mobbing",
   "No unwanted advances or sexual content": "Keine unerwünschten Annäherungen und keine sexuellen Inhalte",
   "LinkedIn's own rules": "LinkedIns eigene Regeln",
