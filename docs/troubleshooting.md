@@ -42,12 +42,12 @@ Clearing site data also removes your saved language, dark mode choice and SOS co
 
 - **Call 112** and the other call buttons need a phone that can make calls. On a laptop, dial from your phone.
 - **WhatsApp** opens only if WhatsApp is installed.
-- **Text my location** opens your messages app with the text ready. You still press Send yourself.
+- **Send my location** (in Intelligent SOS) and **Text my location** (in Report) open your messages app with the text ready. You still press Send yourself.
 - If nothing happens, call **112** directly from your phone's dialler.
 
-## Hindi or Bengali isn't showing
+## My language isn't showing
 
-- Tap **हि** or **বা** at the top of the page. It works offline.
+- Open the **Language** menu at the top of the page and pick yours. All twelve languages work offline.
 - A few legal names, like BNS section numbers, stay in English on purpose, so they match official papers.
 - For other languages, see the **i** button next to the language switch. Your browser's own Translate works too.
 - If you added a LibreTranslate server and it fails, check the server address and API key under **Settings**, or remove them to go back to the built-in languages.

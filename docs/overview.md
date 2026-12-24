@@ -12,7 +12,7 @@ order: 1
 | --- | --- | --- |
 | **Report** | Anyone facing abuse or harassment, such as a cab driver's abuse or harassing messages on LinkedIn | The laws that may apply (new BNS sections, with the old IPC numbers), an evidence pack with SHA-256 file fingerprints, drafts to copy, and a step-by-step route to the platform, its grievance officer, the authorities and free legal aid |
 | **Scam** | Anyone, in 28 countries | What to do first, the official place to report in 28 countries, and a report to copy |
-| **Benefits** | Anyone in India | The central government schemes you may be able to join (pensions, insurance, free hospital care, farmer support, maternity benefit, scholarships), with documents to keep ready and official links |
+| **Schemes** | Anyone in India | The central government schemes you may be able to join (pensions, insurance, free hospital care, farmer support, maternity benefit, scholarships), with documents to keep ready and official links |
 | **Compliance** | Builders, writers of privacy notices and businesses | A rule-by-rule privacy notice check against GDPR Article 13 and India's DPDP Act 2023, with evidence and fix tips; a compliance map of the laws and standards for your industry and regions; and, after a breach, who to tell and by when |
 | **Intelligent SOS** (patent pending) | Anyone in danger | Hold one button: your location, a live link and the local emergency number, ready to send |
 | **Know your data** | Anyone with a phone | Score your phone's privacy, fix the worst first, and ask a company what it holds on you |
@@ -36,7 +36,7 @@ order: 1
 - **Describe it in your own words.** Schemes and the compliance map each have a box for one sentence ("I'm a 45-year-old farmer with a bank account", "Fintech app in India with EU users"). Haq shows what it understood and fills in the answers only when you tap the button (`app/describe.js`, tested in `tests/test_describe.mjs`).
 - **Moving around.** On Home, the bottom bar has **Home**, **Settings** and **About Haq**. Inside a feature, it shows that feature's steps. The menu, the three lines at the top, lists every feature. *Reduce motion* on your device turns the movement off.
 - **Three parts in every feature.** **Use it** is the tool, **How it works** shows the steps on real screens, and **Questions** answers what people ask.
-- **Help at the bottom of every page:** **Report an issue** (a GitHub issue), **Having trouble? Read the guide** (these docs), **Still stuck? Contact us** and **Request a feature** (the contact section of abhisek-goswami.com), and **Join the community**.
+- **Help at the bottom of every page:** **Report an issue** (a GitHub issue), **Having trouble?** (these help pages), **Still stuck?** (email me), **Request a feature** (the Ideas board) and **Join the community** (GitHub Discussions).
 - **Light or dark.** Light is the default. The sun button at the top switches to a soft dark look and remembers the choice on your device.
 - **The i button** explains how to read Haq in any language (see [Languages and translation](translation.md)).
 
@@ -51,8 +51,8 @@ On phones, Haq works like an app: a bottom bar, a compact header, and Back and N
 India first, worldwide by design. Haq covers:
 
 - **Report:** abuse anywhere, in person or on an app: sexual harassment, physical fights, verbal abuse or threats, online bullying, or something else. 26 laws (BNS, IT Act 2000, POCSO, JJ Act, Transgender Persons Act), 12 routes and platform packs for Instagram, Facebook, LinkedIn, Uber, Ola, Rapido, Zomato, Swiggy, Blinkit, Zepto and Urban Company, for customers and for the people who work on those apps, with 17 sample cases. Any other app can be searched in a built-in list of about 50 apps, with a step-by-step guide and the right route even for apps Haq doesn't know. Suggests laws from the words the person types.
-- **Scam:** report a scam in 28 countries, with a general route for every other country: what to do first, the official places to report, the laws that may apply, proof to keep and a report ready to copy. 18 scam types, including job and task scams, and 6 samples.
-- **Benefits:** 14 central government schemes, including schemes for transgender persons.
+- **Scam:** report a scam in 28 countries, with a general route for every other country: what to do first, the official places to report, the laws that may apply, proof to keep and a report ready to copy. 18 scam types, including job and task scams, and 12 samples.
+- **Schemes:** 14 central government schemes, including schemes for transgender persons.
 - **Compliance:** a first question, *Where is your business registered?* (India, the 27 EU states, the UK or the US; one or several; kept on the device), which sets the breach report, the notice check and the map; the notice check with GDPR Article 13 (12 rules) and the DPDP Act 2023 (7 rules); a map of 53 laws and standards across 13 industries and 5 regions; and a cyber breach report with reporting deadlines, a tick for each report filed and a next-24-hours summary. Three buttons at the top reach each job in one tap: *I've had a cyber breach* (first), *Check my privacy notice* and *Map my compliance*. On phones they sit side by side as three tiles, so none is hidden off-screen. The breach report asks the country only once, with quick buttons in its own card; the *Where is your business registered?* card shows in the notice check and the map, or when you tap **Change**.
 - **Languages:** English, Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French and German, plus optional machine translation.
 
