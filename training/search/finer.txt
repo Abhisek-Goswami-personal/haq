@@ -347,3 +347,42 @@ schemes.none|es|bono social eléctrico; ayuda para el alquiler; ayuda para pagar
 schemes.none|de|Heizkostenzuschuss; Wohngeld; Hilfe für Stromrechnung; Essensgutscheine
 danger.disaster|hinglish|bhookamp mein malbe ke neeche dabe hain; bhookamp aa gaya bachao; imarat gir gayi hum andar hain; baadh ka paani ghar mein aa gaya; zalzala aaya hai madad karo; main andar phas gaya hoon; toofan mein phase hain
 danger.disaster|hi|भूकंप आया हम मलबे में दबे हैं; इमारत गिर गई हम अंदर हैं; बाढ़ का पानी घर में आ गया; तूफ़ान में फँसे हैं
+# Questions about a law or about Haq itself, and jobs that ask for money, 24 Dec 2026.
+business.map|en|what is gdpr; what is the dpdp act; explain hipaa; what does iso 27001 mean; meaning of pci dss; what is the ai act; does ccpa apply to us; list of compliance laws; soc 2 explained; which law covers data
+business.map|hinglish|gdpr kya hai; dpdp act kya hai; iso 27001 matlab; kaun sa data kanoon lagta hai
+business.map|hi|जीडीपीआर क्या है; डीपीडीपी क़ानून क्या है; डेटा क़ानून समझाइए
+business.map|bn|জিডিপিআর কী; ডিপিডিপি আইন কী; তথ্য সুরক্ষা আইন বোঝান
+business.map|de|was ist die dsgvo; dsgvo einfach erklärt; was bedeutet iso 27001
+business.map|fr|c'est quoi le rgpd; rgpd expliqué; que veut dire iso 27001
+business.map|es|qué es el rgpd; explícame el rgpd; qué significa iso 27001
+business.notice|en|cookie banner; cookie consent; privacy policy template; terms for my website; do i need a cookie notice; consent checkbox
+business.notice|de|Cookie-Banner; Datenschutzerklärung Vorlage; brauche ich einen Cookie-Hinweis
+business.notice|fr|bandeau cookies; modèle de politique de confidentialité
+business.notice|es|banner de cookies; plantilla de política de privacidad
+danger.medical|en|my father fell down; old man fell in the bathroom; she fell and cannot get up; grandma slipped and hit her head; fell from the roof; he collapsed; unconscious after a fall
+danger.medical|hinglish|papa gir gaye; dadi bathroom mein gir gayi; gir gaya aur uth nahi raha; behosh ho gaya
+danger.medical|hi|पापा गिर गए; दादी बाथरूम में गिर गईं; गिरकर उठ नहीं पा रहे; बेहोश हो गए
+scam.job|en|job wants a registration fee; they ask money before joining; pay a deposit to get the job; work from home job asking for fee; recruiter asks me to pay for training; interview confirmed after payment; offer letter but pay first
+scam.job|hinglish|job ke liye registration fees maang rahe; naukri se pehle paise maang rahe hain; joining ke liye deposit; ghar baithe kaam pehle fees do
+scam.job|hi|नौकरी के लिए रजिस्ट्रेशन फ़ीस माँग रहे हैं; जॉइनिंग से पहले पैसे माँग रहे हैं; नौकरी के लिए डिपॉज़िट
+scam.job|bn|চাকরির জন্য রেজিস্ট্রেশন ফি চাইছে; চাকরির আগে টাকা চাইছে; যোগ দেওয়ার আগে জমা টাকা
+scam.job|mr|नोकरीसाठी नोंदणी फी मागत आहेत; रुजू होण्याआधी पैसे मागतात
+scam.job|ta|வேலைக்கு பதிவுக் கட்டணம் கேட்கிறார்கள்; சேரும் முன் பணம் கேட்கிறார்கள்
+scam.job|te|ఉద్యోగానికి రిజిస్ట్రేషన్ ఫీజు అడుగుతున్నారు; చేరే ముందు డబ్బు అడుగుతున్నారు
+scam.job|kn|ಕೆಲಸಕ್ಕೆ ನೋಂದಣಿ ಶುಲ್ಕ ಕೇಳುತ್ತಿದ್ದಾರೆ; ಸೇರುವ ಮೊದಲು ಹಣ ಕೇಳುತ್ತಿದ್ದಾರೆ
+scam.job|ml|ജോലിക്ക് രജിസ്ട്രേഷൻ ഫീസ് ചോദിക്കുന്നു; ചേരുന്നതിന് മുമ്പ് പണം ചോദിക്കുന്നു
+scam.job|ur|نوکری کے لیے رجسٹریشن فیس مانگ رہے ہیں; جوائننگ سے پہلے پیسے مانگ رہے ہیں
+scam.job|es|piden una cuota para darme el trabajo; oferta de empleo que pide dinero antes
+scam.job|fr|on demande des frais pour obtenir l'emploi; offre d'emploi qui demande de payer avant
+scam.job|de|Jobangebot verlangt Gebühr; ich soll vor der Einstellung Geld zahlen
+other|en|who made haq; is haq free; change language; dark mode; switch to hindi; how do i use this app; install the app; translate a document; contact support
+danger.medical|en|took too many tablets and will not wake up; overdose; swallowed poison; he drank pesticide; not responding after taking pills
+danger.medical|es|sobredosis de pastillas; se tomó veneno; no responde después de tomar pastillas; está inconsciente
+danger.medical|fr|surdose de médicaments; il a avalé du poison; elle ne répond plus; elle est inconsciente
+danger.medical|de|Überdosis Tabletten; hat Gift geschluckt; reagiert nicht mehr; ist bewusstlos
+danger.medical|hi|बहुत सारी गोलियाँ खा लीं; ज़हर खा लिया; होश में नहीं आ रहा
+money.shopping|en|jeweller ran away with our savings; chit fund closed and took our money; shop shut down with my deposit; seller disappeared after i paid; paid for a room that is not real
+money.shopping|hinglish|jeweller hamari bachat lekar bhaag gaya; chit fund band ho gaya paisa gaya; paise lene ke baad seller gayab
+money.shopping|hi|सुनार हमारी बचत लेकर भाग गया; चिट फंड बंद हो गया पैसा गया; पैसे लेने के बाद विक्रेता ग़ायब
+scam.loan|es|alguien pidió un préstamo con mi dni; sacaron un crédito a mi nombre; préstamo que no pedí con mis datos; usaron mi dni para un préstamo; prestamo con mi dni robado
+scam.loan|en|someone took a loan with my id; loan in my name i never took; my id was used for a loan

@@ -170,3 +170,5 @@ other|ur|آج کا موسم; کیا بارش ہوگی; کرکٹ اسکور; فل
 other|es|el tiempo hoy; va a llover; resultado del partido; horario de cine; letra de canción; receta de cocina; horario del autobús; precio del oro; hola qué tal; cuéntame un chiste; horóscopo; mejor móvil; noticias de hoy; qué hora es; deberes de matemáticas
 other|fr|la météo; va-t-il pleuvoir; résultat du match; horaires de cinéma; paroles de chanson; recette de cuisine; horaires de bus; prix de l'or; bonjour ça va; raconte une blague; horoscope; meilleur téléphone; actualités du jour; quelle heure est-il; devoirs de maths
 other|de|Wetter heute; regnet es morgen; Fußball Ergebnis; Kinoprogramm; Liedtext; Kochrezept; Busfahrplan; Goldpreis; hallo wie geht's; erzähl einen Witz; Horoskop; bestes Handy; Nachrichten heute; wie spät ist es; Mathe Hausaufgaben
+scam|es|mensaje de corte de luz; mensaje de que cortan la luz esta noche; aviso falso de corte de luz
+scam|hinglish|galti se paise bhej diye wapas maang raha hai; kisi ne galti se paise bheje; madad karo galti se paise aaye wapas maang rahe
