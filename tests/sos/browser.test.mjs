@@ -189,3 +189,45 @@ test("every number on the running SOS screen is the one for the phone's country,
     }
   } finally { await browser.close(); server.close(); }
 });
+
+test("iPhone motion access: if the lift after the hold is refused, the next tap asks again; a real no is not asked twice", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    for (const answer of ["granted", "denied"]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 28.6139, longitude: 77.209, accuracy: 15 }, permissions: ["geolocation"] });
+      const page = await ctx.newPage();
+      await page.addInitScript((a) => {
+        window.asks = 0; window.motionOn = 0;
+        DeviceMotionEvent.requestPermission = () => (++window.asks === 1 ? Promise.reject(new DOMException("needs a user gesture", "NotAllowedError")) : Promise.resolve(a));
+        const add = window.addEventListener.bind(window); window.addEventListener = (n, ...r) => { if (n === "devicemotion") window.motionOn++; return add(n, ...r); };
+      }, answer);
+      await page.goto(`${origin}/sos.html`);
+      const sos = page.locator("#sos");
+      await sos.dispatchEvent("pointerdown"); await page.waitForTimeout(1200); await sos.dispatchEvent("pointerup");
+      await page.locator("#active").waitFor();
+      assert.deepEqual(await page.evaluate(() => [window.asks, window.motionOn]), [1, 0]);
+      await page.locator("#sky").click(); await page.waitForTimeout(100);
+      assert.deepEqual(await page.evaluate(() => [window.asks, window.motionOn]), [2, answer === "granted" ? 1 : 0]);
+      await page.locator("#sky").click(); await page.waitForTimeout(100);
+      assert.equal(await page.evaluate(() => window.asks), 2, "asked once more, then never again");
+      await ctx.close();
+    }
+  } finally { await browser.close(); server.close(); }
+});
+
+test("trip watch works without a location: the timer and I'm safe appear at once, and no check in still gets a message ready", async () => {
+  const server = await serve(), origin = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); // location not allowed
+    const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+    await page.clock.install(); await page.goto(`${origin}/sos.html`);
+    await page.locator("#tripmin").selectOption("15"); await page.locator("#tripgo").click();
+    assert.equal(await page.locator("#tripsafe").isVisible(), true);
+    assert.match(await page.locator("#tripline").innerText(), /15 min left/);
+    await page.clock.runFor(18 * 60 * 1000);
+    assert.match(await page.locator("#preview").innerText(), /No check in/); assert.match(await page.locator("#why").innerText(), /check in/i);
+    await page.locator("#tripsafe").click(); assert.equal(await page.locator("#tripsafe").isHidden(), true);
+    await page.locator("#tripgo2").click(); assert.equal(await page.locator("#tripsafe").isVisible(), true, "a second trip starts at once too");
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); server.close(); }
+});

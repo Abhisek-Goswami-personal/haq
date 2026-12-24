@@ -1,0 +1,2 @@
+- **Intelligent SOS on iPhone asks for motion access again if the first ask is refused.** iPhone can refuse to show the question when a finger lifts after a long hold. Haq then stayed without motion sensors and did not say so. The next tap on the SOS screen now asks. If you choose not to allow it, it does not ask again.
+- **Watch my trip starts at once, even without a location.** The timer and **I'm safe** used to appear only after the phone found where it was. If you do not check in, the message is still made ready. It never sends by itself.

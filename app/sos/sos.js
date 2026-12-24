@@ -87,13 +87,14 @@ for (const ev of ["pointerup", "pointerleave", "pointercancel"]) $("sos").addEve
 $("sos").addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) holdBegin(e); });
 $("sos").addEventListener("keyup", holdEnd);
 $("sos").addEventListener("contextmenu", (e) => e.preventDefault());
-// iPhone asks for motion access only inside a tap; the finger lifting after the hold counts.
+// iPhone asks for motion access only inside a tap. It can refuse the finger lifting after a long hold, so the next tap asks again.
 document.addEventListener("pointerup", askMotion);
+document.addEventListener("click", askMotion);
 document.addEventListener("keyup", askMotion);
 function askMotion() {
   if (!needMotionPermission) return;
   needMotionPermission = false;
-  DeviceMotionEvent.requestPermission().then((r) => r === "granted" && listenMotion()).catch(() => {});
+  DeviceMotionEvent.requestPermission().then((r) => r === "granted" && S.on && listenMotion()).catch(() => { needMotionPermission = S.on; });
 }
 
 // ---------- SOS on ----------
@@ -125,8 +126,10 @@ function stop() {
   $("guess").hidden = true; $("ask").hidden = true; $("why").textContent = "";
   render();
 }
-$("tripgo").onclick = () => { S.tripMinutes = Number($("tripmin").value) || 30; S.note = null; if (!S.on) start(); };
-$("tripgo2").onclick = () => { S.tripMinutes = Number($("tripmin2").value) || 30; S.trip = null; S.note = null; if (S.fix) S.trip = startTrip({ t: performance.now() / 1000, lat: S.fix.lat, lon: S.fix.lon, minutes: S.tripMinutes }); render(); };
+$("tripgo").onclick = () => { S.tripMinutes = Number($("tripmin").value) || 30; S.note = null; if (!S.on) start(); beginTrip(); };
+$("tripgo2").onclick = () => { S.tripMinutes = Number($("tripmin2").value) || 30; S.note = null; beginTrip(); };
+// The check-in timer starts at once; the starting place is filled in when the location is found.
+function beginTrip() { S.trip = startTrip({ t: performance.now() / 1000, lat: S.fix?.lat, lon: S.fix?.lon, minutes: S.tripMinutes }); render(); }
 $("tripsafe").onclick = () => { S.trip = imSafe(S.trip); S.note = null; S.due = S.runDue = false; render(); };
 $("stop").onclick = stop;
 for (const b of document.querySelectorAll("[data-use]")) b.onclick = () => {
@@ -199,7 +202,7 @@ function onFix(p) {
   motion.gps.push({ mono: now, kmh: (speed || 0) * 3.6 });
   while (motion.gps.length && now - motion.gps[0].mono > 40) motion.gps.shift();
   S.loc = ["loc.got", { m: Math.round(c.accuracy) }];
-  if (S.tripMinutes && !S.trip) S.trip = startTrip({ t: now, lat: c.latitude, lon: c.longitude, minutes: S.tripMinutes });
+  if (S.trip && S.trip.lat == null) S.trip = { ...S.trip, lat: c.latitude, lon: c.longitude };
   shareLive();
 }
 
@@ -257,11 +260,11 @@ function loop() {
     const d = decide(S.last, { t: performance.now() / 1000, lat: S.fix.lat, lon: S.fix.lon, acc: S.fix.acc, speed: S.fix.speed, state: S.state, motion: m, battery: isAndroid ? S.battery : null });
     if (d.send && !S.alertDue) S.reason = d.reason;
     S.due = d.send || S.alertDue || S.runDue;
-    if (S.trip) {
-      const tn = performance.now() / 1000, r = stepTrip(S.trip, { t: tn, lat: S.fix.lat, lon: S.fix.lon, state: S.state, metresFromStart: metres(S.trip, S.fix) });
-      S.trip = r.trip;
-      if (r.trigger) { S.note = r.trigger.note; S.reason = `t.${r.trigger.reason}`; S.due = true; }
-    }
+  }
+  if (S.trip) {
+    const tn = performance.now() / 1000, r = stepTrip(S.trip, { t: tn, state: S.state, metresFromStart: S.fix && S.trip.lat != null ? metres(S.trip, S.fix) : null });
+    S.trip = r.trip;
+    if (r.trigger) { S.note = r.trigger.note; S.reason = `t.${r.trigger.reason}`; S.due = true; }
   }
   render();
 }
