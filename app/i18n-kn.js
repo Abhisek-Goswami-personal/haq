@@ -1950,6 +1950,7 @@ export default {
   "Report online.": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ವರದಿ ಮಾಡಿ.",
   "Report it even if you lost nothing.": "ನೀವು ಏನನ್ನೂ ಕಳೆದುಕೊಳ್ಳದಿದ್ದರೂ ವರದಿ ಮಾಡಿ.",
   "You can also report by phone.": "ನೀವು ಫೋನ್ ಮೂಲಕವೂ ವರದಿ ಮಾಡಬಹುದು.",
+  "After you have reported the fraud: if a bank has frozen the money, apply here to get it back. Choose Citizen Login.": "ವಂಚನೆಯನ್ನು ವರದಿ ಮಾಡಿದ ನಂತರ: ಯಾವುದಾದರೂ ಬ್ಯಾಂಕ್ ಹಣವನ್ನು ಸ್ಥಗಿತಗೊಳಿಸಿದ್ದರೆ, ಅದನ್ನು ಮರಳಿ ಪಡೆಯಲು ಇಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ. Citizen Login ಆಯ್ಕೆಮಾಡಿ.",
   "For suspected fraud calls, SMS or WhatsApp messages from the last 30 days, even if you lost nothing.": "ಕಳೆದ 30 ದಿನಗಳ ಸಂಶಯಾಸ್ಪದ ವಂಚನೆ ಕರೆಗಳು, SMS ಅಥವಾ WhatsApp ಸಂದೇಶಗಳಿಗಾಗಿ, ನೀವು ಏನನ್ನೂ ಕಳೆದುಕೊಳ್ಳದಿದ್ದರೂ.",
   "For crimes that happened online.": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ನಡೆದ ಅಪರಾಧಗಳಿಗಾಗಿ.",
   "If someone used your personal details, get a recovery plan here.": "ಯಾರಾದರೂ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವಿವರಗಳನ್ನು ಬಳಸಿದ್ದರೆ, ಇಲ್ಲಿ ಚೇತರಿಕೆ ಯೋಜನೆ ಪಡೆಯಿರಿ.",

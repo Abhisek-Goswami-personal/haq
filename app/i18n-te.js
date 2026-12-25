@@ -1950,6 +1950,7 @@ export default {
   "Report online.": "ఆన్‌లైన్‌లో రిపోర్ట్ చేయండి.",
   "Report it even if you lost nothing.": "మీరు ఏమీ పోగొట్టుకోకపోయినా రిపోర్ట్ చేయండి.",
   "You can also report by phone.": "మీరు ఫోన్ ద్వారా కూడా రిపోర్ట్ చేయవచ్చు.",
+  "After you have reported the fraud: if a bank has frozen the money, apply here to get it back. Choose Citizen Login.": "మోసాన్ని నివేదించిన తర్వాత: ఏదైనా బ్యాంకు డబ్బును ఫ్రీజ్ చేసి ఉంటే, దాన్ని తిరిగి పొందడానికి ఇక్కడ దరఖాస్తు చేయండి. Citizen Login ఎంచుకోండి.",
   "For suspected fraud calls, SMS or WhatsApp messages from the last 30 days, even if you lost nothing.": "గత 30 రోజుల్లో వచ్చిన అనుమానాస్పద మోసపు కాల్‌లు, SMS లేదా WhatsApp సందేశాల కోసం, మీరు ఏమీ పోగొట్టుకోకపోయినా.",
   "For crimes that happened online.": "ఆన్‌లైన్‌లో జరిగిన నేరాల కోసం.",
   "If someone used your personal details, get a recovery plan here.": "ఎవరైనా మీ వ్యక్తిగత వివరాలను వాడితే, ఇక్కడ రికవరీ ప్లాన్ పొందండి.",

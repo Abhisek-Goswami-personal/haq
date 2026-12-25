@@ -200,7 +200,7 @@ const plainRoute = (r) => `<li><b>${esc(tr(r.label))}</b>${r.noteText ? ` — ${
 function routeHtml(r) {
   const note = r.noteText ? `<p class="muted">${esc(tr(r.noteText))}</p>` : "";
   let action = "";
-  if (r.kind === "online" || r.kind === "app") action = `${ext(r.url, r.kind === "app" ? tr("Open") : tr("Open the official site"))} <button type="button" class="btn ghost small" data-copyopen="${esc(r.url)}">${icon("copy")} ${esc(tr("Copy my report and open"))}</button>`;
+  if (r.kind === "online" || r.kind === "app") action = `${ext(r.url, r.kind === "app" ? tr("Open") : tr("Open the official site"))}${r.lost_only ? "" : ` <button type="button" class="btn ghost small" data-copyopen="${esc(r.url)}">${icon("copy")} ${esc(tr("Copy my report and open"))}</button>`}`;
   else if (r.kind === "call") action = `<a class="btn primary small" href="${telHref(r.tel)}">${icon("call")} ${esc(tr("Call"))} ${num(r.display || r.tel)}</a>`;
   else if (r.kind === "sms") action = `<p>${esc(tr("Forward the scam text to"))} <b>${num(r.display || r.tel)}</b>.</p>`;
   else if (r.kind === "email") action = `<p>${esc(tr("Forward the scam email to"))} <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>.</p>`;

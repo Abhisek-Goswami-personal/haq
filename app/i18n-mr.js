@@ -1950,6 +1950,7 @@ export default {
   "Report online.": "ऑनलाइन तक्रार करा.",
   "Report it even if you lost nothing.": "तुमचे काहीही गेले नसले तरी तक्रार करा.",
   "You can also report by phone.": "तुम्ही फोनवरूनही तक्रार करू शकता.",
+  "After you have reported the fraud: if a bank has frozen the money, apply here to get it back. Choose Citizen Login.": "फसवणुकीची तक्रार केल्यानंतर: एखाद्या बँकेने पैसे गोठवले असतील, तर ते परत मिळवण्यासाठी इथे अर्ज करा. Citizen Login निवडा.",
   "For suspected fraud calls, SMS or WhatsApp messages from the last 30 days, even if you lost nothing.": "गेल्या 30 दिवसांतील संशयित फसवणुकीचे कॉल, SMS किंवा WhatsApp मेसेज यांसाठी, तुमचे काहीही गेले नसले तरी.",
   "For crimes that happened online.": "ऑनलाइन घडलेल्या गुन्ह्यांसाठी.",
   "If someone used your personal details, get a recovery plan here.": "कोणी तुमचे वैयक्तिक तपशील वापरले असल्यास, इथे पुनर्प्राप्ती योजना मिळवा.",

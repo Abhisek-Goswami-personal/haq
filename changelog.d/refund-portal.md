@@ -1,0 +1,1 @@
+- **Scam, India:** if you lost money, **Where to report** also shows the government's Money Restoration Portal, where people can apply to get back money that a bank has frozen after a fraud. Report the fraud first, on 1930 or cybercrime.gov.in.
