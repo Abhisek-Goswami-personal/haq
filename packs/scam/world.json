@@ -2,13 +2,13 @@
   "id": "scam-world",
   "name": "Scam reports: where to report, by country",
   "module": "scam",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
     "reviewer_type": "community",
     "credential": "",
-    "date": "2026-12-11"
+    "date": "2026-12-25"
   },
   "note": "A starting point, not a full list. Every route comes from the government or police body that runs it. Official sites do not let other sites fill in their forms, so Haq prepares each answer for you to copy.",
   "notes": {
@@ -17,6 +17,7 @@
     "report_even_no_loss": "Report it even if you lost nothing.",
     "report_by_phone": "You can also report by phone.",
     "messages_30_days": "For suspected fraud calls, SMS or WhatsApp messages from the last 30 days, even if you lost nothing.",
+    "refund_frozen": "After you have reported the fraud: if a bank has frozen the money, apply here to get it back. Choose Citizen Login.",
     "internet_crime": "For crimes that happened online.",
     "identity_theft": "If someone used your personal details, get a recovery plan here.",
     "scam_texts": "Forward scam texts here for free.",
@@ -428,6 +429,13 @@
         },
         {
           "kind": "online",
+          "label": "NCRP Money Restoration Portal",
+          "url": "https://mrm-ncrp.mha.gov.in/",
+          "note": "refund_frozen",
+          "lost_only": true
+        },
+        {
+          "kind": "online",
           "label": "Chakshu on Sanchar Saathi",
           "url": "https://sancharsaathi.gov.in/sfc/",
           "note": "messages_30_days"
@@ -438,7 +446,8 @@
         "https://services.india.gov.in/service/detail/chakshu-report-suspected-fraud-communication",
         "https://www.indiacode.nic.in/handle/123456789/20062",
         "https://www.indiacode.nic.in/handle/123456789/1999",
-        "https://pib.gov.in/PressReleasePage.aspx?PRID=1982936"
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=1982936",
+        "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2352987"
       ],
       "dial": "+91",
       "zones": [

@@ -16,6 +16,11 @@ class PrivacyNotice(unittest.TestCase):
         self.assertIn("your browser also keeps a copy of Haq's own pages and code", PAGE)
         self.assertIn("If you tapped Someone is following me or Someone is hurting me", PAGE)
 
+    def test_live_link_says_everything_it_shares(self):  # what seal() in app/sos/sos.js locks
+        self.assertIn("One exception: if you share your live location", PAGE)
+        for part in ("what you tapped", "what the phone guessed", "how many people the camera counted", "still, walking or in a vehicle", "your battery level"):
+            self.assertIn(part, PAGE)
+
     def test_contents_and_anchors(self):
         self.assertIn('<nav class="ptoc" aria-label="On this page">', PAGE)
         for n in range(1, 13):

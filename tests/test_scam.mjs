@@ -115,3 +115,12 @@ console.log(`scam: ${pack.countries.length} countries, ${need.size} strings in $
   assert.ok(steps.some((s) => s.id === "official" && /do not arrest anyone over a video call/.test(s.text)), "official step present");
   assert.ok(!firstSteps(pack, { type: "phishing", lost: "no", shared: [] }).some((s) => s.id === "official"), "only for the fake-official type");
 }
+
+// India's Money Restoration Portal: only for someone who lost money, after 1930 and the complaint, never as a place to report.
+{
+  const lost = routesFor(pack, "IN", { lost: "yes" }).map((r) => r.url || r.tel), portal = "https://mrm-ncrp.mha.gov.in/";
+  assert.equal(lost[0], "1930");
+  assert.ok(lost.indexOf(portal) > lost.indexOf("https://cybercrime.gov.in/"));
+  assert.ok(!routesFor(pack, "IN", { lost: "no" }).some((r) => r.url === portal));
+  assert.ok(!routesFor(pack, "IN").some((r) => r.url === portal));
+}
