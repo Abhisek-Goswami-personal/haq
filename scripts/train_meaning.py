@@ -12,10 +12,10 @@ import base64, hashlib, json, sys, unicodedata
 import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
 from sklearn.linear_model import LogisticRegression
-from train_search import ROOT, clean, rows
+from train_search import SHARE, ROOT, clean, rows
 
 PRINTS = {"model.safetensors": "14b5eb39cb4ce5666da8ad1f3dc6be4346e9b2d601c073302fa0a31bf7943397", "tokenizer.json": "19f1909063da3cfe3bd83a782381f040dccea475f4816de11116444a73e1b6a1"}
-SCRIPTS = {"LATIN": 20000, "DEVANAGARI": 6000, "BENGALI": 6000, "TAMIL": 6000, "TELUGU": 6000, "KANNADA": 6000, "MALAYALAM": 6000, "ARABIC": 6000}
+SCRIPTS = {"LATIN": 18500, "DEVANAGARI": 6000, "BENGALI": 6000, "TAMIL": 6000, "TELUGU": 6000, "KANNADA": 6000, "MALAYALAM": 6000, "ARABIC": 6000}
 DIMS, BITS, LONGEST = 32, 13, 14
 # The licence of the model these numbers come from travels with them.
 MIT = """/*! minishlab/potion-multilingual-128M (Model2Vec), MIT License. Copyright (c) 2024 Thomas van Dongen
@@ -91,7 +91,7 @@ def main(folder):
         size = {f: w[y == f].sum() for f in set(y[top == c])}
         total = sum(v**0.5 for v in size.values())
         for f, v in size.items():
-            w[y == f] *= v**0.5 / total / v
+            w[y == f] *= v**0.5 / total / v * SHARE.get(c, 1)
     w /= w.mean()
 
     vocab, table = read(folder)

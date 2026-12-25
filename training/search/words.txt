@@ -172,3 +172,121 @@ other|fr|la météo; va-t-il pleuvoir; résultat du match; horaires de cinéma; 
 other|de|Wetter heute; regnet es morgen; Fußball Ergebnis; Kinoprogramm; Liedtext; Kochrezept; Busfahrplan; Goldpreis; hallo wie geht's; erzähl einen Witz; Horoskop; bestes Handy; Nachrichten heute; wie spät ist es; Mathe Hausaufgaben
 scam|es|mensaje de corte de luz; mensaje de que cortan la luz esta noche; aviso falso de corte de luz
 scam|hinglish|galti se paise bhej diye wapas maang raha hai; kisi ne galti se paise bheje; madad karo galti se paise aaye wapas maang rahe
+rights.consumer|en|consumer complaint; consumer court; consumer forum; refund not received; defective product; product not delivered; warranty refused; overcharged; bad service complaint; wrong item delivered
+rights.consumer|hinglish|upbhokta shikayat; consumer court shikayat; refund nahi mila; kharab saman; saman nahi aaya; warranty nahi mili; zyada paise liye dukan ne
+rights.consumer|hi|उपभोक्ता शिकायत; उपभोक्ता अदालत; रिफ़ंड नहीं मिला; ख़राब सामान; सामान नहीं आया
+rights.consumer|bn|ভোক্তা অভিযোগ; ক্রেতা আদালত; রিফান্ড পাইনি; খারাপ জিনিস দিয়েছে; জিনিস আসেনি
+rights.consumer|mr|ग्राहक तक्रार; ग्राहक न्यायालय; रिफंड मिळाला नाही; खराब वस्तू
+rights.consumer|ta|நுகர்வோர் புகார்; நுகர்வோர் நீதிமன்றம்; ரீஃபண்ட் வரவில்லை; பழுதான பொருள்
+rights.consumer|te|వినియోగదారుల ఫిర్యాదు; వినియోగదారుల కోర్టు; రీఫండ్ రాలేదు; పాడైన వస్తువు
+rights.consumer|kn|ಗ್ರಾಹಕರ ದೂರು; ಗ್ರಾಹಕರ ನ್ಯಾಯಾಲಯ; ರೀಫಂಡ್ ಬಂದಿಲ್ಲ; ಹಾಳಾದ ವಸ್ತು
+rights.consumer|ml|ഉപഭോക്തൃ പരാതി; ഉപഭോക്തൃ കോടതി; റീഫണ്ട് കിട്ടിയില്ല; കേടായ സാധനം
+rights.consumer|ur|صارف شکایت; صارف عدالت; ریفنڈ نہیں ملا; خراب سامان
+rights.consumer|es|reclamación de consumo; reembolso no recibido; producto defectuoso; pedido no entregado
+rights.consumer|fr|réclamation consommateur; remboursement non reçu; produit défectueux; commande non livrée
+rights.consumer|de|Verbraucherbeschwerde; Rückerstattung nicht erhalten; defektes Produkt; Ware nicht geliefert
+rights.work|en|salary not paid; unpaid wages; wages pending; labour complaint; labour court; wrongful termination; laid off; final settlement pending; pf not paid; job termination
+rights.work|hinglish|salary nahi mili; vetan nahi mila; pagar nahi mila; mazdoori nahi mili; labour court shikayat; naukri se nikal diya; pf ka paisa nahi mila
+rights.work|hi|वेतन नहीं मिला; सैलरी रुकी है; मज़दूरी नहीं मिली; श्रम अदालत; नौकरी से निकाला
+rights.work|bn|মাইনে বাকি; বেতন বাকি; মজুরি পাইনি; শ্রম আদালত; চাকরি থেকে ছাঁটাই
+rights.work|mr|पगार थकला; पगार मिळाला नाही; कामगार न्यायालय; नोकरीवरून काढले
+rights.work|ta|சம்பளம் பாக்கி; சம்பளம் தரவில்லை; தொழிலாளர் நீதிமன்றம்; வேலை நீக்கம்
+rights.work|te|జీతం బాకీ; జీతం ఇవ్వలేదు; లేబర్ కోర్టు; ఉద్యోగం తీసేశారు
+rights.work|kn|ಸಂಬಳ ಬಾಕಿ; ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ; ಕಾರ್ಮಿಕ ನ್ಯಾಯಾಲಯ; ಕೆಲಸದಿಂದ ತೆಗೆದರು
+rights.work|ml|ശമ്പളം കുടിശ്ശിക; ശമ്പളം തന്നില്ല; തൊഴിൽ കോടതി; ജോലിയിൽ നിന്ന് പിരിച്ചുവിട്ടു
+rights.work|ur|تنخواہ نہیں ملی; تنخواہ باقی ہے; لیبر کورٹ; نوکری سے نکالا
+rights.work|es|salario impagado; no me pagan el sueldo; despido improcedente; denuncia laboral
+rights.work|fr|salaire impayé; licenciement abusif; prud'hommes; mon patron ne paie pas
+rights.work|de|Lohn nicht bezahlt; Gehalt nicht gezahlt; Kündigung vom Chef; Arbeitsgericht
+rights.legal|en|deposit not returned; rent dispute; eviction notice; account frozen; frozen bank account; cheque bounce; divorce; child custody; alimony; property dispute; land dispute; inheritance; make a will; rti application; insurance claim rejected; loan to friend not repaid; noisy neighbour; free lawyer; legal notice; passport delay; traffic challan
+rights.legal|hinglish|deposit wapas nahi mila; kiraye ka jhagda; khata freeze; cheque bounce ho gaya; talaq; zameen ka jhagda; sampatti vivad; wasiyat; udhaar wapas nahi mila; vakil chahiye; challan galat
+rights.legal|hi|डिपॉज़िट वापस नहीं मिला; किराए का झगड़ा; खाता फ़्रीज़; चेक बाउंस; तलाक़; ज़मीन का झगड़ा; संपत्ति विवाद; वसीयत; उधार वापस नहीं मिला; वकील चाहिए
+rights.legal|bn|জামানত ফেরত পাইনি; ভাড়ার ঝামেলা; অ্যাকাউন্ট ফ্রিজ; চেক বাউন্স; বিবাহবিচ্ছেদ; জমি নিয়ে বিবাদ; সম্পত্তির বিবাদ; উইল; ধারের টাকা ফেরত পাইনি; উকিল দরকার
+rights.legal|mr|डिपॉझिट परत मिळाले नाही; भाड्याचा वाद; खाते गोठवले; चेक बाउन्स; घटस्फोट; जमिनीचा वाद; मालमत्ता वाद; मृत्युपत्र; वकील हवा
+rights.legal|ta|டெபாசிட் திரும்பவில்லை; வாடகை தகராறு; கணக்கு முடக்கம்; காசோலை பவுன்ஸ்; விவாகரத்து; நில தகராறு; சொத்து தகராறு; உயில்; வக்கீல் வேண்டும்
+rights.legal|te|డిపాజిట్ తిరిగి రాలేదు; అద్దె గొడవ; ఖాతా ఫ్రీజ్; చెక్ బౌన్స్; విడాకులు; భూ వివాదం; ఆస్తి వివాదం; వీలునామా; లాయర్ కావాలి
+rights.legal|kn|ಠೇವಣಿ ವಾಪಸ್ ಬಂದಿಲ್ಲ; ಬಾಡಿಗೆ ಜಗಳ; ಖಾತೆ ಫ್ರೀಜ್; ಚೆಕ್ ಬೌನ್ಸ್; ವಿಚ್ಛೇದನ; ಭೂ ವಿವಾದ; ಆಸ್ತಿ ವಿವಾದ; ಉಯಿಲು; ವಕೀಲರು ಬೇಕು
+rights.legal|ml|ഡെപ്പോസിറ്റ് തിരിച്ചു കിട്ടിയില്ല; വാടക തർക്കം; അക്കൗണ്ട് മരവിപ്പിച്ചു; ചെക്ക് മടങ്ങി; വിവാഹമോചനം; ഭൂമി തർക്കം; സ്വത്ത് തർക്കം; വിൽപത്രം; വക്കീൽ വേണം
+rights.legal|ur|ڈپازٹ واپس نہیں ملا; کرائے کا جھگڑا; اکاؤنٹ منجمد; چیک باؤنس; طلاق; زمین کا جھگڑا; جائیداد کا تنازع; وصیت; وکیل چاہیے
+rights.legal|es|fianza no devuelta; desahucio; cuenta bloqueada; cheque sin fondos; divorcio; custodia; disputa de propiedad; herencia; testamento; abogado gratis
+rights.legal|fr|caution non rendue; expulsion du logement; compte bloqué; chèque sans provision; divorce; garde d'enfant; litige de propriété; héritage; testament; avocat gratuit
+rights.legal|de|Kaution nicht zurück; Räumung der Wohnung; Konto gesperrt; Scheck geplatzt; Scheidung; Sorgerecht; Grundstücksstreit; Erbe; Testament; kostenloser Anwalt
+rights.legal|en|unfreeze bank account; account frozen by police; account on hold; lien on my account; divorce papers; mutual divorce; partner wants divorce; he wants to divorce me; challan not mine; wrong challan; pay challan; traffic fine wrong; file rti; rti online; right to information; rti reply not received
+rights.legal|hinglish|khata unfreeze kaise kare; police ne account freeze karwaya; account par lien; pati talaq chahta hai; patni talaq chahti hai; galat challan; rti lagani hai
+rights.legal|hi|खाता अनफ़्रीज़ कैसे करें; पुलिस ने खाता फ़्रीज़ कराया; पति तलाक़ चाहता है; पत्नी तलाक़ चाहती है; ग़लत चालान; आरटीआई लगानी है
+rights.legal|bn|অ্যাকাউন্ট আনফ্রিজ; স্বামী ডিভোর্স চায়; স্ত্রী ডিভোর্স চায়; ভুল চালান; আরটিআই করতে চাই
+rights.legal|mr|नवऱ्याला घटस्फोट हवा आहे; खाते पुन्हा सुरू करायचे; चुकीचे चलन; आरटीआय
+rights.legal|ta|கணவர் விவாகரத்து கேட்கிறார்; கணக்கை மீண்டும் திறக்க; தவறான சலான்; தகவல் அறியும் உரிமை
+rights.legal|te|భర్త విడాకులు కావాలంటున్నాడు; ఖాతా అన్‌ఫ్రీజ్; తప్పు చలానా; సమాచార హక్కు
+rights.legal|kn|ಗಂಡನಿಗೆ ವಿಚ್ಛೇದನ ಬೇಕು; ಖಾತೆ ಅನ್‌ಫ್ರೀಜ್; ತಪ್ಪು ಚಲನ್; ಮಾಹಿತಿ ಹಕ್ಕು
+rights.legal|ml|ഭർത്താവിന് വിവാഹമോചനം വേണം; അക്കൗണ്ട് വീണ്ടും തുറക്കാൻ; തെറ്റായ ചലാൻ; വിവരാവകാശം
+rights.legal|ur|شوہر طلاق چاہتا ہے; بیوی طلاق چاہتی ہے; اکاؤنٹ ان فریز; غلط چالان
+rights.legal|es|mi marido quiere el divorcio; mi esposa quiere divorciarse; desbloquear cuenta bancaria; multa equivocada
+rights.legal|fr|mon mari veut divorcer; ma femme veut divorcer; débloquer compte bancaire; amende injustifiée
+rights.legal|de|mein Mann will die Scheidung; meine Frau will sich scheiden lassen; Konto entsperren; Bußgeld falsch
+rights.consumer|en|hospital bill too high; hospital overcharging; clinic charged extra; school fees refund; college not refunding fees; coaching fees refund; admission fee refund
+rights.consumer|hinglish|hospital ne zyada paise liye; school fees wapas nahi; college refund nahi de raha
+rights.consumer|hi|अस्पताल ने ज़्यादा पैसे लिए; स्कूल फ़ीस वापस नहीं; कॉलेज फ़ीस वापस नहीं कर रहा
+rights.consumer|bn|হাসপাতাল বেশি টাকা নিয়েছে; স্কুল ফি ফেরত দিচ্ছে না
+rights.consumer|en|builder delay; builder not giving possession; possession delayed; flat not handed over; builder complaint; rera complaint
+rights.consumer|hinglish|builder flat nahi de raha; possession late; rera shikayat
+rights.consumer|hi|बिल्डर घर नहीं दे रहा; रेरा शिकायत
+rights.consumer|bn|বিল্ডার ফ্ল্যাট দিচ্ছে না; রেরা অভিযোগ
+rights.legal|en|lent money not paid back; friend owes me money; loan given to friend; borrowed money and not returning; how to apply rti; rti form; husband asking for divorce; wife asking for divorce
+rights.legal|hinglish|dost ne udhaar nahi lautaya; dost paise wapas nahi de raha; rti form; pati divorce maang raha hai
+rights.consumer|en|washing machine repair refused; tv stopped working; new ac not cooling; laptop broke within warranty; mobile broken no replacement; service centre not repairing; seller not refunding; shop not giving money back
+rights.consumer|hinglish|mobile kharab nikla; tv kharab dukandar sunta nahi; service center theek nahi karta; dukan paise nahi lauta rahi
+rights.consumer|hi|मोबाइल ख़राब निकला; सर्विस सेंटर ठीक नहीं करता; दुकान पैसे नहीं लौटा रही
+rights.consumer|bn|মোবাইল খারাপ বেরিয়েছে; সার্ভিস সেন্টার সারাচ্ছে না; দোকান টাকা ফেরত দিচ্ছে না
+rights.consumer|mr|मोबाईल खराब निघाला; दुकान पैसे परत करत नाही; ग्राहक मंचात तक्रार
+rights.consumer|ta|கைபேசி பழுது; கடைக்காரர் பணத்தை தர மறுக்கிறார்
+rights.consumer|te|మొబైల్ పాడైంది; దుకాణం డబ్బు వెనక్కి ఇవ్వడం లేదు
+rights.consumer|kn|ಮೊಬೈಲ್ ಹಾಳಾಗಿದೆ; ಅಂಗಡಿ ಹಣ ವಾಪಸ್ ಕೊಡುತ್ತಿಲ್ಲ
+rights.consumer|ml|മൊബൈൽ കേടായി; കടക്കാരൻ പണം തിരിച്ചു തരുന്നില്ല
+rights.consumer|ur|موبائل خراب نکلا; دکان پیسے واپس نہیں کر رہی
+rights.legal|en|bounced cheque; cheque returned unpaid; cheque dishonoured; dud cheque given to me
+rights.legal|fr|mon compte est gelé; compte en banque gelé; compte bancaire bloqué par la banque; la banque a gelé mon argent
+rights.legal|de|Konto eingefroren; Bank hat Konto eingefroren
+rights.legal|ta|வங்கி கணக்கு முடக்கம்; கணக்கு முடங்கியது; வங்கி கணக்கை முடக்கியது
+rights.consumer|en|damaged phone received; no refund for damaged item; refund refused; shop will not refund; got a damaged product; broken item no refund
+rights.consumer|de|Laden erstattet nicht; Geschäft gibt kein Geld zurück; keine Erstattung vom Händler; Händler weigert sich zu erstatten
+rights.consumer|es|la tienda no reembolsa; tienda se niega a devolver el dinero; no me dan el reembolso; sin reembolso de la tienda
+rights.consumer|fr|le magasin ne rembourse pas; pas de remboursement du vendeur
+rights.work|en|terminated without reason; removed from job; lost my job without notice; employer terminated me
+rights.legal|en|cheque bounced; my cheque bounced; client's cheque bounced; tenant's cheque bounced; bounced check
+rights.legal|fr|compte bancaire gelé; pourquoi mon compte bancaire est bloqué; dégeler mon compte bancaire; compte bancaire gelé par la police
+rights.consumer|en|received a damaged product; received a broken phone; received wrong phone no refund; damaged on delivery and no refund
+rights.legal|fr|compte bancaire est bloqué; mon compte est bloqué depuis hier; ma banque a gelé le compte; comptes gelés
+harass.sexual|en|landlord asks for sex; sex for rent; sex instead of rent; boss wants sex for salary
+harass.sexual|hinglish|kiraye ke badle sex; makan malik sex maang raha hai; salary ke badle sex
+harass.sexual|hi|किराए के बदले सेक्स; मकान मालिक शारीरिक संबंध माँगता है
+harass.sexual|bn|ভাড়ার বদলে সেক্স; মালিক শারীরিক সম্পর্ক করতে চায়
+harass.sexual|ur|کرائے کے بدلے سیکس; مالک جسمانی تعلق چاہتا ہے
+harass.sexual|de|Sex gegen Miete; Vermieter verlangt Sex; Vermieter will mit mir schlafen
+rights.legal|kn|ಮಾಲೀಕ ಅಡ್ವಾನ್ಸ್ ಹಿಂತಿರುಗಿಸುತ್ತಿಲ್ಲ; ಮನೆ ಠೇವಣಿ ವಾಪಸ್ ಸಿಗುತ್ತಿಲ್ಲ; ಬಾಡಿಗೆ ಮನೆ ಠೇವಣಿ; ಠೇವಣಿ ಹಣ ಕೊಡುತ್ತಿಲ್ಲ ಮಾಲೀಕ
+rights.legal|ml|വീട്ടുടമ അഡ്വാൻസ് മടക്കിത്തരുന്നില്ല; വാടക വീടിന്റെ ഡെപ്പോസിറ്റ്
+danger.medical|en|labour pain; labour pains started; in labour no ambulance; delivery pain need ambulance; ambulance not coming; need ambulance
+danger.medical|hinglish|labour pain shuru; labour pain ho raha hai; delivery ka dard ambulance chahiye; ambulance nahi aa rahi; ambulance chahiye
+danger.disaster|fr|tremblement de terre; séisme je suis bloqué; coincé sous les décombres; coincé après le séisme
+rights.consumer|en|shop refusing refund; seller refusing to refund; store refusing to give refund; refusing to exchange
+rights.consumer|de|der Laden zahlt mir nichts zurück; Laden weigert sich mir das Geld zu erstatten; das Geschäft erstattet mir nichts
+money.debit|en|hacker emptied my bank account; hackers took all the money; a hacker stole my balance; bank balance wiped out
+rights.legal|en|my cheque was bounced; cheque got dishonoured; cheque has bounced; got a bounced cheque
+rights.legal|fr|mon compte bancaire a été gelé; compte bancaire gelé depuis une semaine; le compte est gelé
+rights.legal|ta|என் கணக்கு முடக்கப்பட்டுள்ளது; வங்கிக் கணக்கு முடக்கப்பட்டது ஏன்
+scam.phishing|en|insurance bonus call asks for a fee; policy bonus release charge
+scam.phishing|hi|बीमा बोनस के लिए फ़ीस माँग रहे हैं; पॉलिसी बोनस के लिए चार्ज
+scam.phishing|ml|പോളിസി ബോണസ് കിട്ടാൻ ഫീസ് ചോദിക്കുന്നു; ഇൻഷുറൻസ് ബോണസ് തരാൻ ഫീസ് അടയ്ക്കണം; ബോണസിന് ചാർജ് ചോദിച്ചു
+business.healthcare|en|i run a hospital; we run a hospital; hospital owner; laws for my hospital; hospital compliance
+business.healthcare|hinglish|main hospital chalata hoon; hamara hospital hai; hospital ke liye kanoon
+business.healthcare|hi|मैं अस्पताल चलाता हूँ; हमारा अस्पताल है; अस्पताल के लिए नियम
+business.healthcare|bn|আমি হাসপাতাল চালাই; আমাদের হাসপাতাল আছে; হাসপাতালের নিয়মকানুন
+business.healthcare|mr|मी रुग्णालय चालवतो; आमचे हॉस्पिटल आहे; रुग्णालयासाठी नियम
+business.healthcare|ta|நான் மருத்துவமனை நடத்துகிறேன்; எங்கள் மருத்துவமனைக்கான விதிகள்
+business.healthcare|te|నేను ఆసుపత్రి నడుపుతున్నాను; మా ఆసుపత్రికి నియమాలు
+business.healthcare|kn|ನಾನು ಆಸ್ಪತ್ರೆ ನಡೆಸುತ್ತೇನೆ; ನಮ್ಮ ಆಸ್ಪತ್ರೆಗೆ ನಿಯಮಗಳು
+business.healthcare|ml|ഞാൻ ആശുപത്രി നടത്തുന്നു; ഞങ്ങളുടെ ആശുപത്രിക്കുള്ള നിയമങ്ങൾ
+business.healthcare|ur|میں ہسپتال چلاتا ہوں; ہمارا ہسپتال ہے; ہسپتال کے لیے قواعد
+business.healthcare|es|dirijo un hospital; tenemos un hospital; normas para mi hospital
+business.healthcare|fr|je dirige un hôpital; nous gérons un hôpital; règles pour mon hôpital
+business.healthcare|de|ich leite ein Krankenhaus; wir betreiben ein Krankenhaus; Vorschriften für mein Krankenhaus

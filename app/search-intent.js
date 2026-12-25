@@ -104,6 +104,7 @@ function among(text, kind, skip) {
 }
 export const industriesOf = (text) => among(text, "business", ["business.map", "business.notice"]);
 export const schemesOf = (text) => among(text, "schemes", []); // "none": Haq has no scheme for it
+export const rightsOf = (text) => among(text, "rights", []).filter((x) => x.id !== "legal"); // "consumer" or "work"
 // The clear answer alone, or the few close ones when it is not clear, so the person picks. Never a guess shown as an answer.
 export const likely = (list, sure = 0.8, some = 0.07) => (list[0]?.p >= sure ? list.slice(0, 1) : list.filter((x) => x.p >= some).slice(0, 3)).map((x) => x.id);
 
@@ -112,7 +113,7 @@ const about = (text, kind) => intentsOf(text).some((x) => x.id === kind && x.p >
 export const industryFor = (text) => (about(text, "business") ? likely(industriesOf(text)) : []);
 export const schemeFor = (text) => (about(text, "schemes") ? likely(schemesOf(text)).filter((x) => x !== "none") : []);
 
-// [{ id: "danger", p: 0.91 }, ...], most likely first: danger, harass, money, scam, breach, schemes, business,
+// [{ id: "danger", p: 0.91 }, ...], most likely first: danger, harass, money, scam, breach, schemes, business, rights (an everyday dispute),
 // or other (nothing Haq can help with).
 // "What to do" at the end says nothing about what happened, but it can tip a sentence the wrong way, so both models read it without that.
 const ASKS = new RegExp(`[\\s,.?!।؟]+(?:${["(?:what|now what)(?: should i| can i| do i| to)? do(?: now)?", "kya (?:karu|karun|karoon|kare|karein|karna chahiye)", "(?:अब )?क्या (?:करूं|करूँ|करु|करू|करें|करे|करना चाहिए)", "(?:এখন )?কী কর(?:ব|বো|তে পারি|া উচিত)", "(?:এখন )?কি করব", "(?:आता )?काय कर(?:ू|ावे|ायचे|ायचं)", "(?:இப்போது )?என்ன செய்(?:வது|ய வேண்டும்|யலாம்)", "(?:ఇప్పుడు )?ఏం? ?(?:చేయాలి|చెయ్యాలి)", "ఏమి చేయాలి", "(?:ಈಗ )?ಏನು ಮಾಡ(?:ಬೇಕು|ಲಿ)", "(?:ഇനി )?എന്ത്? ?ചെയ്യ(?:ണം|ാം|ും)", "(?:اب )?کیا کر(?:وں|یں|نا چاہیے)", "qu[eé] (?:hago|hacer|debo hacer|puedo hacer)", "que (?:faire|dois je faire|puis je faire)", "was (?:tun|soll ich tun|kann ich tun|mache ich)(?: jetzt)?"].join("|")})[\\s?.!।؟]*$`, "iu");
