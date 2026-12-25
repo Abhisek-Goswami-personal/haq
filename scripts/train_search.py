@@ -16,6 +16,7 @@ from sklearn.linear_model import LogisticRegression
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "training" / "search"
 LANGS = 13
+SHARE = {"rights": 0.5, "danger": 1.25}  # how much a topic counts: everyday disputes share words with abuse and fraud ("landlord", "boss"), so in doubt those come first, and danger before all
 
 
 def clean(s):  # the same steps as clean() in app/search-intent.js
@@ -54,7 +55,7 @@ def train(data, bits):
     y = np.array([d[0] for d in data])
     w = np.array([d[2] for d in data])
     for c in set(y):
-        w[y == c] /= w[y == c].sum()
+        w[y == c] /= w[y == c].sum() / SHARE.get(c, 1)
     v = HashingVectorizer(preprocessor=lambda x: x, analyzer="char_wb", ngram_range=(2, 5), n_features=2**bits, alternate_sign=False)
     m = LogisticRegression(C=20, max_iter=4000).fit(v.transform([clean(d[1]) for d in data]), y, sample_weight=w / w.mean())
     step = np.quantile(np.abs(m.coef_), 0.9995) / 7

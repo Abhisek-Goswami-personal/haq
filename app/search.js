@@ -6,7 +6,7 @@ import { icon } from "./icons.js";
 import { t, addDictionary, currentLang } from "./i18n.js";
 import { loadPack } from "./common.js";
 import { EMERGENCY, STOP_WORDS, LEADS_TO } from "./search-words.js";
-import { load as loadIntent, loadMeaning, ready, intentsOf, firstLook, scamKind, industriesOf, schemesOf, likely } from "./search-intent.js";
+import { load as loadIntent, loadMeaning, ready, intentsOf, firstLook, scamKind, industriesOf, schemesOf, rightsOf, likely } from "./search-intent.js";
 import { here } from "./sos/lib/help.js";
 
 const KB = "https://abhisek-goswami.com/haq/";
@@ -42,8 +42,13 @@ const HELPLINES = [
   ["181", "Women helpline", "women woman mahila domestic violence 181 महिला মহিলা"],
   ["1098", "Child helpline", "child children kid bachcha 1098 बच्चा শিশু"],
   ["1930", "Cyber fraud helpline", "cyber fraud scam upi money 1930"],
-  ["15100", "Free legal aid (NALSA)", "lawyer vakil legal aid free advice nalsa 15100 वकील উকিল abogado avocat anwalt"],
+  ["1915", "National Consumer Helpline", "consumer grahak court refund warranty defective mrp product upbhokta grahak 1915 उपभोक्ता ग्राहक भोक्ता ভোক্তা গ্রাহক நுகர்வோர் వినియోగదారు ಗ್ರಾಹಕ ഉപഭോക്തൃ صارف consumidor consommateur verbraucher"],
+  ["15100", "Free legal aid (NALSA)", "lawyer vakil legal aid free advice nalsa 15100 वकील উকিল abogado avocat anwalt divorce talaq landlord tenant rent deposit property inheritance cheque rti तलाक़ तलाक वसीयत किराया ডিভোর্স তালাক ভাড়া घटस्फोट भाडे விவாகரத்து வாடகை విడాకులు అద్దె ವಿಚ್ಛೇದನ ಬಾಡಿಗೆ വിവാഹമോചനം വാടക طلاق کرایہ divorcio alquiler fianza loyer caution scheidung miete kaution"],
 ].map(([n, title, kw]) => ({ g: "help", ic: "call", title, sub: n, href: `tel:${n}`, kw }));
+// Everyday disputes that Haq has no page for: buying, work, and the rest (home, family, loans, papers). Official help, never a fraud line.
+const LABOUR = { g: "help", ic: "landmark", title: "Labour complaints: SAMADHAN", sub: "samadhan.labour.gov.in", href: "https://samadhan.labour.gov.in/", ext: true, kw: "wages labour labor overtime gratuity dismissal salary vetan mazdoori वेतन मज़दूरी পারিশ্রমিক বেতন" };
+HELPLINES.push(LABOUR);
+const DISPUTE = { consumer: "tel:1915", work: LABOUR.href };
 
 const GUIDES = [
   ["kb/", "Haq knowledge base", "help guide how to manual docs"],
@@ -126,7 +131,8 @@ const DICT = {
     "Community": "समुदाय", "Ask, suggest or report a problem": "पूछें, सुझाव दें या समस्या बताएँ",
     "How Haq keeps your data private": "Haq आपका डेटा निजी कैसे रखता है", "Privacy notice": "प्राइवेसी नोटिस",
     "Emergency: police, fire, ambulance": "आपातकाल: पुलिस, फ़ायर, एम्बुलेंस", "Women helpline": "महिला हेल्पलाइन", "Child helpline": "बाल हेल्पलाइन",
-    "Cyber fraud helpline": "साइबर धोखाधड़ी हेल्पलाइन", "Free legal aid (NALSA)": "मुफ़्त क़ानूनी सहायता (NALSA)",
+    "Cyber fraud helpline": "साइबर धोखाधड़ी हेल्पलाइन", "National Consumer Helpline": "राष्ट्रीय उपभोक्ता हेल्पलाइन", "Labour complaints: SAMADHAN": "श्रम शिकायतें: SAMADHAN",
+    "Free legal aid (NALSA)": "मुफ़्त क़ानूनी सहायता (NALSA)",
     "Haq knowledge base": "Haq नॉलेज बेस", "Guide: Report": "गाइड: रिपोर्ट", "Guide: report on an app or online": "गाइड: ऐप पर या ऑनलाइन रिपोर्ट",
     "Guide: SOS": "गाइड: SOS", "Guide: government schemes": "गाइड: सरकारी योजनाएँ", "Guide: data breach reporting clock": "गाइड: डेटा लीक रिपोर्टिंग घड़ी",
     "Open in Report": "रिपोर्ट में खोलें", "Open in Schemes": "योजनाओं में खोलें", "Open the compliance map": "अनुपालन मैप खोलें", "Report on this app": "इस ऐप पर रिपोर्ट करें",
@@ -179,7 +185,8 @@ const DICT = {
     "Community": "কমিউনিটি", "Ask, suggest or report a problem": "প্রশ্ন করুন, পরামর্শ দিন বা সমস্যা জানান",
     "How Haq keeps your data private": "Haq কীভাবে আপনার ডেটা গোপন রাখে", "Privacy notice": "প্রাইভেসি নোটিস",
     "Emergency: police, fire, ambulance": "জরুরি: পুলিশ, দমকল, অ্যাম্বুলেন্স", "Women helpline": "মহিলা হেল্পলাইন", "Child helpline": "শিশু হেল্পলাইন",
-    "Cyber fraud helpline": "সাইবার প্রতারণা হেল্পলাইন", "Free legal aid (NALSA)": "বিনামূল্যে আইনি সহায়তা (NALSA)",
+    "Cyber fraud helpline": "সাইবার প্রতারণা হেল্পলাইন", "National Consumer Helpline": "জাতীয় উপভোক্তা হেল্পলাইন", "Labour complaints: SAMADHAN": "শ্রম অভিযোগ: SAMADHAN",
+    "Free legal aid (NALSA)": "বিনামূল্যে আইনি সহায়তা (NALSA)",
     "Haq knowledge base": "Haq নলেজ বেস", "Guide: Report": "গাইড: রিপোর্ট", "Guide: report on an app or online": "গাইড: অ্যাপে বা অনলাইনে রিপোর্ট",
     "Guide: SOS": "গাইড: SOS", "Guide: government schemes": "গাইড: সরকারি প্রকল্প", "Guide: data breach reporting clock": "গাইড: ডেটা ফাঁসের রিপোর্টিং ঘড়ি",
     "Open in Report": "রিপোর্টে খুলুন", "Open in Schemes": "প্রকল্পে খুলুন", "Open the compliance map": "সম্মতি ম্যাপ খুলুন", "Report on this app": "এই অ্যাপে রিপোর্ট করুন",
@@ -232,7 +239,8 @@ const DICT = {
     "Community": "Comunidad", "Ask, suggest or report a problem": "Pregunta, sugiere o informa de un problema",
     "How Haq keeps your data private": "Cómo Haq mantiene tus datos privados", "Privacy notice": "Aviso de privacidad",
     "Emergency: police, fire, ambulance": "Emergencias: policía, bomberos, ambulancia", "Women helpline": "Línea de ayuda para mujeres", "Child helpline": "Línea de ayuda infantil",
-    "Cyber fraud helpline": "Línea contra el fraude cibernético", "Free legal aid (NALSA)": "Asistencia jurídica gratuita (NALSA)",
+    "Cyber fraud helpline": "Línea contra el fraude cibernético", "National Consumer Helpline": "Línea Nacional del Consumidor", "Labour complaints: SAMADHAN": "Quejas laborales: SAMADHAN",
+    "Free legal aid (NALSA)": "Asistencia jurídica gratuita (NALSA)",
     "Haq knowledge base": "Base de conocimientos de Haq", "Guide: Report": "Guía: Denunciar", "Guide: report on an app or online": "Guía: denunciar en una app o en línea",
     "Guide: SOS": "Guía: SOS", "Guide: government schemes": "Guía: programas del Gobierno", "Guide: data breach reporting clock": "Guía: reloj de notificación de brechas",
     "Open in Report": "Abrir en Denunciar", "Open in Schemes": "Abrir en Programas", "Open the compliance map": "Abrir el mapa de cumplimiento", "Report on this app": "Denunciar en esta app",
@@ -285,7 +293,8 @@ const DICT = {
     "Community": "Communauté", "Ask, suggest or report a problem": "Posez une question, suggérez ou signalez un problème",
     "How Haq keeps your data private": "Comment Haq protège vos données", "Privacy notice": "Politique de confidentialité",
     "Emergency: police, fire, ambulance": "Urgence : police, pompiers, ambulance", "Women helpline": "Ligne d'aide pour les femmes", "Child helpline": "Ligne d'aide pour les enfants",
-    "Cyber fraud helpline": "Ligne contre la cyberfraude", "Free legal aid (NALSA)": "Aide juridique gratuite (NALSA)",
+    "Cyber fraud helpline": "Ligne contre la cyberfraude", "National Consumer Helpline": "Ligne nationale des consommateurs", "Labour complaints: SAMADHAN": "Réclamations liées au travail : SAMADHAN",
+    "Free legal aid (NALSA)": "Aide juridique gratuite (NALSA)",
     "Haq knowledge base": "Base de connaissances Haq", "Guide: Report": "Guide : Signaler", "Guide: report on an app or online": "Guide : signaler sur une app ou en ligne",
     "Guide: SOS": "Guide : SOS", "Guide: government schemes": "Guide : programmes du gouvernement", "Guide: data breach reporting clock": "Guide : délais de notification d'une violation",
     "Open in Report": "Ouvrir dans Signaler", "Open in Schemes": "Ouvrir dans Programmes", "Open the compliance map": "Ouvrir la carte de conformité", "Report on this app": "Signaler sur cette app",
@@ -338,7 +347,8 @@ const DICT = {
     "Community": "Community", "Ask, suggest or report a problem": "Frag, schlag etwas vor oder meld ein Problem",
     "How Haq keeps your data private": "Wie Haq deine Daten privat hält", "Privacy notice": "Datenschutzerklärung",
     "Emergency: police, fire, ambulance": "Notruf: Polizei, Feuerwehr, Rettungsdienst", "Women helpline": "Hilfetelefon für Frauen", "Child helpline": "Kinder-Hilfetelefon",
-    "Cyber fraud helpline": "Hotline bei Online-Betrug", "Free legal aid (NALSA)": "Kostenlose Rechtshilfe (NALSA)",
+    "Cyber fraud helpline": "Hotline bei Online-Betrug", "National Consumer Helpline": "Nationale Verbraucher-Hotline", "Labour complaints: SAMADHAN": "Beschwerden zur Arbeit: SAMADHAN",
+    "Free legal aid (NALSA)": "Kostenlose Rechtshilfe (NALSA)",
     "Haq knowledge base": "Haq-Wissensdatenbank", "Guide: Report": "Anleitung: Melden", "Guide: report on an app or online": "Anleitung: in einer App oder online melden",
     "Guide: SOS": "Anleitung: SOS", "Guide: government schemes": "Anleitung: staatliche Programme", "Guide: data breach reporting clock": "Anleitung: Meldefristen bei Datenpannen",
     "Open in Report": "In Melden öffnen", "Open in Schemes": "In Programme öffnen", "Open the compliance map": "Compliance-Karte öffnen", "Report on this app": "In dieser App melden",
@@ -417,6 +427,7 @@ const DICT = {
     "Women helpline": "महिला हेल्पलाइन",
     "Child helpline": "बाल हेल्पलाइन",
     "Cyber fraud helpline": "सायबर फसवणूक हेल्पलाइन",
+    "National Consumer Helpline": "राष्ट्रीय ग्राहक हेल्पलाइन", "Labour complaints: SAMADHAN": "कामगार तक्रारी: SAMADHAN",
     "Free legal aid (NALSA)": "मोफत कायदेशीर मदत (NALSA)",
     "Haq knowledge base": "Haq माहितीसंग्रह",
     "Guide: Report": "मार्गदर्शक: तक्रार",
@@ -503,6 +514,7 @@ const DICT = {
     "Women helpline": "خواتین ہیلپ لائن",
     "Child helpline": "چائلڈ ہیلپ لائن",
     "Cyber fraud helpline": "سائبر فراڈ ہیلپ لائن",
+    "National Consumer Helpline": "قومی صارف ہیلپ لائن", "Labour complaints: SAMADHAN": "مزدوری کی شکایات: SAMADHAN",
     "Free legal aid (NALSA)": "مفت قانونی امداد (NALSA)",
     "Haq knowledge base": "Haq نالج بیس",
     "Guide: Report": "گائیڈ: رپورٹ",
@@ -589,6 +601,7 @@ const DICT = {
     "Women helpline": "మహిళా హెల్ప్‌లైన్",
     "Child helpline": "పిల్లల హెల్ప్‌లైన్",
     "Cyber fraud helpline": "సైబర్ మోసం హెల్ప్‌లైన్",
+    "National Consumer Helpline": "జాతీయ వినియోగదారుల హెల్ప్‌లైన్", "Labour complaints: SAMADHAN": "కార్మిక ఫిర్యాదులు: SAMADHAN",
     "Free legal aid (NALSA)": "ఉచిత న్యాయ సహాయం (NALSA)",
     "Haq knowledge base": "Haq నాలెడ్జ్ బేస్",
     "Guide: Report": "గైడ్: రిపోర్ట్",
@@ -675,6 +688,7 @@ const DICT = {
     "Women helpline": "பெண்கள் உதவி எண்",
     "Child helpline": "குழந்தைகள் உதவி எண்",
     "Cyber fraud helpline": "சைபர் மோசடி உதவி எண்",
+    "National Consumer Helpline": "தேசிய நுகர்வோர் உதவி எண்", "Labour complaints: SAMADHAN": "தொழிலாளர் புகார்கள்: SAMADHAN",
     "Free legal aid (NALSA)": "இலவச சட்ட உதவி (NALSA)",
     "Haq knowledge base": "Haq அறிவுத் தளம்",
     "Guide: Report": "வழிகாட்டி: புகார்",
@@ -761,6 +775,7 @@ const DICT = {
     "Women helpline": "വനിതാ ഹെൽപ്‌ലൈൻ",
     "Child helpline": "ചൈൽഡ് ഹെൽപ്‌ലൈൻ",
     "Cyber fraud helpline": "സൈബർ തട്ടിപ്പ് ഹെൽപ്‌ലൈൻ",
+    "National Consumer Helpline": "ദേശീയ ഉപഭോക്തൃ ഹെൽപ്പ്‌ലൈൻ", "Labour complaints: SAMADHAN": "തൊഴിൽ പരാതികൾ: SAMADHAN",
     "Free legal aid (NALSA)": "സൗജന്യ നിയമ സഹായം (NALSA)",
     "Haq knowledge base": "Haq വിജ്ഞാന ശേഖരം",
     "Guide: Report": "ഗൈഡ്: റിപ്പോർട്ട്",
@@ -847,6 +862,7 @@ const DICT = {
     "Women helpline": "ಮಹಿಳಾ ಸಹಾಯವಾಣಿ",
     "Child helpline": "ಮಕ್ಕಳ ಸಹಾಯವಾಣಿ",
     "Cyber fraud helpline": "ಸೈಬರ್ ವಂಚನೆ ಸಹಾಯವಾಣಿ",
+    "National Consumer Helpline": "ರಾಷ್ಟ್ರೀಯ ಗ್ರಾಹಕ ಸಹಾಯವಾಣಿ", "Labour complaints: SAMADHAN": "ಕಾರ್ಮಿಕ ದೂರುಗಳು: SAMADHAN",
     "Free legal aid (NALSA)": "ಉಚಿತ ಕಾನೂನು ನೆರವು (NALSA)",
     "Haq knowledge base": "Haq ಜ್ಞಾನ ಭಂಡಾರ",
     "Guide: Report": "ಮಾರ್ಗದರ್ಶಿ: ವರದಿ",
@@ -955,9 +971,11 @@ function meaning(q, hits = byWords(q)) {
   if (alarm?.p >= MAYBE_DANGER && danger.p >= SOME_DANGER) danger.p = Math.max(danger.p, alarm.p);
   if (all[0]?.id === "other" && all[0].p >= 0.5 && all.find((m) => m.id === "danger").p < 0.2) return []; // "weather today": nothing Haq can help with, so the words decide
   // A shared word ("app", "number") never lifts business or schemes over someone who is being harassed, in danger or losing money.
+  // An everyday dispute shares its words with abuse and fraud ("landlord", "boss", "deposit"): it leads only when it is clearly likelier.
+  const rights = all.find((m) => m.id === "rights"); if (rights) rights.p /= 1.5;
   const p = (id) => all.find((m) => m.id === id)?.p || 0, word = hits[0]?.g === "do" ? hits[0].for : "";
   // And in a sentence with little danger in it, a shared word does not open SOS over lost money, which "money" and "scam" share between them.
-  const outvoted = word === "danger" ? p("danger") < MAYBE_DANGER && p("money") + p("scam") > p("danger") + WORDS_COUNT : ["business", "schemes"].includes(word) && ["danger", "harass", "money", "scam"].some((id) => p(id) > p(word));
+  const outvoted = word === "danger" ? p("danger") < MAYBE_DANGER && p("money") + p("scam") + p("rights") > p("danger") + WORDS_COUNT : ["business", "schemes"].includes(word) && ["danger", "harass", "money", "scam"].some((id) => p(id) > p(word)) || 1.5 * p("rights") > p(word);
   const said = outvoted ? "" : word;
   const first = danger.p >= MAYBE_DANGER; // from the sentence alone: a stray "help" does not make an emergency
   // Danger and harassment read alike and can split the vote: when the two together outweigh business or schemes, those come after.
@@ -968,6 +986,8 @@ const clean = (q) => fold(q).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 const EMERGENCY_NAMES = new Set(EMERGENCY.map((w) => clean(w)));
 // The feature each intent opens. Outside India lost money opens Scam, which lists that country's own places to report.
 const feature = (id) => index.find((e) => e.g === "do" && e.for === (id === "money" && !inIndia() ? "scam" : id));
+// Where to take an everyday dispute, in India: the consumer helpline or the labour portal when it is one of those, then free legal aid.
+const disputes = (q) => [...likely(rightsOf(q)).map((k) => DISPUTE[k]), "tel:15100"].map((href) => index.find((e) => e.g === "help" && e.href === href)).filter(Boolean);
 export function search(q) {
   const hits = byWords(q), typed = clean(q);
   // An emergency, anywhere: Intelligent SOS first, because it knows the numbers of the country the person is in. Report and its laws are for India, so elsewhere SOS stands before it.
@@ -980,18 +1000,19 @@ export function search(q) {
   if (!means.length) return hits;
   // The likeliest intent first, then the next one when it is close. Danger comes with Report: safety first, then the laws and where to complain.
   const [a, b] = means, use = [a.id];
-  if ((b.p >= 0.12 || a.p < 0.6) && !(a.id === "danger" && (["business", "schemes"].includes(b.id) || (b.id === "harass" && !inIndia())))) use.push(b.id); // a person in danger is not asking about compliance or schemes
+  if ((b.p >= 0.12 || (a.p < 0.6 && a.id !== "rights")) && !(a.id === "danger" && (["business", "schemes"].includes(b.id) || (b.id === "harass" && !inIndia())))) use.push(b.id); // a person in danger is not asking about compliance or schemes
+  if (a.id === "rights" && !use.includes("danger") && means.find((m) => m.id === "danger")?.p >= 0.12) use.push("danger"); // "labour pain" is not a labour complaint
   if (a.id === "danger" && inIndia()) use.push("harass"); // Report and its laws are for India
   if (a.id === "scam" && inIndia()) use.push("money"); // money may be gone: 1930 is one tap away
   if (a.id === "harass" && !inIndia()) use.unshift("danger"); // abuse abroad: Intelligent SOS before Report, which covers India
   // Which industry, which scheme: the clear one, or up to three close ones for the person to pick from.
   const pick = (from, list) => likely(list).map((id) => from.find((e) => e.id === id)).filter(Boolean);
   const industry = a.id === "business" ? pick(index.industries || [], industriesOf(q)) : [], scheme = a.id === "schemes" ? pick(index.filter((e) => e.g === "schemes"), schemesOf(q)) : [];
-  const first = [...new Set([...use.flatMap((id) => (id === "business" ? [...industry, feature(id)] : [feature(id)])), ...scheme].filter(Boolean))];
+  const first = [...new Set([...use.flatMap((id) => (id === "business" ? [...industry, feature(id)] : id === "rights" ? disputes(q) : [feature(id)])), ...scheme].filter(Boolean))];
   // Names found only through a shared word ("card" finds the e-Shram card) stay only when they belong to what the person means.
   const fits = (e) => (e.g === "schemes" ? a.id === "schemes" || (inIndia() && use.includes("schemes")) : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) && (a.id !== "danger" || inIndia()) : e.g !== "do" || !e.for || use.includes(e.for));
   const rest = hits.filter((e) => !first.includes(e) && fits(e));
-  return [...first, ...rest];
+  return Object.assign([...first, ...rest], { lead: first[0]?.g }); // an everyday dispute leads with a helpline, so that group comes first
 }
 
 // ---------- Sheet ----------
@@ -1058,12 +1079,12 @@ function draw() {
   // With no result at all Haq cannot tell which of the three fits, so none is marked as the main one.
   // The typed words ride along after the # (never sent to a server), so Report can show the laws they point to.
   const pick = (href, ic, label, main) => `<a class="btn ${main ? "primary" : "ghost"} small" href="${href}">${icon(ic)}<span>${esc(tr(label))}</span></a>`;
-  const toReport = hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick(saidLink, "shield", "Report abuse or harassment", hits.length > 0)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
+  const toReport = hits.lead === "help" || hits.some((e) => ["do", "schemes", "biz"].includes(e.g)) ? "" : `<p class="srch-empty srch-pick">${pick(saidLink, "shield", "Report abuse or harassment", hits.length > 0)}${pick("scam.html", "alert", "Report a scam")}${pick("benefits.html", "landmark", "Find government schemes")}</p>`;
   // An emergency or a breach always has its own button, whatever comes first in the results. One word needs to be a clear one ("fire", "acid").
   const many = clean(q).includes(" "), means = ready() ? intentsOf(q) : [], says = (id, p) => means.some((m) => m.id === id && m.p >= p), has = (href) => hits.some((e) => e.href === href);
   const urgent = [says("danger", many ? 0.06 : 0.55) && !has("sos/sos.html") && pick("sos/sos.html", "siren", "Intelligent SOS"), many && says("breach", 0.12) && !has("compliance.html#clock") && pick("compliance.html#clock", "clock", "Data breach")].filter(Boolean).join("");
   if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or pick one below."))}</p><p class="srch-empty srch-pick">${pick("sos/sos.html", "siren", "Intelligent SOS")}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or pick one below."); return; }
-  out.innerHTML = (urgent && `<p class="srch-empty srch-pick">${urgent}</p>`) + toReport + GROUPS.map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
+  out.innerHTML = (urgent && `<p class="srch-empty srch-pick">${urgent}</p>`) + toReport + [...GROUPS].sort(([a], [b]) => (b === hits.lead) - (a === hits.lead)).map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
 }
 
@@ -1073,7 +1094,7 @@ function group(g, items) {
   const title = GROUPS.find(([id]) => id === g)[1];
   return `<section class="srch-g"><h3 class="srch-h">${esc(tr(title))}</h3><ul role="list">${items.map((e) => `<li><a class="srch-r" href="${esc(e.said ? saidLink : e.href === "scam.html" ? scamLink : e.href === "benefits.html" && e.g === "do" ? schemeLink : e.href)}"${e.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>
     <span class="srch-ri" aria-hidden="true">${icon(e.ic) || icon("next")}</span>
-    <span class="srch-rt"><b>${esc(e.shown)}</b>${e.shownSub ? `<small>${esc(e.shownSub)}</small>` : ""}${e.ext ? `<span class="vh"> (${esc(tr("Opens the Haq website"))})</span>` : ""}</span>
+    <span class="srch-rt"><b>${esc(e.shown)}</b>${e.shownSub ? `<small>${esc(e.shownSub)}</small>` : ""}${e.ext && e.href.startsWith(KB) ? `<span class="vh"> (${esc(tr("Opens the Haq website"))})</span>` : ""}</span>
     <span class="srch-go" aria-hidden="true">${icon(e.ext ? "external" : "next") || icon("next")}</span></a></li>`).join("")}</ul></section>`;
 }
 
