@@ -28,7 +28,7 @@ Apart from the optional feedback form below, we process no personal data for our
 
 **Know your data (optional).** Know your data runs on your device. Your answers, the apps you pick and any file you add, such as your iPhone's App Privacy Report or a screenshot, are read on your device and are not uploaded. Camera, microphone, location and the motion sensor are asked for only when you choose to try them; Haq shows what a site could learn, switches the camera and microphone off at once and keeps nothing. If you tap Update Haq's lists, Haq fetches newer lists from its own site, and nothing about you is sent with that request. Letters and the proof bundle are made on your device; you copy, save or send them yourself. Clear all data removes everything this page kept.
 
-**SOS camera and sound (optional).** In the SOS screen, the camera and microphone turn on only after you allow them, and only while the screen is open. Light, sound, passing shadows and how many people are in view are worked out on your device; no face is recognised and nothing is sent. A recording is made only when you tap Start recording, stays on your device until you save it, and is deleted when you tap Clear everything or close the page. The detector that counts people comes from Haq itself and, after first use, is kept in your browser's cache so it works offline.
+**SOS camera and sound (optional).** In the SOS screen, the camera and microphone turn on only after you allow them, and only while the screen is open. Light, sound, passing shadows and how many people are in view are worked out on your device; no face is recognised and nothing is sent. One exception: if you share your live location, the locked data can show how many people were counted. A recording is made only when you tap Start recording, stays on your device until you save it, and is deleted when you tap Clear everything or close the page. The detector that counts people comes from Haq itself and, after first use, is kept in your browser's cache so it works offline.
 
 **Proof words in a report (optional).** If you tap Read the words in my proof, Haq reads your pictures and PDFs on your device to suggest answers. The files are not uploaded and the words are not kept.
 
@@ -41,6 +41,8 @@ Apart from the optional feedback form below, we process no personal data for our
 **Privacy notice from a PDF or screenshot (optional).** If you open a PDF or a screenshot in the privacy notice check, Haq reads its words on your device and puts them in the box. The file is not uploaded.
 
 **SOS live location (optional).** Only when you tap Share live location in the SOS screen. Your phone locks each location with a key that is made on your phone and exists only in the link you send. Haq's server keeps only this locked data, which it cannot read, for at most 4 hours, and deletes it 10 minutes after you stop. Anyone you give the link to can see your location until then, so send it only to people you trust.
+
+**What the live location link shows.** Besides your location, the locked data can show what you tapped, such as Someone is following me, and what the phone guessed, such as a fall. It can also show how many people the camera counted, whether you are still, walking or in a vehicle, and, on Android, your battery level. Only a person with your link can read it.
 
 The server can see that a live session exists, roughly when it started and stopped, and how often and how big the updates are, but never where you are.
 

@@ -114,11 +114,15 @@ export const schemeFor = (text) => (about(text, "schemes") ? likely(schemesOf(te
 
 // [{ id: "danger", p: 0.91 }, ...], most likely first: danger, harass, money, scam, breach, schemes, business,
 // or other (nothing Haq can help with).
+// "What to do" at the end says nothing about what happened, but it can tip a sentence the wrong way, so both models read it without that.
+const ASKS = new RegExp(`[\\s,.?!।؟]+(?:${["(?:what|now what)(?: should i| can i| do i| to)? do(?: now)?", "kya (?:karu|karun|karoon|kare|karein|karna chahiye)", "(?:अब )?क्या (?:करूं|करूँ|करु|करू|करें|करे|करना चाहिए)", "(?:এখন )?কী কর(?:ব|বো|তে পারি|া উচিত)", "(?:এখন )?কি করব", "(?:आता )?काय कर(?:ू|ावे|ायचे|ायचं)", "(?:இப்போது )?என்ன செய்(?:வது|ய வேண்டும்|யலாம்)", "(?:ఇప్పుడు )?ఏం? ?(?:చేయాలి|చెయ్యాలి)", "ఏమి చేయాలి", "(?:ಈಗ )?ಏನು ಮಾಡ(?:ಬೇಕು|ಲಿ)", "(?:ഇനി )?എന്ത്? ?ചെയ്യ(?:ണം|ാം|ും)", "(?:اب )?کیا کر(?:وں|یں|نا چاہیے)", "qu[eé] (?:hago|hacer|debo hacer|puedo hacer)", "que (?:faire|dois je faire|puis je faire)", "was (?:tun|soll ich tun|kann ich tun|mache ich)(?: jetzt)?"].join("|")})[\\s?.!।؟]*$`, "iu");
+const plain = (text) => { const t = String(text || ""), p = t.replace(ASKS, ""); return p.trim() ? p : t; };
 // What the letters alone say. An emergency they see is never talked down by the bigger model (search.js).
-export const firstLook = (text) => (models ? score(models.intents, text) : []);
+export const firstLook = (text) => (models ? score(models.intents, plain(text)) : []);
 const CALM = 0.6; // two opinions multiplied sound too sure of themselves
 export function intentsOf(text) {
   if (!models) return [];
+  text = plain(text);
   const small = score(models.intents, text), all = situations(text);
   if (!all.length) return small;
   const sum = {}; for (const x of all) { const k = x.id.split(".")[0]; sum[k] = (sum[k] || 0) + x.p; }

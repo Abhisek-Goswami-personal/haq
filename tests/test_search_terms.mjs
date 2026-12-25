@@ -9,9 +9,10 @@ import { SETS as DAY21, PASS } from "./data/distressed-terms.mjs";
 import { SETS as DAY22 } from "./data/distressed-terms-22dec.mjs";
 import { SETS as DAY23 } from "./data/distressed-terms-23dec.mjs";
 import { SETS as DAY24, PASS as PASS24 } from "./data/distressed-terms-24dec.mjs";
+import { SETS as DAY25 } from "./data/distressed-terms-25dec.mjs";
 // The formal name of violence at home leads to Report or Intelligent SOS, never to Schemes.
 const NAMES = { en: ["domestic violence", "domestic violence what to do", "dv case"], hi: ["घरेलू हिंसा", "घरेलू हिंसा क्या करूं", "gharelu hinsa kya karu"], bn: ["পারিবারিক সহিংসতা কী করব"], mr: ["घरगुती हिंसाचार काय करू"], ta: ["குடும்ப வன்முறை என்ன செய்வது"], te: ["గృహ హింస ఏం చేయాలి"], kn: ["ಕೌಟುಂಬಿಕ ಹಿಂಸೆ ಏನು ಮಾಡಬೇಕು"], ml: ["ഗാർഹിക പീഡനം എന്ത് ചെയ്യണം"], ur: ["گھریلو تشدد کیا کروں"], es: ["violencia doméstica qué hago"], fr: ["violence conjugale que faire"], de: ["häusliche Gewalt was tun"] };
-const SETS = [...DAY21, ...DAY22, ...DAY23, ...DAY24, ...Object.entries(NAMES).map(([lang, p]) => ({ set: `${lang} names`, lang, items: p.map((q) => ({ q, i: "D" })) }))];
+const SETS = [...(process.env.DAY === "25" ? [] : [...DAY21, ...DAY22, ...DAY23, ...DAY24]), ...DAY25, ...Object.entries(NAMES).map(([lang, p]) => ({ set: `${lang} names`, lang, items: p.map((q) => ({ q, i: "D" })) }))];
 const EUROPE = ["es", "fr", "de"];
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT || "/opt/npm-tools/node_modules/playwright");

@@ -954,9 +954,13 @@ function meaning(q, hits = byWords(q)) {
   const alarm = firstLook(q).find((m) => m.id === "danger"), danger = all.find((m) => m.id === "danger");
   if (alarm?.p >= MAYBE_DANGER && danger.p >= SOME_DANGER) danger.p = Math.max(danger.p, alarm.p);
   if (all[0]?.id === "other" && all[0].p >= 0.5 && all.find((m) => m.id === "danger").p < 0.2) return []; // "weather today": nothing Haq can help with, so the words decide
-  const said = hits[0]?.g === "do" ? hits[0].for : "";
+  // A shared word ("app", "number") never lifts business or schemes over someone who is being harassed, in danger or losing money.
+  const p = (id) => all.find((m) => m.id === id)?.p || 0, word = hits[0]?.g === "do" ? hits[0].for : "";
+  const said = ["business", "schemes"].includes(word) && ["danger", "harass", "money", "scam"].some((id) => p(id) > p(word)) ? "" : word;
   const first = danger.p >= MAYBE_DANGER; // from the sentence alone: a stray "help" does not make an emergency
-  return all.filter((m) => m.id !== "other").map((m) => ({ id: m.id, p: (m.p + (m.id === said ? WORDS_COUNT : 0)) / (said ? 1 + WORDS_COUNT : 1) })).sort((a, b) => first && ((b.id === "danger") - (a.id === "danger")) || b.p - a.p);
+  // Danger and harassment read alike and can split the vote: when the two together outweigh business or schemes, those come after.
+  const calm = (m) => (["business", "schemes"].includes(m.id) && p("danger") + p("harass") > m.p ? 0 : 1);
+  return all.filter((m) => m.id !== "other").map((m) => ({ id: m.id, p: (m.p + (m.id === said ? WORDS_COUNT : 0)) / (said ? 1 + WORDS_COUNT : 1) })).sort((a, b) => first && ((b.id === "danger") - (a.id === "danger")) || calm(b) - calm(a) || b.p - a.p);
 }
 const clean = (q) => fold(q).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 const EMERGENCY_NAMES = new Set(EMERGENCY.map((w) => clean(w)));
