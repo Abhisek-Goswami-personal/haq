@@ -1,0 +1,3 @@
+- Know your data: with no signal it now opens in your own language, with the red emergency bar in place, after one visit to any Haq page. Before, it opened in English and the bar lost its look until the second visit.
+- Dark mode: the labels "You may be eligible", "Worth checking", "Covered", "Partly covered" and "Missing" are readable again. A rule for the pink labels had painted over their own colours.
+- Urdu on a laptop: the language and settings panels stay on the screen. Part of them was cut off on the left.

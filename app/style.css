@@ -432,7 +432,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--pink)!important;box-s
   .mt-settings summary{list-style:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:0;background:var(--card)}
   .mt-settings summary::-webkit-details-marker{display:none}
   .mt-settings summary::before{content:"";display:inline-block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--hi-gear) center/contain no-repeat;mask:var(--hi-gear) center/contain no-repeat;font-size:16px;color:var(--soft)}
-  .mt-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(86vw,340px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-lift);animation:rise .2s var(--ease)}
+  .mt-pop{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:30;width:min(86vw,340px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-lift);animation:rise .2s var(--ease)}
   .mt-pop p{margin:0 0 4px}
   .how-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
   .how-tabs button{padding:8px 6px;font-size:13.5px}
@@ -550,7 +550,7 @@ body{background:radial-gradient(1100px 600px at 105% -15%,rgba(255,46,126,.16),t
 .mt-settings summary::-webkit-details-marker{display:none}
 .mt-settings summary::before{content:"";width:18px;height:18px;background:currentColor;color:var(--soft);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E") center/contain no-repeat}
 .mt-settings[open] summary{transform:rotate(60deg)}
-.mt-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(86vw,340px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-lift);animation:rise .2s var(--ease)}
+.mt-pop{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:30;width:min(86vw,340px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-lift);animation:rise .2s var(--ease)}
 .langbar #mt-go{white-space:nowrap}
 @media (max-width:720px){.mt-settings summary{width:36px;height:36px}}
 
@@ -1623,7 +1623,7 @@ html,body{overflow-x:clip}
 [data-theme="dark"] .eb-about summary,[data-theme="dark"] .sos-efir summary,[data-theme="dark"] .faq-q summary::after,[data-theme="dark"] .text-hints .said,[data-theme="dark"] .sc-block h4 .i{color:var(--pinkink)}
 [data-theme="dark"] .jump .urgent,[data-theme="dark"] .late .ck-left,[data-theme="dark"] .now .ck-left,[data-theme="dark"] .how-clock li.now em{color:#ff6961}
 [data-theme="dark"] .btn.primary{background:#e3165b!important;border-color:#e3165b}
-[data-theme="dark"] .count,[data-theme="dark"] .pill,[data-theme="dark"] .rnum,[data-theme="dark"] .stepper li.current .dot{background:#e3165b}
+[data-theme="dark"] .count,[data-theme="dark"] .pill:not(.covered,.partly,.missing,.not-found,.soft),[data-theme="dark"] .rnum,[data-theme="dark"] .stepper li.current .dot{background:#e3165b}
 /* The chosen sample case in How Haq works is an ink-coloured pill; in dark mode ink is near-white, so its text turns dark. */
 [data-theme="dark"] .how .how-case[aria-pressed="true"]{color:#1c1c1e!important}
 [data-theme="dark"] .how .how-steps li.on .dot{background:#e3165b!important}
