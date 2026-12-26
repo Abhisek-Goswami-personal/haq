@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const read = (p) => readFileSync(new URL(`../app/${p}`, import.meta.url), "utf8");
-for (const [page, pre] of [["benefits.html", ""], ["community.html", ""], ["compliance.html", ""], ["report.html", ""], ["scam.html", ""], ["privacy.html", ""], ["phone/phone.html", "../"]]) {
+for (const [page, pre] of [["benefits.html", ""], ["community.html", ""], ["compliance.html", ""], ["report.html", ""], ["scam.html", ""], ["privacy.html", ""], ["phone/phone.html", "../"], ["404.html", "/"]]) {
   const html = read(page), bar = html.match(/<nav class="emergency em-bar"[^>]*>(.*?)<\/nav>/s);
   assert.ok(bar, `${page} has the emergency bar`);
   assert.match(bar[1], new RegExp(`class="em-sos" href="${pre}sos/sos.html">SOS<`), `${page}: SOS opens Intelligent SOS`);

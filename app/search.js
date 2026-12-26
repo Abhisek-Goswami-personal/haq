@@ -6,7 +6,7 @@ import { icon } from "./icons.js";
 import { t, addDictionary, currentLang } from "./i18n.js";
 import { loadPack } from "./common.js";
 import { EMERGENCY, STOP_WORDS, LEADS_TO } from "./search-words.js";
-import { load as loadIntent, loadMeaning, ready, intentsOf, firstLook, scamKind, industriesOf, schemesOf, rightsOf, likely } from "./search-intent.js";
+import { load as loadIntent, loadMeaning, ready, whole, intentsOf, firstLook, scamKind, industriesOf, schemesOf, rightsOf, likely } from "./search-intent.js";
 import { here } from "./sos/lib/help.js";
 
 const KB = "https://abhisek-goswami.com/haq/";
@@ -84,6 +84,7 @@ const REQUEST_PAGE = "https://abhisek-goswami.com/haq/request/";
 // The search's own words in every language (keyed by the English, like the rest of Haq).
 const DICT = {
   hi: {
+    "Are you in danger now?": "क्या आप अभी ख़तरे में हैं?",
     "What do you need help with?": "आपको किस बात में मदद चाहिए?",
     "Type in your own words, or tap one of these.": "अपने शब्दों में लिखें, या इनमें से किसी पर टैप करें।",
     "Someone is harassing me": "कोई मुझे परेशान कर रहा है",
@@ -138,6 +139,7 @@ const DICT = {
     "Open in Report": "रिपोर्ट में खोलें", "Open in Schemes": "योजनाओं में खोलें", "Open the compliance map": "अनुपालन मैप खोलें", "Report on this app": "इस ऐप पर रिपोर्ट करें",
   },
   bn: {
+    "Are you in danger now?": "আপনি কি এখন বিপদে আছেন?",
     "What do you need help with?": "আপনার কী বিষয়ে সাহায্য দরকার?",
     "Type in your own words, or tap one of these.": "নিজের ভাষায় লিখুন, বা এগুলোর একটিতে ট্যাপ করুন।",
     "Someone is harassing me": "কেউ আমাকে হয়রান করছে",
@@ -192,6 +194,7 @@ const DICT = {
     "Open in Report": "রিপোর্টে খুলুন", "Open in Schemes": "প্রকল্পে খুলুন", "Open the compliance map": "সম্মতি ম্যাপ খুলুন", "Report on this app": "এই অ্যাপে রিপোর্ট করুন",
   },
   es: {
+    "Are you in danger now?": "¿Estás en peligro ahora mismo?",
     "What do you need help with?": "¿Con qué necesitas ayuda?",
     "Type in your own words, or tap one of these.": "Escribe con tus palabras o toca una de estas.",
     "Someone is harassing me": "Alguien me está acosando",
@@ -246,6 +249,7 @@ const DICT = {
     "Open in Report": "Abrir en Denunciar", "Open in Schemes": "Abrir en Programas", "Open the compliance map": "Abrir el mapa de cumplimiento", "Report on this app": "Denunciar en esta app",
   },
   fr: {
+    "Are you in danger now?": "Êtes-vous en danger en ce moment ?",
     "What do you need help with?": "De quoi avez-vous besoin ?",
     "Type in your own words, or tap one of these.": "Écrivez avec vos mots, ou touchez l’une de ces options.",
     "Someone is harassing me": "Quelqu’un me harcèle",
@@ -300,6 +304,7 @@ const DICT = {
     "Open in Report": "Ouvrir dans Signaler", "Open in Schemes": "Ouvrir dans Programmes", "Open the compliance map": "Ouvrir la carte de conformité", "Report on this app": "Signaler sur cette app",
   },
   de: {
+    "Are you in danger now?": "Bist du gerade in Gefahr?",
     "What do you need help with?": "Wobei brauchst du Hilfe?",
     "Type in your own words, or tap one of these.": "Schreib es in deinen Worten oder tipp auf einen dieser Vorschläge.",
     "Someone is harassing me": "Jemand belästigt mich",
@@ -354,6 +359,7 @@ const DICT = {
     "Open in Report": "In Melden öffnen", "Open in Schemes": "In Programme öffnen", "Open the compliance map": "Compliance-Karte öffnen", "Report on this app": "In dieser App melden",
   },
   mr: {
+    "Are you in danger now?": "तुम्ही आत्ता धोक्यात आहात का?",
     "What do you need help with?": "तुम्हाला कशासाठी मदत हवी आहे?",
     "Type in your own words, or tap one of these.": "तुमच्या शब्दांत टाइप करा, किंवा यांपैकी एक टॅप करा.",
     "Someone is harassing me": "कोणी मला त्रास देत आहे",
@@ -441,6 +447,7 @@ const DICT = {
     "Report on this app": "या ॲपवर तक्रार करा",
   },
   ur: {
+    "Are you in danger now?": "کیا آپ اس وقت خطرے میں ہیں؟",
     "What do you need help with?": "آپ کو کس چیز میں مدد چاہیے؟",
     "Type in your own words, or tap one of these.": "اپنے لفظوں میں لکھیں، یا ان میں سے کسی پر ٹیپ کریں۔",
     "Someone is harassing me": "کوئی مجھے ہراساں کر رہا ہے",
@@ -528,6 +535,7 @@ const DICT = {
     "Report on this app": "اس ایپ پر رپورٹ کریں",
   },
   te: {
+    "Are you in danger now?": "మీరు ఇప్పుడు ప్రమాదంలో ఉన్నారా?",
     "What do you need help with?": "మీకు దేనిలో సహాయం కావాలి?",
     "Type in your own words, or tap one of these.": "మీ సొంత మాటల్లో టైప్ చేయండి, లేదా వీటిలో ఒకటి ట్యాప్ చేయండి.",
     "Someone is harassing me": "ఎవరో నన్ను వేధిస్తున్నారు",
@@ -615,6 +623,7 @@ const DICT = {
     "Report on this app": "ఈ యాప్‌లో రిపోర్ట్ చేయండి",
   },
   ta: {
+    "Are you in danger now?": "நீங்கள் இப்போது ஆபத்தில் இருக்கிறீர்களா?",
     "What do you need help with?": "உங்களுக்கு எதில் உதவி தேவை?",
     "Type in your own words, or tap one of these.": "உங்கள் சொந்த வார்த்தைகளில் தட்டச்சு செய்யுங்கள், அல்லது இவற்றில் ஒன்றைத் தட்டுங்கள்.",
     "Someone is harassing me": "யாரோ என்னைத் தொல்லை செய்கிறார்கள்",
@@ -702,6 +711,7 @@ const DICT = {
     "Report on this app": "இந்த ஆப்பில் புகாரளியுங்கள்",
   },
   ml: {
+    "Are you in danger now?": "നിങ്ങൾ ഇപ്പോൾ അപകടത്തിലാണോ?",
     "What do you need help with?": "നിങ്ങൾക്ക് എന്തിനാണ് സഹായം വേണ്ടത്?",
     "Type in your own words, or tap one of these.": "നിങ്ങളുടെ സ്വന്തം വാക്കുകളിൽ ടൈപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഇവയിലൊന്ന് ടാപ്പ് ചെയ്യുക.",
     "Someone is harassing me": "ആരോ എന്നെ ഉപദ്രവിക്കുന്നു",
@@ -789,6 +799,7 @@ const DICT = {
     "Report on this app": "ഈ ആപ്പിൽ റിപ്പോർട്ട് ചെയ്യുക",
   },
   kn: {
+    "Are you in danger now?": "ನೀವು ಈಗ ಅಪಾಯದಲ್ಲಿದ್ದೀರಾ?",
     "What do you need help with?": "ನಿಮಗೆ ಯಾವುದರಲ್ಲಿ ಸಹಾಯ ಬೇಕು?",
     "Type in your own words, or tap one of these.": "ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಇವುಗಳಲ್ಲಿ ಒಂದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
     "Someone is harassing me": "ಯಾರೋ ನನಗೆ ಕಿರುಕುಳ ನೀಡುತ್ತಿದ್ದಾರೆ",
@@ -1001,7 +1012,8 @@ export function search(q) {
   // The likeliest intent first, then the next one when it is close. Danger comes with Report: safety first, then the laws and where to complain.
   const [a, b] = means, use = [a.id];
   if ((b.p >= 0.12 || (a.p < 0.6 && a.id !== "rights")) && !(a.id === "danger" && (["business", "schemes"].includes(b.id) || (b.id === "harass" && !inIndia())))) use.push(b.id); // a person in danger is not asking about compliance or schemes
-  if (a.id === "rights" && !use.includes("danger") && means.find((m) => m.id === "danger")?.p >= 0.12) use.push("danger"); // "labour pain" is not a labour complaint
+  // A dispute that may also be danger ("labour pain"): danger first. The letters alone are less sure of it than whole sentences.
+  if (a.id === "rights" && means.find((m) => m.id === "danger")?.p >= (whole() ? 0.12 : MAYBE_DANGER)) use.unshift("danger");
   if (a.id === "danger" && inIndia()) use.push("harass"); // Report and its laws are for India
   if (a.id === "scam" && inIndia()) use.push("money"); // money may be gone: 1930 is one tap away
   if (a.id === "harass" && !inIndia()) use.unshift("danger"); // abuse abroad: Intelligent SOS before Report, which covers India
@@ -1012,7 +1024,7 @@ export function search(q) {
   // Names found only through a shared word ("card" finds the e-Shram card) stay only when they belong to what the person means.
   const fits = (e) => (e.g === "schemes" ? a.id === "schemes" || (inIndia() && use.includes("schemes")) : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) && (a.id !== "danger" || inIndia()) : e.g !== "do" || !e.for || use.includes(e.for));
   const rest = hits.filter((e) => !first.includes(e) && fits(e));
-  return Object.assign([...first, ...rest], { lead: first[0]?.g }); // an everyday dispute leads with a helpline, so that group comes first
+  return Object.assign([...first, ...rest], { lead: first[0]?.g, ask: use[0] === "danger" && a.id !== "harass" }); // "Are you in danger now?" stands above the results // an everyday dispute leads with a helpline, so that group comes first
 }
 
 // ---------- Sheet ----------
@@ -1084,7 +1096,7 @@ function draw() {
   const many = clean(q).includes(" "), means = ready() ? intentsOf(q) : [], says = (id, p) => means.some((m) => m.id === id && m.p >= p), has = (href) => hits.some((e) => e.href === href);
   const urgent = [says("danger", many ? 0.06 : 0.55) && !has("sos/sos.html") && pick("sos/sos.html", "siren", "Intelligent SOS"), many && says("breach", 0.12) && !has("compliance.html#clock") && pick("compliance.html#clock", "clock", "Data breach")].filter(Boolean).join("");
   if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or pick one below."))}</p><p class="srch-empty srch-pick">${pick("sos/sos.html", "siren", "Intelligent SOS")}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or pick one below."); return; }
-  out.innerHTML = (urgent && `<p class="srch-empty srch-pick">${urgent}</p>`) + toReport + [...GROUPS].sort(([a], [b]) => (b === hits.lead) - (a === hits.lead)).map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
+  out.innerHTML = (hits.ask ? `<p class="srch-empty srch-danger">${esc(tr("Are you in danger now?"))}</p>` : "") + (urgent && `<p class="srch-empty srch-pick">${urgent}</p>`) + toReport + [...GROUPS].sort(([a], [b]) => (b === hits.lead) - (a === hits.lead)).map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
   live.textContent = `${hits.length} ${tr("results")}`;
 }
 

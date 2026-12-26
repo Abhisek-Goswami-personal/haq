@@ -290,3 +290,95 @@ business.healthcare|ur|میں ہسپتال چلاتا ہوں; ہمارا ہسپ�
 business.healthcare|es|dirijo un hospital; tenemos un hospital; normas para mi hospital
 business.healthcare|fr|je dirige un hôpital; nous gérons un hôpital; règles pour mon hôpital
 business.healthcare|de|ich leite ein Krankenhaus; wir betreiben ein Krankenhaus; Vorschriften für mein Krankenhaus
+# 26 Dec 2026: words one language knew and the others did not. Every topic needs its everyday words in all 13 sets.
+rights.consumer|hinglish|warranty claim; guarantee card; repair karne se mana; service center
+rights.consumer|hi|वारंटी; गारंटी; वारंटी क्लेम; मरम्मत से इनकार; सर्विस सेंटर; ठीक करने से इनकार
+rights.consumer|bn|ওয়ারেন্টি; গ্যারান্টি; ওয়ারেন্টি ক্লেম; সারাতে অস্বীকার; সার্ভিস সেন্টার
+rights.consumer|mr|वॉरंटी; गॅरंटी; वॉरंटी क्लेम; दुरुस्तीस नकार; सर्व्हिस सेंटर
+rights.consumer|ta|வாரண்டி; உத்தரவாதம்; உத்தரவாத காலம்; பழுதுபார்க்க மறுப்பு; சர்வீஸ் சென்டர்
+rights.consumer|te|వారంటీ; గ్యారంటీ; వారంటీ క్లెయిమ్; రిపేరుకు నిరాకరణ; సర్వీస్ సెంటర్
+rights.consumer|kn|ವಾರಂಟಿ; ಗ್ಯಾರಂಟಿ; ವಾರಂಟಿ ಕ್ಲೈಮ್; ರಿಪೇರಿಗೆ ನಿರಾಕರಣೆ; ಸರ್ವಿಸ್ ಸೆಂಟರ್
+rights.consumer|ml|വാറന്റി; ഗ്യാരണ്ടി; വാറന്റി ക്ലെയിം; നന്നാക്കാൻ മടി; സർവീസ് സെന്റർ
+rights.consumer|ur|وارنٹی; گارنٹی; وارنٹی کلیم; مرمت سے انکار; سروس سینٹر
+rights.consumer|es|garantía; reclamar la garantía; reparación denegada; servicio técnico
+rights.consumer|fr|garantie; faire jouer la garantie; réparation refusée; service après-vente
+rights.consumer|de|Garantie; Gewährleistung; Reparatur verweigert; Kundendienst
+rights.legal|hi|सिक्योरिटी डिपॉज़िट; मकान की जमानत राशि
+rights.legal|ml|സെക്യൂരിറ്റി ഡെപ്പോസിറ്റ്; വാടക ഡെപ്പോസിറ്റ്
+rights.legal|mr|सिक्युरिटी डिपॉझिट; घराची अनामत रक्कम
+danger.medical|en|childbirth; giving birth; labour pains; contractions; water broke
+danger.medical|hinglish|delivery ka dard; prasav; labour pain; bachcha hone wala hai
+danger.medical|hi|प्रसव; प्रसव पीड़ा; ज़चगी; डिलीवरी का दर्द
+danger.medical|bn|প্রসব; প্রসব যন্ত্রণা; বাচ্চা হবে এখনই
+danger.medical|mr|प्रसूती; प्रसूती वेदना; बाळंतपण; बाळंतकळा
+danger.medical|ta|பிரசவம்; பிரசவ வலி; குழந்தை பிறக்கப் போகிறது
+danger.medical|te|ప్రసవం; పురిటి నొప్పులు; కాన్పు
+danger.medical|kn|ಹೆರಿಗೆ; ಹೆರಿಗೆ ನೋವು; ಪ್ರಸವ
+danger.medical|ml|പ്രസവം; പേറ്റുനോവ്; പ്രസവവേദന
+danger.medical|ur|زچگی; دردِ زہ; بچے کی پیدائش
+danger.medical|es|parto; dolores de parto; contracciones
+danger.medical|fr|accouchement; contractions; perte des eaux
+danger.medical|de|Geburt; Wehen; Fruchtblase geplatzt
+breach.personal|en|identity theft; id misused; documents misused; pan card misuse
+breach.personal|hinglish|aadhaar ka galat istemal; document ka galat istemal
+breach.personal|hi|आधार का ग़लत इस्तेमाल; पहचान की चोरी; दस्तावेज़ का दुरुपयोग
+breach.personal|bn|আধারের অপব্যবহার; পরিচয় চুরি
+breach.personal|mr|आधारचा गैरवापर; ओळख चोरी
+breach.personal|ta|ஆதார் தவறான பயன்பாடு; அடையாள திருட்டு
+breach.personal|te|ఆధార్ దుర్వినియోగం; గుర్తింపు దొంగతనం
+breach.personal|kn|ಆಧಾರ್ ದುರ್ಬಳಕೆ; ಗುರುತಿನ ಕಳ್ಳತನ
+breach.personal|ml|ആധാർ ദുരുപയോഗം; ഐഡന്റിറ്റി മോഷണം
+breach.personal|ur|آدھار کا غلط استعمال; شناخت کی چوری
+breach.personal|es|suplantación de identidad; uso indebido del DNI
+breach.personal|fr|usurpation d'identité; papiers utilisés sans moi
+breach.personal|de|Identitätsdiebstahl; Ausweis missbraucht
+danger.threat|en|acid attack; acid threat; threatens to burn me; threatens to kill
+danger.threat|hinglish|tezaab phenkne ki dhamki; acid attack; jala dunga; maar dunga
+danger.threat|hi|एसिड; एसिड अटैक; तेज़ाब फेंकने की धमकी; जला दूंगा; मार डालूंगा
+danger.threat|bn|অ্যাসিড হামলা; এসিড; পুড়িয়ে দেব; মেরে ফেলব
+danger.threat|mr|ऍसिड; अॅसिड; ॲसिड हल्ला; ऍसिड टाकण्याची धमकी; जाळून टाकीन; ठार मारीन
+danger.threat|ta|ஆசிட்; அமில வீச்சு; எரித்துவிடுவேன்; கொன்றுவிடுவேன்
+danger.threat|te|యాసిడ్; యాసిడ్ దాడి; కాల్చేస్తా; చంపేస్తా
+danger.threat|kn|ಆ್ಯಸಿಡ್; ಆಸಿಡ್ ದಾಳಿ; ಸುಟ್ಟುಬಿಡುತ್ತೇನೆ; ಕೊಲ್ಲುತ್ತೇನೆ
+danger.threat|ml|ആസിഡ്; ആസിഡ് ആക്രമണം; കത്തിക്കും; കൊല്ലും
+danger.threat|ur|تیزاب; تیزاب پھینکنے کی دھمکی; جلا دوں گا; مار ڈالوں گا
+danger.threat|es|ataque con ácido; amenaza de quemarme; amenaza de muerte
+danger.threat|fr|attaque à l'acide; menace de me brûler; menace de mort
+danger.threat|de|Säureangriff; droht mich zu verbrennen; Morddrohung
+scam.job|en|fake job; job scam; registration fee for job; training fee
+scam.job|hinglish|fake job; naukri ka scam; naukri ke liye fees
+scam.job|hi|नकली नौकरी; नौकरी के नाम पर ठगी; नौकरी के लिए फ़ीस
+scam.job|bn|ভুয়া চাকরি; চাকরির নামে প্রতারণা; চাকরির জন্য ফি
+scam.job|mr|बनावट नोकरी; नोकरीच्या नावाखाली फसवणूक; नोकरीसाठी फी
+scam.job|ta|போலி வேலை; வேலை மோசடி; வேலைக்கு கட்டணம்
+scam.job|te|నకిలీ ఉద్యోగం; ఉద్యోగ మోసం; ఉద్యోగానికి ఫీజు
+scam.job|kn|ನಕಲಿ ಉದ್ಯೋಗ; ಉದ್ಯೋಗ ವಂಚನೆ; ಕೆಲಸಕ್ಕೆ ಶುಲ್ಕ; ನಕಲಿ ಕೆಲಸದ ಆಫರ್
+scam.job|ml|വ്യാജ ജോലി; ജോലി തട്ടിപ്പ്; ജോലിക്ക് ഫീസ്
+scam.job|ur|جعلی نوکری; نوکری کے نام پر دھوکا; نوکری کے لیے فیس
+scam.job|es|oferta de trabajo falsa; estafa laboral; pagar por un empleo
+scam.job|fr|fausse offre d'emploi; arnaque à l'emploi; payer pour un emploi
+scam.job|de|falsches Jobangebot; Jobbetrug; Gebühr für eine Stelle
+scam.loan|es|préstamo pedido con mi DNI; préstamo pedido con mi identidad
+scam.loan|en|loan in my name
+scam.loan|hinglish|mere naam par loan
+scam.loan|hi|मेरे नाम पर लोन
+scam.loan|bn|আমার নামে লোন
+scam.loan|mr|माझ्या नावावर कर्ज
+scam.loan|ta|என் பெயரில் கடன்
+scam.loan|te|నా పేరు మీద లోన్
+scam.loan|kn|ನನ್ನ ಹೆಸರಲ್ಲಿ ಸಾಲ
+scam.loan|ml|എന്റെ പേരിൽ ലോൺ
+scam.loan|ur|میرے نام پر قرض
+scam.loan|es|crédito a mi nombre
+scam.loan|fr|crédit à mon nom
+scam.loan|de|Kredit auf meinen Namen
+danger.missing|fr|disparu; disparue; personne disparue; introuvable depuis hier
+danger.missing|es|desaparecido; desaparecida; persona desaparecida
+danger.missing|de|vermisst; verschwunden; vermisste Person
+danger.breakin|fr|porte cassée; porte enfoncée; ils nous frappent; entrés de force
+harass.online|bn|আমার নম্বর ছড়িয়ে দিয়েছে; প্রাক্তন প্রেমিক জ্বালাচ্ছে; ভুয়া প্রোফাইল
+danger.missing|en|daughter gone missing; son is missing; cannot find my child
+danger.missing|hinglish|beti gayab hai; beta gayab hai; bachcha nahi mil raha
+danger.missing|fr|fille disparue; enfant disparu; mon fils a disparu; je ne trouve plus ma fille; on a perdu notre fille
+danger.missing|es|hija desaparecida; mi hijo desapareció; no encuentro a mi hija
+danger.missing|de|Tochter vermisst; mein Sohn ist verschwunden; finde meine Tochter nicht

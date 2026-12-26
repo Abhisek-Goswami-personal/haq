@@ -930,7 +930,7 @@ function showRoute(quick) {
 }
 
 // Which draft goes with which route, and how it is sent.
-const DRAFT_FOR = { platform_report: "platform", platform_grievance: "grievance", gac: "grievance", cybercrime: "authority", ncw: "authority", consumer: "authority", police: "police" };
+const DRAFT_FOR = { platform_report: "platform", platform_grievance: "grievance", gac: "grievance", cybercrime: "authority", ncw: "authority", shebox: "authority", consumer: "authority", police: "police" };
 
 function actionsFor(r, dr) {
   const key = DRAFT_FOR[r.id];

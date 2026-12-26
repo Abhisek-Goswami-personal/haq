@@ -35,6 +35,7 @@ test("verbal abuse in person: insult law, police and legal aid always", () => {
 test("woman + sexual harassment: BNS 74, 75, 79, NCW and 181", () => {
   const r = buildReport({ pack, place: "in_person", types: ["sexual"], victims: ["woman"] });
   ["BNS 74", "BNS 75", "BNS 79"].forEach((x) => has(refs(r), x, "laws"));
+  has(ids(r), "shebox", "routes"); hasNot(ids(buildReport({ pack, place: "in_person", types: ["verbal"], victims: ["woman"] })), "shebox", "routes"); hasNot(ids(buildReport({ pack, place: "in_person", types: ["sexual"], victims: ["man"] })), "shebox", "routes");
   has(ids(r), "ncw", "routes"); has(ids(r), "women_helpline", "routes"); has(ids(r), "medical", "routes");
 });
 

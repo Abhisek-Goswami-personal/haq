@@ -14,6 +14,7 @@ export async function load(source = "./search-model.js") {
 }
 
 let more = null, coming = null;
+export const whole = () => !!more; // are whole sentences understood yet?
 // Resolves when whole sentences are understood too. Safe to call again and again: it loads once.
 export const loadMeaning = (source = "./search-meaning.js") => coming ||= Promise.all([import(source), load()]).then(([{ default: m }]) => {
   const cost = bytes(m.cost), size = bytes(m.size), at = new Map(m.pieces.split(" ").map((p, i) => [p, i]));

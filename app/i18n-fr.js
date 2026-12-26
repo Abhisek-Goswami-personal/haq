@@ -741,6 +741,8 @@ export default {
   "Open email, complaint filled in": "Ouvrir l'e-mail, plainte remplie",
   "Complain to the National Commission for Women": "Saisissez la Commission nationale des femmes",
   "Register a complaint online, or call the 24x7 NCW helpline.": "Déposez une plainte en ligne, ou appelez la ligne de la NCW, ouverte 24 h/24.",
+  "Use SHe-Box for sexual harassment at work": "Utilisez SHe-Box en cas de harcèlement sexuel au travail",
+  "If it happened at work, you can file on SHe-Box, the portal of the Ministry of Women and Child Development, for government and private workplaces. The complaint goes to the workplace's own committee or the district's. Someone else can file it for you.": "Si cela s'est passé au travail, vous pouvez déposer plainte sur SHe-Box, le portail du ministère du Développement de la femme et de l'enfant, pour les lieux de travail publics et privés. La plainte va au comité du lieu de travail ou à celui du district. Quelqu'un d'autre peut la déposer pour vous.",
   "Call 14490": "Appeler le 14490",
   "Copy complaint and open the portal": "Copier la plainte et ouvrir le portail",
   "File a police complaint": "Porter plainte à la police",

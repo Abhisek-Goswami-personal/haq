@@ -1,0 +1,5 @@
+- **Search understands more trouble by its meaning.** Being pressured for sex at work, a hidden camera, a false profile with your photos, childbirth with no ambulance, a refused warranty repair or a loan taken with your ID now open the right place, in all 12 languages and Hinglish. On sentences it had never seen, the first guess is right 94.9% of the time (before: 94.1%).
+- **Danger comes first in search.** When what you type sounds like an emergency, Haq asks "Are you in danger now?" and shows Intelligent SOS on top.
+- **Report, India:** sexual harassment of a woman now also lists SHe-Box, the government's portal for the workplace.
+- **Scam, India:** for loan scams, a link to the Reserve Bank's list of digital lending apps, with steps to check an app there.
+- **The "Page not found" page** has the emergency bar and all 12 languages.
