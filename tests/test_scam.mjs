@@ -116,6 +116,12 @@ console.log(`scam: ${pack.countries.length} countries, ${need.size} strings in $
   assert.ok(!firstSteps(pack, { type: "phishing", lost: "no", shared: [] }).some((s) => s.id === "official"), "only for the fake-official type");
 }
 
+// RBI's list of lending apps: only for a loan scam in India, and never as a place to report (no "copy my report").
+{
+  const rbi = (code, a) => routesFor(pack, code, a).some((r) => r.note === "loan_app_list");
+  assert.ok(rbi("IN", { type: "loan" })); assert.ok(!rbi("IN", { type: "phishing" })); assert.ok(!rbi("IN")); assert.ok(!rbi("GB", { type: "loan" }));
+}
+
 // India's Money Restoration Portal: only for someone who lost money, after 1930 and the complaint, never as a place to report.
 {
   const lost = routesFor(pack, "IN", { lost: "yes" }).map((r) => r.url || r.tel), portal = "https://mrm-ncrp.mha.gov.in/";

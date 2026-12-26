@@ -12,7 +12,7 @@ export function countryFor(pack, code) {
 export function routesFor(pack, code, answers = {}) {
   const c = countryFor(pack, code);
   const lost = answers.lost === "yes";
-  const routes = c.routes.filter((r) => lost || !r.lost_only).map((r) => ({ ...r, noteText: pack.notes[r.note] || "" }));
+  const routes = c.routes.filter((r) => (lost || !r.lost_only) && (!r.type_only || r.type_only === answers.type)).map((r) => ({ ...r, noteText: pack.notes[r.note] || "" }));
   return lost ? [...routes.filter((r) => r.urgent), ...routes.filter((r) => !r.urgent)] : routes;
 }
 
