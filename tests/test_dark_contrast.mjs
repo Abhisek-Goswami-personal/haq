@@ -16,6 +16,9 @@ const server = http.createServer(async (req, res) => {
 }).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const browser = await chromium.launch();
+{ // Urdu reads from the right, so the language and settings panels open from the other side. They must stay on the screen.
+  const p = await browser.newPage({ viewport: { width: 1280, height: 800 } }); await p.addInitScript(() => localStorage.setItem("haq.lang", "ur")); await p.goto(`http://127.0.0.1:${server.address().port}/benefits.html`); await p.waitForTimeout(800);
+  for (let i = 0; i < await p.locator(".langbar summary").count(); i++) { await p.locator(".langbar summary").nth(i).click(); await p.waitForTimeout(300); const box = await p.locator(".mt-pop:visible").first().boundingBox(); assert.ok(box.x >= 0 && box.x + box.width <= 1280, `Urdu: a panel runs from ${box.x} to ${box.x + box.width}`); await p.keyboard.press("Escape"); } await p.close(); }
 const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, colorScheme: "dark" });
 await ctx.addInitScript(() => { try { localStorage.setItem("haq-theme", "dark"); localStorage.setItem("haq.seen", "1"); sessionStorage.setItem("haq-opened", "1"); } catch {} });
 const page = await ctx.newPage();
