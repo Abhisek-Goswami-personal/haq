@@ -150,7 +150,10 @@ trackStickyHeight();
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   // SOS and Know your data keep their own offline copies; saving them now means both open with no signal even if never opened before (#238),
   // and an old copy is replaced on any visit to Haq.
-  const sw = () => setTimeout(() => ["./sw.js", "./sos/sw.js", "./phone/sw.js"].forEach((u) => navigator.serviceWorker.register(new URL(u, import.meta.url)).catch(() => {})), 4000);
+  const save = (u) => navigator.serviceWorker.register(new URL(u, import.meta.url)).catch(() => {});
+  // Know your data keeps the words of the chosen language only, so it is saved again when the language changes. The address is the same as in phone/lib/tr.js.
+  const phone = () => { let l = ""; try { l = localStorage.getItem("haq.lang") || ""; } catch { /* English */ } save("./phone/sw.js" + (l && l !== "en" ? `?lang=${l}` : "")); };
+  const sw = () => setTimeout(() => { save("./sw.js"); save("./sos/sw.js"); phone(); document.addEventListener("haq:lang", phone); }, 4000);
   document.readyState === "complete" ? sw() : addEventListener("load", sw, { once: true }); // Hindi/Bengali can finish loading first
 }
 

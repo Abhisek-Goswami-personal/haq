@@ -29,7 +29,7 @@ import { tipsFor as regionTips, kindLabel, TIPS_VERSION } from "./lib/tips.js";
 import { WATCH, analyse, finalScore, tips as tipsFor, SENSORS as TEXT_SENSORS, TRACKERS } from "./lib/textscan.js";
 import { pdfText } from "./lib/pdftext.js";
 import { ocrImage, ocrClose, OCR_NOTE } from "./lib/ocr.js";
-import { startLanguage } from "./lib/tr.js";
+import { startLanguage, swAddress } from "./lib/tr.js";
 startLanguage(); // English loads nothing; other languages swap the text as the page draws it
 import { AS_REPORTED } from "./lib/match.js";
 import { FREQS, EVENTS, HABITS_NOTE, OTHER_SITES, matchApp, habitsReport, habitsText, levelOf, appSets } from "./lib/habits.js";
@@ -1086,7 +1086,7 @@ function renderFaq() {
 // ---------- start ----------
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register(swAddress).catch(() => {});
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !reloaded && !state.report && !state.rep && !state.busy && !state.log.length && Date.now() - bootAt < 4000) { reloaded = true; location.reload(); } });
 }
 buildScan(); renderTips(); renderWords(); renderFaq(); renderFeedback(); renderReset(); $("tabs").hidden = !state.country; $("gate").classList.toggle("set", !!state.country); gateSections(); $("lawfield").hidden = state.country !== "GLOBAL"; $("lawpick").value = state.law || "dpdp"; setTab("quick");

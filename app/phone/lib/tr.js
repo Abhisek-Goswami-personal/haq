@@ -4,6 +4,7 @@
 // Letters, the proof bundle and anything you type are never touched: they are built from data, not from the page.
 const CODES = ["hi", "bn", "mr", "ta", "te", "kn", "ml", "ur", "es", "fr", "de"];
 let lang = "en"; try { lang = localStorage.getItem("haq.lang") || "en"; } catch { /* stays English */ }
+export const swAddress = CODES.includes(lang) ? `sw.js?lang=${lang}` : "sw.js"; // the offline copy keeps these words; common.js asks for the same address
 const SKIP = "script,style,pre,code,textarea,[contenteditable],.notranslate,[translate=no]", ATTRS = ["placeholder", "aria-label", "title", "alt"];
 const norm = (s) => s.replace(/\s+/g, " ").trim();
 export async function startLanguage(root = document) {

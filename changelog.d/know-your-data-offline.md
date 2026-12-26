@@ -1,0 +1,1 @@
+- Know your data: with no signal it now opens in your own language, with the red emergency bar in place, after one visit to any Haq page. Before, it opened in English and the bar lost its look until the second visit.
