@@ -19,6 +19,10 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, colorScheme: "dark" });
 await ctx.addInitScript(() => { try { localStorage.setItem("haq-theme", "dark"); localStorage.setItem("haq.seen", "1"); sessionStorage.setItem("haq-opened", "1"); } catch {} });
 const page = await ctx.newPage();
+// The status labels (You may be eligible, Partly covered, Missing) keep their own brand colours in the dark, all above 4:1. A rule for the pink labels once painted over them.
+await page.goto(`http://127.0.0.1:${server.address().port}/benefits.html`); await page.waitForTimeout(800);
+for (const [kind, k] of await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }, lum = (c) => 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]), nums = (c) => c.match(/[\d.]+/g).map(Number);
+  return ["covered", "partly", "missing", "not-found", "soft"].map((kind) => { const e = document.createElement("span"), card = document.querySelector(".card"); e.className = `pill ${kind}`; e.textContent = "x"; e.style.transition = "none"; card.append(e); const under = nums(getComputedStyle(card).backgroundColor), own = nums(getComputedStyle(e).backgroundColor), a = own[3] ?? 1, bg = under.slice(0, 3).map((v, i) => v * (1 - a) + own[i] * a), [x, y] = [lum(nums(getComputedStyle(e).color)), lum(bg)].sort((m, n) => n - m); e.remove(); return [kind, (x + 0.05) / (y + 0.05)]; }); })) assert.ok(k >= 4, `dark mode: the label "${kind}" has a contrast of ${k.toFixed(2)}, it needs 4`);
 await page.goto(`http://127.0.0.1:${server.address().port}/#/f/scam`);
 await page.waitForTimeout(1200);
 const r = await page.evaluate(() => {
