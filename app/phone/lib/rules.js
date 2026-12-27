@@ -47,7 +47,7 @@ export function evaluate(a = {}) {
   card("IN-RBI-DL-17-directory", "Regulated lenders report each lending app to RBI, which publishes a list. RBI says it does not verify the list.", SOURCES.pib,
     a.directory === "listed" ? "You said you found the exact app name under the lender in RBI's list." : a.directory === "notfound" ? "You said the exact app name was not found in RBI's list, on the date you checked." : "You have not checked yet.",
     a.directory === "listed" ? "matches" : "cannot tell",
-    "Search the lender and the exact app name on the RBI website (Citizen's Corner, digital lending apps). The list may lag, and a fake app can copy a lender's name.");
+    "Search the lender and the exact app name on the RBI website (Citizen's Corner, “DLA's deployed by Regulated Entities”). The list may lag, and a fake app can copy a lender's name.");
   if (a.directory === "notfound") flags.push("The exact app name was not found in RBI's list.");
   if (a.lender === "no") flags.push("No lender is named.");
   if (a.source === "link") flags.push("It was installed from a link, not a store.");

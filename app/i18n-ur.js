@@ -1954,7 +1954,7 @@ export default {
   "You can also report by phone.": "آپ فون سے بھی رپورٹ کر سکتے ہیں۔",
   "After you have reported the fraud: if a bank has frozen the money, apply here to get it back. Choose Citizen Login.": "دھوکہ دہی کی شکایت کرنے کے بعد: اگر کسی بینک نے رقم منجمد کی ہے تو اسے واپس پانے کے لیے یہاں درخواست دیں۔ Citizen Login چنیں۔",
   "RBI list of digital lending apps": "RBI کی ڈیجیٹل لون ایپس کی فہرست",
-  "Is the loan app real? On RBI's site open Citizen's Corner, then the list of digital lending apps, and search the exact app name. If it is not there, be careful. Lenders send this list; RBI says it does not check it.": "کیا لون ایپ اصلی ہے؟ RBI کی سائٹ پر Citizen's Corner کھولیں، پھر ڈیجیٹل لینڈنگ ایپس کی فہرست، اور ایپ کا پورا نام تلاش کریں۔ نام نہ ملے تو محتاط رہیں۔ یہ فہرست قرض دینے والے بھیجتے ہیں؛ RBI کہتا ہے کہ وہ اس کی جانچ نہیں کرتا۔",
+  "Is the loan app real? On RBI's site open Citizen's Corner, then “DLA's deployed by Regulated Entities”, and search the exact app name. If it is not there, be careful. Lenders send this list; RBI says it does not check it.": "کیا لون ایپ اصلی ہے؟ RBI کی سائٹ پر Citizen's Corner کھولیں، پھر “DLA's deployed by Regulated Entities”، اور ایپ کا پورا نام تلاش کریں۔ نام نہ ملے تو محتاط رہیں۔ یہ فہرست قرض دینے والے بھیجتے ہیں؛ RBI کہتا ہے کہ وہ اس کی جانچ نہیں کرتا۔",
   "For suspected fraud calls, SMS or WhatsApp messages from the last 30 days, even if you lost nothing.": "پچھلے 30 دن میں آئی مشکوک دھوکے والی کالز، SMS یا WhatsApp پیغامات کے لیے، چاہے آپ کا کچھ نہ گیا ہو۔",
   "For crimes that happened online.": "ان جرائم کے لیے جو آن لائن ہوئے۔",
   "If someone used your personal details, get a recovery plan here.": "اگر کسی نے آپ کی ذاتی تفصیلات استعمال کیں تو یہاں بحالی کا منصوبہ حاصل کریں۔",

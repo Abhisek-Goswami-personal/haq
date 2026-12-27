@@ -1954,7 +1954,7 @@ export default {
   "You can also report by phone.": "तुम्ही फोनवरूनही तक्रार करू शकता.",
   "After you have reported the fraud: if a bank has frozen the money, apply here to get it back. Choose Citizen Login.": "फसवणुकीची तक्रार केल्यानंतर: एखाद्या बँकेने पैसे गोठवले असतील, तर ते परत मिळवण्यासाठी इथे अर्ज करा. Citizen Login निवडा.",
   "RBI list of digital lending apps": "RBI ची डिजिटल कर्ज ॲप यादी",
-  "Is the loan app real? On RBI's site open Citizen's Corner, then the list of digital lending apps, and search the exact app name. If it is not there, be careful. Lenders send this list; RBI says it does not check it.": "कर्ज ॲप खरे आहे का? RBI च्या साइटवर Citizen's Corner उघडा, मग डिजिटल लेंडिंग ॲपची यादी, आणि ॲपचे पूर्ण नाव शोधा. नाव नसेल तर सावध राहा. ही यादी कर्ज देणाऱ्या संस्था पाठवतात; RBI म्हणते की ती तपासत नाही.",
+  "Is the loan app real? On RBI's site open Citizen's Corner, then “DLA's deployed by Regulated Entities”, and search the exact app name. If it is not there, be careful. Lenders send this list; RBI says it does not check it.": "कर्ज ॲप खरे आहे का? RBI च्या साइटवर Citizen's Corner उघडा, मग “DLA's deployed by Regulated Entities”, आणि ॲपचे पूर्ण नाव शोधा. नाव नसेल तर सावध राहा. ही यादी कर्ज देणाऱ्या संस्था पाठवतात; RBI म्हणते की ती तपासत नाही.",
   "For suspected fraud calls, SMS or WhatsApp messages from the last 30 days, even if you lost nothing.": "गेल्या 30 दिवसांतील संशयित फसवणुकीचे कॉल, SMS किंवा WhatsApp मेसेज यांसाठी, तुमचे काहीही गेले नसले तरी.",
   "For crimes that happened online.": "ऑनलाइन घडलेल्या गुन्ह्यांसाठी.",
   "If someone used your personal details, get a recovery plan here.": "कोणी तुमचे वैयक्तिक तपशील वापरले असल्यास, इथे पुनर्प्राप्ती योजना मिळवा.",

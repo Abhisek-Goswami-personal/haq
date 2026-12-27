@@ -1022,7 +1022,7 @@ export function search(q) {
   const industry = a.id === "business" ? pick(index.industries || [], industriesOf(q)) : [], scheme = a.id === "schemes" ? pick(index.filter((e) => e.g === "schemes"), schemesOf(q)) : [];
   const first = [...new Set([...use.flatMap((id) => (id === "business" ? [...industry, feature(id)] : id === "rights" ? disputes(q) : [feature(id)])), ...scheme].filter(Boolean))];
   // Names found only through a shared word ("card" finds the e-Shram card) stay only when they belong to what the person means.
-  const fits = (e) => (e.g === "schemes" ? a.id === "schemes" || (inIndia() && use.includes("schemes")) : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) && (a.id !== "danger" || inIndia()) : e.g !== "do" || !e.for || use.includes(e.for));
+  const fits = (e) => (e.g === "schemes" ? a.id === "schemes" || (inIndia() && use.includes("schemes")) : e.g === "biz" ? use.includes("business") || use.includes("breach") : e.g === "laws" ? !["schemes", "business"].includes(a.id) && (a.id !== "danger" || inIndia()) : e.g !== "do" || (e.for ? use.includes(e.for) : a.id !== "rights" || inIndia())); // a refund dispute in Spain never offers an Indian FIR
   const rest = hits.filter((e) => !first.includes(e) && fits(e));
   return Object.assign([...first, ...rest], { lead: first[0]?.g, ask: use[0] === "danger" && a.id !== "harass" }); // "Are you in danger now?" stands above the results // an everyday dispute leads with a helpline, so that group comes first
 }

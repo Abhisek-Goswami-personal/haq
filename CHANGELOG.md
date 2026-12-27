@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Better
+- Search: a child who was not brought home, while the person in charge cannot be reached, opens Intelligent SOS from the first second, in all 12 languages and Hinglish.
+- Search: ragging in college opens Report, and a ransom demand for stolen customer data opens the reporting clock.
+- Search: a refund dispute outside India is no longer offered an Indian FIR.
+- Loan apps: Scam and Know your data name the RBI list the way RBI's own site does.
+
 ## 1.4.0: Intelligent Search (2026-12-24)
 
 ### New
