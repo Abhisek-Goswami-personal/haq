@@ -382,3 +382,76 @@ danger.missing|hinglish|beti gayab hai; beta gayab hai; bachcha nahi mil raha
 danger.missing|fr|fille disparue; enfant disparu; mon fils a disparu; je ne trouve plus ma fille; on a perdu notre fille
 danger.missing|es|hija desaparecida; mi hijo desapareció; no encuentro a mi hija
 danger.missing|de|Tochter vermisst; mein Sohn ist verschwunden; finde meine Tochter nicht
+# 27 Dec 2026: nobody can be reached, ragging, and a ransom for stolen logins. Known in one or two languages, missing in the rest.
+danger.missing|en|not reachable; phone switched off since morning; did not reach home; has not come back; caretaker not answering
+danger.missing|hinglish|phone switched off hai ghar nahi pahuncha; number nahi lag raha; abhi tak nahi lauta; ghar nahi aayi
+danger.missing|hi|घर नहीं पहुंची; अब तक नहीं लौटा; नंबर नहीं लग रहा; फ़ोन स्विच ऑफ़ है घर नहीं आई
+danger.missing|bn|বাড়ি ফেরেনি; এখনও পৌঁছায়নি; ফোন সুইচ অফ বাড়ি আসেনি; নম্বর লাগছে না
+danger.missing|mr|घरी पोहोचली नाही; अजून परतला नाही; नंबर लागत नाही; फोन स्विच ऑफ घरी आला नाही
+danger.missing|ta|வீட்டுக்கு வரவில்லை; இன்னும் திரும்பவில்லை; தொடர்பு கொள்ள முடியவில்லை; போன் சுவிட்ச் ஆஃப் வீடு திரும்பவில்லை
+danger.missing|te|ఇంటికి రాలేదు; ఇంకా తిరిగి రాలేదు; ఫోన్ కలవడం లేదు; ఫోన్ స్విచ్ ఆఫ్ ఇంటికి చేరలేదు
+danger.missing|kn|ಮನೆಗೆ ಬಂದಿಲ್ಲ; ಇನ್ನೂ ವಾಪಸ್ ಬಂದಿಲ್ಲ; ಫೋನ್ ಸಿಗುತ್ತಿಲ್ಲ; ಫೋನ್ ಸ್ವಿಚ್ ಆಫ್ ಮನೆಗೆ ತಲುಪಿಲ್ಲ; ಮಗಳು ಮನೆಗೆ ಬಂದಿಲ್ಲ; ಮಗ ಮನೆಗೆ ಬಂದಿಲ್ಲ
+danger.missing|ml|വീട്ടിൽ എത്തിയില്ല; ഇതുവരെ തിരിച്ചു വന്നില്ല; വിളിച്ചിട്ട് കിട്ടുന്നില്ല; ഫോൺ സ്വിച്ച് ഓഫ് വീട്ടിൽ വന്നില്ല
+danger.missing|ur|گھر نہیں پہنچی; ابھی تک نہیں لوٹا; نمبر نہیں لگ رہا; فون سوئچ آف گھر نہیں آئی
+danger.missing|es|no ha llegado a casa; todavía no ha vuelto; nadie lo localiza; ilocalizable
+danger.missing|fr|pas rentré à la maison; toujours pas revenue; injoignable; personne n'arrive à la joindre
+danger.missing|de|nicht heimgekommen; noch nicht zurück; nicht erreichbar; niemand erreicht sie
+harass.school|en|college ragging; hazing; made to strip; forced to take off clothes; bullied by older students
+harass.school|hinglish|ragging; kapde utarwaye; senior tang karte hain; hostel mein ragging
+harass.school|hi|रैगिंग; कपड़े उतरवाए; सीनियर तंग करते हैं; हॉस्टल में रैगिंग
+harass.school|bn|র‍্যাগিং; র‌্যাগিং; জামাকাপড় খুলিয়েছে; সিনিয়ররা জ্বালায়; হোস্টেলে র‍্যাগিং
+harass.school|mr|रॅगिंग; कपडे काढायला लावले; सिनियर छळतात; हॉस्टेलमध्ये रॅगिंग
+harass.school|ta|ராகிங்; ரேகிங்; பகடிவதை; ஆடையை களையச் சொன்னார்கள்; உடைகளை அகற்ற கட்டாயம்; சீனியர்கள் தொல்லை; கல்லூரியில் பகடிவதை
+harass.school|te|ర్యాగింగ్; బట్టలు విప్పించారు; సీనియర్లు వేధిస్తున్నారు; హాస్టల్‌లో ర్యాగింగ్
+harass.school|kn|ರ‍್ಯಾಗಿಂಗ್; ರ್ಯಾಗಿಂಗ್; ಬಟ್ಟೆ ಬಿಚ್ಚಿಸಿದರು; ಸೀನಿಯರ್‌ಗಳ ಕಾಟ; ಹಾಸ್ಟೆಲ್‌ನಲ್ಲಿ ರ‍್ಯಾಗಿಂಗ್
+harass.school|ml|റാഗിങ്; റാഗിംഗ്; തുണി അഴിപ്പിച്ചു; സീനിയർമാരുടെ ശല്യം; ഹോസ്റ്റലിൽ റാഗിങ്
+harass.school|ur|ریگنگ; کپڑے اتروائے; سینئر تنگ کرتے ہیں; ہاسٹل میں ریگنگ
+harass.school|es|novatada; novatadas humillantes; me hicieron desvestirme; acoso en la residencia
+harass.school|fr|bizutage; bizutés à l'école; on nous a fait nous dévêtir; brimades des anciens
+harass.school|de|Schikane unter Studenten; demütigendes Aufnahmeritual; musste mich entkleiden; Mobbing im Wohnheim
+breach.attack|en|ransom for stolen data; customer logins stolen; stolen passwords of users; pay or we publish; hackers demand crypto
+breach.attack|hinglish|data ke badle firauti; customer ke login chori; password chori; hacker crypto maang raha
+breach.attack|hi|डेटा के बदले फिरौती; ग्राहकों के लॉगिन चोरी; पासवर्ड चोरी; हैकर क्रिप्टो मांग रहा; हैकर बिटकॉइन
+breach.attack|bn|তথ্যের বদলে মুক্তিপণ; গ্রাহকদের লগইন চুরি; পাসওয়ার্ড চুরি; হ্যাকার ক্রিপ্টো চায়; হ্যাকার বিটকয়েন
+breach.attack|mr|डेटासाठी खंडणी; ग्राहकांचे लॉगिन चोरी; पासवर्ड चोरी; हॅकर क्रिप्टो मागतो; हॅकर बिटकॉइन
+breach.attack|ta|தரவுக்கு பணயத்தொகை; வாடிக்கையாளர் லாகின் திருட்டு; கடவுச்சொல் திருட்டு; ஹேக்கர் கிரிப்டோ; ஹேக்கர் பிட்காயின்
+breach.attack|te|డేటాకు బదులు డబ్బు డిమాండ్; కస్టమర్ల లాగిన్ దొంగతనం; పాస్‌వర్డ్ దొంగతనం; హ్యాకర్ క్రిప్టో; హ్యాకర్ బిట్‌కాయిన్
+breach.attack|kn|ಡೇಟಾಗೆ ಒತ್ತೆಹಣ; ಗ್ರಾಹಕರ ಲಾಗಿನ್ ಕಳ್ಳತನ; ಪಾಸ್‌ವರ್ಡ್ ಕಳ್ಳತನ; ಹ್ಯಾಕರ್ ಕ್ರಿಪ್ಟೋ; ಹ್ಯಾಕರ್ ಬಿಟ್‌ಕಾಯಿನ್
+breach.attack|ml|ഡാറ്റയ്ക്ക് മോചനദ്രവ്യം; ഉപഭോക്തൃ ലോഗിൻ മോഷണം; പാസ്‌വേഡ് മോഷണം; ഹാക്കർ ക്രിപ്റ്റോ; ഹാക്കർ ബിറ്റ്കോയിൻ
+breach.attack|ur|ڈیٹا کے بدلے تاوان; گاہکوں کے لاگ ان چوری; پاس ورڈ چوری; ہیکر کرپٹو; ہیکر بٹ کوائن
+breach.attack|es|rescate por los datos; claves de clientes robadas; contraseñas robadas; piratas informáticos piden criptomonedas; hackers bitcoin
+breach.attack|fr|rançon pour les données; identifiants clients volés; mots de passe volés; pirates informatiques exigent des cryptos; hackers bitcoin
+breach.attack|de|Lösegeld für Daten; Zugangsdaten von Kunden gestohlen; Passwörter gestohlen; Hacker fordern Krypto; Hacker Bitcoin
+rights.consumer|es|reembolso denegado; anulé y no reembolsan; curso anulado
+rights.consumer|fr|remboursement refusé; résiliation remboursement; formation annulée
+rights.consumer|de|Erstattung verweigert; Rückerstattung; gekündigt keine Erstattung; Kurs storniert
+breach.leak|hinglish|bachcho ka data bech diya; students ka record leak; school ka data leak; user ka data dark web par
+breach.leak|hi|बच्चों का डेटा बेच दिया; छात्रों का रिकॉर्ड लीक; स्कूल का डेटा लीक
+breach.leak|ur|بچوں کا ڈیٹا بیچ دیا; طلبہ کا ریکارڈ لیک; اسکول کا ڈیٹا لیک
+breach.attack|hinglish|customer ka password hacker ke paas; company hack ho gayi paise maang rahe; data waapas dene ke bitcoin; hackers ki dhamki client data
+breach.attack|hi|ग्राहक का पासवर्ड हैकर के पास; कंपनी हैक हो गई पैसे मांग रहे; डेटा लौटाने के बिटकॉइन; हैकरों की धमकी क्लाइंट डेटा
+breach.attack|mr|ग्राहकाचा पासवर्ड हॅकरकडे; कंपनी हॅक झाली पैसे मागतात; डेटा परत देण्यासाठी बिटकॉइन; हॅकर्सची धमकी क्लायंट डेटा
+breach.attack|ur|گاہک کا پاس ورڈ ہیکر کے پاس; کمپنی ہیک ہو گئی پیسے مانگ رہے; ڈیٹا لوٹانے کے بٹ کوائن; ہیکروں کی دھمکی کلائنٹ ڈیٹا
+breach.attack|fr|pirates informatiques; ils ont nos fichiers clients; chantage aux données de l'entreprise
+money.invest|ta|பங்கு குழுவில் முதலீடு பணம் எடுக்க முடியவில்லை; பங்குச் சந்தை மோசடி; டிரேடிங் ஆப் பணம் தரவில்லை
+money.invest|ml|ഓഹരി ഗ്രൂപ്പിൽ പണം ഇട്ടു; ഓഹരി തട്ടിപ്പ്; ട്രേഡിങ് ആപ്പിൽ നിന്ന് പിൻവലിക്കാൻ പറ്റുന്നില്ല
+money.invest|kn|ಷೇರು ಗುಂಪಿನಲ್ಲಿ ಹಣ ಹಾಕಿದೆ; ಷೇರು ವಂಚನೆ; ಟ್ರೇಡಿಂಗ್ ಆ್ಯಪ್‌ನಿಂದ ಹಣ ತೆಗೆಯಲು ಬಿಡುತ್ತಿಲ್ಲ
+money.invest|es|grupo de inversión no deja retirar; estafa de bolsa; plataforma de trading bloqueada
+money.invest|fr|groupe d'investissement retrait bloqué; arnaque à la bourse; plateforme de trading bloquée
+scam.account|es|cuenta bancaria a mi nombre sin saberlo; usaron mi DNI en un banco; suplantaron mi identidad en un banco
+scam.account|fr|compte bancaire ouvert à mon insu; ma pièce d'identité utilisée dans une banque
+scam.account|de|Bankkonto auf meinen Namen; mein Ausweis bei einer Bank missbraucht
+schemes.housing|de|staatliche Unterstützung; Wohngeld; Zuschuss für den Hausbau; staatliche Hilfe zum Wohnen; Förderung für arme Familien
+schemes.housing|fr|aide au logement; allocation logement; subvention pour construire
+schemes.housing|es|ayuda a la vivienda; subvención de vivienda; vivienda social
+rights.consumer|es|curso por internet no reembolsado; cancelé la matrícula; academia no me devuelve el pago; empresa no hace el reembolso
+rights.consumer|fr|cours en ligne non remboursé; organisme refuse le remboursement; annulation sans remboursement; école privée frais
+rights.consumer|de|Onlineschulung; Anbieter zahlt nicht zurück; Kursgebühr zurück; Widerruf; Vertrag gekündigt Geld zurück; Anbieter verweigert Erstattung
+rights.consumer|hi|फ़ीस वापस नहीं; कोर्स छोड़ा रिफंड नहीं; संस्थान पैसे नहीं लौटाता
+rights.consumer|kn|ಶುಲ್ಕ ವಾಪಸ್ ಇಲ್ಲ; ಕೋರ್ಸ್ ಬಿಟ್ಟೆ ರೀಫಂಡ್ ಇಲ್ಲ; ಸಂಸ್ಥೆ ಹಣ ಮರಳಿಸುತ್ತಿಲ್ಲ
+rights.consumer|te|ఫీజు వాపసు లేదు; కోర్సు మానేశాను రీఫండ్ లేదు; సంస్థ డబ్బు తిరిగి ఇవ్వదు
+rights.consumer|ml|ഫീസ് തിരികെ ഇല്ല; കോഴ്സ് നിർത്തി റീഫണ്ട് ഇല്ല; സ്ഥാപനം പണം മടക്കുന്നില്ല
+rights.consumer|ur|فیس واپس نہیں; کورس چھوڑا رقم واپس نہیں; ادارہ پیسے نہیں لوٹاتا
+danger.lost|mr|डोंगरात हरवलो; जंगलात रस्ता सापडत नाही; ट्रेकला गेलो आणि हरवलो; अंधारात एकटा अडकलो
+danger.lost|hi|पहाड़ में भटक गए; जंगल में रास्ता नहीं मिल रहा; ट्रेक पर खो गए
+schemes.housing|de|staatliche Hilfe beim Hausbau
