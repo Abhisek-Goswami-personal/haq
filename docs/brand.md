@@ -15,6 +15,7 @@ The look of Haq in one place: the logo, colours, type, shapes and motion. The fu
 A white shield on a pink rounded square. Inside the shield, an **H** whose crossbar turns into a tick: Haq stands for your rights, and checks them.
 
 - File: `app/logo.svg` (also used as the app icon, `app/icon.svg`).
+- PNG copies for phones and app stores, drawn from the same file: `app/icons/`. `haq-maskable-512.png` and `haq-apple-180.png` have square corners, because the phone cuts the shape itself.
 - It is drawn with shapes only, so it looks the same on every phone and needs no font.
 - Keep clear space around it of at least a quarter of its width.
 - Smallest size: 24 px on screen.

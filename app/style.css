@@ -1761,7 +1761,7 @@ details.rule[open] summary::before{content:"";transform:rotate(90deg)}
   .stepper button,.stepper .dot{position:relative}
   .stepper button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
   /* phone numbers inside sentences: a bigger hit area, same look */
-  p a[href^="tel:"],li a[href^="tel:"],.emergency a[href^="tel:"],span a[href^="tel:"],aside a[href^="tel:"],.faq-more a,.soon-note a{display:inline-block;padding:14px 4px;margin:-14px -4px}
+  p a[href^="tel:"],li a[href^="tel:"],.emergency:not(.em-bar) a[href^="tel:"],span a[href^="tel:"],aside a[href^="tel:"],.faq-more a,.soon-note a{display:inline-block;padding:14px 4px;margin:-14px -4px}
 }
 /* Welcome: never slides under the red SOS bar. The card is centred when it fits and starts
    below the bar (and scrolls) when the phone is short, so the logo is never cut. */
@@ -2137,11 +2137,12 @@ h2[tabindex="-1"]:focus-visible{outline-offset:6px}
 h2[id^="p"]{scroll-margin-top:84px}
 #r-title,#step1,#clock,#map,#reg{scroll-margin-top:calc(var(--sticky-h,100px) + 12px)}
 main[data-view="breach"]:not(.reg-open) #reg{display:none}
-.ex-wrap{display:flex;align-items:flex-start;gap:8px;margin-top:10px}
-.ex-fold{flex:1;min-width:0;border:1px solid color-mix(in srgb,var(--pink) 22%,var(--line));border-radius:16px;background:var(--card)}
-.ex-fold>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.ex-wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px} /* Start over goes below only when the longest word would not fit beside it */
+.ex-fold{flex:1;min-width:min-content;max-width:100%;border:1px solid color-mix(in srgb,var(--pink) 22%,var(--line));border-radius:16px;background:var(--card)}
+.ex-fold>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+@media(max-width:380px){.ex-fold>summary{padding-inline:10px}}
 .ex-fold>summary::-webkit-details-marker{display:none}
-.ex-fold>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid var(--pinkink);border-bottom:2px solid var(--pinkink);transform:rotate(45deg)}
+.ex-fold>summary::after{content:"";flex:none;margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid var(--pinkink);border-bottom:2px solid var(--pinkink);transform:rotate(45deg)}
 .ex-fold[open]>summary::after{transform:rotate(-135deg)}
 .ex-fold .example-bar{margin:0;padding:6px 10px 12px;border:0!important;box-shadow:none!important}
 .ex-fold .eb-ico,.ex-fold .eb-label{display:none}

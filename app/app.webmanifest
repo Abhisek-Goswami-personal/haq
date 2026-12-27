@@ -1,18 +1,32 @@
 {
+  "id": "/",
   "name": "Haq: your right, your data",
   "short_name": "Haq",
   "description": "Report abuse, harassment or a scam, see the laws that may apply and where to go, find government schemes, and check a privacy notice. Legal information, not legal advice. Runs on your device.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f5f7",
   "theme_color": "#e3165b",
+  "categories": ["utilities", "government", "education"],
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/haq-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/haq-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/haq-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Intelligent SOS", "short_name": "SOS", "url": "./sos/sos.html", "icons": [{ "src": "icons/haq-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Report a scam", "short_name": "Scam", "url": "./scam", "icons": [{ "src": "icons/haq-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Report abuse or harassment", "short_name": "Report", "url": "./report", "icons": [{ "src": "icons/haq-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Find government schemes", "short_name": "Schemes", "url": "./benefits", "icons": [{ "src": "icons/haq-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "icons/shots/home-phone.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Home: search and the tools" },
+    { "src": "icons/shots/scam-phone.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Report a scam" },
+    { "src": "icons/shots/schemes-phone.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Find government schemes" },
+    { "src": "icons/shots/home-computer.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Haq on a computer" }
   ]
 }
