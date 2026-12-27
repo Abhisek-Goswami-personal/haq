@@ -7,6 +7,9 @@
 - Search: ragging in college opens Report, and a ransom demand for stolen customer data opens the reporting clock.
 - Search: a refund dispute outside India is no longer offered an Indian FIR.
 - Loan apps: Scam and Know your data name the RBI list the way RBI's own site does.
+- Installing Haq: the app manifest now has PNG icons (192, 512, and one that Android can crop), screenshots, categories, and shortcuts to SOS, Scam, Report and Schemes, as app stores ask. On an iPhone the Home Screen shows the Haq logo instead of a small picture of the page.
+- Emergency bar: on touch phones in India, the Cyber fraud button is in line with the other two again.
+- Samples: on small phones the arrow no longer touches the words, in every language.
 
 ## 1.4.0: Intelligent Search (2026-12-24)
 
