@@ -8,6 +8,8 @@
 ### Better
 - Search: a child who was not brought home, while the person in charge cannot be reached, opens Intelligent SOS from the first second, in all 12 languages and Hinglish.
 - Search: ragging in college opens Report, and a ransom demand for stolen customer data opens the reporting clock.
+- Search: a young girl who left with someone from Instagram opens Intelligent SOS from the first second, in all 12 languages and Hinglish.
+- Search: a school or institute that keeps original certificates no longer leads to an emergency question. A SIM taken out on someone's papers, staff records sent to everyone, and an advance paid to a seller who then blocks you find the right help more often.
 - Search: a refund dispute outside India is no longer offered an Indian FIR.
 - Loan apps: Scam and Know your data name the RBI list the way RBI's own site does.
 - Installing Haq: the app manifest now has PNG icons (192, 512, and one that Android can crop), screenshots, categories, and shortcuts to SOS, Scam, Report and Schemes, as app stores ask. On an iPhone the Home Screen shows the Haq logo instead of a small picture of the page.
