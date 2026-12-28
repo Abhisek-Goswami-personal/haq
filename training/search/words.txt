@@ -91,19 +91,19 @@ business|es|cumplimiento normativo; qué ley se aplica; mi empresa; mi startup; 
 business|fr|conformité; quelle loi s'applique; mon entreprise; ma startup; mon appli; mon site web; politique de confidentialité; mentions légales; consentement; cookies; rgpd; délégué à la protection des données; iso 27001; audit; certification; le client exige; données d'enfants; conserver les données clients; règles; amende entreprise; exporter en europe; caméras dans mon magasin; licence; obligations
 business|de|Compliance; welches Gesetz gilt; meine Firma; mein Startup; meine App; meine Website; Datenschutzerklärung; Impressum; Einwilligung; Cookies; DSGVO; Datenschutzbeauftragter; ISO 27001; Audit; Zertifikat; Kunde verlangt; Daten von Kindern; Kundendaten speichern; Vorschriften; Bußgeld Firma; Export nach Europa; Kameras in meinem Laden; Lizenz; Pflichten
 # A call for help says nothing about which help, so it belongs to every urgent intent.
-danger|en|help; please help me
-danger|hinglish|madad; madad karo; help karo
-danger|hi|मदद; मदद करो; कृपया मदद
-danger|bn|সাহায্য; সাহায্য করুন
-danger|mr|मदत; मदत करा
-danger|ta|உதவி; உதவுங்கள்
+danger|en|help; please help me; lost my way; we are lost
+danger|hinglish|madad; madad karo; help karo; rasta bhatak gaye; raasta kho gaya
+danger|hi|मदद; मदद करो; कृपया मदद; रास्ता भटक गए; रास्ता भूल गए
+danger|bn|সাহায্য; সাহায্য করুন; পথ হারিয়েছি; রাস্তা হারিয়ে ফেলেছি
+danger|mr|मदत; मदत करा; वाट चुकलो; रस्ता चुकलो
+danger|ta|உதவி; உதவுங்கள்; வழி தவறிவிட்டோம்; வழி தெரியவில்லை
 danger|te|సహాయం; సాయం చేయండి; దారి తప్పాను; దారి తప్పిపోయాం
-danger|kn|ಸಹಾಯ; ಸಹಾಯ ಮಾಡಿ
+danger|kn|ಸಹಾಯ; ಸಹಾಯ ಮಾಡಿ; ದಾರಿ ತಪ್ಪಿದೆವು; ದಾರಿ ಗೊತ್ತಾಗುತ್ತಿಲ್ಲ
 danger|ml|സഹായം; സഹായിക്കൂ; വഴിതെറ്റി; വഴി തെറ്റിപ്പോയി
 danger|ur|مدد; مدد کریں; راستہ بھٹک گیا; راستہ بھٹک گئے; ٹریکنگ میں کھو گئے
-danger|es|ayuda; ayúdenme; por favor ayuda
-danger|fr|aide; aidez-moi; ma fille a disparu; mon fils a disparu; disparue; disparition
-danger|de|Hilfe; bitte helfen Sie mir
+danger|es|ayuda; ayúdenme; por favor ayuda; nos hemos perdido; me he perdido
+danger|fr|aide; aidez-moi; ma fille a disparu; mon fils a disparu; disparue; disparition; nous sommes perdus; je suis perdu
+danger|de|Hilfe; bitte helfen Sie mir; wir haben uns verlaufen; ich habe mich verirrt
 harass|en|help; please help me
 harass|hinglish|madad; madad karo; help karo
 harass|hi|मदद; मदद करो; कृपया मदद

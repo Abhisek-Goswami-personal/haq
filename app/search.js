@@ -116,7 +116,7 @@ const DICT = {
     "Search: what happened, an app, a law, a scheme…": "खोजें: क्या हुआ, कोई ऐप, क़ानून, योजना…",
     "Close": "बंद करें", "Try": "आज़माएँ", "Searches stay on this device.": "खोज इसी डिवाइस पर रहती है।",
     "Nothing found. Try another word, or pick one below.": "कुछ नहीं मिला। कोई और शब्द आज़माएँ, या नीचे से एक चुनें।",
-    "results": "नतीजे", "Opens the Haq website": "Haq की वेबसाइट खुलती है",
+    "Opens the Haq website": "Haq की वेबसाइट खुलती है",
     "Do this now": "अभी यह करें", "Helplines": "हेल्पलाइन", "Sample cases": "नमूना मामले", "Apps and websites": "ऐप और वेबसाइट",
     "Laws in Haq": "हक़ में दिए गए क़ानून", "Government schemes": "सरकारी योजनाएँ", "For businesses": "व्यवसायों के लिए", "Guides": "गाइड",
     "SOS: call 112 and share where you are": "SOS: 112 पर कॉल करें और अपनी जगह बताएँ", "If you are in danger right now": "अगर आप अभी ख़तरे में हैं",
@@ -171,7 +171,7 @@ const DICT = {
     "Search: what happened, an app, a law, a scheme…": "খুঁজুন: কী হয়েছে, কোনও অ্যাপ, আইন, প্রকল্প…",
     "Close": "বন্ধ করুন", "Try": "চেষ্টা করুন", "Searches stay on this device.": "খোঁজা এই ডিভাইসেই থাকে।",
     "Nothing found. Try another word, or pick one below.": "কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন, অথবা নিচের একটি বেছে নিন।",
-    "results": "ফলাফল", "Opens the Haq website": "Haq-এর ওয়েবসাইট খোলে",
+    "Opens the Haq website": "Haq-এর ওয়েবসাইট খোলে",
     "Do this now": "এখনই এটা করুন", "Helplines": "হেল্পলাইন", "Sample cases": "নমুনা ঘটনা", "Apps and websites": "অ্যাপ ও ওয়েবসাইট",
     "Laws in Haq": "হক-এ থাকা আইন", "Government schemes": "সরকারি প্রকল্প", "For businesses": "ব্যবসার জন্য", "Guides": "গাইড",
     "SOS: call 112 and share where you are": "SOS: 112-এ ফোন করুন আর আপনার জায়গা জানান", "If you are in danger right now": "যদি আপনি এখনই বিপদে থাকেন",
@@ -226,7 +226,7 @@ const DICT = {
     "Search: what happened, an app, a law, a scheme…": "Busca: qué pasó, una app, una ley, un programa…",
     "Close": "Cerrar", "Try": "Prueba", "Searches stay on this device.": "Las búsquedas se quedan en este dispositivo.",
     "Nothing found. Try another word, or pick one below.": "No se encontró nada. Prueba otra palabra o elige una opción abajo.",
-    "results": "resultados", "Opens the Haq website": "Abre el sitio web de Haq",
+    "Opens the Haq website": "Abre el sitio web de Haq",
     "Do this now": "Haz esto ahora", "Helplines": "Líneas de ayuda", "Sample cases": "Casos de ejemplo", "Apps and websites": "Apps y sitios web",
     "Laws in Haq": "Leyes en Haq", "Government schemes": "Programas del Gobierno", "For businesses": "Para empresas", "Guides": "Guías",
     "SOS: call 112 and share where you are": "SOS: llama al 112 y comparte dónde estás", "If you are in danger right now": "Si estás en peligro ahora mismo",
@@ -281,7 +281,7 @@ const DICT = {
     "Search: what happened, an app, a law, a scheme…": "Cherchez : ce qui s'est passé, une app, une loi, un programme…",
     "Close": "Fermer", "Try": "Essayez", "Searches stay on this device.": "Vos recherches restent sur cet appareil.",
     "Nothing found. Try another word, or pick one below.": "Rien trouvé. Essayez un autre mot, ou choisissez ci-dessous.",
-    "results": "résultats", "Opens the Haq website": "Ouvre le site web de Haq",
+    "Opens the Haq website": "Ouvre le site web de Haq",
     "Do this now": "À faire maintenant", "Helplines": "Lignes d'assistance", "Sample cases": "Cas d'exemple", "Apps and websites": "Apps et sites web",
     "Laws in Haq": "Lois dans Haq", "Government schemes": "Programmes du gouvernement", "For businesses": "Pour les entreprises", "Guides": "Guides",
     "SOS: call 112 and share where you are": "SOS : appelez le 112 et partagez où vous êtes", "If you are in danger right now": "Si vous êtes en danger en ce moment",
@@ -336,7 +336,7 @@ const DICT = {
     "Search: what happened, an app, a law, a scheme…": "Such nach: was passiert ist, einer App, einem Gesetz, einem Programm…",
     "Close": "Schließen", "Try": "Probier", "Searches stay on this device.": "Deine Suche bleibt auf diesem Gerät.",
     "Nothing found. Try another word, or pick one below.": "Nichts gefunden. Versuche ein anderes Wort oder wähle unten etwas aus.",
-    "results": "Ergebnisse", "Opens the Haq website": "Öffnet die Haq-Website",
+    "Opens the Haq website": "Öffnet die Haq-Website",
     "Do this now": "Jetzt tun", "Helplines": "Notrufnummern", "Sample cases": "Beispielfälle", "Apps and websites": "Apps und Websites",
     "Laws in Haq": "Gesetze in Haq", "Government schemes": "Staatliche Programme", "For businesses": "Für Unternehmen", "Guides": "Anleitungen",
     "SOS: call 112 and share where you are": "SOS: Ruf 112 an und teil deinen Standort", "If you are in danger right now": "Wenn du gerade in Gefahr bist",
@@ -395,7 +395,6 @@ const DICT = {
     "Try": "वापरून पाहा",
     "Searches stay on this device.": "शोध याच डिव्हाइसवर राहतात.",
     "Nothing found. Try another word, or pick one below.": "काही सापडले नाही. दुसरा शब्द वापरून पाहा, किंवा खालीलपैकी एक निवडा.",
-    "results": "निकाल",
     "Opens the Haq website": "Haq ची वेबसाइट उघडते",
     "Do this now": "हे आत्ता करा",
     "Helplines": "हेल्पलाइन",
@@ -483,7 +482,6 @@ const DICT = {
     "Try": "آزمائیں",
     "Searches stay on this device.": "تلاشیں اسی ڈیوائس پر رہتی ہیں۔",
     "Nothing found. Try another word, or pick one below.": "کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں، یا نیچے سے ایک چنیں۔",
-    "results": "نتائج",
     "Opens the Haq website": "Haq کی ویب سائٹ کھلتی ہے",
     "Do this now": "ابھی یہ کریں",
     "Helplines": "ہیلپ لائنز",
@@ -571,7 +569,6 @@ const DICT = {
     "Try": "ప్రయత్నించండి",
     "Searches stay on this device.": "శోధనలు ఈ పరికరంలోనే ఉంటాయి.",
     "Nothing found. Try another word, or pick one below.": "ఏదీ దొరకలేదు. మరో పదంతో ప్రయత్నించండి, లేదా కింద ఒకటి ఎంచుకోండి.",
-    "results": "ఫలితాలు",
     "Opens the Haq website": "Haq వెబ్‌సైట్‌ను తెరుస్తుంది",
     "Do this now": "ఇప్పుడే ఇది చేయండి",
     "Helplines": "హెల్ప్‌లైన్‌లు",
@@ -659,7 +656,6 @@ const DICT = {
     "Try": "முயற்சியுங்கள்",
     "Searches stay on this device.": "தேடல்கள் இந்தச் சாதனத்திலேயே இருக்கும்.",
     "Nothing found. Try another word, or pick one below.": "எதுவும் கிடைக்கவில்லை. வேறு சொல்லை முயலுங்கள், அல்லது கீழே ஒன்றைத் தேர்ந்தெடுங்கள்.",
-    "results": "முடிவுகள்",
     "Opens the Haq website": "Haq இணையதளத்தைத் திறக்கும்",
     "Do this now": "இப்போதே இதைச் செய்யுங்கள்",
     "Helplines": "உதவி எண்கள்",
@@ -747,7 +743,6 @@ const DICT = {
     "Try": "പരീക്ഷിക്കുക",
     "Searches stay on this device.": "തിരയലുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.",
     "Nothing found. Try another word, or pick one below.": "ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കൂ, അല്ലെങ്കിൽ താഴെ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കൂ.",
-    "results": "ഫലങ്ങൾ",
     "Opens the Haq website": "Haq വെബ്സൈറ്റ് തുറക്കുന്നു",
     "Do this now": "ഇപ്പോൾ ഇത് ചെയ്യുക",
     "Helplines": "ഹെൽപ്‌ലൈനുകൾ",
@@ -835,7 +830,6 @@ const DICT = {
     "Try": "ಪ್ರಯತ್ನಿಸಿ",
     "Searches stay on this device.": "ಹುಡುಕಾಟಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.",
     "Nothing found. Try another word, or pick one below.": "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಕೆಳಗಿನ ಒಂದನ್ನು ಆರಿಸಿ.",
-    "results": "ಫಲಿತಾಂಶಗಳು",
     "Opens the Haq website": "Haq ವೆಬ್‌ಸೈಟ್ ತೆರೆಯುತ್ತದೆ",
     "Do this now": "ಈಗಲೇ ಇದನ್ನು ಮಾಡಿ",
     "Helplines": "ಸಹಾಯವಾಣಿಗಳು",
@@ -1097,7 +1091,7 @@ function draw() {
   const urgent = [says("danger", many ? 0.06 : 0.55) && !has("sos/sos.html") && pick("sos/sos.html", "siren", "Intelligent SOS"), many && says("breach", 0.12) && !has("compliance.html#clock") && pick("compliance.html#clock", "clock", "Data breach")].filter(Boolean).join("");
   if (!hits.length) { out.innerHTML = `<p class="srch-empty">${esc(tr("Nothing found. Try another word, or pick one below."))}</p><p class="srch-empty srch-pick">${pick("sos/sos.html", "siren", "Intelligent SOS")}</p>${toReport}` + askRow(true); live.textContent = tr("Nothing found. Try another word, or pick one below."); return; }
   out.innerHTML = (hits.ask ? `<p class="srch-empty srch-danger">${esc(tr("Are you in danger now?"))}</p>` : "") + (urgent && `<p class="srch-empty srch-pick">${urgent}</p>`) + toReport + [...GROUPS].sort(([a], [b]) => (b === hits.lead) - (a === hits.lead)).map(([g]) => group(g, hits.filter((e) => e.g === g).slice(0, g === "do" ? 6 : 5))).join("") + askRow(false);
-  live.textContent = `${hits.length} ${tr("results")}`;
+  live.textContent = `${tr("Results")}: ${hits.length}`; // "Results: 1" reads right in every language, "1 results" does not
 }
 
 let saidLink = "report.html", scamLink = "scam.html", schemeLink = "benefits.html"; // Report results (marked said) carry the typed words; "File an FIR" and others do not
