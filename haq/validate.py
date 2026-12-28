@@ -20,7 +20,7 @@ URL = re.compile(r"^https://")
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$")
 OPS = {"eq", "ne", "lt", "lte", "gt", "gte", "in"}
 # "Did you know?" facts cite the law itself or the body that runs it, never news or law-firm notes.
-OFFICIAL_HOSTS = (".gov.in", ".nic.in", ".sansad.in", "rbi.org.in", ".europa.eu", ".gov.uk", "ico.org.uk", ".gov")
+OFFICIAL_HOSTS = (".gov.in", ".nic.in", ".sansad.in", "rbi.org.in", ".mygov.in", ".europa.eu", ".gov.uk", "ico.org.uk", ".gov")
 RECHECK_MAX_DAYS = 200  # about six months, with a little room
 
 

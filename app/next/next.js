@@ -262,7 +262,7 @@ function home() {
     <h2 class="sec-h" data-i18n="paths.title">What do you need?</h2>
     <div class="tiles">${FEATURES.map((f) => `<a class="tile" href="#/f/${f.id}">${icon(f.icon)}<b${f.nav ? ` data-i18n="${f.nav}"` : ""}>${esc(f.label)}</b><span>${esc(f.tile)}</span></a>`).join("")}</div>
     <section class="fact" id="fact" hidden aria-live="polite"><p class="fact-kicker">${icon("sparkle")} <span data-i18n="fact.kicker">Did you know?</span></p><h2 class="fact-title"></h2><p class="fact-text"></p><p class="fact-example"><b data-i18n="fact.example">For example</b> <span></span></p>
-      <div class="fact-foot"><span class="fact-law"></span><a class="fact-src" target="_blank" rel="noopener noreferrer" data-i18n="fact.source">Read the law</a><button type="button" class="btn small" id="fact-next" data-i18n="fact.next">Show another</button></div>
+      <div class="fact-foot"><span class="fact-law"></span><a class="fact-src" target="_blank" rel="noopener noreferrer" data-i18n="fact.source">Read the law</a><a class="fact-src notranslate" id="fact-own" target="_blank" rel="noopener noreferrer" hidden></a><button type="button" class="btn small" id="fact-next" data-i18n="fact.next">Show another</button></div>
       <p class="muted small" data-i18n="fact.note">A new fact twice a day. Legal information, not legal advice.</p></section>
     <section class="about"><h2 class="sec-h">About Haq</h2>
       <p>Haq is a free helper. Tell it what happened or what you need, and it shows what the law says and where to go: harassment, scams, government schemes, and privacy rules for your business. Nothing you type is sent to Haq. Every rule links to an official source.</p>
@@ -393,9 +393,12 @@ function drawFact() {
   const card = $("#fact"); if (!card || !allFacts.length) return;
   const d = day(), list = allFacts.filter((f) => (f.from || "0000-00-00") <= d && d <= (f.until || "9999-12-31"));
   if (!list.length) return;
-  const f = list[(slot() + off) % list.length], tx = f[currentLang()] || f.en;
+  // Something people can still act on in time (lead) is the first card in India until noon. Then the others have their turn.
+  const lead = !off && here() === "IN" && new Date().getHours() < 12 && list.find((x) => x.lead);
+  const f = lead || list[(slot() + off) % list.length], tx = f[currentLang()] || f.en;
   $(".fact-title", card).textContent = tx.title; $(".fact-text", card).textContent = tx.text; $(".fact-example span", card).textContent = tx.example;
-  $(".fact-law", card).textContent = lawText(f.law); $(".fact-src", card).href = f.source; card.lang = currentLang(); card.hidden = false;
+  $(".fact-law", card).textContent = lawText(f.law); $(".fact-src", card).href = f.source; $(".fact-src", card).hidden = !!tx.link;
+  const own = $("#fact-own"); own.hidden = !tx.link; own.href = f.source; own.textContent = tx.link || ""; card.lang = currentLang(); card.hidden = false;
 }
 async function facts() {
   if (!allFacts.length) {

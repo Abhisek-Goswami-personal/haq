@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### New
+- Did you know: from 1 to 31 January 2027, Home tells people in India that the government asks for opinions on online safety, with the official page. The card leaves by itself.
+
 ### Better
 - Search: a child who was not brought home, while the person in charge cannot be reached, opens Intelligent SOS from the first second, in all 12 languages and Hinglish.
 - Search: ragging in college opens Report, and a ransom demand for stolen customer data opens the reporting clock.
