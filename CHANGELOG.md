@@ -10,6 +10,8 @@
 - Installing Haq: the app manifest now has PNG icons (192, 512, and one that Android can crop), screenshots, categories, and shortcuts to SOS, Scam, Report and Schemes, as app stores ask. On an iPhone the Home Screen shows the Haq logo instead of a small picture of the page.
 - Emergency bar: on touch phones in India, the Cyber fraud button is in line with the other two again.
 - Samples: on small phones the arrow no longer touches the words, in every language.
+- Emergency bar in German: on the smallest phones "Datenpanne" breaks with a hyphen instead of in the middle of the word.
+- Search: screen readers say "Results: 1" instead of "1 results", in every language.
 
 ## 1.4.0: Intelligent Search (2026-12-24)
 
