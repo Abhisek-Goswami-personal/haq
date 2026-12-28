@@ -3,7 +3,7 @@
   "name": "Did you know? (India)",
   "module": "awareness",
   "jurisdiction": "IN",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "status": "community-draft",
   "review": {
     "reviewed_by": "Haq maintainers",
@@ -1155,71 +1155,73 @@
       }
     },
     {
-      "id": "bank-10days",
-      "law": "RBI Responsible Business Conduct Directions, 2025, Section D (commercial banks)",
-      "source": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
-      "checked_on": "2026-12-14",
-      "recheck_by": "2026-12-31",
+      "id": "online-safety-opinion",
+      "law": "MeitY, Consultation Paper on Online Safety of Citizens, 24 December 2026",
+      "source": "https://innovateindia.mygov.in/online-safety/",
+      "checked_on": "2026-12-28",
+      "recheck_by": "2027-01-15",
+      "from": "2027-01-01",
+      "until": "2027-01-31",
+      "lead": true,
       "en": {
-        "title": "Banks must credit disputed fraud money within 10 days",
-        "text": "Once you report an unauthorised electronic transaction, the bank must put the amount back in your account within 10 working days while it looks into it.",
-        "example": "Keep the complaint number your bank gives you, and check your account after 10 working days."
+        "title": "Online safety: the government asks for your opinion",
+        "text": "India's IT ministry has a paper on online safety: fraud, digital arrest, deepfakes, harassment and children. Nothing is decided yet. Anyone can read it and send an opinion until 31 January 2027.",
+        "example": "Did something happen to you online? Write what would have helped you, in your own words, on the page below or to onlinesafety@gov.in. Leave out passwords and account numbers."
       },
       "hi": {
-        "title": "बैंक को 10 दिन में विवादित रक़म लौटानी है",
-        "text": "बिना इजाज़त हुए इलेक्ट्रॉनिक लेन-देन की शिकायत के बाद, जाँच के दौरान बैंक को 10 कामकाजी दिन में वह रक़म आपके खाते में डालनी होती है।",
-        "example": "बैंक से मिला शिकायत नंबर संभालकर रखें, और 10 कामकाजी दिन बाद अपना खाता देखें।"
+        "title": "ऑनलाइन सुरक्षा: सरकार आपकी राय माँग रही है",
+        "text": "भारत के आईटी मंत्रालय ने ऑनलाइन सुरक्षा पर एक पत्र निकाला है: ठगी, डिजिटल अरेस्ट, डीपफेक, उत्पीड़न और बच्चे। अभी कुछ तय नहीं हुआ है। कोई भी इसे पढ़कर 31 जनवरी 2027 तक अपनी राय भेज सकता है।",
+        "example": "आपके साथ ऑनलाइन कुछ हुआ था? अपने शब्दों में लिखें कि किस चीज़ से मदद मिलती, नीचे दिए पेज पर या onlinesafety@gov.in पर। पासवर्ड और खाता नंबर न लिखें।"
       },
       "bn": {
-        "title": "ব্যাংককে 10 দিনে বিতর্কিত টাকা ফেরাতে হবে",
-        "text": "অনুমতি ছাড়া হওয়া ইলেকট্রনিক লেনদেনের অভিযোগ করলে, তদন্ত চলার সময় ব্যাংককে 10 কাজের দিনের মধ্যে টাকাটা আপনার অ্যাকাউন্টে জমা দিতে হয়।",
-        "example": "ব্যাংকের দেওয়া অভিযোগ নম্বর রেখে দিন, আর 10 কাজের দিন পরে অ্যাকাউন্ট দেখুন।"
-      },
-      "until": "2026-12-31",
-      "es": {
-        "title": "Los bancos deben abonar el dinero en disputa en 10 días",
-        "text": "Cuando denuncias una transacción electrónica no autorizada, el banco debe devolver el importe a tu cuenta en 10 días hábiles mientras lo investiga.",
-        "example": "Guarda el número de queja que te da tu banco y revisa tu cuenta pasados 10 días hábiles."
-      },
-      "fr": {
-        "title": "La banque doit recréditer l'argent contesté sous 10 jours",
-        "text": "Dès que vous signalez une opération électronique non autorisée, la banque doit remettre le montant sur votre compte sous 10 jours ouvrés pendant qu'elle enquête.",
-        "example": "Gardez le numéro de plainte donné par votre banque et vérifiez votre compte après 10 jours ouvrés."
-      },
-      "de": {
-        "title": "Banken müssen strittiges Betrugsgeld in 10 Tagen gutschreiben",
-        "text": "Sobald du eine nicht autorisierte elektronische Zahlung meldest, muss die Bank den Betrag innerhalb von 10 Werktagen auf dein Konto zurückbuchen, während sie prüft.",
-        "example": "Bewahre die Beschwerdenummer der Bank auf und prüfe dein Konto nach 10 Werktagen."
+        "title": "অনলাইন নিরাপত্তা: সরকার আপনার মতামত চায়",
+        "text": "ভারতের আইটি মন্ত্রক অনলাইন নিরাপত্তা নিয়ে একটি পরামর্শপত্র প্রকাশ করেছে: প্রতারণা, ডিজিটাল অ্যারেস্ট, ডিপফেক, হয়রানি ও শিশুরা। এখনও কিছু ঠিক হয়নি। যে কেউ পড়ে 31 জানুয়ারি 2027 পর্যন্ত মতামত পাঠাতে পারেন।",
+        "example": "অনলাইনে আপনার সঙ্গে কিছু ঘটেছিল? কী হলে সাহায্য হত, নিজের ভাষায় লিখুন, নিচের পাতায় বা onlinesafety@gov.in ঠিকানায়। পাসওয়ার্ড ও অ্যাকাউন্ট নম্বর লিখবেন না।"
       },
       "mr": {
-        "title": "वादग्रस्त फसवणुकीचे पैसे बँकांनी 10 दिवसांत जमा केलेच पाहिजेत",
-        "text": "तुम्ही अनधिकृत इलेक्ट्रॉनिक व्यवहाराची तक्रार केल्यानंतर, बँक त्याची चौकशी करत असताना, तिने 10 कामकाजाच्या दिवसांत ती रक्कम तुमच्या खात्यात परत जमा केलीच पाहिजे.",
-        "example": "तुमची बँक देत असलेला तक्रार क्रमांक जपून ठेवा, आणि 10 कामकाजाच्या दिवसांनंतर तुमचे खाते तपासा."
-      },
-      "ur": {
-        "title": "بینکوں کو 10 دن کے اندر متنازع فراڈ کی رقم جمع کرنی ہوگی",
-        "text": "جب آپ کسی بغیر اجازت الیکٹرانک لین دین کی رپورٹ کر دیں، تو بینک کو جانچ کے دوران 10 کام کے دنوں کے اندر رقم آپ کے اکاؤنٹ میں واپس ڈالنی ہوگی۔",
-        "example": "بینک کا دیا ہوا شکایت نمبر رکھیں، اور 10 کام کے دنوں کے بعد اپنا اکاؤنٹ دیکھیں۔"
-      },
-      "te": {
-        "title": "వివాదంలో ఉన్న మోసం డబ్బును బ్యాంకులు 10 రోజుల్లోగా జమ చేయాలి",
-        "text": "మీరు అనధికారిక ఎలక్ట్రానిక్ లావాదేవీని రిపోర్ట్ చేసిన తర్వాత, బ్యాంక్ దాన్ని పరిశీలిస్తూనే, 10 పని దినాల్లోగా ఆ మొత్తాన్ని మీ ఖాతాలో తిరిగి జమ చేయాలి.",
-        "example": "మీ బ్యాంక్ ఇచ్చే ఫిర్యాదు నంబర్‌ను ఉంచుకోండి, 10 పని దినాల తర్వాత మీ ఖాతాను తనిఖీ చేయండి."
+        "title": "ऑनलाइन सुरक्षा: सरकार तुमचे मत विचारत आहे",
+        "text": "भारताच्या आयटी मंत्रालयाने ऑनलाइन सुरक्षेवर एक सल्लापत्र काढले आहे: फसवणूक, डिजिटल अटक, डीपफेक, छळ आणि मुले. अजून काही ठरलेले नाही. कोणीही ते वाचून 31 जानेवारी 2027 पर्यंत मत पाठवू शकतो.",
+        "example": "तुमच्यासोबत ऑनलाइन काही घडले होते का? कशाने मदत झाली असती ते तुमच्या शब्दांत लिहा, खालील पानावर किंवा onlinesafety@gov.in वर. पासवर्ड आणि खाते क्रमांक लिहू नका."
       },
       "ta": {
-        "title": "சர்ச்சைக்குரிய மோசடிப் பணத்தை வங்கிகள் 10 நாட்களுக்குள் வரவு வைக்க வேண்டும்",
-        "text": "அங்கீகரிக்கப்படாத மின்னணுப் பரிவர்த்தனையை நீங்கள் புகாரளித்ததும், வங்கி அதை விசாரிக்கும் போதே, 10 வேலை நாட்களுக்குள் அந்தத் தொகையை உங்கள் கணக்கில் திரும்ப வைக்க வேண்டும்.",
-        "example": "உங்கள் வங்கி தரும் புகார் எண்ணை வைத்திருங்கள், 10 வேலை நாட்களுக்குப் பிறகு உங்கள் கணக்கைச் சரிபாருங்கள்."
+        "title": "ஆன்லைன் பாதுகாப்பு: அரசு உங்கள் கருத்தைக் கேட்கிறது",
+        "text": "இந்தியாவின் ஐடி அமைச்சகம் ஆன்லைன் பாதுகாப்பு பற்றி ஓர் ஆலோசனை அறிக்கை வெளியிட்டுள்ளது: மோசடி, டிஜிட்டல் கைது, டீப்ஃபேக், துன்புறுத்தல், குழந்தைகள். இன்னும் எதுவும் முடிவாகவில்லை. யார் வேண்டுமானாலும் படித்து 31 ஜனவரி 2027 வரை கருத்து அனுப்பலாம்.",
+        "example": "ஆன்லைனில் உங்களுக்கு ஏதாவது நடந்ததா? எது உதவியிருக்கும் என்று உங்கள் சொற்களில் எழுதுங்கள், கீழே உள்ள பக்கத்தில் அல்லது onlinesafety@gov.in முகவரிக்கு. கடவுச்சொல், கணக்கு எண் எழுத வேண்டாம்."
       },
-      "ml": {
-        "title": "തർക്കമുള്ള തട്ടിപ്പ് തുക ബാങ്കുകൾ 10 ദിവസത്തിനുള്ളിൽ ക്രെഡിറ്റ് ചെയ്യണം",
-        "text": "അനധികൃതമായ ഒരു ഇലക്ട്രോണിക് ഇടപാട് നിങ്ങൾ റിപ്പോർട്ട് ചെയ്താൽ, ബാങ്ക് അത് അന്വേഷിക്കുന്നതിനിടെ 10 പ്രവൃത്തി ദിവസത്തിനുള്ളിൽ ആ തുക നിങ്ങളുടെ അക്കൗണ്ടിൽ തിരികെ ഇടണം.",
-        "example": "നിങ്ങളുടെ ബാങ്ക് നൽകുന്ന പരാതി നമ്പർ സൂക്ഷിക്കുക, 10 പ്രവൃത്തി ദിവസത്തിന് ശേഷം നിങ്ങളുടെ അക്കൗണ്ട് പരിശോധിക്കുക."
+      "te": {
+        "title": "ఆన్‌లైన్ భద్రత: ప్రభుత్వం మీ అభిప్రాయం అడుగుతోంది",
+        "text": "భారత ఐటీ మంత్రిత్వ శాఖ ఆన్‌లైన్ భద్రతపై సంప్రదింపుల పత్రం విడుదల చేసింది: మోసం, డిజిటల్ అరెస్ట్, డీప్‌ఫేక్, వేధింపులు, పిల్లలు. ఇంకా ఏదీ నిర్ణయించలేదు. ఎవరైనా చదివి 31 జనవరి 2027 వరకు అభిప్రాయం పంపవచ్చు.",
+        "example": "ఆన్‌లైన్‌లో మీకు ఏదైనా జరిగిందా? ఏది సాయపడేదో మీ మాటల్లో రాయండి, కింది పేజీలో లేదా onlinesafety@gov.in కు. పాస్‌వర్డ్‌లు, ఖాతా నంబర్లు రాయవద్దు."
       },
       "kn": {
-        "title": "ವಿವಾದಿತ ವಂಚನೆಯ ಹಣವನ್ನು ಬ್ಯಾಂಕ್‌ಗಳು 10 ದಿನಗಳ ಒಳಗೆ ಜಮಾ ಮಾಡಬೇಕು",
-        "text": "ನೀವು ಅನಧಿಕೃತ ಎಲೆಕ್ಟ್ರಾನಿಕ್ ವಹಿವಾಟನ್ನು ವರದಿ ಮಾಡಿದ ನಂತರ, ಬ್ಯಾಂಕ್ ಅದನ್ನು ಪರಿಶೀಲಿಸುತ್ತಿರುವಾಗಲೇ 10 ಕೆಲಸದ ದಿನಗಳ ಒಳಗೆ ಆ ಮೊತ್ತವನ್ನು ನಿಮ್ಮ ಖಾತೆಗೆ ಮರಳಿ ಹಾಕಬೇಕು.",
-        "example": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ನೀಡುವ ದೂರು ಸಂಖ್ಯೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ, ಮತ್ತು 10 ಕೆಲಸದ ದಿನಗಳ ನಂತರ ನಿಮ್ಮ ಖಾತೆ ಪರಿಶೀಲಿಸಿ."
+        "title": "ಆನ್‌ಲೈನ್ ಸುರಕ್ಷತೆ: ಸರ್ಕಾರ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಕೇಳುತ್ತಿದೆ",
+        "text": "ಭಾರತದ ಐಟಿ ಸಚಿವಾಲಯ ಆನ್‌ಲೈನ್ ಸುರಕ್ಷತೆ ಕುರಿತು ಸಮಾಲೋಚನಾ ಪತ್ರ ಹೊರಡಿಸಿದೆ: ವಂಚನೆ, ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್, ಡೀಪ್‌ಫೇಕ್, ಕಿರುಕುಳ, ಮಕ್ಕಳು. ಇನ್ನೂ ಏನೂ ನಿರ್ಧಾರವಾಗಿಲ್ಲ. ಯಾರಾದರೂ ಓದಿ 31 ಜನವರಿ 2027 ರವರೆಗೆ ಅಭಿಪ್ರಾಯ ಕಳುಹಿಸಬಹುದು.",
+        "example": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ನಿಮಗೆ ಏನಾದರೂ ಆಗಿತ್ತೇ? ಯಾವುದು ನೆರವಾಗುತ್ತಿತ್ತು ಎಂದು ನಿಮ್ಮ ಮಾತುಗಳಲ್ಲಿ ಬರೆಯಿರಿ, ಕೆಳಗಿನ ಪುಟದಲ್ಲಿ ಅಥವಾ onlinesafety@gov.in ಗೆ. ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ಖಾತೆ ಸಂಖ್ಯೆ ಬರೆಯಬೇಡಿ."
+      },
+      "ml": {
+        "title": "ഓൺലൈൻ സുരക്ഷ: സർക്കാർ നിങ്ങളുടെ അഭിപ്രായം ചോദിക്കുന്നു",
+        "text": "ഇന്ത്യയുടെ ഐടി മന്ത്രാലയം ഓൺലൈൻ സുരക്ഷയെക്കുറിച്ച് ഒരു കൺസൾട്ടേഷൻ രേഖ പുറത്തിറക്കി: തട്ടിപ്പ്, ഡിജിറ്റൽ അറസ്റ്റ്, ഡീപ്ഫേക്ക്, ഉപദ്രവം, കുട്ടികൾ. ഇതുവരെ ഒന്നും തീരുമാനിച്ചിട്ടില്ല. ആർക്കും വായിച്ച് 31 ജനുവരി 2027 വരെ അഭിപ്രായം അയയ്ക്കാം.",
+        "example": "ഓൺലൈനിൽ നിങ്ങൾക്ക് എന്തെങ്കിലും സംഭവിച്ചോ? എന്ത് സഹായമാകുമായിരുന്നു എന്ന് സ്വന്തം വാക്കുകളിൽ എഴുതുക, താഴെയുള്ള പേജിലോ onlinesafety@gov.in ലേക്കോ. പാസ്‌വേഡും അക്കൗണ്ട് നമ്പറും എഴുതരുത്."
+      },
+      "ur": {
+        "title": "آن لائن حفاظت: حکومت آپ کی رائے مانگ رہی ہے",
+        "text": "بھارت کی آئی ٹی وزارت نے آن لائن حفاظت پر ایک مشاورتی دستاویز جاری کی ہے: فراڈ، ڈیجیٹل اریسٹ، ڈیپ فیک، ہراسانی اور بچے۔ ابھی کچھ طے نہیں ہوا۔ کوئی بھی اسے پڑھ کر 31 جنوری 2027 تک اپنی رائے بھیج سکتا ہے۔",
+        "example": "کیا آپ کے ساتھ آن لائن کچھ ہوا تھا؟ اپنے لفظوں میں لکھیں کہ کس چیز سے مدد ملتی، نیچے دیے گئے صفحے پر یا onlinesafety@gov.in پر۔ پاس ورڈ اور اکاؤنٹ نمبر نہ لکھیں۔"
+      },
+      "es": {
+        "title": "Seguridad en internet: el gobierno de la India pide tu opinión",
+        "text": "El ministerio de tecnología de la India ha publicado un documento de consulta sobre seguridad en internet: fraude, falsos arrestos digitales, deepfakes, acoso y menores. Aún no hay nada decidido. Cualquiera puede leerlo y enviar su opinión hasta el 31 de enero de 2027.",
+        "example": "¿Te pasó algo en internet? Escribe con tus palabras qué te habría ayudado, en la página de abajo o a onlinesafety@gov.in. No pongas contraseñas ni números de cuenta."
+      },
+      "fr": {
+        "title": "Sécurité en ligne : le gouvernement indien demande votre avis",
+        "text": "Le ministère indien du numérique a publié un document de consultation sur la sécurité en ligne : fraude, fausses arrestations numériques, deepfakes, harcèlement et enfants. Rien n'est encore décidé. Tout le monde peut le lire et envoyer son avis jusqu'au 31 janvier 2027.",
+        "example": "Il vous est arrivé quelque chose en ligne ? Écrivez avec vos mots ce qui vous aurait aidé, sur la page ci-dessous ou à onlinesafety@gov.in. N'indiquez ni mot de passe ni numéro de compte."
+      },
+      "de": {
+        "title": "Sicherheit im Netz: Indiens Regierung fragt nach deiner Meinung",
+        "text": "Indiens IT-Ministerium hat ein Papier zur Sicherheit im Netz veröffentlicht: Betrug, digitaler Arrest, Deepfakes, Belästigung und Kinder. Noch ist nichts entschieden. Jeder kann es lesen und bis zum 31. Januar 2027 seine Meinung schicken.",
+        "example": "Ist dir online etwas passiert? Schreib in deinen Worten, was dir geholfen hätte, auf der Seite unten oder an onlinesafety@gov.in. Nenne keine Passwörter und Kontonummern."
       }
     },
     {
@@ -2367,15 +2369,15 @@
     }
   ],
   "watch": [
-    "https://consumerhelpline.gov.in/",
     "https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf",
+    "https://consumerhelpline.gov.in/",
     "https://cybercrime.gov.in/",
     "https://dopt.gov.in/rtigov/webactrti.htm",
     "https://eparlib.sansad.in/bitstream/123456789/3019393/1/AU1053_iVvXp2.pdf",
     "https://gac.gov.in/",
     "https://indiacode.nic.in/bitstream/123456789/1798/1/A1988-59.pdf",
+    "https://innovateindia.mygov.in/online-safety/",
     "https://nalsa.gov.in/",
-    "https://www.indiacode.nic.in/handle/123456789/2079",
     "https://www.indiacode.nic.in/bitstream/123456789/15102/1/sexual_harassment_at_workplace_act_sw.pdf",
     "https://www.indiacode.nic.in/handle/123456789/15256",
     "https://www.indiacode.nic.in/handle/123456789/1999",
@@ -2383,9 +2385,10 @@
     "https://www.indiacode.nic.in/handle/123456789/20063",
     "https://www.indiacode.nic.in/handle/123456789/20099",
     "https://www.indiacode.nic.in/handle/123456789/2021",
+    "https://www.indiacode.nic.in/handle/123456789/2079",
     "https://www.indiacode.nic.in/handle/123456789/22037",
     "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
-    "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
-    "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543"
+    "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140"
   ]
 }

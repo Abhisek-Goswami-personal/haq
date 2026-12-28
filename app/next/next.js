@@ -393,7 +393,9 @@ function drawFact() {
   const card = $("#fact"); if (!card || !allFacts.length) return;
   const d = day(), list = allFacts.filter((f) => (f.from || "0000-00-00") <= d && d <= (f.until || "9999-12-31"));
   if (!list.length) return;
-  const f = list[(slot() + off) % list.length], tx = f[currentLang()] || f.en;
+  // Something people can still act on in time (lead) is the first card in India until noon. Then the others have their turn.
+  const lead = !off && here() === "IN" && new Date().getHours() < 12 && list.find((x) => x.lead);
+  const f = lead || list[(slot() + off) % list.length], tx = f[currentLang()] || f.en;
   $(".fact-title", card).textContent = tx.title; $(".fact-text", card).textContent = tx.text; $(".fact-example span", card).textContent = tx.example;
   $(".fact-law", card).textContent = lawText(f.law); $(".fact-src", card).href = f.source; card.lang = currentLang(); card.hidden = false;
 }
