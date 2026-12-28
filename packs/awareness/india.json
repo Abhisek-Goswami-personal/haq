@@ -1166,62 +1166,74 @@
       "en": {
         "title": "Online safety: the government asks for your opinion",
         "text": "India's IT ministry has a paper on online safety: fraud, digital arrest, deepfakes, harassment and children. Nothing is decided yet. Anyone can read it and send an opinion until 31 January 2027.",
-        "example": "Did something happen to you online? Write what would have helped you, in your own words, on the page below or to onlinesafety@gov.in. Leave out passwords and account numbers."
+        "example": "Did something happen to you online? Write what would have helped you, in your own words, on the page below or to onlinesafety@gov.in. Leave out passwords and account numbers.",
+        "link": "Read it and reply"
       },
       "hi": {
         "title": "ऑनलाइन सुरक्षा: सरकार आपकी राय माँग रही है",
         "text": "भारत के आईटी मंत्रालय ने ऑनलाइन सुरक्षा पर एक पत्र निकाला है: ठगी, डिजिटल अरेस्ट, डीपफेक, उत्पीड़न और बच्चे। अभी कुछ तय नहीं हुआ है। कोई भी इसे पढ़कर 31 जनवरी 2027 तक अपनी राय भेज सकता है।",
-        "example": "आपके साथ ऑनलाइन कुछ हुआ था? अपने शब्दों में लिखें कि किस चीज़ से मदद मिलती, नीचे दिए पेज पर या onlinesafety@gov.in पर। पासवर्ड और खाता नंबर न लिखें।"
+        "example": "आपके साथ ऑनलाइन कुछ हुआ था? अपने शब्दों में लिखें कि किस चीज़ से मदद मिलती, नीचे दिए पेज पर या onlinesafety@gov.in पर। पासवर्ड और खाता नंबर न लिखें।",
+        "link": "पढ़ें और राय भेजें"
       },
       "bn": {
         "title": "অনলাইন নিরাপত্তা: সরকার আপনার মতামত চায়",
         "text": "ভারতের আইটি মন্ত্রক অনলাইন নিরাপত্তা নিয়ে একটি পরামর্শপত্র প্রকাশ করেছে: প্রতারণা, ডিজিটাল অ্যারেস্ট, ডিপফেক, হয়রানি ও শিশুরা। এখনও কিছু ঠিক হয়নি। যে কেউ পড়ে 31 জানুয়ারি 2027 পর্যন্ত মতামত পাঠাতে পারেন।",
-        "example": "অনলাইনে আপনার সঙ্গে কিছু ঘটেছিল? কী হলে সাহায্য হত, নিজের ভাষায় লিখুন, নিচের পাতায় বা onlinesafety@gov.in ঠিকানায়। পাসওয়ার্ড ও অ্যাকাউন্ট নম্বর লিখবেন না।"
+        "example": "অনলাইনে আপনার সঙ্গে কিছু ঘটেছিল? কী হলে সাহায্য হত, নিজের ভাষায় লিখুন, নিচের পাতায় বা onlinesafety@gov.in ঠিকানায়। পাসওয়ার্ড ও অ্যাকাউন্ট নম্বর লিখবেন না।",
+        "link": "পড়ুন ও মতামত দিন"
       },
       "mr": {
         "title": "ऑनलाइन सुरक्षा: सरकार तुमचे मत विचारत आहे",
         "text": "भारताच्या आयटी मंत्रालयाने ऑनलाइन सुरक्षेवर एक सल्लापत्र काढले आहे: फसवणूक, डिजिटल अटक, डीपफेक, छळ आणि मुले. अजून काही ठरलेले नाही. कोणीही ते वाचून 31 जानेवारी 2027 पर्यंत मत पाठवू शकतो.",
-        "example": "तुमच्यासोबत ऑनलाइन काही घडले होते का? कशाने मदत झाली असती ते तुमच्या शब्दांत लिहा, खालील पानावर किंवा onlinesafety@gov.in वर. पासवर्ड आणि खाते क्रमांक लिहू नका."
+        "example": "तुमच्यासोबत ऑनलाइन काही घडले होते का? कशाने मदत झाली असती ते तुमच्या शब्दांत लिहा, खालील पानावर किंवा onlinesafety@gov.in वर. पासवर्ड आणि खाते क्रमांक लिहू नका.",
+        "link": "वाचा आणि मत द्या"
       },
       "ta": {
         "title": "ஆன்லைன் பாதுகாப்பு: அரசு உங்கள் கருத்தைக் கேட்கிறது",
         "text": "இந்தியாவின் ஐடி அமைச்சகம் ஆன்லைன் பாதுகாப்பு பற்றி ஓர் ஆலோசனை அறிக்கை வெளியிட்டுள்ளது: மோசடி, டிஜிட்டல் கைது, டீப்ஃபேக், துன்புறுத்தல், குழந்தைகள். இன்னும் எதுவும் முடிவாகவில்லை. யார் வேண்டுமானாலும் படித்து 31 ஜனவரி 2027 வரை கருத்து அனுப்பலாம்.",
-        "example": "ஆன்லைனில் உங்களுக்கு ஏதாவது நடந்ததா? எது உதவியிருக்கும் என்று உங்கள் சொற்களில் எழுதுங்கள், கீழே உள்ள பக்கத்தில் அல்லது onlinesafety@gov.in முகவரிக்கு. கடவுச்சொல், கணக்கு எண் எழுத வேண்டாம்."
+        "example": "ஆன்லைனில் உங்களுக்கு ஏதாவது நடந்ததா? எது உதவியிருக்கும் என்று உங்கள் சொற்களில் எழுதுங்கள், கீழே உள்ள பக்கத்தில் அல்லது onlinesafety@gov.in முகவரிக்கு. கடவுச்சொல், கணக்கு எண் எழுத வேண்டாம்.",
+        "link": "படித்து கருத்து அனுப்பு"
       },
       "te": {
         "title": "ఆన్‌లైన్ భద్రత: ప్రభుత్వం మీ అభిప్రాయం అడుగుతోంది",
         "text": "భారత ఐటీ మంత్రిత్వ శాఖ ఆన్‌లైన్ భద్రతపై సంప్రదింపుల పత్రం విడుదల చేసింది: మోసం, డిజిటల్ అరెస్ట్, డీప్‌ఫేక్, వేధింపులు, పిల్లలు. ఇంకా ఏదీ నిర్ణయించలేదు. ఎవరైనా చదివి 31 జనవరి 2027 వరకు అభిప్రాయం పంపవచ్చు.",
-        "example": "ఆన్‌లైన్‌లో మీకు ఏదైనా జరిగిందా? ఏది సాయపడేదో మీ మాటల్లో రాయండి, కింది పేజీలో లేదా onlinesafety@gov.in కు. పాస్‌వర్డ్‌లు, ఖాతా నంబర్లు రాయవద్దు."
+        "example": "ఆన్‌లైన్‌లో మీకు ఏదైనా జరిగిందా? ఏది సాయపడేదో మీ మాటల్లో రాయండి, కింది పేజీలో లేదా onlinesafety@gov.in కు. పాస్‌వర్డ్‌లు, ఖాతా నంబర్లు రాయవద్దు.",
+        "link": "చదివి అభిప్రాయం పంపండి"
       },
       "kn": {
         "title": "ಆನ್‌ಲೈನ್ ಸುರಕ್ಷತೆ: ಸರ್ಕಾರ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಕೇಳುತ್ತಿದೆ",
         "text": "ಭಾರತದ ಐಟಿ ಸಚಿವಾಲಯ ಆನ್‌ಲೈನ್ ಸುರಕ್ಷತೆ ಕುರಿತು ಸಮಾಲೋಚನಾ ಪತ್ರ ಹೊರಡಿಸಿದೆ: ವಂಚನೆ, ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್, ಡೀಪ್‌ಫೇಕ್, ಕಿರುಕುಳ, ಮಕ್ಕಳು. ಇನ್ನೂ ಏನೂ ನಿರ್ಧಾರವಾಗಿಲ್ಲ. ಯಾರಾದರೂ ಓದಿ 31 ಜನವರಿ 2027 ರವರೆಗೆ ಅಭಿಪ್ರಾಯ ಕಳುಹಿಸಬಹುದು.",
-        "example": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ನಿಮಗೆ ಏನಾದರೂ ಆಗಿತ್ತೇ? ಯಾವುದು ನೆರವಾಗುತ್ತಿತ್ತು ಎಂದು ನಿಮ್ಮ ಮಾತುಗಳಲ್ಲಿ ಬರೆಯಿರಿ, ಕೆಳಗಿನ ಪುಟದಲ್ಲಿ ಅಥವಾ onlinesafety@gov.in ಗೆ. ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ಖಾತೆ ಸಂಖ್ಯೆ ಬರೆಯಬೇಡಿ."
+        "example": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ನಿಮಗೆ ಏನಾದರೂ ಆಗಿತ್ತೇ? ಯಾವುದು ನೆರವಾಗುತ್ತಿತ್ತು ಎಂದು ನಿಮ್ಮ ಮಾತುಗಳಲ್ಲಿ ಬರೆಯಿರಿ, ಕೆಳಗಿನ ಪುಟದಲ್ಲಿ ಅಥವಾ onlinesafety@gov.in ಗೆ. ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ಖಾತೆ ಸಂಖ್ಯೆ ಬರೆಯಬೇಡಿ.",
+        "link": "ಓದಿ ಅಭಿಪ್ರಾಯ ಕಳುಹಿಸಿ"
       },
       "ml": {
         "title": "ഓൺലൈൻ സുരക്ഷ: സർക്കാർ നിങ്ങളുടെ അഭിപ്രായം ചോദിക്കുന്നു",
         "text": "ഇന്ത്യയുടെ ഐടി മന്ത്രാലയം ഓൺലൈൻ സുരക്ഷയെക്കുറിച്ച് ഒരു കൺസൾട്ടേഷൻ രേഖ പുറത്തിറക്കി: തട്ടിപ്പ്, ഡിജിറ്റൽ അറസ്റ്റ്, ഡീപ്ഫേക്ക്, ഉപദ്രവം, കുട്ടികൾ. ഇതുവരെ ഒന്നും തീരുമാനിച്ചിട്ടില്ല. ആർക്കും വായിച്ച് 31 ജനുവരി 2027 വരെ അഭിപ്രായം അയയ്ക്കാം.",
-        "example": "ഓൺലൈനിൽ നിങ്ങൾക്ക് എന്തെങ്കിലും സംഭവിച്ചോ? എന്ത് സഹായമാകുമായിരുന്നു എന്ന് സ്വന്തം വാക്കുകളിൽ എഴുതുക, താഴെയുള്ള പേജിലോ onlinesafety@gov.in ലേക്കോ. പാസ്‌വേഡും അക്കൗണ്ട് നമ്പറും എഴുതരുത്."
+        "example": "ഓൺലൈനിൽ നിങ്ങൾക്ക് എന്തെങ്കിലും സംഭവിച്ചോ? എന്ത് സഹായമാകുമായിരുന്നു എന്ന് സ്വന്തം വാക്കുകളിൽ എഴുതുക, താഴെയുള്ള പേജിലോ onlinesafety@gov.in ലേക്കോ. പാസ്‌വേഡും അക്കൗണ്ട് നമ്പറും എഴുതരുത്.",
+        "link": "വായിച്ച് അഭിപ്രായം അയയ്ക്കുക"
       },
       "ur": {
         "title": "آن لائن حفاظت: حکومت آپ کی رائے مانگ رہی ہے",
         "text": "بھارت کی آئی ٹی وزارت نے آن لائن حفاظت پر ایک مشاورتی دستاویز جاری کی ہے: فراڈ، ڈیجیٹل اریسٹ، ڈیپ فیک، ہراسانی اور بچے۔ ابھی کچھ طے نہیں ہوا۔ کوئی بھی اسے پڑھ کر 31 جنوری 2027 تک اپنی رائے بھیج سکتا ہے۔",
-        "example": "کیا آپ کے ساتھ آن لائن کچھ ہوا تھا؟ اپنے لفظوں میں لکھیں کہ کس چیز سے مدد ملتی، نیچے دیے گئے صفحے پر یا onlinesafety@gov.in پر۔ پاس ورڈ اور اکاؤنٹ نمبر نہ لکھیں۔"
+        "example": "کیا آپ کے ساتھ آن لائن کچھ ہوا تھا؟ اپنے لفظوں میں لکھیں کہ کس چیز سے مدد ملتی، نیچے دیے گئے صفحے پر یا onlinesafety@gov.in پر۔ پاس ورڈ اور اکاؤنٹ نمبر نہ لکھیں۔",
+        "link": "پڑھیں اور رائے بھیجیں"
       },
       "es": {
         "title": "Seguridad en internet: el gobierno de la India pide tu opinión",
         "text": "El ministerio de tecnología de la India ha publicado un documento de consulta sobre seguridad en internet: fraude, falsos arrestos digitales, deepfakes, acoso y menores. Aún no hay nada decidido. Cualquiera puede leerlo y enviar su opinión hasta el 31 de enero de 2027.",
-        "example": "¿Te pasó algo en internet? Escribe con tus palabras qué te habría ayudado, en la página de abajo o a onlinesafety@gov.in. No pongas contraseñas ni números de cuenta."
+        "example": "¿Te pasó algo en internet? Escribe con tus palabras qué te habría ayudado, en la página de abajo o a onlinesafety@gov.in. No pongas contraseñas ni números de cuenta.",
+        "link": "Leer y opinar"
       },
       "fr": {
         "title": "Sécurité en ligne : le gouvernement indien demande votre avis",
         "text": "Le ministère indien du numérique a publié un document de consultation sur la sécurité en ligne : fraude, fausses arrestations numériques, deepfakes, harcèlement et enfants. Rien n'est encore décidé. Tout le monde peut le lire et envoyer son avis jusqu'au 31 janvier 2027.",
-        "example": "Il vous est arrivé quelque chose en ligne ? Écrivez avec vos mots ce qui vous aurait aidé, sur la page ci-dessous ou à onlinesafety@gov.in. N'indiquez ni mot de passe ni numéro de compte."
+        "example": "Il vous est arrivé quelque chose en ligne ? Écrivez avec vos mots ce qui vous aurait aidé, sur la page ci-dessous ou à onlinesafety@gov.in. N'indiquez ni mot de passe ni numéro de compte.",
+        "link": "Lire et répondre"
       },
       "de": {
         "title": "Sicherheit im Netz: Indiens Regierung fragt nach deiner Meinung",
         "text": "Indiens IT-Ministerium hat ein Papier zur Sicherheit im Netz veröffentlicht: Betrug, digitaler Arrest, Deepfakes, Belästigung und Kinder. Noch ist nichts entschieden. Jeder kann es lesen und bis zum 31. Januar 2027 seine Meinung schicken.",
-        "example": "Ist dir online etwas passiert? Schreib in deinen Worten, was dir geholfen hätte, auf der Seite unten oder an onlinesafety@gov.in. Nenne keine Passwörter und Kontonummern."
+        "example": "Ist dir online etwas passiert? Schreib in deinen Worten, was dir geholfen hätte, auf der Seite unten oder an onlinesafety@gov.in. Nenne keine Passwörter und Kontonummern.",
+        "link": "Lesen und antworten"
       }
     },
     {

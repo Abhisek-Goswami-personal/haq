@@ -397,7 +397,7 @@ function drawFact() {
   const lead = !off && here() === "IN" && new Date().getHours() < 12 && list.find((x) => x.lead);
   const f = lead || list[(slot() + off) % list.length], tx = f[currentLang()] || f.en;
   $(".fact-title", card).textContent = tx.title; $(".fact-text", card).textContent = tx.text; $(".fact-example span", card).textContent = tx.example;
-  $(".fact-law", card).textContent = lawText(f.law); $(".fact-src", card).href = f.source; card.lang = currentLang(); card.hidden = false;
+  $(".fact-law", card).textContent = lawText(f.law); $(".fact-src", card).href = f.source; $(".fact-src", card).textContent = tx.link || t("fact.source"); card.lang = currentLang(); card.hidden = false;
 }
 async function facts() {
   if (!allFacts.length) {
