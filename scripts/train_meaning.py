@@ -124,7 +124,7 @@ def main(folder):
         return B[k].sum(0) / np.sqrt((B[k] ** 2).sum()) if k else np.zeros(B.shape[1])
 
     X = np.array([place(d[1]) for d in data])
-    m = LogisticRegression(C=10, max_iter=3000).fit(X, y, sample_weight=w)
+    m = LogisticRegression(C=7, max_iter=3000).fit(X, y, sample_weight=w)
     # Only the directions that tell Haq's situations apart are kept, in 4 bits each.
     e, u = np.linalg.eigh(B.T @ B / len(B))
     root = np.sqrt(np.maximum(e, 1e-12))

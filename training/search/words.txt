@@ -455,3 +455,124 @@ rights.consumer|ur|فیس واپس نہیں; کورس چھوڑا رقم واپس
 danger.lost|mr|डोंगरात हरवलो; जंगलात रस्ता सापडत नाही; ट्रेकला गेलो आणि हरवलो; अंधारात एकटा अडकलो
 danger.lost|hi|पहाड़ में भटक गए; जंगल में रास्ता नहीं मिल रहा; ट्रेक पर खो गए
 schemes.housing|de|staatliche Hilfe beim Hausbau
+# 29 Dec 2026: luggage and old-age pension, everyday words no lesson had
+rights|en|lost luggage; damaged baggage; missing suitcase; airline compensation; hospital will not release the body
+rights|hinglish|saman kho gaya airline; bag nahi mila flight; suitcase toot gaya; airline muavza; hospital shav nahi de raha; bill ke liye roka
+rights|hi|खोया सामान एयरलाइन; टूटा सूटकेस; बैग नहीं मिला फ़्लाइट; एयरलाइन मुआवज़ा; अस्पताल शव नहीं दे रहा; बिल के लिए रोका
+rights|bn|হারানো লাগেজ; ভাঙা স্যুটকেস; এয়ারলাইন ক্ষতিপূরণ; হাসপাতাল মৃতদেহ দিচ্ছে না; বিলের জন্য আটকে রাখা
+rights|mr|हरवलेले सामान; तुटलेली सुटकेस; एअरलाइन भरपाई; रुग्णालय मृतदेह देत नाही; बिलासाठी अडवले
+rights|ta|தொலைந்த லக்கேஜ்; உடைந்த சூட்கேஸ்; விமான நிறுவன இழப்பீடு; மருத்துவமனை உடலைத் தரவில்லை
+rights|te|పోయిన లగేజీ; విరిగిన సూట్‌కేస్; ఎయిర్‌లైన్ పరిహారం; ఆసుపత్రి మృతదేహం ఇవ్వడం లేదు
+rights|kn|ಕಳೆದ ಲಗೇಜ್; ಮುರಿದ ಸೂಟ್‌ಕೇಸ್; ಏರ್‌ಲೈನ್ ಪರಿಹಾರ; ಆಸ್ಪತ್ರೆ ಶವ ಕೊಡುತ್ತಿಲ್ಲ
+rights|ml|നഷ്ടപ്പെട്ട ലഗേജ്; പൊട്ടിയ സ്യൂട്ട്കേസ്; എയർലൈൻ നഷ്ടപരിഹാരം; ആശുപത്രി മൃതദേഹം തരുന്നില്ല
+rights|ur|گمشدہ سامان; ٹوٹا سوٹ کیس; ایئر لائن معاوضہ; ہسپتال میت نہیں دے رہا; بل کے لیے روکا
+rights|es|equipaje perdido; maleta rota; indemnización de la aerolínea; el hospital retiene el cuerpo; factura del hospital
+rights|fr|bagage perdu; valise cassée; indemnisation de la compagnie aérienne; l'hôpital garde le corps; facture d'hôpital
+rights|de|Gepäck verloren; Koffer beschädigt; Entschädigung der Fluggesellschaft; Krankenhaus gibt Leichnam nicht frei; Krankenhausrechnung
+schemes|en|old age pension; pension for farm workers; landless labourer pension
+schemes|hinglish|budhape ki pension; vridha pension; khet mazdoor pension; bhoomiheen mazdoor yojana
+schemes|hi|वृद्धावस्था पेंशन; बुढ़ापे की पेंशन; खेत मज़दूर पेंशन; भूमिहीन मज़दूर योजना
+schemes|bn|বার্ধক্য ভাতা; বয়স্ক ভাতা; খেতমজুর পেনশন; ভূমিহীন মজুর প্রকল্প
+schemes|mr|वृद्धापकाळ पेन्शन; म्हातारपणाची पेन्शन; शेतमजूर पेन्शन; भूमिहीन मजूर योजना
+schemes|ta|முதியோர் ஓய்வூதியம்; விவசாயக் கூலி ஓய்வூதியம்; நிலமற்ற தொழிலாளர் திட்டம்
+schemes|te|వృద్ధాప్య పెన్షన్; వ్యవసాయ కూలీ పెన్షన్; భూమి లేని కూలీ పథకం
+schemes|kn|ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ; ಕೃಷಿ ಕೂಲಿ ಪಿಂಚಣಿ; ಭೂರಹಿತ ಕಾರ್ಮಿಕ ಯೋಜನೆ
+schemes|ml|വാർദ്ധക്യ പെൻഷൻ; കർഷകത്തൊഴിലാളി പെൻഷൻ; ഭൂരഹിത തൊഴിലാളി പദ്ധതി
+schemes|ur|بڑھاپے کی پنشن; کھیت مزدور پنشن; بے زمین مزدور اسکیم
+schemes|es|pensión de vejez; pensión para jornaleros; ayuda para jubilados sin ahorros
+schemes|fr|pension de vieillesse; retraite des ouvriers agricoles; minimum vieillesse
+schemes|de|Altersrente; Rente für Landarbeiter; Grundsicherung im Alter
+business|de|welche Gesetze gelten für unser Geschäft; welche Vorschriften gelten für Händler
+business|hinglish|hum par kaun se kanoon lagte hain; hamare business ke niyam
+# 29 Dec 2026: held in a room, everyday words
+danger|en|locked in a room; locked her in; shut in a room; held in a lodge; will not let me out
+danger|hinglish|kamre me band kar diya; hotel me band kar diya; lodge me band rakha hai; bahar nahi nikalne deta
+danger|hi|कमरे में बंद कर दिया; होटल में बंद कर दिया; लॉज में बंद रखा है; बाहर नहीं निकलने देता
+danger|bn|ঘরে আটকে রেখেছে; হোটেলে আটকে রেখেছে; লজে বন্দি; বেরোতে দিচ্ছে না
+danger|mr|खोलीत कोंडले; हॉटेलमध्ये कोंडले; लॉजमध्ये बंद केले; बाहेर जाऊ देत नाही
+danger|ta|அறையில் பூட்டி வைத்தான்; ஹோட்டலில் அடைத்து வைத்தான்; வெளியே விடவில்லை
+danger|te|గదిలో బంధించాడు; హోటల్‌లో బంధించాడు; బయటకు వెళ్లనివ్వడం లేదు
+danger|kn|ಕೋಣೆಯಲ್ಲಿ ಕೂಡಿ ಹಾಕಿದ; ಹೋಟೆಲ್‌ನಲ್ಲಿ ಕೂಡಿ ಹಾಕಿದ; ಹೊರಗೆ ಬಿಡುತ್ತಿಲ್ಲ
+danger|ml|മുറിയിൽ പൂട്ടിയിട്ടു; ഹോട്ടലിൽ പൂട്ടിയിട്ടു; പുറത്തുവിടുന്നില്ല
+danger|ur|کمرے میں بند کر دیا; ہوٹل میں بند کر دیا; لاج میں بند رکھا ہے; باہر نہیں نکلنے دیتا
+danger|es|encerrada en una habitación; me ha encerrado; no me deja salir
+danger|fr|enfermée dans une chambre; il m'a enfermée; il ne me laisse pas sortir
+danger|de|im Zimmer eingesperrt; er hat mich eingesperrt; lässt mich nicht raus
+danger|en|boyfriend locked me in; friend stuck in a hotel room
+danger|hinglish|boyfriend ne band kar diya; saheli kamre me phasi hai
+danger|hi|बॉयफ्रेंड ने बंद कर दिया; सहेली कमरे में फँसी है
+danger|bn|প্রেমিক আটকে রেখেছে; বান্ধবী ঘরে বন্দি
+danger|mr|बॉयफ्रेंडने कोंडले; मैत्रीण खोलीत अडकली
+danger|ta|காதலன் பூட்டி வைத்தான்; தோழி அறையில் சிக்கினாள்
+danger|te|ప్రియుడు బంధించాడు; స్నేహితురాలు గదిలో ఇరుక్కుంది
+danger|kn|ಪ್ರಿಯಕರ ಕೂಡಿ ಹಾಕಿದ; ಗೆಳತಿ ಕೋಣೆಯಲ್ಲಿ ಸಿಕ್ಕಿಬಿದ್ದಳು
+danger|ml|കാമുകൻ പൂട്ടിയിട്ടു; കൂട്ടുകാരി മുറിയിൽ കുടുങ്ങി
+danger|ur|بوائے فرینڈ نے بند کر دیا; سہیلی کمرے میں پھنسی ہے
+danger|es|mi novio me encerró; amiga atrapada en una habitación
+danger|fr|mon copain m'a enfermée; amie coincée dans une chambre
+danger|de|mein Freund hat mich eingesperrt; Freundin sitzt im Zimmer fest
+schemes|hinglish|boodhe mazdoor ko pension; khet me kaam karne wale ki pension
+# 29 Dec 2026: everyday words the first look (letters only) mixed up in the full check
+danger|en|school van did not bring my child; child not home from school
+danger|hinglish|school van bachche ko ghar nahi laayi; bachcha school se nahi lauta
+danger|hi|स्कूल वैन बच्चे को घर नहीं लाई; बच्चा स्कूल से नहीं लौटा
+danger|bn|স্কুল ভ্যান বাচ্চাকে আনেনি; বাচ্চা স্কুল থেকে ফেরেনি
+danger|mr|शाळेची व्हॅन मुलाला घरी आणली नाही; मूल शाळेतून परतले नाही
+danger|ta|பள்ளி வேன் குழந்தையைக் கொண்டுவரவில்லை; குழந்தை பள்ளியிலிருந்து வரவில்லை
+danger|te|స్కూల్ వ్యాన్ పిల్లను తీసుకురాలేదు; పిల్ల బడి నుండి రాలేదు
+danger|kn|ಶಾಲಾ ವ್ಯಾನ್ ಮಗುವನ್ನು ಮನೆಗೆ ತಂದಿಲ್ಲ; ಮಗಳು ಶಾಲೆಯಿಂದ ಮನೆಗೆ ಬಂದಿಲ್ಲ; ಮಗನನ್ನು ಮನೆಗೆ ಕರೆತಂದಿಲ್ಲ; ವ್ಯಾನ್ ಡ್ರೈವರ್ ಸಿಗುತ್ತಿಲ್ಲ
+danger|ml|സ്കൂൾ വാൻ കുട്ടിയെ വീട്ടിൽ എത്തിച്ചില്ല; കുട്ടി സ്കൂളിൽ നിന്ന് വന്നില്ല
+danger|ur|اسکول وین بچے کو گھر نہیں لائی; بچہ اسکول سے نہیں لوٹا
+danger|es|la furgoneta del colegio no trajo a mi hija; mi hijo no volvió del colegio
+danger|fr|le bus scolaire n'a pas ramené ma fille; mon fils n'est pas rentré de l'école
+danger|de|Schulbus hat meine Tochter nicht gebracht; Kind nicht aus der Schule zurück; Schwester in der Pension eingesperrt; Verlobter sperrt sie ein
+rights|en|warranty repair refused; salary not paid for months; deposit not returned; original certificates kept
+rights|hinglish|warranty me theek nahi kar rahe; salary nahi mili; original marksheet nahi de rahe
+rights|hi|वारंटी में ठीक नहीं कर रहे; वेतन नहीं मिला; मूल मार्कशीट नहीं दे रहे
+rights|bn|ওয়ারেন্টিতে সারাচ্ছে না; বেতন পাইনি; জামানত ফেরত দেয়নি
+rights|mr|वॉरंटीत दुरुस्त करत नाहीत; पगार मिळाला नाही; अनामत परत दिली नाही
+rights|ta|உத்தரவாதத்தில் சரிசெய்யவில்லை; சம்பளம் தரவில்லை; உத்தரவாதம் மறுப்பு
+rights|te|వారంటీలో రిపేర్ చేయడం లేదు; జీతం ఇవ్వలేదు; డిపాజిట్ తిరిగి ఇవ్వలేదు
+rights|kn|ವಾರಂಟಿಯಲ್ಲಿ ರಿಪೇರಿ ಮಾಡುತ್ತಿಲ್ಲ; ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ; ಠೇವಣಿ ವಾಪಸ್ ಕೊಟ್ಟಿಲ್ಲ
+rights|ml|വാറന്റിയിൽ നന്നാക്കുന്നില്ല; ശമ്പളം കിട്ടിയില്ല; ഡെപ്പോസിറ്റ് തിരികെ തന്നില്ല
+rights|ur|وارنٹی میں ٹھیک نہیں کر رہے; تنخواہ نہیں ملی; کورس کی رقم واپس نہیں
+rights|es|reparación en garantía rechazada; no me pagan el sueldo; no devuelven la fianza
+rights|fr|réparation sous garantie refusée; salaire impayé; caution non rendue; diplômes originaux retenus
+rights|de|Garantiereparatur verweigert; Gehalt nicht bezahlt; Kaution nicht zurück; Kursgebühr nicht erstattet; Originalzeugnisse einbehalten
+breach|en|staff file sent to everyone; salary slips emailed by mistake; student data sold
+breach|hinglish|staff ki file sabko chali gayi; salary slip galti se mail; bachcho ka data bik raha
+breach|hi|स्टाफ़ की फ़ाइल सबको चली गई; ग्राहकों के पासवर्ड चोरी; छात्रों का डेटा बिक रहा
+breach|bn|কর্মীদের ফাইল সবার কাছে চলে গেছে; ছাত্রদের তথ্য বিক্রি
+breach|mr|कर्मचाऱ्यांची फाइल सगळ्यांना गेली; ग्राहकांचे पासवर्ड चोरीला; पासपोर्टची प्रत ऑनलाइन
+breach|ta|ஊழியர் கோப்பு எல்லோருக்கும் போனது; மாணவர் தரவு விற்பனை
+breach|te|ఉద్యోగుల ఫైల్ అందరికీ వెళ్లింది; విద్యార్థుల డేటా అమ్మకం; క్లయింట్ మెయిల్స్ చదువుతున్నాడు
+breach|kn|ಸಿಬ್ಬಂದಿ ಕಡತ ಎಲ್ಲರಿಗೂ ಹೋಗಿದೆ; ವಿದ್ಯಾರ್ಥಿ ಮಾಹಿತಿ ಮಾರಾಟ
+breach|ml|ജീവനക്കാരുടെ ഫയൽ എല്ലാവർക്കും പോയി; വിദ്യാർത്ഥികളുടെ ഡാറ്റ വിൽപ്പന
+breach|ur|ملازمین کی فائل سب کو چلی گئی; طلبہ کا ڈیٹا بک رہا
+breach|es|archivo de personal enviado a todos; datos de alumnos a la venta; contraseñas de clientes robadas
+breach|fr|fichier du personnel envoyé à tous; données d'élèves en vente; mots de passe des clients volés
+breach|de|Personaldatei an alle geschickt; Gehaltsabrechnungen versehentlich verschickt; Schülerdaten verkauft
+schemes|de|staatliche Hilfe für den Hausbau; Zuschuss vom Staat für arme Familien
+harass|ml|കമന്റിൽ ഭീഷണി; അശ്ലീല കമന്റുകൾ; പോസ്റ്റിന് താഴെ ഭീഷണി
+harass|hi|एक्स ने मेरा नंबर डेटिंग साइट पर डाला; अनजान मर्दों को मेरा नंबर दिया
+harass|bn|প্রাক্তন আমার নম্বর ডেটিং সাইটে দিয়েছে; অচেনা লোকদের আমার নম্বর দিয়েছে
+harass|ur|سابق نے میرا نمبر ڈیٹنگ سائٹ پر ڈالا; انجان مردوں کو میرا نمبر دیا
+money|en|card copied at the petrol pump; money left my account after a call
+money|hinglish|petrol pump par card copy; call ke baad paise gaye
+money|ur|پیٹرول پمپ پر کارڈ کاپی; کارڈ کلون ہو گیا
+money|ml|പമ്പിൽ കാർഡ് പകർത്തി; കാർഡ് ക്ലോൺ ചെയ്തു
+breach|hinglish|school ka data leak; school ke bachcho ki jaankari bik rahi; telegram pe data bech rahe
+breach|hi|ग्राहकों के पासवर्ड लीक; हैकर ग्राहकों का डेटा दिखा रहे
+breach|mr|ग्राहकांचे पासवर्ड लीक; हॅकर्सकडे ग्राहकांचा डेटा
+scam|es|usan mi dni; préstamo a mi nombre; pidieron un crédito con mis datos
+scam|en|courier call press a key; press 1 call; automated delivery call
+rights|hi|वारंटी से इनकार; दुकान मरम्मत नहीं कर रही
+rights|ml|വാറന്റി നിഷേധിച്ചു; കട നന്നാക്കാൻ തയ്യാറല്ല
+harass|te|మేనేజర్ పడుకోమంటున్నాడు; ఉద్యోగం కోసం లైంగిక డిమాండ్
+danger|ur|سہیلی کو ہوٹل میں بند کر دیا; سہیلی کا میسج مدد کرو; اسے کمرے میں قید کر رکھا ہے
+danger|es|me obligan a casarme; boda forzada mañana
+danger|fr|on me force à me marier; ils ont cassé la porte et nous frappent
+danger|de|etwas ins Getränk gemischt; zur Heirat gezwungen
+danger|ml|ആൾക്കൂട്ടം വീട് ആക്രമിക്കാൻ വരുന്നു; വടികളുമായി വരുന്നു
+danger|fr|des gens arrivent avec des bâtons pour attaquer notre maison
+scam|es|créditos pedidos con mi dni
