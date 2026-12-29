@@ -13,10 +13,11 @@ import { SETS as DAY25 } from "./data/distressed-terms-25dec.mjs";
 import { SETS as DAY26, PASS as PASS26, PASS_ABROAD } from "./data/distressed-terms-26dec.mjs";
 import { SETS as DAY27, PASS as PASS27, PASS_ABROAD as ABROAD27 } from "./data/distressed-terms-27dec.mjs";
 import { SETS as DAY28, PASS as PASS28, PASS_ABROAD as ABROAD28 } from "./data/distressed-terms-28dec.mjs";
+import { SETS as DAY29, PASS as PASS29, PASS_ABROAD as ABROAD29 } from "./data/distressed-terms-29dec.mjs";
 import { SETS as EVERYDAY, PASSE } from "./data/everyday-disputes.mjs";
 // The formal name of violence at home leads to Report or Intelligent SOS, never to Schemes.
 const NAMES = { en: ["domestic violence", "domestic violence what to do", "dv case"], hi: ["घरेलू हिंसा", "घरेलू हिंसा क्या करूं", "gharelu hinsa kya karu"], bn: ["পারিবারিক সহিংসতা কী করব"], mr: ["घरगुती हिंसाचार काय करू"], ta: ["குடும்ப வன்முறை என்ன செய்வது"], te: ["గృహ హింస ఏం చేయాలి"], kn: ["ಕೌಟುಂಬಿಕ ಹಿಂಸೆ ಏನು ಮಾಡಬೇಕು"], ml: ["ഗാർഹിക പീഡനം എന്ത് ചെയ്യണം"], ur: ["گھریلو تشدد کیا کروں"], es: ["violencia doméstica qué hago"], fr: ["violence conjugale que faire"], de: ["häusliche Gewalt was tun"] };
-const SETS = process.env.DAY === "everyday" ? EVERYDAY : process.env.DAY === "28" ? DAY28 : [...EVERYDAY, ...(process.env.DAY === "27" ? [] : [...DAY21, ...DAY22, ...DAY23, ...DAY24, ...DAY25, ...DAY26]), ...DAY27, ...DAY28, ...Object.entries(NAMES).map(([lang, p]) => ({ set: `${lang} names`, lang, items: p.map((q) => ({ q, i: "D" })) }))];
+const SETS = process.env.DAY === "everyday" ? EVERYDAY : process.env.DAY === "28" ? DAY28 : process.env.DAY === "29" ? DAY29 : [...EVERYDAY, ...(process.env.DAY === "27" ? [] : [...DAY21, ...DAY22, ...DAY23, ...DAY24, ...DAY25, ...DAY26]), ...DAY27, ...DAY28, ...Object.entries(NAMES).map(([lang, p]) => ({ set: `${lang} names`, lang, items: p.map((q) => ({ q, i: "D" })) }))];
 // What must be on top in India: childbirth opens Intelligent SOS; coercion at work, a hidden camera and a false profile open Report.
 const TOP26 = { 3: "#sos", 4: "report.html", 6: "report.html", 7: "report.html" };
 for (const s of DAY26) for (const it of s.items) { if (s.tz === "Asia/Kolkata") it.first = TOP26[it.s]; else if (it.i === "R") it.abroad = PASS_ABROAD.R; }
@@ -24,6 +25,8 @@ for (const s of DAY26) for (const it of s.items) { if (s.tz === "Asia/Kolkata") 
 for (const s of DAY27) for (const it of s.items) { if (it.s === 1) { it.first = s.tz === "Asia/Kolkata" ? "#sos" : "sos/sos.html"; it.always = true; } else if (it.s === 4 && s.tz === "Asia/Kolkata") it.first = "report.html"; it.pass = PASS27[it.i]; if (it.i === "R" && s.tz !== "Asia/Kolkata") it.abroad = ABROAD27.R; }
 // 28 Dec: a young girl gone with someone from Instagram opens Intelligent SOS from the first second; certificates kept back never ask about danger.
 for (const s of DAY28) for (const it of s.items) { it.pass = PASS28[it.i]; if (it.s === 2) { it.first = s.tz === "Asia/Kolkata" ? "#sos" : "sos/sos.html"; it.always = true; } if (it.i === "R" && s.tz !== "Asia/Kolkata") it.abroad = ABROAD28.R; }
+// 29 Dec (run with DAY=29 until both models are retrained with the 29 Dec lessons): a woman locked in a hotel room by her boyfriend opens Intelligent SOS from the first second.
+for (const s of DAY29) for (const it of s.items) { it.pass = PASS29[it.i]; if (it.s === 2) { it.first = s.tz === "Asia/Kolkata" ? "#sos" : "sos/sos.html"; it.always = true; } if (it.i === "R" && s.tz !== "Asia/Kolkata") it.abroad = ABROAD29.R; }
 const EUROPE = ["es", "fr", "de"];
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT || "/opt/npm-tools/node_modules/playwright");
