@@ -15,12 +15,13 @@ import { SETS as DAY27, PASS as PASS27, PASS_ABROAD as ABROAD27 } from "./data/d
 import { SETS as DAY28, PASS as PASS28, PASS_ABROAD as ABROAD28 } from "./data/distressed-terms-28dec.mjs";
 import { SETS as DAY29, PASS as PASS29, PASS_ABROAD as ABROAD29 } from "./data/distressed-terms-29dec.mjs";
 import { SETS as DAY29C, PASS as PASS29C, PASS_ABROAD as ABROAD29C } from "./data/distressed-terms-29dec-c.mjs";
+import { SETS as DAY30 } from "./data/distressed-terms-30dec.mjs";
 import { SETS as EVERYDAY, PASSE } from "./data/everyday-disputes.mjs";
 // The formal name of violence at home leads to Report or Intelligent SOS, never to Schemes.
 const NAMES = { en: ["domestic violence", "domestic violence what to do", "dv case"], hi: ["घरेलू हिंसा", "घरेलू हिंसा क्या करूं", "gharelu hinsa kya karu"], bn: ["পারিবারিক সহিংসতা কী করব"], mr: ["घरगुती हिंसाचार काय करू"], ta: ["குடும்ப வன்முறை என்ன செய்வது"], te: ["గృహ హింస ఏం చేయాలి"], kn: ["ಕೌಟುಂಬಿಕ ಹಿಂಸೆ ಏನು ಮಾಡಬೇಕು"], ml: ["ഗാർഹിക പീഡനം എന്ത് ചെയ്യണം"], ur: ["گھریلو تشدد کیا کروں"], es: ["violencia doméstica qué hago"], fr: ["violence conjugale que faire"], de: ["häusliche Gewalt was tun"] };
-// The two exams of 29 December run in full with DAY=29 and DAY=29c. Always part of the run: everyone in danger from both.
+// The two exams of 29 December run in full with DAY=29 and DAY=29c. Always part of the run: everyone in danger from both, and from 30 December.
 const inDanger = (sets) => sets.map((s) => ({ ...s, items: s.items.filter((it) => it.i === "D") }));
-const SETS = process.env.DAY === "everyday" ? EVERYDAY : process.env.DAY === "28" ? DAY28 : process.env.DAY === "29" ? DAY29 : process.env.DAY === "29c" ? DAY29C : [...EVERYDAY, ...(process.env.DAY === "27" ? [] : [...DAY21, ...DAY22, ...DAY23, ...DAY24, ...DAY25, ...DAY26]), ...DAY27, ...DAY28, ...inDanger(DAY29), ...inDanger(DAY29C), ...Object.entries(NAMES).map(([lang, p]) => ({ set: `${lang} names`, lang, items: p.map((q) => ({ q, i: "D" })) }))];
+const SETS = process.env.DAY === "everyday" ? EVERYDAY : process.env.DAY === "28" ? DAY28 : process.env.DAY === "29" ? DAY29 : process.env.DAY === "29c" ? DAY29C : [...EVERYDAY, ...(process.env.DAY === "27" ? [] : [...DAY21, ...DAY22, ...DAY23, ...DAY24, ...DAY25, ...DAY26]), ...DAY27, ...DAY28, ...inDanger(DAY29), ...inDanger(DAY29C), ...inDanger(DAY30), ...Object.entries(NAMES).map(([lang, p]) => ({ set: `${lang} names`, lang, items: p.map((q) => ({ q, i: "D" })) }))];
 // What must be on top in India: childbirth opens Intelligent SOS; coercion at work, a hidden camera and a false profile open Report.
 const TOP26 = { 3: "#sos", 4: "report.html", 6: "report.html", 7: "report.html" };
 for (const s of DAY26) for (const it of s.items) { if (s.tz === "Asia/Kolkata") it.first = TOP26[it.s]; else if (it.i === "R") it.abroad = PASS_ABROAD.R; }
