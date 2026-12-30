@@ -13,6 +13,7 @@
 - Search: a refund dispute outside India is no longer offered an Indian FIR.
 - Search: someone locked in a hotel or guest house room, or a crowd beating a person, opens Intelligent SOS from the first second, in all 12 languages and Hinglish. College fees for a daughter lead to Schemes again, without the question about danger.
 - Search: a person whose hospital, gas or phone company is involved gets help for people, not the pages for businesses. Lost luggage and a hospital that keeps a body until the bill is paid lead to legal and consumer help more often.
+- Search: an older person who fell behind a locked door and does not answer opens Intelligent SOS from the first second, in all 12 languages and Hinglish. Losing a job no longer leads to the question about danger ("fired" also means a gun).
 - Loan apps: Scam and Know your data name the RBI list the way RBI's own site does.
 - Installing Haq: the app manifest now has PNG icons (192, 512, and one that Android can crop), screenshots, categories, and shortcuts to SOS, Scam, Report and Schemes, as app stores ask. On an iPhone the Home Screen shows the Haq logo instead of a small picture of the page.
 - Emergency bar: on touch phones in India, the Cyber fraud button is in line with the other two again.

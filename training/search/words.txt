@@ -576,3 +576,17 @@ danger|de|etwas ins Getränk gemischt; zur Heirat gezwungen
 danger|ml|ആൾക്കൂട്ടം വീട് ആക്രമിക്കാൻ വരുന്നു; വടികളുമായി വരുന്നു
 danger|fr|des gens arrivent avec des bâtons pour attaquer notre maison
 scam|es|créditos pedidos con mi dni
+# 29 Dec 2026: losing a job, in short words. Nobody is in danger.
+rights|en|sacked; got the sack; they sacked me; boss sacked me; i was fired; i got fired; my boss fired me; they fired me; i lost my job; fired from my job; dismissed from work; laid off; terminated from job
+rights|hinglish|naukri chali gayi; kaam se nikala
+rights|bn|চাকরি চলে গেছে; অফিস থেকে বের করে দিয়েছে; চাকরি থেকে তাড়িয়ে দিয়েছে; চাকরি থেকে বের করে দিল; কাজ থেকে ছাঁটাই
+rights|es|despedido; despedida; despido; me despidieron; me echaron del trabajo
+rights|fr|viré; virée; on vient de me virer; on m'a viré sans préavis; on nous a virés; viré de mon poste; je me suis fait virer; mon patron m'a viré; licencié; licenciement; renvoyé du travail
+rights|de|entlassen; gekündigt; Kündigung erhalten; gefeuert; gefeuert worden; vom Chef gefeuert
+danger|en|shots fired; gunfire; fired a gun; shot at
+danger|es|disparos; me han disparado
+danger|fr|coups de feu; on m'a tiré dessus
+danger|es|matrimonio forzado; boda forzada; no quiero casarme y me obligan; me casan a la fuerza; mis tíos me fuerzan a casarme el domingo; el autobús escolar no ha devuelto a mi hijo; el chófer de la ruta escolar no contesta y mi hija no ha llegado
+danger|de|Schießerei; Schüsse vor dem Haus; ein Mann schießt um sich; er schießt auf Leute
+danger|es|ayuda, mis padres me pegan; ayuda, mi padre no me deja salir; ayuda por favor, me tienen encerrada; ayuda, me van a casar contra mi voluntad
+danger|te|పిలిచినా సమాధానం ఇవ్వడం లేదు; అమ్మమ్మ కింద పడింది జవాబు ఇవ్వడం లేదు; తలుపు కొడుతున్నా జవాబు ఇవ్వడం లేదు; ముసలాయన పడిపోయాడు కదలడం లేదు; గది లోపల గడియ వేసి ఉంది పలకడం లేదు; అమ్మ కింద పడిపోయి సమాధానం ఇవ్వడం లేదు; నాన్న గదిలో పడిపోయాడు మాట్లాడటం లేదు; తాతయ్య స్పృహలో లేడు; బాత్రూంలో జారి పడ్డారు తలుపు తీయడం లేదు
