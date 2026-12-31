@@ -1092,7 +1092,7 @@ export default {
   "Why can't Haq check my notice against every law?": "Warum kann Haq meine Erklärung nicht nach jedem Gesetz prüfen?",
   "A notice check needs a law that lists what the notice must say, like Article 13 of the GDPR or the notice rules of the DPDP Act. Most other laws set duties for your systems and processes, so the right place for them is the compliance map and its checklist.": "Für eine Prüfung der Erklärung braucht es ein Gesetz, das auflistet, was die Erklärung sagen muss, wie Artikel 13 DSGVO oder die Informationsregeln des DPDP-Gesetzes. Die meisten anderen Gesetze legen Pflichten für deine Systeme und Abläufe fest, daher gehören sie auf die Compliance-Karte und in ihre Checkliste.",
   "Will more laws be checked?": "Werden weitere Gesetze geprüft?",
-  "Yes. The UK GDPR and US state privacy laws are planned for Haq 2.0, in January 2027 (tentative). See the roadmap, or request a law there.": "Ja. Die UK GDPR und die Datenschutzgesetze der US-Bundesstaaten sind für Haq 2.0 geplant, im Januar 2027 (vorläufig). Sieh dir die Roadmap an oder wünsch dir dort ein Gesetz.",
+  "Yes. The UK GDPR and US state privacy laws are planned for Haq 2.0, in March 2027 (tentative). See the roadmap, or request a law there.": "Ja. Die UK GDPR und die Datenschutzgesetze der US-Bundesstaaten sind für Haq 2.0 geplant, im März 2027 (vorläufig). Sieh dir die Roadmap an oder wünsch dir dort ein Gesetz.",
   "Is the notice sent anywhere?": "Wird die Erklärung irgendwohin gesendet?",
   "No. The check runs in your browser.": "Nein. Die Prüfung läuft in deinem Browser.",
   "When do the reporting clocks start?": "Wann beginnen die Meldefristen?",
