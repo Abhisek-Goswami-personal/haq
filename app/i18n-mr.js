@@ -976,7 +976,7 @@ export default {
   "Why can't Haq check my notice against every law?": "Haq माझी सूचना प्रत्येक कायद्याशी का तपासू शकत नाही?",
   "A notice check needs a law that lists what the notice must say, like Article 13 of the GDPR or the notice rules of the DPDP Act. Most other laws set duties for your systems and processes, so the right place for them is the compliance map and its checklist.": "सूचना तपासणीसाठी असा कायदा लागतो जो सूचनेत काय असायला हवे ते सूचीबद्ध करतो, जसे GDPR चे Article 13 किंवा DPDP Act चे सूचना नियम. इतर बहुतेक कायदे तुमच्या सिस्टम आणि प्रक्रियांसाठी जबाबदाऱ्या ठरवतात, म्हणून त्यांची योग्य जागा अनुपालन नकाशा आणि त्याची चेकलिस्ट आहे.",
   "Will more laws be checked?": "आणखी कायदे तपासले जातील का?",
-  "Yes. The UK GDPR and US state privacy laws are planned for Haq 2.0, in January 2027 (tentative). See the roadmap, or request a law there.": "हो. UK GDPR आणि US राज्य गोपनीयता कायदे Haq 2.0 साठी नियोजित आहेत, जानेवारी 2027 मध्ये (तात्पुरते). रोडमॅप पाहा, किंवा तिथे कायद्याची मागणी करा.",
+  "Yes. The UK GDPR and US state privacy laws are planned for Haq 2.0, in March 2027 (tentative). See the roadmap, or request a law there.": "हो. UK GDPR आणि US राज्य गोपनीयता कायदे Haq 2.0 साठी नियोजित आहेत, मार्च 2027 मध्ये (तात्पुरते). रोडमॅप पाहा, किंवा तिथे कायद्याची मागणी करा.",
   "Is the notice sent anywhere?": "सूचना कुठे पाठवली जाते का?",
   "No. The check runs in your browser.": "नाही. तपासणी तुमच्या ब्राउझरमध्ये चालते.",
   "When do the reporting clocks start?": "तक्रार घड्याळे कधी सुरू होतात?",

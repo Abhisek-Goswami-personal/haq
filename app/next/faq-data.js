@@ -57,7 +57,7 @@ export const FAQ = {
   ],
   [
    "Will more laws be checked?",
-   "Yes. The UK GDPR and US state privacy laws are planned for Haq 2.0, in January 2027 (tentative). See the roadmap, or request a law there."
+   "Yes. The UK GDPR and US state privacy laws are planned for Haq 2.0, in March 2027 (tentative). See the roadmap, or request a law there."
   ],
   [
    "Is the notice sent anywhere?",
