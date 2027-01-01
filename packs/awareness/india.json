@@ -1240,8 +1240,8 @@
       "id": "bank-5days",
       "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
       "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
-      "checked_on": "2026-12-08",
-      "recheck_by": "2027-01-01",
+      "checked_on": "2027-01-01",
+      "recheck_by": "2027-07-01",
       "from": "2027-01-01",
       "en": {
         "title": "Fraud that wasn't your fault? Report it within 5 days",
@@ -1308,8 +1308,8 @@
       "id": "bank-45days",
       "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
       "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
-      "checked_on": "2026-12-08",
-      "recheck_by": "2027-01-01",
+      "checked_on": "2027-01-01",
+      "recheck_by": "2027-07-01",
       "from": "2027-01-01",
       "en": {
         "title": "Your bank must answer a fraud complaint within 45 days",
@@ -1376,8 +1376,8 @@
       "id": "bank-small-fraud",
       "law": "RBI Responsible Business Conduct Third Amendment Directions, 2026 (commercial banks, from 1 January 2027)",
       "source": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
-      "checked_on": "2026-12-08",
-      "recheck_by": "2027-01-01",
+      "checked_on": "2027-01-01",
+      "recheck_by": "2027-07-01",
       "from": "2027-01-01",
       "until": "2027-12-31",
       "en": {
