@@ -19,6 +19,8 @@
 - Emergency bar: on touch phones in India, the Cyber fraud button is in line with the other two again.
 - Samples: on small phones the arrow no longer touches the words, in every language.
 - Emergency bar in German: on the smallest phones "Datenpanne" breaks with a hyphen instead of in the middle of the word.
+- Report and Schemes say that more countries are coming in 2027, instead of January 2027, in all 12 languages.
+- Did you know: the three cards on the new RBI bank fraud rule were checked again on 1 January 2027; nothing changed.
 - Bottom menu: on the smallest phones the names no longer touch each other in Spanish, French and German.
 - Report in Urdu: the arrow on the SOS button points the way the page reads.
 - Search: the guide to India's RBI bank fraud rule is offered in India only.
